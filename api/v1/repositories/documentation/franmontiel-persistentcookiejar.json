@@ -1,0 +1,71 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-franmontiel-persistentcookiejar",
+    "slug": "franmontiel-persistentcookiejar",
+    "fullName": "franmontiel/PersistentCookieJar",
+    "repositoryUrl": "https://github.com/franmontiel/PersistentCookieJar",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/franmontiel/PersistentCookieJar/master/README.md",
+      "bytes": 3430,
+      "truncated": false,
+      "content": "PersistentCookieJar for OkHttp 3\n===============================\nA persistent CookieJar implementation for OkHttp 3 based on SharedPreferences.\n\nIf you're looking for a OkHttp 2/HTTPUrlConnection persistent CookieStore it can be found at [this Gist](https://gist.github.com/franmontiel/ed12a2295566b7076161).\n\nDownload\n--------\nStep 1. Add the JitPack repository in your root build.gradle at the end of repositories:\n```groovy\nallprojects {\n    repositories {\n        ...\n        maven { url \"https://jitpack.io\" }\n    }\n}\n```\nStep 2. Add the dependency\n```groovy\ndependencies {\n    compile 'com.github.franmontiel:PersistentCookieJar:v1.0.1'\n}\n```\nUsage\n-----\nCreate an instance of `PersistentCookieJar` passing a `CookieCache` and a `CookiePersistor`:\n\n```java\nClearableCookieJar cookieJar =\n                new PersistentCookieJar(new SetCookieCache(), new SharedPrefsCookiePersistor(context));\n```\n\nThen just add the CookieJar when building your OkHttp client:\n\n```java\nOkHttpClient okHttpClient = new OkHttpClient.Builder()\n                .cookieJar(cookieJar)\n                .build();\n```\n\nFeatures\n--------\nThis is a really simple library but here are some of the things that it provides:\n* Possibility to clear the jar: `PersistentCookieJar` implements `ClearableCookieJar` interface that declares a `clear()` method for removing all cookies from the jar.\n\n* Possibility to clear session cookies: `PersistentCookieJar` implements `ClearableCookieJar` interface that declares a `clearSession()` method for removing session cookies from the jar.\n\n* Decoupled and extensible: `CookieCache` and `CookiePersistor` are interfaces so you can provide your own implementation for each one.\n    * `CookieCache` represents an in-memory cookie storage. `SetCookieCache` is the provided implementation that uses a Set to store the Cookies.\n    * `CookiePersistor` represents a persistent storage. `SharedPrefsCookiePersistor` is the provided implementation that uses a SharedPreferences to persist the Cookies.\n\n* Thread-safe: `PersistentCookieJar` public methods are synchronized so there is no need to worry about threading if you need to implement a `CookieCache` or a `CookiePersistor`.\n\nProGuard\n-------\nThe following configuration is only needed for version 0.9.2 and below:\n```\n-dontwarn com.franmontiel.persistentcookiejar.**\n-keep class com.franmontiel.persistentcookiejar.**\n\n-keepclassmembers class * implements java.io.Serializable {  \n    static final long serialVersionUID;  \n    private static final java.io.ObjectStreamField[] serialPersistentFields;  \n    !static !transient <fields>;  \n    private void writeObject(java.io.ObjectOutputStream);  \n    private void readObject(java.io.ObjectInputStream);  \n    java.lang.Object writeReplace();  \n    java.lang.Object readResolve();  \n}\n```\n\nLicense\n-------\n    Copyright 2016 Francisco José Montiel Navarro\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/franmontiel/PersistentCookieJar/master/CHANGELOG.md",
+        "content": "Change Log\n==========\n\nVersion 1.0.1 *(2017-01-24)*\n----------------------------\n * Fix: If the SharedPreferences persisting cookies contains invalid data it will be ignored and won't cause a NullPointerException.\n\nVersion 1.0.0 *(2016-08-23)*\n----------------------------\n * Added the method clearSession() to ClearableCookieJar that clear session cookies from the Jar while maintaining persisted cookies.\n * Added new constructor to SharedPrefsCookiePersistor that accepts a SharedPreferences object.\n * Some minor changes in SetCookieCache and SharedPrefsCookiePersistor implementations.\n\nVersion 0.9.3 *(2016-04-25)*\n----------------------------\n * Added ProGuard rules to the library. No need to manually add the ProGuard configuration anymore.\n\nVersion 0.9.2 *(2016-04-11)*\n----------------------------\n * Fix: Streams closed when encoding and decoding SerializableCookie.\n\nVersion 0.9.1 *(2016-04-11)*\n----------------------------\n * Fix: Added a fixed serialVersionUID to SerializableCookie to avoid problems when it is generated and instant run is activated.\n\nVersion 0.9.0 *(2016-02-17)*\n----------------------------\n * Initial release.",
+        "bytes": 1146,
+        "truncated": false
+      }
+    ],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "groovy",
+        "code": "allprojects {\n    repositories {\n        ...\n        maven { url \"https://jitpack.io\" }\n    }\n}",
+        "lineStart": 11,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "groovy",
+        "code": "dependencies {\n    compile 'com.github.franmontiel:PersistentCookieJar:v1.0.1'\n}",
+        "lineStart": 20,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "ClearableCookieJar cookieJar =\n                new PersistentCookieJar(new SetCookieCache(), new SharedPrefsCookiePersistor(context));",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "OkHttpClient okHttpClient = new OkHttpClient.Builder()\n                .cookieJar(cookieJar)\n                .build();",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "-dontwarn com.franmontiel.persistentcookiejar.**\n-keep class com.franmontiel.persistentcookiejar.**\n\n-keepclassmembers class * implements java.io.Serializable {  \n    static final long serialVersionUID;  \n    private static final java.io.ObjectStreamField[] serialPersistentFields;  \n    !static !transient <fields>;  \n    private void writeObject(java.io.ObjectOutputStream);  \n    private void readObject(java.io.ObjectInputStream);  \n    java.lang.Object writeReplace();  \n    java.lang.Object readResolve();  \n}",
+        "lineStart": 58,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

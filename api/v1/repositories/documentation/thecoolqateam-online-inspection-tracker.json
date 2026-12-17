@@ -1,0 +1,264 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-thecoolqateam-online-inspection-tracker",
+    "slug": "thecoolqateam-online-inspection-tracker",
+    "fullName": "TheCoolQATeam/online-inspection-tracker",
+    "repositoryUrl": "https://github.com/TheCoolQATeam/online-inspection-tracker",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.MD",
+      "url": "https://raw.githubusercontent.com/TheCoolQATeam/online-inspection-tracker/main/README.MD",
+      "bytes": 8316,
+      "truncated": false,
+      "content": "# 线上UI自动化巡检项目\n\n[English Version](README_EN.MD)\n\n## 目录\n- [项目简介](#项目简介)\n- [功能特性](#功能特性)\n- [演示地址](#演示地址)\n- [致谢](#致谢)\n- [技术架构](#技术架构)\n- [快速开始](#快速开始)\n  - [环境要求](#环境要求)\n  - [Docker部署](#docker部署)\n  - [本地开发部署](#本地开发部署)\n- [使用指南](#使用指南)\n  - [添加巡检用例](#添加巡检用例)\n  - [配置告警通知](#配置告警通知)\n  - [查看巡检结果](#查看巡检结果)\n- [巡检规则](#巡检规则)\n- [项目结构](#项目结构)\n- [常见问题](#常见问题)\n- [贡献指南](#贡献指南)\n- [联系方式](#联系方式)\n- [许可证](#许可证)\n\n## 项目简介\n\n本项目是一个线上UI自动化巡检工具，旨在帮助开发人员和测试人员快速、高效地检测线上Web应用的UI界面是否存在异常。通过自动化巡检，可以及时发现并修复潜在的问题，提升用户体验和产品质量。\n\n该项目利用Playwright自动化测试框架，定期访问配置的网页URL，检查页面是否正常加载，并进行像素级别的页面对比，确保线上页面与基准图片保持一致。\n\n## 功能特性\n\n- 🤖 **自动化巡检**：定时执行巡检任务，无需人工干预\n- 🔍 **多种检测方式**：\n  - 页面可用性检测（白屏检测）\n  - 页面像素级别对比（视觉回归测试）\n  - 页面标题验证\n- 📊 **实时结果展示**：可视化展示巡检结果，包含详细统计数据\n- 🚨 **即时告警通知**：支持钉钉、企业微信、飞书等多种通知方式\n- 🖼️ **截图对比**：自动保存问题页面截图，便于问题分析\n- ⚙️ **灵活配置**：支持自定义巡检频率、告警阈值等参数\n- 📱 **响应式界面**：基于Vue3构建的现代化前端界面\n\n## 演示地址\n\n- 地址1： https://check.itest.ren/ @zdx0122\n- 地址2： https://check.aolifu.org/ @Oliverwqcwrw\n\n欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。\n\n## 致谢\n\n本项目被收录在阮一峰老师的《科技爱好者周刊》第324期：[http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html](http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html)\n\n感谢TesterHome社区公众号的帮助推广：[https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw](https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw)\n\n感谢所有为项目贡献的开发者和使用者，以及提供演示环境的合作伙伴。\n\n## 技术架构\n\n| 组件 | 技术栈 |\n|------|--------|\n| 后端 | Java 8, Spring Boot 2.7.15, MyBatis |\n| 前端 | Vue 3, TypeScript, Ant Design Vue |\n| 自动化测试 | Playwright 1.11.0, TestNG |\n| 数据库 | MySQL 5.7+ |\n| 构建工具 | Maven, NPM |\n| 容器化 | Docker, Docker Compose |\n\n## 快速开始\n\n### 环境要求\n\n#### Docker部署方式\n- Docker 20.0+\n- Docker Compose 1.29+\n\n#### 本地开发部署方式\n- **node version >= 20.0.0**\n- JDK 1.8\n- Maven 3.6+\n- MySQL 5.7+\n\n### Docker部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 修改配置：\n编辑[docker/web/default.conf](docker/web/default.conf)文件，将`server_name 127.0.0.1`中的`127.0.0.1`替换为您的服务器IP。\n\n3. 启动服务：\n```bash\ncd docker\ndocker-compose -f docker-compose-arm64.yml up\n```\n\n4. 访问应用：\n启动完成后，在浏览器中访问 `http://你的服务器IP:5173/`\n\n### 本地开发部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 初始化数据库：\n```bash\n# 创建数据库\nmysql -u root -p -e \"CREATE DATABASE online_inspection_tracker;\"\n\n# 执行DDL脚本创建表\nmysql -u root -p online_inspection_tracker < ../db/ddl.sql\n```\n\n3. 启动后端服务：\n```bash\ncd online-server\n# 修改application.yml中的数据库连接配置\nmvn spring-boot:run\n```\n\n4. 启动前端服务：\n```bash\n# node版本需要20.0.0以上\ncd online-client\nnpm install\nnpm run dev\n```\n\n5. 访问应用：\n- 后端API：http://127.0.0.1:9091/\n- 前端界面：http://127.0.0.1:5173/\n\n## 使用指南\n\n### 添加巡检用例\n\n1. 在左侧导航栏点击\"H5用例\"\n2. 点击\"新增\"按钮\n3. 填写以下信息：\n   - 页面标题：用于标识该巡检用例\n   - 巡检URL地址：需要检测的网页地址\n   - 业务线：用于分组管理\n   - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选）\n4. 点击提交\n\n### 配置告警通知\n\n项目支持三种通知方式：\n\n1. **钉钉机器人**：\n   - 在钉钉群中添加自定义机器人\n   - 获取Webhook地址中的access_token值\n   - 在用例配置中填写告警机器人key\n\n2. **企业微信机器人**：\n   - 在企业微信群中添加机器人\n   - 获取Webhook地址中的key值\n   - 在用例配置中填写告警机器人key\n\n3. **飞书机器人**：\n   - 在飞书群中添加Webhook机器人\n   - 获取Webhook地址中的token值\n   - 在用例配置中填写告警机器人key\n\n### 查看巡检结果\n\n1. **巡检记录**：\n   - 在左侧导航栏点击\"巡检记录\"\n   - 可查看当天所有用例的执行情况\n\n2. **数据看板**：\n   - 在左侧导航栏点击\"数据看板\"\n   - 可查看历史统计数据和趋势图表\n\n## 巡检规则\n\n系统默认每5分钟执行一次巡检任务，检测内容包括：\n\n1. **页面可用性检测**：\n   - 检查页面是否能正常访问\n   - 检测是否存在白屏现象\n\n2. **页面像素比对**：\n   - 对比当前页面与基准图片的相似度\n   - 当相似度低于60%时触发告警\n\n3. **用例执行时长统计**：\n   - 记录每次巡检的响应时间\n   - 用于性能监控和趋势分析\n\n## 项目结构\n\n```\n.\n├── db                    # 数据库脚本\n├── docker                # Docker配置文件\n├── docs                  # 文档资料\n├── online-client         # 前端Vue项目\n│   ├── src\n│   │   ├── api           # API接口封装\n│   │   ├── components    # 公共组件\n│   │   ├── views         # 页面视图\n│   │   └── ...\n│   └── ...\n├── online-server         # 后端Spring Boot项目\n│   ├── src\n│   │   ├── controller    # 控制器层\n│   │   ├── service       # 服务层\n│   │   ├── mapper        # 数据访问层\n│   │   └── ...\n│   └── ...\n└── ...\n```\n\n## 常见问题\n\n### 如何巡检需要登录的页面？\n\n开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。\n但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。\n\n自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考：\n[Issue #3](https://github.com/TheCoolQATeam/online-inspection-tracker/issues/3)\n\n## 贡献指南\n\n欢迎各位开发者贡献代码、文档和建议！\n\n### 如何贡献\n\n1. Fork本项目至你的GitHub仓库\n2. 在你的仓库中创建并切换到新的开发分支\n3. 进行代码修改、添加文档或提交其他贡献\n4. 提交你的更改并推送至你的GitHub仓库\n5. 发起Pull Request至本项目的主分支\n\n我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。\n\n### 贡献巡检资源\n\n受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。\n\n## 联系方式\n\n如有任何疑问、建议或需求，欢迎通过以下方式与我们联系：\n\n- GitHub仓库提交ISSUE\n- 邮箱：zdx0122@gmail.com\n- 微信号：zdx0122,请备注\"开源巡检\"\n- 微信群交流 \n  - 添加微信zdx0122拉群（请备注：巡检开源，进群）\n\n## Star History\n\n[![Star History Chart](https://api.star-history.com/svg?repos=TheCoolQATeam/online-inspection-tracker&type=Date)](https://star-history.com/#TheCoolQATeam/online-inspection-tracker&Date)\n\n## 许可证\n\n本项目采用Apache许可证。在使用本项目时，请遵守相关许可协议。"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "线上UI自动化巡检项目",
+        "level": 1,
+        "markdown": "[English Version](README_EN.MD)\n\n## 目录\n- [项目简介](#项目简介)\n- [功能特性](#功能特性)\n- [演示地址](#演示地址)\n- [致谢](#致谢)\n- [技术架构](#技术架构)\n- [快速开始](#快速开始)\n  - [环境要求](#环境要求)\n  - [Docker部署](#docker部署)\n  - [本地开发部署](#本地开发部署)\n- [使用指南](#使用指南)\n  - [添加巡检用例](#添加巡检用例)\n  - [配置告警通知](#配置告警通知)\n  - [查看巡检结果](#查看巡检结果)\n- [巡检规则](#巡检规则)\n- [项目结构](#项目结构)\n- [常见问题](#常见问题)\n- [贡献指南](#贡献指南)\n- [联系方式](#联系方式)\n- [许可证](#许可证)\n\n## 项目简介\n\n本项目是一个线上UI自动化巡检工具，旨在帮助开发人员和测试人员快速、高效地检测线上Web应用的UI界面是否存在异常。通过自动化巡检，可以及时发现并修复潜在的问题，提升用户体验和产品质量。\n\n该项目利用Playwright自动化测试框架，定期访问配置的网页URL，检查页面是否正常加载，并进行像素级别的页面对比，确保线上页面与基准图片保持一致。\n\n## 功能特性\n\n- 🤖 **自动化巡检**：定时执行巡检任务，无需人工干预\n- 🔍 **多种检测方式**：\n  - 页面可用性检测（白屏检测）\n  - 页面像素级别对比（视觉回归测试）\n  - 页面标题验证\n- 📊 **实时结果展示**：可视化展示巡检结果，包含详细统计数据\n- 🚨 **即时告警通知**：支持钉钉、企业微信、飞书等多种通知方式\n- 🖼️ **截图对比**：自动保存问题页面截图，便于问题分析\n- ⚙️ **灵活配置**：支持自定义巡检频率、告警阈值等参数\n- 📱 **响应式界面**：基于Vue3构建的现代化前端界面\n\n## 演示地址\n\n- 地址1： https://check.itest.ren/ @zdx0122\n- 地址2： https://check.aolifu.org/ @Oliverwqcwrw\n\n欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。\n\n## 致谢\n\n本项目被收录在阮一峰老师的《科技爱好者周刊》第324期：[http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html](http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html)\n\n感谢TesterHome社区公众号的帮助推广：[https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw](https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw)\n\n感谢所有为项目贡献的开发者和使用者，以及提供演示环境的合作伙伴。\n\n## 技术架构\n\n| 组件 | 技术栈 |\n|------|--------|\n| 后端 | Java 8, Spring Boot 2.7.15, MyBatis |\n| 前端 | Vue 3, TypeScript, Ant Design Vue |\n| 自动化测试 | Playwright 1.11.0, TestNG |\n| 数据库 | MySQL 5.7+ |\n| 构建工具 | Maven, NPM |\n| 容器化 | Docker, Docker Compose |\n\n## 快速开始\n\n### 环境要求\n\n#### Docker部署方式\n- Docker 20.0+\n- Docker Compose 1.29+\n\n#### 本地开发部署方式\n- **node version >= 20.0.0**\n- JDK 1.8\n- Maven 3.6+\n- MySQL 5.7+\n\n### Docker部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 修改配置：\n编辑[docker/web/default.conf](docker/web/default.conf)文件，将`server_name 127.0.0.1`中的`127.0.0.1`替换为您的服务器IP。\n\n3. 启动服务：\n```bash\ncd docker\ndocker-compose -f docker-compose-arm64.yml up\n```\n\n4. 访问应用：\n启动完成后，在浏览器中访问 `http://你的服务器IP:5173/`\n\n### 本地开发部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 初始化数据库：\n```bash",
+        "plainText": "English Version ## 目录 - 项目简介 - 功能特性 - 演示地址 - 致谢 - 技术架构 - 快速开始 - 环境要求 - Docker部署 - 本地开发部署 - 使用指南 - 添加巡检用例 - 配置告警通知 - 查看巡检结果 - 巡检规则 - 项目结构 - 常见问题 - 贡献指南 - 联系方式 - 许可证 ## 项目简介 本项目是一个线上UI自动化巡检工具，旨在帮助开发人员和测试人员快速、高效地检测线上Web应用的UI界面是否存在异常。通过自动化巡检，可以及时发现并修复潜在的问题，提升用户体验和产品质量。 该项目利用Playwright自动化测试框架，定期访问配置的网页URL，检查页面是否正常加载，并进行像素级别的页面对比，确保线上页面与基准图片保持一致。 ## 功能特性 - 🤖 **自动化巡检**：定时执行巡检任务，无需人工干预 - 🔍 **多种检测方式**： - 页面可用性检测（白屏检测） - 页面像素级别对比（视觉回归测试） - 页面标题验证 - 📊 **实时结果展示**：可视化展示巡检结果，包含详细统计数据 - 🚨 **即时告警通知**：支持钉钉、企业微信、飞书等多种通知方式 - 🖼️ **截图对比**：自动保存问题页面截图，便于问题分析 - ⚙️ **灵活配置**：支持自定义巡检频率、告警阈值等参数 - 📱 **响应式界面**：基于Vue3构建的现代化前端界面 ## 演示地址 - 地址1： https://check.itest.ren/ @zdx0122 - 地址2： https://check.aolifu.org/ @Oliverwqcwrw 欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。 ## 致谢 本项目被收录在阮一峰老师的《科技爱好者周刊》第324期：http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html 感谢TesterHome社区公众号的帮助推广：https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw 感谢所有为项目贡献的开发者和使用者，以及提供演示环境的合作伙伴。 ## 技术架构 | 组件 | 技术栈 | |------|--------| | 后端 | Java 8, Spring Boot 2.7.15, MyBatis | | 前端 | Vue 3, TypeScript, Ant Design Vue | | 自动化测试 | Playwright 1.11.0, TestNG | | 数据库 | MySQL 5.7+ | | 构建工具 | Maven, NPM | | 容器化 | Docker, Docker Compose | ## 快速开始 ### 环境要求 #### Docker部署方式 - Docker 20.0+ - Docker Compose 1.29+ #### 本地开发部署方式 - **node version >= 20.0.0** - JDK 1.8 - Maven 3.6+ - MySQL 5.7+ ### Docker部署 1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 修改配置： 编辑docker/web/default.conf文件，将server_name 127.0.0.1中的127.0.0.1替换为您的服务器IP。 3. 启动服务： bash cd docker docker-compose -f docker-compose-arm64.yml up 4. 访问应用： 启动完成后，在浏览器中访问 http://你的服务器IP:5173/ ### 本地开发部署 1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 初始化数据库： bash"
+      },
+      {
+        "title": "目录",
+        "level": 2,
+        "markdown": "- [项目简介](#项目简介)\n- [功能特性](#功能特性)\n- [演示地址](#演示地址)\n- [致谢](#致谢)\n- [技术架构](#技术架构)\n- [快速开始](#快速开始)\n  - [环境要求](#环境要求)\n  - [Docker部署](#docker部署)\n  - [本地开发部署](#本地开发部署)\n- [使用指南](#使用指南)\n  - [添加巡检用例](#添加巡检用例)\n  - [配置告警通知](#配置告警通知)\n  - [查看巡检结果](#查看巡检结果)\n- [巡检规则](#巡检规则)\n- [项目结构](#项目结构)\n- [常见问题](#常见问题)\n- [贡献指南](#贡献指南)\n- [联系方式](#联系方式)\n- [许可证](#许可证)",
+        "plainText": "- 项目简介 - 功能特性 - 演示地址 - 致谢 - 技术架构 - 快速开始 - 环境要求 - Docker部署 - 本地开发部署 - 使用指南 - 添加巡检用例 - 配置告警通知 - 查看巡检结果 - 巡检规则 - 项目结构 - 常见问题 - 贡献指南 - 联系方式 - 许可证"
+      },
+      {
+        "title": "项目简介",
+        "level": 2,
+        "markdown": "本项目是一个线上UI自动化巡检工具，旨在帮助开发人员和测试人员快速、高效地检测线上Web应用的UI界面是否存在异常。通过自动化巡检，可以及时发现并修复潜在的问题，提升用户体验和产品质量。\n\n该项目利用Playwright自动化测试框架，定期访问配置的网页URL，检查页面是否正常加载，并进行像素级别的页面对比，确保线上页面与基准图片保持一致。",
+        "plainText": "本项目是一个线上UI自动化巡检工具，旨在帮助开发人员和测试人员快速、高效地检测线上Web应用的UI界面是否存在异常。通过自动化巡检，可以及时发现并修复潜在的问题，提升用户体验和产品质量。 该项目利用Playwright自动化测试框架，定期访问配置的网页URL，检查页面是否正常加载，并进行像素级别的页面对比，确保线上页面与基准图片保持一致。"
+      },
+      {
+        "title": "功能特性",
+        "level": 2,
+        "markdown": "- 🤖 **自动化巡检**：定时执行巡检任务，无需人工干预\n- 🔍 **多种检测方式**：\n  - 页面可用性检测（白屏检测）\n  - 页面像素级别对比（视觉回归测试）\n  - 页面标题验证\n- 📊 **实时结果展示**：可视化展示巡检结果，包含详细统计数据\n- 🚨 **即时告警通知**：支持钉钉、企业微信、飞书等多种通知方式\n- 🖼️ **截图对比**：自动保存问题页面截图，便于问题分析\n- ⚙️ **灵活配置**：支持自定义巡检频率、告警阈值等参数\n- 📱 **响应式界面**：基于Vue3构建的现代化前端界面",
+        "plainText": "- 🤖 **自动化巡检**：定时执行巡检任务，无需人工干预 - 🔍 **多种检测方式**： - 页面可用性检测（白屏检测） - 页面像素级别对比（视觉回归测试） - 页面标题验证 - 📊 **实时结果展示**：可视化展示巡检结果，包含详细统计数据 - 🚨 **即时告警通知**：支持钉钉、企业微信、飞书等多种通知方式 - 🖼️ **截图对比**：自动保存问题页面截图，便于问题分析 - ⚙️ **灵活配置**：支持自定义巡检频率、告警阈值等参数 - 📱 **响应式界面**：基于Vue3构建的现代化前端界面"
+      },
+      {
+        "title": "演示地址",
+        "level": 2,
+        "markdown": "- 地址1： https://check.itest.ren/ @zdx0122\n- 地址2： https://check.aolifu.org/ @Oliverwqcwrw\n\n欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。",
+        "plainText": "- 地址1： https://check.itest.ren/ @zdx0122 - 地址2： https://check.aolifu.org/ @Oliverwqcwrw 欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。"
+      },
+      {
+        "title": "致谢",
+        "level": 2,
+        "markdown": "本项目被收录在阮一峰老师的《科技爱好者周刊》第324期：[http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html](http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html)\n\n感谢TesterHome社区公众号的帮助推广：[https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw](https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw)\n\n感谢所有为项目贡献的开发者和使用者，以及提供演示环境的合作伙伴。",
+        "plainText": "本项目被收录在阮一峰老师的《科技爱好者周刊》第324期：http://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html 感谢TesterHome社区公众号的帮助推广：https://mp.weixin.qq.com/s/994En7SFl2TqXBuGvA-WQw 感谢所有为项目贡献的开发者和使用者，以及提供演示环境的合作伙伴。"
+      },
+      {
+        "title": "技术架构",
+        "level": 2,
+        "markdown": "| 组件 | 技术栈 |\n|------|--------|\n| 后端 | Java 8, Spring Boot 2.7.15, MyBatis |\n| 前端 | Vue 3, TypeScript, Ant Design Vue |\n| 自动化测试 | Playwright 1.11.0, TestNG |\n| 数据库 | MySQL 5.7+ |\n| 构建工具 | Maven, NPM |\n| 容器化 | Docker, Docker Compose |",
+        "plainText": "| 组件 | 技术栈 | |------|--------| | 后端 | Java 8, Spring Boot 2.7.15, MyBatis | | 前端 | Vue 3, TypeScript, Ant Design Vue | | 自动化测试 | Playwright 1.11.0, TestNG | | 数据库 | MySQL 5.7+ | | 构建工具 | Maven, NPM | | 容器化 | Docker, Docker Compose |"
+      },
+      {
+        "title": "快速开始",
+        "level": 2,
+        "markdown": "### 环境要求\n\n#### Docker部署方式\n- Docker 20.0+\n- Docker Compose 1.29+\n\n#### 本地开发部署方式\n- **node version >= 20.0.0**\n- JDK 1.8\n- Maven 3.6+\n- MySQL 5.7+\n\n### Docker部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 修改配置：\n编辑[docker/web/default.conf](docker/web/default.conf)文件，将`server_name 127.0.0.1`中的`127.0.0.1`替换为您的服务器IP。\n\n3. 启动服务：\n```bash\ncd docker\ndocker-compose -f docker-compose-arm64.yml up\n```\n\n4. 访问应用：\n启动完成后，在浏览器中访问 `http://你的服务器IP:5173/`\n\n### 本地开发部署\n\n1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 初始化数据库：\n```bash",
+        "plainText": "### 环境要求 #### Docker部署方式 - Docker 20.0+ - Docker Compose 1.29+ #### 本地开发部署方式 - **node version >= 20.0.0** - JDK 1.8 - Maven 3.6+ - MySQL 5.7+ ### Docker部署 1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 修改配置： 编辑docker/web/default.conf文件，将server_name 127.0.0.1中的127.0.0.1替换为您的服务器IP。 3. 启动服务： bash cd docker docker-compose -f docker-compose-arm64.yml up 4. 访问应用： 启动完成后，在浏览器中访问 http://你的服务器IP:5173/ ### 本地开发部署 1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 初始化数据库： bash"
+      },
+      {
+        "title": "环境要求",
+        "level": 3,
+        "markdown": "#### Docker部署方式\n- Docker 20.0+\n- Docker Compose 1.29+\n\n#### 本地开发部署方式\n- **node version >= 20.0.0**\n- JDK 1.8\n- Maven 3.6+\n- MySQL 5.7+",
+        "plainText": "#### Docker部署方式 - Docker 20.0+ - Docker Compose 1.29+ #### 本地开发部署方式 - **node version >= 20.0.0** - JDK 1.8 - Maven 3.6+ - MySQL 5.7+"
+      },
+      {
+        "title": "Docker部署方式",
+        "level": 4,
+        "markdown": "- Docker 20.0+\n- Docker Compose 1.29+",
+        "plainText": "- Docker 20.0+ - Docker Compose 1.29+"
+      },
+      {
+        "title": "本地开发部署方式",
+        "level": 4,
+        "markdown": "- **node version >= 20.0.0**\n- JDK 1.8\n- Maven 3.6+\n- MySQL 5.7+",
+        "plainText": "- **node version >= 20.0.0** - JDK 1.8 - Maven 3.6+ - MySQL 5.7+"
+      },
+      {
+        "title": "Docker部署",
+        "level": 3,
+        "markdown": "1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 修改配置：\n编辑[docker/web/default.conf](docker/web/default.conf)文件，将`server_name 127.0.0.1`中的`127.0.0.1`替换为您的服务器IP。\n\n3. 启动服务：\n```bash\ncd docker\ndocker-compose -f docker-compose-arm64.yml up\n```\n\n4. 访问应用：\n启动完成后，在浏览器中访问 `http://你的服务器IP:5173/`",
+        "plainText": "1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 修改配置： 编辑docker/web/default.conf文件，将server_name 127.0.0.1中的127.0.0.1替换为您的服务器IP。 3. 启动服务： bash cd docker docker-compose -f docker-compose-arm64.yml up 4. 访问应用： 启动完成后，在浏览器中访问 http://你的服务器IP:5173/"
+      },
+      {
+        "title": "本地开发部署",
+        "level": 3,
+        "markdown": "1. 克隆项目代码：\n```bash\ngit clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker\n```\n\n2. 初始化数据库：\n```bash",
+        "plainText": "1. 克隆项目代码： bash git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git cd online-inspection-tracker 2. 初始化数据库： bash"
+      },
+      {
+        "title": "创建数据库",
+        "level": 1,
+        "markdown": "mysql -u root -p -e \"CREATE DATABASE online_inspection_tracker;\"",
+        "plainText": "mysql -u root -p -e \"CREATE DATABASE online_inspection_tracker;\""
+      },
+      {
+        "title": "执行DDL脚本创建表",
+        "level": 1,
+        "markdown": "mysql -u root -p online_inspection_tracker < ../db/ddl.sql\n```\n\n3. 启动后端服务：\n```bash\ncd online-server",
+        "plainText": "mysql -u root -p online_inspection_tracker < ../db/ddl.sql 3. 启动后端服务： bash cd online-server"
+      },
+      {
+        "title": "修改application.yml中的数据库连接配置",
+        "level": 1,
+        "markdown": "mvn spring-boot:run\n```\n\n4. 启动前端服务：\n```bash",
+        "plainText": "mvn spring-boot:run 4. 启动前端服务： bash"
+      },
+      {
+        "title": "node版本需要20.0.0以上",
+        "level": 1,
+        "markdown": "cd online-client\nnpm install\nnpm run dev\n```\n\n5. 访问应用：\n- 后端API：http://127.0.0.1:9091/\n- 前端界面：http://127.0.0.1:5173/\n\n## 使用指南\n\n### 添加巡检用例\n\n1. 在左侧导航栏点击\"H5用例\"\n2. 点击\"新增\"按钮\n3. 填写以下信息：\n   - 页面标题：用于标识该巡检用例\n   - 巡检URL地址：需要检测的网页地址\n   - 业务线：用于分组管理\n   - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选）\n4. 点击提交\n\n### 配置告警通知\n\n项目支持三种通知方式：\n\n1. **钉钉机器人**：\n   - 在钉钉群中添加自定义机器人\n   - 获取Webhook地址中的access_token值\n   - 在用例配置中填写告警机器人key\n\n2. **企业微信机器人**：\n   - 在企业微信群中添加机器人\n   - 获取Webhook地址中的key值\n   - 在用例配置中填写告警机器人key\n\n3. **飞书机器人**：\n   - 在飞书群中添加Webhook机器人\n   - 获取Webhook地址中的token值\n   - 在用例配置中填写告警机器人key\n\n### 查看巡检结果\n\n1. **巡检记录**：\n   - 在左侧导航栏点击\"巡检记录\"\n   - 可查看当天所有用例的执行情况\n\n2. **数据看板**：\n   - 在左侧导航栏点击\"数据看板\"\n   - 可查看历史统计数据和趋势图表\n\n## 巡检规则\n\n系统默认每5分钟执行一次巡检任务，检测内容包括：\n\n1. **页面可用性检测**：\n   - 检查页面是否能正常访问\n   - 检测是否存在白屏现象\n\n2. **页面像素比对**：\n   - 对比当前页面与基准图片的相似度\n   - 当相似度低于60%时触发告警\n\n3. **用例执行时长统计**：\n   - 记录每次巡检的响应时间\n   - 用于性能监控和趋势分析\n\n## 项目结构\n\n```\n.\n├── db                    # 数据库脚本\n├── docker                # Docker配置文件\n├── docs                  # 文档资料\n├── online-client         # 前端Vue项目\n│   ├── src\n│   │   ├── api           # API接口封装\n│   │   ├── components    # 公共组件\n│   │   ├── views         # 页面视图\n│   │   └── ...\n│   └── ...\n├── online-server         # 后端Spring Boot项目\n│   ├── src\n│   │   ├── controller    # 控制器层\n│   │   ├── service       # 服务层\n│   │   ├── mapper        # 数据访问层\n│   │   └── ...\n│   └── ...\n└── ...\n```\n\n## 常见问题\n\n### 如何巡检需要登录的页面？\n\n开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。\n但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。\n\n自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考：\n[Issue #3](https://github.com/TheCoolQATeam/online-inspection-tracker/issues/3)\n\n## 贡献指南\n\n欢迎各位开发者贡献代码、文档和建议！\n\n### 如何贡献\n\n1. Fork本项目至你的GitHub仓库\n2. 在你的仓库中创建并切换到新的开发分支\n3. 进行代码修改、添加文档或提交其他贡献\n4. 提交你的更改并推送至你的GitHub仓库\n5. 发起Pull Request至本项目的主分支\n\n我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。\n\n### 贡献巡检资源\n\n受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。\n\n## 联系方式\n\n如有任何疑问、建议或需求，欢迎通过以下方式与我们联系：\n\n- GitHub仓库提交ISSUE\n- 邮箱：zdx0122@gmail.com\n- 微信号：zdx0122,请备注\"开源巡检\"\n- 微信群交流 \n  - 添加微信zdx0122拉群（请备注：巡检开源，进群）\n\n## Star History\n\n[![Star History Chart](https://api.star-history.com/svg?repos=TheCoolQATeam/online-inspection-tracker&type=Date)](https://star-history.com/#TheCoolQATeam/online-inspection-tracker&Date)\n\n## 许可证\n\n本项目采用Apache许可证。在使用本项目时，请遵守相关许可协议。",
+        "plainText": "cd online-client npm install npm run dev 5. 访问应用： - 后端API：http://127.0.0.1:9091/ - 前端界面：http://127.0.0.1:5173/ ## 使用指南 ### 添加巡检用例 1. 在左侧导航栏点击\"H5用例\" 2. 点击\"新增\"按钮 3. 填写以下信息： - 页面标题：用于标识该巡检用例 - 巡检URL地址：需要检测的网页地址 - 业务线：用于分组管理 - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选） 4. 点击提交 ### 配置告警通知 项目支持三种通知方式： 1. **钉钉机器人**： - 在钉钉群中添加自定义机器人 - 获取Webhook地址中的access_token值 - 在用例配置中填写告警机器人key 2. **企业微信机器人**： - 在企业微信群中添加机器人 - 获取Webhook地址中的key值 - 在用例配置中填写告警机器人key 3. **飞书机器人**： - 在飞书群中添加Webhook机器人 - 获取Webhook地址中的token值 - 在用例配置中填写告警机器人key ### 查看巡检结果 1. **巡检记录**： - 在左侧导航栏点击\"巡检记录\" - 可查看当天所有用例的执行情况 2. **数据看板**： - 在左侧导航栏点击\"数据看板\" - 可查看历史统计数据和趋势图表 ## 巡检规则 系统默认每5分钟执行一次巡检任务，检测内容包括： 1. **页面可用性检测**： - 检查页面是否能正常访问 - 检测是否存在白屏现象 2. **页面像素比对**： - 对比当前页面与基准图片的相似度 - 当相似度低于60%时触发告警 3. **用例执行时长统计**： - 记录每次巡检的响应时间 - 用于性能监控和趋势分析 ## 项目结构 . ├── db # 数据库脚本 ├── docker # Docker配置文件 ├── docs # 文档资料 ├── online-client # 前端Vue项目 │ ├── src │ │ ├── api # API接口封装 │ │ ├── components # 公共组件 │ │ ├── views # 页面视图 │ │ └── ... │ └── ... ├── online-server # 后端Spring Boot项目 │ ├── src │ │ ├── controller # 控制器层 │ │ ├── service # 服务层 │ │ ├── mapper # 数据访问层 │ │ └── ... │ └── ... └── ... ## 常见问题 ### 如何巡检需要登录的页面？ 开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。 但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。 自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考： Issue #3 ## 贡献指南 欢迎各位开发者贡献代码、文档和建议！ ### 如何贡献 1. Fork本项目至你的GitHub仓库 2. 在你的仓库中创建并切换到新的开发分支 3. 进行代码修改、添加文档或提交其他贡献 4. 提交你的更改并推送至你的GitHub仓库 5. 发起Pull Request至本项目的主分支 我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。 ### 贡献巡检资源 受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。 ## 联系方式 如有任何疑问、建议或需求，欢迎通过以下方式与我们联系： - GitHub仓库提交ISSUE - 邮箱：zdx0122@gmail.com - 微信号：zdx0122,请备注\"开源巡检\" - 微信群交流 - 添加微信zdx0122拉群（请备注：巡检开源，进群） ## Star History ## 许可证 本项目采用Apache许可证。在使用本项目时，请遵守相关许可协议。"
+      },
+      {
+        "title": "使用指南",
+        "level": 2,
+        "markdown": "### 添加巡检用例\n\n1. 在左侧导航栏点击\"H5用例\"\n2. 点击\"新增\"按钮\n3. 填写以下信息：\n   - 页面标题：用于标识该巡检用例\n   - 巡检URL地址：需要检测的网页地址\n   - 业务线：用于分组管理\n   - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选）\n4. 点击提交\n\n### 配置告警通知\n\n项目支持三种通知方式：\n\n1. **钉钉机器人**：\n   - 在钉钉群中添加自定义机器人\n   - 获取Webhook地址中的access_token值\n   - 在用例配置中填写告警机器人key\n\n2. **企业微信机器人**：\n   - 在企业微信群中添加机器人\n   - 获取Webhook地址中的key值\n   - 在用例配置中填写告警机器人key\n\n3. **飞书机器人**：\n   - 在飞书群中添加Webhook机器人\n   - 获取Webhook地址中的token值\n   - 在用例配置中填写告警机器人key\n\n### 查看巡检结果\n\n1. **巡检记录**：\n   - 在左侧导航栏点击\"巡检记录\"\n   - 可查看当天所有用例的执行情况\n\n2. **数据看板**：\n   - 在左侧导航栏点击\"数据看板\"\n   - 可查看历史统计数据和趋势图表",
+        "plainText": "### 添加巡检用例 1. 在左侧导航栏点击\"H5用例\" 2. 点击\"新增\"按钮 3. 填写以下信息： - 页面标题：用于标识该巡检用例 - 巡检URL地址：需要检测的网页地址 - 业务线：用于分组管理 - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选） 4. 点击提交 ### 配置告警通知 项目支持三种通知方式： 1. **钉钉机器人**： - 在钉钉群中添加自定义机器人 - 获取Webhook地址中的access_token值 - 在用例配置中填写告警机器人key 2. **企业微信机器人**： - 在企业微信群中添加机器人 - 获取Webhook地址中的key值 - 在用例配置中填写告警机器人key 3. **飞书机器人**： - 在飞书群中添加Webhook机器人 - 获取Webhook地址中的token值 - 在用例配置中填写告警机器人key ### 查看巡检结果 1. **巡检记录**： - 在左侧导航栏点击\"巡检记录\" - 可查看当天所有用例的执行情况 2. **数据看板**： - 在左侧导航栏点击\"数据看板\" - 可查看历史统计数据和趋势图表"
+      },
+      {
+        "title": "添加巡检用例",
+        "level": 3,
+        "markdown": "1. 在左侧导航栏点击\"H5用例\"\n2. 点击\"新增\"按钮\n3. 填写以下信息：\n   - 页面标题：用于标识该巡检用例\n   - 巡检URL地址：需要检测的网页地址\n   - 业务线：用于分组管理\n   - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选）\n4. 点击提交",
+        "plainText": "1. 在左侧导航栏点击\"H5用例\" 2. 点击\"新增\"按钮 3. 填写以下信息： - 页面标题：用于标识该巡检用例 - 巡检URL地址：需要检测的网页地址 - 业务线：用于分组管理 - 告警通知配置：配置钉钉/企业微信/飞书机器人key（可选） 4. 点击提交"
+      },
+      {
+        "title": "配置告警通知",
+        "level": 3,
+        "markdown": "项目支持三种通知方式：\n\n1. **钉钉机器人**：\n   - 在钉钉群中添加自定义机器人\n   - 获取Webhook地址中的access_token值\n   - 在用例配置中填写告警机器人key\n\n2. **企业微信机器人**：\n   - 在企业微信群中添加机器人\n   - 获取Webhook地址中的key值\n   - 在用例配置中填写告警机器人key\n\n3. **飞书机器人**：\n   - 在飞书群中添加Webhook机器人\n   - 获取Webhook地址中的token值\n   - 在用例配置中填写告警机器人key",
+        "plainText": "项目支持三种通知方式： 1. **钉钉机器人**： - 在钉钉群中添加自定义机器人 - 获取Webhook地址中的access_token值 - 在用例配置中填写告警机器人key 2. **企业微信机器人**： - 在企业微信群中添加机器人 - 获取Webhook地址中的key值 - 在用例配置中填写告警机器人key 3. **飞书机器人**： - 在飞书群中添加Webhook机器人 - 获取Webhook地址中的token值 - 在用例配置中填写告警机器人key"
+      },
+      {
+        "title": "查看巡检结果",
+        "level": 3,
+        "markdown": "1. **巡检记录**：\n   - 在左侧导航栏点击\"巡检记录\"\n   - 可查看当天所有用例的执行情况\n\n2. **数据看板**：\n   - 在左侧导航栏点击\"数据看板\"\n   - 可查看历史统计数据和趋势图表",
+        "plainText": "1. **巡检记录**： - 在左侧导航栏点击\"巡检记录\" - 可查看当天所有用例的执行情况 2. **数据看板**： - 在左侧导航栏点击\"数据看板\" - 可查看历史统计数据和趋势图表"
+      },
+      {
+        "title": "巡检规则",
+        "level": 2,
+        "markdown": "系统默认每5分钟执行一次巡检任务，检测内容包括：\n\n1. **页面可用性检测**：\n   - 检查页面是否能正常访问\n   - 检测是否存在白屏现象\n\n2. **页面像素比对**：\n   - 对比当前页面与基准图片的相似度\n   - 当相似度低于60%时触发告警\n\n3. **用例执行时长统计**：\n   - 记录每次巡检的响应时间\n   - 用于性能监控和趋势分析",
+        "plainText": "系统默认每5分钟执行一次巡检任务，检测内容包括： 1. **页面可用性检测**： - 检查页面是否能正常访问 - 检测是否存在白屏现象 2. **页面像素比对**： - 对比当前页面与基准图片的相似度 - 当相似度低于60%时触发告警 3. **用例执行时长统计**： - 记录每次巡检的响应时间 - 用于性能监控和趋势分析"
+      },
+      {
+        "title": "项目结构",
+        "level": 2,
+        "markdown": "```\n.\n├── db                    # 数据库脚本\n├── docker                # Docker配置文件\n├── docs                  # 文档资料\n├── online-client         # 前端Vue项目\n│   ├── src\n│   │   ├── api           # API接口封装\n│   │   ├── components    # 公共组件\n│   │   ├── views         # 页面视图\n│   │   └── ...\n│   └── ...\n├── online-server         # 后端Spring Boot项目\n│   ├── src\n│   │   ├── controller    # 控制器层\n│   │   ├── service       # 服务层\n│   │   ├── mapper        # 数据访问层\n│   │   └── ...\n│   └── ...\n└── ...\n```",
+        "plainText": ". ├── db # 数据库脚本 ├── docker # Docker配置文件 ├── docs # 文档资料 ├── online-client # 前端Vue项目 │ ├── src │ │ ├── api # API接口封装 │ │ ├── components # 公共组件 │ │ ├── views # 页面视图 │ │ └── ... │ └── ... ├── online-server # 后端Spring Boot项目 │ ├── src │ │ ├── controller # 控制器层 │ │ ├── service # 服务层 │ │ ├── mapper # 数据访问层 │ │ └── ... │ └── ... └── ..."
+      },
+      {
+        "title": "常见问题",
+        "level": 2,
+        "markdown": "### 如何巡检需要登录的页面？\n\n开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。\n但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。\n\n自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考：\n[Issue #3](https://github.com/TheCoolQATeam/online-inspection-tracker/issues/3)",
+        "plainText": "### 如何巡检需要登录的页面？ 开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。 但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。 自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考： Issue #3"
+      },
+      {
+        "title": "如何巡检需要登录的页面？",
+        "level": 3,
+        "markdown": "开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。\n但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。\n\n自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考：\n[Issue #3](https://github.com/TheCoolQATeam/online-inspection-tracker/issues/3)",
+        "plainText": "开源前考虑过这个问题，卡点主要是在登录信息泄露的安全风险上，所以开源版本未做这个功能。 但可以在内部团队自行实现，自行实现容易考虑好安全风险，更加可控、合规。 自行实现是很简单的，主要原理是playwright支持浏览器上下文进行隔离测试，详情可参考： Issue #3"
+      },
+      {
+        "title": "贡献指南",
+        "level": 2,
+        "markdown": "欢迎各位开发者贡献代码、文档和建议！\n\n### 如何贡献\n\n1. Fork本项目至你的GitHub仓库\n2. 在你的仓库中创建并切换到新的开发分支\n3. 进行代码修改、添加文档或提交其他贡献\n4. 提交你的更改并推送至你的GitHub仓库\n5. 发起Pull Request至本项目的主分支\n\n我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。\n\n### 贡献巡检资源\n\n受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。",
+        "plainText": "欢迎各位开发者贡献代码、文档和建议！ ### 如何贡献 1. Fork本项目至你的GitHub仓库 2. 在你的仓库中创建并切换到新的开发分支 3. 进行代码修改、添加文档或提交其他贡献 4. 提交你的更改并推送至你的GitHub仓库 5. 发起Pull Request至本项目的主分支 我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。 ### 贡献巡检资源 受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。"
+      },
+      {
+        "title": "如何贡献",
+        "level": 3,
+        "markdown": "1. Fork本项目至你的GitHub仓库\n2. 在你的仓库中创建并切换到新的开发分支\n3. 进行代码修改、添加文档或提交其他贡献\n4. 提交你的更改并推送至你的GitHub仓库\n5. 发起Pull Request至本项目的主分支\n\n我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。",
+        "plainText": "1. Fork本项目至你的GitHub仓库 2. 在你的仓库中创建并切换到新的开发分支 3. 进行代码修改、添加文档或提交其他贡献 4. 提交你的更改并推送至你的GitHub仓库 5. 发起Pull Request至本项目的主分支 我们将对提交的Pull Request进行审查和测试，一旦通过，将合并至主分支并发布新版本。"
+      },
+      {
+        "title": "贡献巡检资源",
+        "level": 3,
+        "markdown": "受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。",
+        "plainText": "受机器资源限制，demo站点仅能使用少量URL供大家体验，欢迎各位开发者提供已部署的项目供大家访问使用，共享巡检资源。"
+      },
+      {
+        "title": "联系方式",
+        "level": 2,
+        "markdown": "如有任何疑问、建议或需求，欢迎通过以下方式与我们联系：\n\n- GitHub仓库提交ISSUE\n- 邮箱：zdx0122@gmail.com\n- 微信号：zdx0122,请备注\"开源巡检\"\n- 微信群交流 \n  - 添加微信zdx0122拉群（请备注：巡检开源，进群）",
+        "plainText": "如有任何疑问、建议或需求，欢迎通过以下方式与我们联系： - GitHub仓库提交ISSUE - 邮箱：zdx0122@gmail.com - 微信号：zdx0122,请备注\"开源巡检\" - 微信群交流 - 添加微信zdx0122拉群（请备注：巡检开源，进群）"
+      },
+      {
+        "title": "Star History",
+        "level": 2,
+        "markdown": "[![Star History Chart](https://api.star-history.com/svg?repos=TheCoolQATeam/online-inspection-tracker&type=Date)](https://star-history.com/#TheCoolQATeam/online-inspection-tracker&Date)",
+        "plainText": ""
+      },
+      {
+        "title": "许可证",
+        "level": 2,
+        "markdown": "本项目采用Apache许可证。在使用本项目时，请遵守相关许可协议。",
+        "plainText": "本项目采用Apache许可证。在使用本项目时，请遵守相关许可协议。"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker",
+        "lineStart": 89,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "cd docker\ndocker-compose -f docker-compose-arm64.yml up",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "git clone https://github.com/TheCoolQATeam/online-inspection-tracker.git\ncd online-inspection-tracker",
+        "lineStart": 109,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# 创建数据库\nmysql -u root -p -e \"CREATE DATABASE online_inspection_tracker;\"\n\n# 执行DDL脚本创建表\nmysql -u root -p online_inspection_tracker < ../db/ddl.sql",
+        "lineStart": 115,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "cd online-server\n# 修改application.yml中的数据库连接配置\nmvn spring-boot:run",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# node版本需要20.0.0以上\ncd online-client\nnpm install\nnpm run dev",
+        "lineStart": 131,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": ".\n├── db                    # 数据库脚本\n├── docker                # Docker配置文件\n├── docs                  # 文档资料\n├── online-client         # 前端Vue项目\n│   ├── src\n│   │   ├── api           # API接口封装\n│   │   ├── components    # 公共组件\n│   │   ├── views         # 页面视图\n│   │   └── ...\n│   └── ...\n├── online-server         # 后端Spring Boot项目\n│   ├── src\n│   │   ├── controller    # 控制器层\n│   │   ├── service       # 服务层\n│   │   ├── mapper        # 数据访问层\n│   │   └── ...\n│   └── ...\n└── ...",
+        "lineStart": 202,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

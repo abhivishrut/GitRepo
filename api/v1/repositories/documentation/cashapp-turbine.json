@@ -1,0 +1,989 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-cashapp-turbine",
+    "slug": "cashapp-turbine",
+    "fullName": "cashapp/turbine",
+    "repositoryUrl": "https://github.com/cashapp/turbine",
+    "defaultBranch": "trunk",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md",
+      "bytes": 13040,
+      "truncated": false,
+      "content": "# Turbine\n\nTurbine is a small testing library for kotlinx.coroutines\n[`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/).\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  assertEquals(\"two\", awaitItem())\n  awaitComplete()\n}\n```\n\n> A turbine is a rotary mechanical device that extracts energy from a fluid flow and converts it into useful work.\n>\n> – [Wikipedia](https://en.wikipedia.org/wiki/Turbine)\n\n## Download\n\n```kotlin\nrepositories {\n  mavenCentral()\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.2.1\")\n}\n```\n\n<details>\n<summary>Snapshots of the development version are available in the Central Portal Snapshots repository.</summary>\n<p>\n\n```kotlin\nrepositories {\n  maven {\n    url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\")\n  }\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\")\n}\n```\n\n</p>\n</details>\n\nWhile Turbine's own API is stable, we are currently forced to depend on an unstable API from\nkotlinx.coroutines test artifact: `UnconfinedTestDispatcher`. Without this usage of Turbine with\n`runTest` would break. It's possible for future coroutine library updates to alter the behavior of\nthis library as a result. We will make every effort to ensure behavioral stability as well until this\nAPI dependency is stabilized (tracking [issue #132](https://github.com/cashapp/turbine/issues/132)).\n\n## Usage\n\nA `Turbine` is a thin wrapper over a `Channel` with an API designed for testing.\n\nYou can call `awaitItem()` to suspend and wait for an item to be sent to the `Turbine`:\n\n```kotlin\nassertEquals(\"one\", turbine.awaitItem())\n```\n\n...`awaitComplete()` to suspend until the `Turbine` completes without an exception:\n\n```kotlin\nturbine.awaitComplete()\n```\n\n...or `awaitError()` to suspend until the `Turbine` completes with a `Throwable`.\n\n```kotlin\nassertEquals(\"broken!\", turbine.awaitError().message)\n```\n\nIf `await*` is called and nothing happens, `Turbine` will timeout and fail instead of hanging.\n\nWhen you are done with a `Turbine`, you can clean up by calling `cancel()` to terminate any backing coroutines.\nFinally, you can assert that all events were consumed by calling `ensureAllEventsConsumed()`.\n\n\n### Single Flow\n\nThe simplest way to create and run a `Turbine` is produce one from a `Flow`.\nTo test a single `Flow`, call the `test` extension:\n\n```kotlin\nsomeFlow.test {\n  // Validation code here!\n}\n```\n\n`test` launches a new coroutine, calls `someFlow.collect`, and feeds the results into a `Turbine`.\nThen it calls the validation block, passing in the read-only `ReceiveTurbine` interface as a receiver:\n\n```kotlin\nflowOf(\"one\").test {\n  assertEquals(\"one\", awaitItem())\n  awaitComplete()\n}\n```\n\nWhen the validation block is complete, `test` cancels the coroutine and calls `ensureAllEventsConsumed()`.\n\n### Multiple Flows\n\nTo test multiple flows, assign each `Turbine` to a separate `val` by calling `testIn` instead:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope)\n    val turbine2 = flowOf(2).testIn(backgroundScope)\n    assertEquals(1, turbine1.awaitItem())\n    assertEquals(2, turbine2.awaitItem())\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n\nLike `test`, `testIn` produces a `ReceiveTurbine`.\n`ensureAllEventsConsumed()` will be invoked when the calling coroutine completes.\n\n`testIn` cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates.\nUse `runTest`'s `backgroundScope`, and it will take care of this automatically.\nOtherwise, make sure to call one of the following methods before the end of your scope:\n\n* `cancel()`\n* `awaitComplete()`\n* `awaitError()`\n\nOtherwise, your test will hang.\n\n### Consuming All Events\n\nFailing to consume all events before the end of a flow-based `Turbine`'s validation block will fail your test:\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nThe same goes for `testIn`, but at the end of the calling coroutine:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope)\n    assertEquals(\"one\", turbine.awaitItem())\n  }\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nReceived events can be explicitly ignored, however.\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  cancelAndIgnoreRemainingEvents()\n}\n```\n\nAdditionally, we can receive the most recent emitted item and ignore the previous ones.\n\n```kotlin\nflowOf(\"one\", \"two\", \"three\")\n  .map {\n    delay(100)\n    it\n  }\n  .test {\n    // 0 - 100ms -> no emission yet\n    // 100ms - 200ms -> \"one\" is emitted\n    // 200ms - 300ms -> \"two\" is emitted\n    // 300ms - 400ms -> \"three\" is emitted\n    delay(250)\n    assertEquals(\"two\", expectMostRecentItem())\n    cancelAndIgnoreRemainingEvents()\n  }\n```\n\n\n### Flow Termination\n\nFlow termination events (exceptions and completion) are exposed as events which must be consumed for validation.\nSo, for example, throwing a `RuntimeException` inside of your `flow` will not throw an exception in your test.\nIt will instead produce a Turbine error event:\n\n```kotlin\nflow { throw RuntimeException(\"broken!\") }.test {\n  assertEquals(\"broken!\", awaitError().message)\n}\n```\n\nFailure to consume an error will result in the same unconsumed event exception as above, but\nwith the exception added as the cause so that the full stacktrace is available.\n\n```kotlin\nflow<Nothing> { throw RuntimeException(\"broken!\") }.test { }\n```\n```\napp.cash.turbine.TurbineAssertionError: Unconsumed events found:\n - Error(RuntimeException)\n\tat app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215)\n  ... 80 more\nCaused by: java.lang.RuntimeException: broken!\n\tat example.MainKt$main$1.invokeSuspend(FlowTest.kt:652)\n\t... 105 more\n```\n\n### Standalone Turbines\n\nIn addition to `ReceiveTurbine`s created from flows, standalone `Turbine`s can be used to communicate with test code outside of a flow.\nUse them everywhere, and you might never need `runCurrent()` again.\nHere's an example of how to use `Turbine()` in a fake:\n\n```kotlin\nclass FakeNavigator : Navigator {\n  val goTos = Turbine<Screen>()\n\n  override fun goTo(screen: Screen) {\n    goTos.add(screen)\n  }\n}\n```\n```kotlin\nrunTest {\n  val navigator = FakeNavigator()\n  val events: Flow<UiEvent> =\n    MutableSharedFlow<UiEvent>(extraBufferCapacity = 50)\n  val models: Flow<UiModel> =\n    makePresenter(navigator).present(events)\n  models.test {\n    assertEquals(UiModel(title = \"Hi there\"), awaitItem())\n    events.emit(UiEvent.Close)\n    assertEquals(Screens.Back, navigator.goTos.awaitItem())\n  }\n}\n```\n\n### Standalone Turbine Compat APIs\n\nTo support codebases with a mix of coroutines and non-coroutines code, standalone `Turbine` includes non-suspending compat APIs.\nAll the `await` methods have equivalent `take` methods that are non-suspending:\n\n```kotlin\nval navigator = FakeNavigator()\nval events: PublishRelay<UiEvent> = PublishRelay.create()\n\nval models: Observable<UiModel> =\n  makePresenter(navigator).present(events)\nval testObserver = models.test()\ntestObserver.assertValue(UiModel(title = \"Hi there\"))\nevents.accept(UiEvent.Close)\nassertEquals(Screens.Back, navigator.goTos.takeItem())\n```\n\nUse `takeItem()` and friends, and `Turbine` behaves like simple queue; use `awaitItem()` and friends, and it's a `Turbine`.\n\nThese methods should only be used from a non-suspending context.\nOn JVM platforms, they will throw when used from a suspending context.\n\n### Asynchronicity and Turbine\n\nFlows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code.\n\nHandling this asynchronicity works the same way with Turbine as it does in production coroutines code:\ninstead of using tools like `runCurrent()` to \"push\" an asynchronous flow along, `Turbine`'s `awaitItem()`, `awaitComplete()`, and `awaitError()` \"pull\" them along by parking until a new event is ready.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    Thread.sleep(100)\n    send(\"item\")\n  }\n}.test {\n  assertEquals(\"item\", awaitItem())\n  awaitComplete()\n}\n```\n\nYour validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible:\n`test` will end when your validation block is done executing, implicitly cancelling the flow under test.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\nFlows can also be explicitly canceled at any point.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  Thread.sleep(700)\n  cancel()\n\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\n### Names\n\nTurbines can be named to improve error feedback.\nPass in a `name` to `test`, `testIn`, or `Turbine()`, and it will be included in any errors that are thrown:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\")\n    val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\")\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n```\nExpected complete for turbine 1 but found Item(1)\napp.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1)\n\tat app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258)\n\tat app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226)\n\tat app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt)\n\tat app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\t...\n```\n\n### Order of Execution & Shared Flows\n\nShared flows are sensitive to order of execution.\nCalling `emit` before calling `collect` will drop the emitted value:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.emit(1)\nmutableSharedFlow.test {\n  assertEquals(awaitItem(), 1)\n}\n```\n```\nNo value produced in 1s\njava.lang.AssertionError: No value produced in 1s\n\tat app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90)\n\tat app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt)\n\t(Coroutine boundary)\n\tat kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212)\n```\n\nTurbine's `test` and `testIn` methods guarantee that the flow under test will run up to the first suspension point before proceeding.\nSo calling `test` on a shared flow _before_ emitting will not drop:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.test {\n  mutableSharedFlow.emit(1)\n  assertEquals(awaitItem(), 1)\n}\n```\n\nIf your code collects on shared flows, ensure that it does so promptly to have a lovely experience.\n\nThe shared flow types Kotlin currently provides are:\n* `MutableStateFlow`\n* `StateFlow`\n* `MutableSharedFlow`\n* `SharedFlow`\n\n### Timeouts\n\nTurbine applies a timeout whenever it waits for an event.\nThis is a wall clock time timeout that ignores `runTest`'s virtual clock time.\n\nThe default timeout length is three seconds. This can be overridden by passing a timeout duration to `test`:\n\n```kotlin\nflowOf(\"one\", \"two\").test(timeout = 10.milliseconds) {\n  ...\n}\n```\n\nThis timeout will be used for all Turbine-related calls inside the validation block.\n\nYou can also override the timeout for Turbines created with `testIn` and `Turbine()`:\n\n```kotlin\nval standalone = Turbine<String>(timeout = 10.milliseconds)\nval flow = flowOf(\"one\").testIn(\n  scope = backgroundScope,\n  timeout = 10.milliseconds,\n)\n```\n\nThese timeout overrides only apply to the `Turbine` on which they were applied.\n\nFinally, you can also change the timeout for a whole block of code using `withTurbineTimeout`:\n\n```kotlin\nwithTurbineTimeout(10.milliseconds) {\n  ...\n}\n```\n\n### Channel Extensions\n\nMost of Turbine's APIs are implemented as extensions on `Channel`.\nThe more limited API surface of `Turbine` is usually preferable, but these extensions are also available as public APIs if you need them.\n\n# License\n\n    Copyright 2018 Square, Inc.\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md",
+        "content": "# Change Log\n\n## [Unreleased]\n[Unreleased]: https://github.com/cashapp/turbine/compare/1.2.0...HEAD\n\n### Added\n- Nothing yet!\n\n### Changed\n- Removed `macosX64`, `tvosX64`, `watchosArm32`, and `watchosX64` targets which are no longer supported by Kotlin/Native.\n\n### Fixed\n- Nothing yet!\n\n\n## [1.2.1] - 2025-06-11\n[1.2.1]: https://github.com/cashapp/turbine/releases/tag/1.2.1\n\n### Changed\n- In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.\n\n### Fixed\n- Calling `testIn` with a `CoroutineScope` that does not contain a `Job` no longer throws `IllegalStateException`.\n\n\n## [1.2.0] - 2024-10-16\n[1.2.0]: https://github.com/cashapp/turbine/releases/tag/1.2.0\n\n### Added\n- Add `wasmWasi` target.\n\n\n## [1.1.0] - 2024-03-06\n[1.1.0]: https://github.com/cashapp/turbine/releases/tag/1.1.0\n\n### Changed\n- Add `wasmJs` target, remove `iosArm32` and `watchosX86` targets.\n- Throw unconsumed events if scope is externally canceled.\n\n\n## [1.0.0] - 2023-05-21\n### Added\n- Add `turbineScope` DSL function which is now required for using `testIn`. This ensures that exceptions which occur within the test are no longer potentially lost.\n\n### Changed\n- Failed `Turbine`s which occur while testing a `Flow` (using `test { }`) will now have their failures eagerly reported.\n- Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.\n\n\n## [0.13.0] - 2023-05-11\n### Added\n- New Kotlin/Native targets:\n  - `androidNativeArm32`\n  - `androidNativeArm64`\n  - `androidNativeX86`\n  - `androidNativeX64`\n  - `linuxArm64`\n  - `watchosDeviceArm64`\n\n### Changed\n- Build with Kotlin 1.8.21\n\nNote: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).\n\n\n## [0.12.3]\n### Fixed\n- Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.\n\n\n## [0.12.2]\n### Changed\n- The default wall-clock timeout used to wait for an event has been increased from 1s to 3s.\n\n### Fixed\n- The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information.\n- Ensure `expectNoEvents()` fails if a completion or exception event occurred.\n- Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via `awaitError()`).\n\n\n## [0.12.1]\n### Changed\n- Build with Kotlin 1.7.20\n\n### Fixed\n- `takeItem()` no longer throws an exception when returning a `null` value.\n- `await`-prefixed methods no longer interfere with virtual time control from a `TestScheduler` (such as inside `runTest`).\n\n\n## [0.12.0]\n### Added\n- Support specifying a human-readable name for differentiating the failures of multiple Turbines\n\n### Fixed\n- Properly catch all `Throwable` subtypes from failures in flows and channels as events.\n\n\n## [0.11.0]\n### Added\n- Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a `timeout` argument or by using the `withTurbineTimeout` wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher.\n\n### Changed\n- When `runTest` (or any `TestCoroutineScheduler`) is in use, switch to the `UnconfinedTestScheduler` internally to ensure virtual time remains working.\n\n\n## [0.10.0]\n### Changed\n- Remove `ReceiveTurbine.ignoreRemainingEvents` from public API.\n\n### Fixed\n- Restore usage of `Unconfined` dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.\n\n\n## [0.9.0]\n- `FlowTurbine` is now called `ReceiveTurbine`. This is the consume-only type with which you assert on events it has seen (historically only from a `Flow`).\n- New public `Turbine` type implements `ReceiveTurbine` but also allows you write events from a data source. Use this to implement fakes or collect events from non-`Flow` streams.\n- Extension functions on `ReceiveChannel` provide `ReceiveTurbine`-like assertion capabilities.\n- Support for legacy JS has been removed. Only JS IR is now supported.\n- Removed some APIs deprecated in 0.8.x.\n\n\n## [0.8.0]\n### Added\n- New `testIn` API allows testing multiple flows without nesting lambdas.\n- New `skip(Int)` API can replace one or more calls to `awaitItem()` where the result is not needed.\n\n### Changed\n- Removed timeout parameter. The new `runTest` API from kotlinx.coroutines enforces a timeout automatically.\n- Documented that flows are implicitly canceled at the end of the `test` lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented.\n- Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.\n\n\n## [0.7.0]\n### Changed\n- Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library\n  without worrying about incompatibilities with Kotlin version or coroutine library version.\n- Removed APIs deprecated in 0.6.x.\n\n## [0.6.1]\n### Added\n- Support Apple silicon targets for native users.\n\n## [0.6.0]\n### Added\n- `expectMostRecentItem()` function consumes all received items and returns the most recent item.\n\n### Changed\n- Functions which may suspend to wait for an event are now prefixed with 'await'.\n\n## [0.5.2]\n### Fixed\n- Support running on a background thread with Kotlin/Native.\n\n## [0.5.1]\n### Added\n- Support watchOS 64-bit.\n\n## [0.5.0]\n### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0.\n\n## [0.5.0-rc1]\n### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0-RC.\n\n## [0.4.1]\n### Changed\n- Upgrade to kotlinx.coroutines 1.4.3.\n- Removed requirement to opt-in to `@ExperimentalCoroutinesApi`.\n\n## [0.4.0]\n### Changed\n- Upgrade to Kotlin 1.4.30.\n\n## [0.3.0]\n### Added\n- `cancelAndConsumeRemainingEvents()` cancels the `Flow` and returns any unconsumed events which were already received.\n- `expectEvent()` waits for an event (item, complete, or error) and returns it as a sealed type `Event`.\n\n## [0.2.1]\n### Added\n- Support Javascript IR backend.\n\n## [0.2.0] - 2020-08-17\n### Changed\n- Upgrade to Kotlin 1.4.\n\n## [0.1.1] - 2020-08-03\n### Fixed\n- Use the [`Unconfined`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-unconfined.html) dispatcher for the internal flow collection coroutine which should eliminate the need to use `yield()` in tests.\n\n## [0.1.0] - 2020-08-03\n\nInitial release\n\n\n[1.0.0]: https://github.com/cashapp/turbine/releases/tag/1.0.0\n[0.13.0]: https://github.com/cashapp/turbine/releases/tag/0.13.0\n[0.12.3]: https://github.com/cashapp/turbine/releases/tag/0.12.3\n[0.12.2]: https://github.com/cashapp/turbine/releases/tag/0.12.2\n[0.12.1]: https://github.com/cashapp/turbine/releases/tag/0.12.1\n[0.12.0]: https://github.com/cashapp/turbine/releases/tag/0.12.0\n[0.11.0]: https://github.com/cashapp/turbine/releases/tag/0.11.0\n[0.10.0]: https://github.com/cashapp/turbine/releases/tag/0.10.0\n[0.9.0]: https://github.com/cashapp/turbine/releases/tag/0.9.0\n[0.8.0]: https://github.com/cashapp/turbine/releases/tag/0.8.0\n[0.7.0]: https://github.com/cashapp/turbine/releases/tag/0.7.0\n[0.6.1]: https://github.com/cashapp/turbine/releases/tag/0.6.1\n[0.6.0]: https://github.com/cashapp/turbine/releases/tag/0.6.0\n[0.5.2]: https://github.com/cashapp/turbine/releases/tag/0.5.2\n[0.5.1]: https://github.com/cashapp/turbine/releases/tag/0.5.1\n[0.5.0]: https://github.com/cashapp/turbine/releases/tag/0.5.0\n[0.5.0-rc1]: https://github.com/cashapp/turbine/releases/tag/0.5.0-rc1\n[0.4.1]: https://github.com/cashapp/turbine/releases/tag/0.4.1\n[0.4.0]: https://github.com/cashapp/turbine/releases/tag/0.4.0\n[0.3.0]: https://github.com/cashapp/turbine/releases/tag/0.3.0\n[0.2.1]: https://github.com/cashapp/turbine/releases/tag/0.2.1\n[0.2.0]: https://github.com/cashapp/turbine/releases/tag/0.2.0\n[0.1.1]: https://github.com/cashapp/turbine/releases/tag/0.1.1\n[0.1.0]: https://github.com/cashapp/turbine/releases/tag/0.1.0\n",
+        "bytes": 8511,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/cashapp/turbine/trunk/LICENSE.txt",
+        "content": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"{}\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright {yyyy} {name of copyright owner}\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\n",
+        "bytes": 11358,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Turbine",
+        "level": 1,
+        "markdown": "Turbine is a small testing library for kotlinx.coroutines\n[`Flow`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/).\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  assertEquals(\"two\", awaitItem())\n  awaitComplete()\n}\n```\n\n> A turbine is a rotary mechanical device that extracts energy from a fluid flow and converts it into useful work.\n>\n> – [Wikipedia](https://en.wikipedia.org/wiki/Turbine)\n\n## Download\n\n```kotlin\nrepositories {\n  mavenCentral()\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.2.1\")\n}\n```\n\n<details>\n<summary>Snapshots of the development version are available in the Central Portal Snapshots repository.</summary>\n<p>\n\n```kotlin\nrepositories {\n  maven {\n    url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\")\n  }\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\")\n}\n```\n\n</p>\n</details>\n\nWhile Turbine's own API is stable, we are currently forced to depend on an unstable API from\nkotlinx.coroutines test artifact: `UnconfinedTestDispatcher`. Without this usage of Turbine with\n`runTest` would break. It's possible for future coroutine library updates to alter the behavior of\nthis library as a result. We will make every effort to ensure behavioral stability as well until this\nAPI dependency is stabilized (tracking [issue #132](https://github.com/cashapp/turbine/issues/132)).\n\n## Usage\n\nA `Turbine` is a thin wrapper over a `Channel` with an API designed for testing.\n\nYou can call `awaitItem()` to suspend and wait for an item to be sent to the `Turbine`:\n\n```kotlin\nassertEquals(\"one\", turbine.awaitItem())\n```\n\n...`awaitComplete()` to suspend until the `Turbine` completes without an exception:\n\n```kotlin\nturbine.awaitComplete()\n```\n\n...or `awaitError()` to suspend until the `Turbine` completes with a `Throwable`.\n\n```kotlin\nassertEquals(\"broken!\", turbine.awaitError().message)\n```\n\nIf `await*` is called and nothing happens, `Turbine` will timeout and fail instead of hanging.\n\nWhen you are done with a `Turbine`, you can clean up by calling `cancel()` to terminate any backing coroutines.\nFinally, you can assert that all events were consumed by calling `ensureAllEventsConsumed()`.\n\n\n### Single Flow\n\nThe simplest way to create and run a `Turbine` is produce one from a `Flow`.\nTo test a single `Flow`, call the `test` extension:\n\n```kotlin\nsomeFlow.test {\n  // Validation code here!\n}\n```\n\n`test` launches a new coroutine, calls `someFlow.collect`, and feeds the results into a `Turbine`.\nThen it calls the validation block, passing in the read-only `ReceiveTurbine` interface as a receiver:\n\n```kotlin\nflowOf(\"one\").test {\n  assertEquals(\"one\", awaitItem())\n  awaitComplete()\n}\n```\n\nWhen the validation block is complete, `test` cancels the coroutine and calls `ensureAllEventsConsumed()`.\n\n### Multiple Flows\n\nTo test multiple flows, assign each `Turbine` to a separate `val` by calling `testIn` instead:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope)\n    val turbine2 = flowOf(2).testIn(backgroundScope)\n    assertEquals(1, turbine1.awaitItem())\n    assertEquals(2, turbine2.awaitItem())\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n\nLike `test`, `testIn` produces a `ReceiveTurbine`.\n`ensureAllEventsConsumed()` will be invoked when the calling coroutine completes.\n\n`testIn` cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates.\nUse `runTest`'s `backgroundScope`, and it will take care of this automatically.\nOtherwise, make sure to call one of the following methods before the end of your scope:\n\n* `cancel()`\n* `awaitComplete()`\n* `awaitError()`\n\nOtherwise, your test will hang.\n\n### Consuming All Events\n\nFailing to consume all events before the end of a flow-based `Turbine`'s validation block will fail your test:\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nThe same goes for `testIn`, but at the end of the calling coroutine:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope)\n    assertEquals(\"one\", turbine.awaitItem())\n  }\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nReceived events can be explicitly ignored, however.\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  cancelAndIgnoreRemainingEvents()\n}\n```\n\nAdditionally, we can receive the most recent emitted item and ignore the previous ones.\n\n```kotlin\nflowOf(\"one\", \"two\", \"three\")\n  .map {\n    delay(100)\n    it\n  }\n  .test {\n    // 0 - 100ms -> no emission yet\n    // 100ms - 200ms -> \"one\" is emitted\n    // 200ms - 300ms -> \"two\" is emitted\n    // 300ms - 400ms -> \"three\" is emitted\n    delay(250)\n    assertEquals(\"two\", expectMostRecentItem())\n    cancelAndIgnoreRemainingEvents()\n  }\n```\n\n\n### Flow Termination\n\nFlow termination events (exceptions and completion) are exposed as events which must be consumed for validation.\nSo, for example, throwing a `RuntimeException` inside of your `flow` will not throw an exception in your test.\nIt will instead produce a Turbine error event:\n\n```kotlin\nflow { throw RuntimeException(\"broken!\") }.test {\n  assertEquals(\"broken!\", awaitError().message)\n}\n```\n\nFailure to consume an error will result in the same unconsumed event exception as above, but\nwith the exception added as the cause so that the full stacktrace is available.\n\n```kotlin\nflow<Nothing> { throw RuntimeException(\"broken!\") }.test { }\n```\n```\napp.cash.turbine.TurbineAssertionError: Unconsumed events found:\n - Error(RuntimeException)\n\tat app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215)\n  ... 80 more\nCaused by: java.lang.RuntimeException: broken!\n\tat example.MainKt$main$1.invokeSuspend(FlowTest.kt:652)\n\t... 105 more\n```\n\n### Standalone Turbines\n\nIn addition to `ReceiveTurbine`s created from flows, standalone `Turbine`s can be used to communicate with test code outside of a flow.\nUse them everywhere, and you might never need `runCurrent()` again.\nHere's an example of how to use `Turbine()` in a fake:\n\n```kotlin\nclass FakeNavigator : Navigator {\n  val goTos = Turbine<Screen>()\n\n  override fun goTo(screen: Screen) {\n    goTos.add(screen)\n  }\n}\n```\n```kotlin\nrunTest {\n  val navigator = FakeNavigator()\n  val events: Flow<UiEvent> =\n    MutableSharedFlow<UiEvent>(extraBufferCapacity = 50)\n  val models: Flow<UiModel> =\n    makePresenter(navigator).present(events)\n  models.test {\n    assertEquals(UiModel(title = \"Hi there\"), awaitItem())\n    events.emit(UiEvent.Close)\n    assertEquals(Screens.Back, navigator.goTos.awaitItem())\n  }\n}\n```\n\n### Standalone Turbine Compat APIs\n\nTo support codebases with a mix of coroutines and non-coroutines code, standalone `Turbine` includes non-suspending compat APIs.\nAll the `await` methods have equivalent `take` methods that are non-suspending:\n\n```kotlin\nval navigator = FakeNavigator()\nval events: PublishRelay<UiEvent> = PublishRelay.create()\n\nval models: Observable<UiModel> =\n  makePresenter(navigator).present(events)\nval testObserver = models.test()\ntestObserver.assertValue(UiModel(title = \"Hi there\"))\nevents.accept(UiEvent.Close)\nassertEquals(Screens.Back, navigator.goTos.takeItem())\n```\n\nUse `takeItem()` and friends, and `Turbine` behaves like simple queue; use `awaitItem()` and friends, and it's a `Turbine`.\n\nThese methods should only be used from a non-suspending context.\nOn JVM platforms, they will throw when used from a suspending context.\n\n### Asynchronicity and Turbine\n\nFlows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code.\n\nHandling this asynchronicity works the same way with Turbine as it does in production coroutines code:\ninstead of using tools like `runCurrent()` to \"push\" an asynchronous flow along, `Turbine`'s `awaitItem()`, `awaitComplete()`, and `awaitError()` \"pull\" them along by parking until a new event is ready.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    Thread.sleep(100)\n    send(\"item\")\n  }\n}.test {\n  assertEquals(\"item\", awaitItem())\n  awaitComplete()\n}\n```\n\nYour validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible:\n`test` will end when your validation block is done executing, implicitly cancelling the flow under test.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\nFlows can also be explicitly canceled at any point.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  Thread.sleep(700)\n  cancel()\n\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\n### Names\n\nTurbines can be named to improve error feedback.\nPass in a `name` to `test`, `testIn`, or `Turbine()`, and it will be included in any errors that are thrown:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\")\n    val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\")\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n```\nExpected complete for turbine 1 but found Item(1)\napp.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1)\n\tat app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258)\n\tat app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226)\n\tat app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt)\n\tat app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\t...\n```\n\n### Order of Execution & Shared Flows\n\nShared flows are sensitive to order of execution.\nCalling `emit` before calling `collect` will drop the emitted value:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.emit(1)\nmutableSharedFlow.test {\n  assertEquals(awaitItem(), 1)\n}\n```\n```\nNo value produced in 1s\njava.lang.AssertionError: No value produced in 1s\n\tat app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90)\n\tat app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt)\n\t(Coroutine boundary)\n\tat kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212)\n```\n\nTurbine's `test` and `testIn` methods guarantee that the flow under test will run up to the first suspension point before proceeding.\nSo calling `test` on a shared flow _before_ emitting will not drop:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.test {\n  mutableSharedFlow.emit(1)\n  assertEquals(awaitItem(), 1)\n}\n```\n\nIf your code collects on shared flows, ensure that it does so promptly to have a lovely experience.\n\nThe shared flow types Kotlin currently provides are:\n* `MutableStateFlow`\n* `StateFlow`\n* `MutableSharedFlow`\n* `SharedFlow`\n\n### Timeouts\n\nTurbine applies a timeout whenever it waits for an event.\nThis is a wall clock time timeout that ignores `runTest`'s virtual clock time.\n\nThe default timeout length is three seconds. This can be overridden by passing a timeout duration to `test`:\n\n```kotlin\nflowOf(\"one\", \"two\").test(timeout = 10.milliseconds) {\n  ...\n}\n```\n\nThis timeout will be used for all Turbine-related calls inside the validation block.\n\nYou can also override the timeout for Turbines created with `testIn` and `Turbine()`:\n\n```kotlin\nval standalone = Turbine<String>(timeout = 10.milliseconds)\nval flow = flowOf(\"one\").testIn(\n  scope = backgroundScope,\n  timeout = 10.milliseconds,\n)\n```\n\nThese timeout overrides only apply to the `Turbine` on which they were applied.\n\nFinally, you can also change the timeout for a whole block of code using `withTurbineTimeout`:\n\n```kotlin\nwithTurbineTimeout(10.milliseconds) {\n  ...\n}\n```\n\n### Channel Extensions\n\nMost of Turbine's APIs are implemented as extensions on `Channel`.\nThe more limited API surface of `Turbine` is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "plainText": "Turbine is a small testing library for kotlinx.coroutines Flow. kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) assertEquals(\"two\", awaitItem()) awaitComplete() } > A turbine is a rotary mechanical device that extracts energy from a fluid flow and converts it into useful work. > > – Wikipedia ## Download kotlin repositories { mavenCentral() } dependencies { testImplementation(\"app.cash.turbine:turbine:1.2.1\") } Snapshots of the development version are available in the Central Portal Snapshots repository. kotlin repositories { maven { url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\") } } dependencies { testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\") } While Turbine's own API is stable, we are currently forced to depend on an unstable API from kotlinx.coroutines test artifact: UnconfinedTestDispatcher. Without this usage of Turbine with runTest would break. It's possible for future coroutine library updates to alter the behavior of this library as a result. We will make every effort to ensure behavioral stability as well until this API dependency is stabilized (tracking issue #132). ## Usage A Turbine is a thin wrapper over a Channel with an API designed for testing. You can call awaitItem() to suspend and wait for an item to be sent to the Turbine: kotlin assertEquals(\"one\", turbine.awaitItem()) ...awaitComplete() to suspend until the Turbine completes without an exception: kotlin turbine.awaitComplete() ...or awaitError() to suspend until the Turbine completes with a Throwable. kotlin assertEquals(\"broken!\", turbine.awaitError().message) If await* is called and nothing happens, Turbine will timeout and fail instead of hanging. When you are done with a Turbine, you can clean up by calling cancel() to terminate any backing coroutines. Finally, you can assert that all events were consumed by calling ensureAllEventsConsumed(). ### Single Flow The simplest way to create and run a Turbine is produce one from a Flow. To test a single Flow, call the test extension: kotlin someFlow.test { // Validation code here! } test launches a new coroutine, calls someFlow.collect, and feeds the results into a Turbine. Then it calls the validation block, passing in the read-only ReceiveTurbine interface as a receiver: kotlin flowOf(\"one\").test { assertEquals(\"one\", awaitItem()) awaitComplete() } When the validation block is complete, test cancels the coroutine and calls ensureAllEventsConsumed(). ### Multiple Flows To test multiple flows, assign each Turbine to a separate val by calling testIn instead: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope) val turbine2 = flowOf(2).testIn(backgroundScope) assertEquals(1, turbine1.awaitItem()) assertEquals(2, turbine2.awaitItem()) turbine1.awaitComplete() turbine2.awaitComplete() } } Like test, testIn produces a ReceiveTurbine. ensureAllEventsConsumed() will be invoked when the calling coroutine completes. testIn cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates. Use runTest's backgroundScope, and it will take care of this automatically. Otherwise, make sure to call one of the following methods before the end of your scope: * cancel() * awaitComplete() * awaitError() Otherwise, your test will hang. ### Consuming All Events Failing to consume all events before the end of a flow-based Turbine's validation block will fail your test: kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete The same goes for testIn, but at the end of the calling coroutine: kotlin runTest { turbineScope { val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope) assertEquals(\"one\", turbine.awaitItem()) } } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete Received events can be explicitly ignored, however. kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) cancelAndIgnoreRemainingEvents() } Additionally, we can receive the most recent emitted item and ignore the previous ones. kotlin flowOf(\"one\", \"two\", \"three\") .map { delay(100) it } .test { // 0 - 100ms -> no emission yet // 100ms - 200ms -> \"one\" is emitted // 200ms - 300ms -> \"two\" is emitted // 300ms - 400ms -> \"three\" is emitted delay(250) assertEquals(\"two\", expectMostRecentItem()) cancelAndIgnoreRemainingEvents() } ### Flow Termination Flow termination events (exceptions and completion) are exposed as events which must be consumed for validation. So, for example, throwing a RuntimeException inside of your flow will not throw an exception in your test. It will instead produce a Turbine error event: kotlin flow { throw RuntimeException(\"broken!\") }.test { assertEquals(\"broken!\", awaitError().message) } Failure to consume an error will result in the same unconsumed event exception as above, but with the exception added as the cause so that the full stacktrace is available. kotlin flow { throw RuntimeException(\"broken!\") }.test { } app.cash.turbine.TurbineAssertionError: Unconsumed events found: - Error(RuntimeException) at app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215) ... 80 more Caused by: java.lang.RuntimeException: broken! at example.MainKt$main$1.invokeSuspend(FlowTest.kt:652) ... 105 more ### Standalone Turbines In addition to ReceiveTurbines created from flows, standalone Turbines can be used to communicate with test code outside of a flow. Use them everywhere, and you might never need runCurrent() again. Here's an example of how to use Turbine() in a fake: kotlin class FakeNavigator : Navigator { val goTos = Turbine () override fun goTo(screen: Screen) { goTos.add(screen) } } kotlin runTest { val navigator = FakeNavigator() val events: Flow = MutableSharedFlow (extraBufferCapacity = 50) val models: Flow = makePresenter(navigator).present(events) models.test { assertEquals(UiModel(title = \"Hi there\"), awaitItem()) events.emit(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.awaitItem()) } } ### Standalone Turbine Compat APIs To support codebases with a mix of coroutines and non-coroutines code, standalone Turbine includes non-suspending compat APIs. All the await methods have equivalent take methods that are non-suspending: kotlin val navigator = FakeNavigator() val events: PublishRelay = PublishRelay.create() val models: Observable = makePresenter(navigator).present(events) val testObserver = models.test() testObserver.assertValue(UiModel(title = \"Hi there\")) events.accept(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.takeItem()) Use takeItem() and friends, and Turbine behaves like simple queue; use awaitItem() and friends, and it's a Turbine. These methods should only be used from a non-suspending context. On JVM platforms, they will throw when used from a suspending context. ### Asynchronicity and Turbine Flows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code. Handling this asynchronicity works the same way with Turbine as it does in production coroutines code: instead of using tools like runCurrent() to \"push\" an asynchronous flow along, Turbine's awaitItem(), awaitComplete(), and awaitError() \"pull\" them along by parking until a new event is ready. kotlin channelFlow { withContext(IO) { Thread.sleep(100) send(\"item\") } }.test { assertEquals(\"item\", awaitItem()) awaitComplete() } Your validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible: test will end when your validation block is done executing, implicitly cancelling the flow under test. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) } Flows can also be explicitly canceled at any point. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { Thread.sleep(700) cancel() assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) } ### Names Turbines can be named to improve error feedback. Pass in a name to test, testIn, or Turbine(), and it will be included in any errors that are thrown: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\") val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\") turbine1.awaitComplete() turbine2.awaitComplete() } } Expected complete for turbine 1 but found Item(1) app.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1) at app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258) at app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226) at app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt) at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33) ... ### Order of Execution & Shared Flows Shared flows are sensitive to order of execution. Calling emit before calling collect will drop the emitted value: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.emit(1) mutableSharedFlow.test { assertEquals(awaitItem(), 1) } No value produced in 1s java.lang.AssertionError: No value produced in 1s at app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90) at app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt) (Coroutine boundary) at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212) Turbine's test and testIn methods guarantee that the flow under test will run up to the first suspension point before proceeding. So calling test on a shared flow _before_ emitting will not drop: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.test { mutableSharedFlow.emit(1) assertEquals(awaitItem(), 1) } If your code collects on shared flows, ensure that it does so promptly to have a lovely experience. The shared flow types Kotlin currently provides are: * MutableStateFlow * StateFlow * MutableSharedFlow * SharedFlow ### Timeouts Turbine applies a timeout whenever it waits for an event. This is a wall clock time timeout that ignores runTest's virtual clock time. The default timeout length is three seconds. This can be overridden by passing a timeout duration to test: kotlin flowOf(\"one\", \"two\").test(timeout = 10.milliseconds) { ... } This timeout will be used for all Turbine-related calls inside the validation block. You can also override the timeout for Turbines created with testIn and Turbine(): kotlin val standalone = Turbine (timeout = 10.milliseconds) val flow = flowOf(\"one\").testIn( scope = backgroundScope, timeout = 10.milliseconds, ) These timeout overrides only apply to the Turbine on which they were applied. Finally, you can also change the timeout for a whole block of code using withTurbineTimeout: kotlin withTurbineTimeout(10.milliseconds) { ... } ### Channel Extensions Most of Turbine's APIs are implemented as extensions on Channel. The more limited API surface of Turbine is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "```kotlin\nrepositories {\n  mavenCentral()\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.2.1\")\n}\n```\n\n<details>\n<summary>Snapshots of the development version are available in the Central Portal Snapshots repository.</summary>\n<p>\n\n```kotlin\nrepositories {\n  maven {\n    url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\")\n  }\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\")\n}\n```\n\n</p>\n</details>\n\nWhile Turbine's own API is stable, we are currently forced to depend on an unstable API from\nkotlinx.coroutines test artifact: `UnconfinedTestDispatcher`. Without this usage of Turbine with\n`runTest` would break. It's possible for future coroutine library updates to alter the behavior of\nthis library as a result. We will make every effort to ensure behavioral stability as well until this\nAPI dependency is stabilized (tracking [issue #132](https://github.com/cashapp/turbine/issues/132)).",
+        "plainText": "kotlin repositories { mavenCentral() } dependencies { testImplementation(\"app.cash.turbine:turbine:1.2.1\") } Snapshots of the development version are available in the Central Portal Snapshots repository. kotlin repositories { maven { url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\") } } dependencies { testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\") } While Turbine's own API is stable, we are currently forced to depend on an unstable API from kotlinx.coroutines test artifact: UnconfinedTestDispatcher. Without this usage of Turbine with runTest would break. It's possible for future coroutine library updates to alter the behavior of this library as a result. We will make every effort to ensure behavioral stability as well until this API dependency is stabilized (tracking issue #132).",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "A `Turbine` is a thin wrapper over a `Channel` with an API designed for testing.\n\nYou can call `awaitItem()` to suspend and wait for an item to be sent to the `Turbine`:\n\n```kotlin\nassertEquals(\"one\", turbine.awaitItem())\n```\n\n...`awaitComplete()` to suspend until the `Turbine` completes without an exception:\n\n```kotlin\nturbine.awaitComplete()\n```\n\n...or `awaitError()` to suspend until the `Turbine` completes with a `Throwable`.\n\n```kotlin\nassertEquals(\"broken!\", turbine.awaitError().message)\n```\n\nIf `await*` is called and nothing happens, `Turbine` will timeout and fail instead of hanging.\n\nWhen you are done with a `Turbine`, you can clean up by calling `cancel()` to terminate any backing coroutines.\nFinally, you can assert that all events were consumed by calling `ensureAllEventsConsumed()`.\n\n\n### Single Flow\n\nThe simplest way to create and run a `Turbine` is produce one from a `Flow`.\nTo test a single `Flow`, call the `test` extension:\n\n```kotlin\nsomeFlow.test {\n  // Validation code here!\n}\n```\n\n`test` launches a new coroutine, calls `someFlow.collect`, and feeds the results into a `Turbine`.\nThen it calls the validation block, passing in the read-only `ReceiveTurbine` interface as a receiver:\n\n```kotlin\nflowOf(\"one\").test {\n  assertEquals(\"one\", awaitItem())\n  awaitComplete()\n}\n```\n\nWhen the validation block is complete, `test` cancels the coroutine and calls `ensureAllEventsConsumed()`.\n\n### Multiple Flows\n\nTo test multiple flows, assign each `Turbine` to a separate `val` by calling `testIn` instead:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope)\n    val turbine2 = flowOf(2).testIn(backgroundScope)\n    assertEquals(1, turbine1.awaitItem())\n    assertEquals(2, turbine2.awaitItem())\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n\nLike `test`, `testIn` produces a `ReceiveTurbine`.\n`ensureAllEventsConsumed()` will be invoked when the calling coroutine completes.\n\n`testIn` cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates.\nUse `runTest`'s `backgroundScope`, and it will take care of this automatically.\nOtherwise, make sure to call one of the following methods before the end of your scope:\n\n* `cancel()`\n* `awaitComplete()`\n* `awaitError()`\n\nOtherwise, your test will hang.\n\n### Consuming All Events\n\nFailing to consume all events before the end of a flow-based `Turbine`'s validation block will fail your test:\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nThe same goes for `testIn`, but at the end of the calling coroutine:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope)\n    assertEquals(\"one\", turbine.awaitItem())\n  }\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nReceived events can be explicitly ignored, however.\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  cancelAndIgnoreRemainingEvents()\n}\n```\n\nAdditionally, we can receive the most recent emitted item and ignore the previous ones.\n\n```kotlin\nflowOf(\"one\", \"two\", \"three\")\n  .map {\n    delay(100)\n    it\n  }\n  .test {\n    // 0 - 100ms -> no emission yet\n    // 100ms - 200ms -> \"one\" is emitted\n    // 200ms - 300ms -> \"two\" is emitted\n    // 300ms - 400ms -> \"three\" is emitted\n    delay(250)\n    assertEquals(\"two\", expectMostRecentItem())\n    cancelAndIgnoreRemainingEvents()\n  }\n```\n\n\n### Flow Termination\n\nFlow termination events (exceptions and completion) are exposed as events which must be consumed for validation.\nSo, for example, throwing a `RuntimeException` inside of your `flow` will not throw an exception in your test.\nIt will instead produce a Turbine error event:\n\n```kotlin\nflow { throw RuntimeException(\"broken!\") }.test {\n  assertEquals(\"broken!\", awaitError().message)\n}\n```\n\nFailure to consume an error will result in the same unconsumed event exception as above, but\nwith the exception added as the cause so that the full stacktrace is available.\n\n```kotlin\nflow<Nothing> { throw RuntimeException(\"broken!\") }.test { }\n```\n```\napp.cash.turbine.TurbineAssertionError: Unconsumed events found:\n - Error(RuntimeException)\n\tat app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215)\n  ... 80 more\nCaused by: java.lang.RuntimeException: broken!\n\tat example.MainKt$main$1.invokeSuspend(FlowTest.kt:652)\n\t... 105 more\n```\n\n### Standalone Turbines\n\nIn addition to `ReceiveTurbine`s created from flows, standalone `Turbine`s can be used to communicate with test code outside of a flow.\nUse them everywhere, and you might never need `runCurrent()` again.\nHere's an example of how to use `Turbine()` in a fake:\n\n```kotlin\nclass FakeNavigator : Navigator {\n  val goTos = Turbine<Screen>()\n\n  override fun goTo(screen: Screen) {\n    goTos.add(screen)\n  }\n}\n```\n```kotlin\nrunTest {\n  val navigator = FakeNavigator()\n  val events: Flow<UiEvent> =\n    MutableSharedFlow<UiEvent>(extraBufferCapacity = 50)\n  val models: Flow<UiModel> =\n    makePresenter(navigator).present(events)\n  models.test {\n    assertEquals(UiModel(title = \"Hi there\"), awaitItem())\n    events.emit(UiEvent.Close)\n    assertEquals(Screens.Back, navigator.goTos.awaitItem())\n  }\n}\n```\n\n### Standalone Turbine Compat APIs\n\nTo support codebases with a mix of coroutines and non-coroutines code, standalone `Turbine` includes non-suspending compat APIs.\nAll the `await` methods have equivalent `take` methods that are non-suspending:\n\n```kotlin\nval navigator = FakeNavigator()\nval events: PublishRelay<UiEvent> = PublishRelay.create()\n\nval models: Observable<UiModel> =\n  makePresenter(navigator).present(events)\nval testObserver = models.test()\ntestObserver.assertValue(UiModel(title = \"Hi there\"))\nevents.accept(UiEvent.Close)\nassertEquals(Screens.Back, navigator.goTos.takeItem())\n```\n\nUse `takeItem()` and friends, and `Turbine` behaves like simple queue; use `awaitItem()` and friends, and it's a `Turbine`.\n\nThese methods should only be used from a non-suspending context.\nOn JVM platforms, they will throw when used from a suspending context.\n\n### Asynchronicity and Turbine\n\nFlows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code.\n\nHandling this asynchronicity works the same way with Turbine as it does in production coroutines code:\ninstead of using tools like `runCurrent()` to \"push\" an asynchronous flow along, `Turbine`'s `awaitItem()`, `awaitComplete()`, and `awaitError()` \"pull\" them along by parking until a new event is ready.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    Thread.sleep(100)\n    send(\"item\")\n  }\n}.test {\n  assertEquals(\"item\", awaitItem())\n  awaitComplete()\n}\n```\n\nYour validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible:\n`test` will end when your validation block is done executing, implicitly cancelling the flow under test.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\nFlows can also be explicitly canceled at any point.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  Thread.sleep(700)\n  cancel()\n\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\n### Names\n\nTurbines can be named to improve error feedback.\nPass in a `name` to `test`, `testIn`, or `Turbine()`, and it will be included in any errors that are thrown:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\")\n    val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\")\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n```\nExpected complete for turbine 1 but found Item(1)\napp.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1)\n\tat app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258)\n\tat app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226)\n\tat app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt)\n\tat app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\t...\n```\n\n### Order of Execution & Shared Flows\n\nShared flows are sensitive to order of execution.\nCalling `emit` before calling `collect` will drop the emitted value:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.emit(1)\nmutableSharedFlow.test {\n  assertEquals(awaitItem(), 1)\n}\n```\n```\nNo value produced in 1s\njava.lang.AssertionError: No value produced in 1s\n\tat app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90)\n\tat app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt)\n\t(Coroutine boundary)\n\tat kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212)\n```\n\nTurbine's `test` and `testIn` methods guarantee that the flow under test will run up to the first suspension point before proceeding.\nSo calling `test` on a shared flow _before_ emitting will not drop:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.test {\n  mutableSharedFlow.emit(1)\n  assertEquals(awaitItem(), 1)\n}\n```\n\nIf your code collects on shared flows, ensure that it does so promptly to have a lovely experience.\n\nThe shared flow types Kotlin currently provides are:\n* `MutableStateFlow`\n* `StateFlow`\n* `MutableSharedFlow`\n* `SharedFlow`\n\n### Timeouts\n\nTurbine applies a timeout whenever it waits for an event.\nThis is a wall clock time timeout that ignores `runTest`'s virtual clock time.\n\nThe default timeout length is three seconds. This can be overridden by passing a timeout duration to `test`:\n\n```kotlin\nflowOf(\"one\", \"two\").test(timeout = 10.milliseconds) {\n  ...\n}\n```\n\nThis timeout will be used for all Turbine-related calls inside the validation block.\n\nYou can also override the timeout for Turbines created with `testIn` and `Turbine()`:\n\n```kotlin\nval standalone = Turbine<String>(timeout = 10.milliseconds)\nval flow = flowOf(\"one\").testIn(\n  scope = backgroundScope,\n  timeout = 10.milliseconds,\n)\n```\n\nThese timeout overrides only apply to the `Turbine` on which they were applied.\n\nFinally, you can also change the timeout for a whole block of code using `withTurbineTimeout`:\n\n```kotlin\nwithTurbineTimeout(10.milliseconds) {\n  ...\n}\n```\n\n### Channel Extensions\n\nMost of Turbine's APIs are implemented as extensions on `Channel`.\nThe more limited API surface of `Turbine` is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "plainText": "A Turbine is a thin wrapper over a Channel with an API designed for testing. You can call awaitItem() to suspend and wait for an item to be sent to the Turbine: kotlin assertEquals(\"one\", turbine.awaitItem()) ...awaitComplete() to suspend until the Turbine completes without an exception: kotlin turbine.awaitComplete() ...or awaitError() to suspend until the Turbine completes with a Throwable. kotlin assertEquals(\"broken!\", turbine.awaitError().message) If await* is called and nothing happens, Turbine will timeout and fail instead of hanging. When you are done with a Turbine, you can clean up by calling cancel() to terminate any backing coroutines. Finally, you can assert that all events were consumed by calling ensureAllEventsConsumed(). ### Single Flow The simplest way to create and run a Turbine is produce one from a Flow. To test a single Flow, call the test extension: kotlin someFlow.test { // Validation code here! } test launches a new coroutine, calls someFlow.collect, and feeds the results into a Turbine. Then it calls the validation block, passing in the read-only ReceiveTurbine interface as a receiver: kotlin flowOf(\"one\").test { assertEquals(\"one\", awaitItem()) awaitComplete() } When the validation block is complete, test cancels the coroutine and calls ensureAllEventsConsumed(). ### Multiple Flows To test multiple flows, assign each Turbine to a separate val by calling testIn instead: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope) val turbine2 = flowOf(2).testIn(backgroundScope) assertEquals(1, turbine1.awaitItem()) assertEquals(2, turbine2.awaitItem()) turbine1.awaitComplete() turbine2.awaitComplete() } } Like test, testIn produces a ReceiveTurbine. ensureAllEventsConsumed() will be invoked when the calling coroutine completes. testIn cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates. Use runTest's backgroundScope, and it will take care of this automatically. Otherwise, make sure to call one of the following methods before the end of your scope: * cancel() * awaitComplete() * awaitError() Otherwise, your test will hang. ### Consuming All Events Failing to consume all events before the end of a flow-based Turbine's validation block will fail your test: kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete The same goes for testIn, but at the end of the calling coroutine: kotlin runTest { turbineScope { val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope) assertEquals(\"one\", turbine.awaitItem()) } } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete Received events can be explicitly ignored, however. kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) cancelAndIgnoreRemainingEvents() } Additionally, we can receive the most recent emitted item and ignore the previous ones. kotlin flowOf(\"one\", \"two\", \"three\") .map { delay(100) it } .test { // 0 - 100ms -> no emission yet // 100ms - 200ms -> \"one\" is emitted // 200ms - 300ms -> \"two\" is emitted // 300ms - 400ms -> \"three\" is emitted delay(250) assertEquals(\"two\", expectMostRecentItem()) cancelAndIgnoreRemainingEvents() } ### Flow Termination Flow termination events (exceptions and completion) are exposed as events which must be consumed for validation. So, for example, throwing a RuntimeException inside of your flow will not throw an exception in your test. It will instead produce a Turbine error event: kotlin flow { throw RuntimeException(\"broken!\") }.test { assertEquals(\"broken!\", awaitError().message) } Failure to consume an error will result in the same unconsumed event exception as above, but with the exception added as the cause so that the full stacktrace is available. kotlin flow { throw RuntimeException(\"broken!\") }.test { } app.cash.turbine.TurbineAssertionError: Unconsumed events found: - Error(RuntimeException) at app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215) ... 80 more Caused by: java.lang.RuntimeException: broken! at example.MainKt$main$1.invokeSuspend(FlowTest.kt:652) ... 105 more ### Standalone Turbines In addition to ReceiveTurbines created from flows, standalone Turbines can be used to communicate with test code outside of a flow. Use them everywhere, and you might never need runCurrent() again. Here's an example of how to use Turbine() in a fake: kotlin class FakeNavigator : Navigator { val goTos = Turbine () override fun goTo(screen: Screen) { goTos.add(screen) } } kotlin runTest { val navigator = FakeNavigator() val events: Flow = MutableSharedFlow (extraBufferCapacity = 50) val models: Flow = makePresenter(navigator).present(events) models.test { assertEquals(UiModel(title = \"Hi there\"), awaitItem()) events.emit(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.awaitItem()) } } ### Standalone Turbine Compat APIs To support codebases with a mix of coroutines and non-coroutines code, standalone Turbine includes non-suspending compat APIs. All the await methods have equivalent take methods that are non-suspending: kotlin val navigator = FakeNavigator() val events: PublishRelay = PublishRelay.create() val models: Observable = makePresenter(navigator).present(events) val testObserver = models.test() testObserver.assertValue(UiModel(title = \"Hi there\")) events.accept(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.takeItem()) Use takeItem() and friends, and Turbine behaves like simple queue; use awaitItem() and friends, and it's a Turbine. These methods should only be used from a non-suspending context. On JVM platforms, they will throw when used from a suspending context. ### Asynchronicity and Turbine Flows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code. Handling this asynchronicity works the same way with Turbine as it does in production coroutines code: instead of using tools like runCurrent() to \"push\" an asynchronous flow along, Turbine's awaitItem(), awaitComplete(), and awaitError() \"pull\" them along by parking until a new event is ready. kotlin channelFlow { withContext(IO) { Thread.sleep(100) send(\"item\") } }.test { assertEquals(\"item\", awaitItem()) awaitComplete() } Your validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible: test will end when your validation block is done executing, implicitly cancelling the flow under test. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) } Flows can also be explicitly canceled at any point. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { Thread.sleep(700) cancel() assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) } ### Names Turbines can be named to improve error feedback. Pass in a name to test, testIn, or Turbine(), and it will be included in any errors that are thrown: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\") val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\") turbine1.awaitComplete() turbine2.awaitComplete() } } Expected complete for turbine 1 but found Item(1) app.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1) at app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258) at app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226) at app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt) at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33) ... ### Order of Execution & Shared Flows Shared flows are sensitive to order of execution. Calling emit before calling collect will drop the emitted value: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.emit(1) mutableSharedFlow.test { assertEquals(awaitItem(), 1) } No value produced in 1s java.lang.AssertionError: No value produced in 1s at app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90) at app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt) (Coroutine boundary) at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212) Turbine's test and testIn methods guarantee that the flow under test will run up to the first suspension point before proceeding. So calling test on a shared flow _before_ emitting will not drop: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.test { mutableSharedFlow.emit(1) assertEquals(awaitItem(), 1) } If your code collects on shared flows, ensure that it does so promptly to have a lovely experience. The shared flow types Kotlin currently provides are: * MutableStateFlow * StateFlow * MutableSharedFlow * SharedFlow ### Timeouts Turbine applies a timeout whenever it waits for an event. This is a wall clock time timeout that ignores runTest's virtual clock time. The default timeout length is three seconds. This can be overridden by passing a timeout duration to test: kotlin flowOf(\"one\", \"two\").test(timeout = 10.milliseconds) { ... } This timeout will be used for all Turbine-related calls inside the validation block. You can also override the timeout for Turbines created with testIn and Turbine(): kotlin val standalone = Turbine (timeout = 10.milliseconds) val flow = flowOf(\"one\").testIn( scope = backgroundScope, timeout = 10.milliseconds, ) These timeout overrides only apply to the Turbine on which they were applied. Finally, you can also change the timeout for a whole block of code using withTurbineTimeout: kotlin withTurbineTimeout(10.milliseconds) { ... } ### Channel Extensions Most of Turbine's APIs are implemented as extensions on Channel. The more limited API surface of Turbine is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Single Flow",
+        "level": 3,
+        "markdown": "The simplest way to create and run a `Turbine` is produce one from a `Flow`.\nTo test a single `Flow`, call the `test` extension:\n\n```kotlin\nsomeFlow.test {\n  // Validation code here!\n}\n```\n\n`test` launches a new coroutine, calls `someFlow.collect`, and feeds the results into a `Turbine`.\nThen it calls the validation block, passing in the read-only `ReceiveTurbine` interface as a receiver:\n\n```kotlin\nflowOf(\"one\").test {\n  assertEquals(\"one\", awaitItem())\n  awaitComplete()\n}\n```\n\nWhen the validation block is complete, `test` cancels the coroutine and calls `ensureAllEventsConsumed()`.",
+        "plainText": "The simplest way to create and run a Turbine is produce one from a Flow. To test a single Flow, call the test extension: kotlin someFlow.test { // Validation code here! } test launches a new coroutine, calls someFlow.collect, and feeds the results into a Turbine. Then it calls the validation block, passing in the read-only ReceiveTurbine interface as a receiver: kotlin flowOf(\"one\").test { assertEquals(\"one\", awaitItem()) awaitComplete() } When the validation block is complete, test cancels the coroutine and calls ensureAllEventsConsumed().",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Multiple Flows",
+        "level": 3,
+        "markdown": "To test multiple flows, assign each `Turbine` to a separate `val` by calling `testIn` instead:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope)\n    val turbine2 = flowOf(2).testIn(backgroundScope)\n    assertEquals(1, turbine1.awaitItem())\n    assertEquals(2, turbine2.awaitItem())\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n\nLike `test`, `testIn` produces a `ReceiveTurbine`.\n`ensureAllEventsConsumed()` will be invoked when the calling coroutine completes.\n\n`testIn` cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates.\nUse `runTest`'s `backgroundScope`, and it will take care of this automatically.\nOtherwise, make sure to call one of the following methods before the end of your scope:\n\n* `cancel()`\n* `awaitComplete()`\n* `awaitError()`\n\nOtherwise, your test will hang.",
+        "plainText": "To test multiple flows, assign each Turbine to a separate val by calling testIn instead: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope) val turbine2 = flowOf(2).testIn(backgroundScope) assertEquals(1, turbine1.awaitItem()) assertEquals(2, turbine2.awaitItem()) turbine1.awaitComplete() turbine2.awaitComplete() } } Like test, testIn produces a ReceiveTurbine. ensureAllEventsConsumed() will be invoked when the calling coroutine completes. testIn cannot automatically clean up its coroutine, so it is up to you to ensure that the running flow terminates. Use runTest's backgroundScope, and it will take care of this automatically. Otherwise, make sure to call one of the following methods before the end of your scope: * cancel() * awaitComplete() * awaitError() Otherwise, your test will hang.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Consuming All Events",
+        "level": 3,
+        "markdown": "Failing to consume all events before the end of a flow-based `Turbine`'s validation block will fail your test:\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nThe same goes for `testIn`, but at the end of the calling coroutine:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope)\n    assertEquals(\"one\", turbine.awaitItem())\n  }\n}\n```\n```\nException in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete\n```\n\nReceived events can be explicitly ignored, however.\n\n```kotlin\nflowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  cancelAndIgnoreRemainingEvents()\n}\n```\n\nAdditionally, we can receive the most recent emitted item and ignore the previous ones.\n\n```kotlin\nflowOf(\"one\", \"two\", \"three\")\n  .map {\n    delay(100)\n    it\n  }\n  .test {\n    // 0 - 100ms -> no emission yet\n    // 100ms - 200ms -> \"one\" is emitted\n    // 200ms - 300ms -> \"two\" is emitted\n    // 300ms - 400ms -> \"three\" is emitted\n    delay(250)\n    assertEquals(\"two\", expectMostRecentItem())\n    cancelAndIgnoreRemainingEvents()\n  }\n```",
+        "plainText": "Failing to consume all events before the end of a flow-based Turbine's validation block will fail your test: kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete The same goes for testIn, but at the end of the calling coroutine: kotlin runTest { turbineScope { val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope) assertEquals(\"one\", turbine.awaitItem()) } } Exception in thread \"main\" AssertionError: Unconsumed events found: - Item(two) - Complete Received events can be explicitly ignored, however. kotlin flowOf(\"one\", \"two\").test { assertEquals(\"one\", awaitItem()) cancelAndIgnoreRemainingEvents() } Additionally, we can receive the most recent emitted item and ignore the previous ones. kotlin flowOf(\"one\", \"two\", \"three\") .map { delay(100) it } .test { // 0 - 100ms -> no emission yet // 100ms - 200ms -> \"one\" is emitted // 200ms - 300ms -> \"two\" is emitted // 300ms - 400ms -> \"three\" is emitted delay(250) assertEquals(\"two\", expectMostRecentItem()) cancelAndIgnoreRemainingEvents() }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Flow Termination",
+        "level": 3,
+        "markdown": "Flow termination events (exceptions and completion) are exposed as events which must be consumed for validation.\nSo, for example, throwing a `RuntimeException` inside of your `flow` will not throw an exception in your test.\nIt will instead produce a Turbine error event:\n\n```kotlin\nflow { throw RuntimeException(\"broken!\") }.test {\n  assertEquals(\"broken!\", awaitError().message)\n}\n```\n\nFailure to consume an error will result in the same unconsumed event exception as above, but\nwith the exception added as the cause so that the full stacktrace is available.\n\n```kotlin\nflow<Nothing> { throw RuntimeException(\"broken!\") }.test { }\n```\n```\napp.cash.turbine.TurbineAssertionError: Unconsumed events found:\n - Error(RuntimeException)\n\tat app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215)\n  ... 80 more\nCaused by: java.lang.RuntimeException: broken!\n\tat example.MainKt$main$1.invokeSuspend(FlowTest.kt:652)\n\t... 105 more\n```",
+        "plainText": "Flow termination events (exceptions and completion) are exposed as events which must be consumed for validation. So, for example, throwing a RuntimeException inside of your flow will not throw an exception in your test. It will instead produce a Turbine error event: kotlin flow { throw RuntimeException(\"broken!\") }.test { assertEquals(\"broken!\", awaitError().message) } Failure to consume an error will result in the same unconsumed event exception as above, but with the exception added as the cause so that the full stacktrace is available. kotlin flow { throw RuntimeException(\"broken!\") }.test { } app.cash.turbine.TurbineAssertionError: Unconsumed events found: - Error(RuntimeException) at app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215) ... 80 more Caused by: java.lang.RuntimeException: broken! at example.MainKt$main$1.invokeSuspend(FlowTest.kt:652) ... 105 more",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Standalone Turbines",
+        "level": 3,
+        "markdown": "In addition to `ReceiveTurbine`s created from flows, standalone `Turbine`s can be used to communicate with test code outside of a flow.\nUse them everywhere, and you might never need `runCurrent()` again.\nHere's an example of how to use `Turbine()` in a fake:\n\n```kotlin\nclass FakeNavigator : Navigator {\n  val goTos = Turbine<Screen>()\n\n  override fun goTo(screen: Screen) {\n    goTos.add(screen)\n  }\n}\n```\n```kotlin\nrunTest {\n  val navigator = FakeNavigator()\n  val events: Flow<UiEvent> =\n    MutableSharedFlow<UiEvent>(extraBufferCapacity = 50)\n  val models: Flow<UiModel> =\n    makePresenter(navigator).present(events)\n  models.test {\n    assertEquals(UiModel(title = \"Hi there\"), awaitItem())\n    events.emit(UiEvent.Close)\n    assertEquals(Screens.Back, navigator.goTos.awaitItem())\n  }\n}\n```",
+        "plainText": "In addition to ReceiveTurbines created from flows, standalone Turbines can be used to communicate with test code outside of a flow. Use them everywhere, and you might never need runCurrent() again. Here's an example of how to use Turbine() in a fake: kotlin class FakeNavigator : Navigator { val goTos = Turbine () override fun goTo(screen: Screen) { goTos.add(screen) } } kotlin runTest { val navigator = FakeNavigator() val events: Flow = MutableSharedFlow (extraBufferCapacity = 50) val models: Flow = makePresenter(navigator).present(events) models.test { assertEquals(UiModel(title = \"Hi there\"), awaitItem()) events.emit(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.awaitItem()) } }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Standalone Turbine Compat APIs",
+        "level": 3,
+        "markdown": "To support codebases with a mix of coroutines and non-coroutines code, standalone `Turbine` includes non-suspending compat APIs.\nAll the `await` methods have equivalent `take` methods that are non-suspending:\n\n```kotlin\nval navigator = FakeNavigator()\nval events: PublishRelay<UiEvent> = PublishRelay.create()\n\nval models: Observable<UiModel> =\n  makePresenter(navigator).present(events)\nval testObserver = models.test()\ntestObserver.assertValue(UiModel(title = \"Hi there\"))\nevents.accept(UiEvent.Close)\nassertEquals(Screens.Back, navigator.goTos.takeItem())\n```\n\nUse `takeItem()` and friends, and `Turbine` behaves like simple queue; use `awaitItem()` and friends, and it's a `Turbine`.\n\nThese methods should only be used from a non-suspending context.\nOn JVM platforms, they will throw when used from a suspending context.",
+        "plainText": "To support codebases with a mix of coroutines and non-coroutines code, standalone Turbine includes non-suspending compat APIs. All the await methods have equivalent take methods that are non-suspending: kotlin val navigator = FakeNavigator() val events: PublishRelay = PublishRelay.create() val models: Observable = makePresenter(navigator).present(events) val testObserver = models.test() testObserver.assertValue(UiModel(title = \"Hi there\")) events.accept(UiEvent.Close) assertEquals(Screens.Back, navigator.goTos.takeItem()) Use takeItem() and friends, and Turbine behaves like simple queue; use awaitItem() and friends, and it's a Turbine. These methods should only be used from a non-suspending context. On JVM platforms, they will throw when used from a suspending context.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Asynchronicity and Turbine",
+        "level": 3,
+        "markdown": "Flows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code.\n\nHandling this asynchronicity works the same way with Turbine as it does in production coroutines code:\ninstead of using tools like `runCurrent()` to \"push\" an asynchronous flow along, `Turbine`'s `awaitItem()`, `awaitComplete()`, and `awaitError()` \"pull\" them along by parking until a new event is ready.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    Thread.sleep(100)\n    send(\"item\")\n  }\n}.test {\n  assertEquals(\"item\", awaitItem())\n  awaitComplete()\n}\n```\n\nYour validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible:\n`test` will end when your validation block is done executing, implicitly cancelling the flow under test.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```\n\nFlows can also be explicitly canceled at any point.\n\n```kotlin\nchannelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  Thread.sleep(700)\n  cancel()\n\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}\n```",
+        "plainText": "Flows are asynchronous by default. Your flow is collected concurrently by Turbine alongside your test code. Handling this asynchronicity works the same way with Turbine as it does in production coroutines code: instead of using tools like runCurrent() to \"push\" an asynchronous flow along, Turbine's awaitItem(), awaitComplete(), and awaitError() \"pull\" them along by parking until a new event is ready. kotlin channelFlow { withContext(IO) { Thread.sleep(100) send(\"item\") } }.test { assertEquals(\"item\", awaitItem()) awaitComplete() } Your validation code may run concurrently with the flow under test, but Turbine puts it in the driver's seat as much as possible: test will end when your validation block is done executing, implicitly cancelling the flow under test. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) } Flows can also be explicitly canceled at any point. kotlin channelFlow { withContext(IO) { repeat(10) { Thread.sleep(200) send(\"item $it\") } } }.test { Thread.sleep(700) cancel() assertEquals(\"item 0\", awaitItem()) assertEquals(\"item 1\", awaitItem()) assertEquals(\"item 2\", awaitItem()) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Names",
+        "level": 3,
+        "markdown": "Turbines can be named to improve error feedback.\nPass in a `name` to `test`, `testIn`, or `Turbine()`, and it will be included in any errors that are thrown:\n\n```kotlin\nrunTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\")\n    val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\")\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}\n```\n```\nExpected complete for turbine 1 but found Item(1)\napp.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1)\n\tat app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258)\n\tat app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226)\n\tat app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt)\n\tat app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\t...\n```",
+        "plainText": "Turbines can be named to improve error feedback. Pass in a name to test, testIn, or Turbine(), and it will be included in any errors that are thrown: kotlin runTest { turbineScope { val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\") val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\") turbine1.awaitComplete() turbine2.awaitComplete() } } Expected complete for turbine 1 but found Item(1) app.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1) at app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258) at app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226) at app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt) at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33) ...",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Order of Execution & Shared Flows",
+        "level": 3,
+        "markdown": "Shared flows are sensitive to order of execution.\nCalling `emit` before calling `collect` will drop the emitted value:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.emit(1)\nmutableSharedFlow.test {\n  assertEquals(awaitItem(), 1)\n}\n```\n```\nNo value produced in 1s\njava.lang.AssertionError: No value produced in 1s\n\tat app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90)\n\tat app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt)\n\t(Coroutine boundary)\n\tat kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212)\n```\n\nTurbine's `test` and `testIn` methods guarantee that the flow under test will run up to the first suspension point before proceeding.\nSo calling `test` on a shared flow _before_ emitting will not drop:\n\n```kotlin\nval mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.test {\n  mutableSharedFlow.emit(1)\n  assertEquals(awaitItem(), 1)\n}\n```\n\nIf your code collects on shared flows, ensure that it does so promptly to have a lovely experience.\n\nThe shared flow types Kotlin currently provides are:\n* `MutableStateFlow`\n* `StateFlow`\n* `MutableSharedFlow`\n* `SharedFlow`",
+        "plainText": "Shared flows are sensitive to order of execution. Calling emit before calling collect will drop the emitted value: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.emit(1) mutableSharedFlow.test { assertEquals(awaitItem(), 1) } No value produced in 1s java.lang.AssertionError: No value produced in 1s at app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90) at app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt) (Coroutine boundary) at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212) Turbine's test and testIn methods guarantee that the flow under test will run up to the first suspension point before proceeding. So calling test on a shared flow _before_ emitting will not drop: kotlin val mutableSharedFlow = MutableSharedFlow (replay = 0) mutableSharedFlow.test { mutableSharedFlow.emit(1) assertEquals(awaitItem(), 1) } If your code collects on shared flows, ensure that it does so promptly to have a lovely experience. The shared flow types Kotlin currently provides are: * MutableStateFlow * StateFlow * MutableSharedFlow * SharedFlow",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Timeouts",
+        "level": 3,
+        "markdown": "Turbine applies a timeout whenever it waits for an event.\nThis is a wall clock time timeout that ignores `runTest`'s virtual clock time.\n\nThe default timeout length is three seconds. This can be overridden by passing a timeout duration to `test`:\n\n```kotlin\nflowOf(\"one\", \"two\").test(timeout = 10.milliseconds) {\n  ...\n}\n```\n\nThis timeout will be used for all Turbine-related calls inside the validation block.\n\nYou can also override the timeout for Turbines created with `testIn` and `Turbine()`:\n\n```kotlin\nval standalone = Turbine<String>(timeout = 10.milliseconds)\nval flow = flowOf(\"one\").testIn(\n  scope = backgroundScope,\n  timeout = 10.milliseconds,\n)\n```\n\nThese timeout overrides only apply to the `Turbine` on which they were applied.\n\nFinally, you can also change the timeout for a whole block of code using `withTurbineTimeout`:\n\n```kotlin\nwithTurbineTimeout(10.milliseconds) {\n  ...\n}\n```",
+        "plainText": "Turbine applies a timeout whenever it waits for an event. This is a wall clock time timeout that ignores runTest's virtual clock time. The default timeout length is three seconds. This can be overridden by passing a timeout duration to test: kotlin flowOf(\"one\", \"two\").test(timeout = 10.milliseconds) { ... } This timeout will be used for all Turbine-related calls inside the validation block. You can also override the timeout for Turbines created with testIn and Turbine(): kotlin val standalone = Turbine (timeout = 10.milliseconds) val flow = flowOf(\"one\").testIn( scope = backgroundScope, timeout = 10.milliseconds, ) These timeout overrides only apply to the Turbine on which they were applied. Finally, you can also change the timeout for a whole block of code using withTurbineTimeout: kotlin withTurbineTimeout(10.milliseconds) { ... }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Channel Extensions",
+        "level": 3,
+        "markdown": "Most of Turbine's APIs are implemented as extensions on `Channel`.\nThe more limited API surface of `Turbine` is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "plainText": "Most of Turbine's APIs are implemented as extensions on Channel. The more limited API surface of Turbine is usually preferable, but these extensions are also available as public APIs if you need them.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "License",
+        "level": 1,
+        "markdown": "Copyright 2018 Square, Inc.\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "Copyright 2018 Square, Inc. Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "title": "Change Log",
+        "level": 1,
+        "markdown": "## [Unreleased]\n[Unreleased]: https://github.com/cashapp/turbine/compare/1.2.0...HEAD\n\n### Added\n- Nothing yet!\n\n### Changed\n- Removed `macosX64`, `tvosX64`, `watchosArm32`, and `watchosX64` targets which are no longer supported by Kotlin/Native.\n\n### Fixed\n- Nothing yet!\n\n\n## [1.2.1] - 2025-06-11\n[1.2.1]: https://github.com/cashapp/turbine/releases/tag/1.2.1\n\n### Changed\n- In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.\n\n### Fixed\n- Calling `testIn` with a `CoroutineScope` that does not contain a `Job` no longer throws `IllegalStateException`.\n\n\n## [1.2.0] - 2024-10-16\n[1.2.0]: https://github.com/cashapp/turbine/releases/tag/1.2.0\n\n### Added\n- Add `wasmWasi` target.\n\n\n## [1.1.0] - 2024-03-06\n[1.1.0]: https://github.com/cashapp/turbine/releases/tag/1.1.0\n\n### Changed\n- Add `wasmJs` target, remove `iosArm32` and `watchosX86` targets.\n- Throw unconsumed events if scope is externally canceled.\n\n\n## [1.0.0] - 2023-05-21\n### Added\n- Add `turbineScope` DSL function which is now required for using `testIn`. This ensures that exceptions which occur within the test are no longer potentially lost.\n\n### Changed\n- Failed `Turbine`s which occur while testing a `Flow` (using `test { }`) will now have their failures eagerly reported.\n- Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.\n\n\n## [0.13.0] - 2023-05-11\n### Added\n- New Kotlin/Native targets:\n  - `androidNativeArm32`\n  - `androidNativeArm64`\n  - `androidNativeX86`\n  - `androidNativeX64`\n  - `linuxArm64`\n  - `watchosDeviceArm64`\n\n### Changed\n- Build with Kotlin 1.8.21\n\nNote: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).\n\n\n## [0.12.3]\n### Fixed\n- Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.\n\n\n## [0.12.2]\n### Changed\n- The default wall-clock timeout used to wait for an event has been increased from 1s to 3s.\n\n### Fixed\n- The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information.\n- Ensure `expectNoEvents()` fails if a completion or exception event occurred.\n- Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via `awaitError()`).\n\n\n## [0.12.1]\n### Changed\n- Build with Kotlin 1.7.20\n\n### Fixed\n- `takeItem()` no longer throws an exception when returning a `null` value.\n- `await`-prefixed methods no longer interfere with virtual time control from a `TestScheduler` (such as inside `runTest`).\n\n\n## [0.12.0]\n### Added\n- Support specifying a human-readable name for differentiating the failures of multiple Turbines\n\n### Fixed\n- Properly catch all `Throwable` subtypes from failures in flows and channels as events.\n\n\n## [0.11.0]\n### Added\n- Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a `timeout` argument or by using the `withTurbineTimeout` wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher.\n\n### Changed\n- When `runTest` (or any `TestCoroutineScheduler`) is in use, switch to the `UnconfinedTestScheduler` internally to ensure virtual time remains working.\n\n\n## [0.10.0]\n### Changed\n- Remove `ReceiveTurbine.ignoreRemainingEvents` from public API.\n\n### Fixed\n- Restore usage of `Unconfined` dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.\n\n\n## [0.9.0]\n- `FlowTurbine` is now called `ReceiveTurbine`. This is the consume-only type with which you assert on events it has seen (historically only from a `Flow`).\n- New public `Turbine` type implements `ReceiveTurbine` but also allows you write events from a data source. Use this to implement fakes or collect events from non-`Flow` streams.\n- Extension functions on `ReceiveChannel` provide `ReceiveTurbine`-like assertion capabilities.\n- Support for legacy JS has been removed. Only JS IR is now supported.\n- Removed some APIs deprecated in 0.8.x.\n\n\n## [0.8.0]\n### Added\n- New `testIn` API allows testing multiple flows without nesting lambdas.\n- New `skip(Int)` API can replace one or more calls to `awaitItem()` where the result is not needed.\n\n### Changed\n- Removed timeout parameter. The new `runTest` API from kotlinx.coroutines enforces a timeout automatically.\n- Documented that flows are implicitly canceled at the end of the `test` lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented.\n- Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.\n\n\n## [0.7.0]\n### Changed\n- Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library\n  without worrying about incompatibilities with Kotlin version or coroutine library version.\n- Removed APIs deprecated in 0.6.x.\n\n## [0.6.1]\n### Added\n- Support Apple silicon targets for native users.\n\n## [0.6.0]\n### Added\n- `expectMostRecentItem()` function consumes all received items and returns the most recent item.\n\n### Changed\n- Functions which may suspend to wait for an event are now prefixed with 'await'.\n\n## [0.5.2]\n### Fixed\n- Support running on a background thread with Kotlin/Native.\n\n## [0.5.1]\n### Added\n- Support watchOS 64-bit.\n\n## [0.5.0]\n### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0.\n\n## [0.5.0-rc1]\n### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0-RC.\n\n## [0.4.1]\n### Changed\n- Upgrade to kotlinx.coroutines 1.4.3.\n- Removed requirement to opt-in to `@ExperimentalCoroutinesApi`.\n\n## [0.4.0]\n### Changed\n- Upgrade to Kotlin 1.4.30.\n\n## [0.3.0]\n### Added\n- `cancelAndConsumeRemainingEvents()` cancels the `Flow` and returns any unconsumed events which were already received.\n- `expectEvent()` waits for an event (item, complete, or error) and returns it as a sealed type `Event`.\n\n## [0.2.1]\n### Added\n- Support Javascript IR backend.\n\n## [0.2.0] - 2020-08-17\n### Changed\n- Upgrade to Kotlin 1.4.\n\n## [0.1.1] - 2020-08-03\n### Fixed\n- Use the [`Unconfined`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-unconfined.html) dispatcher for the internal flow collection coroutine which should eliminate the need to use `yield()` in tests.\n\n## [0.1.0] - 2020-08-03\n\nInitial release\n\n\n[1.0.0]: https://github.com/cashapp/turbine/releases/tag/1.0.0\n[0.13.0]: https://github.com/cashapp/turbine/releases/tag/0.13.0\n[0.12.3]: https://github.com/cashapp/turbine/releases/tag/0.12.3\n[0.12.2]: https://github.com/cashapp/turbine/releases/tag/0.12.2\n[0.12.1]: https://github.com/cashapp/turbine/releases/tag/0.12.1\n[0.12.0]: https://github.com/cashapp/turbine/releases/tag/0.12.0\n[0.11.0]: https://github.com/cashapp/turbine/releases/tag/0.11.0\n[0.10.0]: https://github.com/cashapp/turbine/releases/tag/0.10.0\n[0.9.0]: https://github.com/cashapp/turbine/releases/tag/0.9.0\n[0.8.0]: https://github.com/cashapp/turbine/releases/tag/0.8.0\n[0.7.0]: https://github.com/cashapp/turbine/releases/tag/0.7.0\n[0.6.1]: https://github.com/cashapp/turbine/releases/tag/0.6.1\n[0.6.0]: https://github.com/cashapp/turbine/releases/tag/0.6.0\n[0.5.2]: https://github.com/cashapp/turbine/releases/tag/0.5.2\n[0.5.1]: https://github.com/cashapp/turbine/releases/tag/0.5.1\n[0.5.0]: https://github.com/cashapp/turbine/releases/tag/0.5.0\n[0.5.0-rc1]: https://github.com/cashapp/turbine/releases/tag/0.5.0-rc1\n[0.4.1]: https://github.com/cashapp/turbine/releases/tag/0.4.1\n[0.4.0]: https://github.com/cashapp/turbine/releases/tag/0.4.0\n[0.3.0]: https://github.com/cashapp/turbine/releases/tag/0.3.0\n[0.2.1]: https://github.com/cashapp/turbine/releases/tag/0.2.1\n[0.2.0]: https://github.com/cashapp/turbine/releases/tag/0.2.0\n[0.1.1]: https://github.com/cashapp/turbine/releases/tag/0.1.1\n[0.1.0]: https://github.com/cashapp/turbine/releases/tag/0.1.0",
+        "plainText": "## [Unreleased] [Unreleased]: https://github.com/cashapp/turbine/compare/1.2.0...HEAD ### Added - Nothing yet! ### Changed - Removed macosX64, tvosX64, watchosArm32, and watchosX64 targets which are no longer supported by Kotlin/Native. ### Fixed - Nothing yet! ## [1.2.1] - 2025-06-11 [1.2.1]: https://github.com/cashapp/turbine/releases/tag/1.2.1 ### Changed - In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/. ### Fixed - Calling testIn with a CoroutineScope that does not contain a Job no longer throws IllegalStateException. ## [1.2.0] - 2024-10-16 [1.2.0]: https://github.com/cashapp/turbine/releases/tag/1.2.0 ### Added - Add wasmWasi target. ## [1.1.0] - 2024-03-06 [1.1.0]: https://github.com/cashapp/turbine/releases/tag/1.1.0 ### Changed - Add wasmJs target, remove iosArm32 and watchosX86 targets. - Throw unconsumed events if scope is externally canceled. ## [1.0.0] - 2023-05-21 ### Added - Add turbineScope DSL function which is now required for using testIn. This ensures that exceptions which occur within the test are no longer potentially lost. ### Changed - Failed Turbines which occur while testing a Flow (using test { }) will now have their failures eagerly reported. - Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason. ## [0.13.0] - 2023-05-11 ### Added - New Kotlin/Native targets: - androidNativeArm32 - androidNativeArm64 - androidNativeX86 - androidNativeX64 - linuxArm64 - watchosDeviceArm64 ### Changed - Build with Kotlin 1.8.21 Note: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API). ## [0.12.3] ### Fixed - Ensure JVM classes target Java 8 rather than implicitly using the build JDK version. ## [0.12.2] ### Changed - The default wall-clock timeout used to wait for an event has been increased from 1s to 3s. ### Fixed - The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information. - Ensure expectNoEvents() fails if a completion or exception event occurred. - Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via awaitError()). ## [0.12.1] ### Changed - Build with Kotlin 1.7.20 ### Fixed - takeItem() no longer throws an exception when returning a null value. - await-prefixed methods no longer interfere with virtual time control from a TestScheduler (such as inside runTest). ## [0.12.0] ### Added - Support specifying a human-readable name for differentiating the failures of multiple Turbines ### Fixed - Properly catch all Throwable subtypes from failures in flows and channels as events. ## [0.11.0] ### Added - Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a timeout argument or by using the withTurbineTimeout wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher. ### Changed - When runTest (or any TestCoroutineScheduler) is in use, switch to the UnconfinedTestScheduler internally to ensure virtual time remains working. ## [0.10.0] ### Changed - Remove ReceiveTurbine.ignoreRemainingEvents from public API. ### Fixed - Restore usage of Unconfined dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed. ## [0.9.0] - FlowTurbine is now called ReceiveTurbine. This is the consume-only type with which you assert on events it has seen (historically only from a Flow). - New public Turbine type implements ReceiveTurbine but also allows you write events from a data source. Use this to implement fakes or collect events from non-Flow streams. - Extension functions on ReceiveChannel provide ReceiveTurbine-like assertion capabilities. - Support for legacy JS has been removed. Only JS IR is now supported. - Removed some APIs deprecated in 0.8.x. ## [0.8.0] ### Added - New testIn API allows testing multiple flows without nesting lambdas. - New skip(Int) API can replace one or more calls to awaitItem() where the result is not needed. ### Changed - Removed timeout parameter. The new runTest API from kotlinx.coroutines enforces a timeout automatically. - Documented that flows are implicitly canceled at the end of the test lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented. - Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically. ## [0.7.0] ### Changed - Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library without worrying about incompatibilities with Kotlin version or coroutine library version. - Removed APIs deprecated in 0.6.x. ## [0.6.1] ### Added - Support Apple silicon targets for native users. ## [0.6.0] ### Added - expectMostRecentItem() function consumes all received items and returns the most recent item. ### Changed - Functions which may suspend to wait for an event are now prefixed with 'await'. ## [0.5.2] ### Fixed - Support running on a background thread with Kotlin/Native. ## [0.5.1] ### Added - Support watchOS 64-bit. ## [0.5.0] ### Changed - Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0. ## [0.5.0-rc1] ### Changed - Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0-RC. ## [0.4.1] ### Changed - Upgrade to kotlinx.coroutines 1.4.3. - Removed requirement to opt-in to @ExperimentalCoroutinesApi. ## [0.4.0] ### Changed - Upgrade to Kotlin 1.4.30. ## [0.3.0] ### Added - cancelAndConsumeRemainingEvents() cancels the Flow and returns any unconsumed events which were already received. - expectEvent() waits for an event (item, complete, or error) and returns it as a sealed type Event. ## [0.2.1] ### Added - Support Javascript IR backend. ## [0.2.0] - 2020-08-17 ### Changed - Upgrade to Kotlin 1.4. ## [0.1.1] - 2020-08-03 ### Fixed - Use the Unconfined dispatcher for the internal flow collection coroutine which should eliminate the need to use yield() in tests. ## [0.1.0] - 2020-08-03 Initial release [1.0.0]: https://github.com/cashapp/turbine/releases/tag/1.0.0 [0.13.0]: https://github.com/cashapp/turbine/releases/tag/0.13.0 [0.12.3]: https://github.com/cashapp/turbine/releases/tag/0.12.3 [0.12.2]: https://github.com/cashapp/turbine/releases/tag/0.12.2 [0.12.1]: https://github.com/cashapp/turbine/releases/tag/0.12.1 [0.12.0]: https://github.com/cashapp/turbine/releases/tag/0.12.0 [0.11.0]: https://github.com/cashapp/turbine/releases/tag/0.11.0 [0.10.0]: https://github.com/cashapp/turbine/releases/tag/0.10.0 [0.9.0]: https://github.com/cashapp/turbine/releases/tag/0.9.0 [0.8.0]: https://github.com/cashapp/turbine/releases/tag/0.8.0 [0.7.0]: https://github.com/cashapp/turbine/releases/tag/0.7.0 [0.6.1]: https://github.com/cashapp/turbine/releases/tag/0.6.1 [0.6.0]: https://github.com/cashapp/turbine/releases/tag/0.6.0 [0.5.2]: https://github.com/cashapp/turbine/releases/tag/0.5.2 [0.5.1]: https://github.com/cashapp/turbine/releases/tag/0.5.1 [0.5.0]: https://github.com/cashapp/turbine/releases/tag/0.5.0 [0.5.0-rc1]: https://github.com/cashapp/turbine/releases/tag/0.5.0-rc1 [0.4.1]: https://github.com/cashapp/turbine/releases/tag/0.4.1 [0.4.0]: https://github.com/cashapp/turbine/releases/tag/0.4.0 [0.3.0]: https://github.com/cashapp/turbine/releases/tag/0.3.0 [0.2.1]: https://github.com/cashapp/turbine/releases/tag/0.2.1 [0.2.0]: https://github.com/cashapp/turbine/releases/tag/0.2.0 [0.1.1]: https://github.com/cashapp/turbine/releases/tag/0.1.1 [0.1.0]: https://github.com/cashapp/turbine/releases/tag/0.1.0",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[Unreleased]",
+        "level": 2,
+        "markdown": "[Unreleased]: https://github.com/cashapp/turbine/compare/1.2.0...HEAD\n\n### Added\n- Nothing yet!\n\n### Changed\n- Removed `macosX64`, `tvosX64`, `watchosArm32`, and `watchosX64` targets which are no longer supported by Kotlin/Native.\n\n### Fixed\n- Nothing yet!",
+        "plainText": "[Unreleased]: https://github.com/cashapp/turbine/compare/1.2.0...HEAD ### Added - Nothing yet! ### Changed - Removed macosX64, tvosX64, watchosArm32, and watchosX64 targets which are no longer supported by Kotlin/Native. ### Fixed - Nothing yet!",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Nothing yet!",
+        "plainText": "- Nothing yet!",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Removed `macosX64`, `tvosX64`, `watchosArm32`, and `watchosX64` targets which are no longer supported by Kotlin/Native.",
+        "plainText": "- Removed macosX64, tvosX64, watchosArm32, and watchosX64 targets which are no longer supported by Kotlin/Native.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Nothing yet!",
+        "plainText": "- Nothing yet!",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[1.2.1] - 2025-06-11",
+        "level": 2,
+        "markdown": "[1.2.1]: https://github.com/cashapp/turbine/releases/tag/1.2.1\n\n### Changed\n- In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.\n\n### Fixed\n- Calling `testIn` with a `CoroutineScope` that does not contain a `Job` no longer throws `IllegalStateException`.",
+        "plainText": "[1.2.1]: https://github.com/cashapp/turbine/releases/tag/1.2.1 ### Changed - In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/. ### Fixed - Calling testIn with a CoroutineScope that does not contain a Job no longer throws IllegalStateException.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.",
+        "plainText": "- In-development snapshots are now published to the Central Portal Snapshots repository at https://central.sonatype.com/repository/maven-snapshots/.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Calling `testIn` with a `CoroutineScope` that does not contain a `Job` no longer throws `IllegalStateException`.",
+        "plainText": "- Calling testIn with a CoroutineScope that does not contain a Job no longer throws IllegalStateException.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[1.2.0] - 2024-10-16",
+        "level": 2,
+        "markdown": "[1.2.0]: https://github.com/cashapp/turbine/releases/tag/1.2.0\n\n### Added\n- Add `wasmWasi` target.",
+        "plainText": "[1.2.0]: https://github.com/cashapp/turbine/releases/tag/1.2.0 ### Added - Add wasmWasi target.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Add `wasmWasi` target.",
+        "plainText": "- Add wasmWasi target.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[1.1.0] - 2024-03-06",
+        "level": 2,
+        "markdown": "[1.1.0]: https://github.com/cashapp/turbine/releases/tag/1.1.0\n\n### Changed\n- Add `wasmJs` target, remove `iosArm32` and `watchosX86` targets.\n- Throw unconsumed events if scope is externally canceled.",
+        "plainText": "[1.1.0]: https://github.com/cashapp/turbine/releases/tag/1.1.0 ### Changed - Add wasmJs target, remove iosArm32 and watchosX86 targets. - Throw unconsumed events if scope is externally canceled.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Add `wasmJs` target, remove `iosArm32` and `watchosX86` targets.\n- Throw unconsumed events if scope is externally canceled.",
+        "plainText": "- Add wasmJs target, remove iosArm32 and watchosX86 targets. - Throw unconsumed events if scope is externally canceled.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[1.0.0] - 2023-05-21",
+        "level": 2,
+        "markdown": "### Added\n- Add `turbineScope` DSL function which is now required for using `testIn`. This ensures that exceptions which occur within the test are no longer potentially lost.\n\n### Changed\n- Failed `Turbine`s which occur while testing a `Flow` (using `test { }`) will now have their failures eagerly reported.\n- Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.",
+        "plainText": "### Added - Add turbineScope DSL function which is now required for using testIn. This ensures that exceptions which occur within the test are no longer potentially lost. ### Changed - Failed Turbines which occur while testing a Flow (using test { }) will now have their failures eagerly reported. - Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Add `turbineScope` DSL function which is now required for using `testIn`. This ensures that exceptions which occur within the test are no longer potentially lost.",
+        "plainText": "- Add turbineScope DSL function which is now required for using testIn. This ensures that exceptions which occur within the test are no longer potentially lost.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Failed `Turbine`s which occur while testing a `Flow` (using `test { }`) will now have their failures eagerly reported.\n- Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.",
+        "plainText": "- Failed Turbines which occur while testing a Flow (using test { }) will now have their failures eagerly reported. - Build with Kotlin 1.8.22 and kotlinx.coroutines 1.7.1. Note: Future releases will not highlight the Kotlin or coroutines version unless important for some other reason.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.13.0] - 2023-05-11",
+        "level": 2,
+        "markdown": "### Added\n- New Kotlin/Native targets:\n  - `androidNativeArm32`\n  - `androidNativeArm64`\n  - `androidNativeX86`\n  - `androidNativeX64`\n  - `linuxArm64`\n  - `watchosDeviceArm64`\n\n### Changed\n- Build with Kotlin 1.8.21\n\nNote: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).",
+        "plainText": "### Added - New Kotlin/Native targets: - androidNativeArm32 - androidNativeArm64 - androidNativeX86 - androidNativeX64 - linuxArm64 - watchosDeviceArm64 ### Changed - Build with Kotlin 1.8.21 Note: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- New Kotlin/Native targets:\n  - `androidNativeArm32`\n  - `androidNativeArm64`\n  - `androidNativeX86`\n  - `androidNativeX64`\n  - `linuxArm64`\n  - `watchosDeviceArm64`",
+        "plainText": "- New Kotlin/Native targets: - androidNativeArm32 - androidNativeArm64 - androidNativeX86 - androidNativeX64 - linuxArm64 - watchosDeviceArm64",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Build with Kotlin 1.8.21\n\nNote: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).",
+        "plainText": "- Build with Kotlin 1.8.21 Note: This version has a transitive dependency on kotlinx.coroutines 1.7.0. If you are an Android user, you should be depending on kotlinx.coroutines 1.7.1 which graciously fixes a binary incompatibility with a Compose testing artifact (because they failed to heed its opt-in annotation which indicated that it was not a stable API).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.12.3]",
+        "level": 2,
+        "markdown": "### Fixed\n- Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.",
+        "plainText": "### Fixed - Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.",
+        "plainText": "- Ensure JVM classes target Java 8 rather than implicitly using the build JDK version.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.12.2]",
+        "level": 2,
+        "markdown": "### Changed\n- The default wall-clock timeout used to wait for an event has been increased from 1s to 3s.\n\n### Fixed\n- The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information.\n- Ensure `expectNoEvents()` fails if a completion or exception event occurred.\n- Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via `awaitError()`).",
+        "plainText": "### Changed - The default wall-clock timeout used to wait for an event has been increased from 1s to 3s. ### Fixed - The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information. - Ensure expectNoEvents() fails if a completion or exception event occurred. - Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via awaitError()).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- The default wall-clock timeout used to wait for an event has been increased from 1s to 3s.",
+        "plainText": "- The default wall-clock timeout used to wait for an event has been increased from 1s to 3s.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information.\n- Ensure `expectNoEvents()` fails if a completion or exception event occurred.\n- Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via `awaitError()`).",
+        "plainText": "- The exception thrown when no events have been received now includes the original timeout exception as its cause. This ensures the stacktrace contains the caller file and line information. - Ensure expectNoEvents() fails if a completion or exception event occurred. - Differentiate timeout and cancellation exceptions thrown from Turbine's own event timeout (which are thrown) from those which occur within the flow under test (which are available via awaitError()).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.12.1]",
+        "level": 2,
+        "markdown": "### Changed\n- Build with Kotlin 1.7.20\n\n### Fixed\n- `takeItem()` no longer throws an exception when returning a `null` value.\n- `await`-prefixed methods no longer interfere with virtual time control from a `TestScheduler` (such as inside `runTest`).",
+        "plainText": "### Changed - Build with Kotlin 1.7.20 ### Fixed - takeItem() no longer throws an exception when returning a null value. - await-prefixed methods no longer interfere with virtual time control from a TestScheduler (such as inside runTest).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Build with Kotlin 1.7.20",
+        "plainText": "- Build with Kotlin 1.7.20",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- `takeItem()` no longer throws an exception when returning a `null` value.\n- `await`-prefixed methods no longer interfere with virtual time control from a `TestScheduler` (such as inside `runTest`).",
+        "plainText": "- takeItem() no longer throws an exception when returning a null value. - await-prefixed methods no longer interfere with virtual time control from a TestScheduler (such as inside runTest).",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.12.0]",
+        "level": 2,
+        "markdown": "### Added\n- Support specifying a human-readable name for differentiating the failures of multiple Turbines\n\n### Fixed\n- Properly catch all `Throwable` subtypes from failures in flows and channels as events.",
+        "plainText": "### Added - Support specifying a human-readable name for differentiating the failures of multiple Turbines ### Fixed - Properly catch all Throwable subtypes from failures in flows and channels as events.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Support specifying a human-readable name for differentiating the failures of multiple Turbines",
+        "plainText": "- Support specifying a human-readable name for differentiating the failures of multiple Turbines",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Properly catch all `Throwable` subtypes from failures in flows and channels as events.",
+        "plainText": "- Properly catch all Throwable subtypes from failures in flows and channels as events.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.11.0]",
+        "level": 2,
+        "markdown": "### Added\n- Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a `timeout` argument or by using the `withTurbineTimeout` wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher.\n\n### Changed\n- When `runTest` (or any `TestCoroutineScheduler`) is in use, switch to the `UnconfinedTestScheduler` internally to ensure virtual time remains working.",
+        "plainText": "### Added - Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a timeout argument or by using the withTurbineTimeout wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher. ### Changed - When runTest (or any TestCoroutineScheduler) is in use, switch to the UnconfinedTestScheduler internally to ensure virtual time remains working.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a `timeout` argument or by using the `withTurbineTimeout` wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher.",
+        "plainText": "- Restore timeout support. By default a 1-second timeout will be enforced when awaiting an event. This can be customized by supplying a timeout argument or by using the withTurbineTimeout wrapper function. Timeouts will always use wall clock time even when using a virtual time dispatcher.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- When `runTest` (or any `TestCoroutineScheduler`) is in use, switch to the `UnconfinedTestScheduler` internally to ensure virtual time remains working.",
+        "plainText": "- When runTest (or any TestCoroutineScheduler) is in use, switch to the UnconfinedTestScheduler internally to ensure virtual time remains working.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.10.0]",
+        "level": 2,
+        "markdown": "### Changed\n- Remove `ReceiveTurbine.ignoreRemainingEvents` from public API.\n\n### Fixed\n- Restore usage of `Unconfined` dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.",
+        "plainText": "### Changed - Remove ReceiveTurbine.ignoreRemainingEvents from public API. ### Fixed - Restore usage of Unconfined dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Remove `ReceiveTurbine.ignoreRemainingEvents` from public API.",
+        "plainText": "- Remove ReceiveTurbine.ignoreRemainingEvents from public API.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Restore usage of `Unconfined` dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.",
+        "plainText": "- Restore usage of Unconfined dispatcher preventing value conflation (as much as possible) so that intermediate values can always be observed.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.9.0]",
+        "level": 2,
+        "markdown": "- `FlowTurbine` is now called `ReceiveTurbine`. This is the consume-only type with which you assert on events it has seen (historically only from a `Flow`).\n- New public `Turbine` type implements `ReceiveTurbine` but also allows you write events from a data source. Use this to implement fakes or collect events from non-`Flow` streams.\n- Extension functions on `ReceiveChannel` provide `ReceiveTurbine`-like assertion capabilities.\n- Support for legacy JS has been removed. Only JS IR is now supported.\n- Removed some APIs deprecated in 0.8.x.",
+        "plainText": "- FlowTurbine is now called ReceiveTurbine. This is the consume-only type with which you assert on events it has seen (historically only from a Flow). - New public Turbine type implements ReceiveTurbine but also allows you write events from a data source. Use this to implement fakes or collect events from non-Flow streams. - Extension functions on ReceiveChannel provide ReceiveTurbine-like assertion capabilities. - Support for legacy JS has been removed. Only JS IR is now supported. - Removed some APIs deprecated in 0.8.x.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.8.0]",
+        "level": 2,
+        "markdown": "### Added\n- New `testIn` API allows testing multiple flows without nesting lambdas.\n- New `skip(Int)` API can replace one or more calls to `awaitItem()` where the result is not needed.\n\n### Changed\n- Removed timeout parameter. The new `runTest` API from kotlinx.coroutines enforces a timeout automatically.\n- Documented that flows are implicitly canceled at the end of the `test` lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented.\n- Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.",
+        "plainText": "### Added - New testIn API allows testing multiple flows without nesting lambdas. - New skip(Int) API can replace one or more calls to awaitItem() where the result is not needed. ### Changed - Removed timeout parameter. The new runTest API from kotlinx.coroutines enforces a timeout automatically. - Documented that flows are implicitly canceled at the end of the test lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented. - Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- New `testIn` API allows testing multiple flows without nesting lambdas.\n- New `skip(Int)` API can replace one or more calls to `awaitItem()` where the result is not needed.",
+        "plainText": "- New testIn API allows testing multiple flows without nesting lambdas. - New skip(Int) API can replace one or more calls to awaitItem() where the result is not needed.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Removed timeout parameter. The new `runTest` API from kotlinx.coroutines enforces a timeout automatically.\n- Documented that flows are implicitly canceled at the end of the `test` lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented.\n- Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.",
+        "plainText": "- Removed timeout parameter. The new runTest API from kotlinx.coroutines enforces a timeout automatically. - Documented that flows are implicitly canceled at the end of the test lambda. This has been the behavior for a few versions by accident, but now it is explicit and documented. - Cancel (and friends) are now suspending functions to ensure that non-canceleable coroutines complete and their effects are observed deterministically.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.7.0]",
+        "level": 2,
+        "markdown": "### Changed\n- Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library\n  without worrying about incompatibilities with Kotlin version or coroutine library version.\n- Removed APIs deprecated in 0.6.x.",
+        "plainText": "### Changed - Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library without worrying about incompatibilities with Kotlin version or coroutine library version. - Removed APIs deprecated in 0.6.x.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library\n  without worrying about incompatibilities with Kotlin version or coroutine library version.\n- Removed APIs deprecated in 0.6.x.",
+        "plainText": "- Moved APIs using Kotlin's experimental time to separate extensions. You can now use the library without worrying about incompatibilities with Kotlin version or coroutine library version. - Removed APIs deprecated in 0.6.x.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.6.1]",
+        "level": 2,
+        "markdown": "### Added\n- Support Apple silicon targets for native users.",
+        "plainText": "### Added - Support Apple silicon targets for native users.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Support Apple silicon targets for native users.",
+        "plainText": "- Support Apple silicon targets for native users.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.6.0]",
+        "level": 2,
+        "markdown": "### Added\n- `expectMostRecentItem()` function consumes all received items and returns the most recent item.\n\n### Changed\n- Functions which may suspend to wait for an event are now prefixed with 'await'.",
+        "plainText": "### Added - expectMostRecentItem() function consumes all received items and returns the most recent item. ### Changed - Functions which may suspend to wait for an event are now prefixed with 'await'.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- `expectMostRecentItem()` function consumes all received items and returns the most recent item.",
+        "plainText": "- expectMostRecentItem() function consumes all received items and returns the most recent item.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Functions which may suspend to wait for an event are now prefixed with 'await'.",
+        "plainText": "- Functions which may suspend to wait for an event are now prefixed with 'await'.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.5.2]",
+        "level": 2,
+        "markdown": "### Fixed\n- Support running on a background thread with Kotlin/Native.",
+        "plainText": "### Fixed - Support running on a background thread with Kotlin/Native.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Support running on a background thread with Kotlin/Native.",
+        "plainText": "- Support running on a background thread with Kotlin/Native.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.5.1]",
+        "level": 2,
+        "markdown": "### Added\n- Support watchOS 64-bit.",
+        "plainText": "### Added - Support watchOS 64-bit.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Support watchOS 64-bit.",
+        "plainText": "- Support watchOS 64-bit.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.5.0]",
+        "level": 2,
+        "markdown": "### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0.",
+        "plainText": "### Changed - Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0.",
+        "plainText": "- Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.5.0-rc1]",
+        "level": 2,
+        "markdown": "### Changed\n- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0-RC.",
+        "plainText": "### Changed - Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0-RC.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Upgrade to Kotlin 1.5.0.\n- Upgrade to kotlinx.coroutines 1.5.0-RC.",
+        "plainText": "- Upgrade to Kotlin 1.5.0. - Upgrade to kotlinx.coroutines 1.5.0-RC.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.4.1]",
+        "level": 2,
+        "markdown": "### Changed\n- Upgrade to kotlinx.coroutines 1.4.3.\n- Removed requirement to opt-in to `@ExperimentalCoroutinesApi`.",
+        "plainText": "### Changed - Upgrade to kotlinx.coroutines 1.4.3. - Removed requirement to opt-in to @ExperimentalCoroutinesApi.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Upgrade to kotlinx.coroutines 1.4.3.\n- Removed requirement to opt-in to `@ExperimentalCoroutinesApi`.",
+        "plainText": "- Upgrade to kotlinx.coroutines 1.4.3. - Removed requirement to opt-in to @ExperimentalCoroutinesApi.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.4.0]",
+        "level": 2,
+        "markdown": "### Changed\n- Upgrade to Kotlin 1.4.30.",
+        "plainText": "### Changed - Upgrade to Kotlin 1.4.30.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Upgrade to Kotlin 1.4.30.",
+        "plainText": "- Upgrade to Kotlin 1.4.30.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.3.0]",
+        "level": 2,
+        "markdown": "### Added\n- `cancelAndConsumeRemainingEvents()` cancels the `Flow` and returns any unconsumed events which were already received.\n- `expectEvent()` waits for an event (item, complete, or error) and returns it as a sealed type `Event`.",
+        "plainText": "### Added - cancelAndConsumeRemainingEvents() cancels the Flow and returns any unconsumed events which were already received. - expectEvent() waits for an event (item, complete, or error) and returns it as a sealed type Event.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- `cancelAndConsumeRemainingEvents()` cancels the `Flow` and returns any unconsumed events which were already received.\n- `expectEvent()` waits for an event (item, complete, or error) and returns it as a sealed type `Event`.",
+        "plainText": "- cancelAndConsumeRemainingEvents() cancels the Flow and returns any unconsumed events which were already received. - expectEvent() waits for an event (item, complete, or error) and returns it as a sealed type Event.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.2.1]",
+        "level": 2,
+        "markdown": "### Added\n- Support Javascript IR backend.",
+        "plainText": "### Added - Support Javascript IR backend.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Added",
+        "level": 3,
+        "markdown": "- Support Javascript IR backend.",
+        "plainText": "- Support Javascript IR backend.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.2.0] - 2020-08-17",
+        "level": 2,
+        "markdown": "### Changed\n- Upgrade to Kotlin 1.4.",
+        "plainText": "### Changed - Upgrade to Kotlin 1.4.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Changed",
+        "level": 3,
+        "markdown": "- Upgrade to Kotlin 1.4.",
+        "plainText": "- Upgrade to Kotlin 1.4.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.1.1] - 2020-08-03",
+        "level": 2,
+        "markdown": "### Fixed\n- Use the [`Unconfined`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-unconfined.html) dispatcher for the internal flow collection coroutine which should eliminate the need to use `yield()` in tests.",
+        "plainText": "### Fixed - Use the Unconfined dispatcher for the internal flow collection coroutine which should eliminate the need to use yield() in tests.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "Fixed",
+        "level": 3,
+        "markdown": "- Use the [`Unconfined`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-unconfined.html) dispatcher for the internal flow collection coroutine which should eliminate the need to use `yield()` in tests.",
+        "plainText": "- Use the Unconfined dispatcher for the internal flow collection coroutine which should eliminate the need to use yield() in tests.",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      },
+      {
+        "title": "[0.1.0] - 2020-08-03",
+        "level": 2,
+        "markdown": "Initial release\n\n\n[1.0.0]: https://github.com/cashapp/turbine/releases/tag/1.0.0\n[0.13.0]: https://github.com/cashapp/turbine/releases/tag/0.13.0\n[0.12.3]: https://github.com/cashapp/turbine/releases/tag/0.12.3\n[0.12.2]: https://github.com/cashapp/turbine/releases/tag/0.12.2\n[0.12.1]: https://github.com/cashapp/turbine/releases/tag/0.12.1\n[0.12.0]: https://github.com/cashapp/turbine/releases/tag/0.12.0\n[0.11.0]: https://github.com/cashapp/turbine/releases/tag/0.11.0\n[0.10.0]: https://github.com/cashapp/turbine/releases/tag/0.10.0\n[0.9.0]: https://github.com/cashapp/turbine/releases/tag/0.9.0\n[0.8.0]: https://github.com/cashapp/turbine/releases/tag/0.8.0\n[0.7.0]: https://github.com/cashapp/turbine/releases/tag/0.7.0\n[0.6.1]: https://github.com/cashapp/turbine/releases/tag/0.6.1\n[0.6.0]: https://github.com/cashapp/turbine/releases/tag/0.6.0\n[0.5.2]: https://github.com/cashapp/turbine/releases/tag/0.5.2\n[0.5.1]: https://github.com/cashapp/turbine/releases/tag/0.5.1\n[0.5.0]: https://github.com/cashapp/turbine/releases/tag/0.5.0\n[0.5.0-rc1]: https://github.com/cashapp/turbine/releases/tag/0.5.0-rc1\n[0.4.1]: https://github.com/cashapp/turbine/releases/tag/0.4.1\n[0.4.0]: https://github.com/cashapp/turbine/releases/tag/0.4.0\n[0.3.0]: https://github.com/cashapp/turbine/releases/tag/0.3.0\n[0.2.1]: https://github.com/cashapp/turbine/releases/tag/0.2.1\n[0.2.0]: https://github.com/cashapp/turbine/releases/tag/0.2.0\n[0.1.1]: https://github.com/cashapp/turbine/releases/tag/0.1.1\n[0.1.0]: https://github.com/cashapp/turbine/releases/tag/0.1.0",
+        "plainText": "Initial release [1.0.0]: https://github.com/cashapp/turbine/releases/tag/1.0.0 [0.13.0]: https://github.com/cashapp/turbine/releases/tag/0.13.0 [0.12.3]: https://github.com/cashapp/turbine/releases/tag/0.12.3 [0.12.2]: https://github.com/cashapp/turbine/releases/tag/0.12.2 [0.12.1]: https://github.com/cashapp/turbine/releases/tag/0.12.1 [0.12.0]: https://github.com/cashapp/turbine/releases/tag/0.12.0 [0.11.0]: https://github.com/cashapp/turbine/releases/tag/0.11.0 [0.10.0]: https://github.com/cashapp/turbine/releases/tag/0.10.0 [0.9.0]: https://github.com/cashapp/turbine/releases/tag/0.9.0 [0.8.0]: https://github.com/cashapp/turbine/releases/tag/0.8.0 [0.7.0]: https://github.com/cashapp/turbine/releases/tag/0.7.0 [0.6.1]: https://github.com/cashapp/turbine/releases/tag/0.6.1 [0.6.0]: https://github.com/cashapp/turbine/releases/tag/0.6.0 [0.5.2]: https://github.com/cashapp/turbine/releases/tag/0.5.2 [0.5.1]: https://github.com/cashapp/turbine/releases/tag/0.5.1 [0.5.0]: https://github.com/cashapp/turbine/releases/tag/0.5.0 [0.5.0-rc1]: https://github.com/cashapp/turbine/releases/tag/0.5.0-rc1 [0.4.1]: https://github.com/cashapp/turbine/releases/tag/0.4.1 [0.4.0]: https://github.com/cashapp/turbine/releases/tag/0.4.0 [0.3.0]: https://github.com/cashapp/turbine/releases/tag/0.3.0 [0.2.1]: https://github.com/cashapp/turbine/releases/tag/0.2.1 [0.2.0]: https://github.com/cashapp/turbine/releases/tag/0.2.0 [0.1.1]: https://github.com/cashapp/turbine/releases/tag/0.1.1 [0.1.0]: https://github.com/cashapp/turbine/releases/tag/0.1.0",
+        "sourceFile": "CHANGELOG.md",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/CHANGELOG.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "kotlin",
+        "code": "flowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  assertEquals(\"two\", awaitItem())\n  awaitComplete()\n}",
+        "lineStart": 7,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "kotlin",
+        "code": "repositories {\n  mavenCentral()\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.2.1\")\n}",
+        "lineStart": 21,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "repositories {\n  maven {\n    url = uri(\"https://central.sonatype.com/repository/maven-snapshots/\")\n  }\n}\ndependencies {\n  testImplementation(\"app.cash.turbine:turbine:1.3.0-SNAPSHOT\")\n}",
+        "lineStart": 34,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "assertEquals(\"one\", turbine.awaitItem())",
+        "lineStart": 60,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "kotlin",
+        "code": "turbine.awaitComplete()",
+        "lineStart": 66,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "assertEquals(\"broken!\", turbine.awaitError().message)",
+        "lineStart": 72,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "kotlin",
+        "code": "someFlow.test {\n  // Validation code here!\n}",
+        "lineStart": 87,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "flowOf(\"one\").test {\n  assertEquals(\"one\", awaitItem())\n  awaitComplete()\n}",
+        "lineStart": 96,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "kotlin",
+        "code": "runTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope)\n    val turbine2 = flowOf(2).testIn(backgroundScope)\n    assertEquals(1, turbine1.awaitItem())\n    assertEquals(2, turbine2.awaitItem())\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}",
+        "lineStart": 109,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-10",
+        "language": "kotlin",
+        "code": "flowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n}",
+        "lineStart": 139,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "Exception in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete",
+        "lineStart": 144,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-12",
+        "language": "kotlin",
+        "code": "runTest {\n  turbineScope {\n    val turbine = flowOf(\"one\", \"two\").testIn(backgroundScope)\n    assertEquals(\"one\", turbine.awaitItem())\n  }\n}",
+        "lineStart": 153,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-13",
+        "language": "text",
+        "code": "Exception in thread \"main\" AssertionError:\n  Unconsumed events found:\n   - Item(two)\n   - Complete",
+        "lineStart": 161,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-14",
+        "language": "kotlin",
+        "code": "flowOf(\"one\", \"two\").test {\n  assertEquals(\"one\", awaitItem())\n  cancelAndIgnoreRemainingEvents()\n}",
+        "lineStart": 170,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-15",
+        "language": "kotlin",
+        "code": "flowOf(\"one\", \"two\", \"three\")\n  .map {\n    delay(100)\n    it\n  }\n  .test {\n    // 0 - 100ms -> no emission yet\n    // 100ms - 200ms -> \"one\" is emitted\n    // 200ms - 300ms -> \"two\" is emitted\n    // 300ms - 400ms -> \"three\" is emitted\n    delay(250)\n    assertEquals(\"two\", expectMostRecentItem())\n    cancelAndIgnoreRemainingEvents()\n  }",
+        "lineStart": 179,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-16",
+        "language": "kotlin",
+        "code": "flow { throw RuntimeException(\"broken!\") }.test {\n  assertEquals(\"broken!\", awaitError().message)\n}",
+        "lineStart": 203,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-17",
+        "language": "kotlin",
+        "code": "flow<Nothing> { throw RuntimeException(\"broken!\") }.test { }",
+        "lineStart": 212,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-18",
+        "language": "text",
+        "code": "app.cash.turbine.TurbineAssertionError: Unconsumed events found:\n - Error(RuntimeException)\n\tat app//app.cash.turbine.ChannelTurbine.ensureAllEventsConsumed(Turbine.kt:215)\n  ... 80 more\nCaused by: java.lang.RuntimeException: broken!\n\tat example.MainKt$main$1.invokeSuspend(FlowTest.kt:652)\n\t... 105 more",
+        "lineStart": 215,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-19",
+        "language": "kotlin",
+        "code": "class FakeNavigator : Navigator {\n  val goTos = Turbine<Screen>()\n\n  override fun goTo(screen: Screen) {\n    goTos.add(screen)\n  }\n}",
+        "lineStart": 231,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-20",
+        "language": "kotlin",
+        "code": "runTest {\n  val navigator = FakeNavigator()\n  val events: Flow<UiEvent> =\n    MutableSharedFlow<UiEvent>(extraBufferCapacity = 50)\n  val models: Flow<UiModel> =\n    makePresenter(navigator).present(events)\n  models.test {\n    assertEquals(UiModel(title = \"Hi there\"), awaitItem())\n    events.emit(UiEvent.Close)\n    assertEquals(Screens.Back, navigator.goTos.awaitItem())\n  }\n}",
+        "lineStart": 240,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-21",
+        "language": "kotlin",
+        "code": "val navigator = FakeNavigator()\nval events: PublishRelay<UiEvent> = PublishRelay.create()\n\nval models: Observable<UiModel> =\n  makePresenter(navigator).present(events)\nval testObserver = models.test()\ntestObserver.assertValue(UiModel(title = \"Hi there\"))\nevents.accept(UiEvent.Close)\nassertEquals(Screens.Back, navigator.goTos.takeItem())",
+        "lineStart": 260,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-22",
+        "language": "kotlin",
+        "code": "channelFlow {\n  withContext(IO) {\n    Thread.sleep(100)\n    send(\"item\")\n  }\n}.test {\n  assertEquals(\"item\", awaitItem())\n  awaitComplete()\n}",
+        "lineStart": 284,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-23",
+        "language": "kotlin",
+        "code": "channelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}",
+        "lineStart": 299,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-24",
+        "language": "kotlin",
+        "code": "channelFlow {\n  withContext(IO) {\n    repeat(10) {\n      Thread.sleep(200)\n      send(\"item $it\")\n    }\n  }\n}.test {\n  Thread.sleep(700)\n  cancel()\n\n  assertEquals(\"item 0\", awaitItem())\n  assertEquals(\"item 1\", awaitItem())\n  assertEquals(\"item 2\", awaitItem())\n}",
+        "lineStart": 316,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-25",
+        "language": "kotlin",
+        "code": "runTest {\n  turbineScope {\n    val turbine1 = flowOf(1).testIn(backgroundScope, name = \"turbine 1\")\n    val turbine2 = flowOf(2).testIn(backgroundScope, name = \"turbine 2\")\n    turbine1.awaitComplete()\n    turbine2.awaitComplete()\n  }\n}",
+        "lineStart": 339,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-26",
+        "language": "text",
+        "code": "Expected complete for turbine 1 but found Item(1)\napp.cash.turbine.TurbineAssertionError: Expected complete for turbine 1 but found Item(1)\n\tat app//app.cash.turbine.ChannelKt.unexpectedEvent(channel.kt:258)\n\tat app//app.cash.turbine.ChannelKt.awaitComplete(channel.kt:226)\n\tat app//app.cash.turbine.ChannelKt$awaitComplete$1.invokeSuspend(channel.kt)\n\tat app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\t...",
+        "lineStart": 349,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-27",
+        "language": "kotlin",
+        "code": "val mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.emit(1)\nmutableSharedFlow.test {\n  assertEquals(awaitItem(), 1)\n}",
+        "lineStart": 364,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-28",
+        "language": "text",
+        "code": "No value produced in 1s\njava.lang.AssertionError: No value produced in 1s\n\tat app.cash.turbine.ChannelKt.awaitEvent(channel.kt:90)\n\tat app.cash.turbine.ChannelKt$awaitEvent$1.invokeSuspend(channel.kt)\n\t(Coroutine boundary)\n\tat kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTestCoroutine$2.invokeSuspend(TestBuilders.kt:212)",
+        "lineStart": 371,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-29",
+        "language": "kotlin",
+        "code": "val mutableSharedFlow = MutableSharedFlow<Int>(replay = 0)\nmutableSharedFlow.test {\n  mutableSharedFlow.emit(1)\n  assertEquals(awaitItem(), 1)\n}",
+        "lineStart": 383,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-30",
+        "language": "kotlin",
+        "code": "flowOf(\"one\", \"two\").test(timeout = 10.milliseconds) {\n  ...\n}",
+        "lineStart": 406,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-31",
+        "language": "kotlin",
+        "code": "val standalone = Turbine<String>(timeout = 10.milliseconds)\nval flow = flowOf(\"one\").testIn(\n  scope = backgroundScope,\n  timeout = 10.milliseconds,\n)",
+        "lineStart": 416,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      },
+      {
+        "id": "code-32",
+        "language": "kotlin",
+        "code": "withTurbineTimeout(10.milliseconds) {\n  ...\n}",
+        "lineStart": 428,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/cashapp/turbine/trunk/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

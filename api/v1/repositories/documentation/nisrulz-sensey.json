@@ -1,0 +1,93 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-nisrulz-sensey",
+    "slug": "nisrulz-sensey",
+    "fullName": "nisrulz/sensey",
+    "repositoryUrl": "https://github.com/nisrulz/sensey",
+    "defaultBranch": "develop",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/nisrulz/sensey/develop/README.md",
+      "bytes": 3744,
+      "truncated": false,
+      "content": "![Banner](static/img/github_banner.png)\n\n[![Maven Central](https://img.shields.io/maven-central/v/com.github.nisrulz/sensey)](https://search.maven.org/artifact/com.github.nisrulz/sensey)\n[![GitHub stars](https://img.shields.io/github/stars/nisrulz/sensey.svg?style=social&label=Star)](https://github.com/nisrulz/sensey)\n[![GitHub forks](https://img.shields.io/github/forks/nisrulz/sensey.svg?style=social&label=Fork)](https://github.com/nisrulz/sensey/fork)\n\n[![API 23+](https://img.shields.io/badge/API-23%2B-orange.svg?style=flat)](https://android-arsenal.com/api?level=23)\n\nAndroid library that makes sensor event and gesture detection a breeze. Eliminates boilerplate for setting up sensor-based gesture detection.\n\n## Quick Start\n\n```kt\nimport com.github.nisrulz.sensey.senseyRegister\nimport com.github.nisrulz.sensey.gesture.shake.ShakeEvent\nimport com.github.nisrulz.sensey.gesture.flip.FlipEvent\n\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        senseyRegister(lifecycle) {\n            shakePlugin { event ->\n                when (event) {\n                    ShakeEvent.Detected -> println(\"Shake detected!\")\n                    ShakeEvent.Stopped  -> println(\"Shake stopped\")\n                }\n            }\n            flipPlugin { event ->\n                when (event) {\n                    FlipEvent.FaceUp   -> println(\"Face up\")\n                    FlipEvent.FaceDown -> println(\"Face down\")\n                }\n            }\n        }\n    }\n}\n```\n\n## Coroutines / Flow\n\nEvents as `Flow<T>` with lifecycle-aware collection:\n\n```kt\nimport com.github.nisrulz.sensey.flow.senseyFlow\n\ncontext.senseyFlow(lifecycle) {\n    shakePlugin { event ->\n        when (event) {\n            ShakeEvent.Detected -> println(\"Shake detected!\")\n            ShakeEvent.Stopped  -> println(\"Shake stopped\")\n        }\n    }\n}\n```\n\nAuto-collects on `STARTED`, pauses on `STOP`, cleans up on `DESTROY`. All gestures support it.\n\n```kt\n// Compose\nSenseyFlowEffect(lifecycle) {\n    shakePlugin { /* events */ }\n}\n```\n\nSee the **[coroutines/flow guide](docs/usage/coroutines-flow.md)** for details.\n\n## Gestures\n\nShake, Flip, Light, Proximity, Movement, Orientation, Chop, TapOnBack, WristTwist, Wave, Scoop, PickupDevice, TiltDirection, RotationAngle, PinchScale, TouchType, EdgeSwipe, DiagonalSwipe, SoundLevel, Step, TurnOver, DeviceSpin, RaiseToEar, Clap, NodGesture, HeadShake.\n\nSee the **[usage guide](docs/usage/)** for events, parameters, and examples.\n\n## Checkout\n\n- 📖 [Full usage guide](docs/usage/)\n- 💡 [Overview](docs/usage/overview.md)\n- 🌊 [Coroutines / Flow](docs/usage/coroutines-flow.md)\n- 🔧 [Context-specific usage](docs/usage/context-specific-usage.md) (Compose, Service, WorkManager)\n- 📐 [Architecture](docs/development/architecture.md)\n- 🛠 [Development guide](docs/development/)\n- 📜 [Changelog](https://github.com/nisrulz/sensey/releases)\n\n## Including in your project\n\n```gradle\nimplementation 'com.github.nisrulz:sensey:{latest version}'\n```\n\n*Latest version on [Maven Central](https://search.maven.org/artifact/com.github.nisrulz/sensey).*\n\nSensey declares its dependencies as `compileOnly`. Depending on which features you use,\nadd the required deps:\n\n| Feature | Required dependency |\n|---|---|\n| Lifecycle-aware registration | `androidx.lifecycle:lifecycle-common` |\n| Flow-based API (SenseyFlow) | `kotlinx-coroutines-core` |\n| Touch gesture plugins | `androidx.compose.ui`, `androidx.compose.foundation` |\n\nSensor-only plugins (shake, flip, light, proximity, etc.) work with just `sensey` alone.\n\n## License\n\nLicensed under the [Apache License, Version 2.0](LICENSE.txt).\n\nCopyright 2016 Nishant Srivastava\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "```kt\nimport com.github.nisrulz.sensey.senseyRegister\nimport com.github.nisrulz.sensey.gesture.shake.ShakeEvent\nimport com.github.nisrulz.sensey.gesture.flip.FlipEvent\n\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        senseyRegister(lifecycle) {\n            shakePlugin { event ->\n                when (event) {\n                    ShakeEvent.Detected -> println(\"Shake detected!\")\n                    ShakeEvent.Stopped  -> println(\"Shake stopped\")\n                }\n            }\n            flipPlugin { event ->\n                when (event) {\n                    FlipEvent.FaceUp   -> println(\"Face up\")\n                    FlipEvent.FaceDown -> println(\"Face down\")\n                }\n            }\n        }\n    }\n}\n```",
+        "plainText": "kt import com.github.nisrulz.sensey.senseyRegister import com.github.nisrulz.sensey.gesture.shake.ShakeEvent import com.github.nisrulz.sensey.gesture.flip.FlipEvent class MainActivity : ComponentActivity() { override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState) senseyRegister(lifecycle) { shakePlugin { event -> when (event) { ShakeEvent.Detected -> println(\"Shake detected!\") ShakeEvent.Stopped -> println(\"Shake stopped\") } } flipPlugin { event -> when (event) { FlipEvent.FaceUp -> println(\"Face up\") FlipEvent.FaceDown -> println(\"Face down\") } } } } }"
+      },
+      {
+        "title": "Coroutines / Flow",
+        "level": 2,
+        "markdown": "Events as `Flow<T>` with lifecycle-aware collection:\n\n```kt\nimport com.github.nisrulz.sensey.flow.senseyFlow\n\ncontext.senseyFlow(lifecycle) {\n    shakePlugin { event ->\n        when (event) {\n            ShakeEvent.Detected -> println(\"Shake detected!\")\n            ShakeEvent.Stopped  -> println(\"Shake stopped\")\n        }\n    }\n}\n```\n\nAuto-collects on `STARTED`, pauses on `STOP`, cleans up on `DESTROY`. All gestures support it.\n\n```kt\n// Compose\nSenseyFlowEffect(lifecycle) {\n    shakePlugin { /* events */ }\n}\n```\n\nSee the **[coroutines/flow guide](docs/usage/coroutines-flow.md)** for details.",
+        "plainText": "Events as Flow with lifecycle-aware collection: kt import com.github.nisrulz.sensey.flow.senseyFlow context.senseyFlow(lifecycle) { shakePlugin { event -> when (event) { ShakeEvent.Detected -> println(\"Shake detected!\") ShakeEvent.Stopped -> println(\"Shake stopped\") } } } Auto-collects on STARTED, pauses on STOP, cleans up on DESTROY. All gestures support it. kt // Compose SenseyFlowEffect(lifecycle) { shakePlugin { /* events */ } } See the **coroutines/flow guide** for details."
+      },
+      {
+        "title": "Gestures",
+        "level": 2,
+        "markdown": "Shake, Flip, Light, Proximity, Movement, Orientation, Chop, TapOnBack, WristTwist, Wave, Scoop, PickupDevice, TiltDirection, RotationAngle, PinchScale, TouchType, EdgeSwipe, DiagonalSwipe, SoundLevel, Step, TurnOver, DeviceSpin, RaiseToEar, Clap, NodGesture, HeadShake.\n\nSee the **[usage guide](docs/usage/)** for events, parameters, and examples.",
+        "plainText": "Shake, Flip, Light, Proximity, Movement, Orientation, Chop, TapOnBack, WristTwist, Wave, Scoop, PickupDevice, TiltDirection, RotationAngle, PinchScale, TouchType, EdgeSwipe, DiagonalSwipe, SoundLevel, Step, TurnOver, DeviceSpin, RaiseToEar, Clap, NodGesture, HeadShake. See the **usage guide** for events, parameters, and examples."
+      },
+      {
+        "title": "Checkout",
+        "level": 2,
+        "markdown": "- 📖 [Full usage guide](docs/usage/)\n- 💡 [Overview](docs/usage/overview.md)\n- 🌊 [Coroutines / Flow](docs/usage/coroutines-flow.md)\n- 🔧 [Context-specific usage](docs/usage/context-specific-usage.md) (Compose, Service, WorkManager)\n- 📐 [Architecture](docs/development/architecture.md)\n- 🛠 [Development guide](docs/development/)\n- 📜 [Changelog](https://github.com/nisrulz/sensey/releases)",
+        "plainText": "- 📖 Full usage guide - 💡 Overview - 🌊 Coroutines / Flow - 🔧 Context-specific usage (Compose, Service, WorkManager) - 📐 Architecture - 🛠 Development guide - 📜 Changelog"
+      },
+      {
+        "title": "Including in your project",
+        "level": 2,
+        "markdown": "```gradle\nimplementation 'com.github.nisrulz:sensey:{latest version}'\n```\n\n*Latest version on [Maven Central](https://search.maven.org/artifact/com.github.nisrulz/sensey).*\n\nSensey declares its dependencies as `compileOnly`. Depending on which features you use,\nadd the required deps:\n\n| Feature | Required dependency |\n|---|---|\n| Lifecycle-aware registration | `androidx.lifecycle:lifecycle-common` |\n| Flow-based API (SenseyFlow) | `kotlinx-coroutines-core` |\n| Touch gesture plugins | `androidx.compose.ui`, `androidx.compose.foundation` |\n\nSensor-only plugins (shake, flip, light, proximity, etc.) work with just `sensey` alone.",
+        "plainText": "gradle implementation 'com.github.nisrulz:sensey:{latest version}' *Latest version on Maven Central.* Sensey declares its dependencies as compileOnly. Depending on which features you use, add the required deps: | Feature | Required dependency | |---|---| | Lifecycle-aware registration | androidx.lifecycle:lifecycle-common | | Flow-based API (SenseyFlow) | kotlinx-coroutines-core | | Touch gesture plugins | androidx.compose.ui, androidx.compose.foundation | Sensor-only plugins (shake, flip, light, proximity, etc.) work with just sensey alone."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Licensed under the [Apache License, Version 2.0](LICENSE.txt).\n\nCopyright 2016 Nishant Srivastava",
+        "plainText": "Licensed under the Apache License, Version 2.0. Copyright 2016 Nishant Srivastava"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "kt",
+        "code": "import com.github.nisrulz.sensey.senseyRegister\nimport com.github.nisrulz.sensey.gesture.shake.ShakeEvent\nimport com.github.nisrulz.sensey.gesture.flip.FlipEvent\n\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        senseyRegister(lifecycle) {\n            shakePlugin { event ->\n                when (event) {\n                    ShakeEvent.Detected -> println(\"Shake detected!\")\n                    ShakeEvent.Stopped  -> println(\"Shake stopped\")\n                }\n            }\n            flipPlugin { event ->\n                when (event) {\n                    FlipEvent.FaceUp   -> println(\"Face up\")\n                    FlipEvent.FaceDown -> println(\"Face down\")\n                }\n            }\n        }\n    }\n}",
+        "lineStart": 14,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "kt",
+        "code": "import com.github.nisrulz.sensey.flow.senseyFlow\n\ncontext.senseyFlow(lifecycle) {\n    shakePlugin { event ->\n        when (event) {\n            ShakeEvent.Detected -> println(\"Shake detected!\")\n            ShakeEvent.Stopped  -> println(\"Shake stopped\")\n        }\n    }\n}",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kt",
+        "code": "// Compose\nSenseyFlowEffect(lifecycle) {\n    shakePlugin { /* events */ }\n}",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "gradle",
+        "code": "implementation 'com.github.nisrulz:sensey:{latest version}'",
+        "lineStart": 86,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

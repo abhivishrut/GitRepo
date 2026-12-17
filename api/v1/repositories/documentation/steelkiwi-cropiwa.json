@@ -1,0 +1,243 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-steelkiwi-cropiwa",
+    "slug": "steelkiwi-cropiwa",
+    "fullName": "steelkiwi/cropiwa",
+    "repositoryUrl": "https://github.com/steelkiwi/cropiwa",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/steelkiwi/cropiwa/master/README.md",
+      "bytes": 6417,
+      "truncated": false,
+      "content": "# CropIwa\n\n\n[![Made in SteelKiwi](https://github.com/steelkiwi/Getting-started-with-Kotlin/blob/master/made_in_steelkiwi.png)](http://steelkiwi.com/blog/)\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-CropIwa-brightgreen.svg?style=flat)](https://android-arsenal.com/details/1/5511)\n\nThe library is a highly configurable widget for image cropping. \n\n![GifSample1](https://github.com/polyak01/cropiwa/blob/master/assets/3J8gYWC.gif)\n\n## Gradle \nAdd this into your dependencies block.\n```\ncompile 'com.steelkiwi:cropiwa:1.0.3'\n```\n## Sample\nPlease see the [sample app](sample/src/main/java/com/steelkiwi/cropiwa/sample) for library usage examples.\n\n## Wiki\nThe library has a modular architecture, which makes it highly configurable. For info on how to configure `CropIwaView` refer to the sections\nbelow.\n\nOne of the useful features is that you don't have to wait for a result - after crop request is done, simply switch to another \nscreen and wait for the result in a form of broadcast. \n\n### Usage:\n Add CropIwa to your xml:\n```xml\n<com.steelkiwi.cropiwa.CropIwaView\n  android:id=\"@+id/crop_view\"\n  android:layout_width=\"match_parent\"\n  android:layout_height=\"match_parent\" />\n```\n### Image saving\n```java\ncropView.crop(new CropIwaSaveConfig.Builder(destinationUri)\n  .setCompressFormat(Bitmap.CompressFormat.PNG)\n  .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used\n  .setQuality(100) //Hint for lossy compression formats\n  .build());\n```\n### Callbacks\nCropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance\n```java\ncropView.setCropSaveCompleteListener(bitmapUri -> {\n  //Do something\n});\n\ncropView.setErrorListener(error -> {\n  //Do something\n});\n```\nor work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to `Context`.\n```java\nCropIwaResultReceiver resultReceiver = new CropIwaResultReceiver();\nresultReceiver.setListener(resultListener);\nresultReceiver.register(context);\n\n//Don't forget to unregister it when you are done\nresultReceiver.unregister(context);\n```\nYou can subscribe for changes in `CropIwaView`s configs. Listeners will be notified anytime `.apply()` is called.\n```java\ncropIwaView.configureOverlay().addConfigChangeListener(listener);\ncropIwaView.configureImage().addConfigChangeListener(listener)\n```\n### Basic View Configuration\n* Enable user to resize a crop area. Default is true. \n```java\napp:ci_dynamic_aspect_ratio=\"true|false\"\n\ncropView.configureOverlay()\n  .setDynamicCrop(enabled)\n  .apply();\n```\n* Draw a 3x3 grid. Default is true.\n```java\napp:ci_draw_grid=\"true|false\"\n\ncropView.configureOverlay()\n  .setShouldDrawGrid(draw)\n  .apply();\n```\n* Set an initial crop area's aspect ratio.\n```java\napp:ci_aspect_ratio_w=\"16\"\napp:ci_aspect_ratio_h=\"9\"\n\ncropView.configureOverlay()\n  .setAspectRatio(new AspectRatio(16, 9))\n  .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image\n  .apply();\n```\n* Initial image position. Behavior is similar to ImageView's scaleType.\n```java\napp:ci_initial_position=\"centerCrop|centerInside\"\n\ncropView.configureImage()\n  .setImageInitialPosition(position)\n  .apply();\n```\n* Set current scale of the image.\n```java\n//Value is a float from 0.01f to 1\ncropIwaView.configureImage()\n  .setScale(scale)\n  .apply();\n```\n* Enable pinch gesture to scale an image.\n```java\napp:ci_scale_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageScaleEnabled(enabled)\n  .apply();\n```\n* Enable finger drag to translate an image.\n```java\napp:ci_translation_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageTranslationEnabled(enabled)\n  .apply();\n```\n* Choosing from default crop area shapes. Default is rectangle.\n```java\napp:ci_crop_shape=\"rectangle|oval\"\n\ncropView.configureOverlay()\n  .setCropShape(new CropIwaRectShape(cropView.configureOverlay()))\n  .setCropShape(new CropIwaOvalShape(cropView.configureOverlay()))\n  .apply();\n```\n* You can set a min-max scale. Default min is 0.7, default max is 3.\n```java\napp:ci_max_scale=\"1f\"\n\ncropView.configureImage()\n  .setMinScale(minScale)\n  .setMaxScale(maxScale)\n  .apply();\n```\n* Crop area min size.\n```java\napp:ci_min_crop_width=\"40dp\"\napp:ci_min_crop_height=\"40dp\"\n\ncropView.configureOverlay()\n  .setMinWidth(dps)\n  .setMinHeight(dps)\n  .apply();\n```\n* Dimensions.\n```java\napp:ci_border_width=\"1dp\"\napp:ci_corner_width=\"1dp\"\napp:ci_grid_width=\"1dp\"\n\ncropView.configureOverlay()\n  .setBorderStrokeWidth(dps)\n  .setCornerStrokeWidth(dps)\n  .setGridStrokeWidth(dps)\n  .apply();\n```\n* Colors.\n```java\napp:ci_border_color=\"#fff\"\napp:ci_corner_color=\"#fff\"\napp:ci_grid_color=\"#fff\"\napp:ci_overlay_color=\"#fff\"\n\ncropView.configureOverlay()\n  .setBorderColor(Color.WHITE)\n  .setCornerColor(Color.WHITE)\n  .setGridColor(Color.WHITE)\n  .setOverlayColor(Color.WHITE)\n  .apply();\n```\n### Advanced View Configuration\nYou can work directly with `Paint` objects. This gives you an ability, for example, to draw a grid with dashed effect.\n```java\nPaint gridPaint = cropView.configureOverlay()\n  .getCropShape()\n  .getGridPaint();\ngridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0));\n```\nYou can obtain other `Paint`s in the same way.\n```java\nCropIwaOverlayConfig config = cropView.configureOverlay();\nCropIwaShape shape = config.getCropShape();\nshape.getGridPaint();\nshape.getBorderPaint();\nshape.getCornerPaint();\n```\nYou can also create custom crop area shapes. Just extend `CropIwaShape` (for an example refer to [CropIwaOvalShape](library/src/main/java/com/steelkiwi/cropiwa/shape/CropIwaOvalShape.java)) and set an instance of you class using:\n```java\ncropView.configureOverlay()\n  .setCropShape(new MyAwesomeShape())\n  .apply();\n```\n\n## License\n```\nCopyright © 2017 SteelKiwi, http://steelkiwi.com\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "CropIwa",
+        "level": 1,
+        "markdown": "[![Made in SteelKiwi](https://github.com/steelkiwi/Getting-started-with-Kotlin/blob/master/made_in_steelkiwi.png)](http://steelkiwi.com/blog/)\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-CropIwa-brightgreen.svg?style=flat)](https://android-arsenal.com/details/1/5511)\n\nThe library is a highly configurable widget for image cropping. \n\n![GifSample1](https://github.com/polyak01/cropiwa/blob/master/assets/3J8gYWC.gif)\n\n## Gradle \nAdd this into your dependencies block.\n```\ncompile 'com.steelkiwi:cropiwa:1.0.3'\n```\n## Sample\nPlease see the [sample app](sample/src/main/java/com/steelkiwi/cropiwa/sample) for library usage examples.\n\n## Wiki\nThe library has a modular architecture, which makes it highly configurable. For info on how to configure `CropIwaView` refer to the sections\nbelow.\n\nOne of the useful features is that you don't have to wait for a result - after crop request is done, simply switch to another \nscreen and wait for the result in a form of broadcast. \n\n### Usage:\n Add CropIwa to your xml:\n```xml\n<com.steelkiwi.cropiwa.CropIwaView\n  android:id=\"@+id/crop_view\"\n  android:layout_width=\"match_parent\"\n  android:layout_height=\"match_parent\" />\n```\n### Image saving\n```java\ncropView.crop(new CropIwaSaveConfig.Builder(destinationUri)\n  .setCompressFormat(Bitmap.CompressFormat.PNG)\n  .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used\n  .setQuality(100) //Hint for lossy compression formats\n  .build());\n```\n### Callbacks\nCropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance\n```java\ncropView.setCropSaveCompleteListener(bitmapUri -> {\n  //Do something\n});\n\ncropView.setErrorListener(error -> {\n  //Do something\n});\n```\nor work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to `Context`.\n```java\nCropIwaResultReceiver resultReceiver = new CropIwaResultReceiver();\nresultReceiver.setListener(resultListener);\nresultReceiver.register(context);\n\n//Don't forget to unregister it when you are done\nresultReceiver.unregister(context);\n```\nYou can subscribe for changes in `CropIwaView`s configs. Listeners will be notified anytime `.apply()` is called.\n```java\ncropIwaView.configureOverlay().addConfigChangeListener(listener);\ncropIwaView.configureImage().addConfigChangeListener(listener)\n```\n### Basic View Configuration\n* Enable user to resize a crop area. Default is true. \n```java\napp:ci_dynamic_aspect_ratio=\"true|false\"\n\ncropView.configureOverlay()\n  .setDynamicCrop(enabled)\n  .apply();\n```\n* Draw a 3x3 grid. Default is true.\n```java\napp:ci_draw_grid=\"true|false\"\n\ncropView.configureOverlay()\n  .setShouldDrawGrid(draw)\n  .apply();\n```\n* Set an initial crop area's aspect ratio.\n```java\napp:ci_aspect_ratio_w=\"16\"\napp:ci_aspect_ratio_h=\"9\"\n\ncropView.configureOverlay()\n  .setAspectRatio(new AspectRatio(16, 9))\n  .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image\n  .apply();\n```\n* Initial image position. Behavior is similar to ImageView's scaleType.\n```java\napp:ci_initial_position=\"centerCrop|centerInside\"\n\ncropView.configureImage()\n  .setImageInitialPosition(position)\n  .apply();\n```\n* Set current scale of the image.\n```java\n//Value is a float from 0.01f to 1\ncropIwaView.configureImage()\n  .setScale(scale)\n  .apply();\n```\n* Enable pinch gesture to scale an image.\n```java\napp:ci_scale_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageScaleEnabled(enabled)\n  .apply();\n```\n* Enable finger drag to translate an image.\n```java\napp:ci_translation_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageTranslationEnabled(enabled)\n  .apply();\n```\n* Choosing from default crop area shapes. Default is rectangle.\n```java\napp:ci_crop_shape=\"rectangle|oval\"\n\ncropView.configureOverlay()\n  .setCropShape(new CropIwaRectShape(cropView.configureOverlay()))\n  .setCropShape(new CropIwaOvalShape(cropView.configureOverlay()))\n  .apply();\n```\n* You can set a min-max scale. Default min is 0.7, default max is 3.\n```java\napp:ci_max_scale=\"1f\"\n\ncropView.configureImage()\n  .setMinScale(minScale)\n  .setMaxScale(maxScale)\n  .apply();\n```\n* Crop area min size.\n```java\napp:ci_min_crop_width=\"40dp\"\napp:ci_min_crop_height=\"40dp\"\n\ncropView.configureOverlay()\n  .setMinWidth(dps)\n  .setMinHeight(dps)\n  .apply();\n```\n* Dimensions.\n```java\napp:ci_border_width=\"1dp\"\napp:ci_corner_width=\"1dp\"\napp:ci_grid_width=\"1dp\"\n\ncropView.configureOverlay()\n  .setBorderStrokeWidth(dps)\n  .setCornerStrokeWidth(dps)\n  .setGridStrokeWidth(dps)\n  .apply();\n```\n* Colors.\n```java\napp:ci_border_color=\"#fff\"\napp:ci_corner_color=\"#fff\"\napp:ci_grid_color=\"#fff\"\napp:ci_overlay_color=\"#fff\"\n\ncropView.configureOverlay()\n  .setBorderColor(Color.WHITE)\n  .setCornerColor(Color.WHITE)\n  .setGridColor(Color.WHITE)\n  .setOverlayColor(Color.WHITE)\n  .apply();\n```\n### Advanced View Configuration\nYou can work directly with `Paint` objects. This gives you an ability, for example, to draw a grid with dashed effect.\n```java\nPaint gridPaint = cropView.configureOverlay()\n  .getCropShape()\n  .getGridPaint();\ngridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0));\n```\nYou can obtain other `Paint`s in the same way.\n```java\nCropIwaOverlayConfig config = cropView.configureOverlay();\nCropIwaShape shape = config.getCropShape();\nshape.getGridPaint();\nshape.getBorderPaint();\nshape.getCornerPaint();\n```\nYou can also create custom crop area shapes. Just extend `CropIwaShape` (for an example refer to [CropIwaOvalShape](library/src/main/java/com/steelkiwi/cropiwa/shape/CropIwaOvalShape.java)) and set an instance of you class using:\n```java\ncropView.configureOverlay()\n  .setCropShape(new MyAwesomeShape())\n  .apply();\n```\n\n## License\n```\nCopyright © 2017 SteelKiwi, http://steelkiwi.com\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```",
+        "plainText": "The library is a highly configurable widget for image cropping. ## Gradle Add this into your dependencies block. compile 'com.steelkiwi:cropiwa:1.0.3' ## Sample Please see the sample app for library usage examples. ## Wiki The library has a modular architecture, which makes it highly configurable. For info on how to configure CropIwaView refer to the sections below. One of the useful features is that you don't have to wait for a result - after crop request is done, simply switch to another screen and wait for the result in a form of broadcast. ### Usage: Add CropIwa to your xml: xml ### Image saving java cropView.crop(new CropIwaSaveConfig.Builder(destinationUri) .setCompressFormat(Bitmap.CompressFormat.PNG) .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used .setQuality(100) //Hint for lossy compression formats .build()); ### Callbacks Cropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance java cropView.setCropSaveCompleteListener(bitmapUri -> { //Do something }); cropView.setErrorListener(error -> { //Do something }); or work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to Context. java CropIwaResultReceiver resultReceiver = new CropIwaResultReceiver(); resultReceiver.setListener(resultListener); resultReceiver.register(context); //Don't forget to unregister it when you are done resultReceiver.unregister(context); You can subscribe for changes in CropIwaViews configs. Listeners will be notified anytime .apply() is called. java cropIwaView.configureOverlay().addConfigChangeListener(listener); cropIwaView.configureImage().addConfigChangeListener(listener) ### Basic View Configuration * Enable user to resize a crop area. Default is true. java app:ci_dynamic_aspect_ratio=\"true|false\" cropView.configureOverlay() .setDynamicCrop(enabled) .apply(); * Draw a 3x3 grid. Default is true. java app:ci_draw_grid=\"true|false\" cropView.configureOverlay() .setShouldDrawGrid(draw) .apply(); * Set an initial crop area's aspect ratio. java app:ci_aspect_ratio_w=\"16\" app:ci_aspect_ratio_h=\"9\" cropView.configureOverlay() .setAspectRatio(new AspectRatio(16, 9)) .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image .apply(); * Initial image position. Behavior is similar to ImageView's scaleType. java app:ci_initial_position=\"centerCrop|centerInside\" cropView.configureImage() .setImageInitialPosition(position) .apply(); * Set current scale of the image. java //Value is a float from 0.01f to 1 cropIwaView.configureImage() .setScale(scale) .apply(); * Enable pinch gesture to scale an image. java app:ci_scale_enabled=\"true|false\" cropView.configureImage() .setImageScaleEnabled(enabled) .apply(); * Enable finger drag to translate an image. java app:ci_translation_enabled=\"true|false\" cropView.configureImage() .setImageTranslationEnabled(enabled) .apply(); * Choosing from default crop area shapes. Default is rectangle. java app:ci_crop_shape=\"rectangle|oval\" cropView.configureOverlay() .setCropShape(new CropIwaRectShape(cropView.configureOverlay())) .setCropShape(new CropIwaOvalShape(cropView.configureOverlay())) .apply(); * You can set a min-max scale. Default min is 0.7, default max is 3. java app:ci_max_scale=\"1f\" cropView.configureImage() .setMinScale(minScale) .setMaxScale(maxScale) .apply(); * Crop area min size. java app:ci_min_crop_width=\"40dp\" app:ci_min_crop_height=\"40dp\" cropView.configureOverlay() .setMinWidth(dps) .setMinHeight(dps) .apply(); * Dimensions. java app:ci_border_width=\"1dp\" app:ci_corner_width=\"1dp\" app:ci_grid_width=\"1dp\" cropView.configureOverlay() .setBorderStrokeWidth(dps) .setCornerStrokeWidth(dps) .setGridStrokeWidth(dps) .apply(); * Colors. java app:ci_border_color=\"#fff\" app:ci_corner_color=\"#fff\" app:ci_grid_color=\"#fff\" app:ci_overlay_color=\"#fff\" cropView.configureOverlay() .setBorderColor(Color.WHITE) .setCornerColor(Color.WHITE) .setGridColor(Color.WHITE) .setOverlayColor(Color.WHITE) .apply(); ### Advanced View Configuration You can work directly with Paint objects. This gives you an ability, for example, to draw a grid with dashed effect. java Paint gridPaint = cropView.configureOverlay() .getCropShape() .getGridPaint(); gridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0)); You can obtain other Paints in the same way. java CropIwaOverlayConfig config = cropView.configureOverlay(); CropIwaShape shape = config.getCropShape(); shape.getGridPaint(); shape.getBorderPaint(); shape.getCornerPaint(); You can also create custom crop area shapes. Just extend CropIwaShape (for an example refer to CropIwaOvalShape) and set an instance of you class using: java cropView.configureOverlay() .setCropShape(new MyAwesomeShape()) .apply(); ## License Copyright © 2017 SteelKiwi, http://steelkiwi.com Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      },
+      {
+        "title": "Gradle",
+        "level": 2,
+        "markdown": "Add this into your dependencies block.\n```\ncompile 'com.steelkiwi:cropiwa:1.0.3'\n```",
+        "plainText": "Add this into your dependencies block. compile 'com.steelkiwi:cropiwa:1.0.3'"
+      },
+      {
+        "title": "Sample",
+        "level": 2,
+        "markdown": "Please see the [sample app](sample/src/main/java/com/steelkiwi/cropiwa/sample) for library usage examples.",
+        "plainText": "Please see the sample app for library usage examples."
+      },
+      {
+        "title": "Wiki",
+        "level": 2,
+        "markdown": "The library has a modular architecture, which makes it highly configurable. For info on how to configure `CropIwaView` refer to the sections\nbelow.\n\nOne of the useful features is that you don't have to wait for a result - after crop request is done, simply switch to another \nscreen and wait for the result in a form of broadcast. \n\n### Usage:\n Add CropIwa to your xml:\n```xml\n<com.steelkiwi.cropiwa.CropIwaView\n  android:id=\"@+id/crop_view\"\n  android:layout_width=\"match_parent\"\n  android:layout_height=\"match_parent\" />\n```\n### Image saving\n```java\ncropView.crop(new CropIwaSaveConfig.Builder(destinationUri)\n  .setCompressFormat(Bitmap.CompressFormat.PNG)\n  .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used\n  .setQuality(100) //Hint for lossy compression formats\n  .build());\n```\n### Callbacks\nCropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance\n```java\ncropView.setCropSaveCompleteListener(bitmapUri -> {\n  //Do something\n});\n\ncropView.setErrorListener(error -> {\n  //Do something\n});\n```\nor work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to `Context`.\n```java\nCropIwaResultReceiver resultReceiver = new CropIwaResultReceiver();\nresultReceiver.setListener(resultListener);\nresultReceiver.register(context);\n\n//Don't forget to unregister it when you are done\nresultReceiver.unregister(context);\n```\nYou can subscribe for changes in `CropIwaView`s configs. Listeners will be notified anytime `.apply()` is called.\n```java\ncropIwaView.configureOverlay().addConfigChangeListener(listener);\ncropIwaView.configureImage().addConfigChangeListener(listener)\n```\n### Basic View Configuration\n* Enable user to resize a crop area. Default is true. \n```java\napp:ci_dynamic_aspect_ratio=\"true|false\"\n\ncropView.configureOverlay()\n  .setDynamicCrop(enabled)\n  .apply();\n```\n* Draw a 3x3 grid. Default is true.\n```java\napp:ci_draw_grid=\"true|false\"\n\ncropView.configureOverlay()\n  .setShouldDrawGrid(draw)\n  .apply();\n```\n* Set an initial crop area's aspect ratio.\n```java\napp:ci_aspect_ratio_w=\"16\"\napp:ci_aspect_ratio_h=\"9\"\n\ncropView.configureOverlay()\n  .setAspectRatio(new AspectRatio(16, 9))\n  .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image\n  .apply();\n```\n* Initial image position. Behavior is similar to ImageView's scaleType.\n```java\napp:ci_initial_position=\"centerCrop|centerInside\"\n\ncropView.configureImage()\n  .setImageInitialPosition(position)\n  .apply();\n```\n* Set current scale of the image.\n```java\n//Value is a float from 0.01f to 1\ncropIwaView.configureImage()\n  .setScale(scale)\n  .apply();\n```\n* Enable pinch gesture to scale an image.\n```java\napp:ci_scale_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageScaleEnabled(enabled)\n  .apply();\n```\n* Enable finger drag to translate an image.\n```java\napp:ci_translation_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageTranslationEnabled(enabled)\n  .apply();\n```\n* Choosing from default crop area shapes. Default is rectangle.\n```java\napp:ci_crop_shape=\"rectangle|oval\"\n\ncropView.configureOverlay()\n  .setCropShape(new CropIwaRectShape(cropView.configureOverlay()))\n  .setCropShape(new CropIwaOvalShape(cropView.configureOverlay()))\n  .apply();\n```\n* You can set a min-max scale. Default min is 0.7, default max is 3.\n```java\napp:ci_max_scale=\"1f\"\n\ncropView.configureImage()\n  .setMinScale(minScale)\n  .setMaxScale(maxScale)\n  .apply();\n```\n* Crop area min size.\n```java\napp:ci_min_crop_width=\"40dp\"\napp:ci_min_crop_height=\"40dp\"\n\ncropView.configureOverlay()\n  .setMinWidth(dps)\n  .setMinHeight(dps)\n  .apply();\n```\n* Dimensions.\n```java\napp:ci_border_width=\"1dp\"\napp:ci_corner_width=\"1dp\"\napp:ci_grid_width=\"1dp\"\n\ncropView.configureOverlay()\n  .setBorderStrokeWidth(dps)\n  .setCornerStrokeWidth(dps)\n  .setGridStrokeWidth(dps)\n  .apply();\n```\n* Colors.\n```java\napp:ci_border_color=\"#fff\"\napp:ci_corner_color=\"#fff\"\napp:ci_grid_color=\"#fff\"\napp:ci_overlay_color=\"#fff\"\n\ncropView.configureOverlay()\n  .setBorderColor(Color.WHITE)\n  .setCornerColor(Color.WHITE)\n  .setGridColor(Color.WHITE)\n  .setOverlayColor(Color.WHITE)\n  .apply();\n```\n### Advanced View Configuration\nYou can work directly with `Paint` objects. This gives you an ability, for example, to draw a grid with dashed effect.\n```java\nPaint gridPaint = cropView.configureOverlay()\n  .getCropShape()\n  .getGridPaint();\ngridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0));\n```\nYou can obtain other `Paint`s in the same way.\n```java\nCropIwaOverlayConfig config = cropView.configureOverlay();\nCropIwaShape shape = config.getCropShape();\nshape.getGridPaint();\nshape.getBorderPaint();\nshape.getCornerPaint();\n```\nYou can also create custom crop area shapes. Just extend `CropIwaShape` (for an example refer to [CropIwaOvalShape](library/src/main/java/com/steelkiwi/cropiwa/shape/CropIwaOvalShape.java)) and set an instance of you class using:\n```java\ncropView.configureOverlay()\n  .setCropShape(new MyAwesomeShape())\n  .apply();\n```",
+        "plainText": "The library has a modular architecture, which makes it highly configurable. For info on how to configure CropIwaView refer to the sections below. One of the useful features is that you don't have to wait for a result - after crop request is done, simply switch to another screen and wait for the result in a form of broadcast. ### Usage: Add CropIwa to your xml: xml ### Image saving java cropView.crop(new CropIwaSaveConfig.Builder(destinationUri) .setCompressFormat(Bitmap.CompressFormat.PNG) .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used .setQuality(100) //Hint for lossy compression formats .build()); ### Callbacks Cropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance java cropView.setCropSaveCompleteListener(bitmapUri -> { //Do something }); cropView.setErrorListener(error -> { //Do something }); or work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to Context. java CropIwaResultReceiver resultReceiver = new CropIwaResultReceiver(); resultReceiver.setListener(resultListener); resultReceiver.register(context); //Don't forget to unregister it when you are done resultReceiver.unregister(context); You can subscribe for changes in CropIwaViews configs. Listeners will be notified anytime .apply() is called. java cropIwaView.configureOverlay().addConfigChangeListener(listener); cropIwaView.configureImage().addConfigChangeListener(listener) ### Basic View Configuration * Enable user to resize a crop area. Default is true. java app:ci_dynamic_aspect_ratio=\"true|false\" cropView.configureOverlay() .setDynamicCrop(enabled) .apply(); * Draw a 3x3 grid. Default is true. java app:ci_draw_grid=\"true|false\" cropView.configureOverlay() .setShouldDrawGrid(draw) .apply(); * Set an initial crop area's aspect ratio. java app:ci_aspect_ratio_w=\"16\" app:ci_aspect_ratio_h=\"9\" cropView.configureOverlay() .setAspectRatio(new AspectRatio(16, 9)) .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image .apply(); * Initial image position. Behavior is similar to ImageView's scaleType. java app:ci_initial_position=\"centerCrop|centerInside\" cropView.configureImage() .setImageInitialPosition(position) .apply(); * Set current scale of the image. java //Value is a float from 0.01f to 1 cropIwaView.configureImage() .setScale(scale) .apply(); * Enable pinch gesture to scale an image. java app:ci_scale_enabled=\"true|false\" cropView.configureImage() .setImageScaleEnabled(enabled) .apply(); * Enable finger drag to translate an image. java app:ci_translation_enabled=\"true|false\" cropView.configureImage() .setImageTranslationEnabled(enabled) .apply(); * Choosing from default crop area shapes. Default is rectangle. java app:ci_crop_shape=\"rectangle|oval\" cropView.configureOverlay() .setCropShape(new CropIwaRectShape(cropView.configureOverlay())) .setCropShape(new CropIwaOvalShape(cropView.configureOverlay())) .apply(); * You can set a min-max scale. Default min is 0.7, default max is 3. java app:ci_max_scale=\"1f\" cropView.configureImage() .setMinScale(minScale) .setMaxScale(maxScale) .apply(); * Crop area min size. java app:ci_min_crop_width=\"40dp\" app:ci_min_crop_height=\"40dp\" cropView.configureOverlay() .setMinWidth(dps) .setMinHeight(dps) .apply(); * Dimensions. java app:ci_border_width=\"1dp\" app:ci_corner_width=\"1dp\" app:ci_grid_width=\"1dp\" cropView.configureOverlay() .setBorderStrokeWidth(dps) .setCornerStrokeWidth(dps) .setGridStrokeWidth(dps) .apply(); * Colors. java app:ci_border_color=\"#fff\" app:ci_corner_color=\"#fff\" app:ci_grid_color=\"#fff\" app:ci_overlay_color=\"#fff\" cropView.configureOverlay() .setBorderColor(Color.WHITE) .setCornerColor(Color.WHITE) .setGridColor(Color.WHITE) .setOverlayColor(Color.WHITE) .apply(); ### Advanced View Configuration You can work directly with Paint objects. This gives you an ability, for example, to draw a grid with dashed effect. java Paint gridPaint = cropView.configureOverlay() .getCropShape() .getGridPaint(); gridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0)); You can obtain other Paints in the same way. java CropIwaOverlayConfig config = cropView.configureOverlay(); CropIwaShape shape = config.getCropShape(); shape.getGridPaint(); shape.getBorderPaint(); shape.getCornerPaint(); You can also create custom crop area shapes. Just extend CropIwaShape (for an example refer to CropIwaOvalShape) and set an instance of you class using: java cropView.configureOverlay() .setCropShape(new MyAwesomeShape()) .apply();"
+      },
+      {
+        "title": "Usage:",
+        "level": 3,
+        "markdown": "Add CropIwa to your xml:\n```xml\n<com.steelkiwi.cropiwa.CropIwaView\n  android:id=\"@+id/crop_view\"\n  android:layout_width=\"match_parent\"\n  android:layout_height=\"match_parent\" />\n```",
+        "plainText": "Add CropIwa to your xml: xml"
+      },
+      {
+        "title": "Image saving",
+        "level": 3,
+        "markdown": "```java\ncropView.crop(new CropIwaSaveConfig.Builder(destinationUri)\n  .setCompressFormat(Bitmap.CompressFormat.PNG)\n  .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used\n  .setQuality(100) //Hint for lossy compression formats\n  .build());\n```",
+        "plainText": "java cropView.crop(new CropIwaSaveConfig.Builder(destinationUri) .setCompressFormat(Bitmap.CompressFormat.PNG) .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used .setQuality(100) //Hint for lossy compression formats .build());"
+      },
+      {
+        "title": "Callbacks",
+        "level": 3,
+        "markdown": "Cropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance\n```java\ncropView.setCropSaveCompleteListener(bitmapUri -> {\n  //Do something\n});\n\ncropView.setErrorListener(error -> {\n  //Do something\n});\n```\nor work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to `Context`.\n```java\nCropIwaResultReceiver resultReceiver = new CropIwaResultReceiver();\nresultReceiver.setListener(resultListener);\nresultReceiver.register(context);\n\n//Don't forget to unregister it when you are done\nresultReceiver.unregister(context);\n```\nYou can subscribe for changes in `CropIwaView`s configs. Listeners will be notified anytime `.apply()` is called.\n```java\ncropIwaView.configureOverlay().addConfigChangeListener(listener);\ncropIwaView.configureImage().addConfigChangeListener(listener)\n```",
+        "plainText": "Cropped region saved callback. When crop request completes, a broadcast is sent. You can either listen to it using the CropIwaView intance java cropView.setCropSaveCompleteListener(bitmapUri -> { //Do something }); cropView.setErrorListener(error -> { //Do something }); or work directly with a broadcast receiver. The advantage is that it can be used from any part of the app, where you have an access to Context. java CropIwaResultReceiver resultReceiver = new CropIwaResultReceiver(); resultReceiver.setListener(resultListener); resultReceiver.register(context); //Don't forget to unregister it when you are done resultReceiver.unregister(context); You can subscribe for changes in CropIwaViews configs. Listeners will be notified anytime .apply() is called. java cropIwaView.configureOverlay().addConfigChangeListener(listener); cropIwaView.configureImage().addConfigChangeListener(listener)"
+      },
+      {
+        "title": "Basic View Configuration",
+        "level": 3,
+        "markdown": "* Enable user to resize a crop area. Default is true. \n```java\napp:ci_dynamic_aspect_ratio=\"true|false\"\n\ncropView.configureOverlay()\n  .setDynamicCrop(enabled)\n  .apply();\n```\n* Draw a 3x3 grid. Default is true.\n```java\napp:ci_draw_grid=\"true|false\"\n\ncropView.configureOverlay()\n  .setShouldDrawGrid(draw)\n  .apply();\n```\n* Set an initial crop area's aspect ratio.\n```java\napp:ci_aspect_ratio_w=\"16\"\napp:ci_aspect_ratio_h=\"9\"\n\ncropView.configureOverlay()\n  .setAspectRatio(new AspectRatio(16, 9))\n  .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image\n  .apply();\n```\n* Initial image position. Behavior is similar to ImageView's scaleType.\n```java\napp:ci_initial_position=\"centerCrop|centerInside\"\n\ncropView.configureImage()\n  .setImageInitialPosition(position)\n  .apply();\n```\n* Set current scale of the image.\n```java\n//Value is a float from 0.01f to 1\ncropIwaView.configureImage()\n  .setScale(scale)\n  .apply();\n```\n* Enable pinch gesture to scale an image.\n```java\napp:ci_scale_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageScaleEnabled(enabled)\n  .apply();\n```\n* Enable finger drag to translate an image.\n```java\napp:ci_translation_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageTranslationEnabled(enabled)\n  .apply();\n```\n* Choosing from default crop area shapes. Default is rectangle.\n```java\napp:ci_crop_shape=\"rectangle|oval\"\n\ncropView.configureOverlay()\n  .setCropShape(new CropIwaRectShape(cropView.configureOverlay()))\n  .setCropShape(new CropIwaOvalShape(cropView.configureOverlay()))\n  .apply();\n```\n* You can set a min-max scale. Default min is 0.7, default max is 3.\n```java\napp:ci_max_scale=\"1f\"\n\ncropView.configureImage()\n  .setMinScale(minScale)\n  .setMaxScale(maxScale)\n  .apply();\n```\n* Crop area min size.\n```java\napp:ci_min_crop_width=\"40dp\"\napp:ci_min_crop_height=\"40dp\"\n\ncropView.configureOverlay()\n  .setMinWidth(dps)\n  .setMinHeight(dps)\n  .apply();\n```\n* Dimensions.\n```java\napp:ci_border_width=\"1dp\"\napp:ci_corner_width=\"1dp\"\napp:ci_grid_width=\"1dp\"\n\ncropView.configureOverlay()\n  .setBorderStrokeWidth(dps)\n  .setCornerStrokeWidth(dps)\n  .setGridStrokeWidth(dps)\n  .apply();\n```\n* Colors.\n```java\napp:ci_border_color=\"#fff\"\napp:ci_corner_color=\"#fff\"\napp:ci_grid_color=\"#fff\"\napp:ci_overlay_color=\"#fff\"\n\ncropView.configureOverlay()\n  .setBorderColor(Color.WHITE)\n  .setCornerColor(Color.WHITE)\n  .setGridColor(Color.WHITE)\n  .setOverlayColor(Color.WHITE)\n  .apply();\n```",
+        "plainText": "* Enable user to resize a crop area. Default is true. java app:ci_dynamic_aspect_ratio=\"true|false\" cropView.configureOverlay() .setDynamicCrop(enabled) .apply(); * Draw a 3x3 grid. Default is true. java app:ci_draw_grid=\"true|false\" cropView.configureOverlay() .setShouldDrawGrid(draw) .apply(); * Set an initial crop area's aspect ratio. java app:ci_aspect_ratio_w=\"16\" app:ci_aspect_ratio_h=\"9\" cropView.configureOverlay() .setAspectRatio(new AspectRatio(16, 9)) .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image .apply(); * Initial image position. Behavior is similar to ImageView's scaleType. java app:ci_initial_position=\"centerCrop|centerInside\" cropView.configureImage() .setImageInitialPosition(position) .apply(); * Set current scale of the image. java //Value is a float from 0.01f to 1 cropIwaView.configureImage() .setScale(scale) .apply(); * Enable pinch gesture to scale an image. java app:ci_scale_enabled=\"true|false\" cropView.configureImage() .setImageScaleEnabled(enabled) .apply(); * Enable finger drag to translate an image. java app:ci_translation_enabled=\"true|false\" cropView.configureImage() .setImageTranslationEnabled(enabled) .apply(); * Choosing from default crop area shapes. Default is rectangle. java app:ci_crop_shape=\"rectangle|oval\" cropView.configureOverlay() .setCropShape(new CropIwaRectShape(cropView.configureOverlay())) .setCropShape(new CropIwaOvalShape(cropView.configureOverlay())) .apply(); * You can set a min-max scale. Default min is 0.7, default max is 3. java app:ci_max_scale=\"1f\" cropView.configureImage() .setMinScale(minScale) .setMaxScale(maxScale) .apply(); * Crop area min size. java app:ci_min_crop_width=\"40dp\" app:ci_min_crop_height=\"40dp\" cropView.configureOverlay() .setMinWidth(dps) .setMinHeight(dps) .apply(); * Dimensions. java app:ci_border_width=\"1dp\" app:ci_corner_width=\"1dp\" app:ci_grid_width=\"1dp\" cropView.configureOverlay() .setBorderStrokeWidth(dps) .setCornerStrokeWidth(dps) .setGridStrokeWidth(dps) .apply(); * Colors. java app:ci_border_color=\"#fff\" app:ci_corner_color=\"#fff\" app:ci_grid_color=\"#fff\" app:ci_overlay_color=\"#fff\" cropView.configureOverlay() .setBorderColor(Color.WHITE) .setCornerColor(Color.WHITE) .setGridColor(Color.WHITE) .setOverlayColor(Color.WHITE) .apply();"
+      },
+      {
+        "title": "Advanced View Configuration",
+        "level": 3,
+        "markdown": "You can work directly with `Paint` objects. This gives you an ability, for example, to draw a grid with dashed effect.\n```java\nPaint gridPaint = cropView.configureOverlay()\n  .getCropShape()\n  .getGridPaint();\ngridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0));\n```\nYou can obtain other `Paint`s in the same way.\n```java\nCropIwaOverlayConfig config = cropView.configureOverlay();\nCropIwaShape shape = config.getCropShape();\nshape.getGridPaint();\nshape.getBorderPaint();\nshape.getCornerPaint();\n```\nYou can also create custom crop area shapes. Just extend `CropIwaShape` (for an example refer to [CropIwaOvalShape](library/src/main/java/com/steelkiwi/cropiwa/shape/CropIwaOvalShape.java)) and set an instance of you class using:\n```java\ncropView.configureOverlay()\n  .setCropShape(new MyAwesomeShape())\n  .apply();\n```",
+        "plainText": "You can work directly with Paint objects. This gives you an ability, for example, to draw a grid with dashed effect. java Paint gridPaint = cropView.configureOverlay() .getCropShape() .getGridPaint(); gridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0)); You can obtain other Paints in the same way. java CropIwaOverlayConfig config = cropView.configureOverlay(); CropIwaShape shape = config.getCropShape(); shape.getGridPaint(); shape.getBorderPaint(); shape.getCornerPaint(); You can also create custom crop area shapes. Just extend CropIwaShape (for an example refer to CropIwaOvalShape) and set an instance of you class using: java cropView.configureOverlay() .setCropShape(new MyAwesomeShape()) .apply();"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "```\nCopyright © 2017 SteelKiwi, http://steelkiwi.com\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```",
+        "plainText": "Copyright © 2017 SteelKiwi, http://steelkiwi.com Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "compile 'com.steelkiwi:cropiwa:1.0.3'",
+        "lineStart": 14,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "xml",
+        "code": "<com.steelkiwi.cropiwa.CropIwaView\n  android:id=\"@+id/crop_view\"\n  android:layout_width=\"match_parent\"\n  android:layout_height=\"match_parent\" />",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "cropView.crop(new CropIwaSaveConfig.Builder(destinationUri)\n  .setCompressFormat(Bitmap.CompressFormat.PNG)\n  .setSize(outWidth, outHeight) //Optional. If not specified, SRC dimensions will be used\n  .setQuality(100) //Hint for lossy compression formats\n  .build());",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "cropView.setCropSaveCompleteListener(bitmapUri -> {\n  //Do something\n});\n\ncropView.setErrorListener(error -> {\n  //Do something\n});",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "CropIwaResultReceiver resultReceiver = new CropIwaResultReceiver();\nresultReceiver.setListener(resultListener);\nresultReceiver.register(context);\n\n//Don't forget to unregister it when you are done\nresultReceiver.unregister(context);",
+        "lineStart": 55,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "cropIwaView.configureOverlay().addConfigChangeListener(listener);\ncropIwaView.configureImage().addConfigChangeListener(listener)",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "java",
+        "code": "app:ci_dynamic_aspect_ratio=\"true|false\"\n\ncropView.configureOverlay()\n  .setDynamicCrop(enabled)\n  .apply();",
+        "lineStart": 70,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "java",
+        "code": "app:ci_draw_grid=\"true|false\"\n\ncropView.configureOverlay()\n  .setShouldDrawGrid(draw)\n  .apply();",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "java",
+        "code": "app:ci_aspect_ratio_w=\"16\"\napp:ci_aspect_ratio_h=\"9\"\n\ncropView.configureOverlay()\n  .setAspectRatio(new AspectRatio(16, 9))\n  .setAspectRatio(AspectRatio.IMG_SRC) //If you want crop area to be equal to the dimensions of an image\n  .apply();",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "java",
+        "code": "app:ci_initial_position=\"centerCrop|centerInside\"\n\ncropView.configureImage()\n  .setImageInitialPosition(position)\n  .apply();",
+        "lineStart": 96,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "java",
+        "code": "//Value is a float from 0.01f to 1\ncropIwaView.configureImage()\n  .setScale(scale)\n  .apply();",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "java",
+        "code": "app:ci_scale_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageScaleEnabled(enabled)\n  .apply();",
+        "lineStart": 111,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "java",
+        "code": "app:ci_translation_enabled=\"true|false\"\n\ncropView.configureImage()\n  .setImageTranslationEnabled(enabled)\n  .apply();",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "java",
+        "code": "app:ci_crop_shape=\"rectangle|oval\"\n\ncropView.configureOverlay()\n  .setCropShape(new CropIwaRectShape(cropView.configureOverlay()))\n  .setCropShape(new CropIwaOvalShape(cropView.configureOverlay()))\n  .apply();",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "java",
+        "code": "app:ci_max_scale=\"1f\"\n\ncropView.configureImage()\n  .setMinScale(minScale)\n  .setMaxScale(maxScale)\n  .apply();",
+        "lineStart": 136,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "java",
+        "code": "app:ci_min_crop_width=\"40dp\"\napp:ci_min_crop_height=\"40dp\"\n\ncropView.configureOverlay()\n  .setMinWidth(dps)\n  .setMinHeight(dps)\n  .apply();",
+        "lineStart": 145,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "java",
+        "code": "app:ci_border_width=\"1dp\"\napp:ci_corner_width=\"1dp\"\napp:ci_grid_width=\"1dp\"\n\ncropView.configureOverlay()\n  .setBorderStrokeWidth(dps)\n  .setCornerStrokeWidth(dps)\n  .setGridStrokeWidth(dps)\n  .apply();",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "java",
+        "code": "app:ci_border_color=\"#fff\"\napp:ci_corner_color=\"#fff\"\napp:ci_grid_color=\"#fff\"\napp:ci_overlay_color=\"#fff\"\n\ncropView.configureOverlay()\n  .setBorderColor(Color.WHITE)\n  .setCornerColor(Color.WHITE)\n  .setGridColor(Color.WHITE)\n  .setOverlayColor(Color.WHITE)\n  .apply();",
+        "lineStart": 167,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "java",
+        "code": "Paint gridPaint = cropView.configureOverlay()\n  .getCropShape()\n  .getGridPaint();\ngridPaint.setPathEffect(new DashPathEffect(new float[] {interval, interval}, 0));",
+        "lineStart": 182,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "java",
+        "code": "CropIwaOverlayConfig config = cropView.configureOverlay();\nCropIwaShape shape = config.getCropShape();\nshape.getGridPaint();\nshape.getBorderPaint();\nshape.getCornerPaint();",
+        "lineStart": 189,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "java",
+        "code": "cropView.configureOverlay()\n  .setCropShape(new MyAwesomeShape())\n  .apply();",
+        "lineStart": 197,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "text",
+        "code": "Copyright © 2017 SteelKiwi, http://steelkiwi.com\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+        "lineStart": 204,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

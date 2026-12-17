@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://git1.invalid/schemas/daily-edition.schema.json",
+  "title": "Git1 daily edition",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "success",
+    "generatedAt",
+    "data"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "success": {
+      "const": true
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "date",
+        "publicationStatus",
+        "featuredRepositoryId",
+        "repositories"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "publicationStatus": {
+          "enum": [
+            "draft",
+            "scheduled",
+            "published",
+            "unpublished",
+            "example-only"
+          ]
+        },
+        "featuredRepositoryId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "repositoryId",
+              "isFeatured",
+              "displayOrder"
+            ],
+            "properties": {
+              "repositoryId": {
+                "type": "string"
+              },
+              "isFeatured": {
+                "type": "boolean"
+              },
+              "displayOrder": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

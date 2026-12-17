@@ -1,0 +1,143 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-sismo-core-sismo-badges",
+    "slug": "sismo-core-sismo-badges",
+    "fullName": "sismo-core/sismo-badges",
+    "repositoryUrl": "https://github.com/sismo-core/sismo-badges",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/sismo-core/sismo-badges/main/README.md",
+      "bytes": 3492,
+      "truncated": false,
+      "content": "<br />\n<div align=\"center\">\n  <img src=\"docs/top.png\" alt=\"Logo\" width=\"100\" height=\"100\" style=\"borderRadius: 20px\">\n\n  <h3 align=\"center\">\n    Sismo Protocol Contracts\n  </h3>\n\n  <p align=\"center\">\n    Made by <a href=\"https://www.sismo.io/\" target=\"_blank\">Sismo</a>\n  </p>\n  \n  <p align=\"center\">\n    <a href=\"https://discord.gg/sismo\" target=\"_blank\">\n        <img src=\"https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white\"/>\n    </a>\n    <a href=\"https://twitter.com/sismo_eth\" target=\"_blank\">\n        <img src=\"https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white\"/>\n    </a>\n  </p>\n  <a href=\"https://www.sismo.io/\" target=\"_blank\">\n    \n  </a>\n</div>\n<br/>\nThis repository contains the smart contracts of the Sismo Protocol.\n\nThere are three core contracts:\n\n - `core/AttestationsRegistry.sol`: The registry stores all attestations. It is owned by the governance that authorizes/unauthorize issuers to record in it\n - `core/Attester.sol` The standard abstract contract must be inherited by attesters. Attesters are issuers of attestations. They verify user requests and build attestations that will be recorded in the registry\n - `core/Badges.sol` Reads the registry. Stateless Non Transferable Token view of attestations (ERC1155)\n\nIt also contains implementations of attester in `attesters/`:\n- `HydraS1SimpleAttester.sol`: ZK Attester using the [Hydra S1 Proving Scheme](https://hydra-s1.docs.sismo.io) and the notion of nullifiers. Users must provide a ZK Proof along with their request to generate attestations\n- `HydraS1AccountboundAttester.sol`: Accountbound version of the Simple Hydra S1 Simple Attester. (Users can update at will where the attestation is stored)\n\n<br/><br/>\n\n\n## Sismo protocol\n\nA complete overview of the protocol is available in our [documentation](https://protocol.docs.sismo.io)\n\n\n## Deployed contracts\n\nDeployed contracts can be found [here](https://docs.sismo.io/sismo-docs/deployed-contract-addresses)\n\n\n## Usage\n### Installation\n```\nyarn\n```\n\n### Compile contracts\nCompile contracts using hardhat\n```\nyarn compile\n```\n\n### Test\nLaunch all tests\n\n```\nyarn test\n```\n\n### Print storage layout \n```\nyarn storage-layout\n```\n\n### Deploy on local chain\n\nTerminal tab 1\n```\nyarn chain\n```\n\nTerminal tab 2\n```\nyarn deploy:local\n```\n\n\n## Create a new Attester\n\nTo develop a new attester, you must inherit the `core/Attester.sol` abstract contract and implement the following functions: \n\n-  `_verifyRequest(request, proofData)`: You must implement the user request verification against the proof provided by the user\n-  `buildAttestations(request, proofData)`: You must build the attestations that will be recorded from a verified user request\n\nOther optional hook functions that can be implemented:\n\n- `_beforeRecordAttestations(request, proofData)`\n- `_afterRecordAttestations(request, proofData)`\n\nThe `/attesters/hydra-s1/HydraS1SimpleAttester.sol` is a good example of an attester implementing those functions.\n\nA [guide](https://attesters.docs.sismo.io) is offered in our documentation.\n\nFeel free open a PR with your new attester in `/attester`!\n\n## License\n\nDistributed under the MIT License.\n\n## Contribute\n\nPlease, feel free to open issues, PRs or simply provide feedback!\n\n## Contact\n\nPrefer [Discord](https://discord.gg/sismo) or [Twitter](https://twitter.com/sismo_eth)\n\n<br/>\n<img src=\"https://static.sismo.io/readme/bottom-main.png\" alt=\"bottom\" width=\"100%\" >\n\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Sismo protocol",
+        "level": 2,
+        "markdown": "A complete overview of the protocol is available in our [documentation](https://protocol.docs.sismo.io)",
+        "plainText": "A complete overview of the protocol is available in our documentation"
+      },
+      {
+        "title": "Deployed contracts",
+        "level": 2,
+        "markdown": "Deployed contracts can be found [here](https://docs.sismo.io/sismo-docs/deployed-contract-addresses)",
+        "plainText": "Deployed contracts can be found here"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "### Installation\n```\nyarn\n```\n\n### Compile contracts\nCompile contracts using hardhat\n```\nyarn compile\n```\n\n### Test\nLaunch all tests\n\n```\nyarn test\n```\n\n### Print storage layout \n```\nyarn storage-layout\n```\n\n### Deploy on local chain\n\nTerminal tab 1\n```\nyarn chain\n```\n\nTerminal tab 2\n```\nyarn deploy:local\n```",
+        "plainText": "### Installation yarn ### Compile contracts Compile contracts using hardhat yarn compile ### Test Launch all tests yarn test ### Print storage layout yarn storage-layout ### Deploy on local chain Terminal tab 1 yarn chain Terminal tab 2 yarn deploy:local"
+      },
+      {
+        "title": "Installation",
+        "level": 3,
+        "markdown": "```\nyarn\n```",
+        "plainText": "yarn"
+      },
+      {
+        "title": "Compile contracts",
+        "level": 3,
+        "markdown": "Compile contracts using hardhat\n```\nyarn compile\n```",
+        "plainText": "Compile contracts using hardhat yarn compile"
+      },
+      {
+        "title": "Test",
+        "level": 3,
+        "markdown": "Launch all tests\n\n```\nyarn test\n```",
+        "plainText": "Launch all tests yarn test"
+      },
+      {
+        "title": "Print storage layout",
+        "level": 3,
+        "markdown": "```\nyarn storage-layout\n```",
+        "plainText": "yarn storage-layout"
+      },
+      {
+        "title": "Deploy on local chain",
+        "level": 3,
+        "markdown": "Terminal tab 1\n```\nyarn chain\n```\n\nTerminal tab 2\n```\nyarn deploy:local\n```",
+        "plainText": "Terminal tab 1 yarn chain Terminal tab 2 yarn deploy:local"
+      },
+      {
+        "title": "Create a new Attester",
+        "level": 2,
+        "markdown": "To develop a new attester, you must inherit the `core/Attester.sol` abstract contract and implement the following functions: \n\n-  `_verifyRequest(request, proofData)`: You must implement the user request verification against the proof provided by the user\n-  `buildAttestations(request, proofData)`: You must build the attestations that will be recorded from a verified user request\n\nOther optional hook functions that can be implemented:\n\n- `_beforeRecordAttestations(request, proofData)`\n- `_afterRecordAttestations(request, proofData)`\n\nThe `/attesters/hydra-s1/HydraS1SimpleAttester.sol` is a good example of an attester implementing those functions.\n\nA [guide](https://attesters.docs.sismo.io) is offered in our documentation.\n\nFeel free open a PR with your new attester in `/attester`!",
+        "plainText": "To develop a new attester, you must inherit the core/Attester.sol abstract contract and implement the following functions: - _verifyRequest(request, proofData): You must implement the user request verification against the proof provided by the user - buildAttestations(request, proofData): You must build the attestations that will be recorded from a verified user request Other optional hook functions that can be implemented: - _beforeRecordAttestations(request, proofData) - _afterRecordAttestations(request, proofData) The /attesters/hydra-s1/HydraS1SimpleAttester.sol is a good example of an attester implementing those functions. A guide is offered in our documentation. Feel free open a PR with your new attester in /attester!"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Distributed under the MIT License.",
+        "plainText": "Distributed under the MIT License."
+      },
+      {
+        "title": "Contribute",
+        "level": 2,
+        "markdown": "Please, feel free to open issues, PRs or simply provide feedback!",
+        "plainText": "Please, feel free to open issues, PRs or simply provide feedback!"
+      },
+      {
+        "title": "Contact",
+        "level": 2,
+        "markdown": "Prefer [Discord](https://discord.gg/sismo) or [Twitter](https://twitter.com/sismo_eth)\n\n<br/>\n<img src=\"https://static.sismo.io/readme/bottom-main.png\" alt=\"bottom\" width=\"100%\" >",
+        "plainText": "Prefer Discord or Twitter"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "yarn",
+        "lineStart": 54,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "yarn compile",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "yarn test",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "yarn storage-layout",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "yarn chain",
+        "lineStart": 79,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "yarn deploy:local",
+        "lineStart": 84,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

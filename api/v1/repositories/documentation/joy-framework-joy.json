@@ -1,0 +1,168 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-joy-framework-joy",
+    "slug": "joy-framework-joy",
+    "fullName": "joy-framework/joy",
+    "repositoryUrl": "https://github.com/joy-framework/joy",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/joy-framework/joy/master/README.md",
+      "bytes": 3218,
+      "truncated": false,
+      "content": "## You Found Joy!\n\nJoy is a full stack web framework written in [janet](https://github.com/janet-lang/janet)\n\n```clojure\n(use joy)\n\n(route :get \"/\" :home)\n(defn home [request]\n  (text/plain \"You found joy!\"))\n\n(def app (app))\n\n(server app 9001)\n```\n\n## Getting Started\n\nFirst make sure [janet is installed](https://janet-lang.org/docs/index.html)\n\nNext, install the joy cli like this\n\n```sh\njpm install joy\n```\n\nHopefully the `joy` executable will be on your path and ready to roll. If it isn't and you're like me and use homebrew, add this to your `.zprofile`:\n\n```sh\nexport PATH=/usr/local/Cellar/janet/<your janet version here>/bin:$PATH\n```\n\nThen make sure you reload the profile:\n\n```sh\nsource ~/.zprofile\n```\n\nNow, run the following from your terminal\n\n```sh\njoy new my-joy-project\n```\n\nThis should create a new directory called `my-joy-project` and it should create a few files and things\nto get you started. \n\n### Taking it for a spin\n\nNow that we have a project set up, it's time to test it out in the browser:\n\n```sh\njoy server\n```\n\nThis should start an http server that's listening at http://localhost:9001.\n\nNext, let's create a database, a table and connect it with routes and a few functions for handling requests.\n\n### Create a new sqlite database\n\nIf you aren't already in the `my-joy-project` directory, go ahead and get in there. Now run\n\n```sh\njoy create db\n```\n\nThis creates a new empty database named `dev.sqlite3`. \n\nThe default template doesn't assume you want a database so you'll need to connect to it in `main.janet`:\n\n```clojure\n; # main.janet\n\n(defn main [& args]\n  (db/connect (env :database-url))\n  (server app (env :port))\n  (db/disconnect))\n```\n\n### Create a database table\n\nRun this to create a new migration with a table with a few columns:\n\n```sh\njoy create table account 'email text unique not null' 'password text not null'\n```\n\nThis has created one file in your db/migrations folder that is waiting to get applied to the database.\n\n### Run database migrations\n\nRun this from your terminal\n\n```sh\njoy migrate\n```\n\nThis will migrate your database and create a new file `db/schema.sql`\n\n### Generate helpful routes\n\nIn joy there are no ORMs, no classes, and no objects, just functions that take requests and return responses.\n\nLet's generate a few routes for the table from earlier:\n\n```sh\njoy create controller account\n```\n\nThose commands have created another new file: `routes/account.janet` and updated your `main.janet` file with an import statement so the account routes get set up.\n\nGo ahead and check out the new `account` routes in the browser now: `http://localhost:9001/accounts`\n\nJoy can do a lot more than that, [check out the docs here](https://github.com/joy-framework/joy/blob/master/docs/readme.md)\n\n## Why?\n\nI wanted something that felt like [coast](https://coast.swlkr.com) but took so little resources (memory + cpu) I could run dozens (if not hundreds) of websites on a cheap [VPS](https://www.vultr.com/?ref=7614094).\n\n## Docker/Docker Compose\n\nIn order to make using joy more portable, we wanted to include a Dockerfile that creates an easy place for you to mount your code in and run joy without having to install anything or manage permissions on your local.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/joy-framework/joy/master/CHANGELOG.md",
+        "content": "## Joy 0.9.0 (07/26/2020)\n\nCh-ch-changes!\n\nFirst, I want to give a shout out to\n\n@goto-engineering for fixing the response duration logging code!\n@hammywhammy / @hweeks for all of the hard work on the docker/ci stuff!\n\n- keyword routes\n- default middleware function\n- before/after functions\n- a new, simpler starting template\n\n## keyword routes\n\nTired of having to define all of your routes in two different files, me too!\n\n```clojure\n(route :get \"/\" :home)\n\n(defn home [r])\n```\n\nThis is how the new template works too:\n\n```clojure\n(route :get \"/todos\" :todos/index)\n(route :get \"/todos/new\" :todos/new)\n(route :get \"/todos/:id\" :todos/show)\n(route :post \"/todos\" :todos/create)\n(route :get \"/todos/:id/edit\" :todos/edit)\n(route :patch \"/todos/:id\" :todos/patch)\n(route :delete \"/todos/:id\" :todos/delete)\n```\n\nYou can imagine the corresponding functions.\n\n# default middleware function\n\nBefore:\n\n```clojure\n(def routes (routes [:get \"/\" :home]))\n\n(def app (as-> (handler routes) ?\n               (layout ? layout/app)\n               (csrf-token ?)\n               (session ?)\n               (extra-methods ?)\n               (query-string ?)\n               (body-parser ?)\n               (server-error ?)\n               (x-headers ?)\n               (static-files ?)\n               (not-found ?)\n               (logger ? )))\n```\n\nAfter:\n\n```clojure\n(def routes (routes [:get \"/\" :home]))\n\n(def app (app {:routes routes :layout layout-fn}))\n```\n\nYou can also turn middleware on/off by changing the dictionary passed to app:\n\n```clojure\n(app {:layout false :extra-methods false :session false :x-headers false :static-files false})\n```\n\nThere are a few more options too like changing the cookie options for sessions, things like that.\n\n# before/after functions\n\nDon't want to bother writing a whole middleware function just to append things to the request on certain routes? Me neither!\n\n```clojure\n(before \"/*\" :run-before)\n\n(defn run-before [req]\n  (put req :a 1))\n```\n\nYou can use a combination of wildcard routes and the before function to modify the request dictionary before any matching routes. Make sure you return the request from your before functions.\n\nSimilarly, the `after` function works the same way, except on the response, you also need to return the response as well.\n\n# new starter template\n\n```clojure\n.\n├── Procfile\n├── main.janet\n├── project.janet\n└── public\n    ├── app.css\n    └── app.js\n```\n\n5 files with a Procfile! One thing I didn't add to the default template is a Dockerfile which I'm kind of fine tuning still, it works great with dokku!\n\nThat's it for now, there are a few more new things, but you can find me online anywhere or consult the docs if you want to know more\n\n## Joy 0.8.0 (05/14/2020)\n\n*Warning* Breaking changes ahead, only if you're using the `css`, `js` or `app` functions\n\nI try not to make too many breaking changes, but it's still early days\nand hopefully no one was using the js/css bundler stuff.\n\nAlso I don't plan on introducing breaking changes EVER after 1.0\n\nIn fact my strategy is if I want to break things too much, I will release a whole new repo named joy2.\n\nLet's hope it never comes to that.\n\n## Change script/link functions\n\nAnyway if you were using those functions change this:\n\n```clojure\n(css \"/style1.css\" \"/style2.css\")\n```\n\nto this\n```clojure\n(link {:href [\"/style1.css\" \"/style2.css\"]})\n```\n\nand the js is similar:\n```clojure\n(js \"/js1.js\" \"/js2.js\")\n```\nto:\n```clojure\n(script {:src [\"/js1.js\" \"/js2.js\"]})\n```\nwith the added benefit now of adding other attributes, like `:defer`\n\n## Function routes\n\nAgain, this doesn't happen often (or at all) but sometimes a new feature\nis just too good to pass up.\nIf you are using the app function, it has changed to handlers, so this:\n```clojure\n(app (handler routes1) (handler routes2))\n```\nis now this:\n```clojure\n(handlers (handler routes1) (handler routes2))\n```\nWhat do you get from this breaking change?\n\nLet me show you something *really* cool:\n```clojure\n(use joy)\n\n(defn / [request]\n  (text/html\n    [:h1 \"You found joy!\"]))\n\n(def app (app))\n\n(server app 9001) # go ahead and visit http://localhost:9001 I dare ya\n```\nThat is all it takes now to get a joy app up and running!\n\n## Joy 0.7.4 (05/14/2020)\n\nMore bug fixes and improvements\n\n* 76f19e4 - Bump version 0.7.4\n* a860b30 - Use absolute paths for bundles\n* b26c7e3 - Only call layout when handler returns a tuple\n* 4f98b70 - Attempt to symlink to /usr/local/bin on install\n\n## Joy 0.7.3 (05/14/2020)\n\nBug fixes and improvements\n\n* 67f1ee2 - Pass :database-url to db/connect\n* bd1e98e - Bump to 0.7.3\n* 5cb7d6e - Use latest joy in template\n* 06b1316 - Remove joy/db import from generated routes\n* c918798 - Fix route generation\n\n## Joy 0.7.2 (05/14/2020)\n\nA few bugfixes, notably though, headers are case-insensitive now with a new, handy `headers` function:\n\n```clojure\n(header request :x-csrf-token) # or whatever you want\n```\n\nOh! There's also a new `json-body-parser` middleware that parses incoming json requests with a `content-type: application/json` header\n\n## Joy 0.7.1 (05/14/2020)\n\nTiny release, just fixing up html escaping\n\n## Joy 0.7.0 (05/14/2020)\n\nNotable things in this release:\n\n- Tentative postgresql support via the [db](https://github.com/joy-framework/db) library\n- Better logging, where the request is always logged, even if the response isn't\n- Routes can now be dynamically found within the `routes/` folder like so:\n\n```clojure\n(use joy)\n\n(defroutes routes\n  [:get \"/\" :home/index])\n```\n\nAssuming you have a file: `src/routes/home.janet` and then within that file, this code:\n\n```clojure\n(defn index [request])\n```\n\n- Array body parsing, so you can have inputs in a form like this:\n\n```clojure\n[:input {:type \"text\" :name \"tag[]\"}]\n[:input {:type \"text\" :name \"tag[]\"}]\n[:input {:type \"text\" :name \"tag[]\"}]\n```\n\nand on the server you'll have your body look like this:\n\n```clojure\n(defn a-post [request]\n  (def body (request :body))\n\n  (body :tag)) # => @[\"tag1\" \"tag2\" \"tag3\"]\n```\n\n- session cookies now default to SameSite=Lax instead of strict\n- Lots of other little bugs fixed and improvements made\n\n## Joy 0.6.0 (02/09/2020)\n\nThis one was a doozy, but I'm fairly sure there were no breaking changes 🤞\n\n* Add new `rescue-from` fn\n* Fix a regression when parsing request bodies, a space would be a + character\n* Joy now sets foreign keys and journal_mode to WAL in `with-db-connection`\n* DB_NAME is now DATABASE_URL to help with heroku deployments (if there are any)\n* Use a `dyn` for the database connection instead of opening/closing a connection on each request\n* Fixed a bug where the `server-error` middleware would totally ruin the handler's janet env\n* Fixed a bug where when you switch joy apps the cookie decryption would fail and just throw errors\n* Changed the default new joy app template\n\nIt doesn't seem like a lot, but it is. Here's the gist of it:\n\nBefore:\n\n```clojure\n(import joy :prefix \"\")\n\n(defn index [request]\n  (let [{:db db} request]\n    (fetch-all db [:todos])))\n```\n\nNow:\n\n```clojure\n(import joy :prefix \"\")\n(import joy/db)\n\n(db/connect)\n\n(defn index [request]\n  (db/fetch-all [:todos])))\n```\n\nThis change sets joy up for it's own console a la `joy console` from the terminal similar to `rails console` which sets up the database connection and lets you mess around with data.\n\n## Joy 0.5.3 (02/03/2020)\n\n### What's new?\n\n* New version of [tester](https://github.com/joy-framework/tester/releases/tag/0.2.1)\n* Now uses [janet-uri](https://github.com/andrewchambers/janet-uri) for uri encoding/decoding/parsing\n* A little house cleaning with the tests\n* A few /docs + docstrings added\n* The request map now has the response map inside of it for things like conditional menus when people are logged in, etc.\n* [when](https://github.com/joy-framework/joy/commit/922f0bdb7d01fdbd730b4bd218189cfa59ba6c77) is now supported in vector-html\n* [base64/encode](https://github.com/joy-framework/joy/commit/0931e9d) now doesn't leave you with a trailing `\\0` char\n* New [rest](https://github.com/joy-framework/joy/commit/dd50aef) macro\n* A new [uri validator](https://github.com/joy-framework/joy/commit/c42ed5d) !\n\n### What's breaking?\n\n#### [label](https://github.com/joy-framework/joy/commit/857582b)\n\nIt went from this\n\n```clojure\n(label :field-name)\n```\n\nto this\n```clojure\n(label :field-name \"label string\")\n```\n so watch out.\n\n#### [submit](https://github.com/joy-framework/joy/commit/857582b)\n\nThis:\n\n```clojure\n(submit \"save\" [:class \"red\"])\n```\n\nto this:\n\n```clojure\n(submit \"save\" :class \"red\")\n```\n\n#### [delete-all](https://github.com/joy-framework/joy/commit/a7909ba326a73ab4b4f4e1e240064e575207dcf7#diff-7533db7c3c5a3ab115aa0d12bc1aa4dfL139)\n\nAlso changed, it's now:\n\n```clojure\n (with-db-connection [db \"dev.sqlite3\"]\n    (delete-all db :post :where {:draft true} :limit 1))\n```\n\nor\n\n```clojure\n(delete-all db :post)\n```\n\nWhich will **delete all rows** in the `post` table.\n\n## Joy 0.5.2 (01/05/2020)\n\nCheck if static files exist in middleware first so they actually return 404s\n\n## Joy 0.5.1 (01/04/2020)\n\nJoy was still using the old version of cipher without jhydro. This fixes that.\n\n## Joy 0.5.0 (01/04/2020)\n\n* Breaking changes for routing\n* No more per route middleware\n* Delete json-encode/decode functions\n* Rely on defglobal for routes tokens\n* Handle nil responses in built in middleware\n* Simplify routing by using `some` and grouping middleware per handler\n* `(defroutes name [] [])` instead of `(def name (routes [] []))`\n* Massive anti-csrf changes: encrypting, base64 encoding and storing the token in the session + hidden form fields\n* New module for base64 encoding/decoding (base64/encode), (base64/decode)\n* `app` has been renamed to `handler`\n* `app` is still around but it runs handlers one after the other for different middleware stacks (apis, auth...)\n\n## Joy 0.4.0 (12/16/2019)\n\n* Add git dotfiles to template folder\n* Add first pass at code generation\n* Change all database interactions to auto kebab-case from and snake-case to db\n* Fix duplicate body-parser middleware in template\n* Add csrf-protection\n* Set path and http-only on set-cookie middleware\n* Marshal/unmarshal for cookie session serialization\n* Escape html in attributes\n* Add second pass at route code generation\n\n## Joy 0.3.0 (12/06/2019) ##\n\n* Finish up the cli\n* Add a template folder and the `joy new` command\n* Add form, `url-for`, `action-for` and `redirect-to` helpers\n* Finish up `*.sql` migrations\n* Get static files working\n* Stop logging static files by default\n* Use `:export` instead of redefining everything in `joy.janet`\n* Fix quite a few bugs\n\n## Joy 0.2.0 (11/21/2019) ##\n\n* Add a whole new MIT licensed http server halo\n\n## Joy 0.1.0 (11/01/2019) ##\n\n* Add form validations\n* Add db functions\n\n## Joy 0.0.1 (09/02/2019) ##\n\n* Port over env, helper, logger, responder and router code from coast\n",
+        "bytes": 10876,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "You Found Joy!",
+        "level": 2,
+        "markdown": "Joy is a full stack web framework written in [janet](https://github.com/janet-lang/janet)\n\n```clojure\n(use joy)\n\n(route :get \"/\" :home)\n(defn home [request]\n  (text/plain \"You found joy!\"))\n\n(def app (app))\n\n(server app 9001)\n```",
+        "plainText": "Joy is a full stack web framework written in janet clojure (use joy) (route :get \"/\" :home) (defn home [request] (text/plain \"You found joy!\")) (def app (app)) (server app 9001)"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "First make sure [janet is installed](https://janet-lang.org/docs/index.html)\n\nNext, install the joy cli like this\n\n```sh\njpm install joy\n```\n\nHopefully the `joy` executable will be on your path and ready to roll. If it isn't and you're like me and use homebrew, add this to your `.zprofile`:\n\n```sh\nexport PATH=/usr/local/Cellar/janet/<your janet version here>/bin:$PATH\n```\n\nThen make sure you reload the profile:\n\n```sh\nsource ~/.zprofile\n```\n\nNow, run the following from your terminal\n\n```sh\njoy new my-joy-project\n```\n\nThis should create a new directory called `my-joy-project` and it should create a few files and things\nto get you started. \n\n### Taking it for a spin\n\nNow that we have a project set up, it's time to test it out in the browser:\n\n```sh\njoy server\n```\n\nThis should start an http server that's listening at http://localhost:9001.\n\nNext, let's create a database, a table and connect it with routes and a few functions for handling requests.\n\n### Create a new sqlite database\n\nIf you aren't already in the `my-joy-project` directory, go ahead and get in there. Now run\n\n```sh\njoy create db\n```\n\nThis creates a new empty database named `dev.sqlite3`. \n\nThe default template doesn't assume you want a database so you'll need to connect to it in `main.janet`:\n\n```clojure\n; # main.janet\n\n(defn main [& args]\n  (db/connect (env :database-url))\n  (server app (env :port))\n  (db/disconnect))\n```\n\n### Create a database table\n\nRun this to create a new migration with a table with a few columns:\n\n```sh\njoy create table account 'email text unique not null' 'password text not null'\n```\n\nThis has created one file in your db/migrations folder that is waiting to get applied to the database.\n\n### Run database migrations\n\nRun this from your terminal\n\n```sh\njoy migrate\n```\n\nThis will migrate your database and create a new file `db/schema.sql`\n\n### Generate helpful routes\n\nIn joy there are no ORMs, no classes, and no objects, just functions that take requests and return responses.\n\nLet's generate a few routes for the table from earlier:\n\n```sh\njoy create controller account\n```\n\nThose commands have created another new file: `routes/account.janet` and updated your `main.janet` file with an import statement so the account routes get set up.\n\nGo ahead and check out the new `account` routes in the browser now: `http://localhost:9001/accounts`\n\nJoy can do a lot more than that, [check out the docs here](https://github.com/joy-framework/joy/blob/master/docs/readme.md)",
+        "plainText": "First make sure janet is installed Next, install the joy cli like this sh jpm install joy Hopefully the joy executable will be on your path and ready to roll. If it isn't and you're like me and use homebrew, add this to your .zprofile: sh export PATH=/usr/local/Cellar/janet/ /bin:$PATH Then make sure you reload the profile: sh source ~/.zprofile Now, run the following from your terminal sh joy new my-joy-project This should create a new directory called my-joy-project and it should create a few files and things to get you started. ### Taking it for a spin Now that we have a project set up, it's time to test it out in the browser: sh joy server This should start an http server that's listening at http://localhost:9001. Next, let's create a database, a table and connect it with routes and a few functions for handling requests. ### Create a new sqlite database If you aren't already in the my-joy-project directory, go ahead and get in there. Now run sh joy create db This creates a new empty database named dev.sqlite3. The default template doesn't assume you want a database so you'll need to connect to it in main.janet: clojure ; # main.janet (defn main [& args] (db/connect (env :database-url)) (server app (env :port)) (db/disconnect)) ### Create a database table Run this to create a new migration with a table with a few columns: sh joy create table account 'email text unique not null' 'password text not null' This has created one file in your db/migrations folder that is waiting to get applied to the database. ### Run database migrations Run this from your terminal sh joy migrate This will migrate your database and create a new file db/schema.sql ### Generate helpful routes In joy there are no ORMs, no classes, and no objects, just functions that take requests and return responses. Let's generate a few routes for the table from earlier: sh joy create controller account Those commands have created another new file: routes/account.janet and updated your main.janet file with an import statement so the account routes get set up. Go ahead and check out the new account routes in the browser now: http://localhost:9001/accounts Joy can do a lot more than that, check out the docs here"
+      },
+      {
+        "title": "Taking it for a spin",
+        "level": 3,
+        "markdown": "Now that we have a project set up, it's time to test it out in the browser:\n\n```sh\njoy server\n```\n\nThis should start an http server that's listening at http://localhost:9001.\n\nNext, let's create a database, a table and connect it with routes and a few functions for handling requests.",
+        "plainText": "Now that we have a project set up, it's time to test it out in the browser: sh joy server This should start an http server that's listening at http://localhost:9001. Next, let's create a database, a table and connect it with routes and a few functions for handling requests."
+      },
+      {
+        "title": "Create a new sqlite database",
+        "level": 3,
+        "markdown": "If you aren't already in the `my-joy-project` directory, go ahead and get in there. Now run\n\n```sh\njoy create db\n```\n\nThis creates a new empty database named `dev.sqlite3`. \n\nThe default template doesn't assume you want a database so you'll need to connect to it in `main.janet`:\n\n```clojure\n; # main.janet\n\n(defn main [& args]\n  (db/connect (env :database-url))\n  (server app (env :port))\n  (db/disconnect))\n```",
+        "plainText": "If you aren't already in the my-joy-project directory, go ahead and get in there. Now run sh joy create db This creates a new empty database named dev.sqlite3. The default template doesn't assume you want a database so you'll need to connect to it in main.janet: clojure ; # main.janet (defn main [& args] (db/connect (env :database-url)) (server app (env :port)) (db/disconnect))"
+      },
+      {
+        "title": "Create a database table",
+        "level": 3,
+        "markdown": "Run this to create a new migration with a table with a few columns:\n\n```sh\njoy create table account 'email text unique not null' 'password text not null'\n```\n\nThis has created one file in your db/migrations folder that is waiting to get applied to the database.",
+        "plainText": "Run this to create a new migration with a table with a few columns: sh joy create table account 'email text unique not null' 'password text not null' This has created one file in your db/migrations folder that is waiting to get applied to the database."
+      },
+      {
+        "title": "Run database migrations",
+        "level": 3,
+        "markdown": "Run this from your terminal\n\n```sh\njoy migrate\n```\n\nThis will migrate your database and create a new file `db/schema.sql`",
+        "plainText": "Run this from your terminal sh joy migrate This will migrate your database and create a new file db/schema.sql"
+      },
+      {
+        "title": "Generate helpful routes",
+        "level": 3,
+        "markdown": "In joy there are no ORMs, no classes, and no objects, just functions that take requests and return responses.\n\nLet's generate a few routes for the table from earlier:\n\n```sh\njoy create controller account\n```\n\nThose commands have created another new file: `routes/account.janet` and updated your `main.janet` file with an import statement so the account routes get set up.\n\nGo ahead and check out the new `account` routes in the browser now: `http://localhost:9001/accounts`\n\nJoy can do a lot more than that, [check out the docs here](https://github.com/joy-framework/joy/blob/master/docs/readme.md)",
+        "plainText": "In joy there are no ORMs, no classes, and no objects, just functions that take requests and return responses. Let's generate a few routes for the table from earlier: sh joy create controller account Those commands have created another new file: routes/account.janet and updated your main.janet file with an import statement so the account routes get set up. Go ahead and check out the new account routes in the browser now: http://localhost:9001/accounts Joy can do a lot more than that, check out the docs here"
+      },
+      {
+        "title": "Why?",
+        "level": 2,
+        "markdown": "I wanted something that felt like [coast](https://coast.swlkr.com) but took so little resources (memory + cpu) I could run dozens (if not hundreds) of websites on a cheap [VPS](https://www.vultr.com/?ref=7614094).",
+        "plainText": "I wanted something that felt like coast but took so little resources (memory + cpu) I could run dozens (if not hundreds) of websites on a cheap VPS."
+      },
+      {
+        "title": "Docker/Docker Compose",
+        "level": 2,
+        "markdown": "In order to make using joy more portable, we wanted to include a Dockerfile that creates an easy place for you to mount your code in and run joy without having to install anything or manage permissions on your local.",
+        "plainText": "In order to make using joy more portable, we wanted to include a Dockerfile that creates an easy place for you to mount your code in and run joy without having to install anything or manage permissions on your local."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "clojure",
+        "code": "(use joy)\n\n(route :get \"/\" :home)\n(defn home [request]\n  (text/plain \"You found joy!\"))\n\n(def app (app))\n\n(server app 9001)",
+        "lineStart": 6,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "jpm install joy",
+        "lineStart": 24,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "export PATH=/usr/local/Cellar/janet/<your janet version here>/bin:$PATH",
+        "lineStart": 30,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "source ~/.zprofile",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "sh",
+        "code": "joy new my-joy-project",
+        "lineStart": 42,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "sh",
+        "code": "joy server",
+        "lineStart": 53,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "joy create db",
+        "lineStart": 65,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "clojure",
+        "code": "; # main.janet\n\n(defn main [& args]\n  (db/connect (env :database-url))\n  (server app (env :port))\n  (db/disconnect))",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "joy create table account 'email text unique not null' 'password text not null'",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "joy migrate",
+        "lineStart": 96,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "joy create controller account",
+        "lineStart": 108,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

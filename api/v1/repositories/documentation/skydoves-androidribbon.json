@@ -1,0 +1,281 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-skydoves-androidribbon",
+    "slug": "skydoves-androidribbon",
+    "fullName": "skydoves/AndroidRibbon",
+    "repositoryUrl": "https://github.com/skydoves/AndroidRibbon",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/skydoves/AndroidRibbon/main/README.md",
+      "bytes": 10093,
+      "truncated": false,
+      "content": "<h1 align=\"center\">AndroidRibbon</h1>\n\n<p align=\"center\">\n  <a href=\"https://opensource.org/licenses/Apache-2.0\"><img alt=\"License\" src=\"https://img.shields.io/badge/License-Apache%202.0-blue.svg\"/></a>\n  <a href=\"https://android-arsenal.com/api?level=16\"><img alt=\"API\" src=\"https://img.shields.io/badge/API-16%2B-brightgreen.svg?style=flat\"/></a> \n  <a href=\"https://github.com/skydoves/AndroidRibbon/actions\"><img alt=\"Build Status\" src=\"https://github.com/skydoves/AndroidRibbon/workflows/Android%20CI/badge.svg\"/></a>\n  <a href=\"https://github.com/skydoves\"><img alt=\"Profile\" src=\"https://skydoves.github.io/badges/skydoves.svg\"/></a> \n  <a href=\"https://skydoves.github.io/libraries/androidribbon/html/androidribbon/com.skydoves.androidribbon/index.html\"><img alt=\"Dokka\" src=\"https://skydoves.github.io/badges/dokka-androidribbon.svg\"/></a>\n</p>\n\n<p align=\"center\">  \n:ribbon: A fancy and beautiful ribbon with the shimmer effect for Android.\n</p>\n</br>\n\n<p align=\"center\">\n<img src=\"https://user-images.githubusercontent.com/24237865/51105497-7873e680-182c-11e9-954a-1bf767d15312.gif\" width=\"33%\"/>\n<img src=\"https://user-images.githubusercontent.com/24237865/51105671-fb953c80-182c-11e9-8288-7ce97d5474e8.gif\" width=\"33%\"/>\n</p>\n\n## Download\n[![Maven Central](https://img.shields.io/maven-central/v/com.github.skydoves/androidribbon.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.skydoves%22%20AND%20a:%22androidribbon%22)\n\n### Gradle\nAdd the codes below to your **root** `build.gradle` file (not your module build.gradle file):\n```gradle\nallprojects {\n    repositories {\n        mavenCentral()\n    }\n}\n```\nNext, add the dependency below to your **module**'s `build.gradle` file:\n```gradle\ndependencies {  \n    implementation \"com.github.skydoves:androidribbon:1.0.4\"\n}\n```\n\n## Usage\nAdd XML namespace inside your XML layout file as in the following:\n\n```gradle\nxmlns:app=\"http://schemas.android.com/apk/res-auto\"\n```\n\n### RibbonView in layout\n\n```gradle\n<com.skydoves.androidribbon.RibbonView\n     android:layout_width=\"match_parent\"\n     android:layout_height=\"wrap_content\"\n     android:text=\"skydoves\"\n     android:textColor=\"@android:color/white\"\n     app:ribbon_rotation=\"-45\" // set rotation\n     app:ribbon_background_color=\"@color/colorPrimary\" // set background color\n     app:ribbon_ribbonRadius=\"4dp\" // set radius\n     app:ribbon_drawable=\"@drawable/ribbon03\" // set drawable, not background color\n     app:ribbon_padding_top=\"4dp\"\n     app:ribbon_padding_bottom=\"8dp\"/>\n```\n\n### create using Builder\nThis is how to create `RibbonView`'s instance using `RibbonView.Builder` class.\n```java\nnew RibbonView.Builder(context)\n      .setText(\"Android-Ribbon\")\n      .setTextColor(Color.WHITE)\n      .setTextSize(13f)\n      .setRibbonRotation(-45)\n      .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender))\n      .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03))\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `RibbonView`'s instance using kotlin dsl.\n```kotlin\nval ribbonView = ribbonView(this) {\n      setText(\"Android-Ribbon\")\n      setTextColor(Color.WHITE)\n      setTextSize(13f)\n      setTextStyle(Typeface.BOLD)\n      setRibbonRotation(-45)\n      setRibbonDrawableResource(R.drawable.ribbon02)\n    }\n```\n\n## ShimmerRibbonView\nShimmerRibbonView lets you implement shimmer animation easily.\n\n### ShimmerRibbonView in layout\n```gradle\n<com.skydoves.androidribbon.ShimmerRibbonView\n      android:layout_width=\"130dp\"\n      android:layout_height=\"wrap_content\"\n      android:alpha=\"0.8\"\n      app:shimmer_base_alpha=\"1.0\"\n      app:shimmer_highlight_alpha=\"0.5\"\n      app:shimmer_ribbon_text=\"Android-Ribbon\"\n      app:shimmer_ribbon_textColor=\"@android:color/white\"\n      app:shimmer_ribbon_textStyle=\"bold\"\n      app:shimmer_ribbon_padding_top=\"3dp\"\n      app:shimmer_ribbon_padding_bottom=\"3dp\"\n      app:shimmer_ribbon_rotation=\"-45\"\n      app:shimmer_ribbon_background_color=\"@color/colorPrimary\"/>\n```\n\n### create using Builder\nThis is how to create `ShimmerRibbonView`'s instance using `ShimmerRibbonView.Builder` class.\n```java\nnew ShimmerRibbonView.Builder(context)\n      .setRibbonView(ribbonView)\n      .setShimmer(shimmer)\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `ShimmerRibbonView`'s instance using kotlin dsl.\n```kotlin\nval shimmerRibbonView = shimmerRibbonView(context) {\n      ribbon = ribbonView(context) {\n          text = \"Android-Ribbon\"\n          textColor = Color.WHITE\n          textSize = 13f\n          textStyle = Typeface.BOLD\n          ribbonRotation = -45\n          ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02)\n      }\n      shimmer = alphaShimmer {\n          setBaseAlpha(1.0f)\n          setHighlightAlpha(0.5f)\n       }\n    }\n```\n\n## Shimmer\nThis library using [shimmer-android](https://github.com/facebook/shimmer-android) by Facebook.<br>\nHere are the detail [shimmer-instruction](http://facebook.github.io/shimmer-android/) about shimmer or you can reference below examples.\n\n### create using Builder\nThis is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```java\nnew Shimmer.AlphaHighlightBuilder()\n      .setBaseAlpha(1.0f)\n      .setHighlightAlpha(0.5f)\n      .setRepeatDelay(1000)\n      .setDuration(1000)\n      .setDirection(Shimmer.Direction.RIGHT_TO_LEFT)\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```\n\n## RibbonLayout\nRibbonLayout lets RibbonViews overlap with other child views.\n\n### RibbonLayout in layout\n```gradle\n<com.skydoves.androidribbon.RibbonLayout\n      android:id=\"@+id/ribbonLayout01\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      app:ribbonLayout_header_align=\"left\"\n      app:ribbonLayout_bottom_align=\"center\">\n\n     <ImageView\n          android:layout_width=\"match_parent\"\n          android:layout_height=\"180dp\"\n          android:src=\"@drawable/background02\"\n          android:scaleType=\"fitXY\"/>\n</com.skydoves.androidribbon.RibbonLayout>\n```\n\nAnd should set `ribbonHeader` or `ribbonBottom` using `RibbonView` or `ShimmerRibbonView` instance.\n```java\nribbonLayout.setRibbonHeader(ribbon_header);\nribbonLayout.setRibbonBottomAlign(Gravity.LEFT);\nribbonLayout.setRibbonBottom(ribbon_bottom);\nribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);\n```\n\n## RibbonRecyclerView\nRibbonRecyclerView lets you implement RecyclerView has `RibbonView` items easily.\n\n### RibbonRecyclerView in layout\n```gradle\n<com.skydoves.androidribbon.RibbonRecyclerView\n      android:id=\"@+id/ribbonRecyclerView\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      android:layout_marginTop=\"15dp\"\n      app:ribbon_recycler_space=\"3dp\"\n      app:ribbon_recycler_orientation=\"horizontal\"/>\n```\n\nAdd or remove `RibbonView` items.\n```java\nrecyclerView.addRibbon(ribbonView);\nrecyclerView.addRibbon(2, ribbonView);\nrecyclerView.addRibbonList(ribbonViewList);\nrecyclerView.removeRibbon(ribbonView);\nrecyclerView.removeRibbon(2);\nrecyclerView.clear();\n```\n\n\n## RibbonView Attributes\nAttributes | Type | Default | Description\n--- | --- | --- | ---\nribbonBackgroundColor | Color | #e254ff | sets ribbon background using color.\nribbonRadius | Float | 10f | sets ribbon corner's radius. It's only active using with `ribbonBackgroundColor`.\nribbonDrawable | Drawable | null | sets ribbon background using drawable. `ribbonBackgroundColor` and `ribbonRadius` will be ignored.\nribbonRotation | Int | 0 | sets ribbon rotation. Only between 1 to 90 or -90 to -1 degree.\npaddingLeft | Float | 8f | sets left padding of the text.\npaddingTop | Float | 4f | sets top padding of the text.\npaddingRight | Float | 8f | sets right padding of the text.\npaddingBottom | Float | 4f | sets bottom padding of the text.\ntext | String | \"\" | sets text. It is same as `android:text` attribute.\ntextColor | Color | Color.WHITE | sets text color. It is same as `android:textColor` attribute.\ntextSize | Float | 12f | sets text size. It is same as `android:textSize` attribute.\ntextStyle | Int | Typeface.NORMAL | sets text style. It is same as `android:textStyle` attribute.\n\n## ShimmerRibbonView Attributes\nAttributes | Type | Default | Description\n--- | --- | --- | ---\nribbon | RibbonView | RibbonView(context) | sets `RibbonView` on the frame.\nshimmer | Shimmer | AlphaHighlightBuilder(context).build() | sets `Shimmer` on the frame.\n\n## ShimmerLayout Attributes\nAttributes | Type | Default | Description\n--- | --- | --- | ---\nribbonHeader | RibbonView | RibbonView(context) | sets header `RibbonView` on the frame.\nribbonBottom | RibbonView | RibbonView(context) | sets bottom `RibbonView` on the frame.\nribbonHeaderAlign | Gravity | Gravity.START | sets an align of the header ribbon.\nribbonBottomAlign | Gravity | Gravity.CENTER | sets an align of the bottom ribbon.\n\n## Find this library useful? :heart:\nSupport it by joining __[stargazers](https://github.com/skydoves/AndroidRibbon/stargazers)__ for this repository. :star: <br>\nAnd __[follow](https://github.com/skydoves)__ me for my next creations! 🤩\n\n# License\n```xml\nCopyright 2019 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/skydoves/AndroidRibbon/main/CONTRIBUTING.md",
+        "content": "## How to contribute\nWe'd love to accept your patches and contributions to this project. There are just a few small guidelines you need to follow.\n\n## Preparing a pull request for review\nEnsure your change is properly formatted by running:\n\n```gradle\n./gradlew spotlessApply\n```\n\nThen dump binary API of this library that is public in sense of Kotlin visibilities and ensures that the public binary API wasn't changed in a way that make this change binary incompatible. \n\n```gradle\n./gradlew apiDump\n```\n\nPlease correct any failures before requesting a review.\n\n## Code reviews\nAll submissions, including submissions by project members, require review. We use GitHub pull requests for this purpose. Consult [GitHub Help](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) for more information on using pull requests.\n",
+        "bytes": 904,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "[![Maven Central](https://img.shields.io/maven-central/v/com.github.skydoves/androidribbon.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.skydoves%22%20AND%20a:%22androidribbon%22)\n\n### Gradle\nAdd the codes below to your **root** `build.gradle` file (not your module build.gradle file):\n```gradle\nallprojects {\n    repositories {\n        mavenCentral()\n    }\n}\n```\nNext, add the dependency below to your **module**'s `build.gradle` file:\n```gradle\ndependencies {  \n    implementation \"com.github.skydoves:androidribbon:1.0.4\"\n}\n```",
+        "plainText": "### Gradle Add the codes below to your **root** build.gradle file (not your module build.gradle file): gradle allprojects { repositories { mavenCentral() } } Next, add the dependency below to your **module**'s build.gradle file: gradle dependencies { implementation \"com.github.skydoves:androidribbon:1.0.4\" }"
+      },
+      {
+        "title": "Gradle",
+        "level": 3,
+        "markdown": "Add the codes below to your **root** `build.gradle` file (not your module build.gradle file):\n```gradle\nallprojects {\n    repositories {\n        mavenCentral()\n    }\n}\n```\nNext, add the dependency below to your **module**'s `build.gradle` file:\n```gradle\ndependencies {  \n    implementation \"com.github.skydoves:androidribbon:1.0.4\"\n}\n```",
+        "plainText": "Add the codes below to your **root** build.gradle file (not your module build.gradle file): gradle allprojects { repositories { mavenCentral() } } Next, add the dependency below to your **module**'s build.gradle file: gradle dependencies { implementation \"com.github.skydoves:androidribbon:1.0.4\" }"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Add XML namespace inside your XML layout file as in the following:\n\n```gradle\nxmlns:app=\"http://schemas.android.com/apk/res-auto\"\n```\n\n### RibbonView in layout\n\n```gradle\n<com.skydoves.androidribbon.RibbonView\n     android:layout_width=\"match_parent\"\n     android:layout_height=\"wrap_content\"\n     android:text=\"skydoves\"\n     android:textColor=\"@android:color/white\"\n     app:ribbon_rotation=\"-45\" // set rotation\n     app:ribbon_background_color=\"@color/colorPrimary\" // set background color\n     app:ribbon_ribbonRadius=\"4dp\" // set radius\n     app:ribbon_drawable=\"@drawable/ribbon03\" // set drawable, not background color\n     app:ribbon_padding_top=\"4dp\"\n     app:ribbon_padding_bottom=\"8dp\"/>\n```\n\n### create using Builder\nThis is how to create `RibbonView`'s instance using `RibbonView.Builder` class.\n```java\nnew RibbonView.Builder(context)\n      .setText(\"Android-Ribbon\")\n      .setTextColor(Color.WHITE)\n      .setTextSize(13f)\n      .setRibbonRotation(-45)\n      .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender))\n      .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03))\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `RibbonView`'s instance using kotlin dsl.\n```kotlin\nval ribbonView = ribbonView(this) {\n      setText(\"Android-Ribbon\")\n      setTextColor(Color.WHITE)\n      setTextSize(13f)\n      setTextStyle(Typeface.BOLD)\n      setRibbonRotation(-45)\n      setRibbonDrawableResource(R.drawable.ribbon02)\n    }\n```",
+        "plainText": "Add XML namespace inside your XML layout file as in the following: gradle xmlns:app=\"http://schemas.android.com/apk/res-auto\" ### RibbonView in layout gradle ### create using Builder This is how to create RibbonView's instance using RibbonView.Builder class. java new RibbonView.Builder(context) .setText(\"Android-Ribbon\") .setTextColor(Color.WHITE) .setTextSize(13f) .setRibbonRotation(-45) .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender)) .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03)) .build(); ### create using kotlin dsl This is how to create RibbonView's instance using kotlin dsl. kotlin val ribbonView = ribbonView(this) { setText(\"Android-Ribbon\") setTextColor(Color.WHITE) setTextSize(13f) setTextStyle(Typeface.BOLD) setRibbonRotation(-45) setRibbonDrawableResource(R.drawable.ribbon02) }"
+      },
+      {
+        "title": "RibbonView in layout",
+        "level": 3,
+        "markdown": "```gradle\n<com.skydoves.androidribbon.RibbonView\n     android:layout_width=\"match_parent\"\n     android:layout_height=\"wrap_content\"\n     android:text=\"skydoves\"\n     android:textColor=\"@android:color/white\"\n     app:ribbon_rotation=\"-45\" // set rotation\n     app:ribbon_background_color=\"@color/colorPrimary\" // set background color\n     app:ribbon_ribbonRadius=\"4dp\" // set radius\n     app:ribbon_drawable=\"@drawable/ribbon03\" // set drawable, not background color\n     app:ribbon_padding_top=\"4dp\"\n     app:ribbon_padding_bottom=\"8dp\"/>\n```",
+        "plainText": "gradle"
+      },
+      {
+        "title": "create using Builder",
+        "level": 3,
+        "markdown": "This is how to create `RibbonView`'s instance using `RibbonView.Builder` class.\n```java\nnew RibbonView.Builder(context)\n      .setText(\"Android-Ribbon\")\n      .setTextColor(Color.WHITE)\n      .setTextSize(13f)\n      .setRibbonRotation(-45)\n      .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender))\n      .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03))\n      .build();\n```",
+        "plainText": "This is how to create RibbonView's instance using RibbonView.Builder class. java new RibbonView.Builder(context) .setText(\"Android-Ribbon\") .setTextColor(Color.WHITE) .setTextSize(13f) .setRibbonRotation(-45) .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender)) .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03)) .build();"
+      },
+      {
+        "title": "create using kotlin dsl",
+        "level": 3,
+        "markdown": "This is how to create `RibbonView`'s instance using kotlin dsl.\n```kotlin\nval ribbonView = ribbonView(this) {\n      setText(\"Android-Ribbon\")\n      setTextColor(Color.WHITE)\n      setTextSize(13f)\n      setTextStyle(Typeface.BOLD)\n      setRibbonRotation(-45)\n      setRibbonDrawableResource(R.drawable.ribbon02)\n    }\n```",
+        "plainText": "This is how to create RibbonView's instance using kotlin dsl. kotlin val ribbonView = ribbonView(this) { setText(\"Android-Ribbon\") setTextColor(Color.WHITE) setTextSize(13f) setTextStyle(Typeface.BOLD) setRibbonRotation(-45) setRibbonDrawableResource(R.drawable.ribbon02) }"
+      },
+      {
+        "title": "ShimmerRibbonView",
+        "level": 2,
+        "markdown": "ShimmerRibbonView lets you implement shimmer animation easily.\n\n### ShimmerRibbonView in layout\n```gradle\n<com.skydoves.androidribbon.ShimmerRibbonView\n      android:layout_width=\"130dp\"\n      android:layout_height=\"wrap_content\"\n      android:alpha=\"0.8\"\n      app:shimmer_base_alpha=\"1.0\"\n      app:shimmer_highlight_alpha=\"0.5\"\n      app:shimmer_ribbon_text=\"Android-Ribbon\"\n      app:shimmer_ribbon_textColor=\"@android:color/white\"\n      app:shimmer_ribbon_textStyle=\"bold\"\n      app:shimmer_ribbon_padding_top=\"3dp\"\n      app:shimmer_ribbon_padding_bottom=\"3dp\"\n      app:shimmer_ribbon_rotation=\"-45\"\n      app:shimmer_ribbon_background_color=\"@color/colorPrimary\"/>\n```\n\n### create using Builder\nThis is how to create `ShimmerRibbonView`'s instance using `ShimmerRibbonView.Builder` class.\n```java\nnew ShimmerRibbonView.Builder(context)\n      .setRibbonView(ribbonView)\n      .setShimmer(shimmer)\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `ShimmerRibbonView`'s instance using kotlin dsl.\n```kotlin\nval shimmerRibbonView = shimmerRibbonView(context) {\n      ribbon = ribbonView(context) {\n          text = \"Android-Ribbon\"\n          textColor = Color.WHITE\n          textSize = 13f\n          textStyle = Typeface.BOLD\n          ribbonRotation = -45\n          ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02)\n      }\n      shimmer = alphaShimmer {\n          setBaseAlpha(1.0f)\n          setHighlightAlpha(0.5f)\n       }\n    }\n```",
+        "plainText": "ShimmerRibbonView lets you implement shimmer animation easily. ### ShimmerRibbonView in layout gradle ### create using Builder This is how to create ShimmerRibbonView's instance using ShimmerRibbonView.Builder class. java new ShimmerRibbonView.Builder(context) .setRibbonView(ribbonView) .setShimmer(shimmer) .build(); ### create using kotlin dsl This is how to create ShimmerRibbonView's instance using kotlin dsl. kotlin val shimmerRibbonView = shimmerRibbonView(context) { ribbon = ribbonView(context) { text = \"Android-Ribbon\" textColor = Color.WHITE textSize = 13f textStyle = Typeface.BOLD ribbonRotation = -45 ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02) } shimmer = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } }"
+      },
+      {
+        "title": "ShimmerRibbonView in layout",
+        "level": 3,
+        "markdown": "```gradle\n<com.skydoves.androidribbon.ShimmerRibbonView\n      android:layout_width=\"130dp\"\n      android:layout_height=\"wrap_content\"\n      android:alpha=\"0.8\"\n      app:shimmer_base_alpha=\"1.0\"\n      app:shimmer_highlight_alpha=\"0.5\"\n      app:shimmer_ribbon_text=\"Android-Ribbon\"\n      app:shimmer_ribbon_textColor=\"@android:color/white\"\n      app:shimmer_ribbon_textStyle=\"bold\"\n      app:shimmer_ribbon_padding_top=\"3dp\"\n      app:shimmer_ribbon_padding_bottom=\"3dp\"\n      app:shimmer_ribbon_rotation=\"-45\"\n      app:shimmer_ribbon_background_color=\"@color/colorPrimary\"/>\n```",
+        "plainText": "gradle"
+      },
+      {
+        "title": "create using Builder",
+        "level": 3,
+        "markdown": "This is how to create `ShimmerRibbonView`'s instance using `ShimmerRibbonView.Builder` class.\n```java\nnew ShimmerRibbonView.Builder(context)\n      .setRibbonView(ribbonView)\n      .setShimmer(shimmer)\n      .build();\n```",
+        "plainText": "This is how to create ShimmerRibbonView's instance using ShimmerRibbonView.Builder class. java new ShimmerRibbonView.Builder(context) .setRibbonView(ribbonView) .setShimmer(shimmer) .build();"
+      },
+      {
+        "title": "create using kotlin dsl",
+        "level": 3,
+        "markdown": "This is how to create `ShimmerRibbonView`'s instance using kotlin dsl.\n```kotlin\nval shimmerRibbonView = shimmerRibbonView(context) {\n      ribbon = ribbonView(context) {\n          text = \"Android-Ribbon\"\n          textColor = Color.WHITE\n          textSize = 13f\n          textStyle = Typeface.BOLD\n          ribbonRotation = -45\n          ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02)\n      }\n      shimmer = alphaShimmer {\n          setBaseAlpha(1.0f)\n          setHighlightAlpha(0.5f)\n       }\n    }\n```",
+        "plainText": "This is how to create ShimmerRibbonView's instance using kotlin dsl. kotlin val shimmerRibbonView = shimmerRibbonView(context) { ribbon = ribbonView(context) { text = \"Android-Ribbon\" textColor = Color.WHITE textSize = 13f textStyle = Typeface.BOLD ribbonRotation = -45 ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02) } shimmer = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } }"
+      },
+      {
+        "title": "Shimmer",
+        "level": 2,
+        "markdown": "This library using [shimmer-android](https://github.com/facebook/shimmer-android) by Facebook.<br>\nHere are the detail [shimmer-instruction](http://facebook.github.io/shimmer-android/) about shimmer or you can reference below examples.\n\n### create using Builder\nThis is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```java\nnew Shimmer.AlphaHighlightBuilder()\n      .setBaseAlpha(1.0f)\n      .setHighlightAlpha(0.5f)\n      .setRepeatDelay(1000)\n      .setDuration(1000)\n      .setDirection(Shimmer.Direction.RIGHT_TO_LEFT)\n      .build();\n```\n\n### create using kotlin dsl\nThis is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```",
+        "plainText": "This library using shimmer-android by Facebook. Here are the detail shimmer-instruction about shimmer or you can reference below examples. ### create using Builder This is how to create Shimmer's instance using Shimmer.Builder class. java new Shimmer.AlphaHighlightBuilder() .setBaseAlpha(1.0f) .setHighlightAlpha(0.5f) .setRepeatDelay(1000) .setDuration(1000) .setDirection(Shimmer.Direction.RIGHT_TO_LEFT) .build(); ### create using kotlin dsl This is how to create Shimmer's instance using kotlin dsl. kotlin val shimmer_alpha = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } val shimmer_color = colorShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary)) setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark)) }"
+      },
+      {
+        "title": "create using Builder",
+        "level": 3,
+        "markdown": "This is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```java\nnew Shimmer.AlphaHighlightBuilder()\n      .setBaseAlpha(1.0f)\n      .setHighlightAlpha(0.5f)\n      .setRepeatDelay(1000)\n      .setDuration(1000)\n      .setDirection(Shimmer.Direction.RIGHT_TO_LEFT)\n      .build();\n```",
+        "plainText": "This is how to create Shimmer's instance using Shimmer.Builder class. java new Shimmer.AlphaHighlightBuilder() .setBaseAlpha(1.0f) .setHighlightAlpha(0.5f) .setRepeatDelay(1000) .setDuration(1000) .setDirection(Shimmer.Direction.RIGHT_TO_LEFT) .build();"
+      },
+      {
+        "title": "create using kotlin dsl",
+        "level": 3,
+        "markdown": "This is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```",
+        "plainText": "This is how to create Shimmer's instance using kotlin dsl. kotlin val shimmer_alpha = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } val shimmer_color = colorShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary)) setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark)) }"
+      },
+      {
+        "title": "RibbonLayout",
+        "level": 2,
+        "markdown": "RibbonLayout lets RibbonViews overlap with other child views.\n\n### RibbonLayout in layout\n```gradle\n<com.skydoves.androidribbon.RibbonLayout\n      android:id=\"@+id/ribbonLayout01\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      app:ribbonLayout_header_align=\"left\"\n      app:ribbonLayout_bottom_align=\"center\">\n\n     <ImageView\n          android:layout_width=\"match_parent\"\n          android:layout_height=\"180dp\"\n          android:src=\"@drawable/background02\"\n          android:scaleType=\"fitXY\"/>\n</com.skydoves.androidribbon.RibbonLayout>\n```\n\nAnd should set `ribbonHeader` or `ribbonBottom` using `RibbonView` or `ShimmerRibbonView` instance.\n```java\nribbonLayout.setRibbonHeader(ribbon_header);\nribbonLayout.setRibbonBottomAlign(Gravity.LEFT);\nribbonLayout.setRibbonBottom(ribbon_bottom);\nribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);\n```",
+        "plainText": "RibbonLayout lets RibbonViews overlap with other child views. ### RibbonLayout in layout gradle And should set ribbonHeader or ribbonBottom using RibbonView or ShimmerRibbonView instance. java ribbonLayout.setRibbonHeader(ribbon_header); ribbonLayout.setRibbonBottomAlign(Gravity.LEFT); ribbonLayout.setRibbonBottom(ribbon_bottom); ribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);"
+      },
+      {
+        "title": "RibbonLayout in layout",
+        "level": 3,
+        "markdown": "```gradle\n<com.skydoves.androidribbon.RibbonLayout\n      android:id=\"@+id/ribbonLayout01\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      app:ribbonLayout_header_align=\"left\"\n      app:ribbonLayout_bottom_align=\"center\">\n\n     <ImageView\n          android:layout_width=\"match_parent\"\n          android:layout_height=\"180dp\"\n          android:src=\"@drawable/background02\"\n          android:scaleType=\"fitXY\"/>\n</com.skydoves.androidribbon.RibbonLayout>\n```\n\nAnd should set `ribbonHeader` or `ribbonBottom` using `RibbonView` or `ShimmerRibbonView` instance.\n```java\nribbonLayout.setRibbonHeader(ribbon_header);\nribbonLayout.setRibbonBottomAlign(Gravity.LEFT);\nribbonLayout.setRibbonBottom(ribbon_bottom);\nribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);\n```",
+        "plainText": "gradle And should set ribbonHeader or ribbonBottom using RibbonView or ShimmerRibbonView instance. java ribbonLayout.setRibbonHeader(ribbon_header); ribbonLayout.setRibbonBottomAlign(Gravity.LEFT); ribbonLayout.setRibbonBottom(ribbon_bottom); ribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);"
+      },
+      {
+        "title": "RibbonRecyclerView",
+        "level": 2,
+        "markdown": "RibbonRecyclerView lets you implement RecyclerView has `RibbonView` items easily.\n\n### RibbonRecyclerView in layout\n```gradle\n<com.skydoves.androidribbon.RibbonRecyclerView\n      android:id=\"@+id/ribbonRecyclerView\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      android:layout_marginTop=\"15dp\"\n      app:ribbon_recycler_space=\"3dp\"\n      app:ribbon_recycler_orientation=\"horizontal\"/>\n```\n\nAdd or remove `RibbonView` items.\n```java\nrecyclerView.addRibbon(ribbonView);\nrecyclerView.addRibbon(2, ribbonView);\nrecyclerView.addRibbonList(ribbonViewList);\nrecyclerView.removeRibbon(ribbonView);\nrecyclerView.removeRibbon(2);\nrecyclerView.clear();\n```",
+        "plainText": "RibbonRecyclerView lets you implement RecyclerView has RibbonView items easily. ### RibbonRecyclerView in layout gradle Add or remove RibbonView items. java recyclerView.addRibbon(ribbonView); recyclerView.addRibbon(2, ribbonView); recyclerView.addRibbonList(ribbonViewList); recyclerView.removeRibbon(ribbonView); recyclerView.removeRibbon(2); recyclerView.clear();"
+      },
+      {
+        "title": "RibbonRecyclerView in layout",
+        "level": 3,
+        "markdown": "```gradle\n<com.skydoves.androidribbon.RibbonRecyclerView\n      android:id=\"@+id/ribbonRecyclerView\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      android:layout_marginTop=\"15dp\"\n      app:ribbon_recycler_space=\"3dp\"\n      app:ribbon_recycler_orientation=\"horizontal\"/>\n```\n\nAdd or remove `RibbonView` items.\n```java\nrecyclerView.addRibbon(ribbonView);\nrecyclerView.addRibbon(2, ribbonView);\nrecyclerView.addRibbonList(ribbonViewList);\nrecyclerView.removeRibbon(ribbonView);\nrecyclerView.removeRibbon(2);\nrecyclerView.clear();\n```",
+        "plainText": "gradle Add or remove RibbonView items. java recyclerView.addRibbon(ribbonView); recyclerView.addRibbon(2, ribbonView); recyclerView.addRibbonList(ribbonViewList); recyclerView.removeRibbon(ribbonView); recyclerView.removeRibbon(2); recyclerView.clear();"
+      },
+      {
+        "title": "RibbonView Attributes",
+        "level": 2,
+        "markdown": "Attributes | Type | Default | Description\n--- | --- | --- | ---\nribbonBackgroundColor | Color | #e254ff | sets ribbon background using color.\nribbonRadius | Float | 10f | sets ribbon corner's radius. It's only active using with `ribbonBackgroundColor`.\nribbonDrawable | Drawable | null | sets ribbon background using drawable. `ribbonBackgroundColor` and `ribbonRadius` will be ignored.\nribbonRotation | Int | 0 | sets ribbon rotation. Only between 1 to 90 or -90 to -1 degree.\npaddingLeft | Float | 8f | sets left padding of the text.\npaddingTop | Float | 4f | sets top padding of the text.\npaddingRight | Float | 8f | sets right padding of the text.\npaddingBottom | Float | 4f | sets bottom padding of the text.\ntext | String | \"\" | sets text. It is same as `android:text` attribute.\ntextColor | Color | Color.WHITE | sets text color. It is same as `android:textColor` attribute.\ntextSize | Float | 12f | sets text size. It is same as `android:textSize` attribute.\ntextStyle | Int | Typeface.NORMAL | sets text style. It is same as `android:textStyle` attribute.",
+        "plainText": "Attributes | Type | Default | Description --- | --- | --- | --- ribbonBackgroundColor | Color | #e254ff | sets ribbon background using color. ribbonRadius | Float | 10f | sets ribbon corner's radius. It's only active using with ribbonBackgroundColor. ribbonDrawable | Drawable | null | sets ribbon background using drawable. ribbonBackgroundColor and ribbonRadius will be ignored. ribbonRotation | Int | 0 | sets ribbon rotation. Only between 1 to 90 or -90 to -1 degree. paddingLeft | Float | 8f | sets left padding of the text. paddingTop | Float | 4f | sets top padding of the text. paddingRight | Float | 8f | sets right padding of the text. paddingBottom | Float | 4f | sets bottom padding of the text. text | String | \"\" | sets text. It is same as android:text attribute. textColor | Color | Color.WHITE | sets text color. It is same as android:textColor attribute. textSize | Float | 12f | sets text size. It is same as android:textSize attribute. textStyle | Int | Typeface.NORMAL | sets text style. It is same as android:textStyle attribute."
+      },
+      {
+        "title": "ShimmerRibbonView Attributes",
+        "level": 2,
+        "markdown": "Attributes | Type | Default | Description\n--- | --- | --- | ---\nribbon | RibbonView | RibbonView(context) | sets `RibbonView` on the frame.\nshimmer | Shimmer | AlphaHighlightBuilder(context).build() | sets `Shimmer` on the frame.",
+        "plainText": "Attributes | Type | Default | Description --- | --- | --- | --- ribbon | RibbonView | RibbonView(context) | sets RibbonView on the frame. shimmer | Shimmer | AlphaHighlightBuilder(context).build() | sets Shimmer on the frame."
+      },
+      {
+        "title": "ShimmerLayout Attributes",
+        "level": 2,
+        "markdown": "Attributes | Type | Default | Description\n--- | --- | --- | ---\nribbonHeader | RibbonView | RibbonView(context) | sets header `RibbonView` on the frame.\nribbonBottom | RibbonView | RibbonView(context) | sets bottom `RibbonView` on the frame.\nribbonHeaderAlign | Gravity | Gravity.START | sets an align of the header ribbon.\nribbonBottomAlign | Gravity | Gravity.CENTER | sets an align of the bottom ribbon.",
+        "plainText": "Attributes | Type | Default | Description --- | --- | --- | --- ribbonHeader | RibbonView | RibbonView(context) | sets header RibbonView on the frame. ribbonBottom | RibbonView | RibbonView(context) | sets bottom RibbonView on the frame. ribbonHeaderAlign | Gravity | Gravity.START | sets an align of the header ribbon. ribbonBottomAlign | Gravity | Gravity.CENTER | sets an align of the bottom ribbon."
+      },
+      {
+        "title": "Find this library useful? :heart:",
+        "level": 2,
+        "markdown": "Support it by joining __[stargazers](https://github.com/skydoves/AndroidRibbon/stargazers)__ for this repository. :star: <br>\nAnd __[follow](https://github.com/skydoves)__ me for my next creations! 🤩",
+        "plainText": "Support it by joining __stargazers__ for this repository. :star: And __follow__ me for my next creations! 🤩"
+      },
+      {
+        "title": "License",
+        "level": 1,
+        "markdown": "```xml\nCopyright 2019 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```",
+        "plainText": "xml Copyright 2019 skydoves Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "gradle",
+        "code": "allprojects {\n    repositories {\n        mavenCentral()\n    }\n}",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "gradle",
+        "code": "dependencies {  \n    implementation \"com.github.skydoves:androidribbon:1.0.4\"\n}",
+        "lineStart": 35,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "gradle",
+        "code": "xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "gradle",
+        "code": "<com.skydoves.androidribbon.RibbonView\n     android:layout_width=\"match_parent\"\n     android:layout_height=\"wrap_content\"\n     android:text=\"skydoves\"\n     android:textColor=\"@android:color/white\"\n     app:ribbon_rotation=\"-45\" // set rotation\n     app:ribbon_background_color=\"@color/colorPrimary\" // set background color\n     app:ribbon_ribbonRadius=\"4dp\" // set radius\n     app:ribbon_drawable=\"@drawable/ribbon03\" // set drawable, not background color\n     app:ribbon_padding_top=\"4dp\"\n     app:ribbon_padding_bottom=\"8dp\"/>",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "new RibbonView.Builder(context)\n      .setText(\"Android-Ribbon\")\n      .setTextColor(Color.WHITE)\n      .setTextSize(13f)\n      .setRibbonRotation(-45)\n      .setRibbonBackgroundColor(ContextCompat.getColor(context, R.color.bright_lavender))\n      .setRibbonDrawable(ContextCompat.getDrawable(context, R.drawable.ribbon03))\n      .build();",
+        "lineStart": 66,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "val ribbonView = ribbonView(this) {\n      setText(\"Android-Ribbon\")\n      setTextColor(Color.WHITE)\n      setTextSize(13f)\n      setTextStyle(Typeface.BOLD)\n      setRibbonRotation(-45)\n      setRibbonDrawableResource(R.drawable.ribbon02)\n    }",
+        "lineStart": 79,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "gradle",
+        "code": "<com.skydoves.androidribbon.ShimmerRibbonView\n      android:layout_width=\"130dp\"\n      android:layout_height=\"wrap_content\"\n      android:alpha=\"0.8\"\n      app:shimmer_base_alpha=\"1.0\"\n      app:shimmer_highlight_alpha=\"0.5\"\n      app:shimmer_ribbon_text=\"Android-Ribbon\"\n      app:shimmer_ribbon_textColor=\"@android:color/white\"\n      app:shimmer_ribbon_textStyle=\"bold\"\n      app:shimmer_ribbon_padding_top=\"3dp\"\n      app:shimmer_ribbon_padding_bottom=\"3dp\"\n      app:shimmer_ribbon_rotation=\"-45\"\n      app:shimmer_ribbon_background_color=\"@color/colorPrimary\"/>",
+        "lineStart": 94,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "java",
+        "code": "new ShimmerRibbonView.Builder(context)\n      .setRibbonView(ribbonView)\n      .setShimmer(shimmer)\n      .build();",
+        "lineStart": 112,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "kotlin",
+        "code": "val shimmerRibbonView = shimmerRibbonView(context) {\n      ribbon = ribbonView(context) {\n          text = \"Android-Ribbon\"\n          textColor = Color.WHITE\n          textSize = 13f\n          textStyle = Typeface.BOLD\n          ribbonRotation = -45\n          ribbonDrawable = ContextCompat.getDrawable(context, R.drawable.ribbon02)\n      }\n      shimmer = alphaShimmer {\n          setBaseAlpha(1.0f)\n          setHighlightAlpha(0.5f)\n       }\n    }",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "java",
+        "code": "new Shimmer.AlphaHighlightBuilder()\n      .setBaseAlpha(1.0f)\n      .setHighlightAlpha(0.5f)\n      .setRepeatDelay(1000)\n      .setDuration(1000)\n      .setDirection(Shimmer.Direction.RIGHT_TO_LEFT)\n      .build();",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "kotlin",
+        "code": "val shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}",
+        "lineStart": 156,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "gradle",
+        "code": "<com.skydoves.androidribbon.RibbonLayout\n      android:id=\"@+id/ribbonLayout01\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      app:ribbonLayout_header_align=\"left\"\n      app:ribbonLayout_bottom_align=\"center\">\n\n     <ImageView\n          android:layout_width=\"match_parent\"\n          android:layout_height=\"180dp\"\n          android:src=\"@drawable/background02\"\n          android:scaleType=\"fitXY\"/>\n</com.skydoves.androidribbon.RibbonLayout>",
+        "lineStart": 173,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "java",
+        "code": "ribbonLayout.setRibbonHeader(ribbon_header);\nribbonLayout.setRibbonBottomAlign(Gravity.LEFT);\nribbonLayout.setRibbonBottom(ribbon_bottom);\nribbonLayout.setRibbonBottomAlign(Gravity.RIGHT);",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "gradle",
+        "code": "<com.skydoves.androidribbon.RibbonRecyclerView\n      android:id=\"@+id/ribbonRecyclerView\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"wrap_content\"\n      android:layout_marginTop=\"15dp\"\n      app:ribbon_recycler_space=\"3dp\"\n      app:ribbon_recycler_orientation=\"horizontal\"/>",
+        "lineStart": 201,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "java",
+        "code": "recyclerView.addRibbon(ribbonView);\nrecyclerView.addRibbon(2, ribbonView);\nrecyclerView.addRibbonList(ribbonViewList);\nrecyclerView.removeRibbon(ribbonView);\nrecyclerView.removeRibbon(2);\nrecyclerView.clear();",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "xml",
+        "code": "Copyright 2019 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+        "lineStart": 257,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,539 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-djlint-djlint",
+    "slug": "djlint-djlint",
+    "name": "djLint",
+    "owner": {
+      "name": "djlint",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/154460599?v=4"
+    },
+    "fullName": "djlint/djLint",
+    "repositoryUrl": "https://github.com/djlint/djLint",
+    "officialWebsite": "https://djlint.com",
+    "shortDescription": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+    "fullDescription": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+    "repositoryType": "cli-tool",
+    "categoryId": "cat-programming-languages",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "angular",
+      "askama",
+      "django",
+      "django-templates",
+      "formatter",
+      "golang",
+      "handlebars",
+      "html",
+      "jinja",
+      "jinja2",
+      "language-server",
+      "linter",
+      "liquid",
+      "lsp",
+      "mako",
+      "mustache",
+      "nunjucks",
+      "pre-commit",
+      "tera",
+      "twig",
+      "library-catalogue",
+      "programming-languages"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/154460599?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/djlint/djLint",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+      "whatItDoes": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/djlint/djLint#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the programming-languages category after a public GitHub topic search (topic:language-server), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Generic HTML tools can't parse {% %} and {{ }}, and template engines don't care what the markup around them looks like. So indentation drifts, tags go unclosed and spacing goes wherever, and none of it gets caught in review. djLint reads HTML _and_ the template syntax inside it, with profiles for Django, Jinja, Twig, Nunjucks, Handlebars, Liquid, Go templates and more. It runs from the command line, as a pre-commit hook and as a language server in your editor, and AI coding agents get its findings on the templates they edit. Take a template only its author could love: {% block content %} {%if posts%} {% for post in posts %} {% endfor %} {%else%} {%endif%} {% endblock %} One djlint --reformat later: {% block content %} {% if posts %} {% for post in posts %} class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\">{{ post.title|title }} {% endfor %} {% else %} {% endif %} {% endblock %} One command rebuilt the indentation, fixed the tag case, spread the long tag over lines, normalized the template tags and collapsed stray blank lines. Rather indent the attributes under the tag and give the closing bracket a line of its own, as Prettier does? Add --single-attribute-per-line: href=\"{% url 'post' post.slug %}\" class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\" >{{ post.title|title }} The linter catches what formatting can't fix: orphan tags, missing alt attributes, hard-coded URLs and dozens of other checks. You can try it on your own templates in the online playground. Add it to your project as a development dependency with uv, or install it with pip. In a JavaScript project, npm adds it with a Python of its own: uv add --dev djlint pip install djlint npm i -D djlint Put uv run or npx in front of the commands below if you used uv or npm, as in uv run djlint . --lint. The installation guide also covers installing it as a standalone tool, and with pipx or Homebrew. Lint your project: djlint . --lint See what formatting would change: djlint . --check Format the files in place: djlint . --reformat Set a --p",
+        "sourceUrl": "https://raw.githubusercontent.com/djlint/djLint/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "angular",
+        "askama",
+        "django",
+        "django-templates",
+        "formatter",
+        "golang",
+        "handlebars",
+        "html",
+        "jinja",
+        "jinja2",
+        "language-server",
+        "linter",
+        "liquid",
+        "lsp",
+        "mako",
+        "mustache",
+        "nunjucks",
+        "pre-commit",
+        "tera",
+        "twig",
+        "library-catalogue",
+        "programming-languages"
+      ]
+    },
+    "license": {
+      "name": "GNU General Public License v3.0",
+      "spdxId": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "fileUrl": "https://github.com/djlint/djLint/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 969,
+      "forks": 130,
+      "watchers": 969,
+      "openIssuesAndPullRequests": 9,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-15T20:29:14Z",
+      "createdAt": "2021-07-12T18:23:55Z",
+      "updatedAt": "2026-12-08T19:57:17Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/djlint/djLint",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/djlint-djlint.json",
+      "upstreamSections": [
+        {
+          "title": "install uv first: https://docs.astral.sh/uv/getting-started/installation/",
+          "level": 1,
+          "markdown": "uv sync",
+          "plainText": "uv sync"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/djlint/djLint",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/djlint/djLint#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/djlint/djLint/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/djlint/djLint/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/djlint/djLint/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-15T20:29:14Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 9,
+      "securityAdvisoriesUrl": "https://github.com/djlint/djLint/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/djlint/djLint/contribute",
+      "issueReportingUrl": "https://github.com/djlint/djLint/issues",
+      "pullRequestUrl": "https://github.com/djlint/djLint/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Alanguage-server+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/djlint/djLint",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/djlint/djLint/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/djlint/djLint/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-programming-languages",
+      "githubTopic": "language-server",
+      "query": "https://api.github.com/search/repositories?q=topic%3Alanguage-server+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "cli-tool",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Alanguage-server+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "language-server",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Alanguage-server+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/djlint-djlint.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/djlint/djLint/master/README.md",
+      "readmeBytes": 8993,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 10,
+      "codeExampleCount": 12,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "or",
+      "readmeIntroduction": "Generic HTML tools can't parse {% %} and {{ }}, and template engines don't care what the markup around them looks like. So indentation drifts, tags go unclosed and spacing goes wherever, and none of it gets caught in review. djLint reads HTML _and_ the template syntax inside it, with profiles for Django, Jinja, Twig, Nunjucks, Handlebars, Liquid, Go templates and more. It runs from the command line, as a pre-commit hook and as a language server in your editor, and AI coding agents get its findings on the templates they edit. Take a template only its author could love: {% block content %} {%if posts%} {% for post in posts %} {% endfor %} {%else%} {%endif%} {% endblock %} One djlint --reformat later: {% block content %} {% if posts %} {% for post in posts %} class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\">{{ post.title|title }} {% endfor %} {% else %} {% endif %} {% endblock %} One command rebuilt the indentation, fixed the tag case, spread the long tag over lines, normalized the template tags and collapsed stray blank lines. Rather indent the attributes under the tag and give the closing bracket a line of its own, as Prettier does? Add --single-attribute-per-line: href=\"{% url 'post' post.slug %}\" class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\" >{{ post.title|title }} The linter catches what formatting can't fix: orphan tags, missing alt attributes, hard-coded URLs and dozens of other checks. You can try it on your own templates in the online playground. Add it to your project as a development dependency with uv, or install it with pip. In a JavaScript project, npm adds it with a Python of its own: uv add --dev djlint pip install djlint npm i -D djlint Put uv run or npx in front of the commands below if you used uv or npm, as in uv run djlint . --lint. The installation guide also covers installing it as a standalone tool, and with pipx or Homebrew. Lint your project: djlint . --lint See what formatting would change: djlint . --check Format the files in place: djlint . --reformat Set a --p",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/djlint/djLint/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/djlint-djlint.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/djlint/djLint/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/djlint-djlint.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "🤔 For What?",
+          "level": 2,
+          "markdown": "Generic HTML tools can't parse `{% %}` and `{{ }}`, and template engines don't care what the markup around them looks like. So indentation drifts, tags go unclosed and spacing goes wherever, and none of it gets caught in review.\n\ndjLint reads HTML _and_ the template syntax inside it, with profiles for Django, Jinja, Twig, Nunjucks, Handlebars, Liquid, Go templates and more. It runs from the command line, as a pre-commit hook and as a language server in your editor, and [AI coding agents](https://github.com/djlint/agent-plugins) get its findings on the templates they edit.\n\nTake a template only its author could love:\n\n```django\n{% block content %}\n<SECTION class=\"posts\">\n\n\n<h2>Latest posts</h2>\n{%if posts%}\n<ul>\n{% for post in posts %}\n<li>\n<a href=\"{% url 'post' post.slug %}\" class=\"post-link {%if post.featured%}is-featured{%endif%}\" data-analytics-id=\"post-{{post.id}}\" aria-label=\"Read {{post.title}}\">{{post.title|title}}</a>\n</li>\n{% endfor %}\n</ul>\n{%else%}\n<p>No posts yet.</p>\n{%endif%}\n</SECTION>\n{% endblock %}\n```\n\nOne `djlint --reformat` later:\n\n```django\n{% block content %}\n    <section class=\"posts\">\n        <h2>Latest posts</h2>\n        {% if posts %}\n            <ul>\n                {% for post in posts %}\n                    <li>\n                        <a href=\"{% url 'post' post.slug %}\"\n                           class=\"post-link {% if post.featured %}is-featured{% endif %}\"\n                           data-analytics-id=\"post-{{ post.id }}\"\n                           aria-label=\"Read {{ post.title }}\">{{ post.title|title }}</a>\n                    </li>\n                {% endfor %}\n            </ul>\n        {% else %}\n            <p>No posts yet.</p>\n        {% endif %}\n    </section>\n{% endblock %}\n```\n\nOne command rebuilt the indentation, fixed the tag case, spread the long tag over lines, normalized the template tags and collapsed stray blank lines.\n\nRather indent the attributes under the tag and give the closing bracket a line of its own, as Prettier does? Add `--single-attribute-per-line`:\n\n```django\n<a\n    href=\"{% url 'post' post.slug %}\"\n    class=\"post-link {% if post.featured %}is-featured{% endif %}\"\n    data-analytics-id=\"post-{{ post.id }}\"\n    aria-label=\"Read {{ post.title }}\"\n>{{ post.title|title }}</a>\n```\n\nThe linter catches what formatting can't fix: orphan tags, missing `alt` attributes, hard-coded URLs and dozens of other checks.\n\nYou can [try it on your own templates in the online playground](https://djlint.com/demo/).",
+          "plainText": "Generic HTML tools can't parse {% %} and {{ }}, and template engines don't care what the markup around them looks like. So indentation drifts, tags go unclosed and spacing goes wherever, and none of it gets caught in review. djLint reads HTML _and_ the template syntax inside it, with profiles for Django, Jinja, Twig, Nunjucks, Handlebars, Liquid, Go templates and more. It runs from the command line, as a pre-commit hook and as a language server in your editor, and AI coding agents get its findings on the templates they edit. Take a template only its author could love: django {% block content %} Latest posts {%if posts%} {% for post in posts %} {{post.title|title}} {% endfor %} {%else%} No posts yet. {%endif%} {% endblock %} One djlint --reformat later: django {% block content %} Latest posts {% if posts %} {% for post in posts %} {{ post.title|title }} {% endfor %} {% else %} No posts yet. {% endif %} {% endblock %} One command rebuilt the indentation, fixed the tag case, spread the long tag over lines, normalized the template tags and collapsed stray blank lines. Rather indent the attributes under the tag and give the closing bracket a line of its own, as Prettier does? Add --single-attribute-per-line: django {{ post.title|title }} The linter catches what formatting can't fix: orphan tags, missing alt attributes, hard-coded URLs and dozens of other checks. You can try it on your own templates in the online playground."
+        },
+        {
+          "title": "✨ How?",
+          "level": 2,
+          "markdown": "Add it to your project as a development dependency with [uv](https://docs.astral.sh/uv/), or install it with pip. In a JavaScript project, npm adds it with a Python of its own:\n\n```bash\nuv add --dev djlint",
+          "plainText": "Add it to your project as a development dependency with uv, or install it with pip. In a JavaScript project, npm adds it with a Python of its own: bash uv add --dev djlint"
+        },
+        {
+          "title": "or",
+          "level": 1,
+          "markdown": "pip install djlint",
+          "plainText": "pip install djlint"
+        },
+        {
+          "title": "or",
+          "level": 1,
+          "markdown": "npm i -D djlint\n```\n\nPut `uv run` or `npx` in front of the commands below if you used uv or npm, as in `uv run djlint . --lint`. The [installation guide](https://djlint.com/docs/getting-started/#installation) also covers installing it as a standalone tool, and with pipx or Homebrew.\n\nLint your project:\n\n```bash\ndjlint . --lint\n```\n\nSee what formatting would change:\n\n```bash\ndjlint . --check\n```\n\nFormat the files in place:\n\n```bash\ndjlint . --reformat\n```\n\nSet a `--profile` for the rules and formatting of your template language:\n\n```bash\ndjlint . --reformat --profile=django\n```\n\nOr run it with [pre-commit](https://djlint.com/docs/integrations/#pre-commit), formatting first and then linting:\n\n```yaml\nrepos:\n  - repo: https://github.com/djlint/djLint\n    rev: v1.54.9 # use the latest version instead\n    hooks:\n      - id: djlint-reformat\n      - id: djlint\n```\n\n## 🧩 Integrations\n\n- **VS Code**: install the [djLint extension](https://marketplace.visualstudio.com/items?itemName=monosans.djlint) (also on [Open VSX](https://open-vsx.org/extension/monosans/djlint)).\n- **Zed**: install the [djLint extension](https://github.com/djlint/djlint-zed) as a dev extension until it's in Zed's registry. See [how](https://github.com/djlint/djlint-zed#installation).\n- **Neovim, JetBrains IDEs, Sublime Text, Helix and Emacs**: run the language server, `djlint --lsp`. See the [setup for each](https://djlint.com/docs/integrations/).\n- **AI coding agents**: [plugins](https://github.com/djlint/agent-plugins) for Claude Code, Codex, GitHub Copilot CLI, Gemini CLI and OpenCode hand the agent djLint's findings on the templates it edits, and a skill covers the other agents.\n- **CI**: [GitHub Actions](https://djlint.com/docs/integrations/#github-actions) and [MegaLinter](https://djlint.com/docs/integrations/#megalinter).\n\n## 💙 Like it?\n\nAdd a badge to your project's `readme.md`:\n\n```md\n[![html style: djLint](https://img.shields.io/badge/html%20style-djLint-blue.svg)](https://djlint.com)\n```\n\nAdd a badge to your `readme.rst`:\n\n```rst\n.. image:: https://img.shields.io/badge/html%20style-djLint-blue.svg\n   :target: https://djlint.com\n```\n\nLooks like this:\n\n[![html style: djLint](https://img.shields.io/badge/html%20style-djLint-blue.svg)](https://djlint.com)\n\n## 🛠️ Can I help?\n\nYes!\n\n_Would you like to add a rule to the linter?_ Take a look at the [linter docs](https://djlint.com/docs/linter/) and the [rule definitions](https://github.com/djlint/djLint/blob/master/src/djlint/rules.yaml).\n\nLocal setup takes two commands:\n\n```bash",
+          "plainText": "npm i -D djlint Put uv run or npx in front of the commands below if you used uv or npm, as in uv run djlint . --lint. The installation guide also covers installing it as a standalone tool, and with pipx or Homebrew. Lint your project: bash djlint . --lint See what formatting would change: bash djlint . --check Format the files in place: bash djlint . --reformat Set a --profile for the rules and formatting of your template language: bash djlint . --reformat --profile=django Or run it with pre-commit, formatting first and then linting: yaml repos: - repo: https://github.com/djlint/djLint rev: v1.54.9 # use the latest version instead hooks: - id: djlint-reformat - id: djlint ## 🧩 Integrations - **VS Code**: install the djLint extension (also on Open VSX). - **Zed**: install the djLint extension as a dev extension until it's in Zed's registry. See how. - **Neovim, JetBrains IDEs, Sublime Text, Helix and Emacs**: run the language server, djlint --lsp. See the setup for each. - **AI coding agents**: plugins for Claude Code, Codex, GitHub Copilot CLI, Gemini CLI and OpenCode hand the agent djLint's findings on the templates it edits, and a skill covers the other agents. - **CI**: GitHub Actions and MegaLinter. ## 💙 Like it? Add a badge to your project's readme.md: md Add a badge to your readme.rst: rst .. image:: https://img.shields.io/badge/html%20style-djLint-blue.svg :target: https://djlint.com Looks like this: ## 🛠️ Can I help? Yes! _Would you like to add a rule to the linter?_ Take a look at the linter docs and the rule definitions. Local setup takes two commands: bash"
+        },
+        {
+          "title": "🧩 Integrations",
+          "level": 2,
+          "markdown": "- **VS Code**: install the [djLint extension](https://marketplace.visualstudio.com/items?itemName=monosans.djlint) (also on [Open VSX](https://open-vsx.org/extension/monosans/djlint)).\n- **Zed**: install the [djLint extension](https://github.com/djlint/djlint-zed) as a dev extension until it's in Zed's registry. See [how](https://github.com/djlint/djlint-zed#installation).\n- **Neovim, JetBrains IDEs, Sublime Text, Helix and Emacs**: run the language server, `djlint --lsp`. See the [setup for each](https://djlint.com/docs/integrations/).\n- **AI coding agents**: [plugins](https://github.com/djlint/agent-plugins) for Claude Code, Codex, GitHub Copilot CLI, Gemini CLI and OpenCode hand the agent djLint's findings on the templates it edits, and a skill covers the other agents.\n- **CI**: [GitHub Actions](https://djlint.com/docs/integrations/#github-actions) and [MegaLinter](https://djlint.com/docs/integrations/#megalinter).",
+          "plainText": "- **VS Code**: install the djLint extension (also on Open VSX). - **Zed**: install the djLint extension as a dev extension until it's in Zed's registry. See how. - **Neovim, JetBrains IDEs, Sublime Text, Helix and Emacs**: run the language server, djlint --lsp. See the setup for each. - **AI coding agents**: plugins for Claude Code, Codex, GitHub Copilot CLI, Gemini CLI and OpenCode hand the agent djLint's findings on the templates it edits, and a skill covers the other agents. - **CI**: GitHub Actions and MegaLinter."
+        },
+        {
+          "title": "💙 Like it?",
+          "level": 2,
+          "markdown": "Add a badge to your project's `readme.md`:\n\n```md\n[![html style: djLint](https://img.shields.io/badge/html%20style-djLint-blue.svg)](https://djlint.com)\n```\n\nAdd a badge to your `readme.rst`:\n\n```rst\n.. image:: https://img.shields.io/badge/html%20style-djLint-blue.svg\n   :target: https://djlint.com\n```\n\nLooks like this:\n\n[![html style: djLint](https://img.shields.io/badge/html%20style-djLint-blue.svg)](https://djlint.com)",
+          "plainText": "Add a badge to your project's readme.md: md Add a badge to your readme.rst: rst .. image:: https://img.shields.io/badge/html%20style-djLint-blue.svg :target: https://djlint.com Looks like this:"
+        },
+        {
+          "title": "🛠️ Can I help?",
+          "level": 2,
+          "markdown": "Yes!\n\n_Would you like to add a rule to the linter?_ Take a look at the [linter docs](https://djlint.com/docs/linter/) and the [rule definitions](https://github.com/djlint/djLint/blob/master/src/djlint/rules.yaml).\n\nLocal setup takes two commands:\n\n```bash",
+          "plainText": "Yes! _Would you like to add a rule to the linter?_ Take a look at the linter docs and the rule definitions. Local setup takes two commands: bash"
+        },
+        {
+          "title": "install uv first: https://docs.astral.sh/uv/getting-started/installation/",
+          "level": 1,
+          "markdown": "uv sync",
+          "plainText": "uv sync"
+        },
+        {
+          "title": "run the test suite",
+          "level": 1,
+          "markdown": "uv run pytest\n```\n\n## 🏃 Other tools of note\n\n- [djade](https://github.com/adamchainz/djade) A fast Django template formatter that formats template syntax whilst leaving HTML as-is, and applies fixes for older Django versions.\n- [djangofmt](https://github.com/UnknownPlatypus/djangofmt) A fast, HTML-aware Django/Jinja template formatter written in Rust that formats HTML and template syntax together.\n- [DjHTML](https://github.com/rtts/djhtml) A pure-Python Django/Jinja template indenter without dependencies.\n- [prettier-plugin-jinja-template](https://github.com/davidodenwald/prettier-plugin-jinja-template) Prettier plugin for formatting Jinja and Django templates.\n- [prettier-plugin-twig](https://github.com/zackad/prettier-plugin-twig) Prettier plugin for formatting Twig templates.\n- [Twig-CS-Fixer](https://github.com/VincentLanglet/Twig-CS-Fixer) A PHP tool that lints and automatically fixes Twig coding-standard issues.\n- [ludtwig](https://github.com/MalteJanz/ludtwig) A fast Rust linter and formatter for Twig templates that also validates HTML structure and supports auto-fix.",
+          "plainText": "uv run pytest ## 🏃 Other tools of note - djade A fast Django template formatter that formats template syntax whilst leaving HTML as-is, and applies fixes for older Django versions. - djangofmt A fast, HTML-aware Django/Jinja template formatter written in Rust that formats HTML and template syntax together. - DjHTML A pure-Python Django/Jinja template indenter without dependencies. - prettier-plugin-jinja-template Prettier plugin for formatting Jinja and Django templates. - prettier-plugin-twig Prettier plugin for formatting Twig templates. - Twig-CS-Fixer A PHP tool that lints and automatically fixes Twig coding-standard issues. - ludtwig A fast Rust linter and formatter for Twig templates that also validates HTML structure and supports auto-fix."
+        },
+        {
+          "title": "🏃 Other tools of note",
+          "level": 2,
+          "markdown": "- [djade](https://github.com/adamchainz/djade) A fast Django template formatter that formats template syntax whilst leaving HTML as-is, and applies fixes for older Django versions.\n- [djangofmt](https://github.com/UnknownPlatypus/djangofmt) A fast, HTML-aware Django/Jinja template formatter written in Rust that formats HTML and template syntax together.\n- [DjHTML](https://github.com/rtts/djhtml) A pure-Python Django/Jinja template indenter without dependencies.\n- [prettier-plugin-jinja-template](https://github.com/davidodenwald/prettier-plugin-jinja-template) Prettier plugin for formatting Jinja and Django templates.\n- [prettier-plugin-twig](https://github.com/zackad/prettier-plugin-twig) Prettier plugin for formatting Twig templates.\n- [Twig-CS-Fixer](https://github.com/VincentLanglet/Twig-CS-Fixer) A PHP tool that lints and automatically fixes Twig coding-standard issues.\n- [ludtwig](https://github.com/MalteJanz/ludtwig) A fast Rust linter and formatter for Twig templates that also validates HTML structure and supports auto-fix.",
+          "plainText": "- djade A fast Django template formatter that formats template syntax whilst leaving HTML as-is, and applies fixes for older Django versions. - djangofmt A fast, HTML-aware Django/Jinja template formatter written in Rust that formats HTML and template syntax together. - DjHTML A pure-Python Django/Jinja template indenter without dependencies. - prettier-plugin-jinja-template Prettier plugin for formatting Jinja and Django templates. - prettier-plugin-twig Prettier plugin for formatting Twig templates. - Twig-CS-Fixer A PHP tool that lints and automatically fixes Twig coding-standard issues. - ludtwig A fast Rust linter and formatter for Twig templates that also validates HTML structure and supports auto-fix."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "HTML template formatter and linter for Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako. Formats markup and template syntax together, and lints for accessibility, correctness and style. CLI, language server (LSP), pre-commit hook, VS Code and Zed extensions, and plugins for AI coding agents.",
+      "upstreamIntroduction": "Generic HTML tools can't parse {% %} and {{ }}, and template engines don't care what the markup around them looks like. So indentation drifts, tags go unclosed and spacing goes wherever, and none of it gets caught in review. djLint reads HTML _and_ the template syntax inside it, with profiles for Django, Jinja, Twig, Nunjucks, Handlebars, Liquid, Go templates and more. It runs from the command line, as a pre-commit hook and as a language server in your editor, and AI coding agents get its findings on the templates they edit. Take a template only its author could love: {% block content %} {%if posts%} {% for post in posts %} {% endfor %} {%else%} {%endif%} {% endblock %} One djlint --reformat later: {% block content %} {% if posts %} {% for post in posts %} class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\">{{ post.title|title }} {% endfor %} {% else %} {% endif %} {% endblock %} One command rebuilt the indentation, fixed the tag case, spread the long tag over lines, normalized the template tags and collapsed stray blank lines. Rather indent the attributes under the tag and give the closing bracket a line of its own, as Prettier does? Add --single-attribute-per-line: href=\"{% url 'post' post.slug %}\" class=\"post-link {% if post.featured %}is-featured{% endif %}\" data-analytics-id=\"post-{{ post.id }}\" aria-label=\"Read {{ post.title }}\" >{{ post.title|title }} The linter catches what formatting can't fix: orphan tags, missing alt attributes, hard-coded URLs and dozens of other checks. You can try it on your own templates in the online playground. Add it to your project as a development dependency with uv, or install it with pip. In a JavaScript project, npm adds it with a Python of its own: uv add --dev djlint pip install djlint npm i -D djlint Put uv run or npx in front of the commands below if you used uv or npm, as in uv run djlint . --lint. The installation guide also covers installing it as a standalone tool, and with pipx or Homebrew. Lint your project: djlint . --lint See what formatting would change: djlint . --check Format the files in place: djlint . --reformat Set a --p",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/djlint/djLint/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "install uv first: https://docs.astral.sh/uv/getting-started/installation/",
+          "level": 1,
+          "markdown": "uv sync",
+          "plainText": "uv sync"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "django",
+        "code": "{% block content %}\n<SECTION class=\"posts\">\n\n\n<h2>Latest posts</h2>\n{%if posts%}\n<ul>\n{% for post in posts %}\n<li>\n<a href=\"{% url 'post' post.slug %}\" class=\"post-link {%if post.featured%}is-featured{%endif%}\" data-analytics-id=\"post-{{post.id}}\" aria-label=\"Read {{post.title}}\">{{post.title|title}}</a>\n</li>\n{% endfor %}\n</ul>\n{%else%}\n<p>No posts yet.</p>\n{%endif%}\n</SECTION>\n{% endblock %}",
+        "source": "README",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "django",
+        "code": "{% block content %}\n    <section class=\"posts\">\n        <h2>Latest posts</h2>\n        {% if posts %}\n            <ul>\n                {% for post in posts %}\n                    <li>\n                        <a href=\"{% url 'post' post.slug %}\"\n                           class=\"post-link {% if post.featured %}is-featured{% endif %}\"\n                           data-analytics-id=\"post-{{ post.id }}\"\n                           aria-label=\"Read {{ post.title }}\">{{ post.title|title }}</a>\n                    </li>\n                {% endfor %}\n            </ul>\n        {% else %}\n            <p>No posts yet.</p>\n        {% endif %}\n    </section>\n{% endblock %}",
+        "source": "README",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "django",
+        "code": "<a\n    href=\"{% url 'post' post.slug %}\"\n    class=\"post-link {% if post.featured %}is-featured{% endif %}\"\n    data-analytics-id=\"post-{{ post.id }}\"\n    aria-label=\"Read {{ post.title }}\"\n>{{ post.title|title }}</a>",
+        "source": "README",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "uv add --dev djlint\n# or\npip install djlint\n# or\nnpm i -D djlint",
+        "source": "README",
+        "lineStart": 99,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "djlint . --lint",
+        "source": "README",
+        "lineStart": 111,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "djlint . --check",
+        "source": "README",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "djlint . --reformat",
+        "source": "README",
+        "lineStart": 123,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "djlint . --reformat --profile=django",
+        "source": "README",
+        "lineStart": 129,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "yaml",
+        "code": "repos:\n  - repo: https://github.com/djlint/djLint\n    rev: v1.54.9 # use the latest version instead\n    hooks:\n      - id: djlint-reformat\n      - id: djlint",
+        "source": "README",
+        "lineStart": 135,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "md",
+        "code": "[![html style: djLint](https://img.shields.io/badge/html%20style-djLint-blue.svg)](https://djlint.com)",
+        "source": "README",
+        "lineStart": 156,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "rst",
+        "code": ".. image:: https://img.shields.io/badge/html%20style-djLint-blue.svg\n   :target: https://djlint.com",
+        "source": "README",
+        "lineStart": 162,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "# install uv first: https://docs.astral.sh/uv/getting-started/installation/\nuv sync\n\n# run the test suite\nuv run pytest",
+        "source": "README",
+        "lineStart": 179,
+        "truncated": false
+      }
+    ]
+  }
+}

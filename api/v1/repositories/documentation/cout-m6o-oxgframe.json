@@ -1,0 +1,190 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-cout-m6o-oxgframe",
+    "slug": "cout-m6o-oxgframe",
+    "fullName": "cout-m6o/OxGFrame",
+    "repositoryUrl": "https://github.com/cout-m6o/OxGFrame",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/cout-m6o/OxGFrame/master/README.md",
+      "bytes": 9880,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img width=\"384\" height=\"384\" src=\"Docs/OxGFrame_Logo_v2.png\">\n</p>\n\n[![License](https://img.shields.io/github/license/cout-m6o/OxGFrame)](https://github.com/cout-m6o/OxGFrame/blob/master/LICENSE.md)\n\n---\n\n## 官方主頁 (OxGFrame with [YooAsset](https://github.com/tuyoogame/YooAsset) + [HybridCLR](https://github.com/focus-creative-games/hybridclr))\n\n- [官方文檔](https://oxgframe.ouhiyo.com/)\n- [快速上手 (安裝教程)](https://oxgframe.ouhiyo.com/docs/getting-started)\n\n※細節說明與完整教學皆以官方文檔為準，此頁僅作總覽。\n\n---\n\n## 基本介紹\n\nOxGFrame 是基於 Unity 用於加快遊戲開發的框架，並且使用 UniTask 進行異步處理，從資源加載 (AssetLoader)、遊戲介面 (UIFrame)、場景資源 (SRFrame)、Unity 場景 (USFrame)、模板物件 (CPFrame)、音樂音效 (AudioFrame)、影片 (VideoFrame)、遊戲階段整合 (GSIFrame)、網路 (NetFrame)、事件中心 (CenterFrame)，能夠簡單入手與有效的加快開發效率，並且支持多平台 Win、OSX、Android、iOS、WebGL (皆通過測試)。\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/fd04f6e5-6338-400c-9f57-dcdbdf73dfff\n\n相關模板建立的選單 (Create menu items)\n\n![](Docs/img_2.png)\n\n---\n\n## 環境需求\n\n### Unity 版本\n\n- 最低支援 Unity 2021.3 (LTS)\n- 建議使用 Unity 2022.3 (LTS) or higher - [Unity Download](https://unity3d.com/get-unity/download/archive)\n- 已驗證版本：Unity 2022.3、Unity 6.3 (6000.3)\n\n### YooAsset 版本\n\n- 同時相容 YooAsset 2.x 與 YooAsset 3.x，依安裝版本自動定義 `YOOASSET_2` / `YOOASSET_3` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：2.3.18、2.3.19、3.0.3-beta、3.0.4、3.0.5、3.0.6、3.0.7 (**建議使用 3.0.5+**)。\n- ※注意 : v2 與 v3 建置的 Bundle 互不相容，切換版本後需重新建置資源。\n\n### HybridCLR 版本\n\n- 同時相容 HybridCLR 8.x 與 HybridCLR 9.x，依安裝版本自動定義 `HYBRIDCLR_9_OR_NEWER` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：8.12.0、9.1.0。\n- ※注意 : HybridCLR 9.x 不再支援 Unity 2021 (Unity 2021.3 請使用 8.x)，且移除了 HybridCLR Settings 的 `Patch AOT Assemblies` 設置，因此 9.x 需補充元數據的 AOT DLL 清單改為取自 HybridCLR 生成的 `AOTGenericReferences.cs` (`PatchedAOTAssemblyList`)，請先執行 HybridCLR/Generate/All 再進行拷貝。\n\n### 依賴的工具庫\n\n- [OxGKit](https://github.com/cout-m6o/OxGKit)\n\n---\n\n## 模塊框架介紹\n\n![](Docs/img_9.png)\n\n### Hotfixer (dependence HybridCLR, AssetLoader)\n\n代碼熱修復模塊，集成 [HybridCLR](https://github.com/focus-creative-games/hybridclr) 革命性熱更新方案 (相關建置請參考 [HybridCLR 官方文檔](https://hybridclr.doc.code-philosophy.com/))。建置完成後，可透過選單 HybridCLR/OxGFrame With HybridCLR/Compile And Copy To HotfixCollector 一鍵編譯拷貝熱更 DLL，再由 YooAsset Collector 收集打包 (使用流程詳見 HotfixerDemo)。\n\n![](Docs/img_4.png)\n![](Docs/img_5.png)\n![](Docs/img_6.png)\n\n※備註 : 運行打包 HotfixerDemo 需要 Import PatchLauncher from PackageManager\n\n### AssetLoader (dependence YooAsset)\n\n資源加載器模塊，支援動態 Async 或 Sync 加載與計數管理 (Resources 與 AssetBundle 成對 Load & Unload)。AssetBundle 集成 YooAsset 實現資源熱更新方案，支援 App 與 DLC 分包管理 (PackageOperation)、群組分包下載、磁碟空間檢查、下載途中直接修復，並實現 YooAsset 加解密介面：Offset、XOR、HT2XOR、HT2XOR-Plus、AES、ChaCha20、XXTEA、OffsetXOR ([加解密效率比較](https://github.com/cout-m6o/OxGFrame/wiki/Encryption-and-Decryption-Efficiency-Reference))。\n\n- ※備註 : Use \"res#\" will load from Resources else load from Bundle\n- ※提醒 : 使用 Bundle 開發時，需先將 PatchLauncher 拖曳至場景中 (透過 Samples Import PatchLauncher Prefab)\n\n#### 群組分包舉例\n\n![](Docs/img_1.png)\n\n#### 資源更新過程 (支援下載途中直接進行修復功能)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5\n\n#### Disk Space 檢查流程\n\n![](Docs/img_14.png)\n\n![](Docs/img_15.png)\n\n![](Docs/img_17.png)\n\n![](Docs/img_16.png)\n\n#### 使用 PackageOperation 進行 DLC 資源包的操作\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7\n\n### CoreFrame (dependence AssetLoader)\n\n核心模塊 (連動 AssetLoader 實現自動卸載)，實現物件命名綁定與代碼自動生成 (綁定 Hotkey: Shift+B、停止標籤 Hotkey: Shift+E)。\n\n- UIFrame : UI Prefab 調度 (UGUI)，支援 UI 反切 (Reverse Changes)、堆疊關閉 (Close Stack By Stack)、隱藏凍結與遮罩事件 (綁定使用 _Node@XXX)。\n- SRFrame : 場景資源 Prefab 調度 (綁定使用 _Node@XXX)。\n- USFrame : Unity 場景調度 (支援 AssetBundle)。※備註 : Use \"build#\" will load scene from Build else load scene from Bundle\n- CPFrame : 模板物件實例調度，直接 GameObject.Destroy 即自動卸載 (綁定使用 ~Node@XXX)。\n\n| UI 反切運用 (Reverse Changes)  | UI 反切運用 (Reverse Changes) |\n|:-|:-|\n| ![](Docs/gif_3.gif) | ![](Docs/gif_4.gif) |\n\n| UI 堆疊關閉運用 (Close Stack By Stack)  | UI 堆疊關閉運用 (Close Stack By Stack) |\n|:-|:-|\n| ![](Docs/gif_5.gif) | ![](Docs/gif_6.gif) |\n\n#### 物件綁定與代碼自動生成\n\n綁定說明\n\n![](Docs/img_19.png)\n\n綁定配置\n\n![](Docs/img_18.png)\n\n自動生成停止綁定標籤 (Hotkey: Shift+E)\n\n![](Docs/img_8.png)\n\n![](Docs/gif_2.gif)\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f\n\n### MediaFrame (dependence AssetLoader)\n\n影音模塊 (連動 AssetLoader 實現自動卸載)，支援多平台加載方式 (Local, StreamingAssets, URL)，並針對 WebGL 進行細節校正。\n\n- AudioFrame : Audio (2D/3D) 播放，採用 Unity Mixer 進行音軌控制 (需透過 Samples Import AudioManager Prefab)。\n- VideoFrame : Video 播放，支援 RenderTexture 與 Camera 渲染模式。\n\n### GSIFrame\n\n遊戲階段整合模塊 (FSM 概念)，將 Startup、Logo、Hotfix、Patch、Login、Lobby、Fight 等遊戲階段統一整合與切換 (階段規劃依專案自行劃分實作)。\n\n### NetFrame (dependence OxGKit.Utilities)\n\n網路模塊，以 NetManager 管理多網路節點 (NetNode)，支援心跳檢測、超時處理、重新連接回調與 INetTips 網路狀態介面，可自行擴展 Provider，目前提供：\n\n- TCP ([Telepathy](https://github.com/MirrorNetworking/Telepathy))，已處理分黏包 (Packet 前 4 bytes 表示封包長度)\n- KCP ([kcp2k](https://github.com/MirrorNetworking/kcp2k))\n- WebSocket ([UnityWebSocket](https://github.com/psygames/UnityWebSocket))\n\n示例使用 [ioGame](https://github.com/iohao/ioGame) 作為服務端：\n\n| ioGame Server (TCP) | NetFrame - TcpNetProvider Client |\n|:-:|:-:|\n| ![](Docs/gif_7.gif) | ![](Docs/gif_8.gif) |\n| ![](Docs/img_21.png) | ![](Docs/img_20.png) |\n\n| ioGame Server (WebSocket) | NetFrame - WebSocketNetProvider Client |\n|:-:|:-:|\n| ![](Docs/img_23.png) | ![](Docs/img_22.png) |\n\n### CenterFrame\n\n事件委派中心，自定義管理類繼承 CenterBase<TCenter, TClass> 實現簡易事件派送，預設提供：\n\n- EventCenter : 集中式 Event 整合模塊，自定義每個 Event 格式進行派送。\n- APICenter : 集中式 Http API 整合模塊，使用 Acax 請求 (Http.Acax、HttpNativeClient.Acax、HttpNativeWebRequest.Acax)。\n\n### Common\n\n框架共用模塊，承載框架層級的編輯器工具，所有模組皆依賴此模塊 (單獨安裝任一模組也會自動帶入)。\n\n- API Updater : 框架 API 對齊校驗工具 (選單 OxGFrame/Others/API Updater)，升級框架版本後掃描專案中的過時 API，型別感知比對且多載歧義自動決議，逐項預覽確認後才套用更新。\n\n---\n\n## 使用 OxGFrame 實現的 Demo 小遊戲\n\n[Github - FlappyBird_OxGFrame](https://github.com/cout-m6o/FlappyBird_OxGFrame)\n  - [Resources](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/resources)\n  - [AssetBundle](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/assetbundle)\n  - [AssetBundle + HybridCLR](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/assetbundle_clr)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/5e41e84a-029d-4392-8142-7199ce45018c\n\n---\n\n## Wiki\n\n- [Coding Style wiki (代碼風格)](https://github.com/cout-m6o/OxGFrame/wiki/Coding-Style)\n- [Macro Defitions wiki (宏定義)](https://github.com/cout-m6o/OxGFrame/wiki/Macro-Definitions)\n- [Encryption and Decryption Efficiency wiki (加解密效率)](https://github.com/cout-m6o/OxGFrame/wiki/Encryption-and-Decryption-Efficiency-Reference)\n- [Roadmap wiki](https://github.com/cout-m6o/OxGFrame/wiki/Roadmap)\n\n---\n\n## 特別感謝\n\n[killop - anything_about_game](https://github.com/killop/anything_about_game#unity-framework)\n\n[UWA 開源庫](https://lab.uwa4d.com/lab/62d51e6fa8103dabd0cce57f)\n\n[YooAsset 友情鏈結](https://www.yooasset.com/docs/community/Blogroll)\n\n[OxGFrame 开源项目使用教程](https://blog.csdn.net/gitblog_00798/article/details/142840300)\n\n[开启游戏开发新纪元 —— OxGFrame 框架深度解析](https://blog.csdn.net/gitblog_00035/article/details/139977201)\n\n---\n\n## 討論區\n\n[![dc_logo_x128](https://github.com/cout-m6o/OxGFrame/assets/30960759/b3bedd38-3c1d-4679-9417-d99a46f5b068)](https://discord.gg/jyJmWhRAv7)\n\n---\n\n## Donate\n\n[![portaly_qrcode](Docs/portaly_qrcode.png)](https://portaly.cc/michaelo)\n\n[https://portaly.cc/michaelo](https://portaly.cc/michaelo)\n\n---\n\n## License\n\nThis library is under the MIT License.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "官方主頁 (OxGFrame with [YooAsset](https://github.com/tuyoogame/YooAsset) + [HybridCLR](https://github.com/focus-creative-games/hybridclr))",
+        "level": 2,
+        "markdown": "- [官方文檔](https://oxgframe.ouhiyo.com/)\n- [快速上手 (安裝教程)](https://oxgframe.ouhiyo.com/docs/getting-started)\n\n※細節說明與完整教學皆以官方文檔為準，此頁僅作總覽。\n\n---",
+        "plainText": "- 官方文檔 - 快速上手 (安裝教程) ※細節說明與完整教學皆以官方文檔為準，此頁僅作總覽。 ---"
+      },
+      {
+        "title": "基本介紹",
+        "level": 2,
+        "markdown": "OxGFrame 是基於 Unity 用於加快遊戲開發的框架，並且使用 UniTask 進行異步處理，從資源加載 (AssetLoader)、遊戲介面 (UIFrame)、場景資源 (SRFrame)、Unity 場景 (USFrame)、模板物件 (CPFrame)、音樂音效 (AudioFrame)、影片 (VideoFrame)、遊戲階段整合 (GSIFrame)、網路 (NetFrame)、事件中心 (CenterFrame)，能夠簡單入手與有效的加快開發效率，並且支持多平台 Win、OSX、Android、iOS、WebGL (皆通過測試)。\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/fd04f6e5-6338-400c-9f57-dcdbdf73dfff\n\n相關模板建立的選單 (Create menu items)\n\n![](Docs/img_2.png)\n\n---",
+        "plainText": "OxGFrame 是基於 Unity 用於加快遊戲開發的框架，並且使用 UniTask 進行異步處理，從資源加載 (AssetLoader)、遊戲介面 (UIFrame)、場景資源 (SRFrame)、Unity 場景 (USFrame)、模板物件 (CPFrame)、音樂音效 (AudioFrame)、影片 (VideoFrame)、遊戲階段整合 (GSIFrame)、網路 (NetFrame)、事件中心 (CenterFrame)，能夠簡單入手與有效的加快開發效率，並且支持多平台 Win、OSX、Android、iOS、WebGL (皆通過測試)。 https://github.com/cout-m6o/OxGFrame/assets/30960759/fd04f6e5-6338-400c-9f57-dcdbdf73dfff 相關模板建立的選單 (Create menu items) ---"
+      },
+      {
+        "title": "環境需求",
+        "level": 2,
+        "markdown": "### Unity 版本\n\n- 最低支援 Unity 2021.3 (LTS)\n- 建議使用 Unity 2022.3 (LTS) or higher - [Unity Download](https://unity3d.com/get-unity/download/archive)\n- 已驗證版本：Unity 2022.3、Unity 6.3 (6000.3)\n\n### YooAsset 版本\n\n- 同時相容 YooAsset 2.x 與 YooAsset 3.x，依安裝版本自動定義 `YOOASSET_2` / `YOOASSET_3` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：2.3.18、2.3.19、3.0.3-beta、3.0.4、3.0.5、3.0.6、3.0.7 (**建議使用 3.0.5+**)。\n- ※注意 : v2 與 v3 建置的 Bundle 互不相容，切換版本後需重新建置資源。\n\n### HybridCLR 版本\n\n- 同時相容 HybridCLR 8.x 與 HybridCLR 9.x，依安裝版本自動定義 `HYBRIDCLR_9_OR_NEWER` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：8.12.0、9.1.0。\n- ※注意 : HybridCLR 9.x 不再支援 Unity 2021 (Unity 2021.3 請使用 8.x)，且移除了 HybridCLR Settings 的 `Patch AOT Assemblies` 設置，因此 9.x 需補充元數據的 AOT DLL 清單改為取自 HybridCLR 生成的 `AOTGenericReferences.cs` (`PatchedAOTAssemblyList`)，請先執行 HybridCLR/Generate/All 再進行拷貝。\n\n### 依賴的工具庫\n\n- [OxGKit](https://github.com/cout-m6o/OxGKit)\n\n---",
+        "plainText": "### Unity 版本 - 最低支援 Unity 2021.3 (LTS) - 建議使用 Unity 2022.3 (LTS) or higher - Unity Download - 已驗證版本：Unity 2022.3、Unity 6.3 (6000.3) ### YooAsset 版本 - 同時相容 YooAsset 2.x 與 YooAsset 3.x，依安裝版本自動定義 YOOASSET_2 / YOOASSET_3 切換代碼 (Assembly Version Defines)。 - 已驗證版本：2.3.18、2.3.19、3.0.3-beta、3.0.4、3.0.5、3.0.6、3.0.7 (**建議使用 3.0.5+**)。 - ※注意 : v2 與 v3 建置的 Bundle 互不相容，切換版本後需重新建置資源。 ### HybridCLR 版本 - 同時相容 HybridCLR 8.x 與 HybridCLR 9.x，依安裝版本自動定義 HYBRIDCLR_9_OR_NEWER 切換代碼 (Assembly Version Defines)。 - 已驗證版本：8.12.0、9.1.0。 - ※注意 : HybridCLR 9.x 不再支援 Unity 2021 (Unity 2021.3 請使用 8.x)，且移除了 HybridCLR Settings 的 Patch AOT Assemblies 設置，因此 9.x 需補充元數據的 AOT DLL 清單改為取自 HybridCLR 生成的 AOTGenericReferences.cs (PatchedAOTAssemblyList)，請先執行 HybridCLR/Generate/All 再進行拷貝。 ### 依賴的工具庫 - OxGKit ---"
+      },
+      {
+        "title": "Unity 版本",
+        "level": 3,
+        "markdown": "- 最低支援 Unity 2021.3 (LTS)\n- 建議使用 Unity 2022.3 (LTS) or higher - [Unity Download](https://unity3d.com/get-unity/download/archive)\n- 已驗證版本：Unity 2022.3、Unity 6.3 (6000.3)",
+        "plainText": "- 最低支援 Unity 2021.3 (LTS) - 建議使用 Unity 2022.3 (LTS) or higher - Unity Download - 已驗證版本：Unity 2022.3、Unity 6.3 (6000.3)"
+      },
+      {
+        "title": "YooAsset 版本",
+        "level": 3,
+        "markdown": "- 同時相容 YooAsset 2.x 與 YooAsset 3.x，依安裝版本自動定義 `YOOASSET_2` / `YOOASSET_3` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：2.3.18、2.3.19、3.0.3-beta、3.0.4、3.0.5、3.0.6、3.0.7 (**建議使用 3.0.5+**)。\n- ※注意 : v2 與 v3 建置的 Bundle 互不相容，切換版本後需重新建置資源。",
+        "plainText": "- 同時相容 YooAsset 2.x 與 YooAsset 3.x，依安裝版本自動定義 YOOASSET_2 / YOOASSET_3 切換代碼 (Assembly Version Defines)。 - 已驗證版本：2.3.18、2.3.19、3.0.3-beta、3.0.4、3.0.5、3.0.6、3.0.7 (**建議使用 3.0.5+**)。 - ※注意 : v2 與 v3 建置的 Bundle 互不相容，切換版本後需重新建置資源。"
+      },
+      {
+        "title": "HybridCLR 版本",
+        "level": 3,
+        "markdown": "- 同時相容 HybridCLR 8.x 與 HybridCLR 9.x，依安裝版本自動定義 `HYBRIDCLR_9_OR_NEWER` 切換代碼 (Assembly Version Defines)。\n- 已驗證版本：8.12.0、9.1.0。\n- ※注意 : HybridCLR 9.x 不再支援 Unity 2021 (Unity 2021.3 請使用 8.x)，且移除了 HybridCLR Settings 的 `Patch AOT Assemblies` 設置，因此 9.x 需補充元數據的 AOT DLL 清單改為取自 HybridCLR 生成的 `AOTGenericReferences.cs` (`PatchedAOTAssemblyList`)，請先執行 HybridCLR/Generate/All 再進行拷貝。",
+        "plainText": "- 同時相容 HybridCLR 8.x 與 HybridCLR 9.x，依安裝版本自動定義 HYBRIDCLR_9_OR_NEWER 切換代碼 (Assembly Version Defines)。 - 已驗證版本：8.12.0、9.1.0。 - ※注意 : HybridCLR 9.x 不再支援 Unity 2021 (Unity 2021.3 請使用 8.x)，且移除了 HybridCLR Settings 的 Patch AOT Assemblies 設置，因此 9.x 需補充元數據的 AOT DLL 清單改為取自 HybridCLR 生成的 AOTGenericReferences.cs (PatchedAOTAssemblyList)，請先執行 HybridCLR/Generate/All 再進行拷貝。"
+      },
+      {
+        "title": "依賴的工具庫",
+        "level": 3,
+        "markdown": "- [OxGKit](https://github.com/cout-m6o/OxGKit)\n\n---",
+        "plainText": "- OxGKit ---"
+      },
+      {
+        "title": "模塊框架介紹",
+        "level": 2,
+        "markdown": "![](Docs/img_9.png)\n\n### Hotfixer (dependence HybridCLR, AssetLoader)\n\n代碼熱修復模塊，集成 [HybridCLR](https://github.com/focus-creative-games/hybridclr) 革命性熱更新方案 (相關建置請參考 [HybridCLR 官方文檔](https://hybridclr.doc.code-philosophy.com/))。建置完成後，可透過選單 HybridCLR/OxGFrame With HybridCLR/Compile And Copy To HotfixCollector 一鍵編譯拷貝熱更 DLL，再由 YooAsset Collector 收集打包 (使用流程詳見 HotfixerDemo)。\n\n![](Docs/img_4.png)\n![](Docs/img_5.png)\n![](Docs/img_6.png)\n\n※備註 : 運行打包 HotfixerDemo 需要 Import PatchLauncher from PackageManager\n\n### AssetLoader (dependence YooAsset)\n\n資源加載器模塊，支援動態 Async 或 Sync 加載與計數管理 (Resources 與 AssetBundle 成對 Load & Unload)。AssetBundle 集成 YooAsset 實現資源熱更新方案，支援 App 與 DLC 分包管理 (PackageOperation)、群組分包下載、磁碟空間檢查、下載途中直接修復，並實現 YooAsset 加解密介面：Offset、XOR、HT2XOR、HT2XOR-Plus、AES、ChaCha20、XXTEA、OffsetXOR ([加解密效率比較](https://github.com/cout-m6o/OxGFrame/wiki/Encryption-and-Decryption-Efficiency-Reference))。\n\n- ※備註 : Use \"res#\" will load from Resources else load from Bundle\n- ※提醒 : 使用 Bundle 開發時，需先將 PatchLauncher 拖曳至場景中 (透過 Samples Import PatchLauncher Prefab)\n\n#### 群組分包舉例\n\n![](Docs/img_1.png)\n\n#### 資源更新過程 (支援下載途中直接進行修復功能)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5\n\n#### Disk Space 檢查流程\n\n![](Docs/img_14.png)\n\n![](Docs/img_15.png)\n\n![](Docs/img_17.png)\n\n![](Docs/img_16.png)\n\n#### 使用 PackageOperation 進行 DLC 資源包的操作\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7\n\n### CoreFrame (dependence AssetLoader)\n\n核心模塊 (連動 AssetLoader 實現自動卸載)，實現物件命名綁定與代碼自動生成 (綁定 Hotkey: Shift+B、停止標籤 Hotkey: Shift+E)。\n\n- UIFrame : UI Prefab 調度 (UGUI)，支援 UI 反切 (Reverse Changes)、堆疊關閉 (Close Stack By Stack)、隱藏凍結與遮罩事件 (綁定使用 _Node@XXX)。\n- SRFrame : 場景資源 Prefab 調度 (綁定使用 _Node@XXX)。\n- USFrame : Unity 場景調度 (支援 AssetBundle)。※備註 : Use \"build#\" will load scene from Build else load scene from Bundle\n- CPFrame : 模板物件實例調度，直接 GameObject.Destroy 即自動卸載 (綁定使用 ~Node@XXX)。\n\n| UI 反切運用 (Reverse Changes)  | UI 反切運用 (Reverse Changes) |\n|:-|:-|\n| ![](Docs/gif_3.gif) | ![](Docs/gif_4.gif) |\n\n| UI 堆疊關閉運用 (Close Stack By Stack)  | UI 堆疊關閉運用 (Close Stack By Stack) |\n|:-|:-|\n| ![](Docs/gif_5.gif) | ![](Docs/gif_6.gif) |\n\n#### 物件綁定與代碼自動生成\n\n綁定說明\n\n![](Docs/img_19.png)\n\n綁定配置\n\n![](Docs/img_18.png)\n\n自動生成停止綁定標籤 (Hotkey: Shift+E)\n\n![](Docs/img_8.png)\n\n![](Docs/gif_2.gif)\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f\n\n### MediaFrame (dependence AssetLoader)\n\n影音模塊 (連動 AssetLoader 實現自動卸載)，支援多平台加載方式 (Local, StreamingAssets, URL)，並針對 WebGL 進行細節校正。\n\n- AudioFrame : Audio (2D/3D) 播放，採用 Unity Mixer 進行音軌控制 (需透過 Samples Import AudioManager Prefab)。\n- VideoFrame : Video 播放，支援 RenderTexture 與 Camera 渲染模式。\n\n### GSIFrame\n\n遊戲階段整合模塊 (FSM 概念)，將 Startup、Logo、Hotfix、Patch、Login、Lobby、Fight 等遊戲階段統一整合與切換 (階段規劃依專案自行劃分實作)。\n\n### NetFrame (dependence OxGKit.Utilities)\n\n網路模塊，以 NetManager 管理多網路節點 (NetNode)，支援心跳檢測、超時處理、重新連接回調與 INetTips 網路狀態介面，可自行擴展 Provider，目前提供：\n\n- TCP ([Telepathy](https://github.com/MirrorNetworking/Telepathy))，已處理分黏包 (Packet 前 4 bytes 表示封包長度)\n- KCP ([kcp2k](https://github.com/MirrorNetworking/kcp2k))\n- WebSocket ([UnityWebSocket](https://github.com/psygames/UnityWebSocket))\n\n示例使用 [ioGame](https://github.com/iohao/ioGame) 作為服務端：\n\n| ioGame Server (TCP) | NetFrame - TcpNetProvider Client |\n|:-:|:-:|\n| ![](Docs/gif_7.gif) | ![](Docs/gif_8.gif) |\n| ![](Docs/img_21.png) | ![](Docs/img_20.png) |\n\n| ioGame Server (WebSocket) | NetFrame - WebSocketNetProvider Client |\n|:-:|:-:|\n| ![](Docs/img_23.png) | ![](Docs/img_22.png) |\n\n### CenterFrame\n\n事件委派中心，自定義管理類繼承 CenterBase<TCenter, TClass> 實現簡易事件派送，預設提供：\n\n- EventCenter : 集中式 Event 整合模塊，自定義每個 Event 格式進行派送。\n- APICenter : 集中式 Http API 整合模塊，使用 Acax 請求 (Http.Acax、HttpNativeClient.Acax、HttpNativeWebRequest.Acax)。\n\n### Common\n\n框架共用模塊，承載框架層級的編輯器工具，所有模組皆依賴此模塊 (單獨安裝任一模組也會自動帶入)。\n\n- API Updater : 框架 API 對齊校驗工具 (選單 OxGFrame/Others/API Updater)，升級框架版本後掃描專案中的過時 API，型別感知比對且多載歧義自動決議，逐項預覽確認後才套用更新。\n\n---",
+        "plainText": "### Hotfixer (dependence HybridCLR, AssetLoader) 代碼熱修復模塊，集成 HybridCLR 革命性熱更新方案 (相關建置請參考 HybridCLR 官方文檔)。建置完成後，可透過選單 HybridCLR/OxGFrame With HybridCLR/Compile And Copy To HotfixCollector 一鍵編譯拷貝熱更 DLL，再由 YooAsset Collector 收集打包 (使用流程詳見 HotfixerDemo)。 ※備註 : 運行打包 HotfixerDemo 需要 Import PatchLauncher from PackageManager ### AssetLoader (dependence YooAsset) 資源加載器模塊，支援動態 Async 或 Sync 加載與計數管理 (Resources 與 AssetBundle 成對 Load & Unload)。AssetBundle 集成 YooAsset 實現資源熱更新方案，支援 App 與 DLC 分包管理 (PackageOperation)、群組分包下載、磁碟空間檢查、下載途中直接修復，並實現 YooAsset 加解密介面：Offset、XOR、HT2XOR、HT2XOR-Plus、AES、ChaCha20、XXTEA、OffsetXOR (加解密效率比較)。 - ※備註 : Use \"res#\" will load from Resources else load from Bundle - ※提醒 : 使用 Bundle 開發時，需先將 PatchLauncher 拖曳至場景中 (透過 Samples Import PatchLauncher Prefab) #### 群組分包舉例 #### 資源更新過程 (支援下載途中直接進行修復功能) https://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5 #### Disk Space 檢查流程 #### 使用 PackageOperation 進行 DLC 資源包的操作 https://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7 ### CoreFrame (dependence AssetLoader) 核心模塊 (連動 AssetLoader 實現自動卸載)，實現物件命名綁定與代碼自動生成 (綁定 Hotkey: Shift+B、停止標籤 Hotkey: Shift+E)。 - UIFrame : UI Prefab 調度 (UGUI)，支援 UI 反切 (Reverse Changes)、堆疊關閉 (Close Stack By Stack)、隱藏凍結與遮罩事件 (綁定使用 _Node@XXX)。 - SRFrame : 場景資源 Prefab 調度 (綁定使用 _Node@XXX)。 - USFrame : Unity 場景調度 (支援 AssetBundle)。※備註 : Use \"build#\" will load scene from Build else load scene from Bundle - CPFrame : 模板物件實例調度，直接 GameObject.Destroy 即自動卸載 (綁定使用 ~Node@XXX)。 | UI 反切運用 (Reverse Changes) | UI 反切運用 (Reverse Changes) | |:-|:-| | | | | UI 堆疊關閉運用 (Close Stack By Stack) | UI 堆疊關閉運用 (Close Stack By Stack) | |:-|:-| | | | #### 物件綁定與代碼自動生成 綁定說明 綁定配置 自動生成停止綁定標籤 (Hotkey: Shift+E) 自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto) https://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e 自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual) https://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f ### MediaFrame (dependence AssetLoader) 影音模塊 (連動 AssetLoader 實現自動卸載)，支援多平台加載方式 (Local, StreamingAssets, URL)，並針對 WebGL 進行細節校正。 - AudioFrame : Audio (2D/3D) 播放，採用 Unity Mixer 進行音軌控制 (需透過 Samples Import AudioManager Prefab)。 - VideoFrame : Video 播放，支援 RenderTexture 與 Camera 渲染模式。 ### GSIFrame 遊戲階段整合模塊 (FSM 概念)，將 Startup、Logo、Hotfix、Patch、Login、Lobby、Fight 等遊戲階段統一整合與切換 (階段規劃依專案自行劃分實作)。 ### NetFrame (dependence OxGKit.Utilities) 網路模塊，以 NetManager 管理多網路節點 (NetNode)，支援心跳檢測、超時處理、重新連接回調與 INetTips 網路狀態介面，可自行擴展 Provider，目前提供： - TCP (Telepathy)，已處理分黏包 (Packet 前 4 bytes 表示封包長度) - KCP (kcp2k) - WebSocket (UnityWebSocket) 示例使用 ioGame 作為服務端： | ioGame Server (TCP) | NetFrame - TcpNetProvider Client | |:-:|:-:| | | | | | | | ioGame Server (WebSocket) | NetFrame - WebSocketNetProvider Client | |:-:|:-:| | | | ### CenterFrame 事件委派中心，自定義管理類繼承 CenterBase 實現簡易事件派送，預設提供： - EventCenter : 集中式 Event 整合模塊，自定義每個 Event 格式進行派送。 - APICenter : 集中式 Http API 整合模塊，使用 Acax 請求 (Http.Acax、HttpNativeClient.Acax、HttpNativeWebRequest.Acax)。 ### Common 框架共用模塊，承載框架層級的編輯器工具，所有模組皆依賴此模塊 (單獨安裝任一模組也會自動帶入)。 - API Updater : 框架 API 對齊校驗工具 (選單 OxGFrame/Others/API Updater)，升級框架版本後掃描專案中的過時 API，型別感知比對且多載歧義自動決議，逐項預覽確認後才套用更新。 ---"
+      },
+      {
+        "title": "Hotfixer (dependence HybridCLR, AssetLoader)",
+        "level": 3,
+        "markdown": "代碼熱修復模塊，集成 [HybridCLR](https://github.com/focus-creative-games/hybridclr) 革命性熱更新方案 (相關建置請參考 [HybridCLR 官方文檔](https://hybridclr.doc.code-philosophy.com/))。建置完成後，可透過選單 HybridCLR/OxGFrame With HybridCLR/Compile And Copy To HotfixCollector 一鍵編譯拷貝熱更 DLL，再由 YooAsset Collector 收集打包 (使用流程詳見 HotfixerDemo)。\n\n![](Docs/img_4.png)\n![](Docs/img_5.png)\n![](Docs/img_6.png)\n\n※備註 : 運行打包 HotfixerDemo 需要 Import PatchLauncher from PackageManager",
+        "plainText": "代碼熱修復模塊，集成 HybridCLR 革命性熱更新方案 (相關建置請參考 HybridCLR 官方文檔)。建置完成後，可透過選單 HybridCLR/OxGFrame With HybridCLR/Compile And Copy To HotfixCollector 一鍵編譯拷貝熱更 DLL，再由 YooAsset Collector 收集打包 (使用流程詳見 HotfixerDemo)。 ※備註 : 運行打包 HotfixerDemo 需要 Import PatchLauncher from PackageManager"
+      },
+      {
+        "title": "AssetLoader (dependence YooAsset)",
+        "level": 3,
+        "markdown": "資源加載器模塊，支援動態 Async 或 Sync 加載與計數管理 (Resources 與 AssetBundle 成對 Load & Unload)。AssetBundle 集成 YooAsset 實現資源熱更新方案，支援 App 與 DLC 分包管理 (PackageOperation)、群組分包下載、磁碟空間檢查、下載途中直接修復，並實現 YooAsset 加解密介面：Offset、XOR、HT2XOR、HT2XOR-Plus、AES、ChaCha20、XXTEA、OffsetXOR ([加解密效率比較](https://github.com/cout-m6o/OxGFrame/wiki/Encryption-and-Decryption-Efficiency-Reference))。\n\n- ※備註 : Use \"res#\" will load from Resources else load from Bundle\n- ※提醒 : 使用 Bundle 開發時，需先將 PatchLauncher 拖曳至場景中 (透過 Samples Import PatchLauncher Prefab)\n\n#### 群組分包舉例\n\n![](Docs/img_1.png)\n\n#### 資源更新過程 (支援下載途中直接進行修復功能)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5\n\n#### Disk Space 檢查流程\n\n![](Docs/img_14.png)\n\n![](Docs/img_15.png)\n\n![](Docs/img_17.png)\n\n![](Docs/img_16.png)\n\n#### 使用 PackageOperation 進行 DLC 資源包的操作\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7",
+        "plainText": "資源加載器模塊，支援動態 Async 或 Sync 加載與計數管理 (Resources 與 AssetBundle 成對 Load & Unload)。AssetBundle 集成 YooAsset 實現資源熱更新方案，支援 App 與 DLC 分包管理 (PackageOperation)、群組分包下載、磁碟空間檢查、下載途中直接修復，並實現 YooAsset 加解密介面：Offset、XOR、HT2XOR、HT2XOR-Plus、AES、ChaCha20、XXTEA、OffsetXOR (加解密效率比較)。 - ※備註 : Use \"res#\" will load from Resources else load from Bundle - ※提醒 : 使用 Bundle 開發時，需先將 PatchLauncher 拖曳至場景中 (透過 Samples Import PatchLauncher Prefab) #### 群組分包舉例 #### 資源更新過程 (支援下載途中直接進行修復功能) https://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5 #### Disk Space 檢查流程 #### 使用 PackageOperation 進行 DLC 資源包的操作 https://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7"
+      },
+      {
+        "title": "群組分包舉例",
+        "level": 4,
+        "markdown": "![](Docs/img_1.png)",
+        "plainText": ""
+      },
+      {
+        "title": "資源更新過程 (支援下載途中直接進行修復功能)",
+        "level": 4,
+        "markdown": "https://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5",
+        "plainText": "https://github.com/cout-m6o/OxGFrame/assets/30960759/11dcf0d3-41bd-4a8d-af6b-7115374552f5"
+      },
+      {
+        "title": "Disk Space 檢查流程",
+        "level": 4,
+        "markdown": "![](Docs/img_14.png)\n\n![](Docs/img_15.png)\n\n![](Docs/img_17.png)\n\n![](Docs/img_16.png)",
+        "plainText": ""
+      },
+      {
+        "title": "使用 PackageOperation 進行 DLC 資源包的操作",
+        "level": 4,
+        "markdown": "https://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7",
+        "plainText": "https://github.com/cout-m6o/OxGFrame/assets/30960759/694d1125-cf9f-42bb-85f4-df42041057c7"
+      },
+      {
+        "title": "CoreFrame (dependence AssetLoader)",
+        "level": 3,
+        "markdown": "核心模塊 (連動 AssetLoader 實現自動卸載)，實現物件命名綁定與代碼自動生成 (綁定 Hotkey: Shift+B、停止標籤 Hotkey: Shift+E)。\n\n- UIFrame : UI Prefab 調度 (UGUI)，支援 UI 反切 (Reverse Changes)、堆疊關閉 (Close Stack By Stack)、隱藏凍結與遮罩事件 (綁定使用 _Node@XXX)。\n- SRFrame : 場景資源 Prefab 調度 (綁定使用 _Node@XXX)。\n- USFrame : Unity 場景調度 (支援 AssetBundle)。※備註 : Use \"build#\" will load scene from Build else load scene from Bundle\n- CPFrame : 模板物件實例調度，直接 GameObject.Destroy 即自動卸載 (綁定使用 ~Node@XXX)。\n\n| UI 反切運用 (Reverse Changes)  | UI 反切運用 (Reverse Changes) |\n|:-|:-|\n| ![](Docs/gif_3.gif) | ![](Docs/gif_4.gif) |\n\n| UI 堆疊關閉運用 (Close Stack By Stack)  | UI 堆疊關閉運用 (Close Stack By Stack) |\n|:-|:-|\n| ![](Docs/gif_5.gif) | ![](Docs/gif_6.gif) |\n\n#### 物件綁定與代碼自動生成\n\n綁定說明\n\n![](Docs/img_19.png)\n\n綁定配置\n\n![](Docs/img_18.png)\n\n自動生成停止綁定標籤 (Hotkey: Shift+E)\n\n![](Docs/img_8.png)\n\n![](Docs/gif_2.gif)\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f",
+        "plainText": "核心模塊 (連動 AssetLoader 實現自動卸載)，實現物件命名綁定與代碼自動生成 (綁定 Hotkey: Shift+B、停止標籤 Hotkey: Shift+E)。 - UIFrame : UI Prefab 調度 (UGUI)，支援 UI 反切 (Reverse Changes)、堆疊關閉 (Close Stack By Stack)、隱藏凍結與遮罩事件 (綁定使用 _Node@XXX)。 - SRFrame : 場景資源 Prefab 調度 (綁定使用 _Node@XXX)。 - USFrame : Unity 場景調度 (支援 AssetBundle)。※備註 : Use \"build#\" will load scene from Build else load scene from Bundle - CPFrame : 模板物件實例調度，直接 GameObject.Destroy 即自動卸載 (綁定使用 ~Node@XXX)。 | UI 反切運用 (Reverse Changes) | UI 反切運用 (Reverse Changes) | |:-|:-| | | | | UI 堆疊關閉運用 (Close Stack By Stack) | UI 堆疊關閉運用 (Close Stack By Stack) | |:-|:-| | | | #### 物件綁定與代碼自動生成 綁定說明 綁定配置 自動生成停止綁定標籤 (Hotkey: Shift+E) 自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto) https://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e 自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual) https://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f"
+      },
+      {
+        "title": "物件綁定與代碼自動生成",
+        "level": 4,
+        "markdown": "綁定說明\n\n![](Docs/img_19.png)\n\n綁定配置\n\n![](Docs/img_18.png)\n\n自動生成停止綁定標籤 (Hotkey: Shift+E)\n\n![](Docs/img_8.png)\n\n![](Docs/gif_2.gif)\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e\n\n自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f",
+        "plainText": "綁定說明 綁定配置 自動生成停止綁定標籤 (Hotkey: Shift+E) 自動生成物件綁定代碼 (Hotkey: Shift+B) - 自動 (Auto) https://github.com/cout-m6o/OxGFrame/assets/30960759/4c61bede-0bbc-4cae-baba-4a9bc7274c2e 自動生成物件綁定代碼 (Hotkey: Shift+B) - 手動 (Manual) https://github.com/cout-m6o/OxGFrame/assets/30960759/8e4f63e9-b955-4f91-8ac7-be949677c54f"
+      },
+      {
+        "title": "MediaFrame (dependence AssetLoader)",
+        "level": 3,
+        "markdown": "影音模塊 (連動 AssetLoader 實現自動卸載)，支援多平台加載方式 (Local, StreamingAssets, URL)，並針對 WebGL 進行細節校正。\n\n- AudioFrame : Audio (2D/3D) 播放，採用 Unity Mixer 進行音軌控制 (需透過 Samples Import AudioManager Prefab)。\n- VideoFrame : Video 播放，支援 RenderTexture 與 Camera 渲染模式。",
+        "plainText": "影音模塊 (連動 AssetLoader 實現自動卸載)，支援多平台加載方式 (Local, StreamingAssets, URL)，並針對 WebGL 進行細節校正。 - AudioFrame : Audio (2D/3D) 播放，採用 Unity Mixer 進行音軌控制 (需透過 Samples Import AudioManager Prefab)。 - VideoFrame : Video 播放，支援 RenderTexture 與 Camera 渲染模式。"
+      },
+      {
+        "title": "GSIFrame",
+        "level": 3,
+        "markdown": "遊戲階段整合模塊 (FSM 概念)，將 Startup、Logo、Hotfix、Patch、Login、Lobby、Fight 等遊戲階段統一整合與切換 (階段規劃依專案自行劃分實作)。",
+        "plainText": "遊戲階段整合模塊 (FSM 概念)，將 Startup、Logo、Hotfix、Patch、Login、Lobby、Fight 等遊戲階段統一整合與切換 (階段規劃依專案自行劃分實作)。"
+      },
+      {
+        "title": "NetFrame (dependence OxGKit.Utilities)",
+        "level": 3,
+        "markdown": "網路模塊，以 NetManager 管理多網路節點 (NetNode)，支援心跳檢測、超時處理、重新連接回調與 INetTips 網路狀態介面，可自行擴展 Provider，目前提供：\n\n- TCP ([Telepathy](https://github.com/MirrorNetworking/Telepathy))，已處理分黏包 (Packet 前 4 bytes 表示封包長度)\n- KCP ([kcp2k](https://github.com/MirrorNetworking/kcp2k))\n- WebSocket ([UnityWebSocket](https://github.com/psygames/UnityWebSocket))\n\n示例使用 [ioGame](https://github.com/iohao/ioGame) 作為服務端：\n\n| ioGame Server (TCP) | NetFrame - TcpNetProvider Client |\n|:-:|:-:|\n| ![](Docs/gif_7.gif) | ![](Docs/gif_8.gif) |\n| ![](Docs/img_21.png) | ![](Docs/img_20.png) |\n\n| ioGame Server (WebSocket) | NetFrame - WebSocketNetProvider Client |\n|:-:|:-:|\n| ![](Docs/img_23.png) | ![](Docs/img_22.png) |",
+        "plainText": "網路模塊，以 NetManager 管理多網路節點 (NetNode)，支援心跳檢測、超時處理、重新連接回調與 INetTips 網路狀態介面，可自行擴展 Provider，目前提供： - TCP (Telepathy)，已處理分黏包 (Packet 前 4 bytes 表示封包長度) - KCP (kcp2k) - WebSocket (UnityWebSocket) 示例使用 ioGame 作為服務端： | ioGame Server (TCP) | NetFrame - TcpNetProvider Client | |:-:|:-:| | | | | | | | ioGame Server (WebSocket) | NetFrame - WebSocketNetProvider Client | |:-:|:-:| | | |"
+      },
+      {
+        "title": "CenterFrame",
+        "level": 3,
+        "markdown": "事件委派中心，自定義管理類繼承 CenterBase<TCenter, TClass> 實現簡易事件派送，預設提供：\n\n- EventCenter : 集中式 Event 整合模塊，自定義每個 Event 格式進行派送。\n- APICenter : 集中式 Http API 整合模塊，使用 Acax 請求 (Http.Acax、HttpNativeClient.Acax、HttpNativeWebRequest.Acax)。",
+        "plainText": "事件委派中心，自定義管理類繼承 CenterBase 實現簡易事件派送，預設提供： - EventCenter : 集中式 Event 整合模塊，自定義每個 Event 格式進行派送。 - APICenter : 集中式 Http API 整合模塊，使用 Acax 請求 (Http.Acax、HttpNativeClient.Acax、HttpNativeWebRequest.Acax)。"
+      },
+      {
+        "title": "Common",
+        "level": 3,
+        "markdown": "框架共用模塊，承載框架層級的編輯器工具，所有模組皆依賴此模塊 (單獨安裝任一模組也會自動帶入)。\n\n- API Updater : 框架 API 對齊校驗工具 (選單 OxGFrame/Others/API Updater)，升級框架版本後掃描專案中的過時 API，型別感知比對且多載歧義自動決議，逐項預覽確認後才套用更新。\n\n---",
+        "plainText": "框架共用模塊，承載框架層級的編輯器工具，所有模組皆依賴此模塊 (單獨安裝任一模組也會自動帶入)。 - API Updater : 框架 API 對齊校驗工具 (選單 OxGFrame/Others/API Updater)，升級框架版本後掃描專案中的過時 API，型別感知比對且多載歧義自動決議，逐項預覽確認後才套用更新。 ---"
+      },
+      {
+        "title": "使用 OxGFrame 實現的 Demo 小遊戲",
+        "level": 2,
+        "markdown": "[Github - FlappyBird_OxGFrame](https://github.com/cout-m6o/FlappyBird_OxGFrame)\n  - [Resources](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/resources)\n  - [AssetBundle](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/assetbundle)\n  - [AssetBundle + HybridCLR](https://github.com/cout-m6o/FlappyBird_OxGFrame/tree/assetbundle_clr)\n\nhttps://github.com/cout-m6o/OxGFrame/assets/30960759/5e41e84a-029d-4392-8142-7199ce45018c\n\n---",
+        "plainText": "Github - FlappyBird_OxGFrame - Resources - AssetBundle - AssetBundle + HybridCLR https://github.com/cout-m6o/OxGFrame/assets/30960759/5e41e84a-029d-4392-8142-7199ce45018c ---"
+      },
+      {
+        "title": "Wiki",
+        "level": 2,
+        "markdown": "- [Coding Style wiki (代碼風格)](https://github.com/cout-m6o/OxGFrame/wiki/Coding-Style)\n- [Macro Defitions wiki (宏定義)](https://github.com/cout-m6o/OxGFrame/wiki/Macro-Definitions)\n- [Encryption and Decryption Efficiency wiki (加解密效率)](https://github.com/cout-m6o/OxGFrame/wiki/Encryption-and-Decryption-Efficiency-Reference)\n- [Roadmap wiki](https://github.com/cout-m6o/OxGFrame/wiki/Roadmap)\n\n---",
+        "plainText": "- Coding Style wiki (代碼風格) - Macro Defitions wiki (宏定義) - Encryption and Decryption Efficiency wiki (加解密效率) - Roadmap wiki ---"
+      },
+      {
+        "title": "特別感謝",
+        "level": 2,
+        "markdown": "[killop - anything_about_game](https://github.com/killop/anything_about_game#unity-framework)\n\n[UWA 開源庫](https://lab.uwa4d.com/lab/62d51e6fa8103dabd0cce57f)\n\n[YooAsset 友情鏈結](https://www.yooasset.com/docs/community/Blogroll)\n\n[OxGFrame 开源项目使用教程](https://blog.csdn.net/gitblog_00798/article/details/142840300)\n\n[开启游戏开发新纪元 —— OxGFrame 框架深度解析](https://blog.csdn.net/gitblog_00035/article/details/139977201)\n\n---",
+        "plainText": "killop - anything_about_game UWA 開源庫 YooAsset 友情鏈結 OxGFrame 开源项目使用教程 开启游戏开发新纪元 —— OxGFrame 框架深度解析 ---"
+      },
+      {
+        "title": "討論區",
+        "level": 2,
+        "markdown": "[![dc_logo_x128](https://github.com/cout-m6o/OxGFrame/assets/30960759/b3bedd38-3c1d-4679-9417-d99a46f5b068)](https://discord.gg/jyJmWhRAv7)\n\n---",
+        "plainText": "---"
+      },
+      {
+        "title": "Donate",
+        "level": 2,
+        "markdown": "[![portaly_qrcode](Docs/portaly_qrcode.png)](https://portaly.cc/michaelo)\n\n[https://portaly.cc/michaelo](https://portaly.cc/michaelo)\n\n---",
+        "plainText": "https://portaly.cc/michaelo ---"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "This library is under the MIT License.",
+        "plainText": "This library is under the MIT License."
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,146 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-spf13-cobra",
+    "slug": "spf13-cobra",
+    "fullName": "spf13/cobra",
+    "repositoryUrl": "https://github.com/spf13/cobra",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/spf13/cobra/main/README.md",
+      "bytes": 6455,
+      "truncated": false,
+      "content": "<div align=\"center\">\n\n<a href=\"https://cobra.dev\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/cobra-logo-dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\".github/cobra-logo-light.svg\">\n    <img alt=\"Cobra\" src=\".github/cobra-logo-light.svg\" height=\"64\">\n  </picture>\n</a>\n\n**A Commander for modern Go CLI interactions.**\n\n[Website](https://cobra.dev) · [Docs](https://cobra.dev/docs/) · [Go Reference](https://pkg.go.dev/github.com/spf13/cobra) · [Used by 225k+ repos](https://github.com/spf13/cobra/network/dependents) · [Sponsor](https://github.com/sponsors/spf13)\n\n[![Test](https://img.shields.io/github/actions/workflow/status/spf13/cobra/test.yml?branch=main&style=flat-square&label=test&logo=githubactions&logoColor=white)](https://github.com/spf13/cobra/actions?query=workflow%3ATest)\n[![Go Reference](https://img.shields.io/badge/go%20reference-pkg.go.dev-00ADD8?style=flat-square&logo=go&logoColor=white)](https://pkg.go.dev/github.com/spf13/cobra)\n[![Go Version](https://img.shields.io/github/go-mod/go-version/spf13/cobra?style=flat-square)](go.mod)\n[![License](https://img.shields.io/github/license/spf13/cobra?style=flat-square)](LICENSE.txt)\n\n</div>\n\n# Quickstart\n\n```bash\ngo get -u github.com/spf13/cobra@latest\n```\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\n\t\"github.com/spf13/cobra\"\n)\n\nfunc main() {\n\troot := &cobra.Command{Use: \"greet\", Short: \"Print a greeting\",\n\t\tRun: func(*cobra.Command, []string) { fmt.Println(\"Hello, Cobra!\") }}\n\tif err := root.Execute(); err != nil {\n\t\tos.Exit(1)\n\t}\n}\n```\n\n```bash\ngo run . --help\n```\n\n# Why Cobra\n\n| Metric | Value |\n| --- | --- |\n| GitHub stars | **45.0k** |\n| Direct Go modules | **99k+** |\n| GitHub repos using Cobra | **225k+** ([dependents](https://github.com/spf13/cobra/network/dependents)) |\n\nUsed by [Kubernetes](https://kubernetes.io/), [Hugo](https://gohugo.io), [GitHub CLI](https://github.com/cli/cli), [Helm](https://helm.sh), [Istio](https://istio.io), [Docker](https://github.com/moby/moby), [CockroachDB](https://www.cockroachlabs.com/), and [Pulumi](https://www.pulumi.com). [This list](site/content/projects_using_cobra.md) contains a more extensive list of projects using Cobra.\n\n# Overview\n\nCobra is a library providing a simple interface to create powerful modern CLI\ninterfaces similar to git & go tools.\n\nCobra provides:\n* Easy subcommand-based CLIs: `app server`, `app fetch`, etc.\n* Fully POSIX-compliant flags (including short & long versions)\n* Nested subcommands\n* Global, local and cascading flags\n* Intelligent suggestions (`app srver`... did you mean `app server`?)\n* Automatic help generation for commands and flags\n* Grouping help for subcommands\n* Automatic help flag recognition of `-h`, `--help`, etc.\n* Automatically generated shell autocomplete for your application (bash, zsh, fish, powershell)\n* Automatically generated man pages for your application\n* Command aliases so you can change things without breaking them\n* The flexibility to define your own help, usage, etc.\n* Optional seamless integration with [viper](https://github.com/spf13/viper) for 12-factor apps\n\n# Concepts\n\nCobra is built on a structure of commands, arguments & flags.\n\n**Commands** represent actions, **Args** are things and **Flags** are modifiers for those actions.\n\nThe best applications read like sentences when used, and as a result, users\nintuitively know how to interact with them.\n\nThe pattern to follow is\n`APPNAME VERB NOUN --ADJECTIVE`\n    or\n`APPNAME COMMAND ARG --FLAG`.\n\nA few good real world examples may better illustrate this point.\n\nIn the following example, 'server' is a command, and 'port' is a flag:\n\n    hugo server --port=1313\n\nIn this command we are telling Git to clone the url bare.\n\n    git clone URL --bare\n\n## Commands\n\nCommand is the central point of the application. Each interaction that\nthe application supports will be contained in a Command. A command can\nhave children commands and optionally run an action.\n\nIn the example above, 'server' is the command.\n\n[More about cobra.Command](https://pkg.go.dev/github.com/spf13/cobra#Command)\n\n## Flags\n\nA flag is a way to modify the behavior of a command. Cobra supports\nfully POSIX-compliant flags as well as the Go [flag package](https://golang.org/pkg/flag/).\nA Cobra command can define flags that persist through to children commands\nand flags that are only available to that command.\n\nIn the example above, 'port' is the flag.\n\nFlag functionality is provided by the [pflag\nlibrary](https://github.com/spf13/pflag), a fork of the flag standard library\nwhich maintains the same interface while adding POSIX compliance.\n\n# Installing\n\nUsing Cobra is easy. First, use `go get` to install the latest version\nof the library.\n\n```\ngo get -u github.com/spf13/cobra@latest\n```\n\nNext, include Cobra in your application:\n\n```go\nimport \"github.com/spf13/cobra\"\n```\n\n# Usage\n\n`cobra-cli` is a command line program to generate cobra applications and command files.\nIt will bootstrap your application scaffolding to rapidly\ndevelop a Cobra-based application. It is the easiest way to incorporate Cobra into your application.\n\nIt can be installed by running:\n\n```\ngo install github.com/spf13/cobra-cli@latest\n```\n\nFor complete details on using the Cobra-CLI generator, please read [The Cobra Generator README](https://github.com/spf13/cobra-cli/blob/main/README.md)\n\nFor complete details on using the Cobra library, please read [The Cobra User Guide](site/content/user_guide.md).\n\n# Works together · spf13 Go ecosystem\n\n| Project | Description | Link |\n| --- | --- | --- |\n| **Cobra** | A Commander for modern Go CLI interactions (this repo) | [cobra.dev](https://cobra.dev) |\n| **Viper** | Go configuration with fangs | [viper.spf13.com](https://viper.spf13.com) |\n| **pflag** | POSIX/GNU-style flags for Go, drop-in ready | [pflag.spf13.com](https://pflag.spf13.com) |\n| **Afero** | Universal filesystem abstraction for Go | [afero.spf13.com](https://afero.spf13.com) |\n| **FileFlow** | Safe, atomic file transfers across drives | [fileflow.spf13.com](https://fileflow.spf13.com) |\n| **Pathologize** | Fix what ails your file paths | [pathologize.spf13.com](https://pathologize.spf13.com) |\n\n# License\n\nCobra is released under the Apache 2.0 license. See [LICENSE.txt](LICENSE.txt).\n\n<div align=\"center\">\n<sub>Maintained by <a href=\"https://github.com/spf13\">@spf13</a> · <a href=\"https://github.com/sponsors/spf13\">Sponsor Cobra</a></sub>\n</div>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/spf13/cobra/main/CONTRIBUTING.md",
+        "content": "# Contributing to Cobra\n\nThank you so much for contributing to Cobra. We appreciate your time and help.\nHere are some guidelines to help you get started.\n\n## Code of Conduct\n\nBe kind and respectful to the members of the community. Take time to educate\nothers who are seeking help. Harassment of any kind will not be tolerated.\n\n## Questions\n\nIf you have questions regarding Cobra, feel free to ask it in the community\n[#cobra Slack channel][cobra-slack]\n\n## Filing a bug or feature\n\n1. Before filing an issue, please check the existing issues to see if a\n   similar one was already opened. If there is one already opened, feel free\n   to comment on it.\n1. If you believe you've found a bug, please provide detailed steps of\n   reproduction, the version of Cobra and anything else you believe will be\n   useful to help troubleshoot it (e.g. OS environment, environment variables,\n   etc...). Also state the current behavior vs. the expected behavior.\n1. If you'd like to see a feature or an enhancement please open an issue with\n   a clear title and description of what the feature is and why it would be\n   beneficial to the project and its users.\n\n## Submitting changes\n\n1. CLA: Upon submitting a Pull Request (PR), contributors will be prompted to\n   sign a CLA. Please sign the CLA :slightly_smiling_face:\n1. Tests: If you are submitting code, please ensure you have adequate tests\n   for the feature. Tests can be run via `go test ./...` or `make test`.\n1. Since this is golang project, ensure the new code is properly formatted to\n   ensure code consistency. Run `make all`.\n\n### Quick steps to contribute\n\n1. Fork the project.\n1. Download your fork to your PC (`git clone https://github.com/your_username/cobra && cd cobra`)\n1. Create your feature branch (`git checkout -b my-new-feature`)\n1. Make changes and run tests (`make test`)\n1. Add them to staging (`git add .`)\n1. Commit your changes (`git commit -m 'Add some feature'`)\n1. Push to the branch (`git push origin my-new-feature`)\n1. Create new pull request\n\n<!-- Links -->\n[cobra-slack]: https://gophers.slack.com/archives/CD3LP1199\n",
+        "bytes": 2097,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/spf13/cobra/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Reporting a Vulnerability\n\nThe `cobra` maintainers take security issues seriously and\nwe appreciate your efforts to _**responsibly**_ disclose your findings.\nWe will make every effort to swiftly respond and address concerns.\n\nTo report a security vulnerability:\n\n1. **DO NOT** create a public GitHub issue for the vulnerability!\n2. **DO NOT** create a public GitHub Pull Request with a fix for the vulnerability!\n3. Send an email to `cobra-security@googlegroups.com`.\n4. Include the following details in your report:\n   - Description of the vulnerability\n   - Steps to reproduce\n   - Potential impact of the vulnerability (to your downstream project, to the Go ecosystem, etc.)\n   - Any potential mitigations you've already identified\n5. Allow up to 7 days for an initial response.\n   You should receive an acknowledgment of your report and an estimated timeline for a fix.\n6. (Optional) If you have a fix and would like to contribute your patch, please work\n   directly with the maintainers via `cobra-security@googlegroups.com` to\n   coordinate pushing the patch to GitHub, cutting a new release, and disclosing the change.\n\n## Response Process\n\nWhen a security vulnerability report is received, the `cobra` maintainers will:\n\n1. Confirm receipt of the vulnerability report within 7 days.\n2. Assess the report to determine if it constitutes a security vulnerability.\n3. If confirmed, assign the vulnerability a severity level and create a timeline for addressing it.\n4. Develop and test a fix.\n5. Patch the vulnerability and make a new GitHub release: the maintainers will coordinate disclosure with the reporter.\n6. Create a new GitHub Security Advisory to inform the broader Go ecosystem\n\n## Disclosure Policy\n\nThe `cobra` maintainers follow a coordinated disclosure process:\n\n1. Security vulnerabilities will be addressed as quickly as possible.\n2. A CVE (Common Vulnerabilities and Exposures) identifier will be requested for significant vulnerabilities\n   that are within `cobra` itself.\n3. Once a fix is ready, the maintainers will:\n   - Release a new version containing the fix.\n   - Update the security advisory with details about the vulnerability.\n   - Credit the reporter (unless they wish to remain anonymous).\n   - Credit the fixer (unless they wish to remain anonymous, this may be the same as the reporter).\n   - Announce the vulnerability through appropriate channels\n     (GitHub Security Advisory, mailing lists, GitHub Releases, etc.)\n\n## Supported Versions\n\nSecurity fixes will typically only be released for the most recent major release.\n\n## Upstream Security Issues\n\n`cobra` generally will not accept vulnerability reports that originate in upstream\ndependencies. I.e., if there is a problem in Go code that `cobra` depends on,\nit is best to engage that project's maintainers and owners.\n\nThis security policy primarily pertains only to `cobra` itself but if you believe you've\nidentified a problem that originates in an upstream dependency and is being widely\ndistributed by `cobra`, please follow the disclosure procedure above: the `cobra`\nmaintainers will work with you to determine the severity and ecosystem impact.\n\n## Security Updates and CVEs\n\nInformation about known security vulnerabilities and CVEs affecting `cobra` will\nbe published as GitHub Security Advisories at\nhttps://github.com/spf13/cobra/security/advisories.\n\nAll users are encouraged to watch the repository and upgrade promptly when\nsecurity releases are published.\n\n## `cobra` Security Best Practices for Users\n\nWhen using `cobra` in your CLIs, the `cobra` maintainers recommend the following:\n\n1. Always use the latest version of `cobra`.\n2. [Use Go modules](https://go.dev/blog/using-go-modules) for dependency management.\n3. Always use the latest possible version of Go.\n\n## Security Best Practices for Contributors\n\nWhen contributing to `cobra`:\n\n1. Be mindful of security implications when adding new features or modifying existing ones.\n2. Be aware of `cobra`'s extremely large reach: it is used in nearly every Go CLI\n   (like Kubernetes, Docker, Prometheus, etc. etc.)\n3. Write tests that explicitly cover edge cases and potential issues.\n4. If you discover a security issue while working on `cobra`, please report it\n   following the process above rather than opening a public pull request or issue that\n   addresses the vulnerability.\n5. Take personal sec-ops seriously and secure your GitHub account: use [two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa),\n   [sign your commits with a GPG or SSH key](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification),\n   etc.\n\n## Acknowledgments\n\nThe `cobra` maintainers would like to thank all security researchers and\ncommunity members who help keep cobra, its users, and the entire Go ecosystem secure through responsible disclosures!!\n\n---\n\n*This security policy is inspired by the [Open Web Application Security Project (OWASP)](https://owasp.org/) guidelines and security best practices.*\n",
+        "bytes": 5109,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Quickstart",
+        "level": 1,
+        "markdown": "```bash\ngo get -u github.com/spf13/cobra@latest\n```\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\n\t\"github.com/spf13/cobra\"\n)\n\nfunc main() {\n\troot := &cobra.Command{Use: \"greet\", Short: \"Print a greeting\",\n\t\tRun: func(*cobra.Command, []string) { fmt.Println(\"Hello, Cobra!\") }}\n\tif err := root.Execute(); err != nil {\n\t\tos.Exit(1)\n\t}\n}\n```\n\n```bash\ngo run . --help\n```",
+        "plainText": "bash go get -u github.com/spf13/cobra@latest go package main import ( \"fmt\" \"os\" \"github.com/spf13/cobra\" ) func main() { root := &cobra.Command{Use: \"greet\", Short: \"Print a greeting\", Run: func(*cobra.Command, []string) { fmt.Println(\"Hello, Cobra!\") }} if err := root.Execute(); err != nil { os.Exit(1) } } bash go run . --help"
+      },
+      {
+        "title": "Why Cobra",
+        "level": 1,
+        "markdown": "| Metric | Value |\n| --- | --- |\n| GitHub stars | **45.0k** |\n| Direct Go modules | **99k+** |\n| GitHub repos using Cobra | **225k+** ([dependents](https://github.com/spf13/cobra/network/dependents)) |\n\nUsed by [Kubernetes](https://kubernetes.io/), [Hugo](https://gohugo.io), [GitHub CLI](https://github.com/cli/cli), [Helm](https://helm.sh), [Istio](https://istio.io), [Docker](https://github.com/moby/moby), [CockroachDB](https://www.cockroachlabs.com/), and [Pulumi](https://www.pulumi.com). [This list](site/content/projects_using_cobra.md) contains a more extensive list of projects using Cobra.",
+        "plainText": "| Metric | Value | | --- | --- | | GitHub stars | **45.0k** | | Direct Go modules | **99k+** | | GitHub repos using Cobra | **225k+** (dependents) | Used by Kubernetes, Hugo, GitHub CLI, Helm, Istio, Docker, CockroachDB, and Pulumi. This list contains a more extensive list of projects using Cobra."
+      },
+      {
+        "title": "Overview",
+        "level": 1,
+        "markdown": "Cobra is a library providing a simple interface to create powerful modern CLI\ninterfaces similar to git & go tools.\n\nCobra provides:\n* Easy subcommand-based CLIs: `app server`, `app fetch`, etc.\n* Fully POSIX-compliant flags (including short & long versions)\n* Nested subcommands\n* Global, local and cascading flags\n* Intelligent suggestions (`app srver`... did you mean `app server`?)\n* Automatic help generation for commands and flags\n* Grouping help for subcommands\n* Automatic help flag recognition of `-h`, `--help`, etc.\n* Automatically generated shell autocomplete for your application (bash, zsh, fish, powershell)\n* Automatically generated man pages for your application\n* Command aliases so you can change things without breaking them\n* The flexibility to define your own help, usage, etc.\n* Optional seamless integration with [viper](https://github.com/spf13/viper) for 12-factor apps",
+        "plainText": "Cobra is a library providing a simple interface to create powerful modern CLI interfaces similar to git & go tools. Cobra provides: * Easy subcommand-based CLIs: app server, app fetch, etc. * Fully POSIX-compliant flags (including short & long versions) * Nested subcommands * Global, local and cascading flags * Intelligent suggestions (app srver... did you mean app server?) * Automatic help generation for commands and flags * Grouping help for subcommands * Automatic help flag recognition of -h, --help, etc. * Automatically generated shell autocomplete for your application (bash, zsh, fish, powershell) * Automatically generated man pages for your application * Command aliases so you can change things without breaking them * The flexibility to define your own help, usage, etc. * Optional seamless integration with viper for 12-factor apps"
+      },
+      {
+        "title": "Concepts",
+        "level": 1,
+        "markdown": "Cobra is built on a structure of commands, arguments & flags.\n\n**Commands** represent actions, **Args** are things and **Flags** are modifiers for those actions.\n\nThe best applications read like sentences when used, and as a result, users\nintuitively know how to interact with them.\n\nThe pattern to follow is\n`APPNAME VERB NOUN --ADJECTIVE`\n    or\n`APPNAME COMMAND ARG --FLAG`.\n\nA few good real world examples may better illustrate this point.\n\nIn the following example, 'server' is a command, and 'port' is a flag:\n\n    hugo server --port=1313\n\nIn this command we are telling Git to clone the url bare.\n\n    git clone URL --bare\n\n## Commands\n\nCommand is the central point of the application. Each interaction that\nthe application supports will be contained in a Command. A command can\nhave children commands and optionally run an action.\n\nIn the example above, 'server' is the command.\n\n[More about cobra.Command](https://pkg.go.dev/github.com/spf13/cobra#Command)\n\n## Flags\n\nA flag is a way to modify the behavior of a command. Cobra supports\nfully POSIX-compliant flags as well as the Go [flag package](https://golang.org/pkg/flag/).\nA Cobra command can define flags that persist through to children commands\nand flags that are only available to that command.\n\nIn the example above, 'port' is the flag.\n\nFlag functionality is provided by the [pflag\nlibrary](https://github.com/spf13/pflag), a fork of the flag standard library\nwhich maintains the same interface while adding POSIX compliance.",
+        "plainText": "Cobra is built on a structure of commands, arguments & flags. **Commands** represent actions, **Args** are things and **Flags** are modifiers for those actions. The best applications read like sentences when used, and as a result, users intuitively know how to interact with them. The pattern to follow is APPNAME VERB NOUN --ADJECTIVE or APPNAME COMMAND ARG --FLAG. A few good real world examples may better illustrate this point. In the following example, 'server' is a command, and 'port' is a flag: hugo server --port=1313 In this command we are telling Git to clone the url bare. git clone URL --bare ## Commands Command is the central point of the application. Each interaction that the application supports will be contained in a Command. A command can have children commands and optionally run an action. In the example above, 'server' is the command. More about cobra.Command ## Flags A flag is a way to modify the behavior of a command. Cobra supports fully POSIX-compliant flags as well as the Go flag package. A Cobra command can define flags that persist through to children commands and flags that are only available to that command. In the example above, 'port' is the flag. Flag functionality is provided by the pflag library, a fork of the flag standard library which maintains the same interface while adding POSIX compliance."
+      },
+      {
+        "title": "Commands",
+        "level": 2,
+        "markdown": "Command is the central point of the application. Each interaction that\nthe application supports will be contained in a Command. A command can\nhave children commands and optionally run an action.\n\nIn the example above, 'server' is the command.\n\n[More about cobra.Command](https://pkg.go.dev/github.com/spf13/cobra#Command)",
+        "plainText": "Command is the central point of the application. Each interaction that the application supports will be contained in a Command. A command can have children commands and optionally run an action. In the example above, 'server' is the command. More about cobra.Command"
+      },
+      {
+        "title": "Flags",
+        "level": 2,
+        "markdown": "A flag is a way to modify the behavior of a command. Cobra supports\nfully POSIX-compliant flags as well as the Go [flag package](https://golang.org/pkg/flag/).\nA Cobra command can define flags that persist through to children commands\nand flags that are only available to that command.\n\nIn the example above, 'port' is the flag.\n\nFlag functionality is provided by the [pflag\nlibrary](https://github.com/spf13/pflag), a fork of the flag standard library\nwhich maintains the same interface while adding POSIX compliance.",
+        "plainText": "A flag is a way to modify the behavior of a command. Cobra supports fully POSIX-compliant flags as well as the Go flag package. A Cobra command can define flags that persist through to children commands and flags that are only available to that command. In the example above, 'port' is the flag. Flag functionality is provided by the pflag library, a fork of the flag standard library which maintains the same interface while adding POSIX compliance."
+      },
+      {
+        "title": "Installing",
+        "level": 1,
+        "markdown": "Using Cobra is easy. First, use `go get` to install the latest version\nof the library.\n\n```\ngo get -u github.com/spf13/cobra@latest\n```\n\nNext, include Cobra in your application:\n\n```go\nimport \"github.com/spf13/cobra\"\n```",
+        "plainText": "Using Cobra is easy. First, use go get to install the latest version of the library. go get -u github.com/spf13/cobra@latest Next, include Cobra in your application: go import \"github.com/spf13/cobra\""
+      },
+      {
+        "title": "Usage",
+        "level": 1,
+        "markdown": "`cobra-cli` is a command line program to generate cobra applications and command files.\nIt will bootstrap your application scaffolding to rapidly\ndevelop a Cobra-based application. It is the easiest way to incorporate Cobra into your application.\n\nIt can be installed by running:\n\n```\ngo install github.com/spf13/cobra-cli@latest\n```\n\nFor complete details on using the Cobra-CLI generator, please read [The Cobra Generator README](https://github.com/spf13/cobra-cli/blob/main/README.md)\n\nFor complete details on using the Cobra library, please read [The Cobra User Guide](site/content/user_guide.md).",
+        "plainText": "cobra-cli is a command line program to generate cobra applications and command files. It will bootstrap your application scaffolding to rapidly develop a Cobra-based application. It is the easiest way to incorporate Cobra into your application. It can be installed by running: go install github.com/spf13/cobra-cli@latest For complete details on using the Cobra-CLI generator, please read The Cobra Generator README For complete details on using the Cobra library, please read The Cobra User Guide."
+      },
+      {
+        "title": "Works together · spf13 Go ecosystem",
+        "level": 1,
+        "markdown": "| Project | Description | Link |\n| --- | --- | --- |\n| **Cobra** | A Commander for modern Go CLI interactions (this repo) | [cobra.dev](https://cobra.dev) |\n| **Viper** | Go configuration with fangs | [viper.spf13.com](https://viper.spf13.com) |\n| **pflag** | POSIX/GNU-style flags for Go, drop-in ready | [pflag.spf13.com](https://pflag.spf13.com) |\n| **Afero** | Universal filesystem abstraction for Go | [afero.spf13.com](https://afero.spf13.com) |\n| **FileFlow** | Safe, atomic file transfers across drives | [fileflow.spf13.com](https://fileflow.spf13.com) |\n| **Pathologize** | Fix what ails your file paths | [pathologize.spf13.com](https://pathologize.spf13.com) |",
+        "plainText": "| Project | Description | Link | | --- | --- | --- | | **Cobra** | A Commander for modern Go CLI interactions (this repo) | cobra.dev | | **Viper** | Go configuration with fangs | viper.spf13.com | | **pflag** | POSIX/GNU-style flags for Go, drop-in ready | pflag.spf13.com | | **Afero** | Universal filesystem abstraction for Go | afero.spf13.com | | **FileFlow** | Safe, atomic file transfers across drives | fileflow.spf13.com | | **Pathologize** | Fix what ails your file paths | pathologize.spf13.com |"
+      },
+      {
+        "title": "License",
+        "level": 1,
+        "markdown": "Cobra is released under the Apache 2.0 license. See [LICENSE.txt](LICENSE.txt).\n\n<div align=\"center\">\n<sub>Maintained by <a href=\"https://github.com/spf13\">@spf13</a> · <a href=\"https://github.com/sponsors/spf13\">Sponsor Cobra</a></sub>\n</div>",
+        "plainText": "Cobra is released under the Apache 2.0 license. See LICENSE.txt. Maintained by @spf13 · Sponsor Cobra"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "go get -u github.com/spf13/cobra@latest",
+        "lineStart": 25,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\n\t\"github.com/spf13/cobra\"\n)\n\nfunc main() {\n\troot := &cobra.Command{Use: \"greet\", Short: \"Print a greeting\",\n\t\tRun: func(*cobra.Command, []string) { fmt.Println(\"Hello, Cobra!\") }}\n\tif err := root.Execute(); err != nil {\n\t\tos.Exit(1)\n\t}\n}",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "go run . --help",
+        "lineStart": 48,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "go get -u github.com/spf13/cobra@latest",
+        "lineStart": 134,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "go",
+        "code": "import \"github.com/spf13/cobra\"",
+        "lineStart": 140,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "go install github.com/spf13/cobra-cli@latest",
+        "lineStart": 152,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

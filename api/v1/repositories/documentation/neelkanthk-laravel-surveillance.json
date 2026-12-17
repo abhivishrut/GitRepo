@@ -1,0 +1,494 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-neelkanthk-laravel-surveillance",
+    "slug": "neelkanthk-laravel-surveillance",
+    "fullName": "neelkanthk/laravel-surveillance",
+    "repositoryUrl": "https://github.com/neelkanthk/laravel-surveillance",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/neelkanthk/laravel-surveillance/master/README.md",
+      "bytes": 9754,
+      "truncated": false,
+      "content": "![Laravel Surveillance Logo](https://github.com/neelkanthk/repo_logos/blob/master/LaravelSurveillance_small.png?raw=true)\n\n![](https://img.shields.io/github/v/release/neelkanthk/laravel-surveillance?style=for-the-badge)\n![](https://img.shields.io/packagist/php-v/neelkanthk/laravel-surveillance.svg?style=for-the-badge)\n![](https://img.shields.io/badge/Laravel-%3E%3D6.0-red?style=for-the-badge)\n![](https://img.shields.io/github/stars/neelkanthk/laravel-surveillance?style=for-the-badge)\n![](https://img.shields.io/github/issues/neelkanthk/laravel-surveillance?style=for-the-badge)\n![](https://img.shields.io/github/license/neelkanthk/laravel-surveillance?style=for-the-badge)\n\n# Laravel Surveillance [![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fgithub.com%2Fneelkanthk%2Flaravel-surveillance)](https://twitter.com/intent/tweet?text=Laravel%20Surveillance:&url=https%3A%2F%2Fgithub.com%2Fneelkanthk%2Flaravel-surveillance)\n\nLaravel Surveillance is a package to put malicious users, IP addresses and anonymous browser fingerprints under surveillance, write surveillance logs and block malicious ones from accessing the app.\n\n\n------------\n\n\n> **Please read the IMPORTANT INFORMATION below before using this package**\n\n>  **This package collects and processes various attributes that may be Personal Identifiable Information and this should therefore be disclosed and screened before adopting this package. This packages author does not take responsibility for any compliance issues users may face. Please consult legal expertise to use responsibly.**\n\n\n------------\n\n\n------------\n\n__This package provides__:\n\n_1. A middleware to be used on routes._\n\n_2. A command line interface to enable/disable surveillance and block/unblock access._\n\n_3. A fluent API to programmatically enable/disable surveillance, block/unblock access and log the requests at runtime._\n\n_4. By default the package used MySQL database as storage but the package can be extended to use virtually any storage technology._\n\n**NOTE: This package does not provide a client side library for browser fingerprinting. [FingerprintJS Open Source](https://github.com/fingerprintjs/fingerprintjs) is a good library to use for client side browser fingerprinting.**\n\n### Important Announcement !\n\nIntroducing [Laravel Surveillance UI](https://github.com/neelkanthk/laravel-surveillance-ui) : A package which provides Graphical UI for Laravel Surveillance and integrates within your existing application.\n\n### Minimum Requirements\n\n#### 1. Laravel 6.0\n#### 2. PHP 7.2\n\n## Installation\n\n#### 1. Install the package via composer:\n\n```bash\ncomposer require neelkanthk/laravel-surveillance\n```\n\n#### 2.1. Publish the migration files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\"\n```\n\n#### 2.2. Publish language files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\"\n```\n\n#### 3. Run the migrations\n```bash\nphp artisan migrate\n```\n\n#### 4. After migrations have been run two tables will be created in the database namely `surveillance_managers` and `surveillance_logs`\n\n#### 5. You can publish the config file with:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\"\n```\n\nThis is the contents of the file that will be published at `config/surveillance.php`:\n\n\n```php\nreturn [\n\n    /*\n     * The name of the header to be used for browser fingerprint\n     */\n    \"fingerprint-header-key\" => \"fingerprint\",\n\n    /*\n     *  This class is responsible enabling, disabling, blocking and unblocking.\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository',\n\n    /*\n     *  This class is responsible for logging the surveillance enabled requests\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository',\n\n    /*\n     *  The types which are allowed currently.\n     *  DO NOT MODIFY THESE\n     */\n    \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"]\n];\n```\n\n## CLI Usage\n\n#### Enable surveillance for an IP Address\n```bash\nphp artisan surveillance:enable ip 192.1.2.4\n```\n\n#### Disable surveillance for an IP Address\n```bash\nphp artisan surveillance:disable ip 192.1.2.4\n```\n\n#### Enable surveillance for a User ID\n```bash\nphp artisan surveillance:enable userid 1234\n```\n\n#### Disable surveillance for a User ID\n```bash\nphp artisan surveillance:disable userid 1234\n```\n\n#### Enable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Disable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Block an IP Address\n```bash\nphp artisan surveillance:block ip 192.1.2.4\n```\n\n#### UnBlock an IP Address\n```bash\nphp artisan surveillance:unblock ip 192.1.2.4\n```\n\n#### Block a User ID\n```bash\nphp artisan surveillance:block userid 1234\n```\n\n#### UnBlock a User ID\n```bash\nphp artisan surveillance:unblock userid 1234\n```\n\n#### Block a Browser Fingerprint\n```bash\nphp artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### UnBlock a Browser Fingerprint\n```bash\nphp artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Remove a Surveillance record from Database\n```bash\nphp artisan surveillance:remove ip 192.5.4.3\n```\n\n## Middleware Usage\n\n#### You can use the 'surveillance' middleware on any route or route group just like any other middleware.\n\n### _NOTE: The middleware looks for the browser fingerprint in the header name as set in the `fingerprint-header-key` inside `config/surveillance.php`_\n\n```php\nRoute::middleware([\"surveillance\"])->get('/', function () {\n    \n});\n```\n\n## Programmatic Usage\n\n#### Enable Surveillance\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();\n```\n\n#### Block Access\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"userid\")->value(2121)->blockAccess();\n```\n\n#### Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint)\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::logger()->writeLog();\n```\n\n## Allowed Types\n\n#### Currently only userid, ip and fingerprint types are allowed.\n\n## Customizing and Overriding the defaults\n\n### To override the default surveillance management functionality\n\n#### Step 1: Extend the `SurveillanceManagerRepository` Class and override all of its methods\n\n```php\n//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `manager-repository` key\n\n```php\n/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',\n```\n\n### To override the default logging funtionality\n\n#### Step 1: Extend the `SurveillanceLogRepository` Class and override all of its methods\n\n```php\n\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `log-repository` key\n\n```php\n/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',\n```\n\n## Contributing\nPull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.\n\n## Security\nIf you discover any security-related issues, please email me.neelkanth@gmail.com instead of using the issue tracker.\n\n## Credits\n\n- [Neelkanth Kaushik](https://github.com/neelkanthk)\n- [All Contributors](../../contributors)\n- [CCTV Icon](https://pixabay.com/vectors/image-sign-warning-icon-cctv-3042333)\n\n## License\n[MIT](https://choosealicense.com/licenses/mit/)"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Laravel Surveillance [![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fgithub.com%2Fneelkanthk%2Flaravel-surveillance)](https://twitter.com/intent/tweet?text=Laravel%20Surveillance:&url=https%3A%2F%2Fgithub.com%2Fneelkanthk%2Flaravel-surveillance)",
+        "level": 1,
+        "markdown": "Laravel Surveillance is a package to put malicious users, IP addresses and anonymous browser fingerprints under surveillance, write surveillance logs and block malicious ones from accessing the app.\n\n\n------------\n\n\n> **Please read the IMPORTANT INFORMATION below before using this package**\n\n>  **This package collects and processes various attributes that may be Personal Identifiable Information and this should therefore be disclosed and screened before adopting this package. This packages author does not take responsibility for any compliance issues users may face. Please consult legal expertise to use responsibly.**\n\n\n------------\n\n\n------------\n\n__This package provides__:\n\n_1. A middleware to be used on routes._\n\n_2. A command line interface to enable/disable surveillance and block/unblock access._\n\n_3. A fluent API to programmatically enable/disable surveillance, block/unblock access and log the requests at runtime._\n\n_4. By default the package used MySQL database as storage but the package can be extended to use virtually any storage technology._\n\n**NOTE: This package does not provide a client side library for browser fingerprinting. [FingerprintJS Open Source](https://github.com/fingerprintjs/fingerprintjs) is a good library to use for client side browser fingerprinting.**\n\n### Important Announcement !\n\nIntroducing [Laravel Surveillance UI](https://github.com/neelkanthk/laravel-surveillance-ui) : A package which provides Graphical UI for Laravel Surveillance and integrates within your existing application.\n\n### Minimum Requirements\n\n#### 1. Laravel 6.0\n#### 2. PHP 7.2\n\n## Installation\n\n#### 1. Install the package via composer:\n\n```bash\ncomposer require neelkanthk/laravel-surveillance\n```\n\n#### 2.1. Publish the migration files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\"\n```\n\n#### 2.2. Publish language files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\"\n```\n\n#### 3. Run the migrations\n```bash\nphp artisan migrate\n```\n\n#### 4. After migrations have been run two tables will be created in the database namely `surveillance_managers` and `surveillance_logs`\n\n#### 5. You can publish the config file with:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\"\n```\n\nThis is the contents of the file that will be published at `config/surveillance.php`:\n\n\n```php\nreturn [\n\n    /*\n     * The name of the header to be used for browser fingerprint\n     */\n    \"fingerprint-header-key\" => \"fingerprint\",\n\n    /*\n     *  This class is responsible enabling, disabling, blocking and unblocking.\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository',\n\n    /*\n     *  This class is responsible for logging the surveillance enabled requests\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository',\n\n    /*\n     *  The types which are allowed currently.\n     *  DO NOT MODIFY THESE\n     */\n    \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"]\n];\n```\n\n## CLI Usage\n\n#### Enable surveillance for an IP Address\n```bash\nphp artisan surveillance:enable ip 192.1.2.4\n```\n\n#### Disable surveillance for an IP Address\n```bash\nphp artisan surveillance:disable ip 192.1.2.4\n```\n\n#### Enable surveillance for a User ID\n```bash\nphp artisan surveillance:enable userid 1234\n```\n\n#### Disable surveillance for a User ID\n```bash\nphp artisan surveillance:disable userid 1234\n```\n\n#### Enable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Disable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Block an IP Address\n```bash\nphp artisan surveillance:block ip 192.1.2.4\n```\n\n#### UnBlock an IP Address\n```bash\nphp artisan surveillance:unblock ip 192.1.2.4\n```\n\n#### Block a User ID\n```bash\nphp artisan surveillance:block userid 1234\n```\n\n#### UnBlock a User ID\n```bash\nphp artisan surveillance:unblock userid 1234\n```\n\n#### Block a Browser Fingerprint\n```bash\nphp artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### UnBlock a Browser Fingerprint\n```bash\nphp artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Remove a Surveillance record from Database\n```bash\nphp artisan surveillance:remove ip 192.5.4.3\n```\n\n## Middleware Usage\n\n#### You can use the 'surveillance' middleware on any route or route group just like any other middleware.\n\n### _NOTE: The middleware looks for the browser fingerprint in the header name as set in the `fingerprint-header-key` inside `config/surveillance.php`_\n\n```php\nRoute::middleware([\"surveillance\"])->get('/', function () {\n    \n});\n```\n\n## Programmatic Usage\n\n#### Enable Surveillance\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();\n```\n\n#### Block Access\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"userid\")->value(2121)->blockAccess();\n```\n\n#### Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint)\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::logger()->writeLog();\n```\n\n## Allowed Types\n\n#### Currently only userid, ip and fingerprint types are allowed.\n\n## Customizing and Overriding the defaults\n\n### To override the default surveillance management functionality\n\n#### Step 1: Extend the `SurveillanceManagerRepository` Class and override all of its methods\n\n```php\n//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `manager-repository` key\n\n```php\n/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',\n```\n\n### To override the default logging funtionality\n\n#### Step 1: Extend the `SurveillanceLogRepository` Class and override all of its methods\n\n```php\n\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `log-repository` key\n\n```php\n/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',\n```\n\n## Contributing\nPull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.\n\n## Security\nIf you discover any security-related issues, please email me.neelkanth@gmail.com instead of using the issue tracker.\n\n## Credits\n\n- [Neelkanth Kaushik](https://github.com/neelkanthk)\n- [All Contributors](../../contributors)\n- [CCTV Icon](https://pixabay.com/vectors/image-sign-warning-icon-cctv-3042333)\n\n## License\n[MIT](https://choosealicense.com/licenses/mit/)",
+        "plainText": "Laravel Surveillance is a package to put malicious users, IP addresses and anonymous browser fingerprints under surveillance, write surveillance logs and block malicious ones from accessing the app. ------------ > **Please read the IMPORTANT INFORMATION below before using this package** > **This package collects and processes various attributes that may be Personal Identifiable Information and this should therefore be disclosed and screened before adopting this package. This packages author does not take responsibility for any compliance issues users may face. Please consult legal expertise to use responsibly.** ------------ ------------ __This package provides__: _1. A middleware to be used on routes._ _2. A command line interface to enable/disable surveillance and block/unblock access._ _3. A fluent API to programmatically enable/disable surveillance, block/unblock access and log the requests at runtime._ _4. By default the package used MySQL database as storage but the package can be extended to use virtually any storage technology._ **NOTE: This package does not provide a client side library for browser fingerprinting. FingerprintJS Open Source is a good library to use for client side browser fingerprinting.** ### Important Announcement ! Introducing Laravel Surveillance UI : A package which provides Graphical UI for Laravel Surveillance and integrates within your existing application. ### Minimum Requirements #### 1. Laravel 6.0 #### 2. PHP 7.2 ## Installation #### 1. Install the package via composer: bash composer require neelkanthk/laravel-surveillance #### 2.1. Publish the migration files: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\" #### 2.2. Publish language files: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\" #### 3. Run the migrations bash php artisan migrate #### 4. After migrations have been run two tables will be created in the database namely surveillance_managers and surveillance_logs #### 5. You can publish the config file with: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\" This is the contents of the file that will be published at config/surveillance.php: php return [ /* * The name of the header to be used for browser fingerprint */ \"fingerprint-header-key\" => \"fingerprint\", /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository', /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository', /* * The types which are allowed currently. * DO NOT MODIFY THESE */ \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"] ]; ## CLI Usage #### Enable surveillance for an IP Address bash php artisan surveillance:enable ip 192.1.2.4 #### Disable surveillance for an IP Address bash php artisan surveillance:disable ip 192.1.2.4 #### Enable surveillance for a User ID bash php artisan surveillance:enable userid 1234 #### Disable surveillance for a User ID bash php artisan surveillance:disable userid 1234 #### Enable surveillance for Browser Fingerprint bash php artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb #### Disable surveillance for Browser Fingerprint bash php artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb #### Block an IP Address bash php artisan surveillance:block ip 192.1.2.4 #### UnBlock an IP Address bash php artisan surveillance:unblock ip 192.1.2.4 #### Block a User ID bash php artisan surveillance:block userid 1234 #### UnBlock a User ID bash php artisan surveillance:unblock userid 1234 #### Block a Browser Fingerprint bash php artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb #### UnBlock a Browser Fingerprint bash php artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb #### Remove a Surveillance record from Database bash php artisan surveillance:remove ip 192.5.4.3 ## Middleware Usage #### You can use the 'surveillance' middleware on any route or route group just like any other middleware. ### _NOTE: The middleware looks for the browser fingerprint in the header name as set in the fingerprint-header-key inside config/surveillance.php_ php Route::middleware([\"surveillance\"])->get('/', function () { }); ## Programmatic Usage #### Enable Surveillance php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance(); #### Block Access php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"userid\")->value(2121)->blockAccess(); #### Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint) php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::logger()->writeLog(); ## Allowed Types #### Currently only userid, ip and fingerprint types are allowed. ## Customizing and Overriding the defaults ### To override the default surveillance management functionality #### Step 1: Extend the SurveillanceManagerRepository Class and override all of its methods php //Example repository to use MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository; use Illuminate\\Support\\Carbon; class SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository { public function enableSurveillance() { $surveillance = $this->getRecord(); if (is_null($surveillance)) { $surveillance[\"type\"] = $this->getType(); $surveillance[\"value\"] = $this->getValue(); } $surveillance[\"surveillance_enabled\"] = 1; $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString(); $collection = (new \\MongoDB\\Client)->surveillance->manager; $insertOneResult = $collection->insertOne($surveillance); return $insertOneResult; } } #### Step 2: Provide the custom class in the config/surveillance.php file's manager-repository key php /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository', ### To override the default logging funtionality #### Step 1: Extend the SurveillanceLogRepository Class and override all of its methods php //Example repository to write Logs in MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository; class SurveillanceLogMongoDbRepository extends SurveillanceLogRepository { public function writeLog($dataToLog = null) { if (!is_null($dataToLog)) { $this->setLogToWrite($dataToLog); } $log = $this->getLogToWrite(); if (!empty($log) && is_array($log)) { $collection = (new \\MongoDB\\Client)->surveillance->logs; $insertOneResult = $collection->insertOne($log); } } } #### Step 2: Provide the custom class in the config/surveillance.php file's log-repository key php /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'App\\SurveillanceLogMongoDbRepository', ## Contributing Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change. ## Security If you discover any security-related issues, please email me.neelkanth@gmail.com instead of using the issue tracker. ## Credits - Neelkanth Kaushik - All Contributors - CCTV Icon ## License MIT"
+      },
+      {
+        "title": "Important Announcement !",
+        "level": 3,
+        "markdown": "Introducing [Laravel Surveillance UI](https://github.com/neelkanthk/laravel-surveillance-ui) : A package which provides Graphical UI for Laravel Surveillance and integrates within your existing application.",
+        "plainText": "Introducing Laravel Surveillance UI : A package which provides Graphical UI for Laravel Surveillance and integrates within your existing application."
+      },
+      {
+        "title": "Minimum Requirements",
+        "level": 3,
+        "markdown": "#### 1. Laravel 6.0\n#### 2. PHP 7.2",
+        "plainText": "#### 1. Laravel 6.0 #### 2. PHP 7.2"
+      },
+      {
+        "title": "1. Laravel 6.0",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "2. PHP 7.2",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "#### 1. Install the package via composer:\n\n```bash\ncomposer require neelkanthk/laravel-surveillance\n```\n\n#### 2.1. Publish the migration files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\"\n```\n\n#### 2.2. Publish language files:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\"\n```\n\n#### 3. Run the migrations\n```bash\nphp artisan migrate\n```\n\n#### 4. After migrations have been run two tables will be created in the database namely `surveillance_managers` and `surveillance_logs`\n\n#### 5. You can publish the config file with:\n```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\"\n```\n\nThis is the contents of the file that will be published at `config/surveillance.php`:\n\n\n```php\nreturn [\n\n    /*\n     * The name of the header to be used for browser fingerprint\n     */\n    \"fingerprint-header-key\" => \"fingerprint\",\n\n    /*\n     *  This class is responsible enabling, disabling, blocking and unblocking.\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository',\n\n    /*\n     *  This class is responsible for logging the surveillance enabled requests\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository',\n\n    /*\n     *  The types which are allowed currently.\n     *  DO NOT MODIFY THESE\n     */\n    \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"]\n];\n```",
+        "plainText": "#### 1. Install the package via composer: bash composer require neelkanthk/laravel-surveillance #### 2.1. Publish the migration files: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\" #### 2.2. Publish language files: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\" #### 3. Run the migrations bash php artisan migrate #### 4. After migrations have been run two tables will be created in the database namely surveillance_managers and surveillance_logs #### 5. You can publish the config file with: bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\" This is the contents of the file that will be published at config/surveillance.php: php return [ /* * The name of the header to be used for browser fingerprint */ \"fingerprint-header-key\" => \"fingerprint\", /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository', /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository', /* * The types which are allowed currently. * DO NOT MODIFY THESE */ \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"] ];"
+      },
+      {
+        "title": "1. Install the package via composer:",
+        "level": 4,
+        "markdown": "```bash\ncomposer require neelkanthk/laravel-surveillance\n```",
+        "plainText": "bash composer require neelkanthk/laravel-surveillance"
+      },
+      {
+        "title": "2.1. Publish the migration files:",
+        "level": 4,
+        "markdown": "```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\"\n```",
+        "plainText": "bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\""
+      },
+      {
+        "title": "2.2. Publish language files:",
+        "level": 4,
+        "markdown": "```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\"\n```",
+        "plainText": "bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\""
+      },
+      {
+        "title": "3. Run the migrations",
+        "level": 4,
+        "markdown": "```bash\nphp artisan migrate\n```",
+        "plainText": "bash php artisan migrate"
+      },
+      {
+        "title": "4. After migrations have been run two tables will be created in the database namely `surveillance_managers` and `surveillance_logs`",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "5. You can publish the config file with:",
+        "level": 4,
+        "markdown": "```bash\nphp artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\"\n```\n\nThis is the contents of the file that will be published at `config/surveillance.php`:\n\n\n```php\nreturn [\n\n    /*\n     * The name of the header to be used for browser fingerprint\n     */\n    \"fingerprint-header-key\" => \"fingerprint\",\n\n    /*\n     *  This class is responsible enabling, disabling, blocking and unblocking.\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository',\n\n    /*\n     *  This class is responsible for logging the surveillance enabled requests\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository',\n\n    /*\n     *  The types which are allowed currently.\n     *  DO NOT MODIFY THESE\n     */\n    \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"]\n];\n```",
+        "plainText": "bash php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\" This is the contents of the file that will be published at config/surveillance.php: php return [ /* * The name of the header to be used for browser fingerprint */ \"fingerprint-header-key\" => \"fingerprint\", /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository', /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository', /* * The types which are allowed currently. * DO NOT MODIFY THESE */ \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"] ];"
+      },
+      {
+        "title": "CLI Usage",
+        "level": 2,
+        "markdown": "#### Enable surveillance for an IP Address\n```bash\nphp artisan surveillance:enable ip 192.1.2.4\n```\n\n#### Disable surveillance for an IP Address\n```bash\nphp artisan surveillance:disable ip 192.1.2.4\n```\n\n#### Enable surveillance for a User ID\n```bash\nphp artisan surveillance:enable userid 1234\n```\n\n#### Disable surveillance for a User ID\n```bash\nphp artisan surveillance:disable userid 1234\n```\n\n#### Enable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Disable surveillance for Browser Fingerprint\n```bash\nphp artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Block an IP Address\n```bash\nphp artisan surveillance:block ip 192.1.2.4\n```\n\n#### UnBlock an IP Address\n```bash\nphp artisan surveillance:unblock ip 192.1.2.4\n```\n\n#### Block a User ID\n```bash\nphp artisan surveillance:block userid 1234\n```\n\n#### UnBlock a User ID\n```bash\nphp artisan surveillance:unblock userid 1234\n```\n\n#### Block a Browser Fingerprint\n```bash\nphp artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### UnBlock a Browser Fingerprint\n```bash\nphp artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb\n```\n\n#### Remove a Surveillance record from Database\n```bash\nphp artisan surveillance:remove ip 192.5.4.3\n```",
+        "plainText": "#### Enable surveillance for an IP Address bash php artisan surveillance:enable ip 192.1.2.4 #### Disable surveillance for an IP Address bash php artisan surveillance:disable ip 192.1.2.4 #### Enable surveillance for a User ID bash php artisan surveillance:enable userid 1234 #### Disable surveillance for a User ID bash php artisan surveillance:disable userid 1234 #### Enable surveillance for Browser Fingerprint bash php artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb #### Disable surveillance for Browser Fingerprint bash php artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb #### Block an IP Address bash php artisan surveillance:block ip 192.1.2.4 #### UnBlock an IP Address bash php artisan surveillance:unblock ip 192.1.2.4 #### Block a User ID bash php artisan surveillance:block userid 1234 #### UnBlock a User ID bash php artisan surveillance:unblock userid 1234 #### Block a Browser Fingerprint bash php artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb #### UnBlock a Browser Fingerprint bash php artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb #### Remove a Surveillance record from Database bash php artisan surveillance:remove ip 192.5.4.3"
+      },
+      {
+        "title": "Enable surveillance for an IP Address",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:enable ip 192.1.2.4\n```",
+        "plainText": "bash php artisan surveillance:enable ip 192.1.2.4"
+      },
+      {
+        "title": "Disable surveillance for an IP Address",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:disable ip 192.1.2.4\n```",
+        "plainText": "bash php artisan surveillance:disable ip 192.1.2.4"
+      },
+      {
+        "title": "Enable surveillance for a User ID",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:enable userid 1234\n```",
+        "plainText": "bash php artisan surveillance:enable userid 1234"
+      },
+      {
+        "title": "Disable surveillance for a User ID",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:disable userid 1234\n```",
+        "plainText": "bash php artisan surveillance:disable userid 1234"
+      },
+      {
+        "title": "Enable surveillance for Browser Fingerprint",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb\n```",
+        "plainText": "bash php artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb"
+      },
+      {
+        "title": "Disable surveillance for Browser Fingerprint",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb\n```",
+        "plainText": "bash php artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb"
+      },
+      {
+        "title": "Block an IP Address",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:block ip 192.1.2.4\n```",
+        "plainText": "bash php artisan surveillance:block ip 192.1.2.4"
+      },
+      {
+        "title": "UnBlock an IP Address",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:unblock ip 192.1.2.4\n```",
+        "plainText": "bash php artisan surveillance:unblock ip 192.1.2.4"
+      },
+      {
+        "title": "Block a User ID",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:block userid 1234\n```",
+        "plainText": "bash php artisan surveillance:block userid 1234"
+      },
+      {
+        "title": "UnBlock a User ID",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:unblock userid 1234\n```",
+        "plainText": "bash php artisan surveillance:unblock userid 1234"
+      },
+      {
+        "title": "Block a Browser Fingerprint",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb\n```",
+        "plainText": "bash php artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb"
+      },
+      {
+        "title": "UnBlock a Browser Fingerprint",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb\n```",
+        "plainText": "bash php artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb"
+      },
+      {
+        "title": "Remove a Surveillance record from Database",
+        "level": 4,
+        "markdown": "```bash\nphp artisan surveillance:remove ip 192.5.4.3\n```",
+        "plainText": "bash php artisan surveillance:remove ip 192.5.4.3"
+      },
+      {
+        "title": "Middleware Usage",
+        "level": 2,
+        "markdown": "#### You can use the 'surveillance' middleware on any route or route group just like any other middleware.\n\n### _NOTE: The middleware looks for the browser fingerprint in the header name as set in the `fingerprint-header-key` inside `config/surveillance.php`_\n\n```php\nRoute::middleware([\"surveillance\"])->get('/', function () {\n    \n});\n```",
+        "plainText": "#### You can use the 'surveillance' middleware on any route or route group just like any other middleware. ### _NOTE: The middleware looks for the browser fingerprint in the header name as set in the fingerprint-header-key inside config/surveillance.php_ php Route::middleware([\"surveillance\"])->get('/', function () { });"
+      },
+      {
+        "title": "You can use the 'surveillance' middleware on any route or route group just like any other middleware.",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "_NOTE: The middleware looks for the browser fingerprint in the header name as set in the `fingerprint-header-key` inside `config/surveillance.php`_",
+        "level": 3,
+        "markdown": "```php\nRoute::middleware([\"surveillance\"])->get('/', function () {\n    \n});\n```",
+        "plainText": "php Route::middleware([\"surveillance\"])->get('/', function () { });"
+      },
+      {
+        "title": "Programmatic Usage",
+        "level": 2,
+        "markdown": "#### Enable Surveillance\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();\n```\n\n#### Block Access\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"userid\")->value(2121)->blockAccess();\n```\n\n#### Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint)\n\n```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::logger()->writeLog();\n```",
+        "plainText": "#### Enable Surveillance php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance(); #### Block Access php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"userid\")->value(2121)->blockAccess(); #### Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint) php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::logger()->writeLog();"
+      },
+      {
+        "title": "Enable Surveillance",
+        "level": 4,
+        "markdown": "```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();\n```",
+        "plainText": "php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();"
+      },
+      {
+        "title": "Block Access",
+        "level": 4,
+        "markdown": "```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"userid\")->value(2121)->blockAccess();\n```",
+        "plainText": "php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::manager()->type(\"userid\")->value(2121)->blockAccess();"
+      },
+      {
+        "title": "Logging a Request (Works when surveillance in enabled on User ID, IP Address or Browser Fingerprint)",
+        "level": 4,
+        "markdown": "```php\nuse Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::logger()->writeLog();\n```",
+        "plainText": "php use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance; Surveillance::logger()->writeLog();"
+      },
+      {
+        "title": "Allowed Types",
+        "level": 2,
+        "markdown": "#### Currently only userid, ip and fingerprint types are allowed.",
+        "plainText": "#### Currently only userid, ip and fingerprint types are allowed."
+      },
+      {
+        "title": "Currently only userid, ip and fingerprint types are allowed.",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Customizing and Overriding the defaults",
+        "level": 2,
+        "markdown": "### To override the default surveillance management functionality\n\n#### Step 1: Extend the `SurveillanceManagerRepository` Class and override all of its methods\n\n```php\n//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `manager-repository` key\n\n```php\n/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',\n```\n\n### To override the default logging funtionality\n\n#### Step 1: Extend the `SurveillanceLogRepository` Class and override all of its methods\n\n```php\n\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `log-repository` key\n\n```php\n/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',\n```",
+        "plainText": "### To override the default surveillance management functionality #### Step 1: Extend the SurveillanceManagerRepository Class and override all of its methods php //Example repository to use MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository; use Illuminate\\Support\\Carbon; class SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository { public function enableSurveillance() { $surveillance = $this->getRecord(); if (is_null($surveillance)) { $surveillance[\"type\"] = $this->getType(); $surveillance[\"value\"] = $this->getValue(); } $surveillance[\"surveillance_enabled\"] = 1; $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString(); $collection = (new \\MongoDB\\Client)->surveillance->manager; $insertOneResult = $collection->insertOne($surveillance); return $insertOneResult; } } #### Step 2: Provide the custom class in the config/surveillance.php file's manager-repository key php /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository', ### To override the default logging funtionality #### Step 1: Extend the SurveillanceLogRepository Class and override all of its methods php //Example repository to write Logs in MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository; class SurveillanceLogMongoDbRepository extends SurveillanceLogRepository { public function writeLog($dataToLog = null) { if (!is_null($dataToLog)) { $this->setLogToWrite($dataToLog); } $log = $this->getLogToWrite(); if (!empty($log) && is_array($log)) { $collection = (new \\MongoDB\\Client)->surveillance->logs; $insertOneResult = $collection->insertOne($log); } } } #### Step 2: Provide the custom class in the config/surveillance.php file's log-repository key php /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',"
+      },
+      {
+        "title": "To override the default surveillance management functionality",
+        "level": 3,
+        "markdown": "#### Step 1: Extend the `SurveillanceManagerRepository` Class and override all of its methods\n\n```php\n//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `manager-repository` key\n\n```php\n/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',\n```",
+        "plainText": "#### Step 1: Extend the SurveillanceManagerRepository Class and override all of its methods php //Example repository to use MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository; use Illuminate\\Support\\Carbon; class SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository { public function enableSurveillance() { $surveillance = $this->getRecord(); if (is_null($surveillance)) { $surveillance[\"type\"] = $this->getType(); $surveillance[\"value\"] = $this->getValue(); } $surveillance[\"surveillance_enabled\"] = 1; $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString(); $collection = (new \\MongoDB\\Client)->surveillance->manager; $insertOneResult = $collection->insertOne($surveillance); return $insertOneResult; } } #### Step 2: Provide the custom class in the config/surveillance.php file's manager-repository key php /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',"
+      },
+      {
+        "title": "Step 1: Extend the `SurveillanceManagerRepository` Class and override all of its methods",
+        "level": 4,
+        "markdown": "```php\n//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}\n```",
+        "plainText": "php //Example repository to use MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository; use Illuminate\\Support\\Carbon; class SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository { public function enableSurveillance() { $surveillance = $this->getRecord(); if (is_null($surveillance)) { $surveillance[\"type\"] = $this->getType(); $surveillance[\"value\"] = $this->getValue(); } $surveillance[\"surveillance_enabled\"] = 1; $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString(); $collection = (new \\MongoDB\\Client)->surveillance->manager; $insertOneResult = $collection->insertOne($surveillance); return $insertOneResult; } }"
+      },
+      {
+        "title": "Step 2: Provide the custom class in the `config/surveillance.php` file's `manager-repository` key",
+        "level": 4,
+        "markdown": "```php\n/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',\n```",
+        "plainText": "php /* * This class is responsible enabling, disabling, blocking and unblocking. * To override the default functionality extend the below class and provide its name here. */ \"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',"
+      },
+      {
+        "title": "To override the default logging funtionality",
+        "level": 3,
+        "markdown": "#### Step 1: Extend the `SurveillanceLogRepository` Class and override all of its methods\n\n```php\n\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}\n```\n\n#### Step 2: Provide the custom class in the `config/surveillance.php` file's `log-repository` key\n\n```php\n/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',\n```",
+        "plainText": "#### Step 1: Extend the SurveillanceLogRepository Class and override all of its methods php //Example repository to write Logs in MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository; class SurveillanceLogMongoDbRepository extends SurveillanceLogRepository { public function writeLog($dataToLog = null) { if (!is_null($dataToLog)) { $this->setLogToWrite($dataToLog); } $log = $this->getLogToWrite(); if (!empty($log) && is_array($log)) { $collection = (new \\MongoDB\\Client)->surveillance->logs; $insertOneResult = $collection->insertOne($log); } } } #### Step 2: Provide the custom class in the config/surveillance.php file's log-repository key php /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',"
+      },
+      {
+        "title": "Step 1: Extend the `SurveillanceLogRepository` Class and override all of its methods",
+        "level": 4,
+        "markdown": "```php\n\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}\n```",
+        "plainText": "php //Example repository to write Logs in MongoDB instead of MySQL namespace App; use Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository; class SurveillanceLogMongoDbRepository extends SurveillanceLogRepository { public function writeLog($dataToLog = null) { if (!is_null($dataToLog)) { $this->setLogToWrite($dataToLog); } $log = $this->getLogToWrite(); if (!empty($log) && is_array($log)) { $collection = (new \\MongoDB\\Client)->surveillance->logs; $insertOneResult = $collection->insertOne($log); } } }"
+      },
+      {
+        "title": "Step 2: Provide the custom class in the `config/surveillance.php` file's `log-repository` key",
+        "level": 4,
+        "markdown": "```php\n/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',\n```",
+        "plainText": "php /* * This class is responsible for logging the surveillance enabled requests * To override the default functionality extend the below class and provide its name here. */ \"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.",
+        "plainText": "Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change."
+      },
+      {
+        "title": "Security",
+        "level": 2,
+        "markdown": "If you discover any security-related issues, please email me.neelkanth@gmail.com instead of using the issue tracker.",
+        "plainText": "If you discover any security-related issues, please email me.neelkanth@gmail.com instead of using the issue tracker."
+      },
+      {
+        "title": "Credits",
+        "level": 2,
+        "markdown": "- [Neelkanth Kaushik](https://github.com/neelkanthk)\n- [All Contributors](../../contributors)\n- [CCTV Icon](https://pixabay.com/vectors/image-sign-warning-icon-cctv-3042333)",
+        "plainText": "- Neelkanth Kaushik - All Contributors - CCTV Icon"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT](https://choosealicense.com/licenses/mit/)",
+        "plainText": "MIT"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "composer require neelkanthk/laravel-surveillance",
+        "lineStart": 54,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"migrations\"",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"lang\"",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "php artisan migrate",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "php artisan vendor:publish --provider=\"Neelkanth\\Laravel\\Surveillance\\Providers\\SurveillanceServiceProvider\" --tag=\"config\"",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "php",
+        "code": "return [\n\n    /*\n     * The name of the header to be used for browser fingerprint\n     */\n    \"fingerprint-header-key\" => \"fingerprint\",\n\n    /*\n     *  This class is responsible enabling, disabling, blocking and unblocking.\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"manager-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository',\n\n    /*\n     *  This class is responsible for logging the surveillance enabled requests\n     *  To override the default functionality extend the below class and provide its name here.\n     */\n    \"log-repository\" => 'Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository',\n\n    /*\n     *  The types which are allowed currently.\n     *  DO NOT MODIFY THESE\n     */\n    \"allowed-types\" => [\"userid\", \"ip\", \"fingerprint\"]\n];",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "php artisan surveillance:enable ip 192.1.2.4",
+        "lineStart": 114,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "php artisan surveillance:disable ip 192.1.2.4",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "php artisan surveillance:enable userid 1234",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "php artisan surveillance:disable userid 1234",
+        "lineStart": 129,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "php artisan surveillance:enable fingerprint hjP0tLyIUy7SXaSY6gyb",
+        "lineStart": 134,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "php artisan surveillance:disable fingerprint hjP0tLyIUy7SXaSY6gyb",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "php artisan surveillance:block ip 192.1.2.4",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "php artisan surveillance:unblock ip 192.1.2.4",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "php artisan surveillance:block userid 1234",
+        "lineStart": 154,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "php artisan surveillance:unblock userid 1234",
+        "lineStart": 159,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "php artisan surveillance:block fingerprint hjP0tLyIUy7SXaSY6gyb",
+        "lineStart": 164,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "php artisan surveillance:unblock fingerprint hjP0tLyIUy7SXaSY6gyb",
+        "lineStart": 169,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "bash",
+        "code": "php artisan surveillance:remove ip 192.5.4.3",
+        "lineStart": 174,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "php",
+        "code": "Route::middleware([\"surveillance\"])->get('/', function () {\n    \n});",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "php",
+        "code": "use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"ip\")->value(\"192.5.4.1\")->enableSurveillance();",
+        "lineStart": 194,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "php",
+        "code": "use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::manager()->type(\"userid\")->value(2121)->blockAccess();",
+        "lineStart": 201,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "php",
+        "code": "use Neelkanth\\Laravel\\Surveillance\\Services\\Surveillance;\nSurveillance::logger()->writeLog();",
+        "lineStart": 208,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "php",
+        "code": "//Example repository to use MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceManagerRepository;\nuse Illuminate\\Support\\Carbon;\n\nclass SurveillanceManagerMongoDbRepository extends SurveillanceManagerRepository\n{\n    public function enableSurveillance()\n    {\n        $surveillance = $this->getRecord();\n        if (is_null($surveillance)) {\n            $surveillance[\"type\"] = $this->getType();\n            $surveillance[\"value\"] = $this->getValue();\n        }\n        $surveillance[\"surveillance_enabled\"] = 1;\n        $surveillance[\"surveillance_enabled_at\"] = Carbon::now()->toDateTimeString();\n        $collection = (new \\MongoDB\\Client)->surveillance->manager;\n        $insertOneResult = $collection->insertOne($surveillance);\n        return $insertOneResult;\n    }\n}",
+        "lineStart": 223,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "php",
+        "code": "/*\n *  This class is responsible enabling, disabling, blocking and unblocking.\n *  To override the default functionality extend the below class and provide its name here.\n */\n\"manager-repository\" => 'App\\SurveillanceManagerMongoDbRepository',",
+        "lineStart": 250,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "php",
+        "code": "\n//Example repository to write Logs in MongoDB instead of MySQL\nnamespace App;\n\nuse Neelkanth\\Laravel\\Surveillance\\Implementations\\SurveillanceLogRepository;\n\nclass SurveillanceLogMongoDbRepository extends SurveillanceLogRepository\n{\n    public function writeLog($dataToLog = null)\n    {\n        if (!is_null($dataToLog)) {\n            $this->setLogToWrite($dataToLog);\n        }\n        $log = $this->getLogToWrite();\n        if (!empty($log) && is_array($log)) {\n            $collection = (new \\MongoDB\\Client)->surveillance->logs;\n            $insertOneResult = $collection->insertOne($log);\n        }\n    }\n}",
+        "lineStart": 262,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "php",
+        "code": "/*\n *  This class is responsible for logging the surveillance enabled requests\n *  To override the default functionality extend the below class and provide its name here.\n*/\n\"log-repository\" => 'App\\SurveillanceLogMongoDbRepository',",
+        "lineStart": 287,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

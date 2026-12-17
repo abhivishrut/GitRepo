@@ -1,0 +1,196 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-davyxu-cellnet",
+    "slug": "davyxu-cellnet",
+    "fullName": "davyxu/cellnet",
+    "repositoryUrl": "https://github.com/davyxu/cellnet",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/davyxu/cellnet/master/README.md",
+      "bytes": 9212,
+      "truncated": false,
+      "content": "![cellnetlogo](doc/logo.png)\n\n [![Build Status][3]][4]  [![MIT licensed][11]][12] [![GoDoc][1]][2]\n\n[1]: https://godoc.org/github.com/davyxu/cellnet?status.svg\n[2]: https://godoc.org/github.com/davyxu/cellnet\n[3]: https://travis-ci.org/davyxu/cellnet.svg?branch=master\n[4]: https://travis-ci.org/davyxu/cellnet\n[11]: https://img.shields.io/badge/license-MIT-blue.svg\n[12]: LICENSE\n\ncellnet是一个组件化、高扩展性、高性能的开源服务器网络库\n\n# 使用领域\n\ncellnet经过多个版本的迭代，无论是作为初学者学习的范例，还是作为私用、商用项目的基础构建乃至核心技术层已经在业内广受了解及使用。\n\n主要使用领域：\n\n- 游戏服务器\n\n  方便定制私有协议，快速构建逻辑服务器、网关服务器、服务器间互联互通、对接第三方SDK、转换编码协议等\n\n- ARM设备\n\n  设备间网络通讯\n\n- 证券软件\n\n  内部RPC\n\n# 特性 (Features)\n\n## 传输协议支持\n- TCP\n\n    TCP连接器的重连，侦听器的优雅重启。\n\n- UDP\n\n    纯UDP裸包收发\n\n- HTTP(测试中)\n\n    侦听器的优雅重启, 支持json及form的收发及封装。编写游戏服务器时，不再需要使用第三方HTTP服务器对接SDK。\n\n    注: 如需要对接大规模网页, 请使用第三方专业网络库,如(https://github.com/gin-gonic/gin), cellnet的http支持主要目的在用统一的地址及peer管理\n\n- WebSocket\n\n    采用(github.com/gorilla/websocket)实现\n\n## 编码(Codec)\n\n* cellnet内建支持以下数据编码:\n    - Google Protobuf (https://github.com/google/protobuf)\n\n    - json\n        适合与第三方服务器通信\n\n    - 二进制协议(https://github.com/davyxu/goobjfmt)\n\n       内存流直接序列化, 适用于服务器内网传输\n\n    - ProtoPlus(https://github.com/davyxu/protoplus)\n\n       增加并优化过的Protobuf的编码格式\n\n    可以通过codec包自行添加新的编码格式\n\n* 支持混合编码收发\n\n    无需改动代码，只需调整消息注册方式，即可达成运行期同时收发不同编码的封包\n\n    - 与其他语言编写的服务器使用protobuf\n\n    - 与web服务器使用json通信\n    \n    - 与Unity3D(C#)使用ProtoPlus(github.com/davyxu/protoplus)协议通信\n\n    优点：\n\n    - 享受不同通信协议格式的优点，避免缺点。如Protobuf适合服务器间的传输，封包小，适应面广。\n\n    - 私有的二进制协议方便加密和客户端处理，低GC和实现复杂度。\n\n## 队列实现各种单线程/多线程，异步/同步业务处理模型\n\n  使用队列消息处理结构，方便实现以下效果：\n\n* 单线程异步逻辑，适用于MMORPG复杂交互，免加锁处理共享数据。\n\n* 多线程同步逻辑，适用于机器人逻辑，每个机器人使用独立的goroutine收发处理，机器人间互不干扰。\n\n* 多线程并发逻辑，适用于网关，消息转发，HTTP服务器，每条消息处理都会在完全并发下。\n\n## 远程过程调用（RPC）\n\n* 支持同步RPC，适用于后台服务器向其他服务器请求数据后再顺处理事务。\n\n* 支持异步RPC，适用于单线程服务器逻辑。\n\n## 消息日志\n* 可以方便的通过日志查看收发消息的每一个字段消息\n\n![cellnetlogo](doc/chatlogger.png)\n\n# 获取+编译\n\n编译和使用cellnet，请下载Go1.10以上版本\n\n```\n  go get -u -v github.com/davyxu/cellnet\n\n  go get -u -v github.com/davyxu/golog\n\n  go get -u -v github.com/davyxu/goobjfmt\n\n  go get -u -v github.com/davyxu/protoplus\n```\n\n# 第三方库\n\ncellnet 使用Protobuf时，需要使用附带的pb插件生成一个绑定代码，下面的链接可以处理这个问题\n[Google Protobuf 编码安装](https://github.com/davyxu/cellnet/blob/master/doc/pbcodec.md)\n\n[WebSocket实现](https://github.com/gorilla/websocket)\n\n# 架构\n\ncellnet架构层次由如下图所示：\n\n![architecture](doc/architecture.png)\n\ncellnet对Processor和Peer进行高度抽象，用户可以从这两个层面横向扩展以满足不同的网络封装需求\n\n红色框内的部分为cellnet实现部分\n\n# 消息处理流程\n\ncellnet的消息收发处理流程如下图所示：\n\n![procflow](doc/procflow.png)\n\n本图对应的接口为cellnet/processor.go\n\n\n# 样例\n```golang\n\nconst peerAddress = \"127.0.0.1:17701\"\n\n// 服务器逻辑\nfunc server() {\n\n    // 创建服务器的事件队列，所有的消息，事件都会被投入这个队列处理\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建一个服务器的接受器(Acceptor)，接受客户端的连接\n\tpeerIns := peer.NewGenericPeer(\"tcp.Acceptor\", \"server\", peerAddress, queue)\n\n    // 将接受器Peer与tcp.ltv的处理器绑定，并设置事件处理回调\n    // tcp.ltv处理器负责处理消息收发，使用私有的封包格式以及日志，RPC等处理\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n        // 处理Peer收到的各种事件\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionAccepted: // 接受一个连接\n\t\t\tfmt.Println(\"server accepted\")\n\t\tcase *TestEchoACK: // 收到连接发送的消息\n\n\t\t\tfmt.Printf(\"server recv %+v\\n\", msg)\n\n            // 发送回应消息\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   msg.Msg,\n\t\t\t\tValue: msg.Value,\n\t\t\t})\n\n\t\tcase *cellnet.SessionClosed: // 会话连接断开\n\t\t\tfmt.Println(\"session closed: \", ev.Session().ID())\n\t\t}\n\n\t})\n\n    // 启动Peer，服务器开始侦听\n\tpeerIns.Start()\n\n    // 开启事件队列，开始处理事件，此函数不阻塞\n\tqueue.StartLoop()\n}\n\n// 模拟客户端逻辑\nfunc client() {\n\n    // 例子专用的完成标记\n\tdone := make(chan struct{})\n\n    // 创建客户端的事件处理队列\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建客户端的连接器\n\tpeerIns := peer.NewGenericPeer(\"tcp.Connector\", \"client\", peerAddress, queue)\n\n    // 将客户端连接器Peer与tcp.ltv处理器绑定，并设置接收事件回调\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionConnected: // 已经连接上\n\t\t\tfmt.Println(\"client connected\")\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   \"hello\",\n\t\t\t\tValue: 1234,\n\t\t\t})\n\t\tcase *TestEchoACK: //收到服务器发送的消息\n\n\t\t\tfmt.Printf(\"client recv %+v\\n\", msg)\n\n\t\t\t// 完成操作\n\t\t\tdone <- struct{}{}\n\n\t\tcase *cellnet.SessionClosed:\n\t\t\tfmt.Println(\"client closed\")\n\t\t}\n\t})\n\n    // 开启客户端Peer\n\tpeerIns.Start()\n\n    // 开启客户端队列处理\n\tqueue.StartLoop()\n\n\t// 等待客户端收到消息\n\t<-done\n}\n\n```\n\n# 目录功能\n\n[目录及功能一览](https://github.com/davyxu/cellnet/blob/master/doc/dirstruct.md)\n\n# 运行聊天例子\n\n## 运行 服务器\n\n```bash\ncd examples/chat/server\n\ngo run main.go\n```\n\n## 运行 客户端\n\n```bash\ncd examples/chat/client\n\ngo run main.go\n```\n\n随后, 在命令行中输入hello后打回车, 就可以看到服务器返回\n\n```\n\nsid1 say: hello\n\n```\n\n# 基本概念及使用说明\n\n理解下面链接中的概念，可以迅速使用cellnet做基本的网络通讯及消息处理\n\n* [队列](https://github.com/davyxu/cellnet/blob/master/doc/queue.md)\n\n* [端(Peer)](https://github.com/davyxu/cellnet/blob/master/doc/peer.md)\n\n* [收发处理消息](https://github.com/davyxu/cellnet/blob/master/doc/procmsg.md)\n\n\n# 扩展及定制\n\n若cellnet内建的Peer, Codec及Processor流程不能满足你的需求，可以阅读下面链接内容，添加并扩展cellnet功能\n\n* [定制封包编码(Codec)](https://github.com/davyxu/cellnet/blob/master/doc/customcodec.md)\n\n    封包编码可以是JSON，Protobuf等\n\n* [定制端(Peer)](https://github.com/davyxu/cellnet/blob/master/doc/custompeer.md)\n\n    新增Redis连接器，与cellnet自带的TCP/UDP的Peer都不同。\n\n* [定制处理器(Processor)](https://github.com/davyxu/cellnet/blob/master/doc/customproc.md)\n\n    需要在收发包时有统一的处理行为\n\n# FAQ\n\n[常见问题及回答](https://github.com/davyxu/cellnet/blob/master/doc/faq.md)\n\n这里应该有你想知道的答案\n\n\n# 贡献者\n\n按贡献时间排序，越靠前表示越新的贡献\n\nsuperikw(https://github.com/superikw), 在v3中测试出一个websocket接口并发发送问题，wss支持，修复会话管理。\n\nbruce.hu(https://github.com/hxdhero), 在v3中测试出一个竞态冲突的bug\n\nM4tou(https://github.com/mutousay), 在v3中协助解决RPC异步超时回调处理\n\nchuan.li(https://github.com/blade-226), 在v3中提供一个没有在io线程编码的bug\n\nChris Lonng(https://github.com/lonnng), 在v3中提供一个最大封包约束造成服务器间连接断开的bug\n\nIronsDu(https://github.com/IronsDu), 在v2中大幅度性能优化\n\nviwii(viwii@sina.cn), 在v2中，提供一个可能造成死锁的bug\n\n# 版本历史\n2018.5  v4版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v4/CHANGES.md)\n\n2017.8  v3版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v3/CHANGES.md)\n\n2017.1  v2版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v2/CHANGES.md)\n\n2015.8\tv1版本\n\n\n# 备注\n\n感觉不错请star, 谢谢!\n\n知乎: http://www.zhihu.com/people/sunicdavy\n\n提交bug及特性: https://github.com/davyxu/cellnet/issues\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "使用领域",
+        "level": 1,
+        "markdown": "cellnet经过多个版本的迭代，无论是作为初学者学习的范例，还是作为私用、商用项目的基础构建乃至核心技术层已经在业内广受了解及使用。\n\n主要使用领域：\n\n- 游戏服务器\n\n  方便定制私有协议，快速构建逻辑服务器、网关服务器、服务器间互联互通、对接第三方SDK、转换编码协议等\n\n- ARM设备\n\n  设备间网络通讯\n\n- 证券软件\n\n  内部RPC",
+        "plainText": "cellnet经过多个版本的迭代，无论是作为初学者学习的范例，还是作为私用、商用项目的基础构建乃至核心技术层已经在业内广受了解及使用。 主要使用领域： - 游戏服务器 方便定制私有协议，快速构建逻辑服务器、网关服务器、服务器间互联互通、对接第三方SDK、转换编码协议等 - ARM设备 设备间网络通讯 - 证券软件 内部RPC"
+      },
+      {
+        "title": "特性 (Features)",
+        "level": 1,
+        "markdown": "## 传输协议支持\n- TCP\n\n    TCP连接器的重连，侦听器的优雅重启。\n\n- UDP\n\n    纯UDP裸包收发\n\n- HTTP(测试中)\n\n    侦听器的优雅重启, 支持json及form的收发及封装。编写游戏服务器时，不再需要使用第三方HTTP服务器对接SDK。\n\n    注: 如需要对接大规模网页, 请使用第三方专业网络库,如(https://github.com/gin-gonic/gin), cellnet的http支持主要目的在用统一的地址及peer管理\n\n- WebSocket\n\n    采用(github.com/gorilla/websocket)实现\n\n## 编码(Codec)\n\n* cellnet内建支持以下数据编码:\n    - Google Protobuf (https://github.com/google/protobuf)\n\n    - json\n        适合与第三方服务器通信\n\n    - 二进制协议(https://github.com/davyxu/goobjfmt)\n\n       内存流直接序列化, 适用于服务器内网传输\n\n    - ProtoPlus(https://github.com/davyxu/protoplus)\n\n       增加并优化过的Protobuf的编码格式\n\n    可以通过codec包自行添加新的编码格式\n\n* 支持混合编码收发\n\n    无需改动代码，只需调整消息注册方式，即可达成运行期同时收发不同编码的封包\n\n    - 与其他语言编写的服务器使用protobuf\n\n    - 与web服务器使用json通信\n    \n    - 与Unity3D(C#)使用ProtoPlus(github.com/davyxu/protoplus)协议通信\n\n    优点：\n\n    - 享受不同通信协议格式的优点，避免缺点。如Protobuf适合服务器间的传输，封包小，适应面广。\n\n    - 私有的二进制协议方便加密和客户端处理，低GC和实现复杂度。\n\n## 队列实现各种单线程/多线程，异步/同步业务处理模型\n\n  使用队列消息处理结构，方便实现以下效果：\n\n* 单线程异步逻辑，适用于MMORPG复杂交互，免加锁处理共享数据。\n\n* 多线程同步逻辑，适用于机器人逻辑，每个机器人使用独立的goroutine收发处理，机器人间互不干扰。\n\n* 多线程并发逻辑，适用于网关，消息转发，HTTP服务器，每条消息处理都会在完全并发下。\n\n## 远程过程调用（RPC）\n\n* 支持同步RPC，适用于后台服务器向其他服务器请求数据后再顺处理事务。\n\n* 支持异步RPC，适用于单线程服务器逻辑。\n\n## 消息日志\n* 可以方便的通过日志查看收发消息的每一个字段消息\n\n![cellnetlogo](doc/chatlogger.png)",
+        "plainText": "## 传输协议支持 - TCP TCP连接器的重连，侦听器的优雅重启。 - UDP 纯UDP裸包收发 - HTTP(测试中) 侦听器的优雅重启, 支持json及form的收发及封装。编写游戏服务器时，不再需要使用第三方HTTP服务器对接SDK。 注: 如需要对接大规模网页, 请使用第三方专业网络库,如(https://github.com/gin-gonic/gin), cellnet的http支持主要目的在用统一的地址及peer管理 - WebSocket 采用(github.com/gorilla/websocket)实现 ## 编码(Codec) * cellnet内建支持以下数据编码: - Google Protobuf (https://github.com/google/protobuf) - json 适合与第三方服务器通信 - 二进制协议(https://github.com/davyxu/goobjfmt) 内存流直接序列化, 适用于服务器内网传输 - ProtoPlus(https://github.com/davyxu/protoplus) 增加并优化过的Protobuf的编码格式 可以通过codec包自行添加新的编码格式 * 支持混合编码收发 无需改动代码，只需调整消息注册方式，即可达成运行期同时收发不同编码的封包 - 与其他语言编写的服务器使用protobuf - 与web服务器使用json通信 - 与Unity3D(C#)使用ProtoPlus(github.com/davyxu/protoplus)协议通信 优点： - 享受不同通信协议格式的优点，避免缺点。如Protobuf适合服务器间的传输，封包小，适应面广。 - 私有的二进制协议方便加密和客户端处理，低GC和实现复杂度。 ## 队列实现各种单线程/多线程，异步/同步业务处理模型 使用队列消息处理结构，方便实现以下效果： * 单线程异步逻辑，适用于MMORPG复杂交互，免加锁处理共享数据。 * 多线程同步逻辑，适用于机器人逻辑，每个机器人使用独立的goroutine收发处理，机器人间互不干扰。 * 多线程并发逻辑，适用于网关，消息转发，HTTP服务器，每条消息处理都会在完全并发下。 ## 远程过程调用（RPC） * 支持同步RPC，适用于后台服务器向其他服务器请求数据后再顺处理事务。 * 支持异步RPC，适用于单线程服务器逻辑。 ## 消息日志 * 可以方便的通过日志查看收发消息的每一个字段消息"
+      },
+      {
+        "title": "传输协议支持",
+        "level": 2,
+        "markdown": "- TCP\n\n    TCP连接器的重连，侦听器的优雅重启。\n\n- UDP\n\n    纯UDP裸包收发\n\n- HTTP(测试中)\n\n    侦听器的优雅重启, 支持json及form的收发及封装。编写游戏服务器时，不再需要使用第三方HTTP服务器对接SDK。\n\n    注: 如需要对接大规模网页, 请使用第三方专业网络库,如(https://github.com/gin-gonic/gin), cellnet的http支持主要目的在用统一的地址及peer管理\n\n- WebSocket\n\n    采用(github.com/gorilla/websocket)实现",
+        "plainText": "- TCP TCP连接器的重连，侦听器的优雅重启。 - UDP 纯UDP裸包收发 - HTTP(测试中) 侦听器的优雅重启, 支持json及form的收发及封装。编写游戏服务器时，不再需要使用第三方HTTP服务器对接SDK。 注: 如需要对接大规模网页, 请使用第三方专业网络库,如(https://github.com/gin-gonic/gin), cellnet的http支持主要目的在用统一的地址及peer管理 - WebSocket 采用(github.com/gorilla/websocket)实现"
+      },
+      {
+        "title": "编码(Codec)",
+        "level": 2,
+        "markdown": "* cellnet内建支持以下数据编码:\n    - Google Protobuf (https://github.com/google/protobuf)\n\n    - json\n        适合与第三方服务器通信\n\n    - 二进制协议(https://github.com/davyxu/goobjfmt)\n\n       内存流直接序列化, 适用于服务器内网传输\n\n    - ProtoPlus(https://github.com/davyxu/protoplus)\n\n       增加并优化过的Protobuf的编码格式\n\n    可以通过codec包自行添加新的编码格式\n\n* 支持混合编码收发\n\n    无需改动代码，只需调整消息注册方式，即可达成运行期同时收发不同编码的封包\n\n    - 与其他语言编写的服务器使用protobuf\n\n    - 与web服务器使用json通信\n    \n    - 与Unity3D(C#)使用ProtoPlus(github.com/davyxu/protoplus)协议通信\n\n    优点：\n\n    - 享受不同通信协议格式的优点，避免缺点。如Protobuf适合服务器间的传输，封包小，适应面广。\n\n    - 私有的二进制协议方便加密和客户端处理，低GC和实现复杂度。",
+        "plainText": "* cellnet内建支持以下数据编码: - Google Protobuf (https://github.com/google/protobuf) - json 适合与第三方服务器通信 - 二进制协议(https://github.com/davyxu/goobjfmt) 内存流直接序列化, 适用于服务器内网传输 - ProtoPlus(https://github.com/davyxu/protoplus) 增加并优化过的Protobuf的编码格式 可以通过codec包自行添加新的编码格式 * 支持混合编码收发 无需改动代码，只需调整消息注册方式，即可达成运行期同时收发不同编码的封包 - 与其他语言编写的服务器使用protobuf - 与web服务器使用json通信 - 与Unity3D(C#)使用ProtoPlus(github.com/davyxu/protoplus)协议通信 优点： - 享受不同通信协议格式的优点，避免缺点。如Protobuf适合服务器间的传输，封包小，适应面广。 - 私有的二进制协议方便加密和客户端处理，低GC和实现复杂度。"
+      },
+      {
+        "title": "队列实现各种单线程/多线程，异步/同步业务处理模型",
+        "level": 2,
+        "markdown": "使用队列消息处理结构，方便实现以下效果：\n\n* 单线程异步逻辑，适用于MMORPG复杂交互，免加锁处理共享数据。\n\n* 多线程同步逻辑，适用于机器人逻辑，每个机器人使用独立的goroutine收发处理，机器人间互不干扰。\n\n* 多线程并发逻辑，适用于网关，消息转发，HTTP服务器，每条消息处理都会在完全并发下。",
+        "plainText": "使用队列消息处理结构，方便实现以下效果： * 单线程异步逻辑，适用于MMORPG复杂交互，免加锁处理共享数据。 * 多线程同步逻辑，适用于机器人逻辑，每个机器人使用独立的goroutine收发处理，机器人间互不干扰。 * 多线程并发逻辑，适用于网关，消息转发，HTTP服务器，每条消息处理都会在完全并发下。"
+      },
+      {
+        "title": "远程过程调用（RPC）",
+        "level": 2,
+        "markdown": "* 支持同步RPC，适用于后台服务器向其他服务器请求数据后再顺处理事务。\n\n* 支持异步RPC，适用于单线程服务器逻辑。",
+        "plainText": "* 支持同步RPC，适用于后台服务器向其他服务器请求数据后再顺处理事务。 * 支持异步RPC，适用于单线程服务器逻辑。"
+      },
+      {
+        "title": "消息日志",
+        "level": 2,
+        "markdown": "* 可以方便的通过日志查看收发消息的每一个字段消息\n\n![cellnetlogo](doc/chatlogger.png)",
+        "plainText": "* 可以方便的通过日志查看收发消息的每一个字段消息"
+      },
+      {
+        "title": "获取+编译",
+        "level": 1,
+        "markdown": "编译和使用cellnet，请下载Go1.10以上版本\n\n```\n  go get -u -v github.com/davyxu/cellnet\n\n  go get -u -v github.com/davyxu/golog\n\n  go get -u -v github.com/davyxu/goobjfmt\n\n  go get -u -v github.com/davyxu/protoplus\n```",
+        "plainText": "编译和使用cellnet，请下载Go1.10以上版本 go get -u -v github.com/davyxu/cellnet go get -u -v github.com/davyxu/golog go get -u -v github.com/davyxu/goobjfmt go get -u -v github.com/davyxu/protoplus"
+      },
+      {
+        "title": "第三方库",
+        "level": 1,
+        "markdown": "cellnet 使用Protobuf时，需要使用附带的pb插件生成一个绑定代码，下面的链接可以处理这个问题\n[Google Protobuf 编码安装](https://github.com/davyxu/cellnet/blob/master/doc/pbcodec.md)\n\n[WebSocket实现](https://github.com/gorilla/websocket)",
+        "plainText": "cellnet 使用Protobuf时，需要使用附带的pb插件生成一个绑定代码，下面的链接可以处理这个问题 Google Protobuf 编码安装 WebSocket实现"
+      },
+      {
+        "title": "架构",
+        "level": 1,
+        "markdown": "cellnet架构层次由如下图所示：\n\n![architecture](doc/architecture.png)\n\ncellnet对Processor和Peer进行高度抽象，用户可以从这两个层面横向扩展以满足不同的网络封装需求\n\n红色框内的部分为cellnet实现部分",
+        "plainText": "cellnet架构层次由如下图所示： cellnet对Processor和Peer进行高度抽象，用户可以从这两个层面横向扩展以满足不同的网络封装需求 红色框内的部分为cellnet实现部分"
+      },
+      {
+        "title": "消息处理流程",
+        "level": 1,
+        "markdown": "cellnet的消息收发处理流程如下图所示：\n\n![procflow](doc/procflow.png)\n\n本图对应的接口为cellnet/processor.go",
+        "plainText": "cellnet的消息收发处理流程如下图所示： 本图对应的接口为cellnet/processor.go"
+      },
+      {
+        "title": "样例",
+        "level": 1,
+        "markdown": "```golang\n\nconst peerAddress = \"127.0.0.1:17701\"\n\n// 服务器逻辑\nfunc server() {\n\n    // 创建服务器的事件队列，所有的消息，事件都会被投入这个队列处理\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建一个服务器的接受器(Acceptor)，接受客户端的连接\n\tpeerIns := peer.NewGenericPeer(\"tcp.Acceptor\", \"server\", peerAddress, queue)\n\n    // 将接受器Peer与tcp.ltv的处理器绑定，并设置事件处理回调\n    // tcp.ltv处理器负责处理消息收发，使用私有的封包格式以及日志，RPC等处理\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n        // 处理Peer收到的各种事件\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionAccepted: // 接受一个连接\n\t\t\tfmt.Println(\"server accepted\")\n\t\tcase *TestEchoACK: // 收到连接发送的消息\n\n\t\t\tfmt.Printf(\"server recv %+v\\n\", msg)\n\n            // 发送回应消息\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   msg.Msg,\n\t\t\t\tValue: msg.Value,\n\t\t\t})\n\n\t\tcase *cellnet.SessionClosed: // 会话连接断开\n\t\t\tfmt.Println(\"session closed: \", ev.Session().ID())\n\t\t}\n\n\t})\n\n    // 启动Peer，服务器开始侦听\n\tpeerIns.Start()\n\n    // 开启事件队列，开始处理事件，此函数不阻塞\n\tqueue.StartLoop()\n}\n\n// 模拟客户端逻辑\nfunc client() {\n\n    // 例子专用的完成标记\n\tdone := make(chan struct{})\n\n    // 创建客户端的事件处理队列\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建客户端的连接器\n\tpeerIns := peer.NewGenericPeer(\"tcp.Connector\", \"client\", peerAddress, queue)\n\n    // 将客户端连接器Peer与tcp.ltv处理器绑定，并设置接收事件回调\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionConnected: // 已经连接上\n\t\t\tfmt.Println(\"client connected\")\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   \"hello\",\n\t\t\t\tValue: 1234,\n\t\t\t})\n\t\tcase *TestEchoACK: //收到服务器发送的消息\n\n\t\t\tfmt.Printf(\"client recv %+v\\n\", msg)\n\n\t\t\t// 完成操作\n\t\t\tdone <- struct{}{}\n\n\t\tcase *cellnet.SessionClosed:\n\t\t\tfmt.Println(\"client closed\")\n\t\t}\n\t})\n\n    // 开启客户端Peer\n\tpeerIns.Start()\n\n    // 开启客户端队列处理\n\tqueue.StartLoop()\n\n\t// 等待客户端收到消息\n\t<-done\n}\n\n```",
+        "plainText": "golang const peerAddress = \"127.0.0.1:17701\" // 服务器逻辑 func server() { // 创建服务器的事件队列，所有的消息，事件都会被投入这个队列处理 queue := cellnet.NewEventQueue() // 创建一个服务器的接受器(Acceptor)，接受客户端的连接 peerIns := peer.NewGenericPeer(\"tcp.Acceptor\", \"server\", peerAddress, queue) // 将接受器Peer与tcp.ltv的处理器绑定，并设置事件处理回调 // tcp.ltv处理器负责处理消息收发，使用私有的封包格式以及日志，RPC等处理 proc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) { // 处理Peer收到的各种事件 switch msg := ev.Message().(type) { case *cellnet.SessionAccepted: // 接受一个连接 fmt.Println(\"server accepted\") case *TestEchoACK: // 收到连接发送的消息 fmt.Printf(\"server recv %+v\\n\", msg) // 发送回应消息 ev.Session().Send(&TestEchoACK{ Msg: msg.Msg, Value: msg.Value, }) case *cellnet.SessionClosed: // 会话连接断开 fmt.Println(\"session closed: \", ev.Session().ID()) } }) // 启动Peer，服务器开始侦听 peerIns.Start() // 开启事件队列，开始处理事件，此函数不阻塞 queue.StartLoop() } // 模拟客户端逻辑 func client() { // 例子专用的完成标记 done := make(chan struct{}) // 创建客户端的事件处理队列 queue := cellnet.NewEventQueue() // 创建客户端的连接器 peerIns := peer.NewGenericPeer(\"tcp.Connector\", \"client\", peerAddress, queue) // 将客户端连接器Peer与tcp.ltv处理器绑定，并设置接收事件回调 proc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) { switch msg := ev.Message().(type) { case *cellnet.SessionConnected: // 已经连接上 fmt.Println(\"client connected\") ev.Session().Send(&TestEchoACK{ Msg: \"hello\", Value: 1234, }) case *TestEchoACK: //收到服务器发送的消息 fmt.Printf(\"client recv %+v\\n\", msg) // 完成操作 done <- struct{}{} case *cellnet.SessionClosed: fmt.Println(\"client closed\") } }) // 开启客户端Peer peerIns.Start() // 开启客户端队列处理 queue.StartLoop() // 等待客户端收到消息 <-done }"
+      },
+      {
+        "title": "目录功能",
+        "level": 1,
+        "markdown": "[目录及功能一览](https://github.com/davyxu/cellnet/blob/master/doc/dirstruct.md)",
+        "plainText": "目录及功能一览"
+      },
+      {
+        "title": "运行聊天例子",
+        "level": 1,
+        "markdown": "## 运行 服务器\n\n```bash\ncd examples/chat/server\n\ngo run main.go\n```\n\n## 运行 客户端\n\n```bash\ncd examples/chat/client\n\ngo run main.go\n```\n\n随后, 在命令行中输入hello后打回车, 就可以看到服务器返回\n\n```\n\nsid1 say: hello\n\n```",
+        "plainText": "## 运行 服务器 bash cd examples/chat/server go run main.go ## 运行 客户端 bash cd examples/chat/client go run main.go 随后, 在命令行中输入hello后打回车, 就可以看到服务器返回 sid1 say: hello"
+      },
+      {
+        "title": "运行 服务器",
+        "level": 2,
+        "markdown": "```bash\ncd examples/chat/server\n\ngo run main.go\n```",
+        "plainText": "bash cd examples/chat/server go run main.go"
+      },
+      {
+        "title": "运行 客户端",
+        "level": 2,
+        "markdown": "```bash\ncd examples/chat/client\n\ngo run main.go\n```\n\n随后, 在命令行中输入hello后打回车, 就可以看到服务器返回\n\n```\n\nsid1 say: hello\n\n```",
+        "plainText": "bash cd examples/chat/client go run main.go 随后, 在命令行中输入hello后打回车, 就可以看到服务器返回 sid1 say: hello"
+      },
+      {
+        "title": "基本概念及使用说明",
+        "level": 1,
+        "markdown": "理解下面链接中的概念，可以迅速使用cellnet做基本的网络通讯及消息处理\n\n* [队列](https://github.com/davyxu/cellnet/blob/master/doc/queue.md)\n\n* [端(Peer)](https://github.com/davyxu/cellnet/blob/master/doc/peer.md)\n\n* [收发处理消息](https://github.com/davyxu/cellnet/blob/master/doc/procmsg.md)",
+        "plainText": "理解下面链接中的概念，可以迅速使用cellnet做基本的网络通讯及消息处理 * 队列 * 端(Peer) * 收发处理消息"
+      },
+      {
+        "title": "扩展及定制",
+        "level": 1,
+        "markdown": "若cellnet内建的Peer, Codec及Processor流程不能满足你的需求，可以阅读下面链接内容，添加并扩展cellnet功能\n\n* [定制封包编码(Codec)](https://github.com/davyxu/cellnet/blob/master/doc/customcodec.md)\n\n    封包编码可以是JSON，Protobuf等\n\n* [定制端(Peer)](https://github.com/davyxu/cellnet/blob/master/doc/custompeer.md)\n\n    新增Redis连接器，与cellnet自带的TCP/UDP的Peer都不同。\n\n* [定制处理器(Processor)](https://github.com/davyxu/cellnet/blob/master/doc/customproc.md)\n\n    需要在收发包时有统一的处理行为",
+        "plainText": "若cellnet内建的Peer, Codec及Processor流程不能满足你的需求，可以阅读下面链接内容，添加并扩展cellnet功能 * 定制封包编码(Codec) 封包编码可以是JSON，Protobuf等 * 定制端(Peer) 新增Redis连接器，与cellnet自带的TCP/UDP的Peer都不同。 * 定制处理器(Processor) 需要在收发包时有统一的处理行为"
+      },
+      {
+        "title": "FAQ",
+        "level": 1,
+        "markdown": "[常见问题及回答](https://github.com/davyxu/cellnet/blob/master/doc/faq.md)\n\n这里应该有你想知道的答案",
+        "plainText": "常见问题及回答 这里应该有你想知道的答案"
+      },
+      {
+        "title": "贡献者",
+        "level": 1,
+        "markdown": "按贡献时间排序，越靠前表示越新的贡献\n\nsuperikw(https://github.com/superikw), 在v3中测试出一个websocket接口并发发送问题，wss支持，修复会话管理。\n\nbruce.hu(https://github.com/hxdhero), 在v3中测试出一个竞态冲突的bug\n\nM4tou(https://github.com/mutousay), 在v3中协助解决RPC异步超时回调处理\n\nchuan.li(https://github.com/blade-226), 在v3中提供一个没有在io线程编码的bug\n\nChris Lonng(https://github.com/lonnng), 在v3中提供一个最大封包约束造成服务器间连接断开的bug\n\nIronsDu(https://github.com/IronsDu), 在v2中大幅度性能优化\n\nviwii(viwii@sina.cn), 在v2中，提供一个可能造成死锁的bug",
+        "plainText": "按贡献时间排序，越靠前表示越新的贡献 superikw(https://github.com/superikw), 在v3中测试出一个websocket接口并发发送问题，wss支持，修复会话管理。 bruce.hu(https://github.com/hxdhero), 在v3中测试出一个竞态冲突的bug M4tou(https://github.com/mutousay), 在v3中协助解决RPC异步超时回调处理 chuan.li(https://github.com/blade-226), 在v3中提供一个没有在io线程编码的bug Chris Lonng(https://github.com/lonnng), 在v3中提供一个最大封包约束造成服务器间连接断开的bug IronsDu(https://github.com/IronsDu), 在v2中大幅度性能优化 viwii(viwii@sina.cn), 在v2中，提供一个可能造成死锁的bug"
+      },
+      {
+        "title": "版本历史",
+        "level": 1,
+        "markdown": "2018.5  v4版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v4/CHANGES.md)\n\n2017.8  v3版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v3/CHANGES.md)\n\n2017.1  v2版本 [详细请查看](https://github.com/davyxu/cellnet/blob/v2/CHANGES.md)\n\n2015.8\tv1版本",
+        "plainText": "2018.5 v4版本 详细请查看 2017.8 v3版本 详细请查看 2017.1 v2版本 详细请查看 2015.8 v1版本"
+      },
+      {
+        "title": "备注",
+        "level": 1,
+        "markdown": "感觉不错请star, 谢谢!\n\n知乎: http://www.zhihu.com/people/sunicdavy\n\n提交bug及特性: https://github.com/davyxu/cellnet/issues",
+        "plainText": "感觉不错请star, 谢谢! 知乎: http://www.zhihu.com/people/sunicdavy 提交bug及特性: https://github.com/davyxu/cellnet/issues"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "  go get -u -v github.com/davyxu/cellnet\n\n  go get -u -v github.com/davyxu/golog\n\n  go get -u -v github.com/davyxu/goobjfmt\n\n  go get -u -v github.com/davyxu/protoplus",
+        "lineStart": 113,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "golang",
+        "code": "\nconst peerAddress = \"127.0.0.1:17701\"\n\n// 服务器逻辑\nfunc server() {\n\n    // 创建服务器的事件队列，所有的消息，事件都会被投入这个队列处理\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建一个服务器的接受器(Acceptor)，接受客户端的连接\n\tpeerIns := peer.NewGenericPeer(\"tcp.Acceptor\", \"server\", peerAddress, queue)\n\n    // 将接受器Peer与tcp.ltv的处理器绑定，并设置事件处理回调\n    // tcp.ltv处理器负责处理消息收发，使用私有的封包格式以及日志，RPC等处理\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n        // 处理Peer收到的各种事件\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionAccepted: // 接受一个连接\n\t\t\tfmt.Println(\"server accepted\")\n\t\tcase *TestEchoACK: // 收到连接发送的消息\n\n\t\t\tfmt.Printf(\"server recv %+v\\n\", msg)\n\n            // 发送回应消息\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   msg.Msg,\n\t\t\t\tValue: msg.Value,\n\t\t\t})\n\n\t\tcase *cellnet.SessionClosed: // 会话连接断开\n\t\t\tfmt.Println(\"session closed: \", ev.Session().ID())\n\t\t}\n\n\t})\n\n    // 启动Peer，服务器开始侦听\n\tpeerIns.Start()\n\n    // 开启事件队列，开始处理事件，此函数不阻塞\n\tqueue.StartLoop()\n}\n\n// 模拟客户端逻辑\nfunc client() {\n\n    // 例子专用的完成标记\n\tdone := make(chan struct{})\n\n    // 创建客户端的事件处理队列\n\tqueue := cellnet.NewEventQueue()\n\n    // 创建客户端的连接器\n\tpeerIns := peer.NewGenericPeer(\"tcp.Connector\", \"client\", peerAddress, queue)\n\n    // 将客户端连接器Peer与tcp.ltv处理器绑定，并设置接收事件回调\n\tproc.BindProcessorHandler(peerIns, \"tcp.ltv\", func(ev cellnet.Event) {\n\n\t\tswitch msg := ev.Message().(type) {\n\t\tcase *cellnet.SessionConnected: // 已经连接上\n\t\t\tfmt.Println(\"client connected\")\n\t\t\tev.Session().Send(&TestEchoACK{\n\t\t\t\tMsg:   \"hello\",\n\t\t\t\tValue: 1234,\n\t\t\t})\n\t\tcase *TestEchoACK: //收到服务器发送的消息\n\n\t\t\tfmt.Printf(\"client recv %+v\\n\", msg)\n\n\t\t\t// 完成操作\n\t\t\tdone <- struct{}{}\n\n\t\tcase *cellnet.SessionClosed:\n\t\t\tfmt.Println(\"client closed\")\n\t\t}\n\t})\n\n    // 开启客户端Peer\n\tpeerIns.Start()\n\n    // 开启客户端队列处理\n\tqueue.StartLoop()\n\n\t// 等待客户端收到消息\n\t<-done\n}\n",
+        "lineStart": 150,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "cd examples/chat/server\n\ngo run main.go",
+        "lineStart": 248,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "cd examples/chat/client\n\ngo run main.go",
+        "lineStart": 256,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "\nsid1 say: hello\n",
+        "lineStart": 264,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

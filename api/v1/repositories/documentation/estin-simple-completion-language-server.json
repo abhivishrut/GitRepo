@@ -1,0 +1,290 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-estin-simple-completion-language-server",
+    "slug": "estin-simple-completion-language-server",
+    "fullName": "estin/simple-completion-language-server",
+    "repositoryUrl": "https://github.com/estin/simple-completion-language-server",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/estin/simple-completion-language-server/main/README.md",
+      "bytes": 9396,
+      "truncated": false,
+      "content": "<div align=\"center\">\n  <p><h1>simple-completion-language-server</h1> </p>\n  <p><strong>Allow to use common word completion and snippets for <a href=\"https://helix-editor.com/\">Helix editor</a></strong></p>\n  <p></p>\n</div>\n\n\nhttps://github.com/estin/simple-completion-language-server/assets/520814/10566ad4-d6d1-475b-8561-2e909be0f875\n\nBased on [comment](https://github.com/helix-editor/helix/pull/3328#issuecomment-1559031060)\n\n### Install\n\n#### From source\n\nFrom GitHub:\n\n```console\n$ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git\n```\n\nFrom local repository:\n\n```console\n$ git clone https://github.com/estin/simple-completion-language-server.git\n$ cd simple-completion-language-server\n$ cargo install --locked --path .\n```\n\n#### Nix\n\nYou can install `simple-completion-language-server` using the [nix package manager](https://nixos.org/) from [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=simple-completion-language-server&from=0&size=50&sort=relevance&type=packages&query=simple-comple).\n\n> [!NOTE]\n> At the moment the package is only available on the [unstable](https://nixos.org/manual/nixpkgs/unstable/#overview-of-nixpkgs) channel of nixpkgs.\n\n```console\n# Add it to a temporary shell environment\nnix shell nixpkgs#simple-completion-language-server\n# Add it to your current profile\nnix profile install nixpkgs#simple-completion-language-server\n```\n\n> [!NOTE]\n> The above instructions assume you have enabled the *experimental features* `nix-command` `flakes`. If you are unsure about what this means or how to check read [here](https://nixos.wiki/wiki/Flakes).\n\nIf you are on [NixOS](https://nixos.org/) or are using [home-manager](https://nix-community.github.io/home-manager/) you can do one of the following:\n\n```nix\n# NixOS configuration.nix\nenvironment.systemPackages = [pkgs.simple-completion-language-server];\n\n# or home-manager config\nhome.packages = [pkgs.simple-completion-language-server];\n# This will let `hx` know about the location of the binary without putting it in your $PATH\nprograms.helix.extraPackages = [pkgs.simple-completion-language-server];\n```\n\n### Configure\n\nFor Helix on `~/.config/helix/languages.toml`\n\n```toml\n# introduce new language server\n[language-server.scls]\ncommand = \"simple-completion-language-server\"\n\n[language-server.scls.config]\nfeature_words = false                # enable completion by word\nfeature_snippets = true              # enable snippets\nsnippets_first = true                # completions will return before snippets by default\ncase_sensitive = false               # when true, only exact-case matches are suggested; when false, exact-case matches are just prioritized first\nsnippets_inline_by_word_tail = false # suggest snippets by WORD tail, for example text `xsq|` become `x^2|` when snippet `sq` has body `^2`\nfeature_unicode_input = false        # enable \"unicode input\"\nfeature_paths = false                # enable path completion\nfeature_citations = false            # enable citation completion (only on `citation` feature enabled)\n\n\n# write logs to /tmp/completion.log\n[language-server.scls.environment]\nRUST_LOG = \"info,simple-completion-language-server=info\"\nLOG_FILE = \"/tmp/completion.log\"\n\n# append language server to existed languages\n[[language]]\nname = \"rust\"\nlanguage-servers = [ \"scls\", \"rust-analyzer\" ]\n\n[[language]]\nname = \"git-commit\"\nlanguage-servers = [ \"scls\" ]\n\n# etc..\n\n# introduce a new language to enable completion on any doc by forcing set language with :set-language stub\n[[language]]\nname = \"stub\"\nscope = \"text.stub\"\nfile-types = []\nshebangs = []\nroots = []\nauto-format = false\nlanguage-servers = [ \"scls\" ]\n```\n\n### Snippets\n\nRead snippets from dir `~/.config/helix/snippets` or specify snippets path via `SNIPPETS_PATH` env.\n\nDefault lookup directory can be overriden via `SCLS_CONFIG_SUBDIRECTORY` as well (e.g. when SCLS_CONFIG_SUBDIRECTORY = `vim`, SCLS will perform it's lookups in `~/.config/vim` instead)\n\nCurrently, it supports our own `toml` format and vscode `json` (a basic effort).\n\nFilename used as snippet scope ([language id][1]), filename `snippets.(toml|json)` will not attach scope to snippets.\n\nFor example, snippets with the filename `python.toml` or `python.json` would have a `python` scope.\n\nSnippets format\n\n```toml\n[[snippets]]\nprefix = \"ld\"\nscope = [ \"python\" ]  # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers\nbody = 'log.debug(\"$1\")'\ndescription = \"log at debug level\"\n```\n\n### Use external snippets collections from git repos\n\nConfigure sources in `~/.config/helix/external-snippets.toml` (or via env `EXTERNAL_SNIPPETS_CONFIG`)\n\n1. Declare list of sources by key `[[sources]]`\n\n2. Optionally, declare paths to load snippets on current source by `[[source.paths]]`.\n\nHighly recommended to declare concrete paths with scopes. To explicit configure required snippets and its scopes.\n\nSnippets suggestion filtered out by document scope.\n\nScope it's [language id](https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers) and **not file extension** by language server protocol.\n\nIf `[[source.paths]]` isn't specified for source then all files with extensions `.json` and `.toml` would be tried to load. Scope at that case would be equal filename.\nTo apply snippets the filename must be one of known language id.\n\n3. Run commands to fetch and validate snippets\n\n```console\n\n# Clone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`\nsimple-completion-language-server fetch-external-snippets\n\n# Try to find and parse snippets\nsimple-completion-language-server validate-snippets\n\n```\n\n#### Config format for external snippets\n\n```toml\n# first external source to load snippets\n[[sources]] # list of sources to load\nname = \"source1\" # optional name shown on snippet description\ngit = \"https://example.com/source1.git\" # git repo with snippets collections\n\n[[sources.paths]] # explicit list of paths to load on current source\nscope = [\"scope1\", \"scope2\"] # optional scopes (language id) for current snippets\npath = \"path-in-repo/snippets1.json\" # where snippet file or dir located in repo\n\n[[sources.paths]]\nscope = [\"scope3\"]\npath = \"path-in-repo/snippets2.json\"\n\n# next external source to load snippets\n[[sources]]\nname = \"source2\"\ngit = \"https://example.com/source2.git\"\n\n[[sources.paths]]\nscope = [\"scope1\"]\npath = \"path-in-repo-of-source2/snippets1.json\"\n```\n\n#### Example\n\nLoad python snippets from file https://github.com/rafamadriz/friendly-snippets/blob/main/snippets/python/python.json\n\nFile `~/.config/helix/external-snippets.toml`\n\n```toml\n[[sources]]\nname = \"friendly-snippets\"\ngit = \"https://github.com/rafamadriz/friendly-snippets.git\"\n\n[[sources.paths]]\nscope = [\"python\"]\npath = \"snippets/python/python.json\"\n```\n\nClone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`\n\n```console\n$ simple-completion-language-server fetch-external-snippets\n```\n\nValidate snippets\n\n```console\n$ simple-completion-language-server validate-snippets\n```\n\n### Unicode input\n\nRead unicode input config as each file from dir `~/.config/helix/unicode-input` (or specify path via `UNICODE_INPUT_PATH` env).\n\nUnicode input format (toml key-value), for example `~/.config/helix/unicode-input/base.toml`\n\n```toml\nalpha = \"α\"\nbetta = \"β\"\ngamma = \"γ\"\nfire = \"🔥\"\n```\n\n\nValidate unicode input config\n\n```console\n$ simple-completion-language-server validate-unicode-input\n```\n\n### Citation completion\n\nCitation keys completion from bibliography file declared in current document.\nWhen completion is triggered with a prefixed `@` (which can be configured via `citation_prefix_trigger` settings), scls will try to extract the bibliography file path from the current document (regex can be configured via the `citation_bibfile_extract_regexp` setting) to parse and use it as a completion source.\n\nIf no bibliography is found in the document, the `citation_fallback_bibfile_path` setting will be used as a fallback. This allows you to have a global bibliography file for all documents without needing to specify it in each document's frontmatter.\n\nTo enable this feature, scls must be compiled with the `--features citation` flag.\n\n```console\n$ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git\n```\n\nAnd initialize scls with `feature_citations = true`.\n\n```toml\n[language-server.scls.config]\nfeature_citations = true\ncitation_fallback_bibfile_path = \"~/references.bib\"  # optional fallback\n```\n\nThe fallback path supports `~` expansion to your home directory.\n\nFor more info, please check #78 and #219\n\n### Similar projects\n\n- [erasin/hx-lsp](https://github.com/erasin/hx-lsp)\n- [metafates/buffer-language-server](https://github.com/metafates/buffer-language-server)\n- [rajasegar/helix-snippets-ls](https://github.com/rajasegar/helix-snippets-ls)\n- [quantonganh/snippets-ls](https://github.com/quantonganh/snippets-ls)\n- [Stanislav-Lapata/snippets-ls](https://github.com/Stanislav-Lapata/snippets-ls)\n- ...(please add another useful links here)\n\n### Useful snippets collections\n\n- [rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets)\n- ...(please add another useful links here)\n\n[1]: <https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers> \"Known language identifiers\"\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Install",
+        "level": 3,
+        "markdown": "#### From source\n\nFrom GitHub:\n\n```console\n$ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git\n```\n\nFrom local repository:\n\n```console\n$ git clone https://github.com/estin/simple-completion-language-server.git\n$ cd simple-completion-language-server\n$ cargo install --locked --path .\n```\n\n#### Nix\n\nYou can install `simple-completion-language-server` using the [nix package manager](https://nixos.org/) from [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=simple-completion-language-server&from=0&size=50&sort=relevance&type=packages&query=simple-comple).\n\n> [!NOTE]\n> At the moment the package is only available on the [unstable](https://nixos.org/manual/nixpkgs/unstable/#overview-of-nixpkgs) channel of nixpkgs.\n\n```console",
+        "plainText": "#### From source From GitHub: console $ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git From local repository: console $ git clone https://github.com/estin/simple-completion-language-server.git $ cd simple-completion-language-server $ cargo install --locked --path . #### Nix You can install simple-completion-language-server using the nix package manager from nixpkgs. > [!NOTE] > At the moment the package is only available on the unstable channel of nixpkgs. console"
+      },
+      {
+        "title": "From source",
+        "level": 4,
+        "markdown": "From GitHub:\n\n```console\n$ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git\n```\n\nFrom local repository:\n\n```console\n$ git clone https://github.com/estin/simple-completion-language-server.git\n$ cd simple-completion-language-server\n$ cargo install --locked --path .\n```",
+        "plainText": "From GitHub: console $ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git From local repository: console $ git clone https://github.com/estin/simple-completion-language-server.git $ cd simple-completion-language-server $ cargo install --locked --path ."
+      },
+      {
+        "title": "Nix",
+        "level": 4,
+        "markdown": "You can install `simple-completion-language-server` using the [nix package manager](https://nixos.org/) from [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=simple-completion-language-server&from=0&size=50&sort=relevance&type=packages&query=simple-comple).\n\n> [!NOTE]\n> At the moment the package is only available on the [unstable](https://nixos.org/manual/nixpkgs/unstable/#overview-of-nixpkgs) channel of nixpkgs.\n\n```console",
+        "plainText": "You can install simple-completion-language-server using the nix package manager from nixpkgs. > [!NOTE] > At the moment the package is only available on the unstable channel of nixpkgs. console"
+      },
+      {
+        "title": "Add it to a temporary shell environment",
+        "level": 1,
+        "markdown": "nix shell nixpkgs#simple-completion-language-server",
+        "plainText": "nix shell nixpkgs#simple-completion-language-server"
+      },
+      {
+        "title": "Add it to your current profile",
+        "level": 1,
+        "markdown": "nix profile install nixpkgs#simple-completion-language-server\n```\n\n> [!NOTE]\n> The above instructions assume you have enabled the *experimental features* `nix-command` `flakes`. If you are unsure about what this means or how to check read [here](https://nixos.wiki/wiki/Flakes).\n\nIf you are on [NixOS](https://nixos.org/) or are using [home-manager](https://nix-community.github.io/home-manager/) you can do one of the following:\n\n```nix",
+        "plainText": "nix profile install nixpkgs#simple-completion-language-server > [!NOTE] > The above instructions assume you have enabled the *experimental features* nix-command flakes. If you are unsure about what this means or how to check read here. If you are on NixOS or are using home-manager you can do one of the following: nix"
+      },
+      {
+        "title": "NixOS configuration.nix",
+        "level": 1,
+        "markdown": "environment.systemPackages = [pkgs.simple-completion-language-server];",
+        "plainText": "environment.systemPackages = [pkgs.simple-completion-language-server];"
+      },
+      {
+        "title": "or home-manager config",
+        "level": 1,
+        "markdown": "home.packages = [pkgs.simple-completion-language-server];",
+        "plainText": "home.packages = [pkgs.simple-completion-language-server];"
+      },
+      {
+        "title": "This will let `hx` know about the location of the binary without putting it in your $PATH",
+        "level": 1,
+        "markdown": "programs.helix.extraPackages = [pkgs.simple-completion-language-server];\n```\n\n### Configure\n\nFor Helix on `~/.config/helix/languages.toml`\n\n```toml",
+        "plainText": "programs.helix.extraPackages = [pkgs.simple-completion-language-server]; ### Configure For Helix on ~/.config/helix/languages.toml toml"
+      },
+      {
+        "title": "Configure",
+        "level": 3,
+        "markdown": "For Helix on `~/.config/helix/languages.toml`\n\n```toml",
+        "plainText": "For Helix on ~/.config/helix/languages.toml toml"
+      },
+      {
+        "title": "introduce new language server",
+        "level": 1,
+        "markdown": "[language-server.scls]\ncommand = \"simple-completion-language-server\"\n\n[language-server.scls.config]\nfeature_words = false                # enable completion by word\nfeature_snippets = true              # enable snippets\nsnippets_first = true                # completions will return before snippets by default\ncase_sensitive = false               # when true, only exact-case matches are suggested; when false, exact-case matches are just prioritized first\nsnippets_inline_by_word_tail = false # suggest snippets by WORD tail, for example text `xsq|` become `x^2|` when snippet `sq` has body `^2`\nfeature_unicode_input = false        # enable \"unicode input\"\nfeature_paths = false                # enable path completion\nfeature_citations = false            # enable citation completion (only on `citation` feature enabled)",
+        "plainText": "[language-server.scls] command = \"simple-completion-language-server\" [language-server.scls.config] feature_words = false # enable completion by word feature_snippets = true # enable snippets snippets_first = true # completions will return before snippets by default case_sensitive = false # when true, only exact-case matches are suggested; when false, exact-case matches are just prioritized first snippets_inline_by_word_tail = false # suggest snippets by WORD tail, for example text xsq| become x^2| when snippet sq has body ^2 feature_unicode_input = false # enable \"unicode input\" feature_paths = false # enable path completion feature_citations = false # enable citation completion (only on citation feature enabled)"
+      },
+      {
+        "title": "write logs to /tmp/completion.log",
+        "level": 1,
+        "markdown": "[language-server.scls.environment]\nRUST_LOG = \"info,simple-completion-language-server=info\"\nLOG_FILE = \"/tmp/completion.log\"",
+        "plainText": "[language-server.scls.environment] RUST_LOG = \"info,simple-completion-language-server=info\" LOG_FILE = \"/tmp/completion.log\""
+      },
+      {
+        "title": "append language server to existed languages",
+        "level": 1,
+        "markdown": "[[language]]\nname = \"rust\"\nlanguage-servers = [ \"scls\", \"rust-analyzer\" ]\n\n[[language]]\nname = \"git-commit\"\nlanguage-servers = [ \"scls\" ]",
+        "plainText": "[[language]] name = \"rust\" language-servers = [ \"scls\", \"rust-analyzer\" ] [[language]] name = \"git-commit\" language-servers = [ \"scls\" ]"
+      },
+      {
+        "title": "etc..",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "introduce a new language to enable completion on any doc by forcing set language with :set-language stub",
+        "level": 1,
+        "markdown": "[[language]]\nname = \"stub\"\nscope = \"text.stub\"\nfile-types = []\nshebangs = []\nroots = []\nauto-format = false\nlanguage-servers = [ \"scls\" ]\n```\n\n### Snippets\n\nRead snippets from dir `~/.config/helix/snippets` or specify snippets path via `SNIPPETS_PATH` env.\n\nDefault lookup directory can be overriden via `SCLS_CONFIG_SUBDIRECTORY` as well (e.g. when SCLS_CONFIG_SUBDIRECTORY = `vim`, SCLS will perform it's lookups in `~/.config/vim` instead)\n\nCurrently, it supports our own `toml` format and vscode `json` (a basic effort).\n\nFilename used as snippet scope ([language id][1]), filename `snippets.(toml|json)` will not attach scope to snippets.\n\nFor example, snippets with the filename `python.toml` or `python.json` would have a `python` scope.\n\nSnippets format\n\n```toml\n[[snippets]]\nprefix = \"ld\"\nscope = [ \"python\" ]  # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers\nbody = 'log.debug(\"$1\")'\ndescription = \"log at debug level\"\n```\n\n### Use external snippets collections from git repos\n\nConfigure sources in `~/.config/helix/external-snippets.toml` (or via env `EXTERNAL_SNIPPETS_CONFIG`)\n\n1. Declare list of sources by key `[[sources]]`\n\n2. Optionally, declare paths to load snippets on current source by `[[source.paths]]`.\n\nHighly recommended to declare concrete paths with scopes. To explicit configure required snippets and its scopes.\n\nSnippets suggestion filtered out by document scope.\n\nScope it's [language id](https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers) and **not file extension** by language server protocol.\n\nIf `[[source.paths]]` isn't specified for source then all files with extensions `.json` and `.toml` would be tried to load. Scope at that case would be equal filename.\nTo apply snippets the filename must be one of known language id.\n\n3. Run commands to fetch and validate snippets\n\n```console",
+        "plainText": "[[language]] name = \"stub\" scope = \"text.stub\" file-types = [] shebangs = [] roots = [] auto-format = false language-servers = [ \"scls\" ] ### Snippets Read snippets from dir ~/.config/helix/snippets or specify snippets path via SNIPPETS_PATH env. Default lookup directory can be overriden via SCLS_CONFIG_SUBDIRECTORY as well (e.g. when SCLS_CONFIG_SUBDIRECTORY = vim, SCLS will perform it's lookups in ~/.config/vim instead) Currently, it supports our own toml format and vscode json (a basic effort). Filename used as snippet scope ([language id][1]), filename snippets.(toml|json) will not attach scope to snippets. For example, snippets with the filename python.toml or python.json would have a python scope. Snippets format toml [[snippets]] prefix = \"ld\" scope = [ \"python\" ] # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers body = 'log.debug(\"$1\")' description = \"log at debug level\" ### Use external snippets collections from git repos Configure sources in ~/.config/helix/external-snippets.toml (or via env EXTERNAL_SNIPPETS_CONFIG) 1. Declare list of sources by key [[sources]] 2. Optionally, declare paths to load snippets on current source by [[source.paths]]. Highly recommended to declare concrete paths with scopes. To explicit configure required snippets and its scopes. Snippets suggestion filtered out by document scope. Scope it's language id and **not file extension** by language server protocol. If [[source.paths]] isn't specified for source then all files with extensions .json and .toml would be tried to load. Scope at that case would be equal filename. To apply snippets the filename must be one of known language id. 3. Run commands to fetch and validate snippets console"
+      },
+      {
+        "title": "Snippets",
+        "level": 3,
+        "markdown": "Read snippets from dir `~/.config/helix/snippets` or specify snippets path via `SNIPPETS_PATH` env.\n\nDefault lookup directory can be overriden via `SCLS_CONFIG_SUBDIRECTORY` as well (e.g. when SCLS_CONFIG_SUBDIRECTORY = `vim`, SCLS will perform it's lookups in `~/.config/vim` instead)\n\nCurrently, it supports our own `toml` format and vscode `json` (a basic effort).\n\nFilename used as snippet scope ([language id][1]), filename `snippets.(toml|json)` will not attach scope to snippets.\n\nFor example, snippets with the filename `python.toml` or `python.json` would have a `python` scope.\n\nSnippets format\n\n```toml\n[[snippets]]\nprefix = \"ld\"\nscope = [ \"python\" ]  # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers\nbody = 'log.debug(\"$1\")'\ndescription = \"log at debug level\"\n```",
+        "plainText": "Read snippets from dir ~/.config/helix/snippets or specify snippets path via SNIPPETS_PATH env. Default lookup directory can be overriden via SCLS_CONFIG_SUBDIRECTORY as well (e.g. when SCLS_CONFIG_SUBDIRECTORY = vim, SCLS will perform it's lookups in ~/.config/vim instead) Currently, it supports our own toml format and vscode json (a basic effort). Filename used as snippet scope ([language id][1]), filename snippets.(toml|json) will not attach scope to snippets. For example, snippets with the filename python.toml or python.json would have a python scope. Snippets format toml [[snippets]] prefix = \"ld\" scope = [ \"python\" ] # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers body = 'log.debug(\"$1\")' description = \"log at debug level\""
+      },
+      {
+        "title": "Use external snippets collections from git repos",
+        "level": 3,
+        "markdown": "Configure sources in `~/.config/helix/external-snippets.toml` (or via env `EXTERNAL_SNIPPETS_CONFIG`)\n\n1. Declare list of sources by key `[[sources]]`\n\n2. Optionally, declare paths to load snippets on current source by `[[source.paths]]`.\n\nHighly recommended to declare concrete paths with scopes. To explicit configure required snippets and its scopes.\n\nSnippets suggestion filtered out by document scope.\n\nScope it's [language id](https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers) and **not file extension** by language server protocol.\n\nIf `[[source.paths]]` isn't specified for source then all files with extensions `.json` and `.toml` would be tried to load. Scope at that case would be equal filename.\nTo apply snippets the filename must be one of known language id.\n\n3. Run commands to fetch and validate snippets\n\n```console",
+        "plainText": "Configure sources in ~/.config/helix/external-snippets.toml (or via env EXTERNAL_SNIPPETS_CONFIG) 1. Declare list of sources by key [[sources]] 2. Optionally, declare paths to load snippets on current source by [[source.paths]]. Highly recommended to declare concrete paths with scopes. To explicit configure required snippets and its scopes. Snippets suggestion filtered out by document scope. Scope it's language id and **not file extension** by language server protocol. If [[source.paths]] isn't specified for source then all files with extensions .json and .toml would be tried to load. Scope at that case would be equal filename. To apply snippets the filename must be one of known language id. 3. Run commands to fetch and validate snippets console"
+      },
+      {
+        "title": "Clone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`",
+        "level": 1,
+        "markdown": "simple-completion-language-server fetch-external-snippets",
+        "plainText": "simple-completion-language-server fetch-external-snippets"
+      },
+      {
+        "title": "Try to find and parse snippets",
+        "level": 1,
+        "markdown": "simple-completion-language-server validate-snippets\n\n```\n\n#### Config format for external snippets\n\n```toml",
+        "plainText": "simple-completion-language-server validate-snippets #### Config format for external snippets toml"
+      },
+      {
+        "title": "Config format for external snippets",
+        "level": 4,
+        "markdown": "```toml",
+        "plainText": "toml"
+      },
+      {
+        "title": "first external source to load snippets",
+        "level": 1,
+        "markdown": "[[sources]] # list of sources to load\nname = \"source1\" # optional name shown on snippet description\ngit = \"https://example.com/source1.git\" # git repo with snippets collections\n\n[[sources.paths]] # explicit list of paths to load on current source\nscope = [\"scope1\", \"scope2\"] # optional scopes (language id) for current snippets\npath = \"path-in-repo/snippets1.json\" # where snippet file or dir located in repo\n\n[[sources.paths]]\nscope = [\"scope3\"]\npath = \"path-in-repo/snippets2.json\"",
+        "plainText": "[[sources]] # list of sources to load name = \"source1\" # optional name shown on snippet description git = \"https://example.com/source1.git\" # git repo with snippets collections [[sources.paths]] # explicit list of paths to load on current source scope = [\"scope1\", \"scope2\"] # optional scopes (language id) for current snippets path = \"path-in-repo/snippets1.json\" # where snippet file or dir located in repo [[sources.paths]] scope = [\"scope3\"] path = \"path-in-repo/snippets2.json\""
+      },
+      {
+        "title": "next external source to load snippets",
+        "level": 1,
+        "markdown": "[[sources]]\nname = \"source2\"\ngit = \"https://example.com/source2.git\"\n\n[[sources.paths]]\nscope = [\"scope1\"]\npath = \"path-in-repo-of-source2/snippets1.json\"\n```\n\n#### Example\n\nLoad python snippets from file https://github.com/rafamadriz/friendly-snippets/blob/main/snippets/python/python.json\n\nFile `~/.config/helix/external-snippets.toml`\n\n```toml\n[[sources]]\nname = \"friendly-snippets\"\ngit = \"https://github.com/rafamadriz/friendly-snippets.git\"\n\n[[sources.paths]]\nscope = [\"python\"]\npath = \"snippets/python/python.json\"\n```\n\nClone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`\n\n```console\n$ simple-completion-language-server fetch-external-snippets\n```\n\nValidate snippets\n\n```console\n$ simple-completion-language-server validate-snippets\n```\n\n### Unicode input\n\nRead unicode input config as each file from dir `~/.config/helix/unicode-input` (or specify path via `UNICODE_INPUT_PATH` env).\n\nUnicode input format (toml key-value), for example `~/.config/helix/unicode-input/base.toml`\n\n```toml\nalpha = \"α\"\nbetta = \"β\"\ngamma = \"γ\"\nfire = \"🔥\"\n```\n\n\nValidate unicode input config\n\n```console\n$ simple-completion-language-server validate-unicode-input\n```\n\n### Citation completion\n\nCitation keys completion from bibliography file declared in current document.\nWhen completion is triggered with a prefixed `@` (which can be configured via `citation_prefix_trigger` settings), scls will try to extract the bibliography file path from the current document (regex can be configured via the `citation_bibfile_extract_regexp` setting) to parse and use it as a completion source.\n\nIf no bibliography is found in the document, the `citation_fallback_bibfile_path` setting will be used as a fallback. This allows you to have a global bibliography file for all documents without needing to specify it in each document's frontmatter.\n\nTo enable this feature, scls must be compiled with the `--features citation` flag.\n\n```console\n$ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git\n```\n\nAnd initialize scls with `feature_citations = true`.\n\n```toml\n[language-server.scls.config]\nfeature_citations = true\ncitation_fallback_bibfile_path = \"~/references.bib\"  # optional fallback\n```\n\nThe fallback path supports `~` expansion to your home directory.\n\nFor more info, please check #78 and #219\n\n### Similar projects\n\n- [erasin/hx-lsp](https://github.com/erasin/hx-lsp)\n- [metafates/buffer-language-server](https://github.com/metafates/buffer-language-server)\n- [rajasegar/helix-snippets-ls](https://github.com/rajasegar/helix-snippets-ls)\n- [quantonganh/snippets-ls](https://github.com/quantonganh/snippets-ls)\n- [Stanislav-Lapata/snippets-ls](https://github.com/Stanislav-Lapata/snippets-ls)\n- ...(please add another useful links here)\n\n### Useful snippets collections\n\n- [rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets)\n- ...(please add another useful links here)\n\n[1]: <https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers> \"Known language identifiers\"",
+        "plainText": "[[sources]] name = \"source2\" git = \"https://example.com/source2.git\" [[sources.paths]] scope = [\"scope1\"] path = \"path-in-repo-of-source2/snippets1.json\" #### Example Load python snippets from file https://github.com/rafamadriz/friendly-snippets/blob/main/snippets/python/python.json File ~/.config/helix/external-snippets.toml toml [[sources]] name = \"friendly-snippets\" git = \"https://github.com/rafamadriz/friendly-snippets.git\" [[sources.paths]] scope = [\"python\"] path = \"snippets/python/python.json\" Clone or update snippets source repos to ~/.config/helix/external-snippets/ console $ simple-completion-language-server fetch-external-snippets Validate snippets console $ simple-completion-language-server validate-snippets ### Unicode input Read unicode input config as each file from dir ~/.config/helix/unicode-input (or specify path via UNICODE_INPUT_PATH env). Unicode input format (toml key-value), for example ~/.config/helix/unicode-input/base.toml toml alpha = \"α\" betta = \"β\" gamma = \"γ\" fire = \"🔥\" Validate unicode input config console $ simple-completion-language-server validate-unicode-input ### Citation completion Citation keys completion from bibliography file declared in current document. When completion is triggered with a prefixed @ (which can be configured via citation_prefix_trigger settings), scls will try to extract the bibliography file path from the current document (regex can be configured via the citation_bibfile_extract_regexp setting) to parse and use it as a completion source. If no bibliography is found in the document, the citation_fallback_bibfile_path setting will be used as a fallback. This allows you to have a global bibliography file for all documents without needing to specify it in each document's frontmatter. To enable this feature, scls must be compiled with the --features citation flag. console $ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git And initialize scls with feature_citations = true. toml [language-server.scls.config] feature_citations = true citation_fallback_bibfile_path = \"~/references.bib\" # optional fallback The fallback path supports ~ expansion to your home directory. For more info, please check #78 and #219 ### Similar projects - erasin/hx-lsp - metafates/buffer-language-server - rajasegar/helix-snippets-ls - quantonganh/snippets-ls - Stanislav-Lapata/snippets-ls - ...(please add another useful links here) ### Useful snippets collections - rafamadriz/friendly-snippets - ...(please add another useful links here) [1]: \"Known language identifiers\""
+      },
+      {
+        "title": "Example",
+        "level": 4,
+        "markdown": "Load python snippets from file https://github.com/rafamadriz/friendly-snippets/blob/main/snippets/python/python.json\n\nFile `~/.config/helix/external-snippets.toml`\n\n```toml\n[[sources]]\nname = \"friendly-snippets\"\ngit = \"https://github.com/rafamadriz/friendly-snippets.git\"\n\n[[sources.paths]]\nscope = [\"python\"]\npath = \"snippets/python/python.json\"\n```\n\nClone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`\n\n```console\n$ simple-completion-language-server fetch-external-snippets\n```\n\nValidate snippets\n\n```console\n$ simple-completion-language-server validate-snippets\n```",
+        "plainText": "Load python snippets from file https://github.com/rafamadriz/friendly-snippets/blob/main/snippets/python/python.json File ~/.config/helix/external-snippets.toml toml [[sources]] name = \"friendly-snippets\" git = \"https://github.com/rafamadriz/friendly-snippets.git\" [[sources.paths]] scope = [\"python\"] path = \"snippets/python/python.json\" Clone or update snippets source repos to ~/.config/helix/external-snippets/ console $ simple-completion-language-server fetch-external-snippets Validate snippets console $ simple-completion-language-server validate-snippets"
+      },
+      {
+        "title": "Unicode input",
+        "level": 3,
+        "markdown": "Read unicode input config as each file from dir `~/.config/helix/unicode-input` (or specify path via `UNICODE_INPUT_PATH` env).\n\nUnicode input format (toml key-value), for example `~/.config/helix/unicode-input/base.toml`\n\n```toml\nalpha = \"α\"\nbetta = \"β\"\ngamma = \"γ\"\nfire = \"🔥\"\n```\n\n\nValidate unicode input config\n\n```console\n$ simple-completion-language-server validate-unicode-input\n```",
+        "plainText": "Read unicode input config as each file from dir ~/.config/helix/unicode-input (or specify path via UNICODE_INPUT_PATH env). Unicode input format (toml key-value), for example ~/.config/helix/unicode-input/base.toml toml alpha = \"α\" betta = \"β\" gamma = \"γ\" fire = \"🔥\" Validate unicode input config console $ simple-completion-language-server validate-unicode-input"
+      },
+      {
+        "title": "Citation completion",
+        "level": 3,
+        "markdown": "Citation keys completion from bibliography file declared in current document.\nWhen completion is triggered with a prefixed `@` (which can be configured via `citation_prefix_trigger` settings), scls will try to extract the bibliography file path from the current document (regex can be configured via the `citation_bibfile_extract_regexp` setting) to parse and use it as a completion source.\n\nIf no bibliography is found in the document, the `citation_fallback_bibfile_path` setting will be used as a fallback. This allows you to have a global bibliography file for all documents without needing to specify it in each document's frontmatter.\n\nTo enable this feature, scls must be compiled with the `--features citation` flag.\n\n```console\n$ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git\n```\n\nAnd initialize scls with `feature_citations = true`.\n\n```toml\n[language-server.scls.config]\nfeature_citations = true\ncitation_fallback_bibfile_path = \"~/references.bib\"  # optional fallback\n```\n\nThe fallback path supports `~` expansion to your home directory.\n\nFor more info, please check #78 and #219",
+        "plainText": "Citation keys completion from bibliography file declared in current document. When completion is triggered with a prefixed @ (which can be configured via citation_prefix_trigger settings), scls will try to extract the bibliography file path from the current document (regex can be configured via the citation_bibfile_extract_regexp setting) to parse and use it as a completion source. If no bibliography is found in the document, the citation_fallback_bibfile_path setting will be used as a fallback. This allows you to have a global bibliography file for all documents without needing to specify it in each document's frontmatter. To enable this feature, scls must be compiled with the --features citation flag. console $ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git And initialize scls with feature_citations = true. toml [language-server.scls.config] feature_citations = true citation_fallback_bibfile_path = \"~/references.bib\" # optional fallback The fallback path supports ~ expansion to your home directory. For more info, please check #78 and #219"
+      },
+      {
+        "title": "Similar projects",
+        "level": 3,
+        "markdown": "- [erasin/hx-lsp](https://github.com/erasin/hx-lsp)\n- [metafates/buffer-language-server](https://github.com/metafates/buffer-language-server)\n- [rajasegar/helix-snippets-ls](https://github.com/rajasegar/helix-snippets-ls)\n- [quantonganh/snippets-ls](https://github.com/quantonganh/snippets-ls)\n- [Stanislav-Lapata/snippets-ls](https://github.com/Stanislav-Lapata/snippets-ls)\n- ...(please add another useful links here)",
+        "plainText": "- erasin/hx-lsp - metafates/buffer-language-server - rajasegar/helix-snippets-ls - quantonganh/snippets-ls - Stanislav-Lapata/snippets-ls - ...(please add another useful links here)"
+      },
+      {
+        "title": "Useful snippets collections",
+        "level": 3,
+        "markdown": "- [rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets)\n- ...(please add another useful links here)\n\n[1]: <https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers> \"Known language identifiers\"",
+        "plainText": "- rafamadriz/friendly-snippets - ...(please add another useful links here) [1]: \"Known language identifiers\""
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "console",
+        "code": "$ cargo install --locked --git https://github.com/estin/simple-completion-language-server.git",
+        "lineStart": 19,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "console",
+        "code": "$ git clone https://github.com/estin/simple-completion-language-server.git\n$ cd simple-completion-language-server\n$ cargo install --locked --path .",
+        "lineStart": 25,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "console",
+        "code": "# Add it to a temporary shell environment\nnix shell nixpkgs#simple-completion-language-server\n# Add it to your current profile\nnix profile install nixpkgs#simple-completion-language-server",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "nix",
+        "code": "# NixOS configuration.nix\nenvironment.systemPackages = [pkgs.simple-completion-language-server];\n\n# or home-manager config\nhome.packages = [pkgs.simple-completion-language-server];\n# This will let `hx` know about the location of the binary without putting it in your $PATH\nprograms.helix.extraPackages = [pkgs.simple-completion-language-server];",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "toml",
+        "code": "# introduce new language server\n[language-server.scls]\ncommand = \"simple-completion-language-server\"\n\n[language-server.scls.config]\nfeature_words = false                # enable completion by word\nfeature_snippets = true              # enable snippets\nsnippets_first = true                # completions will return before snippets by default\ncase_sensitive = false               # when true, only exact-case matches are suggested; when false, exact-case matches are just prioritized first\nsnippets_inline_by_word_tail = false # suggest snippets by WORD tail, for example text `xsq|` become `x^2|` when snippet `sq` has body `^2`\nfeature_unicode_input = false        # enable \"unicode input\"\nfeature_paths = false                # enable path completion\nfeature_citations = false            # enable citation completion (only on `citation` feature enabled)\n\n\n# write logs to /tmp/completion.log\n[language-server.scls.environment]\nRUST_LOG = \"info,simple-completion-language-server=info\"\nLOG_FILE = \"/tmp/completion.log\"\n\n# append language server to existed languages\n[[language]]\nname = \"rust\"\nlanguage-servers = [ \"scls\", \"rust-analyzer\" ]\n\n[[language]]\nname = \"git-commit\"\nlanguage-servers = [ \"scls\" ]\n\n# etc..\n\n# introduce a new language to enable completion on any doc by forcing set language with :set-language stub\n[[language]]\nname = \"stub\"\nscope = \"text.stub\"\nfile-types = []\nshebangs = []\nroots = []\nauto-format = false\nlanguage-servers = [ \"scls\" ]",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "toml",
+        "code": "[[snippets]]\nprefix = \"ld\"\nscope = [ \"python\" ]  # language id https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers\nbody = 'log.debug(\"$1\")'\ndescription = \"log at debug level\"",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "console",
+        "code": "\n# Clone or update snippets source repos to `~/.config/helix/external-snippets/<repo path>`\nsimple-completion-language-server fetch-external-snippets\n\n# Try to find and parse snippets\nsimple-completion-language-server validate-snippets\n",
+        "lineStart": 148,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "toml",
+        "code": "# first external source to load snippets\n[[sources]] # list of sources to load\nname = \"source1\" # optional name shown on snippet description\ngit = \"https://example.com/source1.git\" # git repo with snippets collections\n\n[[sources.paths]] # explicit list of paths to load on current source\nscope = [\"scope1\", \"scope2\"] # optional scopes (language id) for current snippets\npath = \"path-in-repo/snippets1.json\" # where snippet file or dir located in repo\n\n[[sources.paths]]\nscope = [\"scope3\"]\npath = \"path-in-repo/snippets2.json\"\n\n# next external source to load snippets\n[[sources]]\nname = \"source2\"\ngit = \"https://example.com/source2.git\"\n\n[[sources.paths]]\nscope = [\"scope1\"]\npath = \"path-in-repo-of-source2/snippets1.json\"",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "toml",
+        "code": "[[sources]]\nname = \"friendly-snippets\"\ngit = \"https://github.com/rafamadriz/friendly-snippets.git\"\n\n[[sources.paths]]\nscope = [\"python\"]\npath = \"snippets/python/python.json\"",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "console",
+        "code": "$ simple-completion-language-server fetch-external-snippets",
+        "lineStart": 202,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "console",
+        "code": "$ simple-completion-language-server validate-snippets",
+        "lineStart": 208,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "toml",
+        "code": "alpha = \"α\"\nbetta = \"β\"\ngamma = \"γ\"\nfire = \"🔥\"",
+        "lineStart": 218,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "console",
+        "code": "$ simple-completion-language-server validate-unicode-input",
+        "lineStart": 228,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "console",
+        "code": "$ cargo install --features citation --git https://github.com/estin/simple-completion-language-server.git",
+        "lineStart": 241,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "toml",
+        "code": "[language-server.scls.config]\nfeature_citations = true\ncitation_fallback_bibfile_path = \"~/references.bib\"  # optional fallback",
+        "lineStart": 247,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

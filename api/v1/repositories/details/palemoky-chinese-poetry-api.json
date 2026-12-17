@@ -1,0 +1,645 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-palemoky-chinese-poetry-api",
+    "slug": "palemoky-chinese-poetry-api",
+    "name": "chinese-poetry-api",
+    "owner": {
+      "name": "palemoky",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/21208635?v=4"
+    },
+    "fullName": "palemoky/chinese-poetry-api",
+    "repositoryUrl": "https://github.com/palemoky/chinese-poetry-api",
+    "officialWebsite": "https://poetry.palemoky.com",
+    "shortDescription": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+    "fullDescription": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+    "repositoryType": "library",
+    "categoryId": "cat-apis-integrations",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "api",
+      "chinese",
+      "graphql",
+      "mcp",
+      "poetry",
+      "semantic-search",
+      "library-catalogue",
+      "apis-integrations"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/21208635?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/palemoky/chinese-poetry-api",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+      "whatItDoes": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/palemoky/chinese-poetry-api#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "基于 Go 语言的高性能中国古诗词 API 服务，支持 REST、GraphQL 和 MCP 接口，提供简体/繁体中文、爬虫练习场等功能。 在线版：https://poetry.palemoky.com - **高性能**: Go 语言编写，支持并发处理，性能优化（简繁转换 ~300ns/op） - **海量数据**: 包含唐诗、宋词、元曲等近 40 万首诗词 - **强大搜索**: 支持全文搜索、标题/内容/作者分类搜索 - **双语支持**: 同一数据库同时存储简体和繁体中文，通过 ?lang= 参数切换 - **多种接口**: 支持 REST API（附 OpenAPI 文档）、GraphQL 和 MCP - **限流保护**: 内置 IP 限流，防止滥用 - **容器化**: Docker 镜像开箱即用，支持多架构（amd64/arm64） - **智能分类**: 按朝代、作者、诗词类型自动分类 docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest 完整配置参见 docker-compose.yml。 make help # 查看所有可用命令 make build # 构建项目 make process-data # 处理数据 make run-server # 启动服务 make test # 运行测试 搜索依赖 SQLite 的 FTS5 扩展，需要带 sqlite_fts5 构建标签编译。Makefile 已经带上了；直接用 go 命令时要自己加，例如 go test -tags sqlite_fts5 ./...，否则会报 no such module: fts5。 本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆： git clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git 如果已经克隆了仓库，可以单独更新 submodules： git submodule update --init --depth 1 所有接口支持 lang 参数切换简繁体： curl \"http://localhost:1279/api/v1/health\" curl \"http://localhost:1279/api/v1/stats\" curl \"http://localhost:1279/api/v1/poems\" curl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\" curl \"http://localhost:1279/api/v1/poems?dynasty=唐\" curl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\" curl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系 curl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\" curl \"http://localhost:1279/api/v1/poems/search?q=静夜思\" curl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\" curl \"http://localhost:1279/api/v1/poems/random\" curl \"http://localhost:1279/api/v1/poems/random?author=李白\" curl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代 curl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景 curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言",
+        "sourceUrl": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Go",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "api",
+        "chinese",
+        "graphql",
+        "mcp",
+        "poetry",
+        "semantic-search",
+        "library-catalogue",
+        "apis-integrations"
+      ]
+    },
+    "license": {
+      "name": "GNU General Public License v3.0",
+      "spdxId": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0",
+      "fileUrl": "https://github.com/palemoky/chinese-poetry-api/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 3842,
+      "forks": 509,
+      "watchers": 3842,
+      "openIssuesAndPullRequests": 10,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-01T09:25:21Z",
+      "createdAt": "2025-12-08T23:39:04Z",
+      "updatedAt": "2026-12-16T07:32:48Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/palemoky/chinese-poetry-api",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/palemoky-chinese-poetry-api.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/palemoky/chinese-poetry-api",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/palemoky/chinese-poetry-api#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/palemoky/chinese-poetry-api/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/palemoky/chinese-poetry-api/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/palemoky/chinese-poetry-api/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-01T09:25:21Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 10,
+      "securityAdvisoriesUrl": "https://github.com/palemoky/chinese-poetry-api/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/palemoky/chinese-poetry-api/contribute",
+      "issueReportingUrl": "https://github.com/palemoky/chinese-poetry-api/issues",
+      "pullRequestUrl": "https://github.com/palemoky/chinese-poetry-api/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/palemoky/chinese-poetry-api",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-apis-integrations",
+      "githubTopic": "graphql",
+      "query": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "graphql",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/palemoky-chinese-poetry-api.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/README.md",
+      "readmeBytes": 12275,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 36,
+      "codeExampleCount": 11,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "完整克隆（包含 submodules）",
+      "readmeIntroduction": "基于 Go 语言的高性能中国古诗词 API 服务，支持 REST、GraphQL 和 MCP 接口，提供简体/繁体中文、爬虫练习场等功能。 在线版：https://poetry.palemoky.com - **高性能**: Go 语言编写，支持并发处理，性能优化（简繁转换 ~300ns/op） - **海量数据**: 包含唐诗、宋词、元曲等近 40 万首诗词 - **强大搜索**: 支持全文搜索、标题/内容/作者分类搜索 - **双语支持**: 同一数据库同时存储简体和繁体中文，通过 ?lang= 参数切换 - **多种接口**: 支持 REST API（附 OpenAPI 文档）、GraphQL 和 MCP - **限流保护**: 内置 IP 限流，防止滥用 - **容器化**: Docker 镜像开箱即用，支持多架构（amd64/arm64） - **智能分类**: 按朝代、作者、诗词类型自动分类 docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest 完整配置参见 docker-compose.yml。 make help # 查看所有可用命令 make build # 构建项目 make process-data # 处理数据 make run-server # 启动服务 make test # 运行测试 搜索依赖 SQLite 的 FTS5 扩展，需要带 sqlite_fts5 构建标签编译。Makefile 已经带上了；直接用 go 命令时要自己加，例如 go test -tags sqlite_fts5 ./...，否则会报 no such module: fts5。 本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆： git clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git 如果已经克隆了仓库，可以单独更新 submodules： git submodule update --init --depth 1 所有接口支持 lang 参数切换简繁体： curl \"http://localhost:1279/api/v1/health\" curl \"http://localhost:1279/api/v1/stats\" curl \"http://localhost:1279/api/v1/poems\" curl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\" curl \"http://localhost:1279/api/v1/poems?dynasty=唐\" curl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\" curl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系 curl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\" curl \"http://localhost:1279/api/v1/poems/search?q=静夜思\" curl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\" curl \"http://localhost:1279/api/v1/poems/random\" curl \"http://localhost:1279/api/v1/poems/random?author=李白\" curl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代 curl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景 curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/palemoky-chinese-poetry-api.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/palemoky-chinese-poetry-api.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "特性",
+          "level": 2,
+          "markdown": "- **高性能**: Go 语言编写，支持并发处理，性能优化（简繁转换 ~300ns/op）\n- **海量数据**: 包含唐诗、宋词、元曲等近 40 万首诗词\n- **强大搜索**: 支持全文搜索、标题/内容/作者分类搜索\n- **双语支持**: 同一数据库同时存储简体和繁体中文，通过 `?lang=` 参数切换\n- **多种接口**: 支持 REST API（附 OpenAPI 文档）、GraphQL 和 MCP\n- **限流保护**: 内置 IP 限流，防止滥用\n- **容器化**: Docker 镜像开箱即用，支持多架构（amd64/arm64）\n- **智能分类**: 按朝代、作者、诗词类型自动分类",
+          "plainText": "- **高性能**: Go 语言编写，支持并发处理，性能优化（简繁转换 ~300ns/op） - **海量数据**: 包含唐诗、宋词、元曲等近 40 万首诗词 - **强大搜索**: 支持全文搜索、标题/内容/作者分类搜索 - **双语支持**: 同一数据库同时存储简体和繁体中文，通过 ?lang= 参数切换 - **多种接口**: 支持 REST API（附 OpenAPI 文档）、GraphQL 和 MCP - **限流保护**: 内置 IP 限流，防止滥用 - **容器化**: Docker 镜像开箱即用，支持多架构（amd64/arm64） - **智能分类**: 按朝代、作者、诗词类型自动分类"
+        },
+        {
+          "title": "快速开始",
+          "level": 2,
+          "markdown": "### 使用 Docker（推荐）\n\n```bash\ndocker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest\n```\n\n完整配置参见 [docker-compose.yml](docker-compose.yml)。\n\n### 使用 Makefile\n\n```bash\nmake help          # 查看所有可用命令\nmake build         # 构建项目\nmake process-data  # 处理数据\nmake run-server    # 启动服务\nmake test          # 运行测试\n```\n\n搜索依赖 SQLite 的 FTS5 扩展，需要带 `sqlite_fts5` 构建标签编译。Makefile 已经带上了；直接用 `go` 命令时要自己加，例如 `go test -tags sqlite_fts5 ./...`，否则会报 `no such module: fts5`。\n\n### 克隆仓库\n\n本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆：\n\n```bash",
+          "plainText": "### 使用 Docker（推荐） bash docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest 完整配置参见 docker-compose.yml。 ### 使用 Makefile bash make help # 查看所有可用命令 make build # 构建项目 make process-data # 处理数据 make run-server # 启动服务 make test # 运行测试 搜索依赖 SQLite 的 FTS5 扩展，需要带 sqlite_fts5 构建标签编译。Makefile 已经带上了；直接用 go 命令时要自己加，例如 go test -tags sqlite_fts5 ./...，否则会报 no such module: fts5。 ### 克隆仓库 本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆： bash"
+        },
+        {
+          "title": "使用 Docker（推荐）",
+          "level": 3,
+          "markdown": "```bash\ndocker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest\n```\n\n完整配置参见 [docker-compose.yml](docker-compose.yml)。",
+          "plainText": "bash docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest 完整配置参见 docker-compose.yml。"
+        },
+        {
+          "title": "使用 Makefile",
+          "level": 3,
+          "markdown": "```bash\nmake help          # 查看所有可用命令\nmake build         # 构建项目\nmake process-data  # 处理数据\nmake run-server    # 启动服务\nmake test          # 运行测试\n```\n\n搜索依赖 SQLite 的 FTS5 扩展，需要带 `sqlite_fts5` 构建标签编译。Makefile 已经带上了；直接用 `go` 命令时要自己加，例如 `go test -tags sqlite_fts5 ./...`，否则会报 `no such module: fts5`。",
+          "plainText": "bash make help # 查看所有可用命令 make build # 构建项目 make process-data # 处理数据 make run-server # 启动服务 make test # 运行测试 搜索依赖 SQLite 的 FTS5 扩展，需要带 sqlite_fts5 构建标签编译。Makefile 已经带上了；直接用 go 命令时要自己加，例如 go test -tags sqlite_fts5 ./...，否则会报 no such module: fts5。"
+        },
+        {
+          "title": "克隆仓库",
+          "level": 3,
+          "markdown": "本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆：\n\n```bash",
+          "plainText": "本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆： bash"
+        },
+        {
+          "title": "完整克隆（包含 submodules）",
+          "level": 1,
+          "markdown": "git clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git\n```\n\n如果已经克隆了仓库，可以单独更新 submodules：\n\n```bash\ngit submodule update --init --depth 1\n```\n\n## API 使用\n\n### 多语言支持\n\n所有接口支持 `lang` 参数切换简繁体：\n\n|  参数值   |       说明       |\n| :-------: | :--------------: |\n| `zh-Hans` | 简体中文（默认） |\n| `zh-Hant` |     繁体中文     |\n\n### REST API\n\n```bash",
+          "plainText": "git clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git 如果已经克隆了仓库，可以单独更新 submodules： bash git submodule update --init --depth 1 ## API 使用 ### 多语言支持 所有接口支持 lang 参数切换简繁体： | 参数值 | 说明 | | :-------: | :--------------: | | zh-Hans | 简体中文（默认） | | zh-Hant | 繁体中文 | ### REST API bash"
+        },
+        {
+          "title": "API 使用",
+          "level": 2,
+          "markdown": "### 多语言支持\n\n所有接口支持 `lang` 参数切换简繁体：\n\n|  参数值   |       说明       |\n| :-------: | :--------------: |\n| `zh-Hans` | 简体中文（默认） |\n| `zh-Hant` |     繁体中文     |\n\n### REST API\n\n```bash",
+          "plainText": "### 多语言支持 所有接口支持 lang 参数切换简繁体： | 参数值 | 说明 | | :-------: | :--------------: | | zh-Hans | 简体中文（默认） | | zh-Hant | 繁体中文 | ### REST API bash"
+        },
+        {
+          "title": "多语言支持",
+          "level": 3,
+          "markdown": "所有接口支持 `lang` 参数切换简繁体：\n\n|  参数值   |       说明       |\n| :-------: | :--------------: |\n| `zh-Hans` | 简体中文（默认） |\n| `zh-Hant` |     繁体中文     |",
+          "plainText": "所有接口支持 lang 参数切换简繁体： | 参数值 | 说明 | | :-------: | :--------------: | | zh-Hans | 简体中文（默认） | | zh-Hant | 繁体中文 |"
+        },
+        {
+          "title": "REST API",
+          "level": 3,
+          "markdown": "```bash",
+          "plainText": "bash"
+        },
+        {
+          "title": "健康检查",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/health\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/health\""
+        },
+        {
+          "title": "统计信息",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/stats\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/stats\""
+        },
+        {
+          "title": "简体中文（默认）",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems\""
+        },
+        {
+          "title": "繁体中文",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\""
+        },
+        {
+          "title": "诗词列表（带过滤，与 /poems/random 使用同一组参数）",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems?dynasty=唐\"\ncurl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\"\ncurl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems?dynasty=唐\" curl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\" curl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系"
+        },
+        {
+          "title": "游标翻页：把上一页 pagination.next_cursor 的值回传给 after。",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\""
+        },
+        {
+          "title": "搜索诗词，结果按相关度排序",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems/search?q=静夜思\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems/search?q=静夜思\""
+        },
+        {
+          "title": "在某个朝代内搜索（也可用 dynasty_id），排序与不限朝代时一致",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\""
+        },
+        {
+          "title": "按意思检索（需启用语义检索，见下文）",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\""
+        },
+        {
+          "title": "随机诗词",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems/random\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems/random\""
+        },
+        {
+          "title": "随机诗词（带过滤）",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/poems/random?author=李白\"\ncurl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\"\ncurl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代\ncurl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\"\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\"\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言绝句&type=五言律诗\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/poems/random?author=李白\" curl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代 curl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景 curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言绝句&type=五言律诗\""
+        },
+        {
+          "title": "作者列表",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/authors?page=1&page_size=20\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/authors?page=1&page_size=20\""
+        },
+        {
+          "title": "作者详情",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/authors/1\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/authors/1\""
+        },
+        {
+          "title": "朝代列表",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/dynasties\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/dynasties\""
+        },
+        {
+          "title": "朝代详情",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/dynasties/1\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/dynasties/1\""
+        },
+        {
+          "title": "诗词体裁列表",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/types\"",
+          "plainText": "curl \"http://localhost:1279/api/v1/types\""
+        },
+        {
+          "title": "诗词体裁详情",
+          "level": 1,
+          "markdown": "curl \"http://localhost:1279/api/v1/types/10\"\n```\n\n完整的接口说明见 OpenAPI 3.2 文档：`http://localhost:1279/api/v1/openapi.yaml`。可以导入 Swagger UI、Postman、Apifox，或者用 openapi-generator 生成各语言的客户端。\n\n### GraphQL API\n\n端点：`http://localhost:1279/graphql`\n\n```graphql",
+          "plainText": "curl \"http://localhost:1279/api/v1/types/10\" 完整的接口说明见 OpenAPI 3.2 文档：http://localhost:1279/api/v1/openapi.yaml。可以导入 Swagger UI、Postman、Apifox，或者用 openapi-generator 生成各语言的客户端。 ### GraphQL API 端点：http://localhost:1279/graphql graphql"
+        },
+        {
+          "title": "GraphQL API",
+          "level": 3,
+          "markdown": "端点：`http://localhost:1279/graphql`\n\n```graphql",
+          "plainText": "端点：http://localhost:1279/graphql graphql"
+        },
+        {
+          "title": "繁体中文查询",
+          "level": 1,
+          "markdown": "query {\n  poems(lang: ZH_HANT, pageSize: 10) {\n    edges {\n      node {\n        title\n        content\n        author {\n          name\n        }\n      }\n    }\n    totalCount\n  }\n}",
+          "plainText": "query { poems(lang: ZH_HANT, pageSize: 10) { edges { node { title content author { name } } } totalCount } }"
+        },
+        {
+          "title": "搜索诗词",
+          "level": 1,
+          "markdown": "query {\n  searchPoems(query: \"静夜思\", searchType: TITLE) {\n    edges {\n      node {\n        title\n        author {\n          name\n        }\n      }\n    }\n  }\n}",
+          "plainText": "query { searchPoems(query: \"静夜思\", searchType: TITLE) { edges { node { title author { name } } } } }"
+        },
+        {
+          "title": "按意思检索（需启用语义检索）",
+          "level": 1,
+          "markdown": "query {\n  semanticSearchPoems(query: \"夜里船停在苏州城外，听见寺庙的钟声\", limit: 5) {\n    title\n    author {\n      name\n    }\n  }\n}",
+          "plainText": "query { semanticSearchPoems(query: \"夜里船停在苏州城外，听见寺庙的钟声\", limit: 5) { title author { name } } }"
+        },
+        {
+          "title": "统计信息",
+          "level": 1,
+          "markdown": "query {\n  statistics {\n    totalPoems\n    totalAuthors\n    poemsByDynasty {\n      dynasty {\n        name\n      }\n      count\n    }\n  }\n}\n```\n\n### MCP\n\n端点：`http://localhost:1279/mcp`（Streamable HTTP，无状态）\n\n大模型客户端可以通过 [Model Context Protocol](https://modelcontextprotocol.io) 直接查询诗词，例如在 Claude Code 中添加：\n\n```bash\nclaude mcp add --transport http poetry http://localhost:1279/mcp\n```\n\n| 工具 | 说明 |\n|------|------|\n| `search_poems` | 按字面子串搜索标题、正文或作者，可限定朝代，结果按相关度排序 |\n| `list_poems` | 按作者、朝代、体裁筛选诗词 |\n| `random_poem` | 随机一首诗词，可限定条件或指定包含某字 |\n| `get_author` | 按姓名查询作者小传与作品数 |\n| `get_statistics` | 查询总量及可用的朝代、体裁 |\n| `search_poems_by_meaning` | 按意思检索，返回约 30 首候选供模型挑选；仅在启用语义检索时提供 |\n\n所有工具都是只读的，并共用服务的 IP 限流。工具一律按名称访问数据，结果中不含 ID，因为 ID 在数据更新后可能变化。`search_poems` 是字面匹配，名称需要与 `lang` 选择的简繁写法一致。\n\n## 搜索功能\n\n|   类型    |       说明       |             示例             |\n| :-------: | :--------------: | :--------------------------: |\n|   `all`   | 全文搜索（默认） |           `?q=月`            |\n|  `title`  |     标题搜索     |    `?q=静夜思&type=title`    |\n| `content` |     内容搜索     | `?q=床前明月光&type=content` |\n| `author`  |     作者搜索     |    `?q=李白&type=author`     |\n\n搜索按子串匹配，结果按相关度排序：标题与查询完全相同的排在最前，搜词牌名（如“声声慢”）时“声声慢·寻寻觅觅”也算完全相同；其次是标题包含、作者名、正文包含。收在《唐诗三百首》《千家诗》《宋词三百首》里的名篇另外加分，所以搜“声声慢”时李清照那首排在第一。分数相同时按 ID 排序，`content` 类型的结果都按 ID 排序。\n\n## 语义检索（可选）\n\n语义检索可以用白话、英文描述或记不全的句子找诗，例如“夜里船停在苏州城外，听见寺庙的钟声”能找到《枫桥夜泊》。它把查询向量与每首诗的向量比较，再与关键词搜索的结果融合，名篇另外加分。效果与取舍见 [评测](eval/semantic/README.md)。\n\n启用需要两样东西，缺一样时服务照常运行，只是不提供这项功能：\n\n1. **向量文件** `poetry-vectors.db`：随数据一起发布为 `poetry-vectors.db.zst`（约 200MB），放在主库旁边（默认 `data/poetry-vectors.db`，可用 `VECTORS_PATH` 指定）。它必须与主库来自同一次发布，否则服务拒绝加载。用 Docker 时不必手动下载：配置了 `EMBEDDING_API_URL` 后，容器启动时会下载与数据库配套的向量文件，并随数据库一起更新。\n\n   也可以自己生成，在 Apple M 系列芯片上约需 2 小时，中断后可以续跑：\n\n   ```bash\n   ollama pull bge-m3\n   go run -tags sqlite_fts5 ./cmd/processor embed --db data/poetry.db -o data/poetry-vectors.db\n   ```\n\n2. **嵌入接口**：用同一个模型把查询转成向量，任何 OpenAI 兼容的 `/embeddings` 接口都可以。用本机的 Ollama：\n\n   ```bash\n   ollama pull bge-m3\n   EMBEDDING_API_URL=http://localhost:11434/v1   # 容器内访问宿主机用 http://host.docker.internal:11434/v1\n   ```\n\n   改用云服务时，用 `EMBEDDING_MODEL` 指定它对这个模型的叫法，用 `EMBEDDING_API_KEY` 传密钥。例如[硅基流动](https://siliconflow.cn)：接口 `https://api.siliconflow.cn/v1`，模型 `BAAI/bge-m3`（免费）或 `Pro/BAAI/bge-m3`（付费）。不同服务部署的模型未必完全一致，启用前先确认它产生的向量与向量文件相同：\n\n   ```bash\n   EMBEDDING_API_KEY=... go run -tags sqlite_fts5 ./cmd/processor check-embeddings \\\n     --db data/poetry.db --vectors data/poetry-vectors.db \\\n     --api https://api.siliconflow.cn/v1 --model BAAI/bge-m3 --api-key-env EMBEDDING_API_KEY\n   ```\n\n发布数据时，CI 会复用上一版的向量，只把改动过的诗交给硅基流动嵌入，需要在仓库中配置 `SILICONFLOW_API_KEY`；未配置时只发布数据库。\n\n启用后，服务启动时多花约 2 秒载入向量，常驻内存增加约 350MB。每次检索约 30ms，另加一次嵌入请求的耗时。REST 接口 `/api/v1/poems/semantic` 与 GraphQL 查询 `semanticSearchPoems(query, lang, limit)` 都不分页，用 `limit` 指定条数（默认 20，最多 50）。未启用时 REST 返回 503、GraphQL 返回错误；嵌入接口出错时 REST 返回 502。\n\n## 数据集\n\n本项目基于 [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) 数据集，使用的是修正了错字、朝代与作者等问题的 [palemoky/chinese-poetry](https://github.com/palemoky/chinese-poetry)（`fix-typo` 分支），包含：\n\n|   分类   |  数量  |   分类   |  数量  |   分类   |  数量  |   分类   |  数量  |\n| :------: | :----: | :------: | :----: | :------: | :----: | :------: | :----: |\n| 五言绝句 | 16,860 | 七言绝句 | 82,744 | 五言律诗 | 59,681 | 七言律诗 | 68,696 |\n|  乐府诗  | 6,714  |  五代词  |  543   |   宋词   | 21,347 |   元曲   | 10,904 |\n|   诗经   |  305   |   楚辞   |   65   |   论语   |   20   | 四书五经 |   14   |\n|   其他   | 76,077 |          |        |          |        |          |        |\n\n```mermaid\npie title 收录数据分布概览 (忽略极小值)\n\"七绝/七律\" : 151440\n\"五绝/五律\" : 76541\n\"宋词/五代词\" : 21890\n\"元曲\" : 10904\n\"乐府诗\" : 6714\n\"其他\" : 76077\n```\n\n## 致谢\n\n- 数据来源：[chinese-poetry](https://github.com/chinese-poetry/chinese-poetry)\n- 简繁转换：[gocc](https://github.com/liuzl/gocc)",
+          "plainText": "query { statistics { totalPoems totalAuthors poemsByDynasty { dynasty { name } count } } } ### MCP 端点：http://localhost:1279/mcp（Streamable HTTP，无状态） 大模型客户端可以通过 Model Context Protocol 直接查询诗词，例如在 Claude Code 中添加： bash claude mcp add --transport http poetry http://localhost:1279/mcp | 工具 | 说明 | |------|------| | search_poems | 按字面子串搜索标题、正文或作者，可限定朝代，结果按相关度排序 | | list_poems | 按作者、朝代、体裁筛选诗词 | | random_poem | 随机一首诗词，可限定条件或指定包含某字 | | get_author | 按姓名查询作者小传与作品数 | | get_statistics | 查询总量及可用的朝代、体裁 | | search_poems_by_meaning | 按意思检索，返回约 30 首候选供模型挑选；仅在启用语义检索时提供 | 所有工具都是只读的，并共用服务的 IP 限流。工具一律按名称访问数据，结果中不含 ID，因为 ID 在数据更新后可能变化。search_poems 是字面匹配，名称需要与 lang 选择的简繁写法一致。 ## 搜索功能 | 类型 | 说明 | 示例 | | :-------: | :--------------: | :--------------------------: | | all | 全文搜索（默认） | ?q=月 | | title | 标题搜索 | ?q=静夜思&type=title | | content | 内容搜索 | ?q=床前明月光&type=content | | author | 作者搜索 | ?q=李白&type=author | 搜索按子串匹配，结果按相关度排序：标题与查询完全相同的排在最前，搜词牌名（如“声声慢”）时“声声慢·寻寻觅觅”也算完全相同；其次是标题包含、作者名、正文包含。收在《唐诗三百首》《千家诗》《宋词三百首》里的名篇另外加分，所以搜“声声慢”时李清照那首排在第一。分数相同时按 ID 排序，content 类型的结果都按 ID 排序。 ## 语义检索（可选） 语义检索可以用白话、英文描述或记不全的句子找诗，例如“夜里船停在苏州城外，听见寺庙的钟声”能找到《枫桥夜泊》。它把查询向量与每首诗的向量比较，再与关键词搜索的结果融合，名篇另外加分。效果与取舍见 评测。 启用需要两样东西，缺一样时服务照常运行，只是不提供这项功能： 1. **向量文件** poetry-vectors.db：随数据一起发布为 poetry-vectors.db.zst（约 200MB），放在主库旁边（默认 data/poetry-vectors.db，可用 VECTORS_PATH 指定）。它必须与主库来自同一次发布，否则服务拒绝加载。用 Docker 时不必手动下载：配置了 EMBEDDING_API_URL 后，容器启动时会下载与数据库配套的向量文件，并随数据库一起更新。 也可以自己生成，在 Apple M 系列芯片上约需 2 小时，中断后可以续跑： bash ollama pull bge-m3 go run -tags sqlite_fts5 ./cmd/processor embed --db data/poetry.db -o data/poetry-vectors.db 2. **嵌入接口**：用同一个模型把查询转成向量，任何 OpenAI 兼容的 /embeddings 接口都可以。用本机的 Ollama： bash ollama pull bge-m3 EMBEDDING_API_URL=http://localhost:11434/v1 # 容器内访问宿主机用 http://host.docker.internal:11434/v1 改用云服务时，用 EMBEDDING_MODEL 指定它对这个模型的叫法，用 EMBEDDING_API_KEY 传密钥。例如硅基流动：接口 https://api.siliconflow.cn/v1，模型 BAAI/bge-m3（免费）或 Pro/BAAI/bge-m3（付费）。不同服务部署的模型未必完全一致，启用前先确认它产生的向量与向量文件相同： bash EMBEDDING_API_KEY=... go run -tags sqlite_fts5 ./cmd/processor check-embeddings \\ --db data/poetry.db --vectors data/poetry-vectors.db \\ --api https://api.siliconflow.cn/v1 --model BAAI/bge-m3 --api-key-env EMBEDDING_API_KEY 发布数据时，CI 会复用上一版的向量，只把改动过的诗交给硅基流动嵌入，需要在仓库中配置 SILICONFLOW_API_KEY；未配置时只发布数据库。 启用后，服务启动时多花约 2 秒载入向量，常驻内存增加约 350MB。每次检索约 30ms，另加一次嵌入请求的耗时。REST 接口 /api/v1/poems/semantic 与 GraphQL 查询 semanticSearchPoems(query, lang, limit) 都不分页，用 limit 指定条数（默认 20，最多 50）。未启用时 REST 返回 503、GraphQL 返回错误；嵌入接口出错时 REST 返回 502。 ## 数据集 本项目基于 chinese-poetry 数据集，使用的是修正了错字、朝代与作者等问题的 palemoky/chinese-poetry（fix-typo 分支），包含： | 分类 | 数量 | 分类 | 数量 | 分类 | 数量 | 分类 | 数量 | | :------: | :----: | :------: | :----: | :------: | :----: | :------: | :----: | | 五言绝句 | 16,860 | 七言绝句 | 82,744 | 五言律诗 | 59,681 | 七言律诗 | 68,696 | | 乐府诗 | 6,714 | 五代词 | 543 | 宋词 | 21,347 | 元曲 | 10,904 | | 诗经 | 305 | 楚辞 | 65 | 论语 | 20 | 四书五经 | 14 | | 其他 | 76,077 | | | | | | | mermaid pie title 收录数据分布概览 (忽略极小值) \"七绝/七律\" : 151440 \"五绝/五律\" : 76541 \"宋词/五代词\" : 21890 \"元曲\" : 10904 \"乐府诗\" : 6714 \"其他\" : 76077 ## 致谢 - 数据来源：chinese-poetry - 简繁转换：gocc"
+        },
+        {
+          "title": "MCP",
+          "level": 3,
+          "markdown": "端点：`http://localhost:1279/mcp`（Streamable HTTP，无状态）\n\n大模型客户端可以通过 [Model Context Protocol](https://modelcontextprotocol.io) 直接查询诗词，例如在 Claude Code 中添加：\n\n```bash\nclaude mcp add --transport http poetry http://localhost:1279/mcp\n```\n\n| 工具 | 说明 |\n|------|------|\n| `search_poems` | 按字面子串搜索标题、正文或作者，可限定朝代，结果按相关度排序 |\n| `list_poems` | 按作者、朝代、体裁筛选诗词 |\n| `random_poem` | 随机一首诗词，可限定条件或指定包含某字 |\n| `get_author` | 按姓名查询作者小传与作品数 |\n| `get_statistics` | 查询总量及可用的朝代、体裁 |\n| `search_poems_by_meaning` | 按意思检索，返回约 30 首候选供模型挑选；仅在启用语义检索时提供 |\n\n所有工具都是只读的，并共用服务的 IP 限流。工具一律按名称访问数据，结果中不含 ID，因为 ID 在数据更新后可能变化。`search_poems` 是字面匹配，名称需要与 `lang` 选择的简繁写法一致。",
+          "plainText": "端点：http://localhost:1279/mcp（Streamable HTTP，无状态） 大模型客户端可以通过 Model Context Protocol 直接查询诗词，例如在 Claude Code 中添加： bash claude mcp add --transport http poetry http://localhost:1279/mcp | 工具 | 说明 | |------|------| | search_poems | 按字面子串搜索标题、正文或作者，可限定朝代，结果按相关度排序 | | list_poems | 按作者、朝代、体裁筛选诗词 | | random_poem | 随机一首诗词，可限定条件或指定包含某字 | | get_author | 按姓名查询作者小传与作品数 | | get_statistics | 查询总量及可用的朝代、体裁 | | search_poems_by_meaning | 按意思检索，返回约 30 首候选供模型挑选；仅在启用语义检索时提供 | 所有工具都是只读的，并共用服务的 IP 限流。工具一律按名称访问数据，结果中不含 ID，因为 ID 在数据更新后可能变化。search_poems 是字面匹配，名称需要与 lang 选择的简繁写法一致。"
+        },
+        {
+          "title": "搜索功能",
+          "level": 2,
+          "markdown": "|   类型    |       说明       |             示例             |\n| :-------: | :--------------: | :--------------------------: |\n|   `all`   | 全文搜索（默认） |           `?q=月`            |\n|  `title`  |     标题搜索     |    `?q=静夜思&type=title`    |\n| `content` |     内容搜索     | `?q=床前明月光&type=content` |\n| `author`  |     作者搜索     |    `?q=李白&type=author`     |\n\n搜索按子串匹配，结果按相关度排序：标题与查询完全相同的排在最前，搜词牌名（如“声声慢”）时“声声慢·寻寻觅觅”也算完全相同；其次是标题包含、作者名、正文包含。收在《唐诗三百首》《千家诗》《宋词三百首》里的名篇另外加分，所以搜“声声慢”时李清照那首排在第一。分数相同时按 ID 排序，`content` 类型的结果都按 ID 排序。",
+          "plainText": "| 类型 | 说明 | 示例 | | :-------: | :--------------: | :--------------------------: | | all | 全文搜索（默认） | ?q=月 | | title | 标题搜索 | ?q=静夜思&type=title | | content | 内容搜索 | ?q=床前明月光&type=content | | author | 作者搜索 | ?q=李白&type=author | 搜索按子串匹配，结果按相关度排序：标题与查询完全相同的排在最前，搜词牌名（如“声声慢”）时“声声慢·寻寻觅觅”也算完全相同；其次是标题包含、作者名、正文包含。收在《唐诗三百首》《千家诗》《宋词三百首》里的名篇另外加分，所以搜“声声慢”时李清照那首排在第一。分数相同时按 ID 排序，content 类型的结果都按 ID 排序。"
+        },
+        {
+          "title": "语义检索（可选）",
+          "level": 2,
+          "markdown": "语义检索可以用白话、英文描述或记不全的句子找诗，例如“夜里船停在苏州城外，听见寺庙的钟声”能找到《枫桥夜泊》。它把查询向量与每首诗的向量比较，再与关键词搜索的结果融合，名篇另外加分。效果与取舍见 [评测](eval/semantic/README.md)。\n\n启用需要两样东西，缺一样时服务照常运行，只是不提供这项功能：\n\n1. **向量文件** `poetry-vectors.db`：随数据一起发布为 `poetry-vectors.db.zst`（约 200MB），放在主库旁边（默认 `data/poetry-vectors.db`，可用 `VECTORS_PATH` 指定）。它必须与主库来自同一次发布，否则服务拒绝加载。用 Docker 时不必手动下载：配置了 `EMBEDDING_API_URL` 后，容器启动时会下载与数据库配套的向量文件，并随数据库一起更新。\n\n   也可以自己生成，在 Apple M 系列芯片上约需 2 小时，中断后可以续跑：\n\n   ```bash\n   ollama pull bge-m3\n   go run -tags sqlite_fts5 ./cmd/processor embed --db data/poetry.db -o data/poetry-vectors.db\n   ```\n\n2. **嵌入接口**：用同一个模型把查询转成向量，任何 OpenAI 兼容的 `/embeddings` 接口都可以。用本机的 Ollama：\n\n   ```bash\n   ollama pull bge-m3\n   EMBEDDING_API_URL=http://localhost:11434/v1   # 容器内访问宿主机用 http://host.docker.internal:11434/v1\n   ```\n\n   改用云服务时，用 `EMBEDDING_MODEL` 指定它对这个模型的叫法，用 `EMBEDDING_API_KEY` 传密钥。例如[硅基流动](https://siliconflow.cn)：接口 `https://api.siliconflow.cn/v1`，模型 `BAAI/bge-m3`（免费）或 `Pro/BAAI/bge-m3`（付费）。不同服务部署的模型未必完全一致，启用前先确认它产生的向量与向量文件相同：\n\n   ```bash\n   EMBEDDING_API_KEY=... go run -tags sqlite_fts5 ./cmd/processor check-embeddings \\\n     --db data/poetry.db --vectors data/poetry-vectors.db \\\n     --api https://api.siliconflow.cn/v1 --model BAAI/bge-m3 --api-key-env EMBEDDING_API_KEY\n   ```\n\n发布数据时，CI 会复用上一版的向量，只把改动过的诗交给硅基流动嵌入，需要在仓库中配置 `SILICONFLOW_API_KEY`；未配置时只发布数据库。\n\n启用后，服务启动时多花约 2 秒载入向量，常驻内存增加约 350MB。每次检索约 30ms，另加一次嵌入请求的耗时。REST 接口 `/api/v1/poems/semantic` 与 GraphQL 查询 `semanticSearchPoems(query, lang, limit)` 都不分页，用 `limit` 指定条数（默认 20，最多 50）。未启用时 REST 返回 503、GraphQL 返回错误；嵌入接口出错时 REST 返回 502。",
+          "plainText": "语义检索可以用白话、英文描述或记不全的句子找诗，例如“夜里船停在苏州城外，听见寺庙的钟声”能找到《枫桥夜泊》。它把查询向量与每首诗的向量比较，再与关键词搜索的结果融合，名篇另外加分。效果与取舍见 评测。 启用需要两样东西，缺一样时服务照常运行，只是不提供这项功能： 1. **向量文件** poetry-vectors.db：随数据一起发布为 poetry-vectors.db.zst（约 200MB），放在主库旁边（默认 data/poetry-vectors.db，可用 VECTORS_PATH 指定）。它必须与主库来自同一次发布，否则服务拒绝加载。用 Docker 时不必手动下载：配置了 EMBEDDING_API_URL 后，容器启动时会下载与数据库配套的向量文件，并随数据库一起更新。 也可以自己生成，在 Apple M 系列芯片上约需 2 小时，中断后可以续跑： bash ollama pull bge-m3 go run -tags sqlite_fts5 ./cmd/processor embed --db data/poetry.db -o data/poetry-vectors.db 2. **嵌入接口**：用同一个模型把查询转成向量，任何 OpenAI 兼容的 /embeddings 接口都可以。用本机的 Ollama： bash ollama pull bge-m3 EMBEDDING_API_URL=http://localhost:11434/v1 # 容器内访问宿主机用 http://host.docker.internal:11434/v1 改用云服务时，用 EMBEDDING_MODEL 指定它对这个模型的叫法，用 EMBEDDING_API_KEY 传密钥。例如硅基流动：接口 https://api.siliconflow.cn/v1，模型 BAAI/bge-m3（免费）或 Pro/BAAI/bge-m3（付费）。不同服务部署的模型未必完全一致，启用前先确认它产生的向量与向量文件相同： bash EMBEDDING_API_KEY=... go run -tags sqlite_fts5 ./cmd/processor check-embeddings \\ --db data/poetry.db --vectors data/poetry-vectors.db \\ --api https://api.siliconflow.cn/v1 --model BAAI/bge-m3 --api-key-env EMBEDDING_API_KEY 发布数据时，CI 会复用上一版的向量，只把改动过的诗交给硅基流动嵌入，需要在仓库中配置 SILICONFLOW_API_KEY；未配置时只发布数据库。 启用后，服务启动时多花约 2 秒载入向量，常驻内存增加约 350MB。每次检索约 30ms，另加一次嵌入请求的耗时。REST 接口 /api/v1/poems/semantic 与 GraphQL 查询 semanticSearchPoems(query, lang, limit) 都不分页，用 limit 指定条数（默认 20，最多 50）。未启用时 REST 返回 503、GraphQL 返回错误；嵌入接口出错时 REST 返回 502。"
+        },
+        {
+          "title": "数据集",
+          "level": 2,
+          "markdown": "本项目基于 [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) 数据集，使用的是修正了错字、朝代与作者等问题的 [palemoky/chinese-poetry](https://github.com/palemoky/chinese-poetry)（`fix-typo` 分支），包含：\n\n|   分类   |  数量  |   分类   |  数量  |   分类   |  数量  |   分类   |  数量  |\n| :------: | :----: | :------: | :----: | :------: | :----: | :------: | :----: |\n| 五言绝句 | 16,860 | 七言绝句 | 82,744 | 五言律诗 | 59,681 | 七言律诗 | 68,696 |\n|  乐府诗  | 6,714  |  五代词  |  543   |   宋词   | 21,347 |   元曲   | 10,904 |\n|   诗经   |  305   |   楚辞   |   65   |   论语   |   20   | 四书五经 |   14   |\n|   其他   | 76,077 |          |        |          |        |          |        |\n\n```mermaid\npie title 收录数据分布概览 (忽略极小值)\n\"七绝/七律\" : 151440\n\"五绝/五律\" : 76541\n\"宋词/五代词\" : 21890\n\"元曲\" : 10904\n\"乐府诗\" : 6714\n\"其他\" : 76077\n```",
+          "plainText": "本项目基于 chinese-poetry 数据集，使用的是修正了错字、朝代与作者等问题的 palemoky/chinese-poetry（fix-typo 分支），包含： | 分类 | 数量 | 分类 | 数量 | 分类 | 数量 | 分类 | 数量 | | :------: | :----: | :------: | :----: | :------: | :----: | :------: | :----: | | 五言绝句 | 16,860 | 七言绝句 | 82,744 | 五言律诗 | 59,681 | 七言律诗 | 68,696 | | 乐府诗 | 6,714 | 五代词 | 543 | 宋词 | 21,347 | 元曲 | 10,904 | | 诗经 | 305 | 楚辞 | 65 | 论语 | 20 | 四书五经 | 14 | | 其他 | 76,077 | | | | | | | mermaid pie title 收录数据分布概览 (忽略极小值) \"七绝/七律\" : 151440 \"五绝/五律\" : 76541 \"宋词/五代词\" : 21890 \"元曲\" : 10904 \"乐府诗\" : 6714 \"其他\" : 76077"
+        },
+        {
+          "title": "致谢",
+          "level": 2,
+          "markdown": "- 数据来源：[chinese-poetry](https://github.com/chinese-poetry/chinese-poetry)\n- 简繁转换：[gocc](https://github.com/liuzl/gocc)",
+          "plainText": "- 数据来源：chinese-poetry - 简繁转换：gocc"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "📜 诗泉：支持语义搜索的高性能中国古诗词 API 服务",
+      "upstreamIntroduction": "基于 Go 语言的高性能中国古诗词 API 服务，支持 REST、GraphQL 和 MCP 接口，提供简体/繁体中文、爬虫练习场等功能。 在线版：https://poetry.palemoky.com - **高性能**: Go 语言编写，支持并发处理，性能优化（简繁转换 ~300ns/op） - **海量数据**: 包含唐诗、宋词、元曲等近 40 万首诗词 - **强大搜索**: 支持全文搜索、标题/内容/作者分类搜索 - **双语支持**: 同一数据库同时存储简体和繁体中文，通过 ?lang= 参数切换 - **多种接口**: 支持 REST API（附 OpenAPI 文档）、GraphQL 和 MCP - **限流保护**: 内置 IP 限流，防止滥用 - **容器化**: Docker 镜像开箱即用，支持多架构（amd64/arm64） - **智能分类**: 按朝代、作者、诗词类型自动分类 docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest 完整配置参见 docker-compose.yml。 make help # 查看所有可用命令 make build # 构建项目 make process-data # 处理数据 make run-server # 启动服务 make test # 运行测试 搜索依赖 SQLite 的 FTS5 扩展，需要带 sqlite_fts5 构建标签编译。Makefile 已经带上了；直接用 go 命令时要自己加，例如 go test -tags sqlite_fts5 ./...，否则会报 no such module: fts5。 本项目使用 Git Submodules 管理诗词数据，推荐使用以下命令快速克隆： git clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git 如果已经克隆了仓库，可以单独更新 submodules： git submodule update --init --depth 1 所有接口支持 lang 参数切换简繁体： curl \"http://localhost:1279/api/v1/health\" curl \"http://localhost:1279/api/v1/stats\" curl \"http://localhost:1279/api/v1/poems\" curl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\" curl \"http://localhost:1279/api/v1/poems?dynasty=唐\" curl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\" curl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系 curl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\" curl \"http://localhost:1279/api/v1/poems/search?q=静夜思\" curl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\" curl \"http://localhost:1279/api/v1/poems/random\" curl \"http://localhost:1279/api/v1/poems/random?author=李白\" curl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代 curl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景 curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\" curl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/palemoky/chinese-poetry-api/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "docker run -d -p 1279:1279 palemoky/chinese-poetry-api:latest",
+        "source": "README",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "make help          # 查看所有可用命令\nmake build         # 构建项目\nmake process-data  # 处理数据\nmake run-server    # 启动服务\nmake test          # 运行测试",
+        "source": "README",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# 完整克隆（包含 submodules）\ngit clone --recurse-submodules --depth=1 https://github.com/palemoky/chinese-poetry-api.git",
+        "source": "README",
+        "lineStart": 58,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "git submodule update --init --depth 1",
+        "source": "README",
+        "lineStart": 65,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "# 健康检查\ncurl \"http://localhost:1279/api/v1/health\"\n\n# 统计信息\ncurl \"http://localhost:1279/api/v1/stats\"\n\n# 简体中文（默认）\ncurl \"http://localhost:1279/api/v1/poems\"\n\n# 繁体中文\ncurl \"http://localhost:1279/api/v1/poems?lang=zh-Hant\"\n\n# 诗词列表（带过滤，与 /poems/random 使用同一组参数）\ncurl \"http://localhost:1279/api/v1/poems?dynasty=唐\"\ncurl \"http://localhost:1279/api/v1/poems?author=李白&page=2&page_size=50\"\ncurl \"http://localhost:1279/api/v1/poems?dynasty_id=1&type_id=11&type_id=12\" # 多个 type_id 为「或」关系\n\n# 游标翻页：把上一页 pagination.next_cursor 的值回传给 after。\ncurl \"http://localhost:1279/api/v1/poems?page_size=50&after=cG9lbTo0MjA\"\n\n# 搜索诗词，结果按相关度排序\ncurl \"http://localhost:1279/api/v1/poems/search?q=静夜思\"\n\n# 在某个朝代内搜索（也可用 dynasty_id），排序与不限朝代时一致\ncurl \"http://localhost:1279/api/v1/poems/search?q=月&dynasty=唐\"\n\n# 按意思检索（需启用语义检索，见下文）\ncurl \"http://localhost:1279/api/v1/poems/semantic?q=下雪天一个老人独自在小船上钓鱼&limit=10\"\n\n# 随机诗词\ncurl \"http://localhost:1279/api/v1/poems/random\"\n\n# 随机诗词（带过滤）\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白\"\ncurl \"http://localhost:1279/api/v1/poems/random?type=五言绝句\"\ncurl \"http://localhost:1279/api/v1/poems/random?type=唐诗&dynasty=唐\" # 「唐诗」等分类名涵盖整个分类（五言绝句、七言律诗等），不限朝代\ncurl \"http://localhost:1279/api/v1/poems/random?char=春\" # 飞花令等单字场景\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句\"\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&type=五言绝句&dynasty=唐\"\ncurl \"http://localhost:1279/api/v1/poems/random?author=李白&dynasty=唐&type=五言绝句&type=七言绝句&type=五言律诗\"\n\n# 作者列表\ncurl \"http://localhost:1279/api/v1/authors?page=1&page_size=20\"\n\n# 作者详情\ncurl \"http://localhost:1279/api/v1/authors/1\"\n\n# 朝代列表\ncurl \"http://localhost:1279/api/v1/dynasties\"\n\n# 朝代详情\ncurl \"http://localhost:1279/api/v1/dynasties/1\"\n\n# 诗词体裁列表\ncurl \"http://localhost:1279/api/v1/types\"\n\n# 诗词体裁详情\ncurl \"http://localhost:1279/api/v1/types/10\"",
+        "source": "README",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "graphql",
+        "code": "# 繁体中文查询\nquery {\n  poems(lang: ZH_HANT, pageSize: 10) {\n    edges {\n      node {\n        title\n        content\n        author {\n          name\n        }\n      }\n    }\n    totalCount\n  }\n}\n\n# 搜索诗词\nquery {\n  searchPoems(query: \"静夜思\", searchType: TITLE) {\n    edges {\n      node {\n        title\n        author {\n          name\n        }\n      }\n    }\n  }\n}\n\n# 按意思检索（需启用语义检索）\nquery {\n  semanticSearchPoems(query: \"夜里船停在苏州城外，听见寺庙的钟声\", limit: 5) {\n    title\n    author {\n      name\n    }\n  }\n}\n\n# 统计信息\nquery {\n  statistics {\n    totalPoems\n    totalAuthors\n    poemsByDynasty {\n      dynasty {\n        name\n      }\n      count\n    }\n  }\n}",
+        "source": "README",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "claude mcp add --transport http poetry http://localhost:1279/mcp",
+        "source": "README",
+        "lineStart": 211,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "   ollama pull bge-m3\n   go run -tags sqlite_fts5 ./cmd/processor embed --db data/poetry.db -o data/poetry-vectors.db",
+        "source": "README",
+        "lineStart": 247,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "   ollama pull bge-m3\n   EMBEDDING_API_URL=http://localhost:11434/v1   # 容器内访问宿主机用 http://host.docker.internal:11434/v1",
+        "source": "README",
+        "lineStart": 254,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "   EMBEDDING_API_KEY=... go run -tags sqlite_fts5 ./cmd/processor check-embeddings \\\n     --db data/poetry.db --vectors data/poetry-vectors.db \\\n     --api https://api.siliconflow.cn/v1 --model BAAI/bge-m3 --api-key-env EMBEDDING_API_KEY",
+        "source": "README",
+        "lineStart": 261,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "mermaid",
+        "code": "pie title 收录数据分布概览 (忽略极小值)\n\"七绝/七律\" : 151440\n\"五绝/五律\" : 76541\n\"宋词/五代词\" : 21890\n\"元曲\" : 10904\n\"乐府诗\" : 6714\n\"其他\" : 76077",
+        "source": "README",
+        "lineStart": 282,
+        "truncated": false
+      }
+    ]
+  }
+}

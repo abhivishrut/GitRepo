@@ -1,0 +1,599 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-libuv-libuv",
+    "slug": "libuv-libuv",
+    "fullName": "libuv/libuv",
+    "repositoryUrl": "https://github.com/libuv/libuv",
+    "defaultBranch": "v1.x",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md",
+      "bytes": 9987,
+      "truncated": false,
+      "content": "![libuv][libuv_banner]\n\n## Overview\n\nlibuv is a multi-platform support library with a focus on asynchronous I/O. It\nwas primarily developed for use by [Node.js][], but it's also\nused by [Luvit](https://luvit.io/), [Julia](https://julialang.org/),\n[uvloop](https://github.com/MagicStack/uvloop), and [others](https://github.com/libuv/libuv/blob/v1.x/LINKS.md).\n\n## Feature highlights\n\n * Full-featured event loop backed by epoll, kqueue, IOCP, event ports.\n\n * Asynchronous TCP and UDP sockets\n\n * Asynchronous DNS resolution\n\n * Asynchronous file and file system operations\n\n * File system events\n\n * ANSI escape code controlled TTY\n\n * IPC with socket sharing, using Unix domain sockets or named pipes (Windows)\n\n * Child processes\n\n * Thread pool\n\n * Signal handling\n\n * High resolution clock\n\n * Threading and synchronization primitives\n\n## Versioning\n\nStarting with version 1.0.0 libuv follows the [semantic versioning](https://semver.org/)\nscheme. The API change and backwards compatibility rules are those indicated by\nSemVer. libuv will keep a stable ABI across major releases.\n\nThe ABI/API changes can be tracked [here](http://abi-laboratory.pro/tracker/timeline/libuv/).\n\n## Licensing\n\nlibuv is licensed under the MIT license. Check the [LICENSE](LICENSE) and\n[LICENSE-extra](LICENSE-extra) files.\n\nThe documentation is licensed under the CC BY 4.0 license. Check the\n[LICENSE-docs file](LICENSE-docs).\n\n## Community\n\n * [Support](https://github.com/libuv/libuv/discussions)\n * [Mailing list](https://groups.google.com/group/libuv)\n\n## Documentation\n\n### Official documentation\n\nLocated in the docs/ subdirectory. It uses the [Sphinx](https://www.sphinx-doc.org/)\nframework, which makes it possible to build the documentation in multiple\nformats.\n\nShow different supported building options:\n\n```bash\n$ make help\n```\n\nBuild documentation as HTML:\n\n```bash\n$ make html\n```\n\nBuild documentation as HTML and live reload it when it changes (this requires\nsphinx-autobuild to be installed and is only supported on Unix):\n\n```bash\n$ make livehtml\n```\n\nBuild documentation as man pages:\n\n```bash\n$ make man\n```\n\nBuild documentation as ePub:\n\n```bash\n$ make epub\n```\n\nNOTE: Windows users need to use make.bat instead of plain 'make'.\n\nDocumentation can be browsed online [here](https://docs.libuv.org).\n\nThe [tests and benchmarks](https://github.com/libuv/libuv/tree/master/test)\nalso serve as API specification and usage examples.\n\n### Other resources\n\n * [LXJS 2012 talk](https://www.youtube.com/watch?v=nGn60vDSxQ4)\n   &mdash; High-level introductory talk about libuv.\n * [libuv-dox](https://github.com/thlorenz/libuv-dox)\n   &mdash; Documenting types and methods of libuv, mostly by reading uv.h.\n * [learnuv](https://github.com/thlorenz/learnuv)\n   &mdash; Learn uv for fun and profit, a self guided workshop to libuv.\n\nThese resources are not handled by libuv maintainers and might be out of\ndate. Please verify it before opening new issues.\n\n## Downloading\n\nlibuv can be downloaded either from the\n[GitHub repository](https://github.com/libuv/libuv)\nor from the [downloads site](https://dist.libuv.org/dist/).\n\nBefore verifying the git tags or signature files, importing the relevant keys\nis necessary. Key IDs are listed in the\n[MAINTAINERS](https://github.com/libuv/libuv/blob/master/MAINTAINERS.md)\nfile, but are also available as git blob objects for easier use.\n\nImporting a key the usual way:\n\n```bash\n$ gpg --keyserver pool.sks-keyservers.net --recv-keys AE9BC059\n```\n\nImporting a key from a git blob object:\n\n```bash\n$ git show pubkey-saghul | gpg --import\n```\n\n### Verifying releases\n\nGit tags are signed with the developer's key, they can be verified as follows:\n\n```bash\n$ git verify-tag v1.6.1\n```\n\nStarting with libuv 1.7.0, the tarballs stored in the\n[downloads site](https://dist.libuv.org/dist/) are signed and an accompanying\nsignature file sit alongside each. Once both the release tarball and the\nsignature file are downloaded, the file can be verified as follows:\n\n```bash\n$ gpg --verify libuv-1.7.0.tar.gz.sign\n```\n\n## Build Instructions\n\nFor UNIX-like platforms, including macOS, there are two build methods:\nautotools or [CMake][].\n\nFor Windows, [CMake][] is the only supported build method and has the\nfollowing prerequisites:\n\n<details>\n\n* One of:\n  * [Visual C++ Build Tools][]\n  * [Visual Studio 2015 Update 3][], all editions\n    including the Community edition (remember to select\n    \"Common Tools for Visual C++ 2015\" feature during installation).\n  * [Visual Studio 2017][], any edition (including the Build Tools SKU).\n    **Required Components:** \"MSbuild\", \"VC++ 2017 v141 toolset\" and one of the\n    Windows SDKs (10 or 8.1).\n* Basic Unix tools required for some tests,\n  [Git for Windows][] includes Git Bash\n  and tools which can be included in the global `PATH`.\n\n</details>\n\nTo build with autotools:\n\n```bash\n$ sh autogen.sh\n$ ./configure\n$ make\n$ make check\n$ make install\n```\n\nTo build with [CMake][]:\n\n```bash\n$ cmake -B build -DBUILD_TESTING=ON         # generate project with tests\n$ cmake --build build                       # add `-j <n>` with cmake >= 3.12\n\n# Run tests:\n$ (cd build && ctest -C Debug --output-on-failure)\n\n# Or manually run tests:\n$ build/uv_run_tests                        # shared library build\n$ build/uv_run_tests_a                      # static library build\n```\n\nTo cross-compile with [CMake][] (unsupported but generally works):\n\n```bash\n$ cmake ../..                 \\\n  -DCMAKE_SYSTEM_NAME=Windows \\\n  -DCMAKE_SYSTEM_VERSION=6.1  \\\n  -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc\n```\n\n### Install with Homebrew\n\n```bash\n$ brew install --HEAD libuv\n```\n\nNote to macOS users:\n\nMake sure that you specify the architecture you wish to build for in the\n\"ARCHS\" flag. You can specify more than one by delimiting with a space\n(e.g. \"x86_64 i386\").\n\n### Install with vcpkg\n\n```bash\n$ git clone https://github.com/microsoft/vcpkg.git\n$ ./bootstrap-vcpkg.bat # for powershell\n$ ./bootstrap-vcpkg.sh # for bash\n$ ./vcpkg install libuv\n```\n\n### Install with Conan\n\nYou can install pre-built binaries for libuv or build it from source using [Conan](https://conan.io/). Use the following command:\n\n```bash\nconan install --requires=\"libuv/[*]\" --build=missing\n```\n\nThe libuv Conan recipe is kept up to date by Conan maintainers and community contributors.\nIf the version is out of date, please [create an issue or pull request](https://github.com/conan-io/conan-center-index) on the ConanCenterIndex repository.\n\n\n### Running tests\n\nSome tests are timing sensitive. Relaxing test timeouts may be necessary\non slow or overloaded machines:\n\n```bash\n$ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s\n```\n\n#### Run one test\n\nThe list of all tests is in `test/test-list.h`.\n\nThis invocation will cause the test driver to fork and execute `TEST_NAME` in\na child process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME\n```\n\nThis invocation will cause the test driver to execute the test in\nthe same process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME TEST_NAME\n```\n\n#### Debugging tools\n\nWhen running the test from within the test driver process\n(`build/uv_run_tests_a TEST_NAME TEST_NAME`), tools like gdb and valgrind\nwork normally.\n\nWhen running the test from a child of the test driver process\n(`build/uv_run_tests_a TEST_NAME`), use these tools in a fork-aware manner.\n\n##### Fork-aware gdb\n\nUse the [follow-fork-mode](https://sourceware.org/gdb/onlinedocs/gdb/Forks.html) setting:\n\n```\n$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...\n```\n\n##### Fork-aware valgrind\n\nUse the `--trace-children=yes` parameter:\n\n```bash\n$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME\n```\n\n### Running benchmarks\n\nSee the section on running tests.\nThe benchmark driver is `./uv_run_benchmarks_a` and the benchmarks are\nlisted in `test/benchmark-list.h`.\n\n## Supported Platforms\n\nCheck the [SUPPORTED_PLATFORMS file](SUPPORTED_PLATFORMS.md).\n\n### `-fno-strict-aliasing`\n\nIt is recommended to turn on the `-fno-strict-aliasing` compiler flag in\nprojects that use libuv. The use of ad hoc \"inheritance\" in the libuv API\nmay not be safe in the presence of compiler optimizations that depend on\nstrict aliasing.\n\nMSVC does not have an equivalent flag but it also does not appear to need it\nat the time of writing (December 2019.)\n\n### AIX Notes\n\nAIX compilation using IBM XL C/C++ requires version 12.1 or greater.\n\nAIX support for filesystem events requires the non-default IBM `bos.ahafs`\npackage to be installed.  This package provides the AIX Event Infrastructure\nthat is detected by `autoconf`.\n[IBM documentation](http://www.ibm.com/developerworks/aix/library/au-aix_event_infrastructure/)\ndescribes the package in more detail.\n\n### z/OS Notes\n\nz/OS compilation requires [ZOSLIB](https://github.com/ibmruntimes/zoslib) to be installed. When building with [CMake][], use the flag `-DZOSLIB_DIR` to specify the path to [ZOSLIB](https://github.com/ibmruntimes/zoslib):\n\n```bash\n$ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib)\n$ cmake --build build\n```\n\nz/OS creates System V semaphores and message queues. These persist on the system\nafter the process terminates unless the event loop is closed.\n\nUse the `ipcrm` command to manually clear up System V resources.\n\n## Patches\n\nSee the [guidelines for contributing][].\n\n[CMake]: https://cmake.org/\n[node.js]: https://nodejs.org/\n[guidelines for contributing]: https://github.com/libuv/libuv/blob/master/CONTRIBUTING.md\n[libuv_banner]: https://raw.githubusercontent.com/libuv/libuv/master/img/banner.png\n[Visual C++ Build Tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/\n[Visual Studio 2015 Update 3]: https://www.visualstudio.com/vs/older-downloads/\n[Visual Studio 2017]: https://www.visualstudio.com/downloads/\n[Git for Windows]: https://git-scm.com/download/win\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md",
+        "content": "# CONTRIBUTING\n\nThe libuv project welcomes new contributors. This document will guide you\nthrough the process.\n\n\n### FORK\n\nFork the project [on GitHub](https://github.com/libuv/libuv) and check out\nyour copy.\n\n```\n$ git clone https://github.com/username/libuv.git\n$ cd libuv\n$ git remote add upstream https://github.com/libuv/libuv.git\n```\n\nNow decide if you want your feature or bug fix to go into the master branch\nor the stable branch.  As a rule of thumb, bug fixes go into the stable branch\nwhile new features go into the master branch.\n\nThe stable branch is effectively frozen; patches that change the libuv\nAPI/ABI or affect the run-time behavior of applications get rejected.\n\nIn case of doubt, open an issue in the [issue tracker][], post your question\nto the [libuv discussions forum], or message the [libuv mailing list].\n\nEspecially do so if you plan to work on something big. Nothing is more\nfrustrating than seeing your hard work go to waste because your vision does not\nalign with that of the [project maintainers].\n\n\n### BRANCH\n\nOkay, so you have decided on the proper branch.  Create a feature branch\nand start hacking:\n\n```\n$ git checkout -b my-feature-branch -t origin/v1.x\n```\n\n(Where v1.x is the latest stable branch as of this writing.)\n\n### CODE\n\nPlease adhere to libuv's code style. In general it follows the conventions from\nthe [Google C/C++ style guide]. Some of the key points, as well as some\nadditional guidelines, are enumerated below.\n\n* Code that is specific to unix-y platforms should be placed in `src/unix`, and\n  declarations go into `include/uv/unix.h`.\n\n* Source code that is Windows-specific goes into `src/win`, and related\n  publicly exported types, functions and macro declarations should generally\n  be declared in `include/uv/win.h`.\n\n* Names should be descriptive and concise.\n\n* All the symbols and types that libuv makes available publicly should be\n  prefixed with `uv_` (or `UV_` in case of macros).\n\n* Internal, non-static functions should be prefixed with `uv__`.\n\n* Use two spaces and no tabs.\n\n* Lines should be wrapped at 80 characters.\n\n* Ensure that lines have no trailing whitespace, and use unix-style (LF) line\n  endings.\n\n* Use C89-compliant syntax. In other words, variables can only be declared at\n  the top of a scope (function, if/for/while-block).\n\n* When writing comments, use properly constructed sentences, including\n  punctuation.\n\n* When documenting APIs and/or source code, don't make assumptions or make\n  implications about race, gender, religion, political orientation or anything\n  else that isn't relevant to the project.\n\n* Remember that source code usually gets written once and read often: ensure\n  the reader doesn't have to make guesses. Make sure that the purpose and inner\n  logic are either obvious to a reasonably skilled professional, or add a\n  comment that explains it.\n\n\n### COMMIT\n\nMake sure git knows your name and email address:\n\n```\n$ git config --global user.name \"J. Random User\"\n$ git config --global user.email \"j.random.user@example.com\"\n```\n\nWriting good commit logs is important.  A commit log should describe what\nchanged and why.  Follow these guidelines when writing one:\n\n1. The first line should be 50 characters or less and contain a short\n   description of the change prefixed with the name of the changed\n   subsystem (e.g. \"net: add localAddress and localPort to Socket\").\n2. Keep the second line blank.\n3. Wrap all other lines at 72 columns.\n\nA good commit log looks like this:\n\n```\nsubsystem: explaining the commit in one line\n\nBody of commit message is a few lines of text, explaining things\nin more detail, possibly giving some background about the issue\nbeing fixed, etc etc.\n\nThe body of the commit message can be several paragraphs, and\nplease do proper word-wrap and keep columns shorter than about\n72 characters or so. That way `git log` will show things\nnicely even when it is indented.\n```\n\nThe header line should be meaningful; it is what other people see when they\nrun `git shortlog` or `git log --oneline`.\n\nCheck the output of `git log --oneline files_that_you_changed` to find out\nwhat subsystem (or subsystems) your changes touch.\n\n\n### REBASE\n\nUse `git rebase` (not `git merge`) to sync your work from time to time.\n\n```\n$ git fetch upstream\n$ git rebase upstream/v1.x  # or upstream/master\n```\n\n\n### TEST\n\nBug fixes and features should come with tests.  Add your tests in the\n`test/` directory. Each new test needs to be registered in `test/test-list.h`.\n\nIf you add a new test file, it needs to be registered in three places:\n- `CMakeLists.txt`: add the file's name to the `uv_test_sources` list.\n- `Makefile.am`: add the file's name to the `test_run_tests_SOURCES` list.\n\nLook at other tests to see how they should be structured (license boilerplate,\nthe way entry points are declared, etc.).\n\nCheck README.md file to find out how to run the test suite and make sure that\nthere are no test regressions.\n\n### PUSH\n\n```\n$ git push origin my-feature-branch\n```\n\nGo to https://github.com/username/libuv and select your feature branch.  Click\nthe 'Pull Request' button and fill out the form.\n\nPull requests are usually reviewed within a few days.  If there are comments\nto address, apply your changes in a separate commit and push that to your\nfeature branch.  Post a comment in the pull request afterwards; GitHub does\nnot send out notifications when you add commits.\n\n\n[issue tracker]: https://github.com/libuv/libuv/issues\n[libuv mailing list]: http://groups.google.com/group/libuv\n[libuv discussions forum]: https://github.com/libuv/libuv/discussions\n[Google C/C++ style guide]: https://google.github.io/styleguide/cppguide.html\n[project maintainers]: https://github.com/libuv/libuv/blob/master/MAINTAINERS.md\n",
+        "bytes": 5740,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/libuv/libuv/v1.x/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nCurrently, we are providing security updates for the latest release in the v1.x series:\n\n| Version | Supported          |\n| ------- | ------------------ |\n| Latest v1.x  | :white_check_mark: |\n\n## Reporting a Vulnerability\n\nIf you believe you have found an active security vulnerability in `libuv`, please report it to libuv-security@googlegroups.com. Please report all other issues on the github issue tracker. We have been forced to terminate the ability to use Github's private vulnerability reporting due to a flood of AI-generated report spam, and a lack of sufficient moderation tools to manage the false reports.\n\nThis will allow us to assess the risk and make a fix available before we add a bug report to the GitHub repository and issue a Github security advisory and assign a CVE.\n\nPlease do:\n\n* Provide as much information as you can about the vulnerability.\n* Provide details about your configuration and environment, if applicable.\n\nPlease do not:\n\n* Post any information about the vulnerability in public places.\n* Attempt to exploit the vulnerability yourself.\n\nWe take all security bugs seriously. Thank you for improving the security of `libuv`. We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.\n",
+        "bytes": 1321,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/libuv/libuv/v1.x/LICENSE",
+        "content": "Copyright (c) 2015-present libuv project contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to\ndeal in the Software without restriction, including without limitation the\nrights to use, copy, modify, merge, publish, distribute, sublicense, and/or\nsell copies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS\nIN THE SOFTWARE.\n",
+        "bytes": 1079,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Overview",
+        "level": 2,
+        "markdown": "libuv is a multi-platform support library with a focus on asynchronous I/O. It\nwas primarily developed for use by [Node.js][], but it's also\nused by [Luvit](https://luvit.io/), [Julia](https://julialang.org/),\n[uvloop](https://github.com/MagicStack/uvloop), and [others](https://github.com/libuv/libuv/blob/v1.x/LINKS.md).",
+        "plainText": "libuv is a multi-platform support library with a focus on asynchronous I/O. It was primarily developed for use by [Node.js][], but it's also used by Luvit, Julia, uvloop, and others.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Feature highlights",
+        "level": 2,
+        "markdown": "* Full-featured event loop backed by epoll, kqueue, IOCP, event ports.\n\n * Asynchronous TCP and UDP sockets\n\n * Asynchronous DNS resolution\n\n * Asynchronous file and file system operations\n\n * File system events\n\n * ANSI escape code controlled TTY\n\n * IPC with socket sharing, using Unix domain sockets or named pipes (Windows)\n\n * Child processes\n\n * Thread pool\n\n * Signal handling\n\n * High resolution clock\n\n * Threading and synchronization primitives",
+        "plainText": "* Full-featured event loop backed by epoll, kqueue, IOCP, event ports. * Asynchronous TCP and UDP sockets * Asynchronous DNS resolution * Asynchronous file and file system operations * File system events * ANSI escape code controlled TTY * IPC with socket sharing, using Unix domain sockets or named pipes (Windows) * Child processes * Thread pool * Signal handling * High resolution clock * Threading and synchronization primitives",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Versioning",
+        "level": 2,
+        "markdown": "Starting with version 1.0.0 libuv follows the [semantic versioning](https://semver.org/)\nscheme. The API change and backwards compatibility rules are those indicated by\nSemVer. libuv will keep a stable ABI across major releases.\n\nThe ABI/API changes can be tracked [here](http://abi-laboratory.pro/tracker/timeline/libuv/).",
+        "plainText": "Starting with version 1.0.0 libuv follows the semantic versioning scheme. The API change and backwards compatibility rules are those indicated by SemVer. libuv will keep a stable ABI across major releases. The ABI/API changes can be tracked here.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Licensing",
+        "level": 2,
+        "markdown": "libuv is licensed under the MIT license. Check the [LICENSE](LICENSE) and\n[LICENSE-extra](LICENSE-extra) files.\n\nThe documentation is licensed under the CC BY 4.0 license. Check the\n[LICENSE-docs file](LICENSE-docs).",
+        "plainText": "libuv is licensed under the MIT license. Check the LICENSE and LICENSE-extra files. The documentation is licensed under the CC BY 4.0 license. Check the LICENSE-docs file.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "* [Support](https://github.com/libuv/libuv/discussions)\n * [Mailing list](https://groups.google.com/group/libuv)",
+        "plainText": "* Support * Mailing list",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "### Official documentation\n\nLocated in the docs/ subdirectory. It uses the [Sphinx](https://www.sphinx-doc.org/)\nframework, which makes it possible to build the documentation in multiple\nformats.\n\nShow different supported building options:\n\n```bash\n$ make help\n```\n\nBuild documentation as HTML:\n\n```bash\n$ make html\n```\n\nBuild documentation as HTML and live reload it when it changes (this requires\nsphinx-autobuild to be installed and is only supported on Unix):\n\n```bash\n$ make livehtml\n```\n\nBuild documentation as man pages:\n\n```bash\n$ make man\n```\n\nBuild documentation as ePub:\n\n```bash\n$ make epub\n```\n\nNOTE: Windows users need to use make.bat instead of plain 'make'.\n\nDocumentation can be browsed online [here](https://docs.libuv.org).\n\nThe [tests and benchmarks](https://github.com/libuv/libuv/tree/master/test)\nalso serve as API specification and usage examples.\n\n### Other resources\n\n * [LXJS 2012 talk](https://www.youtube.com/watch?v=nGn60vDSxQ4)\n   &mdash; High-level introductory talk about libuv.\n * [libuv-dox](https://github.com/thlorenz/libuv-dox)\n   &mdash; Documenting types and methods of libuv, mostly by reading uv.h.\n * [learnuv](https://github.com/thlorenz/learnuv)\n   &mdash; Learn uv for fun and profit, a self guided workshop to libuv.\n\nThese resources are not handled by libuv maintainers and might be out of\ndate. Please verify it before opening new issues.",
+        "plainText": "### Official documentation Located in the docs/ subdirectory. It uses the Sphinx framework, which makes it possible to build the documentation in multiple formats. Show different supported building options: bash $ make help Build documentation as HTML: bash $ make html Build documentation as HTML and live reload it when it changes (this requires sphinx-autobuild to be installed and is only supported on Unix): bash $ make livehtml Build documentation as man pages: bash $ make man Build documentation as ePub: bash $ make epub NOTE: Windows users need to use make.bat instead of plain 'make'. Documentation can be browsed online here. The tests and benchmarks also serve as API specification and usage examples. ### Other resources * LXJS 2012 talk — High-level introductory talk about libuv. * libuv-dox — Documenting types and methods of libuv, mostly by reading uv.h. * learnuv — Learn uv for fun and profit, a self guided workshop to libuv. These resources are not handled by libuv maintainers and might be out of date. Please verify it before opening new issues.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Official documentation",
+        "level": 3,
+        "markdown": "Located in the docs/ subdirectory. It uses the [Sphinx](https://www.sphinx-doc.org/)\nframework, which makes it possible to build the documentation in multiple\nformats.\n\nShow different supported building options:\n\n```bash\n$ make help\n```\n\nBuild documentation as HTML:\n\n```bash\n$ make html\n```\n\nBuild documentation as HTML and live reload it when it changes (this requires\nsphinx-autobuild to be installed and is only supported on Unix):\n\n```bash\n$ make livehtml\n```\n\nBuild documentation as man pages:\n\n```bash\n$ make man\n```\n\nBuild documentation as ePub:\n\n```bash\n$ make epub\n```\n\nNOTE: Windows users need to use make.bat instead of plain 'make'.\n\nDocumentation can be browsed online [here](https://docs.libuv.org).\n\nThe [tests and benchmarks](https://github.com/libuv/libuv/tree/master/test)\nalso serve as API specification and usage examples.",
+        "plainText": "Located in the docs/ subdirectory. It uses the Sphinx framework, which makes it possible to build the documentation in multiple formats. Show different supported building options: bash $ make help Build documentation as HTML: bash $ make html Build documentation as HTML and live reload it when it changes (this requires sphinx-autobuild to be installed and is only supported on Unix): bash $ make livehtml Build documentation as man pages: bash $ make man Build documentation as ePub: bash $ make epub NOTE: Windows users need to use make.bat instead of plain 'make'. Documentation can be browsed online here. The tests and benchmarks also serve as API specification and usage examples.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Other resources",
+        "level": 3,
+        "markdown": "* [LXJS 2012 talk](https://www.youtube.com/watch?v=nGn60vDSxQ4)\n   &mdash; High-level introductory talk about libuv.\n * [libuv-dox](https://github.com/thlorenz/libuv-dox)\n   &mdash; Documenting types and methods of libuv, mostly by reading uv.h.\n * [learnuv](https://github.com/thlorenz/learnuv)\n   &mdash; Learn uv for fun and profit, a self guided workshop to libuv.\n\nThese resources are not handled by libuv maintainers and might be out of\ndate. Please verify it before opening new issues.",
+        "plainText": "* LXJS 2012 talk — High-level introductory talk about libuv. * libuv-dox — Documenting types and methods of libuv, mostly by reading uv.h. * learnuv — Learn uv for fun and profit, a self guided workshop to libuv. These resources are not handled by libuv maintainers and might be out of date. Please verify it before opening new issues.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Downloading",
+        "level": 2,
+        "markdown": "libuv can be downloaded either from the\n[GitHub repository](https://github.com/libuv/libuv)\nor from the [downloads site](https://dist.libuv.org/dist/).\n\nBefore verifying the git tags or signature files, importing the relevant keys\nis necessary. Key IDs are listed in the\n[MAINTAINERS](https://github.com/libuv/libuv/blob/master/MAINTAINERS.md)\nfile, but are also available as git blob objects for easier use.\n\nImporting a key the usual way:\n\n```bash\n$ gpg --keyserver pool.sks-keyservers.net --recv-keys AE9BC059\n```\n\nImporting a key from a git blob object:\n\n```bash\n$ git show pubkey-saghul | gpg --import\n```\n\n### Verifying releases\n\nGit tags are signed with the developer's key, they can be verified as follows:\n\n```bash\n$ git verify-tag v1.6.1\n```\n\nStarting with libuv 1.7.0, the tarballs stored in the\n[downloads site](https://dist.libuv.org/dist/) are signed and an accompanying\nsignature file sit alongside each. Once both the release tarball and the\nsignature file are downloaded, the file can be verified as follows:\n\n```bash\n$ gpg --verify libuv-1.7.0.tar.gz.sign\n```",
+        "plainText": "libuv can be downloaded either from the GitHub repository or from the downloads site. Before verifying the git tags or signature files, importing the relevant keys is necessary. Key IDs are listed in the MAINTAINERS file, but are also available as git blob objects for easier use. Importing a key the usual way: bash $ gpg --keyserver pool.sks-keyservers.net --recv-keys AE9BC059 Importing a key from a git blob object: bash $ git show pubkey-saghul | gpg --import ### Verifying releases Git tags are signed with the developer's key, they can be verified as follows: bash $ git verify-tag v1.6.1 Starting with libuv 1.7.0, the tarballs stored in the downloads site are signed and an accompanying signature file sit alongside each. Once both the release tarball and the signature file are downloaded, the file can be verified as follows: bash $ gpg --verify libuv-1.7.0.tar.gz.sign",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Verifying releases",
+        "level": 3,
+        "markdown": "Git tags are signed with the developer's key, they can be verified as follows:\n\n```bash\n$ git verify-tag v1.6.1\n```\n\nStarting with libuv 1.7.0, the tarballs stored in the\n[downloads site](https://dist.libuv.org/dist/) are signed and an accompanying\nsignature file sit alongside each. Once both the release tarball and the\nsignature file are downloaded, the file can be verified as follows:\n\n```bash\n$ gpg --verify libuv-1.7.0.tar.gz.sign\n```",
+        "plainText": "Git tags are signed with the developer's key, they can be verified as follows: bash $ git verify-tag v1.6.1 Starting with libuv 1.7.0, the tarballs stored in the downloads site are signed and an accompanying signature file sit alongside each. Once both the release tarball and the signature file are downloaded, the file can be verified as follows: bash $ gpg --verify libuv-1.7.0.tar.gz.sign",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Build Instructions",
+        "level": 2,
+        "markdown": "For UNIX-like platforms, including macOS, there are two build methods:\nautotools or [CMake][].\n\nFor Windows, [CMake][] is the only supported build method and has the\nfollowing prerequisites:\n\n<details>\n\n* One of:\n  * [Visual C++ Build Tools][]\n  * [Visual Studio 2015 Update 3][], all editions\n    including the Community edition (remember to select\n    \"Common Tools for Visual C++ 2015\" feature during installation).\n  * [Visual Studio 2017][], any edition (including the Build Tools SKU).\n    **Required Components:** \"MSbuild\", \"VC++ 2017 v141 toolset\" and one of the\n    Windows SDKs (10 or 8.1).\n* Basic Unix tools required for some tests,\n  [Git for Windows][] includes Git Bash\n  and tools which can be included in the global `PATH`.\n\n</details>\n\nTo build with autotools:\n\n```bash\n$ sh autogen.sh\n$ ./configure\n$ make\n$ make check\n$ make install\n```\n\nTo build with [CMake][]:\n\n```bash\n$ cmake -B build -DBUILD_TESTING=ON         # generate project with tests\n$ cmake --build build                       # add `-j <n>` with cmake >= 3.12",
+        "plainText": "For UNIX-like platforms, including macOS, there are two build methods: autotools or [CMake][]. For Windows, [CMake][] is the only supported build method and has the following prerequisites: * One of: * [Visual C++ Build Tools][] * [Visual Studio 2015 Update 3][], all editions including the Community edition (remember to select \"Common Tools for Visual C++ 2015\" feature during installation). * [Visual Studio 2017][], any edition (including the Build Tools SKU). **Required Components:** \"MSbuild\", \"VC++ 2017 v141 toolset\" and one of the Windows SDKs (10 or 8.1). * Basic Unix tools required for some tests, [Git for Windows][] includes Git Bash and tools which can be included in the global PATH. To build with autotools: bash $ sh autogen.sh $ ./configure $ make $ make check $ make install To build with [CMake][]: bash $ cmake -B build -DBUILD_TESTING=ON # generate project with tests $ cmake --build build # add -j with cmake >= 3.12",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Run tests:",
+        "level": 1,
+        "markdown": "$ (cd build && ctest -C Debug --output-on-failure)",
+        "plainText": "$ (cd build && ctest -C Debug --output-on-failure)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Or manually run tests:",
+        "level": 1,
+        "markdown": "$ build/uv_run_tests                        # shared library build\n$ build/uv_run_tests_a                      # static library build\n```\n\nTo cross-compile with [CMake][] (unsupported but generally works):\n\n```bash\n$ cmake ../..                 \\\n  -DCMAKE_SYSTEM_NAME=Windows \\\n  -DCMAKE_SYSTEM_VERSION=6.1  \\\n  -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc\n```\n\n### Install with Homebrew\n\n```bash\n$ brew install --HEAD libuv\n```\n\nNote to macOS users:\n\nMake sure that you specify the architecture you wish to build for in the\n\"ARCHS\" flag. You can specify more than one by delimiting with a space\n(e.g. \"x86_64 i386\").\n\n### Install with vcpkg\n\n```bash\n$ git clone https://github.com/microsoft/vcpkg.git\n$ ./bootstrap-vcpkg.bat # for powershell\n$ ./bootstrap-vcpkg.sh # for bash\n$ ./vcpkg install libuv\n```\n\n### Install with Conan\n\nYou can install pre-built binaries for libuv or build it from source using [Conan](https://conan.io/). Use the following command:\n\n```bash\nconan install --requires=\"libuv/[*]\" --build=missing\n```\n\nThe libuv Conan recipe is kept up to date by Conan maintainers and community contributors.\nIf the version is out of date, please [create an issue or pull request](https://github.com/conan-io/conan-center-index) on the ConanCenterIndex repository.\n\n\n### Running tests\n\nSome tests are timing sensitive. Relaxing test timeouts may be necessary\non slow or overloaded machines:\n\n```bash\n$ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s\n```\n\n#### Run one test\n\nThe list of all tests is in `test/test-list.h`.\n\nThis invocation will cause the test driver to fork and execute `TEST_NAME` in\na child process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME\n```\n\nThis invocation will cause the test driver to execute the test in\nthe same process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME TEST_NAME\n```\n\n#### Debugging tools\n\nWhen running the test from within the test driver process\n(`build/uv_run_tests_a TEST_NAME TEST_NAME`), tools like gdb and valgrind\nwork normally.\n\nWhen running the test from a child of the test driver process\n(`build/uv_run_tests_a TEST_NAME`), use these tools in a fork-aware manner.\n\n##### Fork-aware gdb\n\nUse the [follow-fork-mode](https://sourceware.org/gdb/onlinedocs/gdb/Forks.html) setting:\n\n```\n$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...\n```\n\n##### Fork-aware valgrind\n\nUse the `--trace-children=yes` parameter:\n\n```bash\n$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME\n```\n\n### Running benchmarks\n\nSee the section on running tests.\nThe benchmark driver is `./uv_run_benchmarks_a` and the benchmarks are\nlisted in `test/benchmark-list.h`.\n\n## Supported Platforms\n\nCheck the [SUPPORTED_PLATFORMS file](SUPPORTED_PLATFORMS.md).\n\n### `-fno-strict-aliasing`\n\nIt is recommended to turn on the `-fno-strict-aliasing` compiler flag in\nprojects that use libuv. The use of ad hoc \"inheritance\" in the libuv API\nmay not be safe in the presence of compiler optimizations that depend on\nstrict aliasing.\n\nMSVC does not have an equivalent flag but it also does not appear to need it\nat the time of writing (December 2019.)\n\n### AIX Notes\n\nAIX compilation using IBM XL C/C++ requires version 12.1 or greater.\n\nAIX support for filesystem events requires the non-default IBM `bos.ahafs`\npackage to be installed.  This package provides the AIX Event Infrastructure\nthat is detected by `autoconf`.\n[IBM documentation](http://www.ibm.com/developerworks/aix/library/au-aix_event_infrastructure/)\ndescribes the package in more detail.\n\n### z/OS Notes\n\nz/OS compilation requires [ZOSLIB](https://github.com/ibmruntimes/zoslib) to be installed. When building with [CMake][], use the flag `-DZOSLIB_DIR` to specify the path to [ZOSLIB](https://github.com/ibmruntimes/zoslib):\n\n```bash\n$ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib)\n$ cmake --build build\n```\n\nz/OS creates System V semaphores and message queues. These persist on the system\nafter the process terminates unless the event loop is closed.\n\nUse the `ipcrm` command to manually clear up System V resources.\n\n## Patches\n\nSee the [guidelines for contributing][].\n\n[CMake]: https://cmake.org/\n[node.js]: https://nodejs.org/\n[guidelines for contributing]: https://github.com/libuv/libuv/blob/master/CONTRIBUTING.md\n[libuv_banner]: https://raw.githubusercontent.com/libuv/libuv/master/img/banner.png\n[Visual C++ Build Tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/\n[Visual Studio 2015 Update 3]: https://www.visualstudio.com/vs/older-downloads/\n[Visual Studio 2017]: https://www.visualstudio.com/downloads/\n[Git for Windows]: https://git-scm.com/download/win",
+        "plainText": "$ build/uv_run_tests # shared library build $ build/uv_run_tests_a # static library build To cross-compile with [CMake][] (unsupported but generally works): bash $ cmake ../.. \\ -DCMAKE_SYSTEM_NAME=Windows \\ -DCMAKE_SYSTEM_VERSION=6.1 \\ -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc ### Install with Homebrew bash $ brew install --HEAD libuv Note to macOS users: Make sure that you specify the architecture you wish to build for in the \"ARCHS\" flag. You can specify more than one by delimiting with a space (e.g. \"x86_64 i386\"). ### Install with vcpkg bash $ git clone https://github.com/microsoft/vcpkg.git $ ./bootstrap-vcpkg.bat # for powershell $ ./bootstrap-vcpkg.sh # for bash $ ./vcpkg install libuv ### Install with Conan You can install pre-built binaries for libuv or build it from source using Conan. Use the following command: bash conan install --requires=\"libuv/[*]\" --build=missing The libuv Conan recipe is kept up to date by Conan maintainers and community contributors. If the version is out of date, please create an issue or pull request on the ConanCenterIndex repository. ### Running tests Some tests are timing sensitive. Relaxing test timeouts may be necessary on slow or overloaded machines: bash $ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s #### Run one test The list of all tests is in test/test-list.h. This invocation will cause the test driver to fork and execute TEST_NAME in a child process: bash $ build/uv_run_tests_a TEST_NAME This invocation will cause the test driver to execute the test in the same process: bash $ build/uv_run_tests_a TEST_NAME TEST_NAME #### Debugging tools When running the test from within the test driver process (build/uv_run_tests_a TEST_NAME TEST_NAME), tools like gdb and valgrind work normally. When running the test from a child of the test driver process (build/uv_run_tests_a TEST_NAME), use these tools in a fork-aware manner. ##### Fork-aware gdb Use the follow-fork-mode setting: $ gdb --args build/uv_run_tests_a TEST_NAME (gdb) set follow-fork-mode child ... ##### Fork-aware valgrind Use the --trace-children=yes parameter: bash $ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME ### Running benchmarks See the section on running tests. The benchmark driver is ./uv_run_benchmarks_a and the benchmarks are listed in test/benchmark-list.h. ## Supported Platforms Check the SUPPORTED_PLATFORMS file. ### -fno-strict-aliasing It is recommended to turn on the -fno-strict-aliasing compiler flag in projects that use libuv. The use of ad hoc \"inheritance\" in the libuv API may not be safe in the presence of compiler optimizations that depend on strict aliasing. MSVC does not have an equivalent flag but it also does not appear to need it at the time of writing (December 2019.) ### AIX Notes AIX compilation using IBM XL C/C++ requires version 12.1 or greater. AIX support for filesystem events requires the non-default IBM bos.ahafs package to be installed. This package provides the AIX Event Infrastructure that is detected by autoconf. IBM documentation describes the package in more detail. ### z/OS Notes z/OS compilation requires ZOSLIB to be installed. When building with [CMake][], use the flag -DZOSLIB_DIR to specify the path to ZOSLIB: bash $ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib) $ cmake --build build z/OS creates System V semaphores and message queues. These persist on the system after the process terminates unless the event loop is closed. Use the ipcrm command to manually clear up System V resources. ## Patches See the [guidelines for contributing][]. [CMake]: https://cmake.org/ [node.js]: https://nodejs.org/ [guidelines for contributing]: https://github.com/libuv/libuv/blob/master/CONTRIBUTING.md [libuv_banner]: https://raw.githubusercontent.com/libuv/libuv/master/img/banner.png [Visual C++ Build Tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/ [Visual Studio 2015 Update 3]: https://www.visualstudio.com/vs/older-downloads/ [Visual Studio 2017]: https://www.visualstudio.com/downloads/ [Git for Windows]: https://git-scm.com/download/win",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Install with Homebrew",
+        "level": 3,
+        "markdown": "```bash\n$ brew install --HEAD libuv\n```\n\nNote to macOS users:\n\nMake sure that you specify the architecture you wish to build for in the\n\"ARCHS\" flag. You can specify more than one by delimiting with a space\n(e.g. \"x86_64 i386\").",
+        "plainText": "bash $ brew install --HEAD libuv Note to macOS users: Make sure that you specify the architecture you wish to build for in the \"ARCHS\" flag. You can specify more than one by delimiting with a space (e.g. \"x86_64 i386\").",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Install with vcpkg",
+        "level": 3,
+        "markdown": "```bash\n$ git clone https://github.com/microsoft/vcpkg.git\n$ ./bootstrap-vcpkg.bat # for powershell\n$ ./bootstrap-vcpkg.sh # for bash\n$ ./vcpkg install libuv\n```",
+        "plainText": "bash $ git clone https://github.com/microsoft/vcpkg.git $ ./bootstrap-vcpkg.bat # for powershell $ ./bootstrap-vcpkg.sh # for bash $ ./vcpkg install libuv",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Install with Conan",
+        "level": 3,
+        "markdown": "You can install pre-built binaries for libuv or build it from source using [Conan](https://conan.io/). Use the following command:\n\n```bash\nconan install --requires=\"libuv/[*]\" --build=missing\n```\n\nThe libuv Conan recipe is kept up to date by Conan maintainers and community contributors.\nIf the version is out of date, please [create an issue or pull request](https://github.com/conan-io/conan-center-index) on the ConanCenterIndex repository.",
+        "plainText": "You can install pre-built binaries for libuv or build it from source using Conan. Use the following command: bash conan install --requires=\"libuv/[*]\" --build=missing The libuv Conan recipe is kept up to date by Conan maintainers and community contributors. If the version is out of date, please create an issue or pull request on the ConanCenterIndex repository.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Running tests",
+        "level": 3,
+        "markdown": "Some tests are timing sensitive. Relaxing test timeouts may be necessary\non slow or overloaded machines:\n\n```bash\n$ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s\n```\n\n#### Run one test\n\nThe list of all tests is in `test/test-list.h`.\n\nThis invocation will cause the test driver to fork and execute `TEST_NAME` in\na child process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME\n```\n\nThis invocation will cause the test driver to execute the test in\nthe same process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME TEST_NAME\n```\n\n#### Debugging tools\n\nWhen running the test from within the test driver process\n(`build/uv_run_tests_a TEST_NAME TEST_NAME`), tools like gdb and valgrind\nwork normally.\n\nWhen running the test from a child of the test driver process\n(`build/uv_run_tests_a TEST_NAME`), use these tools in a fork-aware manner.\n\n##### Fork-aware gdb\n\nUse the [follow-fork-mode](https://sourceware.org/gdb/onlinedocs/gdb/Forks.html) setting:\n\n```\n$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...\n```\n\n##### Fork-aware valgrind\n\nUse the `--trace-children=yes` parameter:\n\n```bash\n$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME\n```",
+        "plainText": "Some tests are timing sensitive. Relaxing test timeouts may be necessary on slow or overloaded machines: bash $ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s #### Run one test The list of all tests is in test/test-list.h. This invocation will cause the test driver to fork and execute TEST_NAME in a child process: bash $ build/uv_run_tests_a TEST_NAME This invocation will cause the test driver to execute the test in the same process: bash $ build/uv_run_tests_a TEST_NAME TEST_NAME #### Debugging tools When running the test from within the test driver process (build/uv_run_tests_a TEST_NAME TEST_NAME), tools like gdb and valgrind work normally. When running the test from a child of the test driver process (build/uv_run_tests_a TEST_NAME), use these tools in a fork-aware manner. ##### Fork-aware gdb Use the follow-fork-mode setting: $ gdb --args build/uv_run_tests_a TEST_NAME (gdb) set follow-fork-mode child ... ##### Fork-aware valgrind Use the --trace-children=yes parameter: bash $ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Run one test",
+        "level": 4,
+        "markdown": "The list of all tests is in `test/test-list.h`.\n\nThis invocation will cause the test driver to fork and execute `TEST_NAME` in\na child process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME\n```\n\nThis invocation will cause the test driver to execute the test in\nthe same process:\n\n```bash\n$ build/uv_run_tests_a TEST_NAME TEST_NAME\n```",
+        "plainText": "The list of all tests is in test/test-list.h. This invocation will cause the test driver to fork and execute TEST_NAME in a child process: bash $ build/uv_run_tests_a TEST_NAME This invocation will cause the test driver to execute the test in the same process: bash $ build/uv_run_tests_a TEST_NAME TEST_NAME",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Debugging tools",
+        "level": 4,
+        "markdown": "When running the test from within the test driver process\n(`build/uv_run_tests_a TEST_NAME TEST_NAME`), tools like gdb and valgrind\nwork normally.\n\nWhen running the test from a child of the test driver process\n(`build/uv_run_tests_a TEST_NAME`), use these tools in a fork-aware manner.\n\n##### Fork-aware gdb\n\nUse the [follow-fork-mode](https://sourceware.org/gdb/onlinedocs/gdb/Forks.html) setting:\n\n```\n$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...\n```\n\n##### Fork-aware valgrind\n\nUse the `--trace-children=yes` parameter:\n\n```bash\n$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME\n```",
+        "plainText": "When running the test from within the test driver process (build/uv_run_tests_a TEST_NAME TEST_NAME), tools like gdb and valgrind work normally. When running the test from a child of the test driver process (build/uv_run_tests_a TEST_NAME), use these tools in a fork-aware manner. ##### Fork-aware gdb Use the follow-fork-mode setting: $ gdb --args build/uv_run_tests_a TEST_NAME (gdb) set follow-fork-mode child ... ##### Fork-aware valgrind Use the --trace-children=yes parameter: bash $ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Fork-aware gdb",
+        "level": 5,
+        "markdown": "Use the [follow-fork-mode](https://sourceware.org/gdb/onlinedocs/gdb/Forks.html) setting:\n\n```\n$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...\n```",
+        "plainText": "Use the follow-fork-mode setting: $ gdb --args build/uv_run_tests_a TEST_NAME (gdb) set follow-fork-mode child ...",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Fork-aware valgrind",
+        "level": 5,
+        "markdown": "Use the `--trace-children=yes` parameter:\n\n```bash\n$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME\n```",
+        "plainText": "Use the --trace-children=yes parameter: bash $ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Running benchmarks",
+        "level": 3,
+        "markdown": "See the section on running tests.\nThe benchmark driver is `./uv_run_benchmarks_a` and the benchmarks are\nlisted in `test/benchmark-list.h`.",
+        "plainText": "See the section on running tests. The benchmark driver is ./uv_run_benchmarks_a and the benchmarks are listed in test/benchmark-list.h.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Supported Platforms",
+        "level": 2,
+        "markdown": "Check the [SUPPORTED_PLATFORMS file](SUPPORTED_PLATFORMS.md).\n\n### `-fno-strict-aliasing`\n\nIt is recommended to turn on the `-fno-strict-aliasing` compiler flag in\nprojects that use libuv. The use of ad hoc \"inheritance\" in the libuv API\nmay not be safe in the presence of compiler optimizations that depend on\nstrict aliasing.\n\nMSVC does not have an equivalent flag but it also does not appear to need it\nat the time of writing (December 2019.)\n\n### AIX Notes\n\nAIX compilation using IBM XL C/C++ requires version 12.1 or greater.\n\nAIX support for filesystem events requires the non-default IBM `bos.ahafs`\npackage to be installed.  This package provides the AIX Event Infrastructure\nthat is detected by `autoconf`.\n[IBM documentation](http://www.ibm.com/developerworks/aix/library/au-aix_event_infrastructure/)\ndescribes the package in more detail.\n\n### z/OS Notes\n\nz/OS compilation requires [ZOSLIB](https://github.com/ibmruntimes/zoslib) to be installed. When building with [CMake][], use the flag `-DZOSLIB_DIR` to specify the path to [ZOSLIB](https://github.com/ibmruntimes/zoslib):\n\n```bash\n$ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib)\n$ cmake --build build\n```\n\nz/OS creates System V semaphores and message queues. These persist on the system\nafter the process terminates unless the event loop is closed.\n\nUse the `ipcrm` command to manually clear up System V resources.",
+        "plainText": "Check the SUPPORTED_PLATFORMS file. ### -fno-strict-aliasing It is recommended to turn on the -fno-strict-aliasing compiler flag in projects that use libuv. The use of ad hoc \"inheritance\" in the libuv API may not be safe in the presence of compiler optimizations that depend on strict aliasing. MSVC does not have an equivalent flag but it also does not appear to need it at the time of writing (December 2019.) ### AIX Notes AIX compilation using IBM XL C/C++ requires version 12.1 or greater. AIX support for filesystem events requires the non-default IBM bos.ahafs package to be installed. This package provides the AIX Event Infrastructure that is detected by autoconf. IBM documentation describes the package in more detail. ### z/OS Notes z/OS compilation requires ZOSLIB to be installed. When building with [CMake][], use the flag -DZOSLIB_DIR to specify the path to ZOSLIB: bash $ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib) $ cmake --build build z/OS creates System V semaphores and message queues. These persist on the system after the process terminates unless the event loop is closed. Use the ipcrm command to manually clear up System V resources.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "`-fno-strict-aliasing`",
+        "level": 3,
+        "markdown": "It is recommended to turn on the `-fno-strict-aliasing` compiler flag in\nprojects that use libuv. The use of ad hoc \"inheritance\" in the libuv API\nmay not be safe in the presence of compiler optimizations that depend on\nstrict aliasing.\n\nMSVC does not have an equivalent flag but it also does not appear to need it\nat the time of writing (December 2019.)",
+        "plainText": "It is recommended to turn on the -fno-strict-aliasing compiler flag in projects that use libuv. The use of ad hoc \"inheritance\" in the libuv API may not be safe in the presence of compiler optimizations that depend on strict aliasing. MSVC does not have an equivalent flag but it also does not appear to need it at the time of writing (December 2019.)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "AIX Notes",
+        "level": 3,
+        "markdown": "AIX compilation using IBM XL C/C++ requires version 12.1 or greater.\n\nAIX support for filesystem events requires the non-default IBM `bos.ahafs`\npackage to be installed.  This package provides the AIX Event Infrastructure\nthat is detected by `autoconf`.\n[IBM documentation](http://www.ibm.com/developerworks/aix/library/au-aix_event_infrastructure/)\ndescribes the package in more detail.",
+        "plainText": "AIX compilation using IBM XL C/C++ requires version 12.1 or greater. AIX support for filesystem events requires the non-default IBM bos.ahafs package to be installed. This package provides the AIX Event Infrastructure that is detected by autoconf. IBM documentation describes the package in more detail.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "z/OS Notes",
+        "level": 3,
+        "markdown": "z/OS compilation requires [ZOSLIB](https://github.com/ibmruntimes/zoslib) to be installed. When building with [CMake][], use the flag `-DZOSLIB_DIR` to specify the path to [ZOSLIB](https://github.com/ibmruntimes/zoslib):\n\n```bash\n$ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib)\n$ cmake --build build\n```\n\nz/OS creates System V semaphores and message queues. These persist on the system\nafter the process terminates unless the event loop is closed.\n\nUse the `ipcrm` command to manually clear up System V resources.",
+        "plainText": "z/OS compilation requires ZOSLIB to be installed. When building with [CMake][], use the flag -DZOSLIB_DIR to specify the path to ZOSLIB: bash $ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib) $ cmake --build build z/OS creates System V semaphores and message queues. These persist on the system after the process terminates unless the event loop is closed. Use the ipcrm command to manually clear up System V resources.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "Patches",
+        "level": 2,
+        "markdown": "See the [guidelines for contributing][].\n\n[CMake]: https://cmake.org/\n[node.js]: https://nodejs.org/\n[guidelines for contributing]: https://github.com/libuv/libuv/blob/master/CONTRIBUTING.md\n[libuv_banner]: https://raw.githubusercontent.com/libuv/libuv/master/img/banner.png\n[Visual C++ Build Tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/\n[Visual Studio 2015 Update 3]: https://www.visualstudio.com/vs/older-downloads/\n[Visual Studio 2017]: https://www.visualstudio.com/downloads/\n[Git for Windows]: https://git-scm.com/download/win",
+        "plainText": "See the [guidelines for contributing][]. [CMake]: https://cmake.org/ [node.js]: https://nodejs.org/ [guidelines for contributing]: https://github.com/libuv/libuv/blob/master/CONTRIBUTING.md [libuv_banner]: https://raw.githubusercontent.com/libuv/libuv/master/img/banner.png [Visual C++ Build Tools]: https://visualstudio.microsoft.com/visual-cpp-build-tools/ [Visual Studio 2015 Update 3]: https://www.visualstudio.com/vs/older-downloads/ [Visual Studio 2017]: https://www.visualstudio.com/downloads/ [Git for Windows]: https://git-scm.com/download/win",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "title": "CONTRIBUTING",
+        "level": 1,
+        "markdown": "The libuv project welcomes new contributors. This document will guide you\nthrough the process.\n\n\n### FORK\n\nFork the project [on GitHub](https://github.com/libuv/libuv) and check out\nyour copy.\n\n```\n$ git clone https://github.com/username/libuv.git\n$ cd libuv\n$ git remote add upstream https://github.com/libuv/libuv.git\n```\n\nNow decide if you want your feature or bug fix to go into the master branch\nor the stable branch.  As a rule of thumb, bug fixes go into the stable branch\nwhile new features go into the master branch.\n\nThe stable branch is effectively frozen; patches that change the libuv\nAPI/ABI or affect the run-time behavior of applications get rejected.\n\nIn case of doubt, open an issue in the [issue tracker][], post your question\nto the [libuv discussions forum], or message the [libuv mailing list].\n\nEspecially do so if you plan to work on something big. Nothing is more\nfrustrating than seeing your hard work go to waste because your vision does not\nalign with that of the [project maintainers].\n\n\n### BRANCH\n\nOkay, so you have decided on the proper branch.  Create a feature branch\nand start hacking:\n\n```\n$ git checkout -b my-feature-branch -t origin/v1.x\n```\n\n(Where v1.x is the latest stable branch as of this writing.)\n\n### CODE\n\nPlease adhere to libuv's code style. In general it follows the conventions from\nthe [Google C/C++ style guide]. Some of the key points, as well as some\nadditional guidelines, are enumerated below.\n\n* Code that is specific to unix-y platforms should be placed in `src/unix`, and\n  declarations go into `include/uv/unix.h`.\n\n* Source code that is Windows-specific goes into `src/win`, and related\n  publicly exported types, functions and macro declarations should generally\n  be declared in `include/uv/win.h`.\n\n* Names should be descriptive and concise.\n\n* All the symbols and types that libuv makes available publicly should be\n  prefixed with `uv_` (or `UV_` in case of macros).\n\n* Internal, non-static functions should be prefixed with `uv__`.\n\n* Use two spaces and no tabs.\n\n* Lines should be wrapped at 80 characters.\n\n* Ensure that lines have no trailing whitespace, and use unix-style (LF) line\n  endings.\n\n* Use C89-compliant syntax. In other words, variables can only be declared at\n  the top of a scope (function, if/for/while-block).\n\n* When writing comments, use properly constructed sentences, including\n  punctuation.\n\n* When documenting APIs and/or source code, don't make assumptions or make\n  implications about race, gender, religion, political orientation or anything\n  else that isn't relevant to the project.\n\n* Remember that source code usually gets written once and read often: ensure\n  the reader doesn't have to make guesses. Make sure that the purpose and inner\n  logic are either obvious to a reasonably skilled professional, or add a\n  comment that explains it.\n\n\n### COMMIT\n\nMake sure git knows your name and email address:\n\n```\n$ git config --global user.name \"J. Random User\"\n$ git config --global user.email \"j.random.user@example.com\"\n```\n\nWriting good commit logs is important.  A commit log should describe what\nchanged and why.  Follow these guidelines when writing one:\n\n1. The first line should be 50 characters or less and contain a short\n   description of the change prefixed with the name of the changed\n   subsystem (e.g. \"net: add localAddress and localPort to Socket\").\n2. Keep the second line blank.\n3. Wrap all other lines at 72 columns.\n\nA good commit log looks like this:\n\n```\nsubsystem: explaining the commit in one line\n\nBody of commit message is a few lines of text, explaining things\nin more detail, possibly giving some background about the issue\nbeing fixed, etc etc.\n\nThe body of the commit message can be several paragraphs, and\nplease do proper word-wrap and keep columns shorter than about\n72 characters or so. That way `git log` will show things\nnicely even when it is indented.\n```\n\nThe header line should be meaningful; it is what other people see when they\nrun `git shortlog` or `git log --oneline`.\n\nCheck the output of `git log --oneline files_that_you_changed` to find out\nwhat subsystem (or subsystems) your changes touch.\n\n\n### REBASE\n\nUse `git rebase` (not `git merge`) to sync your work from time to time.\n\n```\n$ git fetch upstream\n$ git rebase upstream/v1.x  # or upstream/master\n```\n\n\n### TEST\n\nBug fixes and features should come with tests.  Add your tests in the\n`test/` directory. Each new test needs to be registered in `test/test-list.h`.\n\nIf you add a new test file, it needs to be registered in three places:\n- `CMakeLists.txt`: add the file's name to the `uv_test_sources` list.\n- `Makefile.am`: add the file's name to the `test_run_tests_SOURCES` list.\n\nLook at other tests to see how they should be structured (license boilerplate,\nthe way entry points are declared, etc.).\n\nCheck README.md file to find out how to run the test suite and make sure that\nthere are no test regressions.\n\n### PUSH\n\n```\n$ git push origin my-feature-branch\n```\n\nGo to https://github.com/username/libuv and select your feature branch.  Click\nthe 'Pull Request' button and fill out the form.\n\nPull requests are usually reviewed within a few days.  If there are comments\nto address, apply your changes in a separate commit and push that to your\nfeature branch.  Post a comment in the pull request afterwards; GitHub does\nnot send out notifications when you add commits.\n\n\n[issue tracker]: https://github.com/libuv/libuv/issues\n[libuv mailing list]: http://groups.google.com/group/libuv\n[libuv discussions forum]: https://github.com/libuv/libuv/discussions\n[Google C/C++ style guide]: https://google.github.io/styleguide/cppguide.html\n[project maintainers]: https://github.com/libuv/libuv/blob/master/MAINTAINERS.md",
+        "plainText": "The libuv project welcomes new contributors. This document will guide you through the process. ### FORK Fork the project on GitHub and check out your copy. $ git clone https://github.com/username/libuv.git $ cd libuv $ git remote add upstream https://github.com/libuv/libuv.git Now decide if you want your feature or bug fix to go into the master branch or the stable branch. As a rule of thumb, bug fixes go into the stable branch while new features go into the master branch. The stable branch is effectively frozen; patches that change the libuv API/ABI or affect the run-time behavior of applications get rejected. In case of doubt, open an issue in the [issue tracker][], post your question to the [libuv discussions forum], or message the [libuv mailing list]. Especially do so if you plan to work on something big. Nothing is more frustrating than seeing your hard work go to waste because your vision does not align with that of the [project maintainers]. ### BRANCH Okay, so you have decided on the proper branch. Create a feature branch and start hacking: $ git checkout -b my-feature-branch -t origin/v1.x (Where v1.x is the latest stable branch as of this writing.) ### CODE Please adhere to libuv's code style. In general it follows the conventions from the [Google C/C++ style guide]. Some of the key points, as well as some additional guidelines, are enumerated below. * Code that is specific to unix-y platforms should be placed in src/unix, and declarations go into include/uv/unix.h. * Source code that is Windows-specific goes into src/win, and related publicly exported types, functions and macro declarations should generally be declared in include/uv/win.h. * Names should be descriptive and concise. * All the symbols and types that libuv makes available publicly should be prefixed with uv_ (or UV_ in case of macros). * Internal, non-static functions should be prefixed with uv__. * Use two spaces and no tabs. * Lines should be wrapped at 80 characters. * Ensure that lines have no trailing whitespace, and use unix-style (LF) line endings. * Use C89-compliant syntax. In other words, variables can only be declared at the top of a scope (function, if/for/while-block). * When writing comments, use properly constructed sentences, including punctuation. * When documenting APIs and/or source code, don't make assumptions or make implications about race, gender, religion, political orientation or anything else that isn't relevant to the project. * Remember that source code usually gets written once and read often: ensure the reader doesn't have to make guesses. Make sure that the purpose and inner logic are either obvious to a reasonably skilled professional, or add a comment that explains it. ### COMMIT Make sure git knows your name and email address: $ git config --global user.name \"J. Random User\" $ git config --global user.email \"j.random.user@example.com\" Writing good commit logs is important. A commit log should describe what changed and why. Follow these guidelines when writing one: 1. The first line should be 50 characters or less and contain a short description of the change prefixed with the name of the changed subsystem (e.g. \"net: add localAddress and localPort to Socket\"). 2. Keep the second line blank. 3. Wrap all other lines at 72 columns. A good commit log looks like this: subsystem: explaining the commit in one line Body of commit message is a few lines of text, explaining things in more detail, possibly giving some background about the issue being fixed, etc etc. The body of the commit message can be several paragraphs, and please do proper word-wrap and keep columns shorter than about 72 characters or so. That way git log will show things nicely even when it is indented. The header line should be meaningful; it is what other people see when they run git shortlog or git log --oneline. Check the output of git log --oneline files_that_you_changed to find out what subsystem (or subsystems) your changes touch. ### REBASE Use git rebase (not git merge) to sync your work from time to time. $ git fetch upstream $ git rebase upstream/v1.x # or upstream/master ### TEST Bug fixes and features should come with tests. Add your tests in the test/ directory. Each new test needs to be registered in test/test-list.h. If you add a new test file, it needs to be registered in three places: - CMakeLists.txt: add the file's name to the uv_test_sources list. - Makefile.am: add the file's name to the test_run_tests_SOURCES list. Look at other tests to see how they should be structured (license boilerplate, the way entry points are declared, etc.). Check README.md file to find out how to run the test suite and make sure that there are no test regressions. ### PUSH $ git push origin my-feature-branch Go to https://github.com/username/libuv and select your feature branch. Click the 'Pull Request' button and fill out the form. Pull requests are usually reviewed within a few days. If there are comments to address, apply your changes in a separate commit and push that to your feature branch. Post a comment in the pull request afterwards; GitHub does not send out notifications when you add commits. [issue tracker]: https://github.com/libuv/libuv/issues [libuv mailing list]: http://groups.google.com/group/libuv [libuv discussions forum]: https://github.com/libuv/libuv/discussions [Google C/C++ style guide]: https://google.github.io/styleguide/cppguide.html [project maintainers]: https://github.com/libuv/libuv/blob/master/MAINTAINERS.md",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "FORK",
+        "level": 3,
+        "markdown": "Fork the project [on GitHub](https://github.com/libuv/libuv) and check out\nyour copy.\n\n```\n$ git clone https://github.com/username/libuv.git\n$ cd libuv\n$ git remote add upstream https://github.com/libuv/libuv.git\n```\n\nNow decide if you want your feature or bug fix to go into the master branch\nor the stable branch.  As a rule of thumb, bug fixes go into the stable branch\nwhile new features go into the master branch.\n\nThe stable branch is effectively frozen; patches that change the libuv\nAPI/ABI or affect the run-time behavior of applications get rejected.\n\nIn case of doubt, open an issue in the [issue tracker][], post your question\nto the [libuv discussions forum], or message the [libuv mailing list].\n\nEspecially do so if you plan to work on something big. Nothing is more\nfrustrating than seeing your hard work go to waste because your vision does not\nalign with that of the [project maintainers].",
+        "plainText": "Fork the project on GitHub and check out your copy. $ git clone https://github.com/username/libuv.git $ cd libuv $ git remote add upstream https://github.com/libuv/libuv.git Now decide if you want your feature or bug fix to go into the master branch or the stable branch. As a rule of thumb, bug fixes go into the stable branch while new features go into the master branch. The stable branch is effectively frozen; patches that change the libuv API/ABI or affect the run-time behavior of applications get rejected. In case of doubt, open an issue in the [issue tracker][], post your question to the [libuv discussions forum], or message the [libuv mailing list]. Especially do so if you plan to work on something big. Nothing is more frustrating than seeing your hard work go to waste because your vision does not align with that of the [project maintainers].",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "BRANCH",
+        "level": 3,
+        "markdown": "Okay, so you have decided on the proper branch.  Create a feature branch\nand start hacking:\n\n```\n$ git checkout -b my-feature-branch -t origin/v1.x\n```\n\n(Where v1.x is the latest stable branch as of this writing.)",
+        "plainText": "Okay, so you have decided on the proper branch. Create a feature branch and start hacking: $ git checkout -b my-feature-branch -t origin/v1.x (Where v1.x is the latest stable branch as of this writing.)",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "CODE",
+        "level": 3,
+        "markdown": "Please adhere to libuv's code style. In general it follows the conventions from\nthe [Google C/C++ style guide]. Some of the key points, as well as some\nadditional guidelines, are enumerated below.\n\n* Code that is specific to unix-y platforms should be placed in `src/unix`, and\n  declarations go into `include/uv/unix.h`.\n\n* Source code that is Windows-specific goes into `src/win`, and related\n  publicly exported types, functions and macro declarations should generally\n  be declared in `include/uv/win.h`.\n\n* Names should be descriptive and concise.\n\n* All the symbols and types that libuv makes available publicly should be\n  prefixed with `uv_` (or `UV_` in case of macros).\n\n* Internal, non-static functions should be prefixed with `uv__`.\n\n* Use two spaces and no tabs.\n\n* Lines should be wrapped at 80 characters.\n\n* Ensure that lines have no trailing whitespace, and use unix-style (LF) line\n  endings.\n\n* Use C89-compliant syntax. In other words, variables can only be declared at\n  the top of a scope (function, if/for/while-block).\n\n* When writing comments, use properly constructed sentences, including\n  punctuation.\n\n* When documenting APIs and/or source code, don't make assumptions or make\n  implications about race, gender, religion, political orientation or anything\n  else that isn't relevant to the project.\n\n* Remember that source code usually gets written once and read often: ensure\n  the reader doesn't have to make guesses. Make sure that the purpose and inner\n  logic are either obvious to a reasonably skilled professional, or add a\n  comment that explains it.",
+        "plainText": "Please adhere to libuv's code style. In general it follows the conventions from the [Google C/C++ style guide]. Some of the key points, as well as some additional guidelines, are enumerated below. * Code that is specific to unix-y platforms should be placed in src/unix, and declarations go into include/uv/unix.h. * Source code that is Windows-specific goes into src/win, and related publicly exported types, functions and macro declarations should generally be declared in include/uv/win.h. * Names should be descriptive and concise. * All the symbols and types that libuv makes available publicly should be prefixed with uv_ (or UV_ in case of macros). * Internal, non-static functions should be prefixed with uv__. * Use two spaces and no tabs. * Lines should be wrapped at 80 characters. * Ensure that lines have no trailing whitespace, and use unix-style (LF) line endings. * Use C89-compliant syntax. In other words, variables can only be declared at the top of a scope (function, if/for/while-block). * When writing comments, use properly constructed sentences, including punctuation. * When documenting APIs and/or source code, don't make assumptions or make implications about race, gender, religion, political orientation or anything else that isn't relevant to the project. * Remember that source code usually gets written once and read often: ensure the reader doesn't have to make guesses. Make sure that the purpose and inner logic are either obvious to a reasonably skilled professional, or add a comment that explains it.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "COMMIT",
+        "level": 3,
+        "markdown": "Make sure git knows your name and email address:\n\n```\n$ git config --global user.name \"J. Random User\"\n$ git config --global user.email \"j.random.user@example.com\"\n```\n\nWriting good commit logs is important.  A commit log should describe what\nchanged and why.  Follow these guidelines when writing one:\n\n1. The first line should be 50 characters or less and contain a short\n   description of the change prefixed with the name of the changed\n   subsystem (e.g. \"net: add localAddress and localPort to Socket\").\n2. Keep the second line blank.\n3. Wrap all other lines at 72 columns.\n\nA good commit log looks like this:\n\n```\nsubsystem: explaining the commit in one line\n\nBody of commit message is a few lines of text, explaining things\nin more detail, possibly giving some background about the issue\nbeing fixed, etc etc.\n\nThe body of the commit message can be several paragraphs, and\nplease do proper word-wrap and keep columns shorter than about\n72 characters or so. That way `git log` will show things\nnicely even when it is indented.\n```\n\nThe header line should be meaningful; it is what other people see when they\nrun `git shortlog` or `git log --oneline`.\n\nCheck the output of `git log --oneline files_that_you_changed` to find out\nwhat subsystem (or subsystems) your changes touch.",
+        "plainText": "Make sure git knows your name and email address: $ git config --global user.name \"J. Random User\" $ git config --global user.email \"j.random.user@example.com\" Writing good commit logs is important. A commit log should describe what changed and why. Follow these guidelines when writing one: 1. The first line should be 50 characters or less and contain a short description of the change prefixed with the name of the changed subsystem (e.g. \"net: add localAddress and localPort to Socket\"). 2. Keep the second line blank. 3. Wrap all other lines at 72 columns. A good commit log looks like this: subsystem: explaining the commit in one line Body of commit message is a few lines of text, explaining things in more detail, possibly giving some background about the issue being fixed, etc etc. The body of the commit message can be several paragraphs, and please do proper word-wrap and keep columns shorter than about 72 characters or so. That way git log will show things nicely even when it is indented. The header line should be meaningful; it is what other people see when they run git shortlog or git log --oneline. Check the output of git log --oneline files_that_you_changed to find out what subsystem (or subsystems) your changes touch.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "REBASE",
+        "level": 3,
+        "markdown": "Use `git rebase` (not `git merge`) to sync your work from time to time.\n\n```\n$ git fetch upstream\n$ git rebase upstream/v1.x  # or upstream/master\n```",
+        "plainText": "Use git rebase (not git merge) to sync your work from time to time. $ git fetch upstream $ git rebase upstream/v1.x # or upstream/master",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "TEST",
+        "level": 3,
+        "markdown": "Bug fixes and features should come with tests.  Add your tests in the\n`test/` directory. Each new test needs to be registered in `test/test-list.h`.\n\nIf you add a new test file, it needs to be registered in three places:\n- `CMakeLists.txt`: add the file's name to the `uv_test_sources` list.\n- `Makefile.am`: add the file's name to the `test_run_tests_SOURCES` list.\n\nLook at other tests to see how they should be structured (license boilerplate,\nthe way entry points are declared, etc.).\n\nCheck README.md file to find out how to run the test suite and make sure that\nthere are no test regressions.",
+        "plainText": "Bug fixes and features should come with tests. Add your tests in the test/ directory. Each new test needs to be registered in test/test-list.h. If you add a new test file, it needs to be registered in three places: - CMakeLists.txt: add the file's name to the uv_test_sources list. - Makefile.am: add the file's name to the test_run_tests_SOURCES list. Look at other tests to see how they should be structured (license boilerplate, the way entry points are declared, etc.). Check README.md file to find out how to run the test suite and make sure that there are no test regressions.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "PUSH",
+        "level": 3,
+        "markdown": "```\n$ git push origin my-feature-branch\n```\n\nGo to https://github.com/username/libuv and select your feature branch.  Click\nthe 'Pull Request' button and fill out the form.\n\nPull requests are usually reviewed within a few days.  If there are comments\nto address, apply your changes in a separate commit and push that to your\nfeature branch.  Post a comment in the pull request afterwards; GitHub does\nnot send out notifications when you add commits.\n\n\n[issue tracker]: https://github.com/libuv/libuv/issues\n[libuv mailing list]: http://groups.google.com/group/libuv\n[libuv discussions forum]: https://github.com/libuv/libuv/discussions\n[Google C/C++ style guide]: https://google.github.io/styleguide/cppguide.html\n[project maintainers]: https://github.com/libuv/libuv/blob/master/MAINTAINERS.md",
+        "plainText": "$ git push origin my-feature-branch Go to https://github.com/username/libuv and select your feature branch. Click the 'Pull Request' button and fill out the form. Pull requests are usually reviewed within a few days. If there are comments to address, apply your changes in a separate commit and push that to your feature branch. Post a comment in the pull request afterwards; GitHub does not send out notifications when you add commits. [issue tracker]: https://github.com/libuv/libuv/issues [libuv mailing list]: http://groups.google.com/group/libuv [libuv discussions forum]: https://github.com/libuv/libuv/discussions [Google C/C++ style guide]: https://google.github.io/styleguide/cppguide.html [project maintainers]: https://github.com/libuv/libuv/blob/master/MAINTAINERS.md",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "title": "Security Policy",
+        "level": 1,
+        "markdown": "## Supported Versions\n\nCurrently, we are providing security updates for the latest release in the v1.x series:\n\n| Version | Supported          |\n| ------- | ------------------ |\n| Latest v1.x  | :white_check_mark: |\n\n## Reporting a Vulnerability\n\nIf you believe you have found an active security vulnerability in `libuv`, please report it to libuv-security@googlegroups.com. Please report all other issues on the github issue tracker. We have been forced to terminate the ability to use Github's private vulnerability reporting due to a flood of AI-generated report spam, and a lack of sufficient moderation tools to manage the false reports.\n\nThis will allow us to assess the risk and make a fix available before we add a bug report to the GitHub repository and issue a Github security advisory and assign a CVE.\n\nPlease do:\n\n* Provide as much information as you can about the vulnerability.\n* Provide details about your configuration and environment, if applicable.\n\nPlease do not:\n\n* Post any information about the vulnerability in public places.\n* Attempt to exploit the vulnerability yourself.\n\nWe take all security bugs seriously. Thank you for improving the security of `libuv`. We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.",
+        "plainText": "## Supported Versions Currently, we are providing security updates for the latest release in the v1.x series: | Version | Supported | | ------- | ------------------ | | Latest v1.x | :white_check_mark: | ## Reporting a Vulnerability If you believe you have found an active security vulnerability in libuv, please report it to libuv-security@googlegroups.com. Please report all other issues on the github issue tracker. We have been forced to terminate the ability to use Github's private vulnerability reporting due to a flood of AI-generated report spam, and a lack of sufficient moderation tools to manage the false reports. This will allow us to assess the risk and make a fix available before we add a bug report to the GitHub repository and issue a Github security advisory and assign a CVE. Please do: * Provide as much information as you can about the vulnerability. * Provide details about your configuration and environment, if applicable. Please do not: * Post any information about the vulnerability in public places. * Attempt to exploit the vulnerability yourself. We take all security bugs seriously. Thank you for improving the security of libuv. We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/SECURITY.md"
+      },
+      {
+        "title": "Supported Versions",
+        "level": 2,
+        "markdown": "Currently, we are providing security updates for the latest release in the v1.x series:\n\n| Version | Supported          |\n| ------- | ------------------ |\n| Latest v1.x  | :white_check_mark: |",
+        "plainText": "Currently, we are providing security updates for the latest release in the v1.x series: | Version | Supported | | ------- | ------------------ | | Latest v1.x | :white_check_mark: |",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/SECURITY.md"
+      },
+      {
+        "title": "Reporting a Vulnerability",
+        "level": 2,
+        "markdown": "If you believe you have found an active security vulnerability in `libuv`, please report it to libuv-security@googlegroups.com. Please report all other issues on the github issue tracker. We have been forced to terminate the ability to use Github's private vulnerability reporting due to a flood of AI-generated report spam, and a lack of sufficient moderation tools to manage the false reports.\n\nThis will allow us to assess the risk and make a fix available before we add a bug report to the GitHub repository and issue a Github security advisory and assign a CVE.\n\nPlease do:\n\n* Provide as much information as you can about the vulnerability.\n* Provide details about your configuration and environment, if applicable.\n\nPlease do not:\n\n* Post any information about the vulnerability in public places.\n* Attempt to exploit the vulnerability yourself.\n\nWe take all security bugs seriously. Thank you for improving the security of `libuv`. We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.",
+        "plainText": "If you believe you have found an active security vulnerability in libuv, please report it to libuv-security@googlegroups.com. Please report all other issues on the github issue tracker. We have been forced to terminate the ability to use Github's private vulnerability reporting due to a flood of AI-generated report spam, and a lack of sufficient moderation tools to manage the false reports. This will allow us to assess the risk and make a fix available before we add a bug report to the GitHub repository and issue a Github security advisory and assign a CVE. Please do: * Provide as much information as you can about the vulnerability. * Provide details about your configuration and environment, if applicable. Please do not: * Post any information about the vulnerability in public places. * Attempt to exploit the vulnerability yourself. We take all security bugs seriously. Thank you for improving the security of libuv. We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/SECURITY.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "$ make help",
+        "lineStart": 68,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "$ make html",
+        "lineStart": 74,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "$ make livehtml",
+        "lineStart": 81,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "$ make man",
+        "lineStart": 87,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "$ make epub",
+        "lineStart": 93,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "$ gpg --keyserver pool.sks-keyservers.net --recv-keys AE9BC059",
+        "lineStart": 129,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "$ git show pubkey-saghul | gpg --import",
+        "lineStart": 135,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "$ git verify-tag v1.6.1",
+        "lineStart": 143,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "$ gpg --verify libuv-1.7.0.tar.gz.sign",
+        "lineStart": 152,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "$ sh autogen.sh\n$ ./configure\n$ make\n$ make check\n$ make install",
+        "lineStart": 182,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "$ cmake -B build -DBUILD_TESTING=ON         # generate project with tests\n$ cmake --build build                       # add `-j <n>` with cmake >= 3.12\n\n# Run tests:\n$ (cd build && ctest -C Debug --output-on-failure)\n\n# Or manually run tests:\n$ build/uv_run_tests                        # shared library build\n$ build/uv_run_tests_a                      # static library build",
+        "lineStart": 192,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "$ cmake ../..                 \\\n  -DCMAKE_SYSTEM_NAME=Windows \\\n  -DCMAKE_SYSTEM_VERSION=6.1  \\\n  -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc",
+        "lineStart": 206,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "$ brew install --HEAD libuv",
+        "lineStart": 215,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "$ git clone https://github.com/microsoft/vcpkg.git\n$ ./bootstrap-vcpkg.bat # for powershell\n$ ./bootstrap-vcpkg.sh # for bash\n$ ./vcpkg install libuv",
+        "lineStart": 227,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "conan install --requires=\"libuv/[*]\" --build=missing",
+        "lineStart": 238,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "$ env UV_TEST_TIMEOUT_MULTIPLIER=2 build/uv_run_tests # 10s instead of 5s",
+        "lineStart": 251,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "$ build/uv_run_tests_a TEST_NAME",
+        "lineStart": 262,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "$ build/uv_run_tests_a TEST_NAME TEST_NAME",
+        "lineStart": 269,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-19",
+        "language": "text",
+        "code": "$ gdb --args build/uv_run_tests_a TEST_NAME\n\n(gdb) set follow-fork-mode child\n...",
+        "lineStart": 286,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-20",
+        "language": "bash",
+        "code": "$ valgrind --trace-children=yes -v --tool=memcheck --leak-check=full --track-origins=yes --leak-resolution=high --show-reachable=yes --log-file=memcheck-%p.log build/uv_run_tests_a TEST_NAME",
+        "lineStart": 297,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-21",
+        "language": "bash",
+        "code": "$ (cd build && cmake .. -DBUILD_TESTING=ON -DZOSLIB_DIR=/path/to/zoslib)\n$ cmake --build build",
+        "lineStart": 335,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/README.md"
+      },
+      {
+        "id": "code-22",
+        "language": "text",
+        "code": "$ git clone https://github.com/username/libuv.git\n$ cd libuv\n$ git remote add upstream https://github.com/libuv/libuv.git",
+        "lineStart": 13,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-23",
+        "language": "text",
+        "code": "$ git checkout -b my-feature-branch -t origin/v1.x",
+        "lineStart": 39,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-24",
+        "language": "text",
+        "code": "$ git config --global user.name \"J. Random User\"\n$ git config --global user.email \"j.random.user@example.com\"",
+        "lineStart": 92,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-25",
+        "language": "text",
+        "code": "subsystem: explaining the commit in one line\n\nBody of commit message is a few lines of text, explaining things\nin more detail, possibly giving some background about the issue\nbeing fixed, etc etc.\n\nThe body of the commit message can be several paragraphs, and\nplease do proper word-wrap and keep columns shorter than about\n72 characters or so. That way `git log` will show things\nnicely even when it is indented.",
+        "lineStart": 108,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-26",
+        "language": "text",
+        "code": "$ git fetch upstream\n$ git rebase upstream/v1.x  # or upstream/master",
+        "lineStart": 132,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-27",
+        "language": "text",
+        "code": "$ git push origin my-feature-branch",
+        "lineStart": 155,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/libuv/libuv/v1.x/CONTRIBUTING.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

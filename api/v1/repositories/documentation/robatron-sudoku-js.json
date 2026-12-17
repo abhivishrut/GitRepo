@@ -1,0 +1,84 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-robatron-sudoku-js",
+    "slug": "robatron-sudoku-js",
+    "fullName": "robatron/sudoku.js",
+    "repositoryUrl": "https://github.com/robatron/sudoku.js",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/robatron/sudoku.js/master/README.md",
+      "bytes": 7241,
+      "truncated": false,
+      "content": "Sudoku.js\n==========\n\nA Sudoku puzzle **generator** and **solver** JavaScript library.\n\nCheck out the [online demo][demo] to see it in action.\n\nImplementation ideas borrowed from\n[\"Solving Every Sudoku Puzzle\"][norvig-sudoku] by \n[Peter Norvig][norvig], and a [generator/solver][anderson-sudoku] by \n[Michael Anderson][anderson].\n\n[demo]:http://htmlpreview.github.io/?https://github.com/robatron/sudoku.js/blob/master/demo/index.html\n\nIntro\n--------------------------------------------------------------------------------\n\nPuzzles are represented by a string of digits, 1-9, and '.' as spaces. Each\ncharacter represents a square, e.g., \n\n    \"52...6.........7.13...........4..8..6......5...........418.........3..2...87.....\"\n    \nRepresents the following board:\n\n    5 2 . | . . 6 | . . .   \n    . . . | . . . | 7 . 1   \n    3 . . | . . . | . . .   \n    ------+-------+------\n    . . . | 4 . . | 8 . .   \n    6 . . | . . . | . 5 .   \n    . . . | . . . | . . .   \n    ------+-------+------\n    . 4 1 | 8 . . | . . .   \n    . . . | . 3 . | . 2 .   \n    . . 8 | 7 . . | . . .\n\n(See the included [converstion functions](#board-string-%E2%86%94-grid) to \nconvert between string representations and grids, i.e., two-dimensional arrays.)\n\n\nGenerate a Sudoku puzzle\n--------------------------------------------------------------------------------\n\nGenerage a Sudoku puzzle of a particular difficulty, e.g,\n\n```javascript\n>>> sudoku.generate(\"easy\")\n\"672819345193..4862485..3197824137659761945283359...714.38..1426.174.6.38.463...71\"\n\n>>> sudoku.generate(\"medium\")\n\"8.4.71.9.976.3....5.196....3.7495...692183...4.5726..92483591..169847...753612984\"\n\n>>> sudoku.generate(\"hard\")\n\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\"\n```\n\nValid difficulties are as follows, and represent the number of given squares:\n\n    \"easy\":         62\n    \"medium\":       53\n    \"hard\":         44\n    \"very-hard\":    35\n    \"insane\":       26\n    \"inhuman\":      17\n    \n    \nYou may also enter a custom number of squares to give, e.g.,\n\n```javascript\n>>> sudoku.generate(60)\n\"8941376521532687497269548...72.9158.538.4219..19.852..3874.69.52415793689658.34..\"\n```\n\nThe number of givens must be a number between 17 and 81 inclusive. If it's \noutside of that range, the number of givens will be set to the closest bound, \ne.g., 0 will be treated as 17, and 100 as 81.\n\n\nBy default, the puzzles should have unique solutions, unless you set `unique` to\nfalse, e.g., \n\n```javascript\nsudoku.generate(\"easy\", false)\n```\n\n\nSolve a Sudoku puzzle\n--------------------------------------------------------------------------------\n\nSolve a Sudoku puzzle given a Sudoku puzzle represented as a string, e.g.,\n\n```javascript\n>>> sudoku.solve(\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\");\n\"217386954356194728489257136165948273872563419943712685521439867798625341634871592\"\n```\n\n\nBoard string ↔ grid\n--------------------------------------------------------------------------------\n\nBoard string → grid:\n\n```javascript\n>>> sudoku.board_string_to_grid(\"23.94.67.8..3259149..76.32.1.....7925.321.4864..68.5317..1....96598721433...9...7\")\n[\n    [\"2\",\"3\",\".\",\"9\",\"4\",\".\",\"6\",\"7\",\".\"],\n    [\"8\",\".\",\".\",\"3\",\"2\",\"5\",\"9\",\"1\",\"4\"],\n    [\"9\",\".\",\".\",\"7\",\"6\",\".\",\"3\",\"2\",\".\"],\n    [\"1\",\".\",\".\",\".\",\".\",\".\",\"7\",\"9\",\"2\"],\n    [\"5\",\".\",\"3\",\"2\",\"1\",\".\",\"4\",\"8\",\"6\"],\n    [\"4\",\".\",\".\",\"6\",\"8\",\".\",\"5\",\"3\",\"1\"],\n    [\"7\",\".\",\".\",\"1\",\".\",\".\",\".\",\".\",\"9\"],\n    [\"6\",\"5\",\"9\",\"8\",\"7\",\"2\",\"1\",\"4\",\"3\"],\n    [\"3\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\"7\"]\n]\n```\n\nBoard grid → string:\n\n```javascript\n>>> sudoku.board_grid_to_string([\n    [\"2\",\"3\",\".\",\"9\",\"4\",\".\",\"6\",\"7\",\".\"],\n    [\"8\",\".\",\".\",\"3\",\"2\",\"5\",\"9\",\"1\",\"4\"],\n    [\"9\",\".\",\".\",\"7\",\"6\",\".\",\"3\",\"2\",\".\"],\n    [\"1\",\".\",\".\",\".\",\".\",\".\",\"7\",\"9\",\"2\"],\n    [\"5\",\".\",\"3\",\"2\",\"1\",\".\",\"4\",\"8\",\"6\"],\n    [\"4\",\".\",\".\",\"6\",\"8\",\".\",\"5\",\"3\",\"1\"],\n    [\"7\",\".\",\".\",\"1\",\".\",\".\",\".\",\".\",\"9\"],\n    [\"6\",\"5\",\"9\",\"8\",\"7\",\"2\",\"1\",\"4\",\"3\"],\n    [\"3\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\"7\"]\n])\n\"23.94.67.8..3259149..76.32.1.....7925.321.4864..68.5317..1....96598721433...9...7\"\n```\n\n\nGet candidates\n--------------------------------------------------------------------------------\n\nGet a grid of squares and their candidate values, propagating constraints, i.e.,\ncandidates restrict their peer candidates.\n\n```javascript\n>>> sudoku.get_candidates(\"4.25..389....4.265..523.147..1652.7.6..1945322543876915....3.1....4..9.....8....3\")\n[\n    [\"4\",     \"167\",    \"2\",    \"5\",  \"167\",  \"16\",   \"3\",   \"8\",  \"9\"  ],\n    [\"13789\", \"13789\",  \"3789\", \"79\", \"4\",    \"189\",  \"2\",   \"6\",  \"5\"  ],\n    [\"89\",    \"689\",    \"5\",    \"2\",  \"3\",    \"689\",  \"1\",   \"4\",  \"7\"  ],\n    [\"389\",   \"389\",    \"1\",    \"6\",  \"5\",    \"2\",    \"48\",  \"7\",  \"48\" ],\n    [\"6\",     \"78\",     \"78\",   \"1\",  \"9\",    \"4\",    \"5\",   \"3\",  \"2\"  ],\n    [\"2\",     \"5\",      \"4\",    \"3\",  \"8\",    \"7\",    \"6\",   \"9\",  \"1\"  ],\n    [\"5\",     \"246789\", \"6789\", \"79\", \"267\",  \"3\",    \"478\", \"1\",  \"468\"],\n    [\"1378\",  \"123678\", \"3678\", \"4\",  \"1267\", \"156\",  \"9\",   \"25\", \"68\" ],\n    [\"179\",   \"124679\", \"679\",  \"8\",  \"1267\", \"1569\", \"47\",  \"25\", \"3\"  ]\n]\n```\n\n\nPrint a board to the console\n----------------------------\n\n```javascript\n>>> sudoku.print_board(\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\");\n. 1 7   . . 6   9 . .   \n3 5 6   1 9 4   . 2 .   \n. 8 9   . . 7   1 . 6   \n\n. 6 5   . . .   2 7 3   \n8 7 2   5 6 3   4 1 9   \n. 4 3   . . .   6 8 5   \n\n5 2 1   . . .   . . .   \n7 9 8   . . 5   3 . .   \n6 3 4   . . .   5 9 .  \n```   \n\n\nReferences:\n-----------\n\n- [\"Solving Every Sudoku Puzzle\"][norvig-sudoku] by [Peter Norvig][norvig]\n- Sudoku [generator/solver][anderson-sudoku] for Mac OS X by [Michael Anderson][anderson]\n- [95 Sudoku Puzzles][95-sudokus]\n- Andrew Stuart's [online Sudoku Solver][stuart-sudoku]\n\n\n[norvig-sudoku]: http://norvig.com/sudoku.html\n[anderson-sudoku]: https://github.com/andermic/cousins/tree/master/sudoku\n[stuart-sudoku]: http://www.sudokuwiki.org/sudoku.htm\n[95-sudokus]: http://magictour.free.fr/top95\n[norvig]: http://norvig.com\n[anderson]: https://github.com/andermic/\n\n\n\nLicense:\n--------\n\nThe MIT License (MIT)\n\nCopyright (c) 2014 Rob McGuire-Dale\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "javascript",
+        "code": ">>> sudoku.generate(\"easy\")\n\"672819345193..4862485..3197824137659761945283359...714.38..1426.174.6.38.463...71\"\n\n>>> sudoku.generate(\"medium\")\n\"8.4.71.9.976.3....5.196....3.7495...692183...4.5726..92483591..169847...753612984\"\n\n>>> sudoku.generate(\"hard\")\n\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\"",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "javascript",
+        "code": ">>> sudoku.generate(60)\n\"8941376521532687497269548...72.9158.538.4219..19.852..3874.69.52415793689658.34..\"",
+        "lineStart": 70,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "javascript",
+        "code": "sudoku.generate(\"easy\", false)",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "javascript",
+        "code": ">>> sudoku.solve(\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\");\n\"217386954356194728489257136165948273872563419943712685521439867798625341634871592\"",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "javascript",
+        "code": ">>> sudoku.board_string_to_grid(\"23.94.67.8..3259149..76.32.1.....7925.321.4864..68.5317..1....96598721433...9...7\")\n[\n    [\"2\",\"3\",\".\",\"9\",\"4\",\".\",\"6\",\"7\",\".\"],\n    [\"8\",\".\",\".\",\"3\",\"2\",\"5\",\"9\",\"1\",\"4\"],\n    [\"9\",\".\",\".\",\"7\",\"6\",\".\",\"3\",\"2\",\".\"],\n    [\"1\",\".\",\".\",\".\",\".\",\".\",\"7\",\"9\",\"2\"],\n    [\"5\",\".\",\"3\",\"2\",\"1\",\".\",\"4\",\"8\",\"6\"],\n    [\"4\",\".\",\".\",\"6\",\"8\",\".\",\"5\",\"3\",\"1\"],\n    [\"7\",\".\",\".\",\"1\",\".\",\".\",\".\",\".\",\"9\"],\n    [\"6\",\"5\",\"9\",\"8\",\"7\",\"2\",\"1\",\"4\",\"3\"],\n    [\"3\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\"7\"]\n]",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "javascript",
+        "code": ">>> sudoku.board_grid_to_string([\n    [\"2\",\"3\",\".\",\"9\",\"4\",\".\",\"6\",\"7\",\".\"],\n    [\"8\",\".\",\".\",\"3\",\"2\",\"5\",\"9\",\"1\",\"4\"],\n    [\"9\",\".\",\".\",\"7\",\"6\",\".\",\"3\",\"2\",\".\"],\n    [\"1\",\".\",\".\",\".\",\".\",\".\",\"7\",\"9\",\"2\"],\n    [\"5\",\".\",\"3\",\"2\",\"1\",\".\",\"4\",\"8\",\"6\"],\n    [\"4\",\".\",\".\",\"6\",\"8\",\".\",\"5\",\"3\",\"1\"],\n    [\"7\",\".\",\".\",\"1\",\".\",\".\",\".\",\".\",\"9\"],\n    [\"6\",\"5\",\"9\",\"8\",\"7\",\"2\",\"1\",\"4\",\"3\"],\n    [\"3\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\"7\"]\n])\n\"23.94.67.8..3259149..76.32.1.....7925.321.4864..68.5317..1....96598721433...9...7\"",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "javascript",
+        "code": ">>> sudoku.get_candidates(\"4.25..389....4.265..523.147..1652.7.6..1945322543876915....3.1....4..9.....8....3\")\n[\n    [\"4\",     \"167\",    \"2\",    \"5\",  \"167\",  \"16\",   \"3\",   \"8\",  \"9\"  ],\n    [\"13789\", \"13789\",  \"3789\", \"79\", \"4\",    \"189\",  \"2\",   \"6\",  \"5\"  ],\n    [\"89\",    \"689\",    \"5\",    \"2\",  \"3\",    \"689\",  \"1\",   \"4\",  \"7\"  ],\n    [\"389\",   \"389\",    \"1\",    \"6\",  \"5\",    \"2\",    \"48\",  \"7\",  \"48\" ],\n    [\"6\",     \"78\",     \"78\",   \"1\",  \"9\",    \"4\",    \"5\",   \"3\",  \"2\"  ],\n    [\"2\",     \"5\",      \"4\",    \"3\",  \"8\",    \"7\",    \"6\",   \"9\",  \"1\"  ],\n    [\"5\",     \"246789\", \"6789\", \"79\", \"267\",  \"3\",    \"478\", \"1\",  \"468\"],\n    [\"1378\",  \"123678\", \"3678\", \"4\",  \"1267\", \"156\",  \"9\",   \"25\", \"68\" ],\n    [\"179\",   \"124679\", \"679\",  \"8\",  \"1267\", \"1569\", \"47\",  \"25\", \"3\"  ]\n]",
+        "lineStart": 143,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "javascript",
+        "code": ">>> sudoku.print_board(\".17..69..356194.2..89..71.6.65...273872563419.43...685521......798..53..634...59.\");\n. 1 7   . . 6   9 . .   \n3 5 6   1 9 4   . 2 .   \n. 8 9   . . 7   1 . 6   \n\n. 6 5   . . .   2 7 3   \n8 7 2   5 6 3   4 1 9   \n. 4 3   . . .   6 8 5   \n\n5 2 1   . . .   . . .   \n7 9 8   . . 5   3 . .   \n6 3 4   . . .   5 9 .  ",
+        "lineStart": 162,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

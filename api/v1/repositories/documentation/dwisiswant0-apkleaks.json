@@ -1,0 +1,168 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-dwisiswant0-apkleaks",
+    "slug": "dwisiswant0-apkleaks",
+    "fullName": "dwisiswant0/apkleaks",
+    "repositoryUrl": "https://github.com/dwisiswant0/apkleaks",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/dwisiswant0/apkleaks/master/README.md",
+      "bytes": 5151,
+      "truncated": false,
+      "content": "# APKLeaks\n[![version](https://badge.fury.io/gh/dwisiswant0%2fapkleaks.svg)](https://badge.fury.io/gh/dwisiswant0%2fapkleaks.svg)\n[![contributions](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/dwisiswant0/apkleaks/issues)\n\nScanning APK file for URIs, endpoints & secrets.\n\n<img src=\"https://user-images.githubusercontent.com/25837540/111927529-a4ade080-8ae3-11eb-800a-b764ab1242e1.jpg\" alt=\"APKLeaks\">\n\n- [Installation](#installation)\n  - [from Pypi](#from-pypi)\n  - [from Source](#from-source)\n  - [from Docker](#from-docker)\n- [Usage](#usage)\n  - [Options](#options)\n    - [Output](#output)\n    - [Pattern](#pattern)\n    - [Arguments (for disassembler)](#arguments-for-disassembler)\n- [License](#license)\n- [Acknowledments](#acknowledments)\n\n---\n\n## Installation\n\nIt's fairly simple to install **APKLeaks**:\n\n### from PyPi\n\n```bash\n$ pip3 install apkleaks\n```\n\n### from Source\n\nClone repository and install requirements:\n\n```bash\n$ git clone https://github.com/dwisiswant0/apkleaks\n$ cd apkleaks/\n$ pip3 install -r requirements.txt\n```\n\n### from Docker\n\nPull the Docker image by running:\n\n```bash\n$ docker pull dwisiswant0/apkleaks:latest\n```\n\n### Dependencies\n\nThe APKLeaks utilizes the [jadx](https://github.com/skylot/jadx) disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it.\n\n## Usage\n\nSimply,\n\n```bash\n$ apkleaks -f ~/path/to/file.apk\n# from Source\n$ python3 apkleaks.py -f ~/path/to/file.apk\n# or with Docker\n$ docker run -it --rm -v /tmp:/tmp dwisiswant0/apkleaks:latest -f /tmp/file.apk\n```\n\n## Options\n\nHere are all the options it supports.\n\n| **Argument**  \t| **Description**                             \t| **Example**                                                   |\n|---------------\t|---------------------------------------------\t|-------------------------------------------------------------  |\n| -f, --file    \t| APK file to scanning                        \t| `apkleaks -f file.apk`                                        |\n| -o, --output  \t| Write to file results _(random if not set)_ \t| `apkleaks -f file.apk -o results.txt`                         |\n| -p, --pattern \t| Path to custom patterns JSON                \t| `apkleaks -f file.apk -p custom-rules.json`                   |\n| -a, --args    \t| Disassembler arguments                      \t| `apkleaks -f file.apk --args=\"--deobf --log-level DEBUG\"`     |\n|     --json      | Save as JSON format                         \t| `apkleaks -f file.apk -o results.json --json`                 |\n\n### Output\n\nIn general, if you don't provide `-o` argument, then it will generate results file automatically.\n\n> [!TIP]\n> By default it will also save the results in text format, use `--json` argument if you want JSON output format.\n\n### Pattern\n\nCustom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: `--pattern /path/to/custom-rules.json`. If no file is set, the tool will use the default patterns found in [regexes.json](https://github.com/dwisiswant0/apkleaks/blob/master/config/regexes.json) file.\n\nHere's an example of what a custom pattern file could look like:\n\n```json\n// custom-rules.json\n{\n  \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\",\n  // ...\n}\n```\n\nTo run the tool using these custom rules, use the following command:\n\n```bash\n$ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt\n```\n\n### Arguments (disassembler)\n\nWe give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in `jadx` decompilation process, you can add it with `-a/--args` argument, example: `--args=\"--threads-count 5\"`.\n\n```\n$ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\"\n```\n\n> [!WARNING]\n> Please pay attention to the default disassembler arguments we use to prevent collisions.\n\n## License\n\n`apkleaks` is distributed under Apache 2.\n\n## Acknowledments\n\nSince this tool includes some contributions, and I'm not an asshole, I'll publically thank the following users for their helps and resources:\n\n- [@ndelphit](https://github.com/ndelphit) - for his inspiring `apkurlgrep`, that's why this tool was made.\n- [@dxa4481](https://github.com/dxa4481) and y'all who contribute to `truffleHogRegexes`.\n- [@GerbenJavado](https://github.com/GerbenJavado) & [@Bankde](https://github.com/Bankde) - for awesome pattern to discover URLs, endpoints & their parameters from `LinkFinder`.\n- [@tomnomnom](https://github.com/tomnomnom/gf) - a `gf` patterns.\n- [@pxb1988](https://github.com/pxb1988) - for awesome APK dissambler `dex2jar`.\n- [@subho007](https://github.com/ph4r05) for standalone APK parser.\n- `SHA2048#4361` _(Discord user)_ that help me porting code to Python3.\n- [@Ry0taK](https://github.com/Ry0taK) because he had reported an [OS command injection bug](https://github.com/dwisiswant0/apkleaks/security/advisories/GHSA-8434-v7xw-8m9x).\n- [@dee__see](https://twitter.com/dee__see) - for curated potentially sensitive tokens, `NotKeyHacks`.\n- [All contributors](https://github.com/dwisiswant0/apkleaks/graphs/contributors).\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "APKLeaks",
+        "level": 1,
+        "markdown": "[![version](https://badge.fury.io/gh/dwisiswant0%2fapkleaks.svg)](https://badge.fury.io/gh/dwisiswant0%2fapkleaks.svg)\n[![contributions](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/dwisiswant0/apkleaks/issues)\n\nScanning APK file for URIs, endpoints & secrets.\n\n<img src=\"https://user-images.githubusercontent.com/25837540/111927529-a4ade080-8ae3-11eb-800a-b764ab1242e1.jpg\" alt=\"APKLeaks\">\n\n- [Installation](#installation)\n  - [from Pypi](#from-pypi)\n  - [from Source](#from-source)\n  - [from Docker](#from-docker)\n- [Usage](#usage)\n  - [Options](#options)\n    - [Output](#output)\n    - [Pattern](#pattern)\n    - [Arguments (for disassembler)](#arguments-for-disassembler)\n- [License](#license)\n- [Acknowledments](#acknowledments)\n\n---\n\n## Installation\n\nIt's fairly simple to install **APKLeaks**:\n\n### from PyPi\n\n```bash\n$ pip3 install apkleaks\n```\n\n### from Source\n\nClone repository and install requirements:\n\n```bash\n$ git clone https://github.com/dwisiswant0/apkleaks\n$ cd apkleaks/\n$ pip3 install -r requirements.txt\n```\n\n### from Docker\n\nPull the Docker image by running:\n\n```bash\n$ docker pull dwisiswant0/apkleaks:latest\n```\n\n### Dependencies\n\nThe APKLeaks utilizes the [jadx](https://github.com/skylot/jadx) disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it.\n\n## Usage\n\nSimply,\n\n```bash\n$ apkleaks -f ~/path/to/file.apk",
+        "plainText": "Scanning APK file for URIs, endpoints & secrets. - Installation - from Pypi - from Source - from Docker - Usage - Options - Output - Pattern - Arguments (for disassembler) - License - Acknowledments --- ## Installation It's fairly simple to install **APKLeaks**: ### from PyPi bash $ pip3 install apkleaks ### from Source Clone repository and install requirements: bash $ git clone https://github.com/dwisiswant0/apkleaks $ cd apkleaks/ $ pip3 install -r requirements.txt ### from Docker Pull the Docker image by running: bash $ docker pull dwisiswant0/apkleaks:latest ### Dependencies The APKLeaks utilizes the jadx disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it. ## Usage Simply, bash $ apkleaks -f ~/path/to/file.apk"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "It's fairly simple to install **APKLeaks**:\n\n### from PyPi\n\n```bash\n$ pip3 install apkleaks\n```\n\n### from Source\n\nClone repository and install requirements:\n\n```bash\n$ git clone https://github.com/dwisiswant0/apkleaks\n$ cd apkleaks/\n$ pip3 install -r requirements.txt\n```\n\n### from Docker\n\nPull the Docker image by running:\n\n```bash\n$ docker pull dwisiswant0/apkleaks:latest\n```\n\n### Dependencies\n\nThe APKLeaks utilizes the [jadx](https://github.com/skylot/jadx) disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it.",
+        "plainText": "It's fairly simple to install **APKLeaks**: ### from PyPi bash $ pip3 install apkleaks ### from Source Clone repository and install requirements: bash $ git clone https://github.com/dwisiswant0/apkleaks $ cd apkleaks/ $ pip3 install -r requirements.txt ### from Docker Pull the Docker image by running: bash $ docker pull dwisiswant0/apkleaks:latest ### Dependencies The APKLeaks utilizes the jadx disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it."
+      },
+      {
+        "title": "from PyPi",
+        "level": 3,
+        "markdown": "```bash\n$ pip3 install apkleaks\n```",
+        "plainText": "bash $ pip3 install apkleaks"
+      },
+      {
+        "title": "from Source",
+        "level": 3,
+        "markdown": "Clone repository and install requirements:\n\n```bash\n$ git clone https://github.com/dwisiswant0/apkleaks\n$ cd apkleaks/\n$ pip3 install -r requirements.txt\n```",
+        "plainText": "Clone repository and install requirements: bash $ git clone https://github.com/dwisiswant0/apkleaks $ cd apkleaks/ $ pip3 install -r requirements.txt"
+      },
+      {
+        "title": "from Docker",
+        "level": 3,
+        "markdown": "Pull the Docker image by running:\n\n```bash\n$ docker pull dwisiswant0/apkleaks:latest\n```",
+        "plainText": "Pull the Docker image by running: bash $ docker pull dwisiswant0/apkleaks:latest"
+      },
+      {
+        "title": "Dependencies",
+        "level": 3,
+        "markdown": "The APKLeaks utilizes the [jadx](https://github.com/skylot/jadx) disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it.",
+        "plainText": "The APKLeaks utilizes the jadx disassembler to decompile APK files. If jadx is not present in your system, it will prompt you to download it."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Simply,\n\n```bash\n$ apkleaks -f ~/path/to/file.apk",
+        "plainText": "Simply, bash $ apkleaks -f ~/path/to/file.apk"
+      },
+      {
+        "title": "from Source",
+        "level": 1,
+        "markdown": "$ python3 apkleaks.py -f ~/path/to/file.apk",
+        "plainText": "$ python3 apkleaks.py -f ~/path/to/file.apk"
+      },
+      {
+        "title": "or with Docker",
+        "level": 1,
+        "markdown": "$ docker run -it --rm -v /tmp:/tmp dwisiswant0/apkleaks:latest -f /tmp/file.apk\n```\n\n## Options\n\nHere are all the options it supports.\n\n| **Argument**  \t| **Description**                             \t| **Example**                                                   |\n|---------------\t|---------------------------------------------\t|-------------------------------------------------------------  |\n| -f, --file    \t| APK file to scanning                        \t| `apkleaks -f file.apk`                                        |\n| -o, --output  \t| Write to file results _(random if not set)_ \t| `apkleaks -f file.apk -o results.txt`                         |\n| -p, --pattern \t| Path to custom patterns JSON                \t| `apkleaks -f file.apk -p custom-rules.json`                   |\n| -a, --args    \t| Disassembler arguments                      \t| `apkleaks -f file.apk --args=\"--deobf --log-level DEBUG\"`     |\n|     --json      | Save as JSON format                         \t| `apkleaks -f file.apk -o results.json --json`                 |\n\n### Output\n\nIn general, if you don't provide `-o` argument, then it will generate results file automatically.\n\n> [!TIP]\n> By default it will also save the results in text format, use `--json` argument if you want JSON output format.\n\n### Pattern\n\nCustom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: `--pattern /path/to/custom-rules.json`. If no file is set, the tool will use the default patterns found in [regexes.json](https://github.com/dwisiswant0/apkleaks/blob/master/config/regexes.json) file.\n\nHere's an example of what a custom pattern file could look like:\n\n```json\n// custom-rules.json\n{\n  \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\",\n  // ...\n}\n```\n\nTo run the tool using these custom rules, use the following command:\n\n```bash\n$ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt\n```\n\n### Arguments (disassembler)\n\nWe give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in `jadx` decompilation process, you can add it with `-a/--args` argument, example: `--args=\"--threads-count 5\"`.\n\n```\n$ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\"\n```\n\n> [!WARNING]\n> Please pay attention to the default disassembler arguments we use to prevent collisions.\n\n## License\n\n`apkleaks` is distributed under Apache 2.\n\n## Acknowledments\n\nSince this tool includes some contributions, and I'm not an asshole, I'll publically thank the following users for their helps and resources:\n\n- [@ndelphit](https://github.com/ndelphit) - for his inspiring `apkurlgrep`, that's why this tool was made.\n- [@dxa4481](https://github.com/dxa4481) and y'all who contribute to `truffleHogRegexes`.\n- [@GerbenJavado](https://github.com/GerbenJavado) & [@Bankde](https://github.com/Bankde) - for awesome pattern to discover URLs, endpoints & their parameters from `LinkFinder`.\n- [@tomnomnom](https://github.com/tomnomnom/gf) - a `gf` patterns.\n- [@pxb1988](https://github.com/pxb1988) - for awesome APK dissambler `dex2jar`.\n- [@subho007](https://github.com/ph4r05) for standalone APK parser.\n- `SHA2048#4361` _(Discord user)_ that help me porting code to Python3.\n- [@Ry0taK](https://github.com/Ry0taK) because he had reported an [OS command injection bug](https://github.com/dwisiswant0/apkleaks/security/advisories/GHSA-8434-v7xw-8m9x).\n- [@dee__see](https://twitter.com/dee__see) - for curated potentially sensitive tokens, `NotKeyHacks`.\n- [All contributors](https://github.com/dwisiswant0/apkleaks/graphs/contributors).",
+        "plainText": "$ docker run -it --rm -v /tmp:/tmp dwisiswant0/apkleaks:latest -f /tmp/file.apk ## Options Here are all the options it supports. | **Argument** | **Description** | **Example** | |--------------- |--------------------------------------------- |------------------------------------------------------------- | | -f, --file | APK file to scanning | apkleaks -f file.apk | | -o, --output | Write to file results _(random if not set)_ | apkleaks -f file.apk -o results.txt | | -p, --pattern | Path to custom patterns JSON | apkleaks -f file.apk -p custom-rules.json | | -a, --args | Disassembler arguments | apkleaks -f file.apk --args=\"--deobf --log-level DEBUG\" | | --json | Save as JSON format | apkleaks -f file.apk -o results.json --json | ### Output In general, if you don't provide -o argument, then it will generate results file automatically. > [!TIP] > By default it will also save the results in text format, use --json argument if you want JSON output format. ### Pattern Custom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: --pattern /path/to/custom-rules.json. If no file is set, the tool will use the default patterns found in regexes.json file. Here's an example of what a custom pattern file could look like: json // custom-rules.json { \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\", // ... } To run the tool using these custom rules, use the following command: bash $ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt ### Arguments (disassembler) We give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in jadx decompilation process, you can add it with -a/--args argument, example: --args=\"--threads-count 5\". $ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\" > [!WARNING] > Please pay attention to the default disassembler arguments we use to prevent collisions. ## License apkleaks is distributed under Apache 2. ## Acknowledments Since this tool includes some contributions, and I'm not an asshole, I'll publically thank the following users for their helps and resources: - @ndelphit - for his inspiring apkurlgrep, that's why this tool was made. - @dxa4481 and y'all who contribute to truffleHogRegexes. - @GerbenJavado & @Bankde - for awesome pattern to discover URLs, endpoints & their parameters from LinkFinder. - @tomnomnom - a gf patterns. - @pxb1988 - for awesome APK dissambler dex2jar. - @subho007 for standalone APK parser. - SHA2048#4361 _(Discord user)_ that help me porting code to Python3. - @Ry0taK because he had reported an OS command injection bug. - @dee__see - for curated potentially sensitive tokens, NotKeyHacks. - All contributors."
+      },
+      {
+        "title": "Options",
+        "level": 2,
+        "markdown": "Here are all the options it supports.\n\n| **Argument**  \t| **Description**                             \t| **Example**                                                   |\n|---------------\t|---------------------------------------------\t|-------------------------------------------------------------  |\n| -f, --file    \t| APK file to scanning                        \t| `apkleaks -f file.apk`                                        |\n| -o, --output  \t| Write to file results _(random if not set)_ \t| `apkleaks -f file.apk -o results.txt`                         |\n| -p, --pattern \t| Path to custom patterns JSON                \t| `apkleaks -f file.apk -p custom-rules.json`                   |\n| -a, --args    \t| Disassembler arguments                      \t| `apkleaks -f file.apk --args=\"--deobf --log-level DEBUG\"`     |\n|     --json      | Save as JSON format                         \t| `apkleaks -f file.apk -o results.json --json`                 |\n\n### Output\n\nIn general, if you don't provide `-o` argument, then it will generate results file automatically.\n\n> [!TIP]\n> By default it will also save the results in text format, use `--json` argument if you want JSON output format.\n\n### Pattern\n\nCustom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: `--pattern /path/to/custom-rules.json`. If no file is set, the tool will use the default patterns found in [regexes.json](https://github.com/dwisiswant0/apkleaks/blob/master/config/regexes.json) file.\n\nHere's an example of what a custom pattern file could look like:\n\n```json\n// custom-rules.json\n{\n  \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\",\n  // ...\n}\n```\n\nTo run the tool using these custom rules, use the following command:\n\n```bash\n$ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt\n```\n\n### Arguments (disassembler)\n\nWe give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in `jadx` decompilation process, you can add it with `-a/--args` argument, example: `--args=\"--threads-count 5\"`.\n\n```\n$ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\"\n```\n\n> [!WARNING]\n> Please pay attention to the default disassembler arguments we use to prevent collisions.",
+        "plainText": "Here are all the options it supports. | **Argument** | **Description** | **Example** | |--------------- |--------------------------------------------- |------------------------------------------------------------- | | -f, --file | APK file to scanning | apkleaks -f file.apk | | -o, --output | Write to file results _(random if not set)_ | apkleaks -f file.apk -o results.txt | | -p, --pattern | Path to custom patterns JSON | apkleaks -f file.apk -p custom-rules.json | | -a, --args | Disassembler arguments | apkleaks -f file.apk --args=\"--deobf --log-level DEBUG\" | | --json | Save as JSON format | apkleaks -f file.apk -o results.json --json | ### Output In general, if you don't provide -o argument, then it will generate results file automatically. > [!TIP] > By default it will also save the results in text format, use --json argument if you want JSON output format. ### Pattern Custom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: --pattern /path/to/custom-rules.json. If no file is set, the tool will use the default patterns found in regexes.json file. Here's an example of what a custom pattern file could look like: json // custom-rules.json { \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\", // ... } To run the tool using these custom rules, use the following command: bash $ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt ### Arguments (disassembler) We give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in jadx decompilation process, you can add it with -a/--args argument, example: --args=\"--threads-count 5\". $ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\" > [!WARNING] > Please pay attention to the default disassembler arguments we use to prevent collisions."
+      },
+      {
+        "title": "Output",
+        "level": 3,
+        "markdown": "In general, if you don't provide `-o` argument, then it will generate results file automatically.\n\n> [!TIP]\n> By default it will also save the results in text format, use `--json` argument if you want JSON output format.",
+        "plainText": "In general, if you don't provide -o argument, then it will generate results file automatically. > [!TIP] > By default it will also save the results in text format, use --json argument if you want JSON output format."
+      },
+      {
+        "title": "Pattern",
+        "level": 3,
+        "markdown": "Custom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: `--pattern /path/to/custom-rules.json`. If no file is set, the tool will use the default patterns found in [regexes.json](https://github.com/dwisiswant0/apkleaks/blob/master/config/regexes.json) file.\n\nHere's an example of what a custom pattern file could look like:\n\n```json\n// custom-rules.json\n{\n  \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\",\n  // ...\n}\n```\n\nTo run the tool using these custom rules, use the following command:\n\n```bash\n$ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt\n```",
+        "plainText": "Custom patterns can be added with the following argument to provide sensitive _search rules_ in the JSON file format: --pattern /path/to/custom-rules.json. If no file is set, the tool will use the default patterns found in regexes.json file. Here's an example of what a custom pattern file could look like: json // custom-rules.json { \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\", // ... } To run the tool using these custom rules, use the following command: bash $ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt"
+      },
+      {
+        "title": "Arguments (disassembler)",
+        "level": 3,
+        "markdown": "We give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in `jadx` decompilation process, you can add it with `-a/--args` argument, example: `--args=\"--threads-count 5\"`.\n\n```\n$ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\"\n```\n\n> [!WARNING]\n> Please pay attention to the default disassembler arguments we use to prevent collisions.",
+        "plainText": "We give user complete discretion to pass the disassembler arguments. For example, if you want to activate threads in jadx decompilation process, you can add it with -a/--args argument, example: --args=\"--threads-count 5\". $ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\" > [!WARNING] > Please pay attention to the default disassembler arguments we use to prevent collisions."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "`apkleaks` is distributed under Apache 2.",
+        "plainText": "apkleaks is distributed under Apache 2."
+      },
+      {
+        "title": "Acknowledments",
+        "level": 2,
+        "markdown": "Since this tool includes some contributions, and I'm not an asshole, I'll publically thank the following users for their helps and resources:\n\n- [@ndelphit](https://github.com/ndelphit) - for his inspiring `apkurlgrep`, that's why this tool was made.\n- [@dxa4481](https://github.com/dxa4481) and y'all who contribute to `truffleHogRegexes`.\n- [@GerbenJavado](https://github.com/GerbenJavado) & [@Bankde](https://github.com/Bankde) - for awesome pattern to discover URLs, endpoints & their parameters from `LinkFinder`.\n- [@tomnomnom](https://github.com/tomnomnom/gf) - a `gf` patterns.\n- [@pxb1988](https://github.com/pxb1988) - for awesome APK dissambler `dex2jar`.\n- [@subho007](https://github.com/ph4r05) for standalone APK parser.\n- `SHA2048#4361` _(Discord user)_ that help me porting code to Python3.\n- [@Ry0taK](https://github.com/Ry0taK) because he had reported an [OS command injection bug](https://github.com/dwisiswant0/apkleaks/security/advisories/GHSA-8434-v7xw-8m9x).\n- [@dee__see](https://twitter.com/dee__see) - for curated potentially sensitive tokens, `NotKeyHacks`.\n- [All contributors](https://github.com/dwisiswant0/apkleaks/graphs/contributors).",
+        "plainText": "Since this tool includes some contributions, and I'm not an asshole, I'll publically thank the following users for their helps and resources: - @ndelphit - for his inspiring apkurlgrep, that's why this tool was made. - @dxa4481 and y'all who contribute to truffleHogRegexes. - @GerbenJavado & @Bankde - for awesome pattern to discover URLs, endpoints & their parameters from LinkFinder. - @tomnomnom - a gf patterns. - @pxb1988 - for awesome APK dissambler dex2jar. - @subho007 for standalone APK parser. - SHA2048#4361 _(Discord user)_ that help me porting code to Python3. - @Ry0taK because he had reported an OS command injection bug. - @dee__see - for curated potentially sensitive tokens, NotKeyHacks. - All contributors."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "$ pip3 install apkleaks",
+        "lineStart": 30,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "$ git clone https://github.com/dwisiswant0/apkleaks\n$ cd apkleaks/\n$ pip3 install -r requirements.txt",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "$ docker pull dwisiswant0/apkleaks:latest",
+        "lineStart": 48,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "$ apkleaks -f ~/path/to/file.apk\n# from Source\n$ python3 apkleaks.py -f ~/path/to/file.apk\n# or with Docker\n$ docker run -it --rm -v /tmp:/tmp dwisiswant0/apkleaks:latest -f /tmp/file.apk",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "json",
+        "code": "// custom-rules.json\n{\n  \"Amazon AWS Access Key ID\": \"AKIA[0-9A-Z]{16}\",\n  // ...\n}",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "$ apkleaks -f /path/to/file.apk -p rules.json -o ~/Documents/apkleaks-results.txt",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "$ apkleaks -f /path/to/file.apk -a \"--deobf --log-level DEBUG\"",
+        "lineStart": 111,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

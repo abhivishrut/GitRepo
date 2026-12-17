@@ -1,0 +1,112 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-stategraph-stategraph",
+    "slug": "stategraph-stategraph",
+    "fullName": "stategraph/stategraph",
+    "repositoryUrl": "https://github.com/stategraph/stategraph",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/stategraph/stategraph/main/README.md",
+      "bytes": 6226,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <a href=\"https://stategraph.com\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/stategraph/brand-artifacts/c6f63a114680a786452b2f28af87637c66c3ec10/logos/wordmark/stategraph_logo_wordmark_white.svg\">\n      <img alt=\"Stategraph\" src=\"https://raw.githubusercontent.com/stategraph/brand-artifacts/c6f63a114680a786452b2f28af87637c66c3ec10/logos/wordmark/stategraph_logo_wordmark_black.svg\" width=\"360\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <b>Self-hosted pull request automation for Terraform and OpenTofu</b><br>\n  The most secure way to manage your infrastructure.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://stategraph.com/docs/get-started/quickstart/self-hosted\">Quickstart</a> ·\n  <a href=\"#deploy-to-production\">Deploy</a> ·\n  <a href=\"#enterprise\">Enterprise</a> ·\n  <a href=\"https://stategraph.com/docs/admin/self-hosting\">Docs</a> ·\n  <a href=\"https://stategraph.com/slack\">Slack</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/stategraph/stategraph/releases\"><img alt=\"Release\" src=\"https://img.shields.io/github/v/release/stategraph/stategraph?color=%239F50DA\"></a>\n  <a href=\"LICENSE\"><img alt=\"License: MPL-2.0\" src=\"https://img.shields.io/badge/license-MPL--2.0-blue\"></a>\n  <a href=\"https://ocaml.org\"><img alt=\"Written in OCaml\" src=\"https://img.shields.io/badge/written%20in-OCaml-EC6813?logo=ocaml&logoColor=fff\"></a>\n</p>\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/pr-comment-dark.svg\">\n    <img src=\"assets/pr-comment-light.svg\" alt=\"A Stategraph comment on a GitHub pull request: a table of the planned directories with their creates, updates, and deletes, the plan output, the cost change, and the stategraph apply command\" width=\"800\">\n  </picture>\n</p>\n\nStategraph is open source. It plans every Terraform change on the pull request and applies it from a comment or on merge. You run all of it.\n\nWhatever runs `terraform apply` holds the keys to production. Self-host it, and the keys stay with you. The server, the credentials, and the state sit behind your own network, access controls, and audit logs.\n\n| | Where it lives |\n|---|---|\n| **Server** | A container and a PostgreSQL database that you run |\n| **Plans and applies** | Your GitHub Actions or GitLab CI runners |\n| **Cloud credentials** | Your runners. The server never receives them. |\n| **Terraform state** | The backend you already use, such as S3, GCS, or Azure Storage |\n\n## Quickstart\n\n```bash\ngit clone --depth 1 https://github.com/stategraph/stategraph.git\ncd stategraph/docker/stategraph\ndocker compose up -d\n```\n\nOpen <http://localhost:8080> and follow the [self-hosted guide](https://stategraph.com/docs/get-started/quickstart/self-hosted) to connect GitHub or GitLab.\n\n## Deploy to production\n\n| Deploy on | With |\n|---|---|\n| [Kubernetes](https://stategraph.com/docs/admin/self-hosting/kubernetes) | [Helm chart](https://github.com/stategraph/helm-charts) |\n| [Amazon ECS](https://stategraph.com/docs/admin/self-hosting/ecs) | [Terraform module](https://github.com/stategraph/terraform-aws-stategraph-ecs) for Fargate and RDS |\n| [Google Cloud Run](https://stategraph.com/docs/admin/self-hosting/cloud-run) | Cloud SQL |\n\nStategraph works with GitHub, GitHub Enterprise Server, GitLab, and self-managed GitLab. Moving from another tool is covered in the [migration guides](https://stategraph.com/docs/orchestration/migration).\n\n## Features\n\n- Parallel plans across every directory and workspace a pull request touches\n- Directory locks that prevent conflicting applies across pull requests\n- Policy checks with OPA and Conftest\n- Security scans with Checkov\n- Cost estimates in the pull request\n- Applies in dependency order across directories\n- Scheduled drift detection\n- Support for monorepos and multi-repo setups\n- Terraform, OpenTofu, Terragrunt, CDKTF, and Pulumi on GitHub and GitLab\n\n## Configuration\n\nWithout a config file, Stategraph plans every directory whose Terraform files change in a pull request. To choose the engine, apply on merge, or schedule drift detection, add a `.stategraph/config.yml` file at the root of the repository:\n\n```yaml\nengine:\n  name: tofu            # terraform, tofu, stategraph, terragrunt, cdktf, pulumi, or custom\nwhen_modified:\n  autoapply: true       # apply on merge\ndrift:\n  enabled: true\n  schedules:\n    nightly:\n      tag_query: \"\"     # all directories\n      schedule: daily\n```\n\nSee the [configuration reference](https://stategraph.com/docs/orchestration/configuration) for all options.\n\n## Enterprise\n\nEnterprise runs in your infrastructure too, and adds Infrastructure as a Database: your Terraform state as a graph, in a PostgreSQL database that you run.\n\n- Pull requests on the same state apply together\n- Plans read only the resources a change touches\n- SQL across every state\n- RBAC, CODEOWNERS enforcement, approval gates, and centralized configuration\n- Dedicated support\n\n<div align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/subgraph-execution-dark.svg\">\n    <img src=\"assets/subgraph-execution-light.svg\" alt=\"Animation: behind a global lock, changes run one after another; on the graph, changes to independent resources run in parallel\" width=\"800\">\n  </picture>\n</div>\n\nTo move an Open Source server to Enterprise, change the image and add a license key. Your repositories, configuration, and run history stay.\n\n```bash\n# docker/stategraph/.env\nSTATEGRAPH_IMAGE=ghcr.io/stategraph/stategraph-server:latest\nSTATEGRAPH_LICENSE_KEY=<key>\n```\n\n[Contact sales](https://stategraph.com/contact-sales) for a license key, or to plan an air-gapped deployment. Pro has unlimited users and the governance features, without Infrastructure as a Database. See [Editions](https://stategraph.com/docs/get-started/editions).\n\n## Stategraph Cloud\n\nTo have us run the server, sign up for [Stategraph Cloud](https://app.stategraph.cloud).\n\n## Community\n\n- Questions: [Slack](https://stategraph.com/slack)\n- Bugs and feature requests: [GitHub Issues](https://github.com/stategraph/stategraph/issues)\n- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)\n\n## License\n\n[MPL-2.0](LICENSE)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/stategraph/stategraph/main/CONTRIBUTING.md",
+        "content": "# Contributing to Stategraph \nFirst off, thank you for considering contributing to Stategraph! We're excited to have you as part of our open-source community. By contributing to this project, you help improve the quality and capabilities of Stategraph, and we genuinely appreciate your support.\n\n## How Can You Contribute? \n### Reporting Issues \nIf you encounter any bugs or issues while using Stategraph, please report them through our [GitHub Issues](https://github.com/stategraph/stategraph/issues)  page. When reporting an issue, please include as much detail as possible, such as the steps to reproduce the issue, the environment in which it occurred, and any relevant logs or screenshots.\n### Documentation Improvements \n\nWe welcome improvements to our documentation! Whether it’s fixing a typo, clarifying instructions, or adding new information, your contributions help make Stategraph easier to use for everyone. Please feel free to submit pull requests with documentation updates.\n\n### Community Support \nHelping other users by answering questions, participating in discussions, and sharing your experiences with Stategraph is a valuable contribution. You can answer questions in [GitHub Issues](https://github.com/stategraph/stategraph/issues)  or join our [Slack Community](https://stategraph.com/slack)  to connect with other users and developers.\n### Bug Fixes and New Features \n\nWhile we encourage pull requests for bug fixes or new features, please note that our codebase is written with specific styles. As a result, we may need to rewrite contributions to ensure consistency across the project. Please don’t be offended, your input is still highly valued, and we appreciate your effort to improve Stategraph.\n\n## Contributing Code \n### Getting Started \n1. **Fork the Repository** : Start by forking the [Stategraph repository](https://github.com/stategraph/stategraph) .\n \n2. **Clone Your Fork** : Clone the repository to your local machine.\n\n```bash\ngit clone https://github.com/your-username/stategraph.git\n```\n \n3. **Create a Branch** : Create a new branch for your work.\n\n```bash\ngit checkout -b my-feature-branch\n```\n \n4. **Make Your Changes** : Implement your bug fix, feature, or documentation update.\n  \n5. **Commit Your Changes** : Write clear and concise commit messages following the format below.\n\n```\nISSUE_NUMBER ACTION_TYPE Short description of the change\n```\n\nUse one of the following action types:\n- `ADD`: For new features\n- `FIX`: For bug fixes\n- `REFACTOR`: For code restructuring that doesn’t add new features or fix bugs\n\n**Examples**:\n\n```\n123 ADD Support for multi-region deployments\n234 FIX Resolve cache issue on deployment\n345 REFACTOR Move user authentication to middleware\n```\n\n```bash\ngit commit -m \"123 ADD Support for multi-region deployments\"\n```\n \n6. **Push Your Branch** : Push the branch to your forked repository.\n\n```bash\ngit push origin my-feature-branch\n```\n \n7. **Submit a Pull Request** : Open a pull request from your branch to the `main` branch of the Stategraph repository. \nMake sure the pull request title follows the same format as your commit messages:\n\n```\nISSUE_NUMBER ACTION_TYPE Short description of the change\n```\n\nUse one of the following action types:\n- `ADD`: For new features\n- `FIX`: For bug fixes\n- `REFACTOR`: For code restructuring that doesn’t add new features or fix bugs\n\n**Examples**:\n\n```\n123 ADD Support for multi-region deployments\n234 FIX Resolve cache issue on deployment\n345 REFACTOR Move user authentication to middleware\n```\n\n### Important Note on Enterprise Code Contributions\nPlease note that we **do not accept contributions** for parts of the codebase licensed under the **Stategraph Enterprise License**, as these features are critical to our business model and provide the foundation for how we fund ongoing development and support. However, we **welcome contributions** to the **open-source** portions of the project, which are licensed under the **Mozilla Public License 2.0 (MPL-2.0)**. By focusing community efforts on the open-source side, we can keep improving Stategraph together while ensuring the sustainability of the project through our enterprise offerings.\n\n### Review Process \nAll pull requests will be reviewed by our team. While we welcome contributions, especially for bug fixes and new features, please understand that our codebase is written with specific styles. As such, your contribution may be rewritten to align with our standards and practices. This is not a reflection of the quality of your work, but rather a step to ensure consistency across the project.\n\nIf your pull request involves a significant feature, we may discuss potential modifications or alternative approaches during the review. We encourage you to engage in this process, as it helps us maintain the integrity and quality of Stategraph.\n\nWe appreciate your understanding and value your contributions to the project. Your efforts are integral to the ongoing improvement of Stategraph.\n\n## Code of Conduct \nWe are committed to providing a welcoming and inclusive environment for all contributors. Please treat everyone with respect, and ensure that your contributions and your conduct in issues, discussions, and pull requests reflect that.\n\n## License \nBy contributing to Stategraph, you agree that your contributions will be licensed under the Mozilla Public License 2.0 (MPL-2.0).\n\n## Thank You!\nThank you for contributing to Stategraph! Your support and involvement are what make this project possible.\n",
+        "bytes": 5505,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Quickstart",
+        "level": 2,
+        "markdown": "```bash\ngit clone --depth 1 https://github.com/stategraph/stategraph.git\ncd stategraph/docker/stategraph\ndocker compose up -d\n```\n\nOpen <http://localhost:8080> and follow the [self-hosted guide](https://stategraph.com/docs/get-started/quickstart/self-hosted) to connect GitHub or GitLab.",
+        "plainText": "bash git clone --depth 1 https://github.com/stategraph/stategraph.git cd stategraph/docker/stategraph docker compose up -d Open and follow the self-hosted guide to connect GitHub or GitLab."
+      },
+      {
+        "title": "Deploy to production",
+        "level": 2,
+        "markdown": "| Deploy on | With |\n|---|---|\n| [Kubernetes](https://stategraph.com/docs/admin/self-hosting/kubernetes) | [Helm chart](https://github.com/stategraph/helm-charts) |\n| [Amazon ECS](https://stategraph.com/docs/admin/self-hosting/ecs) | [Terraform module](https://github.com/stategraph/terraform-aws-stategraph-ecs) for Fargate and RDS |\n| [Google Cloud Run](https://stategraph.com/docs/admin/self-hosting/cloud-run) | Cloud SQL |\n\nStategraph works with GitHub, GitHub Enterprise Server, GitLab, and self-managed GitLab. Moving from another tool is covered in the [migration guides](https://stategraph.com/docs/orchestration/migration).",
+        "plainText": "| Deploy on | With | |---|---| | Kubernetes | Helm chart | | Amazon ECS | Terraform module for Fargate and RDS | | Google Cloud Run | Cloud SQL | Stategraph works with GitHub, GitHub Enterprise Server, GitLab, and self-managed GitLab. Moving from another tool is covered in the migration guides."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- Parallel plans across every directory and workspace a pull request touches\n- Directory locks that prevent conflicting applies across pull requests\n- Policy checks with OPA and Conftest\n- Security scans with Checkov\n- Cost estimates in the pull request\n- Applies in dependency order across directories\n- Scheduled drift detection\n- Support for monorepos and multi-repo setups\n- Terraform, OpenTofu, Terragrunt, CDKTF, and Pulumi on GitHub and GitLab",
+        "plainText": "- Parallel plans across every directory and workspace a pull request touches - Directory locks that prevent conflicting applies across pull requests - Policy checks with OPA and Conftest - Security scans with Checkov - Cost estimates in the pull request - Applies in dependency order across directories - Scheduled drift detection - Support for monorepos and multi-repo setups - Terraform, OpenTofu, Terragrunt, CDKTF, and Pulumi on GitHub and GitLab"
+      },
+      {
+        "title": "Configuration",
+        "level": 2,
+        "markdown": "Without a config file, Stategraph plans every directory whose Terraform files change in a pull request. To choose the engine, apply on merge, or schedule drift detection, add a `.stategraph/config.yml` file at the root of the repository:\n\n```yaml\nengine:\n  name: tofu            # terraform, tofu, stategraph, terragrunt, cdktf, pulumi, or custom\nwhen_modified:\n  autoapply: true       # apply on merge\ndrift:\n  enabled: true\n  schedules:\n    nightly:\n      tag_query: \"\"     # all directories\n      schedule: daily\n```\n\nSee the [configuration reference](https://stategraph.com/docs/orchestration/configuration) for all options.",
+        "plainText": "Without a config file, Stategraph plans every directory whose Terraform files change in a pull request. To choose the engine, apply on merge, or schedule drift detection, add a .stategraph/config.yml file at the root of the repository: yaml engine: name: tofu # terraform, tofu, stategraph, terragrunt, cdktf, pulumi, or custom when_modified: autoapply: true # apply on merge drift: enabled: true schedules: nightly: tag_query: \"\" # all directories schedule: daily See the configuration reference for all options."
+      },
+      {
+        "title": "Enterprise",
+        "level": 2,
+        "markdown": "Enterprise runs in your infrastructure too, and adds Infrastructure as a Database: your Terraform state as a graph, in a PostgreSQL database that you run.\n\n- Pull requests on the same state apply together\n- Plans read only the resources a change touches\n- SQL across every state\n- RBAC, CODEOWNERS enforcement, approval gates, and centralized configuration\n- Dedicated support\n\n<div align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/subgraph-execution-dark.svg\">\n    <img src=\"assets/subgraph-execution-light.svg\" alt=\"Animation: behind a global lock, changes run one after another; on the graph, changes to independent resources run in parallel\" width=\"800\">\n  </picture>\n</div>\n\nTo move an Open Source server to Enterprise, change the image and add a license key. Your repositories, configuration, and run history stay.\n\n```bash",
+        "plainText": "Enterprise runs in your infrastructure too, and adds Infrastructure as a Database: your Terraform state as a graph, in a PostgreSQL database that you run. - Pull requests on the same state apply together - Plans read only the resources a change touches - SQL across every state - RBAC, CODEOWNERS enforcement, approval gates, and centralized configuration - Dedicated support To move an Open Source server to Enterprise, change the image and add a license key. Your repositories, configuration, and run history stay. bash"
+      },
+      {
+        "title": "docker/stategraph/.env",
+        "level": 1,
+        "markdown": "STATEGRAPH_IMAGE=ghcr.io/stategraph/stategraph-server:latest\nSTATEGRAPH_LICENSE_KEY=<key>\n```\n\n[Contact sales](https://stategraph.com/contact-sales) for a license key, or to plan an air-gapped deployment. Pro has unlimited users and the governance features, without Infrastructure as a Database. See [Editions](https://stategraph.com/docs/get-started/editions).\n\n## Stategraph Cloud\n\nTo have us run the server, sign up for [Stategraph Cloud](https://app.stategraph.cloud).\n\n## Community\n\n- Questions: [Slack](https://stategraph.com/slack)\n- Bugs and feature requests: [GitHub Issues](https://github.com/stategraph/stategraph/issues)\n- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)\n\n## License\n\n[MPL-2.0](LICENSE)",
+        "plainText": "STATEGRAPH_IMAGE=ghcr.io/stategraph/stategraph-server:latest STATEGRAPH_LICENSE_KEY= Contact sales for a license key, or to plan an air-gapped deployment. Pro has unlimited users and the governance features, without Infrastructure as a Database. See Editions. ## Stategraph Cloud To have us run the server, sign up for Stategraph Cloud. ## Community - Questions: Slack - Bugs and feature requests: GitHub Issues - Contributing: CONTRIBUTING.md ## License MPL-2.0"
+      },
+      {
+        "title": "Stategraph Cloud",
+        "level": 2,
+        "markdown": "To have us run the server, sign up for [Stategraph Cloud](https://app.stategraph.cloud).",
+        "plainText": "To have us run the server, sign up for Stategraph Cloud."
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "- Questions: [Slack](https://stategraph.com/slack)\n- Bugs and feature requests: [GitHub Issues](https://github.com/stategraph/stategraph/issues)\n- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)",
+        "plainText": "- Questions: Slack - Bugs and feature requests: GitHub Issues - Contributing: CONTRIBUTING.md"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MPL-2.0](LICENSE)",
+        "plainText": "MPL-2.0"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "git clone --depth 1 https://github.com/stategraph/stategraph.git\ncd stategraph/docker/stategraph\ndocker compose up -d",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "yaml",
+        "code": "engine:\n  name: tofu            # terraform, tofu, stategraph, terragrunt, cdktf, pulumi, or custom\nwhen_modified:\n  autoapply: true       # apply on merge\ndrift:\n  enabled: true\n  schedules:\n    nightly:\n      tag_query: \"\"     # all directories\n      schedule: daily",
+        "lineStart": 84,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# docker/stategraph/.env\nSTATEGRAPH_IMAGE=ghcr.io/stategraph/stategraph-server:latest\nSTATEGRAPH_LICENSE_KEY=<key>",
+        "lineStart": 118,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,573 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-donkingliang-groupedrecyclerviewadapter",
+    "slug": "donkingliang-groupedrecyclerviewadapter",
+    "name": "GroupedRecyclerViewAdapter",
+    "owner": {
+      "name": "donkingliang",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5499532?v=4"
+    },
+    "fullName": "donkingliang/GroupedRecyclerViewAdapter",
+    "repositoryUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter",
+    "officialWebsite": null,
+    "shortDescription": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+    "fullDescription": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+    "repositoryType": "library",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "android",
+      "android-library",
+      "group-list-items",
+      "recyclerview",
+      "recyclerview-adapter",
+      "sticky",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/5499532?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/donkingliang/GroupedRecyclerViewAdapter",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+      "whatItDoes": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。下面先让我们看一下它所能够实现的一些效果： 还可以很容易的实时列表的展开收起效果： 还可以轻松实现头部悬浮吸顶的效果： 以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。 在Project的build.gradle在添加以下代码 allprojects { repositories { ... maven { url 'https://jitpack.io' } } } 在Module的build.gradle在添加以下代码 implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3' **1、继承GroupedRecyclerViewAdapter** public class GroupedListAdapter extends GroupedRecyclerViewAdapter { } **2、实现GroupedRecyclerViewAdapter里的方法** GroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。 //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); //当前组是否有头部 public abstract boolean hasHeader(int groupPosition); //当前组是否有尾部 public abstract boolean hasFooter(int groupPosition); //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); 还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。 //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **3、设置点击事件的监听** GroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。 //设置组头点击事件 public void setOnHeaderClickListener(OnHeaderClickListener listener) { mOnHeaderClickListener = listener; } //设置组尾点击事件 public void setOnFooterClickListener(OnFooterClickLi",
+        "sourceUrl": "https://raw.githubusercontent.com/donkingliang/GroupedRecyclerViewAdapter/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Java",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "android",
+        "android-library",
+        "group-list-items",
+        "recyclerview",
+        "recyclerview-adapter",
+        "sticky",
+        "library-catalogue",
+        "android-development"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 1644,
+      "forks": 215,
+      "watchers": 1644,
+      "openIssuesAndPullRequests": 33,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2022-08-13T02:01:28Z",
+      "createdAt": "2017-03-22T12:55:01Z",
+      "updatedAt": "2026-12-02T03:30:11Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/donkingliang/GroupedRecyclerViewAdapter",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/donkingliang-groupedrecyclerviewadapter.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2022-08-13T02:01:28Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 33,
+      "securityAdvisoriesUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/contribute",
+      "issueReportingUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/issues",
+      "pullRequestUrl": "https://github.com/donkingliang/GroupedRecyclerViewAdapter/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aandroid-library+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/donkingliang/GroupedRecyclerViewAdapter",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/donkingliang/GroupedRecyclerViewAdapter/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "android-library",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aandroid-library+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-library+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "android-library",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-library+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/donkingliang-groupedrecyclerviewadapter.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/donkingliang/GroupedRecyclerViewAdapter/master/README.md",
+      "readmeBytes": 22999,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 5,
+      "codeExampleCount": 27,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "GroupedRecyclerViewAdapter",
+      "readmeIntroduction": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。下面先让我们看一下它所能够实现的一些效果： 还可以很容易的实时列表的展开收起效果： 还可以轻松实现头部悬浮吸顶的效果： 以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。 在Project的build.gradle在添加以下代码 allprojects { repositories { ... maven { url 'https://jitpack.io' } } } 在Module的build.gradle在添加以下代码 implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3' **1、继承GroupedRecyclerViewAdapter** public class GroupedListAdapter extends GroupedRecyclerViewAdapter { } **2、实现GroupedRecyclerViewAdapter里的方法** GroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。 //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); //当前组是否有头部 public abstract boolean hasHeader(int groupPosition); //当前组是否有尾部 public abstract boolean hasFooter(int groupPosition); //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); 还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。 //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **3、设置点击事件的监听** GroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。 //设置组头点击事件 public void setOnHeaderClickListener(OnHeaderClickListener listener) { mOnHeaderClickListener = listener; } //设置组尾点击事件 public void setOnFooterClickListener(OnFooterClickLi",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/donkingliang/GroupedRecyclerViewAdapter/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/donkingliang-groupedrecyclerviewadapter.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "GroupedRecyclerViewAdapter",
+          "level": 1,
+          "markdown": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。下面先让我们看一下它所能够实现的一些效果：\n\n### 效果图\n\n![分组的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%88%86%E7%BB%84%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![不带组尾的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E4%B8%8D%E5%B8%A6%E7%BB%84%E5%B0%BE%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![不带组头的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E4%B8%8D%E5%B8%A6%E7%BB%84%E5%A4%B4%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![子项为Grid的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%AD%90%E9%A1%B9%E4%B8%BAGrid%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![子项为Grid的列表(各组子项的Span不同)](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%AD%90%E9%A1%B9%E4%B8%BAGrid%E7%9A%84%E5%88%97%E8%A1%A8(%E5%90%84%E7%BB%84%E5%AD%90%E9%A1%B9%E7%9A%84Span%E4%B8%8D%E5%90%8C).jpg) ![头、尾和子项都支持多种类型的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%B4%E3%80%81%E5%B0%BE%E5%92%8C%E5%AD%90%E9%A1%B9%E9%83%BD%E6%94%AF%E6%8C%81%E5%A4%9A%E7%A7%8D%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%88%97%E8%A1%A8.jpg)  \n\n![多种子项类型的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%9A%E7%A7%8D%E5%AD%90%E9%A1%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%88%97%E8%A1%A8.jpg)\n\n还可以很容易的实时列表的展开收起效果：\n\n![可展开收起的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%8F%AF%E5%B1%95%E5%BC%80%E6%94%B6%E8%B5%B7%E7%9A%84%E5%88%97%E8%A1%A8.gif)\n\n还可以轻松实现头部悬浮吸顶的效果：\n\n![头部吸顶的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%B4%E9%83%A8%E5%90%B8%E9%A1%B6%E7%9A%84%E5%88%97%E8%A1%A8.gif)\n\n以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。\n\n### 引入依赖 \n\n在Project的build.gradle在添加以下代码\n\n```\n\tallprojects {\n\t\trepositories {\n\t\t\t...\n\t\t\tmaven { url 'https://jitpack.io' }\n\t\t}\n\t}\n```\n在Module的build.gradle在添加以下代码\n\n```\n\nimplementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'\n\n```\n\n### 基本使用\n\n**1、继承GroupedRecyclerViewAdapter**\n\n```java\npublic class GroupedListAdapter extends GroupedRecyclerViewAdapter {\n}\n```\n\n**2、实现GroupedRecyclerViewAdapter里的方法**\n\nGroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。\n\n```java\n\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n\n\t//当前组是否有头部\n    public abstract boolean hasHeader(int groupPosition);\n\n\t//当前组是否有尾部\n    public abstract boolean hasFooter(int groupPosition);\n\n\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);\n\n\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);\n```\n还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。\n\n```java\n\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;\n```\n**3、设置点击事件的监听**\n\nGroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。\n\n```java\n\t//设置组头点击事件\n    public void setOnHeaderClickListener(OnHeaderClickListener listener) {\n        mOnHeaderClickListener = listener;\n    }\n\n    //设置组尾点击事件\n    public void setOnFooterClickListener(OnFooterClickListener listener) {\n        mOnFooterClickListener = listener;\n    }\n\n    // 设置子项点击事件\n    public void setOnChildClickListener(OnChildClickListener listener) {\n        mOnChildClickListener = listener;\n    }\n```\n\n**4、设置空布局**\n\nGroupedRecyclerViewAdapter提供设置空布局的功能，如果列表没有数据的情况下可以显示一个空布局。\n```java\n// 显示空布局。默认不显示\nadapter.showEmptyView(true);\n```\n框架提供的默认空布局比较简单，可以通过复写getEmptyView自定义空布局\n```java\n    @Override\n    public View getEmptyView(ViewGroup parent) {\n    // 返回自定义空布局\n        View view = LayoutInflater.from(mContext).inflate(R.layout.adapter_empty_view, parent, false);\n        return view;\n    }\n```\n框架只提供空布局的设置方法，不会管理空布局。所以如果你的空布局有点击事件等其他的业务逻辑，也需要自己在这个方法实现。\n\n**5、使用ItemDecoration**\n\n从2.4.0版本开始，支持使用ItemDecoration。之前一直没有对GroupedRecyclerViewAdapter提供ItemDecoration的支持，是因为对于分组的列表，每个分组的ItemDecoration和组头、组尾的ItemDecoration都应该是可以单独设置样式的。这对于自定义ItemDecoration的实现比较麻烦，而且难以实现统一的设置和扩展方式。后来我实现了一个自定义ItemDecoration的库：[VariedItemDecoration](https://github.com/donkingliang/VariedItemDecoration)。使用VariedItemDecoration可以实现在一个列表里显示多种不同样式的ItemDecoration，并且可以非常简单的实现自定义ItemDecoration。基于VariedItemDecoration的实现基础，我实现了多样式ItemDecoration的分组管理，使ItemDecoration可以使用于GroupedRecyclerViewAdapter列表。我在库里提供了可直接使用的GroupedLinearItemDecoration/GroupedGridItemDecoration和用于自定义ItemDecoration的基类AbsGroupedLinearItemDecoration/AbsGroupedGridItemDecoration。\n\n下面我以线性列表为例，说明ItemDecoration使用。\n\n```java\n// 空白分割线，只需要设置分割线大小，不需要设置样式，divider为空则只添加间隔，不绘制样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, null,20,null,20,null);\n\n// 普通分割线，设置分割线大小和头、尾、子项的分割线样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, mHeaderDivider,20,mFooterDivider,20,mChildDivider);\n\n// 自定义分割线，可以根据需要设置每个item的分割线大小和样式\nCustomLinearItemDecoration itemDecoration = new CustomLinearItemDecoration(this,adapter);\n\n// 添加分割线\nrecyclerView.addItemDecoration(itemDecoration);\n\n// 自定义分割线\npublic class CustomLinearItemDecoration extends AbsGroupedLinearItemDecoration {\n\n    private Drawable headerDivider;\n    private Drawable footerDivider;\n    private Drawable childDivider1;\n    private Drawable childDivider2;\n\n    public CustomLinearItemDecoration(Context context,GroupedRecyclerViewAdapter adapter) {\n        super(adapter);\n\n        headerDivider = context.getResources().getDrawable(R.drawable.green_divider);\n        footerDivider = context.getResources().getDrawable(R.drawable.purple_divider);\n        childDivider1 = context.getResources().getDrawable(R.drawable.pink_divider);\n        childDivider2 = context.getResources().getDrawable(R.drawable.orange_divider);\n    }\n\n    @Override\n    public int getChildDividerSize(int groupPosition, int ChildPosition) {\n        // 根据position返回分割线的大小\n        return 20;\n    }\n\n    @Override\n    public Drawable getChildDivider(int groupPosition, int ChildPosition) {\n        // 根据position返回Drawable 可以为null\n        if(groupPosition % 2 == 0){\n            return childDivider1;\n        } else {\n            return childDivider2;\n        }\n    }\n\n    @Override\n    public int getHeaderDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getHeaderDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return headerDivider;\n    }\n\n    @Override\n    public int getFooterDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getFooterDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return footerDivider;\n    }\n}\n```\n对于网格列表的ItemDecoration，使用也是一样的，大家可以看我demo中的例子。\n\n如果你想在普通的RecyclerView中使用这种多样式的ItemDecoration，请使用[VariedItemDecoration](https://github.com/donkingliang/VariedItemDecoration)。\n\n###  注意事项\n\n**1、对方法重写的注意。**\n\n如果我们直接继承RecyclerView.Adapter去实现自己的Adapter时，一般会重写Adapter中的以下几个方法：\n\n```java\npublic RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n\npublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);\n\npublic int getItemCount();\n\npublic int getItemViewType(int position);\n```\n但如果是使用GroupedRecyclerViewAdapter，就一定不能去重写这几个方法，因为在GroupedRecyclerViewAdapter中已经对这几个方法做了实现，而且是对实现列表分组至关重要的，如果子类重写了这几个方法，可能会破坏GroupedRecyclerViewAdapter的功能。\n从前面给出的GroupedRecyclerViewAdapter的方法我们可以看到，这些方法其实就是对应RecyclerView.Adapter的这4个方法的，所以我们直接使用GroupedRecyclerViewAdapter提供的方法即可。\nRecyclerView.Adapter中的\n```java\n\tpublic RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n\n```\n对应GroupedRecyclerViewAdapter中的\n```java\n\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);\n```\n这里之所以返回的是布局id而不是ViewHolder ，是因为在GroupedRecyclerViewAdapter项目中已经提供了一个通用的ViewHolder：BaseViewHolder。所以使用者只需要提供布局的id即可，不需要自己去实现ViewHolder。\n\n```java\n\t@Override\n    public BaseViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {\n        View view = LayoutInflater.from(mContext).inflate(getLayoutId(mTempPosition, viewType), parent, false);\n        return new BaseViewHolder(view);\n    }\n\n    private int getLayoutId(int position, int viewType) {\n        int type = judgeType(position);\n        if (type == TYPE_HEADER) {\n            return getHeaderLayout(viewType);\n        } else if (type == TYPE_FOOTER) {\n            return getFooterLayout(viewType);\n        } else if (type == TYPE_CHILD) {\n            return getChildLayout(viewType);\n        }\n        return 0;\n    }\n```\nRecyclerView.Adapter中的\n```java\n\tpublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);\n```\nRecyclerView.Adapter中的\n```java\n\tpublic int getItemCount();\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n\n```\nRecyclerView.Adapter中的\n```java\n\tpublic int getItemViewType(int position);\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;\n```\n\n**2、对列表操作的注意**\n\nRecyclerView.Adapter提供了一系列对列表进行操作的方法。如：\n\n```java\n//更新操作\npublic final void notifyDataSetChanged();\npublic final void notifyItemChanged(int position);\npublic final void notifyItemChanged(int position, Object payload);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount, Object payload);\n\n//插入操作\npublic final void notifyItemInserted(int position);\npublic final void notifyItemRangeInserted(int positionStart, int itemCount);\n\n//删除操作\npublic final void notifyItemRemoved(int position)\npublic final void notifyItemRangeRemoved(int positionStart, int itemCount);\n```\n在GroupedRecyclerViewAdapter不建议使用RecyclerView.Adapter的任何对列表的操作方法，因为这些方法都是基于列表的操作，它的position是相对于整个列表而言的，而GroupedRecyclerViewAdapter是分组的列表，它对列表的操作应该是基于组的。同时GroupedRecyclerViewAdapter使用了组结构来维护整个列表的结构，使我们可以对列表进行组的操作，在列表发生变化时GroupedRecyclerViewAdapter需要及时对组结构进行调整，如果使用了RecyclerView.Adapter中的方法对列表进行更新，GroupedRecyclerViewAdapter可能因为无法及时调整组结构而发生异常。所以在使用中应该避免使用这些方法。GroupedRecyclerViewAdapter同样提供了一系列对列表进行操作的方法，我们应该使用GroupedRecyclerViewAdapter所提供的方法。\n\n```java\n\t //****** 刷新操作 *****//\n\n    //通知数据列表刷新。对应 notifyDataSetChanged();\n    public void notifyDataChanged();\n\n    //通知一组数据刷新，包括组头,组尾和子项\n    public void notifyGroupChanged(int groupPosition);\n\n    //通知多组数据刷新，包括组头,组尾和子项\n    public void notifyGroupRangeChanged(int groupPosition, int count);\n\n    // 通知组头刷新\n    public void notifyHeaderChanged(int groupPosition);\n\n    // 通知组尾刷新\n    public void notifyFooterChanged(int groupPosition);\n\n    // 通知一组里的某个子项刷新\n    public void notifyChildChanged(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项刷新\n    public void notifyChildRangeChanged(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项刷新\n    public void notifyChildrenChanged(int groupPosition);\n\n    //****** 删除操作 *****//\n    // 通知所有数据删除\n    public void notifyDataRemoved();\n\n    // 通知一组数据删除，包括组头,组尾和子项\n    public void notifyGroupRemoved(int groupPosition);\n\n    // 通知多组数据删除，包括组头,组尾和子项\n    public void notifyGroupRangeRemoved(int groupPosition, int count);\n\n    // 通知组头删除\n    public void notifyHeaderRemoved(int groupPosition);\n\n    // 通知组尾删除\n    public void notifyFooterRemoved(int groupPosition);\n\n    // 通知一组里的某个子项删除\n    public void notifyChildRemoved(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项删除\n    public void notifyChildRangeRemoved(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项删除\n    public void notifyChildrenRemoved(int groupPosition);\n    \n    //****** 插入操作 *****//\n    // 通知一组数据插入\n    public void notifyGroupInserted(int groupPosition);\n\n    // 通知多组数据插入\n    public void notifyGroupRangeInserted(int groupPosition, int count);\n\n    // 通知组头插入\n    public void notifyHeaderInserted(int groupPosition);\n    \n    // 通知组尾插入\n    public void notifyFooterInserted(int groupPosition);\n\n    // 通知一个子项到组里插入\n    public void notifyChildInserted(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项插入\n    public void notifyChildRangeInserted(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项插入\n    public void notifyChildrenInserted(int groupPosition);\n```\n***注意：*** GroupedRecyclerViewAdapter不管理列表数据源，在调用notifyxxxRemoved或者notifyxxxInserted等方法刷新列表前，请相应的刷新数据源。也就是说，对数据的操作应该写在对列表的刷新前。\n\n**3、使用GridLayoutManager的注意**\n\n如果要使用GridLayoutManager，一定要使用项目中所提供的GroupedGridLayoutManager。因为分组列表如果要使用GridLayoutManager实现网格布局，就要保证组的头部和尾部是要单独占用一行的。否则组的头、尾可能会跟子项混着一起，造成布局混乱。同时GroupedGridLayoutManager提供了对子项的SpanSize的修改方法，使用GroupedGridLayoutManager可以实现更多的复杂列表布局。\n\n```java\n\t//直接使用GroupedGridLayoutManager实现子项的Grid效果\n    GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 2, adapter);\n   rvList.setLayoutManager(gridLayoutManager);\n   \n\n   GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 4, adapter){\n       //重写这个方法 改变子项的SpanSize。\n       //这个跟重写SpanSizeLookup的getSpanSize方法的使用是一样的。\n       @Override\n       public int getChildSpanSize(int groupPosition, int childPosition) {\n            if(groupPosition % 2 == 1){\n                 return 2;\n            }\n            return super.getChildSpanSize(groupPosition, childPosition);\n       }\n   };\n   rvList.setLayoutManager(gridLayoutManager);\n```\n\n**4、BaseViewHolder的使用**\n\n项目中提供了一个通用的ViewHolder：BaseViewHolder。提供了根据viewId获取View的方法和对View、TextView、ImageView的常用设置方法。\n\n```java\n//根据id获取View\nTextView  textView = holder.get(R.id.tv_header);\n\n//View、TextView、ImageView的常用设置方法。并且支持方法连缀调用\nholder.setText(R.id.tv_header, \"内容\")\n                .setImageResource(R.id.iv_image, 资源id)\n                .setBackgroundRes(R.id.view,资源id);\n```\nBaseViewHolder是可以通用的，在普通的Adapter中也可以使用，可以省去每次都要创建ViewHolder的麻烦。\n\n**5、头部悬浮吸顶功能**\n\n应一些朋友的反馈，我在1.2.0版本中新加了列表的头部悬浮吸顶功能。使用起来非常的简单，只需要用框架里提供的StickyHeaderLayout包裹一下你的RecyclerView就可以了。当然，你需要使用GroupedRecyclerViewAdapter才能看到效果。\n\n```xml\n    <!-- 用StickyHeaderLayout包裹RecyclerView -->\n    <com.donkingliang.groupedadapter.widget.StickyHeaderLayout\n        android:id=\"@+id/sticky_layout\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\">\n\n        <androidx.recyclerview.widget.RecyclerView\n            android:id=\"@+id/rv_list\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"match_parent\" />\n    </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>\n```\nStickyHeaderLayout提供了一个设置是否显示悬浮吸顶的方法。\n```java\n\t//是否吸顶，默认为true。\n\tstickyLayout.setSticky(true);\n```\n\n**6、使用DataBinding**\n\nGroupedRecyclerViewAdapter在1.3.0版本加入了对DataBinding的支持。要想在Adapter中使用DataBinding，只需要在GroupedRecyclerViewAdapter的构造函数的useBinding参数传true即可。\n```java\npublic class BindingAdapter extends GroupedRecyclerViewAdapter {\n\n    public BindingAdapter(Context context) {\n    \t//只要在这里传true，Adapter就会用DataBinding的方式加载列表的item布局。默认为false。\n        super(context, true);\n    }\n}\n```\n然后同过BaseViewHolder的getBinding()就可以获取到item对应的ViewDataBinding对象。\n```java\n    @Override\n    public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingHeaderBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingFooterBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingChildBinding binding = holder.getBinding();\n    }\n```",
+          "plainText": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。下面先让我们看一下它所能够实现的一些效果： ### 效果图 .jpg) 还可以很容易的实时列表的展开收起效果： 还可以轻松实现头部悬浮吸顶的效果： 以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。 ### 引入依赖 在Project的build.gradle在添加以下代码 allprojects { repositories { ... maven { url 'https://jitpack.io' } } } 在Module的build.gradle在添加以下代码 implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3' ### 基本使用 **1、继承GroupedRecyclerViewAdapter** java public class GroupedListAdapter extends GroupedRecyclerViewAdapter { } **2、实现GroupedRecyclerViewAdapter里的方法** GroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。 java //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); //当前组是否有头部 public abstract boolean hasHeader(int groupPosition); //当前组是否有尾部 public abstract boolean hasFooter(int groupPosition); //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); 还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。 java //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **3、设置点击事件的监听** GroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。 java //设置组头点击事件 public void setOnHeaderClickListener(OnHeaderClickListener listener) { mOnHeaderClickListener = listener; } //设置组尾点击事件 public void setOnFooterClickListener(OnFooterClickListener listener) { mOnFooterClickListener = listener; } // 设置子项点击事件 public void setOnChildClickListener(OnChildClickListener listener) { mOnChildClickListener = listener; } **4、设置空布局** GroupedRecyclerViewAdapter提供设置空布局的功能，如果列表没有数据的情况下可以显示一个空布局。 java // 显示空布局。默认不显示 adapter.showEmptyView(true); 框架提供的默认空布局比较简单，可以通过复写getEmptyView自定义空布局 java @Override public View getEmptyView(ViewGroup parent) { // 返回自定义空布局 View view = LayoutInflater.from(mContext).inflate(R.layout.adapter_empty_view, parent, false); return view; } 框架只提供空布局的设置方法，不会管理空布局。所以如果你的空布局有点击事件等其他的业务逻辑，也需要自己在这个方法实现。 **5、使用ItemDecoration** 从2.4.0版本开始，支持使用ItemDecoration。之前一直没有对GroupedRecyclerViewAdapter提供ItemDecoration的支持，是因为对于分组的列表，每个分组的ItemDecoration和组头、组尾的ItemDecoration都应该是可以单独设置样式的。这对于自定义ItemDecoration的实现比较麻烦，而且难以实现统一的设置和扩展方式。后来我实现了一个自定义ItemDecoration的库：VariedItemDecoration。使用VariedItemDecoration可以实现在一个列表里显示多种不同样式的ItemDecoration，并且可以非常简单的实现自定义ItemDecoration。基于VariedItemDecoration的实现基础，我实现了多样式ItemDecoration的分组管理，使ItemDecoration可以使用于GroupedRecyclerViewAdapter列表。我在库里提供了可直接使用的GroupedLinearItemDecoration/GroupedGridItemDecoration和用于自定义ItemDecoration的基类AbsGroupedLinearItemDecoration/AbsGroupedGridItemDecoration。 下面我以线性列表为例，说明ItemDecoration使用。 java // 空白分割线，只需要设置分割线大小，不需要设置样式，divider为空则只添加间隔，不绘制样式 GroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, null,20,null,20,null); // 普通分割线，设置分割线大小和头、尾、子项的分割线样式 GroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, mHeaderDivider,20,mFooterDivider,20,mChildDivider); // 自定义分割线，可以根据需要设置每个item的分割线大小和样式 CustomLinearItemDecoration itemDecoration = new CustomLinearItemDecoration(this,adapter); // 添加分割线 recyclerView.addItemDecoration(itemDecoration); // 自定义分割线 public class CustomLinearItemDecoration extends AbsGroupedLinearItemDecoration { private Drawable headerDivider; private Drawable footerDivider; private Drawable childDivider1; private Drawable childDivider2; public CustomLinearItemDecoration(Context context,GroupedRecyclerViewAdapter adapter) { super(adapter); headerDivider = context.getResources().getDrawable(R.drawable.green_divider); footerDivider = context.getResources().getDrawable(R.drawable.purple_divider); childDivider1 = context.getResources().getDrawable(R.drawable.pink_divider); childDivider2 = context.getResources().getDrawable(R.drawable.orange_divider); } @Override public int getChildDividerSize(int groupPosition, int ChildPosition) { // 根据position返回分割线的大小 return 20; } @Override public Drawable getChildDivider(int groupPosition, int ChildPosition) { // 根据position返回Drawable 可以为null if(groupPosition % 2 == 0){ return childDivider1; } else { return childDivider2; } } @Override public int getHeaderDividerSize(int groupPosition) { // 根据position返回分割线的大小 return 30; } @Override public Drawable getHeaderDivider(int groupPosition) { // 根据position返回Drawable 可以为null return headerDivider; } @Override public int getFooterDividerSize(int groupPosition) { // 根据position返回分割线的大小 return 30; } @Override public Drawable getFooterDivider(int groupPosition) { // 根据position返回Drawable 可以为null return footerDivider; } } 对于网格列表的ItemDecoration，使用也是一样的，大家可以看我demo中的例子。 如果你想在普通的RecyclerView中使用这种多样式的ItemDecoration，请使用VariedItemDecoration。 ### 注意事项 **1、对方法重写的注意。** 如果我们直接继承RecyclerView.Adapter去实现自己的Adapter时，一般会重写Adapter中的以下几个方法： java public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType); public void onBindViewHolder(RecyclerView.ViewHolder holder, int position); public int getItemCount(); public int getItemViewType(int position); 但如果是使用GroupedRecyclerViewAdapter，就一定不能去重写这几个方法，因为在GroupedRecyclerViewAdapter中已经对这几个方法做了实现，而且是对实现列表分组至关重要的，如果子类重写了这几个方法，可能会破坏GroupedRecyclerViewAdapter的功能。 从前面给出的GroupedRecyclerViewAdapter的方法我们可以看到，这些方法其实就是对应RecyclerView.Adapter的这4个方法的，所以我们直接使用GroupedRecyclerViewAdapter提供的方法即可。 RecyclerView.Adapter中的 java public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType); 对应GroupedRecyclerViewAdapter中的 java //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); 这里之所以返回的是布局id而不是ViewHolder ，是因为在GroupedRecyclerViewAdapter项目中已经提供了一个通用的ViewHolder：BaseViewHolder。所以使用者只需要提供布局的id即可，不需要自己去实现ViewHolder。 java @Override public BaseViewHolder onCreateViewHolder(ViewGroup parent, int viewType) { View view = LayoutInflater.from(mContext).inflate(getLayoutId(mTempPosition, viewType), parent, false); return new BaseViewHolder(view); } private int getLayoutId(int position, int viewType) { int type = judgeType(position); if (type == TYPE_HEADER) { return getHeaderLayout(viewType); } else if (type == TYPE_FOOTER) { return getFooterLayout(viewType); } else if (type == TYPE_CHILD) { return getChildLayout(viewType); } return 0; } RecyclerView.Adapter中的 java public void onBindViewHolder(RecyclerView.ViewHolder holder, int position); 对应GroupedRecyclerViewAdapter中的 java //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); RecyclerView.Adapter中的 java public int getItemCount(); 对应GroupedRecyclerViewAdapter中的 java //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); RecyclerView.Adapter中的 java public int getItemViewType(int position); 对应GroupedRecyclerViewAdapter中的 java //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **2、对列表操作的注意** RecyclerView.Adapter提供了一系列对列表进行操作的方法。如： java //更新操作 public final void notifyDataSetChanged(); public final void notifyItemChanged(int position); public final void notifyItemChanged(int position, Object payload); public final void notifyItemRangeChanged(int positionStart, int itemCount); public final void notifyItemRangeChanged(int positionStart, int itemCount, Object payload); //插入操作 public final void notifyItemInserted(int position); public final void notifyItemRangeInserted(int positionStart, int itemCount); //删除操作 public final void notifyItemRemoved(int position) public final void notifyItemRangeRemoved(int positionStart, int itemCount); 在GroupedRecyclerViewAdapter不建议使用RecyclerView.Adapter的任何对列表的操作方法，因为这些方法都是基于列表的操作，它的position是相对于整个列表而言的，而GroupedRecyclerViewAdapter是分组的列表，它对列表的操作应该是基于组的。同时GroupedRecyclerViewAdapter使用了组结构来维护整个列表的结构，使我们可以对列表进行组的操作，在列表发生变化时GroupedRecyclerViewAdapter需要及时对组结构进行调整，如果使用了RecyclerView.Adapter中的方法对列表进行更新，GroupedRecyclerViewAdapter可能因为无法及时调整组结构而发生异常。所以在使用中应该避免使用这些方法。GroupedRecyclerViewAdapter同样提供了一系列对列表进行操作的方法，我们应该使用GroupedRecyclerViewAdapter所提供的方法。 java //****** 刷新操作 *****// //通知数据列表刷新。对应 notifyDataSetChanged(); public void notifyDataChanged(); //通知一组数据刷新，包括组头,组尾和子项 public void notifyGroupChanged(int groupPosition); //通知多组数据刷新，包括组头,组尾和子项 public void notifyGroupRangeChanged(int groupPosition, int count); // 通知组头刷新 public void notifyHeaderChanged(int groupPosition); // 通知组尾刷新 public void notifyFooterChanged(int groupPosition); // 通知一组里的某个子项刷新 public void notifyChildChanged(int groupPosition, int childPosition); // 通知一组里的多个子项刷新 public void notifyChildRangeChanged(int groupPosition, int childPosition, int count); // 通知一组里的所有子项刷新 public void notifyChildrenChanged(int groupPosition); //****** 删除操作 *****// // 通知所有数据删除 public void notifyDataRemoved(); // 通知一组数据删除，包括组头,组尾和子项 public void notifyGroupRemoved(int groupPosition); // 通知多组数据删除，包括组头,组尾和子项 public void notifyGroupRangeRemoved(int groupPosition, int count); // 通知组头删除 public void notifyHeaderRemoved(int groupPosition); // 通知组尾删除 public void notifyFooterRemoved(int groupPosition); // 通知一组里的某个子项删除 public void notifyChildRemoved(int groupPosition, int childPosition); // 通知一组里的多个子项删除 public void notifyChildRangeRemoved(int groupPosition, int childPosition, int count); // 通知一组里的所有子项删除 public void notifyChildrenRemoved(int groupPosition); //****** 插入操作 *****// // 通知一组数据插入 public void notifyGroupInserted(int groupPosition); // 通知多组数据插入 public void notifyGroupRangeInserted(int groupPosition, int count); // 通知组头插入 public void notifyHeaderInserted(int groupPosition); // 通知组尾插入 public void notifyFooterInserted(int groupPosition); // 通知一个子项到组里插入 public void notifyChildInserted(int groupPosition, int childPosition); // 通知一组里的多个子项插入 public void notifyChildRangeInserted(int groupPosition, int childPosition, int count); // 通知一组里的所有子项插入 public void notifyChildrenInserted(int groupPosition); ***注意：*** GroupedRecyclerViewAdapter不管理列表数据源，在调用notifyxxxRemoved或者notifyxxxInserted等方法刷新列表前，请相应的刷新数据源。也就是说，对数据的操作应该写在对列表的刷新前。 **3、使用GridLayoutManager的注意** 如果要使用GridLayoutManager，一定要使用项目中所提供的GroupedGridLayoutManager。因为分组列表如果要使用GridLayoutManager实现网格布局，就要保证组的头部和尾部是要单独占用一行的。否则组的头、尾可能会跟子项混着一起，造成布局混乱。同时GroupedGridLayoutManager提供了对子项的SpanSize的修改方法，使用GroupedGridLayoutManager可以实现更多的复杂列表布局。 java //直接使用GroupedGridLayoutManager实现子项的Grid效果 GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 2, adapter); rvList.setLayoutManager(gridLayoutManager); GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 4, adapter){ //重写这个方法 改变子项的SpanSize。 //这个跟重写SpanSizeLookup的getSpanSize方法的使用是一样的。 @Override public int getChildSpanSize(int groupPosition, int childPosition) { if(groupPosition % 2 == 1){ return 2; } return super.getChildSpanSize(groupPosition, childPos"
+        },
+        {
+          "title": "效果图",
+          "level": 3,
+          "markdown": "![分组的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%88%86%E7%BB%84%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![不带组尾的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E4%B8%8D%E5%B8%A6%E7%BB%84%E5%B0%BE%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![不带组头的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E4%B8%8D%E5%B8%A6%E7%BB%84%E5%A4%B4%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![子项为Grid的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%AD%90%E9%A1%B9%E4%B8%BAGrid%E7%9A%84%E5%88%97%E8%A1%A8.jpg) ![子项为Grid的列表(各组子项的Span不同)](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%AD%90%E9%A1%B9%E4%B8%BAGrid%E7%9A%84%E5%88%97%E8%A1%A8(%E5%90%84%E7%BB%84%E5%AD%90%E9%A1%B9%E7%9A%84Span%E4%B8%8D%E5%90%8C).jpg) ![头、尾和子项都支持多种类型的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%B4%E3%80%81%E5%B0%BE%E5%92%8C%E5%AD%90%E9%A1%B9%E9%83%BD%E6%94%AF%E6%8C%81%E5%A4%9A%E7%A7%8D%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%88%97%E8%A1%A8.jpg)  \n\n![多种子项类型的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%9A%E7%A7%8D%E5%AD%90%E9%A1%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%88%97%E8%A1%A8.jpg)\n\n还可以很容易的实时列表的展开收起效果：\n\n![可展开收起的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%8F%AF%E5%B1%95%E5%BC%80%E6%94%B6%E8%B5%B7%E7%9A%84%E5%88%97%E8%A1%A8.gif)\n\n还可以轻松实现头部悬浮吸顶的效果：\n\n![头部吸顶的列表](https://github.com/donkingliang/GroupedRecyclerViewAdapter/blob/master/GroupedRecyclerViewAdapter%E6%BC%94%E7%A4%BA%E5%9B%BE/%E5%A4%B4%E9%83%A8%E5%90%B8%E9%A1%B6%E7%9A%84%E5%88%97%E8%A1%A8.gif)\n\n以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。",
+          "plainText": ".jpg) 还可以很容易的实时列表的展开收起效果： 还可以轻松实现头部悬浮吸顶的效果： 以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。"
+        },
+        {
+          "title": "引入依赖",
+          "level": 3,
+          "markdown": "在Project的build.gradle在添加以下代码\n\n```\n\tallprojects {\n\t\trepositories {\n\t\t\t...\n\t\t\tmaven { url 'https://jitpack.io' }\n\t\t}\n\t}\n```\n在Module的build.gradle在添加以下代码\n\n```\n\nimplementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'\n\n```",
+          "plainText": "在Project的build.gradle在添加以下代码 allprojects { repositories { ... maven { url 'https://jitpack.io' } } } 在Module的build.gradle在添加以下代码 implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'"
+        },
+        {
+          "title": "基本使用",
+          "level": 3,
+          "markdown": "**1、继承GroupedRecyclerViewAdapter**\n\n```java\npublic class GroupedListAdapter extends GroupedRecyclerViewAdapter {\n}\n```\n\n**2、实现GroupedRecyclerViewAdapter里的方法**\n\nGroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。\n\n```java\n\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n\n\t//当前组是否有头部\n    public abstract boolean hasHeader(int groupPosition);\n\n\t//当前组是否有尾部\n    public abstract boolean hasFooter(int groupPosition);\n\n\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);\n\n\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);\n```\n还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。\n\n```java\n\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;\n```\n**3、设置点击事件的监听**\n\nGroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。\n\n```java\n\t//设置组头点击事件\n    public void setOnHeaderClickListener(OnHeaderClickListener listener) {\n        mOnHeaderClickListener = listener;\n    }\n\n    //设置组尾点击事件\n    public void setOnFooterClickListener(OnFooterClickListener listener) {\n        mOnFooterClickListener = listener;\n    }\n\n    // 设置子项点击事件\n    public void setOnChildClickListener(OnChildClickListener listener) {\n        mOnChildClickListener = listener;\n    }\n```\n\n**4、设置空布局**\n\nGroupedRecyclerViewAdapter提供设置空布局的功能，如果列表没有数据的情况下可以显示一个空布局。\n```java\n// 显示空布局。默认不显示\nadapter.showEmptyView(true);\n```\n框架提供的默认空布局比较简单，可以通过复写getEmptyView自定义空布局\n```java\n    @Override\n    public View getEmptyView(ViewGroup parent) {\n    // 返回自定义空布局\n        View view = LayoutInflater.from(mContext).inflate(R.layout.adapter_empty_view, parent, false);\n        return view;\n    }\n```\n框架只提供空布局的设置方法，不会管理空布局。所以如果你的空布局有点击事件等其他的业务逻辑，也需要自己在这个方法实现。\n\n**5、使用ItemDecoration**\n\n从2.4.0版本开始，支持使用ItemDecoration。之前一直没有对GroupedRecyclerViewAdapter提供ItemDecoration的支持，是因为对于分组的列表，每个分组的ItemDecoration和组头、组尾的ItemDecoration都应该是可以单独设置样式的。这对于自定义ItemDecoration的实现比较麻烦，而且难以实现统一的设置和扩展方式。后来我实现了一个自定义ItemDecoration的库：[VariedItemDecoration](https://github.com/donkingliang/VariedItemDecoration)。使用VariedItemDecoration可以实现在一个列表里显示多种不同样式的ItemDecoration，并且可以非常简单的实现自定义ItemDecoration。基于VariedItemDecoration的实现基础，我实现了多样式ItemDecoration的分组管理，使ItemDecoration可以使用于GroupedRecyclerViewAdapter列表。我在库里提供了可直接使用的GroupedLinearItemDecoration/GroupedGridItemDecoration和用于自定义ItemDecoration的基类AbsGroupedLinearItemDecoration/AbsGroupedGridItemDecoration。\n\n下面我以线性列表为例，说明ItemDecoration使用。\n\n```java\n// 空白分割线，只需要设置分割线大小，不需要设置样式，divider为空则只添加间隔，不绘制样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, null,20,null,20,null);\n\n// 普通分割线，设置分割线大小和头、尾、子项的分割线样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, mHeaderDivider,20,mFooterDivider,20,mChildDivider);\n\n// 自定义分割线，可以根据需要设置每个item的分割线大小和样式\nCustomLinearItemDecoration itemDecoration = new CustomLinearItemDecoration(this,adapter);\n\n// 添加分割线\nrecyclerView.addItemDecoration(itemDecoration);\n\n// 自定义分割线\npublic class CustomLinearItemDecoration extends AbsGroupedLinearItemDecoration {\n\n    private Drawable headerDivider;\n    private Drawable footerDivider;\n    private Drawable childDivider1;\n    private Drawable childDivider2;\n\n    public CustomLinearItemDecoration(Context context,GroupedRecyclerViewAdapter adapter) {\n        super(adapter);\n\n        headerDivider = context.getResources().getDrawable(R.drawable.green_divider);\n        footerDivider = context.getResources().getDrawable(R.drawable.purple_divider);\n        childDivider1 = context.getResources().getDrawable(R.drawable.pink_divider);\n        childDivider2 = context.getResources().getDrawable(R.drawable.orange_divider);\n    }\n\n    @Override\n    public int getChildDividerSize(int groupPosition, int ChildPosition) {\n        // 根据position返回分割线的大小\n        return 20;\n    }\n\n    @Override\n    public Drawable getChildDivider(int groupPosition, int ChildPosition) {\n        // 根据position返回Drawable 可以为null\n        if(groupPosition % 2 == 0){\n            return childDivider1;\n        } else {\n            return childDivider2;\n        }\n    }\n\n    @Override\n    public int getHeaderDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getHeaderDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return headerDivider;\n    }\n\n    @Override\n    public int getFooterDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getFooterDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return footerDivider;\n    }\n}\n```\n对于网格列表的ItemDecoration，使用也是一样的，大家可以看我demo中的例子。\n\n如果你想在普通的RecyclerView中使用这种多样式的ItemDecoration，请使用[VariedItemDecoration](https://github.com/donkingliang/VariedItemDecoration)。",
+          "plainText": "**1、继承GroupedRecyclerViewAdapter** java public class GroupedListAdapter extends GroupedRecyclerViewAdapter { } **2、实现GroupedRecyclerViewAdapter里的方法** GroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。 java //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); //当前组是否有头部 public abstract boolean hasHeader(int groupPosition); //当前组是否有尾部 public abstract boolean hasFooter(int groupPosition); //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); 还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。 java //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **3、设置点击事件的监听** GroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。 java //设置组头点击事件 public void setOnHeaderClickListener(OnHeaderClickListener listener) { mOnHeaderClickListener = listener; } //设置组尾点击事件 public void setOnFooterClickListener(OnFooterClickListener listener) { mOnFooterClickListener = listener; } // 设置子项点击事件 public void setOnChildClickListener(OnChildClickListener listener) { mOnChildClickListener = listener; } **4、设置空布局** GroupedRecyclerViewAdapter提供设置空布局的功能，如果列表没有数据的情况下可以显示一个空布局。 java // 显示空布局。默认不显示 adapter.showEmptyView(true); 框架提供的默认空布局比较简单，可以通过复写getEmptyView自定义空布局 java @Override public View getEmptyView(ViewGroup parent) { // 返回自定义空布局 View view = LayoutInflater.from(mContext).inflate(R.layout.adapter_empty_view, parent, false); return view; } 框架只提供空布局的设置方法，不会管理空布局。所以如果你的空布局有点击事件等其他的业务逻辑，也需要自己在这个方法实现。 **5、使用ItemDecoration** 从2.4.0版本开始，支持使用ItemDecoration。之前一直没有对GroupedRecyclerViewAdapter提供ItemDecoration的支持，是因为对于分组的列表，每个分组的ItemDecoration和组头、组尾的ItemDecoration都应该是可以单独设置样式的。这对于自定义ItemDecoration的实现比较麻烦，而且难以实现统一的设置和扩展方式。后来我实现了一个自定义ItemDecoration的库：VariedItemDecoration。使用VariedItemDecoration可以实现在一个列表里显示多种不同样式的ItemDecoration，并且可以非常简单的实现自定义ItemDecoration。基于VariedItemDecoration的实现基础，我实现了多样式ItemDecoration的分组管理，使ItemDecoration可以使用于GroupedRecyclerViewAdapter列表。我在库里提供了可直接使用的GroupedLinearItemDecoration/GroupedGridItemDecoration和用于自定义ItemDecoration的基类AbsGroupedLinearItemDecoration/AbsGroupedGridItemDecoration。 下面我以线性列表为例，说明ItemDecoration使用。 java // 空白分割线，只需要设置分割线大小，不需要设置样式，divider为空则只添加间隔，不绘制样式 GroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, null,20,null,20,null); // 普通分割线，设置分割线大小和头、尾、子项的分割线样式 GroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, mHeaderDivider,20,mFooterDivider,20,mChildDivider); // 自定义分割线，可以根据需要设置每个item的分割线大小和样式 CustomLinearItemDecoration itemDecoration = new CustomLinearItemDecoration(this,adapter); // 添加分割线 recyclerView.addItemDecoration(itemDecoration); // 自定义分割线 public class CustomLinearItemDecoration extends AbsGroupedLinearItemDecoration { private Drawable headerDivider; private Drawable footerDivider; private Drawable childDivider1; private Drawable childDivider2; public CustomLinearItemDecoration(Context context,GroupedRecyclerViewAdapter adapter) { super(adapter); headerDivider = context.getResources().getDrawable(R.drawable.green_divider); footerDivider = context.getResources().getDrawable(R.drawable.purple_divider); childDivider1 = context.getResources().getDrawable(R.drawable.pink_divider); childDivider2 = context.getResources().getDrawable(R.drawable.orange_divider); } @Override public int getChildDividerSize(int groupPosition, int ChildPosition) { // 根据position返回分割线的大小 return 20; } @Override public Drawable getChildDivider(int groupPosition, int ChildPosition) { // 根据position返回Drawable 可以为null if(groupPosition % 2 == 0){ return childDivider1; } else { return childDivider2; } } @Override public int getHeaderDividerSize(int groupPosition) { // 根据position返回分割线的大小 return 30; } @Override public Drawable getHeaderDivider(int groupPosition) { // 根据position返回Drawable 可以为null return headerDivider; } @Override public int getFooterDividerSize(int groupPosition) { // 根据position返回分割线的大小 return 30; } @Override public Drawable getFooterDivider(int groupPosition) { // 根据position返回Drawable 可以为null return footerDivider; } } 对于网格列表的ItemDecoration，使用也是一样的，大家可以看我demo中的例子。 如果你想在普通的RecyclerView中使用这种多样式的ItemDecoration，请使用VariedItemDecoration。"
+        },
+        {
+          "title": "注意事项",
+          "level": 3,
+          "markdown": "**1、对方法重写的注意。**\n\n如果我们直接继承RecyclerView.Adapter去实现自己的Adapter时，一般会重写Adapter中的以下几个方法：\n\n```java\npublic RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n\npublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);\n\npublic int getItemCount();\n\npublic int getItemViewType(int position);\n```\n但如果是使用GroupedRecyclerViewAdapter，就一定不能去重写这几个方法，因为在GroupedRecyclerViewAdapter中已经对这几个方法做了实现，而且是对实现列表分组至关重要的，如果子类重写了这几个方法，可能会破坏GroupedRecyclerViewAdapter的功能。\n从前面给出的GroupedRecyclerViewAdapter的方法我们可以看到，这些方法其实就是对应RecyclerView.Adapter的这4个方法的，所以我们直接使用GroupedRecyclerViewAdapter提供的方法即可。\nRecyclerView.Adapter中的\n```java\n\tpublic RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n\n```\n对应GroupedRecyclerViewAdapter中的\n```java\n\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);\n```\n这里之所以返回的是布局id而不是ViewHolder ，是因为在GroupedRecyclerViewAdapter项目中已经提供了一个通用的ViewHolder：BaseViewHolder。所以使用者只需要提供布局的id即可，不需要自己去实现ViewHolder。\n\n```java\n\t@Override\n    public BaseViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {\n        View view = LayoutInflater.from(mContext).inflate(getLayoutId(mTempPosition, viewType), parent, false);\n        return new BaseViewHolder(view);\n    }\n\n    private int getLayoutId(int position, int viewType) {\n        int type = judgeType(position);\n        if (type == TYPE_HEADER) {\n            return getHeaderLayout(viewType);\n        } else if (type == TYPE_FOOTER) {\n            return getFooterLayout(viewType);\n        } else if (type == TYPE_CHILD) {\n            return getChildLayout(viewType);\n        }\n        return 0;\n    }\n```\nRecyclerView.Adapter中的\n```java\n\tpublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);\n```\nRecyclerView.Adapter中的\n```java\n\tpublic int getItemCount();\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n\n```\nRecyclerView.Adapter中的\n```java\n\tpublic int getItemViewType(int position);\n```\n对应GroupedRecyclerViewAdapter中的\n\n```java\n\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;\n```\n\n**2、对列表操作的注意**\n\nRecyclerView.Adapter提供了一系列对列表进行操作的方法。如：\n\n```java\n//更新操作\npublic final void notifyDataSetChanged();\npublic final void notifyItemChanged(int position);\npublic final void notifyItemChanged(int position, Object payload);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount, Object payload);\n\n//插入操作\npublic final void notifyItemInserted(int position);\npublic final void notifyItemRangeInserted(int positionStart, int itemCount);\n\n//删除操作\npublic final void notifyItemRemoved(int position)\npublic final void notifyItemRangeRemoved(int positionStart, int itemCount);\n```\n在GroupedRecyclerViewAdapter不建议使用RecyclerView.Adapter的任何对列表的操作方法，因为这些方法都是基于列表的操作，它的position是相对于整个列表而言的，而GroupedRecyclerViewAdapter是分组的列表，它对列表的操作应该是基于组的。同时GroupedRecyclerViewAdapter使用了组结构来维护整个列表的结构，使我们可以对列表进行组的操作，在列表发生变化时GroupedRecyclerViewAdapter需要及时对组结构进行调整，如果使用了RecyclerView.Adapter中的方法对列表进行更新，GroupedRecyclerViewAdapter可能因为无法及时调整组结构而发生异常。所以在使用中应该避免使用这些方法。GroupedRecyclerViewAdapter同样提供了一系列对列表进行操作的方法，我们应该使用GroupedRecyclerViewAdapter所提供的方法。\n\n```java\n\t //****** 刷新操作 *****//\n\n    //通知数据列表刷新。对应 notifyDataSetChanged();\n    public void notifyDataChanged();\n\n    //通知一组数据刷新，包括组头,组尾和子项\n    public void notifyGroupChanged(int groupPosition);\n\n    //通知多组数据刷新，包括组头,组尾和子项\n    public void notifyGroupRangeChanged(int groupPosition, int count);\n\n    // 通知组头刷新\n    public void notifyHeaderChanged(int groupPosition);\n\n    // 通知组尾刷新\n    public void notifyFooterChanged(int groupPosition);\n\n    // 通知一组里的某个子项刷新\n    public void notifyChildChanged(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项刷新\n    public void notifyChildRangeChanged(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项刷新\n    public void notifyChildrenChanged(int groupPosition);\n\n    //****** 删除操作 *****//\n    // 通知所有数据删除\n    public void notifyDataRemoved();\n\n    // 通知一组数据删除，包括组头,组尾和子项\n    public void notifyGroupRemoved(int groupPosition);\n\n    // 通知多组数据删除，包括组头,组尾和子项\n    public void notifyGroupRangeRemoved(int groupPosition, int count);\n\n    // 通知组头删除\n    public void notifyHeaderRemoved(int groupPosition);\n\n    // 通知组尾删除\n    public void notifyFooterRemoved(int groupPosition);\n\n    // 通知一组里的某个子项删除\n    public void notifyChildRemoved(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项删除\n    public void notifyChildRangeRemoved(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项删除\n    public void notifyChildrenRemoved(int groupPosition);\n    \n    //****** 插入操作 *****//\n    // 通知一组数据插入\n    public void notifyGroupInserted(int groupPosition);\n\n    // 通知多组数据插入\n    public void notifyGroupRangeInserted(int groupPosition, int count);\n\n    // 通知组头插入\n    public void notifyHeaderInserted(int groupPosition);\n    \n    // 通知组尾插入\n    public void notifyFooterInserted(int groupPosition);\n\n    // 通知一个子项到组里插入\n    public void notifyChildInserted(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项插入\n    public void notifyChildRangeInserted(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项插入\n    public void notifyChildrenInserted(int groupPosition);\n```\n***注意：*** GroupedRecyclerViewAdapter不管理列表数据源，在调用notifyxxxRemoved或者notifyxxxInserted等方法刷新列表前，请相应的刷新数据源。也就是说，对数据的操作应该写在对列表的刷新前。\n\n**3、使用GridLayoutManager的注意**\n\n如果要使用GridLayoutManager，一定要使用项目中所提供的GroupedGridLayoutManager。因为分组列表如果要使用GridLayoutManager实现网格布局，就要保证组的头部和尾部是要单独占用一行的。否则组的头、尾可能会跟子项混着一起，造成布局混乱。同时GroupedGridLayoutManager提供了对子项的SpanSize的修改方法，使用GroupedGridLayoutManager可以实现更多的复杂列表布局。\n\n```java\n\t//直接使用GroupedGridLayoutManager实现子项的Grid效果\n    GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 2, adapter);\n   rvList.setLayoutManager(gridLayoutManager);\n   \n\n   GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 4, adapter){\n       //重写这个方法 改变子项的SpanSize。\n       //这个跟重写SpanSizeLookup的getSpanSize方法的使用是一样的。\n       @Override\n       public int getChildSpanSize(int groupPosition, int childPosition) {\n            if(groupPosition % 2 == 1){\n                 return 2;\n            }\n            return super.getChildSpanSize(groupPosition, childPosition);\n       }\n   };\n   rvList.setLayoutManager(gridLayoutManager);\n```\n\n**4、BaseViewHolder的使用**\n\n项目中提供了一个通用的ViewHolder：BaseViewHolder。提供了根据viewId获取View的方法和对View、TextView、ImageView的常用设置方法。\n\n```java\n//根据id获取View\nTextView  textView = holder.get(R.id.tv_header);\n\n//View、TextView、ImageView的常用设置方法。并且支持方法连缀调用\nholder.setText(R.id.tv_header, \"内容\")\n                .setImageResource(R.id.iv_image, 资源id)\n                .setBackgroundRes(R.id.view,资源id);\n```\nBaseViewHolder是可以通用的，在普通的Adapter中也可以使用，可以省去每次都要创建ViewHolder的麻烦。\n\n**5、头部悬浮吸顶功能**\n\n应一些朋友的反馈，我在1.2.0版本中新加了列表的头部悬浮吸顶功能。使用起来非常的简单，只需要用框架里提供的StickyHeaderLayout包裹一下你的RecyclerView就可以了。当然，你需要使用GroupedRecyclerViewAdapter才能看到效果。\n\n```xml\n    <!-- 用StickyHeaderLayout包裹RecyclerView -->\n    <com.donkingliang.groupedadapter.widget.StickyHeaderLayout\n        android:id=\"@+id/sticky_layout\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\">\n\n        <androidx.recyclerview.widget.RecyclerView\n            android:id=\"@+id/rv_list\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"match_parent\" />\n    </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>\n```\nStickyHeaderLayout提供了一个设置是否显示悬浮吸顶的方法。\n```java\n\t//是否吸顶，默认为true。\n\tstickyLayout.setSticky(true);\n```\n\n**6、使用DataBinding**\n\nGroupedRecyclerViewAdapter在1.3.0版本加入了对DataBinding的支持。要想在Adapter中使用DataBinding，只需要在GroupedRecyclerViewAdapter的构造函数的useBinding参数传true即可。\n```java\npublic class BindingAdapter extends GroupedRecyclerViewAdapter {\n\n    public BindingAdapter(Context context) {\n    \t//只要在这里传true，Adapter就会用DataBinding的方式加载列表的item布局。默认为false。\n        super(context, true);\n    }\n}\n```\n然后同过BaseViewHolder的getBinding()就可以获取到item对应的ViewDataBinding对象。\n```java\n    @Override\n    public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingHeaderBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingFooterBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingChildBinding binding = holder.getBinding();\n    }\n```",
+          "plainText": "**1、对方法重写的注意。** 如果我们直接继承RecyclerView.Adapter去实现自己的Adapter时，一般会重写Adapter中的以下几个方法： java public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType); public void onBindViewHolder(RecyclerView.ViewHolder holder, int position); public int getItemCount(); public int getItemViewType(int position); 但如果是使用GroupedRecyclerViewAdapter，就一定不能去重写这几个方法，因为在GroupedRecyclerViewAdapter中已经对这几个方法做了实现，而且是对实现列表分组至关重要的，如果子类重写了这几个方法，可能会破坏GroupedRecyclerViewAdapter的功能。 从前面给出的GroupedRecyclerViewAdapter的方法我们可以看到，这些方法其实就是对应RecyclerView.Adapter的这4个方法的，所以我们直接使用GroupedRecyclerViewAdapter提供的方法即可。 RecyclerView.Adapter中的 java public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType); 对应GroupedRecyclerViewAdapter中的 java //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); 这里之所以返回的是布局id而不是ViewHolder ，是因为在GroupedRecyclerViewAdapter项目中已经提供了一个通用的ViewHolder：BaseViewHolder。所以使用者只需要提供布局的id即可，不需要自己去实现ViewHolder。 java @Override public BaseViewHolder onCreateViewHolder(ViewGroup parent, int viewType) { View view = LayoutInflater.from(mContext).inflate(getLayoutId(mTempPosition, viewType), parent, false); return new BaseViewHolder(view); } private int getLayoutId(int position, int viewType) { int type = judgeType(position); if (type == TYPE_HEADER) { return getHeaderLayout(viewType); } else if (type == TYPE_FOOTER) { return getFooterLayout(viewType); } else if (type == TYPE_CHILD) { return getChildLayout(viewType); } return 0; } RecyclerView.Adapter中的 java public void onBindViewHolder(RecyclerView.ViewHolder holder, int position); 对应GroupedRecyclerViewAdapter中的 java //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); RecyclerView.Adapter中的 java public int getItemCount(); 对应GroupedRecyclerViewAdapter中的 java //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); RecyclerView.Adapter中的 java public int getItemViewType(int position); 对应GroupedRecyclerViewAdapter中的 java //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **2、对列表操作的注意** RecyclerView.Adapter提供了一系列对列表进行操作的方法。如： java //更新操作 public final void notifyDataSetChanged(); public final void notifyItemChanged(int position); public final void notifyItemChanged(int position, Object payload); public final void notifyItemRangeChanged(int positionStart, int itemCount); public final void notifyItemRangeChanged(int positionStart, int itemCount, Object payload); //插入操作 public final void notifyItemInserted(int position); public final void notifyItemRangeInserted(int positionStart, int itemCount); //删除操作 public final void notifyItemRemoved(int position) public final void notifyItemRangeRemoved(int positionStart, int itemCount); 在GroupedRecyclerViewAdapter不建议使用RecyclerView.Adapter的任何对列表的操作方法，因为这些方法都是基于列表的操作，它的position是相对于整个列表而言的，而GroupedRecyclerViewAdapter是分组的列表，它对列表的操作应该是基于组的。同时GroupedRecyclerViewAdapter使用了组结构来维护整个列表的结构，使我们可以对列表进行组的操作，在列表发生变化时GroupedRecyclerViewAdapter需要及时对组结构进行调整，如果使用了RecyclerView.Adapter中的方法对列表进行更新，GroupedRecyclerViewAdapter可能因为无法及时调整组结构而发生异常。所以在使用中应该避免使用这些方法。GroupedRecyclerViewAdapter同样提供了一系列对列表进行操作的方法，我们应该使用GroupedRecyclerViewAdapter所提供的方法。 java //****** 刷新操作 *****// //通知数据列表刷新。对应 notifyDataSetChanged(); public void notifyDataChanged(); //通知一组数据刷新，包括组头,组尾和子项 public void notifyGroupChanged(int groupPosition); //通知多组数据刷新，包括组头,组尾和子项 public void notifyGroupRangeChanged(int groupPosition, int count); // 通知组头刷新 public void notifyHeaderChanged(int groupPosition); // 通知组尾刷新 public void notifyFooterChanged(int groupPosition); // 通知一组里的某个子项刷新 public void notifyChildChanged(int groupPosition, int childPosition); // 通知一组里的多个子项刷新 public void notifyChildRangeChanged(int groupPosition, int childPosition, int count); // 通知一组里的所有子项刷新 public void notifyChildrenChanged(int groupPosition); //****** 删除操作 *****// // 通知所有数据删除 public void notifyDataRemoved(); // 通知一组数据删除，包括组头,组尾和子项 public void notifyGroupRemoved(int groupPosition); // 通知多组数据删除，包括组头,组尾和子项 public void notifyGroupRangeRemoved(int groupPosition, int count); // 通知组头删除 public void notifyHeaderRemoved(int groupPosition); // 通知组尾删除 public void notifyFooterRemoved(int groupPosition); // 通知一组里的某个子项删除 public void notifyChildRemoved(int groupPosition, int childPosition); // 通知一组里的多个子项删除 public void notifyChildRangeRemoved(int groupPosition, int childPosition, int count); // 通知一组里的所有子项删除 public void notifyChildrenRemoved(int groupPosition); //****** 插入操作 *****// // 通知一组数据插入 public void notifyGroupInserted(int groupPosition); // 通知多组数据插入 public void notifyGroupRangeInserted(int groupPosition, int count); // 通知组头插入 public void notifyHeaderInserted(int groupPosition); // 通知组尾插入 public void notifyFooterInserted(int groupPosition); // 通知一个子项到组里插入 public void notifyChildInserted(int groupPosition, int childPosition); // 通知一组里的多个子项插入 public void notifyChildRangeInserted(int groupPosition, int childPosition, int count); // 通知一组里的所有子项插入 public void notifyChildrenInserted(int groupPosition); ***注意：*** GroupedRecyclerViewAdapter不管理列表数据源，在调用notifyxxxRemoved或者notifyxxxInserted等方法刷新列表前，请相应的刷新数据源。也就是说，对数据的操作应该写在对列表的刷新前。 **3、使用GridLayoutManager的注意** 如果要使用GridLayoutManager，一定要使用项目中所提供的GroupedGridLayoutManager。因为分组列表如果要使用GridLayoutManager实现网格布局，就要保证组的头部和尾部是要单独占用一行的。否则组的头、尾可能会跟子项混着一起，造成布局混乱。同时GroupedGridLayoutManager提供了对子项的SpanSize的修改方法，使用GroupedGridLayoutManager可以实现更多的复杂列表布局。 java //直接使用GroupedGridLayoutManager实现子项的Grid效果 GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 2, adapter); rvList.setLayoutManager(gridLayoutManager); GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 4, adapter){ //重写这个方法 改变子项的SpanSize。 //这个跟重写SpanSizeLookup的getSpanSize方法的使用是一样的。 @Override public int getChildSpanSize(int groupPosition, int childPosition) { if(groupPosition % 2 == 1){ return 2; } return super.getChildSpanSize(groupPosition, childPosition); } }; rvList.setLayoutManager(gridLayoutManager); **4、BaseViewHolder的使用** 项目中提供了一个通用的ViewHolder：BaseViewHolder。提供了根据viewId获取View的方法和对View、TextView、ImageView的常用设置方法。 java //根据id获取View TextView textView = holder.get(R.id.tv_header); //View、TextView、ImageView的常用设置方法。并且支持方法连缀调用 holder.setText(R.id.tv_header, \"内容\") .setImageResource(R.id.iv_image, 资源id) .setBackgroundRes(R.id.view,资源id); BaseViewHolder是可以通用的，在普通的Adapter中也可以使用，可以省去每次都要创建ViewHolder的麻烦。 **5、头部悬浮吸顶功能** 应一些朋友的反馈，我在1.2.0版本中新加了列表的头部悬浮吸顶功能。使用起来非常的简单，只需要用框架里提供的StickyHeaderLayout包裹一下你的RecyclerView就可以了。当然，你需要使用GroupedRecyclerViewAdapter才能看到效果。 xml StickyHeaderLayout提供了一个设置是否显示悬浮吸顶的方法。 java //是否吸顶，默认为true。 stickyLayout.setSticky(true); **6、使用DataBinding** GroupedRecyclerViewAdapter在1.3.0版本加入了对DataBinding的支持。要想在Adapter中使用DataBinding，只需要在GroupedRecyclerViewAdapter的构造函数的useBinding参数传true即可。 java public class BindingAdapter extends GroupedRecyclerViewAdapter { public BindingAdapter(Context context) { //只要在这里传true，Adapter就会用DataBinding的方式加载列表的item布局。默认为false。 super(context, true); } } 然后同过BaseViewHolder的getBinding()就可以获取到item对应的ViewDataBinding对象。 java @Override public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) { //获取ViewDataBinding对象。 AdapterBindingHeaderBinding binding = holder.getBinding(); } @Override public void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition) { //获取ViewDataBinding对象。 AdapterBindingFooterBinding binding = holder.getBinding(); } @Override public void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition) { //获取ViewDataBinding对象。 AdapterBindingChildBinding binding = holder.getBinding(); }"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。",
+      "upstreamIntroduction": "GroupedRecyclerViewAdapter可以很方便的实现RecyclerView的分组显示，并且每个组都可以包含组头、组尾和子项；可以方便实现多种Type类型的列表，可以实现如QQ联系人的列表一样的列表展开收起功能，还可以实现头部悬浮吸顶功能等。下面先让我们看一下它所能够实现的一些效果： 还可以很容易的实时列表的展开收起效果： 还可以轻松实现头部悬浮吸顶的效果： 以上展示的只是GroupedRecyclerViewAdapter能实现的一些常用效果，其实使用GroupedRecyclerViewAdapter还可以很容易的实现一些更加复杂的列表效果。在我的GroupedRecyclerViewAdapter项目的Demo中给出了上面几种效果的实现例子，并且有详细的注释说明，有兴趣的同学可以到我的GitHub下载源码。下面直接讲解GroupedRecyclerViewAdapter的使用。 在Project的build.gradle在添加以下代码 allprojects { repositories { ... maven { url 'https://jitpack.io' } } } 在Module的build.gradle在添加以下代码 implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3' **1、继承GroupedRecyclerViewAdapter** public class GroupedListAdapter extends GroupedRecyclerViewAdapter { } **2、实现GroupedRecyclerViewAdapter里的方法** GroupedRecyclerViewAdapter是一个抽象类，它提供了一系列需要子类去实现的方法。 //返回组的数量 public abstract int getGroupCount(); //返回当前组的子项数量 public abstract int getChildrenCount(int groupPosition); //当前组是否有头部 public abstract boolean hasHeader(int groupPosition); //当前组是否有尾部 public abstract boolean hasFooter(int groupPosition); //返回头部的布局id。(如果hasHeader返回false，这个方法不会执行) public abstract int getHeaderLayout(int viewType); //返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行) public abstract int getFooterLayout(int viewType); //返回子项的布局id。 public abstract int getChildLayout(int viewType); //绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行) public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition); //绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行) public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition); //绑定子项布局数据。 public abstract void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition); 还可是重写GroupedRecyclerViewAdapter方法实现头、尾和子项的多种类型item。效果就像上面的第6张图一样。 //返回头部的viewType。 public int getHeaderViewType(int groupPosition); //返回尾部的viewType。 public int getFooterViewType(int groupPosition) ; //返回子项的viewType。 public int getChildViewType(int groupPosition, int childPosition) ; **3、设置点击事件的监听** GroupedRecyclerViewAdapter提供了对列表的点击事件的监听方法。 //设置组头点击事件 public void setOnHeaderClickListener(OnHeaderClickListener listener) { mOnHeaderClickListener = listener; } //设置组尾点击事件 public void setOnFooterClickListener(OnFooterClickLi",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/donkingliang/GroupedRecyclerViewAdapter/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "\tallprojects {\n\t\trepositories {\n\t\t\t...\n\t\t\tmaven { url 'https://jitpack.io' }\n\t\t}\n\t}",
+        "source": "README",
+        "lineStart": 26,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "\nimplementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'\n",
+        "source": "README",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "public class GroupedListAdapter extends GroupedRecyclerViewAdapter {\n}",
+        "source": "README",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n\n\t//当前组是否有头部\n    public abstract boolean hasHeader(int groupPosition);\n\n\t//当前组是否有尾部\n    public abstract boolean hasFooter(int groupPosition);\n\n\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);\n\n\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);",
+        "source": "README",
+        "lineStart": 55,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;",
+        "source": "README",
+        "lineStart": 89,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "\t//设置组头点击事件\n    public void setOnHeaderClickListener(OnHeaderClickListener listener) {\n        mOnHeaderClickListener = listener;\n    }\n\n    //设置组尾点击事件\n    public void setOnFooterClickListener(OnFooterClickListener listener) {\n        mOnFooterClickListener = listener;\n    }\n\n    // 设置子项点击事件\n    public void setOnChildClickListener(OnChildClickListener listener) {\n        mOnChildClickListener = listener;\n    }",
+        "source": "README",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "java",
+        "code": "// 显示空布局。默认不显示\nadapter.showEmptyView(true);",
+        "source": "README",
+        "lineStart": 123,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "java",
+        "code": "    @Override\n    public View getEmptyView(ViewGroup parent) {\n    // 返回自定义空布局\n        View view = LayoutInflater.from(mContext).inflate(R.layout.adapter_empty_view, parent, false);\n        return view;\n    }",
+        "source": "README",
+        "lineStart": 128,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "java",
+        "code": "// 空白分割线，只需要设置分割线大小，不需要设置样式，divider为空则只添加间隔，不绘制样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, null,20,null,20,null);\n\n// 普通分割线，设置分割线大小和头、尾、子项的分割线样式\nGroupedLinearItemDecoration itemDecoration = new GroupedLinearItemDecoration(adapter,20, mHeaderDivider,20,mFooterDivider,20,mChildDivider);\n\n// 自定义分割线，可以根据需要设置每个item的分割线大小和样式\nCustomLinearItemDecoration itemDecoration = new CustomLinearItemDecoration(this,adapter);\n\n// 添加分割线\nrecyclerView.addItemDecoration(itemDecoration);\n\n// 自定义分割线\npublic class CustomLinearItemDecoration extends AbsGroupedLinearItemDecoration {\n\n    private Drawable headerDivider;\n    private Drawable footerDivider;\n    private Drawable childDivider1;\n    private Drawable childDivider2;\n\n    public CustomLinearItemDecoration(Context context,GroupedRecyclerViewAdapter adapter) {\n        super(adapter);\n\n        headerDivider = context.getResources().getDrawable(R.drawable.green_divider);\n        footerDivider = context.getResources().getDrawable(R.drawable.purple_divider);\n        childDivider1 = context.getResources().getDrawable(R.drawable.pink_divider);\n        childDivider2 = context.getResources().getDrawable(R.drawable.orange_divider);\n    }\n\n    @Override\n    public int getChildDividerSize(int groupPosition, int ChildPosition) {\n        // 根据position返回分割线的大小\n        return 20;\n    }\n\n    @Override\n    public Drawable getChildDivider(int groupPosition, int ChildPosition) {\n        // 根据position返回Drawable 可以为null\n        if(groupPosition % 2 == 0){\n            return childDivider1;\n        } else {\n            return childDivider2;\n        }\n    }\n\n    @Override\n    public int getHeaderDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getHeaderDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return headerDivider;\n    }\n\n    @Override\n    public int getFooterDividerSize(int groupPosition) {\n        // 根据position返回分割线的大小\n        return 30;\n    }\n\n    @Override\n    public Drawable getFooterDivider(int groupPosition) {\n        // 根据position返回Drawable 可以为null\n        return footerDivider;\n    }\n}",
+        "source": "README",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "java",
+        "code": "public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n\npublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);\n\npublic int getItemCount();\n\npublic int getItemViewType(int position);",
+        "source": "README",
+        "lineStart": 225,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "java",
+        "code": "\tpublic RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType);\n",
+        "source": "README",
+        "lineStart": 237,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "java",
+        "code": "\t//返回头部的布局id。(如果hasHeader返回false，这个方法不会执行)\n    public abstract int getHeaderLayout(int viewType);\n\n\t//返回尾部的布局id。(如果hasFooter返回false，这个方法不会执行)\n    public abstract int getFooterLayout(int viewType);\n\n\t//返回子项的布局id。\n    public abstract int getChildLayout(int viewType);",
+        "source": "README",
+        "lineStart": 242,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "java",
+        "code": "\t@Override\n    public BaseViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {\n        View view = LayoutInflater.from(mContext).inflate(getLayoutId(mTempPosition, viewType), parent, false);\n        return new BaseViewHolder(view);\n    }\n\n    private int getLayoutId(int position, int viewType) {\n        int type = judgeType(position);\n        if (type == TYPE_HEADER) {\n            return getHeaderLayout(viewType);\n        } else if (type == TYPE_FOOTER) {\n            return getFooterLayout(viewType);\n        } else if (type == TYPE_CHILD) {\n            return getChildLayout(viewType);\n        }\n        return 0;\n    }",
+        "source": "README",
+        "lineStart": 254,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "java",
+        "code": "\tpublic void onBindViewHolder(RecyclerView.ViewHolder holder, int position);",
+        "source": "README",
+        "lineStart": 274,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "java",
+        "code": "\t//绑定头部布局数据。(如果hasHeader返回false，这个方法不会执行)\n    public abstract void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定尾部布局数据。(如果hasFooter返回false，这个方法不会执行)\n    public abstract void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition);\n\n\t//绑定子项布局数据。\n    public abstract void onBindChildViewHolder(BaseViewHolder holder,\n                                               int groupPosition, int childPosition);",
+        "source": "README",
+        "lineStart": 279,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "java",
+        "code": "\tpublic int getItemCount();",
+        "source": "README",
+        "lineStart": 291,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "java",
+        "code": "\t//返回组的数量\n\tpublic abstract int getGroupCount();\n\n\t//返回当前组的子项数量\n    public abstract int getChildrenCount(int groupPosition);\n",
+        "source": "README",
+        "lineStart": 296,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "java",
+        "code": "\tpublic int getItemViewType(int position);",
+        "source": "README",
+        "lineStart": 305,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "java",
+        "code": "\t//返回头部的viewType。\n\tpublic int getHeaderViewType(int groupPosition);\n\n\t//返回尾部的viewType。\n    public int getFooterViewType(int groupPosition) ;\n\n\t//返回子项的viewType。\n    public int getChildViewType(int groupPosition, int childPosition) ;",
+        "source": "README",
+        "lineStart": 310,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "java",
+        "code": "//更新操作\npublic final void notifyDataSetChanged();\npublic final void notifyItemChanged(int position);\npublic final void notifyItemChanged(int position, Object payload);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount);\npublic final void notifyItemRangeChanged(int positionStart, int itemCount, Object payload);\n\n//插入操作\npublic final void notifyItemInserted(int position);\npublic final void notifyItemRangeInserted(int positionStart, int itemCount);\n\n//删除操作\npublic final void notifyItemRemoved(int position)\npublic final void notifyItemRangeRemoved(int positionStart, int itemCount);",
+        "source": "README",
+        "lineStart": 325,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "java",
+        "code": "\t //****** 刷新操作 *****//\n\n    //通知数据列表刷新。对应 notifyDataSetChanged();\n    public void notifyDataChanged();\n\n    //通知一组数据刷新，包括组头,组尾和子项\n    public void notifyGroupChanged(int groupPosition);\n\n    //通知多组数据刷新，包括组头,组尾和子项\n    public void notifyGroupRangeChanged(int groupPosition, int count);\n\n    // 通知组头刷新\n    public void notifyHeaderChanged(int groupPosition);\n\n    // 通知组尾刷新\n    public void notifyFooterChanged(int groupPosition);\n\n    // 通知一组里的某个子项刷新\n    public void notifyChildChanged(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项刷新\n    public void notifyChildRangeChanged(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项刷新\n    public void notifyChildrenChanged(int groupPosition);\n\n    //****** 删除操作 *****//\n    // 通知所有数据删除\n    public void notifyDataRemoved();\n\n    // 通知一组数据删除，包括组头,组尾和子项\n    public void notifyGroupRemoved(int groupPosition);\n\n    // 通知多组数据删除，包括组头,组尾和子项\n    public void notifyGroupRangeRemoved(int groupPosition, int count);\n\n    // 通知组头删除\n    public void notifyHeaderRemoved(int groupPosition);\n\n    // 通知组尾删除\n    public void notifyFooterRemoved(int groupPosition);\n\n    // 通知一组里的某个子项删除\n    public void notifyChildRemoved(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项删除\n    public void notifyChildRangeRemoved(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项删除\n    public void notifyChildrenRemoved(int groupPosition);\n    \n    //****** 插入操作 *****//\n    // 通知一组数据插入\n    public void notifyGroupInserted(int groupPosition);\n\n    // 通知多组数据插入\n    public void notifyGroupRangeInserted(int groupPosition, int count);\n\n    // 通知组头插入\n    public void notifyHeaderInserted(int groupPosition);\n    \n    // 通知组尾插入\n    public void notifyFooterInserted(int groupPosition);\n\n    // 通知一个子项到组里插入\n    public void notifyChildInserted(int groupPosition, int childPosition);\n\n    // 通知一组里的多个子项插入\n    public void notifyChildRangeInserted(int groupPosition, int childPosition, int count);\n\n    // 通知一组里的所有子项插入\n    public void notifyChildrenInserted(int groupPosition);",
+        "source": "README",
+        "lineStart": 343,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "java",
+        "code": "\t//直接使用GroupedGridLayoutManager实现子项的Grid效果\n    GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 2, adapter);\n   rvList.setLayoutManager(gridLayoutManager);\n   \n\n   GroupedGridLayoutManager gridLayoutManager = new GroupedGridLayoutManager(this, 4, adapter){\n       //重写这个方法 改变子项的SpanSize。\n       //这个跟重写SpanSizeLookup的getSpanSize方法的使用是一样的。\n       @Override\n       public int getChildSpanSize(int groupPosition, int childPosition) {\n            if(groupPosition % 2 == 1){\n                 return 2;\n            }\n            return super.getChildSpanSize(groupPosition, childPosition);\n       }\n   };\n   rvList.setLayoutManager(gridLayoutManager);",
+        "source": "README",
+        "lineStart": 423,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "java",
+        "code": "//根据id获取View\nTextView  textView = holder.get(R.id.tv_header);\n\n//View、TextView、ImageView的常用设置方法。并且支持方法连缀调用\nholder.setText(R.id.tv_header, \"内容\")\n                .setImageResource(R.id.iv_image, 资源id)\n                .setBackgroundRes(R.id.view,资源id);",
+        "source": "README",
+        "lineStart": 447,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "xml",
+        "code": "    <!-- 用StickyHeaderLayout包裹RecyclerView -->\n    <com.donkingliang.groupedadapter.widget.StickyHeaderLayout\n        android:id=\"@+id/sticky_layout\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\">\n\n        <androidx.recyclerview.widget.RecyclerView\n            android:id=\"@+id/rv_list\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"match_parent\" />\n    </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>",
+        "source": "README",
+        "lineStart": 462,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "java",
+        "code": "\t//是否吸顶，默认为true。\n\tstickyLayout.setSticky(true);",
+        "source": "README",
+        "lineStart": 476,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "java",
+        "code": "public class BindingAdapter extends GroupedRecyclerViewAdapter {\n\n    public BindingAdapter(Context context) {\n    \t//只要在这里传true，Adapter就会用DataBinding的方式加载列表的item布局。默认为false。\n        super(context, true);\n    }\n}",
+        "source": "README",
+        "lineStart": 484,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "java",
+        "code": "    @Override\n    public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingHeaderBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingFooterBinding binding = holder.getBinding();\n    }\n\n    @Override\n    public void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition) {\n    \t//获取ViewDataBinding对象。\n        AdapterBindingChildBinding binding = holder.getBinding();\n    }",
+        "source": "README",
+        "lineStart": 494,
+        "truncated": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-ramonvermeulen-whosthere",
+    "slug": "ramonvermeulen-whosthere",
+    "fullName": "ramonvermeulen/whosthere",
+    "repositoryUrl": "https://github.com/ramonvermeulen/whosthere",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/ramonvermeulen/whosthere/main/README.md",
+      "bytes": 14945,
+      "truncated": false,
+      "content": "# Whosthere\n\n<a href=\"https://hackergit.org/r/ramonvermeulen/whosthere\"><img src=\"https://hackergit.org/badge/ramonvermeulen/whosthere.svg?style=rank&rank=week&scope=show\" alt=\"Hacker News rank via HackerGit\" width=\"250\" height=\"55\"></a>\n\n[![Go Version](https://img.shields.io/github/go-mod/go-version/ramonvermeulen/whosthere)](https://go.dev/doc/devel/release)\n[![License](https://img.shields.io/github/license/ramonvermeulen/whosthere)](LICENSE)\n[![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/ramonvermeulen/whosthere/total)](https://github.com/ramonvermeulen/whosthere/releases)\n[![GitHub Release](https://img.shields.io/github/v/release/ramonvermeulen/whosthere)](https://github.com/ramonvermeulen/whosthere/releases)\n[![GitHub Repo stars](https://img.shields.io/github/stars/ramonvermeulen/whosthere)](https://github.com/ramonvermeulen/whosthere)\n\nLocal Area Network discovery tool with an interactive Terminal User Interface (TUI) written in Go.\nDiscover, explore, and understand your LAN in an intuitive way.\n\nWhosthere performs **unprivileged, concurrent scans** using [**mDNS**](https://en.wikipedia.org/wiki/Multicast_DNS)\nand [**SSDP**](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) scanners. Additionally, it sweeps the\nlocal subnet by attempting TCP/UDP connections to trigger ARP resolution, then reads the\n[**ARP cache**](https://en.wikipedia.org/wiki/Address_Resolution_Protocol) to identify devices on your Local Area Network.\nThis technique populates the ARP cache without requiring elevated privileges. All discovered devices are enhanced with\n[**OUI**](https://standards-oui.ieee.org/) lookups to display manufacturers when available.\n\nWhosthere provides a friendly, intuitive way to answer the question every network administrator asks: \"Who's there on my network?\"\n\n![demo gif](.github/assets/demo.gif)\n\n## Features\n\n- **Interactive TUI:** Navigate and explore discovered devices intuitively.\n- **Fast & Concurrent:** Leverages multiple discovery methods simultaneously.\n- **No Elevated Privileges Required:** Runs entirely in user-space.\n- **Device Enrichment:** Uses [**OUI**](https://standards-oui.ieee.org/) lookup to show device manufacturers.\n- **Integrated Port Scanner:** Optional service discovery on found hosts (only scan devices with permission!).\n- **Daemon Mode with HTTP API:** Run in the background and integrate with other tools.\n- **Theming & Configuration:** Personalize the look and behavior via YAML configuration.\n\n## Installation\n\nVia [**Homebrew**](https://brew.sh/) with `brew`:\n\n```bash\nbrew install whosthere\n```\n\nOn [**NixOS**](https://nixos.org/) with `nix`:\n\n```bash\nnix profile install nixpkgs#whosthere\n```\n\nOn [**Arch Linux**](https://archlinux.org/) with `yay`:\n\n```bash\nyay -S whosthere-bin\n```\n\nIf your package manager is not listed you can always install with [**Go**](https://go.dev/):\n\n```bash\ngo install github.com/ramonvermeulen/whosthere@latest\n```\n\nOr **build from source**:\n\n```bash\ngit clone https://github.com/ramonvermeulen/whosthere.git\ncd whosthere\nmake build\n```\n\nAdditionally, you can download pre-built binaries from the\n[**releases page**](https://github.com/ramonvermeulen/whosthere/releases).\n\n## Usage\n\nRun the TUI for interactive discovery:\n\n```bash\nwhosthere\n```\n\nRun as cli to do a single scan and output results:\n\n```bash\nwhosthere scan -t 5\n```\n\nOutput results to a JSON file:\n\n```bash\nwhosthere scan -t 5 --json --pretty > devices.json\n```\n\nRun as a daemon with HTTP API:\n\n```bash\nwhosthere daemon --port=8080\n```\n\nImport aliases in bulk from a file, or export the current ones:\n\n```text\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export --stdout\n```\n\nAdditional command line options can be found by running:\n\n```bash\nwhosthere --help\n```\n\n## Key bindings (TUI)\n\n| Key                | Action                      |\n| ------------------ | --------------------------- |\n| `/`                | Start regex search          |\n| `k`                | Up                          |\n| `j`                | Down                        |\n| `g`                | Go to top                   |\n| `G`                | Go to bottom                |\n| `y`                | Copy IP of selected device  |\n| `Y`                | Copy MAC of selected device |\n| `enter`            | Show device details         |\n| `CTRL+t`           | Toggle theme selector       |\n| `CTRL+i`           | Toggle interface selector   |\n| `CTRL+c`/`q`       | Stop application            |\n| `ESC`              | Clear search / Go back      |\n| `p` (details view) | Start port scan on device   |\n| `tab` (modal view) | Switch button selection     |\n\n## Configuration\n\nWhosthere supports multiple configuration methods with the following precedence (highest to lowest):\n\n1. **Command line flags** - Highest priority. See `whosthere --help` for available flags.\n1. **Environment variables** - Prefix with `WHOSTHERE__`. See [**Configuration via Environment Variables**](#configuration-via-environment-variables).\n1. **Configuration file** - YAML config file. See [**Configuration File**](#configuration-file).\n1. **Default values** - Fallback defaults. See `DefaultConfig()` in [**config.go**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/core/config/config.go).\n\n### Configuration File\n\nWhosthere looks for the configuration file in the following order, using the first one found:\n\n1. Path specified via `--config` flag or `WHOSTHERE_CONFIG` environment variable\n1. `$XDG_CONFIG_HOME/whosthere/config.yaml` (if `XDG_CONFIG_HOME` is set)\n1. `~/.config/whosthere/config.yaml` (default location)\n\n**Example configuration:**\n\n```yaml\n# Uncomment the next line to configure a specific network interface - uses OS default if not set\n# network_interface: eth0\n\n# When enabled, devices from all network interfaces are shown and persist when switching interfaces\n# Note: if two interfaces share the same subnet (e.g. both use 192.168.1.x), devices may get merged\n# since they are identified by IP address. Use with caution on overlapping subnets.\nall_interfaces: false\n\n# Optional IPv4 CIDR subnets to sweep. When set, the sweeper skips the auto-detected interface subnet unless it is listed here.\n# target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]\n\n# WARNING: scanning subnets larger than /16 sends packets to 65535+ IPs per subnet. Enable only if you understand the traffic implications. Consider using smaller /24 subnets for targeted scanning.\n# scan_large_subnets: false\n\n# How often to run discovery scans\nscan_interval: 20s\n\n# Maximum timeout for each scan, recommended to be less than the scan interval\nscan_timeout: 10s\n\nscanners:\n  mdns:\n    enabled: true\n  ssdp:\n    enabled: true\n  arp:\n    enabled: true\n\nsweeper:\n  enabled: true\n  interval: 5m\n  timeout: 20s\n\nport_scanner:\n  timeout: 5s\n  # List of TCP ports to scan on discovered devices\n  tcp: [21, 22, 23, 25, 80, 110, 135, 139, 143, 389, 443, 445, 993, 995, 1433, 1521, 3306, 3389, 5432, 5900, 8080, 8443, 9000, 9090, 9200, 9300, 10000, 27017]\n\nsplash:\n  enabled: true\n  delay: 1s\n\ntheme:\n  # When disabled, the TUI will use the terminal it's default ANSI colors\n  # Also see the NO_COLOR environment variable to completely disable ANSI colors\n  enabled: true\n\n  # See the complete list of available themes at https://github.com/ramonvermeulen/whosthere/tree/main/internal/ui/theme/theme.go\n  # Set name to \"custom\" to use the custom colors below\n  # For any color that is not configured it will take the default theme value as fallback\n  name: default\n\n  # Disable ANSI colors completely, overrides theme.enabled\n  # Can also be set via NO_COLOR or WHOSTHERE__THEME__NO_COLOR environment variables\n  # no_color: false\n\n  # Custom theme colors (uncomment and set name: custom to use)\n  # primitive_background_color: \"#000a1a\"\n  # contrast_background_color: \"#001a33\"\n  # more_contrast_background_color: \"#003366\"\n  # border_color: \"#0088ff\"\n  # title_color: \"#00ffff\"\n  # graphics_color: \"#00ffaa\"\n  # primary_text_color: \"#cceeff\"\n  # secondary_text_color: \"#6699ff\"\n  # tertiary_text_color: \"#ffaa00\"\n  # inverse_text_color: \"#000a1a\"\n  # contrast_secondary_text_color: \"#88ddff\"\n\naliases:\n  # Uncomment to import aliases.yaml into the local database on startup (only when it changed)\n  # auto_import: false\n  # Override the aliases file path - defaults to the app config directory\n  # file: \"/path/to/aliases.yaml\"\n```\n\n## Environment Variables\n\n### General Environment Variables\n\n| Variable           | Description                                                                     |\n| ------------------ | ------------------------------------------------------------------------------- |\n| `WHOSTHERE_CONFIG` | Path to the configuration file, to be able to overwrite the default location.   |\n| `WHOSTHERE_LOG`    | Set the log level (e.g., `debug`, `info`, `warn`, `error`). Defaults to `info`. |\n| `NO_COLOR`         | Disable ANSI colors in the TUI.                                                 |\n\n### Configuration via Environment Variables\n\nAny configuration option that is available in the YAML configuration, can be set via environment variables using the\n`WHOSTHERE__` prefix (note the double underscore). Nested configuration keys are separated by double underscores, and\nkeys are case-insensitive.\n\nExamples:\n\n- `WHOSTHERE__SPLASH__ENABLED=false` - Disable the splash screen, equivalent to `splash.enabled: false` in the YAML config\n- `WHOSTHERE__SPLASH__DELAY=2s` - Set splash screen delay to 2 seconds, equivalent to `splash.delay: 2s` in the YAML config\n- `WHOSTHERE__SCAN_INTERVAL=30s` - Set scan interval to 30 seconds, equivalent to `scan_interval: 30s` in the YAML config\n- `WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24` - Set target subnets, equivalent to `target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]` in the YAML config\n- `WHOSTHERE__SCANNERS__MDNS__ENABLED=false` - Disable mDNS scanner, equivalent to `scanners.mdns.enabled: false` in the YAML config\n- `WHOSTHERE__PORT_SCANNER__TCP=80,443,8080` - Set custom TCP ports to scan, equivalent to `port_scanner.tcp: [80, 443, 8080]` in the YAML config\n- `WHOSTHERE__THEME__NAME=cyberpunk` - Set theme to cyberpunk, equivalent to `theme.name: cyberpunk` in the YAML config\n\n## Device aliases\n\nAliases live in a local [bbolt](https://github.com/etcd-io/bbolt) database in the state directory. To\nset many at once, import them from a YAML file (`aliases.yaml` in the config directory; override with\nthe `aliases.file` config key or a path argument).\n\nThe file is a **patch, not a mirror**, and is only ever read: importing upserts the MACs it contains\nand leaves others untouched, and TUI edits are **never written back to the file**. Use `export` to\nregenerate it.\n\n```yaml\nversion: 1\naliases:\n  aa:bb:cc:dd:ee:ff: \"Living Room TV\"\n  de:ad:be:ef:00:01: \"Office Printer\"\n```\n\n- `version` is the file format version; use `1` (files without it default to 1).\n- MACs are accepted in any common format and normalized, so `AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`\n  and `aabbccddeeff` are equivalent. An empty alias (`\"\"`) clears one.\n- Invalid MACs are skipped and reported; the rest of the import still goes through.\n\n```bash\nwhosthere aliases import            # from the default location\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export            # to the default location\nwhosthere aliases export --stdout   # to stdout\n```\n\nOpt in to importing on startup with `aliases.auto_import: true`. The file is hash-checked and only\nre-imported when it changed, so an untouched file never clobbers your TUI edits — but a **changed\nfile does overwrite** the aliases for every MAC it contains. Keep TUI-only aliases out of the file,\nor `export` after editing to keep it in sync.\n\n## Daemon mode HTTP API\n\nWhen running Whosthere in daemon mode, it exposes an very simplistic HTTP API with the following endpoints:\n\n| Method | Endpoint       | Description                        |\n| ------ | -------------- | ---------------------------------- |\n| GET    | `/devices`     | Get list of all discovered devices |\n| GET    | `/device/{ip}` | Get details of a specific device   |\n| GET    | `/health`      | Health check                       |\n\n## Themes\n\nTheme can be configured via the configuration file, or at runtime via the `CTRL+t` key binding.\nA complete list of available themes can be found [**here**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/ui/theme/theme.go), feel free to open a PR to add your own theme!\n\nExample of theme configuration:\n\n```yaml\ntheme:\n  enabled: true\n  name: cyberpunk\n```\n\nWhen the `name` is set to `custom`, the other color options can be used to create your own custom theme.\nWhen the `enabled` option is set to `false`, the TUI will use the terminal's default ANSI colors.\nWhen `NO_COLOR` environment variable is set, all ANSI colors will be disabled.\n\n## Logging\n\nLogs are written to the application's state directory:\n\n- `$XDG_STATE_HOME/whosthere/app.log` (if `XDG_STATE_HOME` is set)\n- `~/.local/state/whosthere/app.log` (fallback Linux/MacOS)\n- `%LOCALAPPDATA%/whosthere/app.log` (fallback Windows)\n\nWhen not running in TUI mode, logs are also written to the console.\n\n## Platforms\n\nWhosthere is supported on the following platforms:\n\n- [x] Linux\n- [x] macOS\n- [x] Windows\n\n## Known Issues\n\nFor clipboard functionality to work, a [**fork of go-clipboard**](https://github.com/dece2183/go-clipboard) is used.\nEnsure you have the appropriate copy tool installed for your OS:\n\n| OS                                     | Supported copy tools                         |\n| -------------------------------------- | -------------------------------------------- |\n| Darwin                                 | `pbcopy`                                     |\n| Windows                                | `clip.exe`                                   |\n| Linux/FreeBSD/NetBSD/OpenBSD/Dragonfly | X11: `xsel`, `xclip` <br> Wayland: `wl-copy` |\n\n## Disclaimer\n\nWhosthere is intended for use on networks where you have permission to perform network discovery and scanning,\nsuch as your own home network. Unauthorized scanning of networks may be illegal and unethical.\nAlways obtain proper authorization before using this tool on any network.\n\nThis tool was created primarily for educational purposes and home network exploration. While functional\nand useful, it should not be considered a professional-grade network monitoring solution. Results are\nbased on unprivileged scanning techniques and may not be comprehensive. For critical network analysis\nor security assessments, consider using established professional tools with formal support.\n\n## Contributing\n\nContributions and suggestions such as feature requests, bug reports, or improvements are welcome!\nFeel free to open issues or submit pull requests on the GitHub repository.\nPlease make sure to discuss any major changes on a Github issue before implementing them.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Whosthere",
+        "level": 1,
+        "markdown": "<a href=\"https://hackergit.org/r/ramonvermeulen/whosthere\"><img src=\"https://hackergit.org/badge/ramonvermeulen/whosthere.svg?style=rank&rank=week&scope=show\" alt=\"Hacker News rank via HackerGit\" width=\"250\" height=\"55\"></a>\n\n[![Go Version](https://img.shields.io/github/go-mod/go-version/ramonvermeulen/whosthere)](https://go.dev/doc/devel/release)\n[![License](https://img.shields.io/github/license/ramonvermeulen/whosthere)](LICENSE)\n[![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/ramonvermeulen/whosthere/total)](https://github.com/ramonvermeulen/whosthere/releases)\n[![GitHub Release](https://img.shields.io/github/v/release/ramonvermeulen/whosthere)](https://github.com/ramonvermeulen/whosthere/releases)\n[![GitHub Repo stars](https://img.shields.io/github/stars/ramonvermeulen/whosthere)](https://github.com/ramonvermeulen/whosthere)\n\nLocal Area Network discovery tool with an interactive Terminal User Interface (TUI) written in Go.\nDiscover, explore, and understand your LAN in an intuitive way.\n\nWhosthere performs **unprivileged, concurrent scans** using [**mDNS**](https://en.wikipedia.org/wiki/Multicast_DNS)\nand [**SSDP**](https://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol) scanners. Additionally, it sweeps the\nlocal subnet by attempting TCP/UDP connections to trigger ARP resolution, then reads the\n[**ARP cache**](https://en.wikipedia.org/wiki/Address_Resolution_Protocol) to identify devices on your Local Area Network.\nThis technique populates the ARP cache without requiring elevated privileges. All discovered devices are enhanced with\n[**OUI**](https://standards-oui.ieee.org/) lookups to display manufacturers when available.\n\nWhosthere provides a friendly, intuitive way to answer the question every network administrator asks: \"Who's there on my network?\"\n\n![demo gif](.github/assets/demo.gif)\n\n## Features\n\n- **Interactive TUI:** Navigate and explore discovered devices intuitively.\n- **Fast & Concurrent:** Leverages multiple discovery methods simultaneously.\n- **No Elevated Privileges Required:** Runs entirely in user-space.\n- **Device Enrichment:** Uses [**OUI**](https://standards-oui.ieee.org/) lookup to show device manufacturers.\n- **Integrated Port Scanner:** Optional service discovery on found hosts (only scan devices with permission!).\n- **Daemon Mode with HTTP API:** Run in the background and integrate with other tools.\n- **Theming & Configuration:** Personalize the look and behavior via YAML configuration.\n\n## Installation\n\nVia [**Homebrew**](https://brew.sh/) with `brew`:\n\n```bash\nbrew install whosthere\n```\n\nOn [**NixOS**](https://nixos.org/) with `nix`:\n\n```bash\nnix profile install nixpkgs#whosthere\n```\n\nOn [**Arch Linux**](https://archlinux.org/) with `yay`:\n\n```bash\nyay -S whosthere-bin\n```\n\nIf your package manager is not listed you can always install with [**Go**](https://go.dev/):\n\n```bash\ngo install github.com/ramonvermeulen/whosthere@latest\n```\n\nOr **build from source**:\n\n```bash\ngit clone https://github.com/ramonvermeulen/whosthere.git\ncd whosthere\nmake build\n```\n\nAdditionally, you can download pre-built binaries from the\n[**releases page**](https://github.com/ramonvermeulen/whosthere/releases).\n\n## Usage\n\nRun the TUI for interactive discovery:\n\n```bash\nwhosthere\n```\n\nRun as cli to do a single scan and output results:\n\n```bash\nwhosthere scan -t 5\n```\n\nOutput results to a JSON file:\n\n```bash\nwhosthere scan -t 5 --json --pretty > devices.json\n```\n\nRun as a daemon with HTTP API:\n\n```bash\nwhosthere daemon --port=8080\n```\n\nImport aliases in bulk from a file, or export the current ones:\n\n```text\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export --stdout\n```\n\nAdditional command line options can be found by running:\n\n```bash\nwhosthere --help\n```\n\n## Key bindings (TUI)\n\n| Key                | Action                      |\n| ------------------ | --------------------------- |\n| `/`                | Start regex search          |\n| `k`                | Up                          |\n| `j`                | Down                        |\n| `g`                | Go to top                   |\n| `G`                | Go to bottom                |\n| `y`                | Copy IP of selected device  |\n| `Y`                | Copy MAC of selected device |\n| `enter`            | Show device details         |\n| `CTRL+t`           | Toggle theme selector       |\n| `CTRL+i`           | Toggle interface selector   |\n| `CTRL+c`/`q`       | Stop application            |\n| `ESC`              | Clear search / Go back      |\n| `p` (details view) | Start port scan on device   |\n| `tab` (modal view) | Switch button selection     |\n\n## Configuration\n\nWhosthere supports multiple configuration methods with the following precedence (highest to lowest):\n\n1. **Command line flags** - Highest priority. See `whosthere --help` for available flags.\n1. **Environment variables** - Prefix with `WHOSTHERE__`. See [**Configuration via Environment Variables**](#configuration-via-environment-variables).\n1. **Configuration file** - YAML config file. See [**Configuration File**](#configuration-file).\n1. **Default values** - Fallback defaults. See `DefaultConfig()` in [**config.go**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/core/config/config.go).\n\n### Configuration File\n\nWhosthere looks for the configuration file in the following order, using the first one found:\n\n1. Path specified via `--config` flag or `WHOSTHERE_CONFIG` environment variable\n1. `$XDG_CONFIG_HOME/whosthere/config.yaml` (if `XDG_CONFIG_HOME` is set)\n1. `~/.config/whosthere/config.yaml` (default location)\n\n**Example configuration:**\n\n```yaml",
+        "plainText": "Local Area Network discovery tool with an interactive Terminal User Interface (TUI) written in Go. Discover, explore, and understand your LAN in an intuitive way. Whosthere performs **unprivileged, concurrent scans** using **mDNS** and **SSDP** scanners. Additionally, it sweeps the local subnet by attempting TCP/UDP connections to trigger ARP resolution, then reads the **ARP cache** to identify devices on your Local Area Network. This technique populates the ARP cache without requiring elevated privileges. All discovered devices are enhanced with **OUI** lookups to display manufacturers when available. Whosthere provides a friendly, intuitive way to answer the question every network administrator asks: \"Who's there on my network?\" ## Features - **Interactive TUI:** Navigate and explore discovered devices intuitively. - **Fast & Concurrent:** Leverages multiple discovery methods simultaneously. - **No Elevated Privileges Required:** Runs entirely in user-space. - **Device Enrichment:** Uses **OUI** lookup to show device manufacturers. - **Integrated Port Scanner:** Optional service discovery on found hosts (only scan devices with permission!). - **Daemon Mode with HTTP API:** Run in the background and integrate with other tools. - **Theming & Configuration:** Personalize the look and behavior via YAML configuration. ## Installation Via **Homebrew** with brew: bash brew install whosthere On **NixOS** with nix: bash nix profile install nixpkgs#whosthere On **Arch Linux** with yay: bash yay -S whosthere-bin If your package manager is not listed you can always install with **Go**: bash go install github.com/ramonvermeulen/whosthere@latest Or **build from source**: bash git clone https://github.com/ramonvermeulen/whosthere.git cd whosthere make build Additionally, you can download pre-built binaries from the **releases page**. ## Usage Run the TUI for interactive discovery: bash whosthere Run as cli to do a single scan and output results: bash whosthere scan -t 5 Output results to a JSON file: bash whosthere scan -t 5 --json --pretty > devices.json Run as a daemon with HTTP API: bash whosthere daemon --port=8080 Import aliases in bulk from a file, or export the current ones: text whosthere aliases import ./aliases.yaml whosthere aliases export --stdout Additional command line options can be found by running: bash whosthere --help ## Key bindings (TUI) | Key | Action | | ------------------ | --------------------------- | | / | Start regex search | | k | Up | | j | Down | | g | Go to top | | G | Go to bottom | | y | Copy IP of selected device | | Y | Copy MAC of selected device | | enter | Show device details | | CTRL+t | Toggle theme selector | | CTRL+i | Toggle interface selector | | CTRL+c/q | Stop application | | ESC | Clear search / Go back | | p (details view) | Start port scan on device | | tab (modal view) | Switch button selection | ## Configuration Whosthere supports multiple configuration methods with the following precedence (highest to lowest): 1. **Command line flags** - Highest priority. See whosthere --help for available flags. 1. **Environment variables** - Prefix with WHOSTHERE__. See **Configuration via Environment Variables**. 1. **Configuration file** - YAML config file. See **Configuration File**. 1. **Default values** - Fallback defaults. See DefaultConfig() in **config.go**. ### Configuration File Whosthere looks for the configuration file in the following order, using the first one found: 1. Path specified via --config flag or WHOSTHERE_CONFIG environment variable 1. $XDG_CONFIG_HOME/whosthere/config.yaml (if XDG_CONFIG_HOME is set) 1. ~/.config/whosthere/config.yaml (default location) **Example configuration:** yaml"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **Interactive TUI:** Navigate and explore discovered devices intuitively.\n- **Fast & Concurrent:** Leverages multiple discovery methods simultaneously.\n- **No Elevated Privileges Required:** Runs entirely in user-space.\n- **Device Enrichment:** Uses [**OUI**](https://standards-oui.ieee.org/) lookup to show device manufacturers.\n- **Integrated Port Scanner:** Optional service discovery on found hosts (only scan devices with permission!).\n- **Daemon Mode with HTTP API:** Run in the background and integrate with other tools.\n- **Theming & Configuration:** Personalize the look and behavior via YAML configuration.",
+        "plainText": "- **Interactive TUI:** Navigate and explore discovered devices intuitively. - **Fast & Concurrent:** Leverages multiple discovery methods simultaneously. - **No Elevated Privileges Required:** Runs entirely in user-space. - **Device Enrichment:** Uses **OUI** lookup to show device manufacturers. - **Integrated Port Scanner:** Optional service discovery on found hosts (only scan devices with permission!). - **Daemon Mode with HTTP API:** Run in the background and integrate with other tools. - **Theming & Configuration:** Personalize the look and behavior via YAML configuration."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "Via [**Homebrew**](https://brew.sh/) with `brew`:\n\n```bash\nbrew install whosthere\n```\n\nOn [**NixOS**](https://nixos.org/) with `nix`:\n\n```bash\nnix profile install nixpkgs#whosthere\n```\n\nOn [**Arch Linux**](https://archlinux.org/) with `yay`:\n\n```bash\nyay -S whosthere-bin\n```\n\nIf your package manager is not listed you can always install with [**Go**](https://go.dev/):\n\n```bash\ngo install github.com/ramonvermeulen/whosthere@latest\n```\n\nOr **build from source**:\n\n```bash\ngit clone https://github.com/ramonvermeulen/whosthere.git\ncd whosthere\nmake build\n```\n\nAdditionally, you can download pre-built binaries from the\n[**releases page**](https://github.com/ramonvermeulen/whosthere/releases).",
+        "plainText": "Via **Homebrew** with brew: bash brew install whosthere On **NixOS** with nix: bash nix profile install nixpkgs#whosthere On **Arch Linux** with yay: bash yay -S whosthere-bin If your package manager is not listed you can always install with **Go**: bash go install github.com/ramonvermeulen/whosthere@latest Or **build from source**: bash git clone https://github.com/ramonvermeulen/whosthere.git cd whosthere make build Additionally, you can download pre-built binaries from the **releases page**."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Run the TUI for interactive discovery:\n\n```bash\nwhosthere\n```\n\nRun as cli to do a single scan and output results:\n\n```bash\nwhosthere scan -t 5\n```\n\nOutput results to a JSON file:\n\n```bash\nwhosthere scan -t 5 --json --pretty > devices.json\n```\n\nRun as a daemon with HTTP API:\n\n```bash\nwhosthere daemon --port=8080\n```\n\nImport aliases in bulk from a file, or export the current ones:\n\n```text\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export --stdout\n```\n\nAdditional command line options can be found by running:\n\n```bash\nwhosthere --help\n```",
+        "plainText": "Run the TUI for interactive discovery: bash whosthere Run as cli to do a single scan and output results: bash whosthere scan -t 5 Output results to a JSON file: bash whosthere scan -t 5 --json --pretty > devices.json Run as a daemon with HTTP API: bash whosthere daemon --port=8080 Import aliases in bulk from a file, or export the current ones: text whosthere aliases import ./aliases.yaml whosthere aliases export --stdout Additional command line options can be found by running: bash whosthere --help"
+      },
+      {
+        "title": "Key bindings (TUI)",
+        "level": 2,
+        "markdown": "| Key                | Action                      |\n| ------------------ | --------------------------- |\n| `/`                | Start regex search          |\n| `k`                | Up                          |\n| `j`                | Down                        |\n| `g`                | Go to top                   |\n| `G`                | Go to bottom                |\n| `y`                | Copy IP of selected device  |\n| `Y`                | Copy MAC of selected device |\n| `enter`            | Show device details         |\n| `CTRL+t`           | Toggle theme selector       |\n| `CTRL+i`           | Toggle interface selector   |\n| `CTRL+c`/`q`       | Stop application            |\n| `ESC`              | Clear search / Go back      |\n| `p` (details view) | Start port scan on device   |\n| `tab` (modal view) | Switch button selection     |",
+        "plainText": "| Key | Action | | ------------------ | --------------------------- | | / | Start regex search | | k | Up | | j | Down | | g | Go to top | | G | Go to bottom | | y | Copy IP of selected device | | Y | Copy MAC of selected device | | enter | Show device details | | CTRL+t | Toggle theme selector | | CTRL+i | Toggle interface selector | | CTRL+c/q | Stop application | | ESC | Clear search / Go back | | p (details view) | Start port scan on device | | tab (modal view) | Switch button selection |"
+      },
+      {
+        "title": "Configuration",
+        "level": 2,
+        "markdown": "Whosthere supports multiple configuration methods with the following precedence (highest to lowest):\n\n1. **Command line flags** - Highest priority. See `whosthere --help` for available flags.\n1. **Environment variables** - Prefix with `WHOSTHERE__`. See [**Configuration via Environment Variables**](#configuration-via-environment-variables).\n1. **Configuration file** - YAML config file. See [**Configuration File**](#configuration-file).\n1. **Default values** - Fallback defaults. See `DefaultConfig()` in [**config.go**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/core/config/config.go).\n\n### Configuration File\n\nWhosthere looks for the configuration file in the following order, using the first one found:\n\n1. Path specified via `--config` flag or `WHOSTHERE_CONFIG` environment variable\n1. `$XDG_CONFIG_HOME/whosthere/config.yaml` (if `XDG_CONFIG_HOME` is set)\n1. `~/.config/whosthere/config.yaml` (default location)\n\n**Example configuration:**\n\n```yaml",
+        "plainText": "Whosthere supports multiple configuration methods with the following precedence (highest to lowest): 1. **Command line flags** - Highest priority. See whosthere --help for available flags. 1. **Environment variables** - Prefix with WHOSTHERE__. See **Configuration via Environment Variables**. 1. **Configuration file** - YAML config file. See **Configuration File**. 1. **Default values** - Fallback defaults. See DefaultConfig() in **config.go**. ### Configuration File Whosthere looks for the configuration file in the following order, using the first one found: 1. Path specified via --config flag or WHOSTHERE_CONFIG environment variable 1. $XDG_CONFIG_HOME/whosthere/config.yaml (if XDG_CONFIG_HOME is set) 1. ~/.config/whosthere/config.yaml (default location) **Example configuration:** yaml"
+      },
+      {
+        "title": "Configuration File",
+        "level": 3,
+        "markdown": "Whosthere looks for the configuration file in the following order, using the first one found:\n\n1. Path specified via `--config` flag or `WHOSTHERE_CONFIG` environment variable\n1. `$XDG_CONFIG_HOME/whosthere/config.yaml` (if `XDG_CONFIG_HOME` is set)\n1. `~/.config/whosthere/config.yaml` (default location)\n\n**Example configuration:**\n\n```yaml",
+        "plainText": "Whosthere looks for the configuration file in the following order, using the first one found: 1. Path specified via --config flag or WHOSTHERE_CONFIG environment variable 1. $XDG_CONFIG_HOME/whosthere/config.yaml (if XDG_CONFIG_HOME is set) 1. ~/.config/whosthere/config.yaml (default location) **Example configuration:** yaml"
+      },
+      {
+        "title": "Uncomment the next line to configure a specific network interface - uses OS default if not set",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "network_interface: eth0",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "When enabled, devices from all network interfaces are shown and persist when switching interfaces",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Note: if two interfaces share the same subnet (e.g. both use 192.168.1.x), devices may get merged",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "since they are identified by IP address. Use with caution on overlapping subnets.",
+        "level": 1,
+        "markdown": "all_interfaces: false",
+        "plainText": "all_interfaces: false"
+      },
+      {
+        "title": "Optional IPv4 CIDR subnets to sweep. When set, the sweeper skips the auto-detected interface subnet unless it is listed here.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "WARNING: scanning subnets larger than /16 sends packets to 65535+ IPs per subnet. Enable only if you understand the traffic implications. Consider using smaller /24 subnets for targeted scanning.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "scan_large_subnets: false",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "How often to run discovery scans",
+        "level": 1,
+        "markdown": "scan_interval: 20s",
+        "plainText": "scan_interval: 20s"
+      },
+      {
+        "title": "Maximum timeout for each scan, recommended to be less than the scan interval",
+        "level": 1,
+        "markdown": "scan_timeout: 10s\n\nscanners:\n  mdns:\n    enabled: true\n  ssdp:\n    enabled: true\n  arp:\n    enabled: true\n\nsweeper:\n  enabled: true\n  interval: 5m\n  timeout: 20s\n\nport_scanner:\n  timeout: 5s",
+        "plainText": "scan_timeout: 10s scanners: mdns: enabled: true ssdp: enabled: true arp: enabled: true sweeper: enabled: true interval: 5m timeout: 20s port_scanner: timeout: 5s"
+      },
+      {
+        "title": "List of TCP ports to scan on discovered devices",
+        "level": 1,
+        "markdown": "tcp: [21, 22, 23, 25, 80, 110, 135, 139, 143, 389, 443, 445, 993, 995, 1433, 1521, 3306, 3389, 5432, 5900, 8080, 8443, 9000, 9090, 9200, 9300, 10000, 27017]\n\nsplash:\n  enabled: true\n  delay: 1s\n\ntheme:",
+        "plainText": "tcp: [21, 22, 23, 25, 80, 110, 135, 139, 143, 389, 443, 445, 993, 995, 1433, 1521, 3306, 3389, 5432, 5900, 8080, 8443, 9000, 9090, 9200, 9300, 10000, 27017] splash: enabled: true delay: 1s theme:"
+      },
+      {
+        "title": "When disabled, the TUI will use the terminal it's default ANSI colors",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Also see the NO_COLOR environment variable to completely disable ANSI colors",
+        "level": 1,
+        "markdown": "enabled: true",
+        "plainText": "enabled: true"
+      },
+      {
+        "title": "See the complete list of available themes at https://github.com/ramonvermeulen/whosthere/tree/main/internal/ui/theme/theme.go",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Set name to \"custom\" to use the custom colors below",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "For any color that is not configured it will take the default theme value as fallback",
+        "level": 1,
+        "markdown": "name: default",
+        "plainText": "name: default"
+      },
+      {
+        "title": "Disable ANSI colors completely, overrides theme.enabled",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Can also be set via NO_COLOR or WHOSTHERE__THEME__NO_COLOR environment variables",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "no_color: false",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Custom theme colors (uncomment and set name: custom to use)",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "primitive_background_color: \"#000a1a\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "contrast_background_color: \"#001a33\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "more_contrast_background_color: \"#003366\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "border_color: \"#0088ff\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "title_color: \"#00ffff\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "graphics_color: \"#00ffaa\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "primary_text_color: \"#cceeff\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "secondary_text_color: \"#6699ff\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "tertiary_text_color: \"#ffaa00\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "inverse_text_color: \"#000a1a\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "contrast_secondary_text_color: \"#88ddff\"",
+        "level": 1,
+        "markdown": "aliases:",
+        "plainText": "aliases:"
+      },
+      {
+        "title": "Uncomment to import aliases.yaml into the local database on startup (only when it changed)",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "auto_import: false",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Override the aliases file path - defaults to the app config directory",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "file: \"/path/to/aliases.yaml\"",
+        "level": 1,
+        "markdown": "```\n\n## Environment Variables\n\n### General Environment Variables\n\n| Variable           | Description                                                                     |\n| ------------------ | ------------------------------------------------------------------------------- |\n| `WHOSTHERE_CONFIG` | Path to the configuration file, to be able to overwrite the default location.   |\n| `WHOSTHERE_LOG`    | Set the log level (e.g., `debug`, `info`, `warn`, `error`). Defaults to `info`. |\n| `NO_COLOR`         | Disable ANSI colors in the TUI.                                                 |\n\n### Configuration via Environment Variables\n\nAny configuration option that is available in the YAML configuration, can be set via environment variables using the\n`WHOSTHERE__` prefix (note the double underscore). Nested configuration keys are separated by double underscores, and\nkeys are case-insensitive.\n\nExamples:\n\n- `WHOSTHERE__SPLASH__ENABLED=false` - Disable the splash screen, equivalent to `splash.enabled: false` in the YAML config\n- `WHOSTHERE__SPLASH__DELAY=2s` - Set splash screen delay to 2 seconds, equivalent to `splash.delay: 2s` in the YAML config\n- `WHOSTHERE__SCAN_INTERVAL=30s` - Set scan interval to 30 seconds, equivalent to `scan_interval: 30s` in the YAML config\n- `WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24` - Set target subnets, equivalent to `target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]` in the YAML config\n- `WHOSTHERE__SCANNERS__MDNS__ENABLED=false` - Disable mDNS scanner, equivalent to `scanners.mdns.enabled: false` in the YAML config\n- `WHOSTHERE__PORT_SCANNER__TCP=80,443,8080` - Set custom TCP ports to scan, equivalent to `port_scanner.tcp: [80, 443, 8080]` in the YAML config\n- `WHOSTHERE__THEME__NAME=cyberpunk` - Set theme to cyberpunk, equivalent to `theme.name: cyberpunk` in the YAML config\n\n## Device aliases\n\nAliases live in a local [bbolt](https://github.com/etcd-io/bbolt) database in the state directory. To\nset many at once, import them from a YAML file (`aliases.yaml` in the config directory; override with\nthe `aliases.file` config key or a path argument).\n\nThe file is a **patch, not a mirror**, and is only ever read: importing upserts the MACs it contains\nand leaves others untouched, and TUI edits are **never written back to the file**. Use `export` to\nregenerate it.\n\n```yaml\nversion: 1\naliases:\n  aa:bb:cc:dd:ee:ff: \"Living Room TV\"\n  de:ad:be:ef:00:01: \"Office Printer\"\n```\n\n- `version` is the file format version; use `1` (files without it default to 1).\n- MACs are accepted in any common format and normalized, so `AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`\n  and `aabbccddeeff` are equivalent. An empty alias (`\"\"`) clears one.\n- Invalid MACs are skipped and reported; the rest of the import still goes through.\n\n```bash\nwhosthere aliases import            # from the default location\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export            # to the default location\nwhosthere aliases export --stdout   # to stdout\n```\n\nOpt in to importing on startup with `aliases.auto_import: true`. The file is hash-checked and only\nre-imported when it changed, so an untouched file never clobbers your TUI edits — but a **changed\nfile does overwrite** the aliases for every MAC it contains. Keep TUI-only aliases out of the file,\nor `export` after editing to keep it in sync.\n\n## Daemon mode HTTP API\n\nWhen running Whosthere in daemon mode, it exposes an very simplistic HTTP API with the following endpoints:\n\n| Method | Endpoint       | Description                        |\n| ------ | -------------- | ---------------------------------- |\n| GET    | `/devices`     | Get list of all discovered devices |\n| GET    | `/device/{ip}` | Get details of a specific device   |\n| GET    | `/health`      | Health check                       |\n\n## Themes\n\nTheme can be configured via the configuration file, or at runtime via the `CTRL+t` key binding.\nA complete list of available themes can be found [**here**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/ui/theme/theme.go), feel free to open a PR to add your own theme!\n\nExample of theme configuration:\n\n```yaml\ntheme:\n  enabled: true\n  name: cyberpunk\n```\n\nWhen the `name` is set to `custom`, the other color options can be used to create your own custom theme.\nWhen the `enabled` option is set to `false`, the TUI will use the terminal's default ANSI colors.\nWhen `NO_COLOR` environment variable is set, all ANSI colors will be disabled.\n\n## Logging\n\nLogs are written to the application's state directory:\n\n- `$XDG_STATE_HOME/whosthere/app.log` (if `XDG_STATE_HOME` is set)\n- `~/.local/state/whosthere/app.log` (fallback Linux/MacOS)\n- `%LOCALAPPDATA%/whosthere/app.log` (fallback Windows)\n\nWhen not running in TUI mode, logs are also written to the console.\n\n## Platforms\n\nWhosthere is supported on the following platforms:\n\n- [x] Linux\n- [x] macOS\n- [x] Windows\n\n## Known Issues\n\nFor clipboard functionality to work, a [**fork of go-clipboard**](https://github.com/dece2183/go-clipboard) is used.\nEnsure you have the appropriate copy tool installed for your OS:\n\n| OS                                     | Supported copy tools                         |\n| -------------------------------------- | -------------------------------------------- |\n| Darwin                                 | `pbcopy`                                     |\n| Windows                                | `clip.exe`                                   |\n| Linux/FreeBSD/NetBSD/OpenBSD/Dragonfly | X11: `xsel`, `xclip` <br> Wayland: `wl-copy` |\n\n## Disclaimer\n\nWhosthere is intended for use on networks where you have permission to perform network discovery and scanning,\nsuch as your own home network. Unauthorized scanning of networks may be illegal and unethical.\nAlways obtain proper authorization before using this tool on any network.\n\nThis tool was created primarily for educational purposes and home network exploration. While functional\nand useful, it should not be considered a professional-grade network monitoring solution. Results are\nbased on unprivileged scanning techniques and may not be comprehensive. For critical network analysis\nor security assessments, consider using established professional tools with formal support.\n\n## Contributing\n\nContributions and suggestions such as feature requests, bug reports, or improvements are welcome!\nFeel free to open issues or submit pull requests on the GitHub repository.\nPlease make sure to discuss any major changes on a Github issue before implementing them.",
+        "plainText": "## Environment Variables ### General Environment Variables | Variable | Description | | ------------------ | ------------------------------------------------------------------------------- | | WHOSTHERE_CONFIG | Path to the configuration file, to be able to overwrite the default location. | | WHOSTHERE_LOG | Set the log level (e.g., debug, info, warn, error). Defaults to info. | | NO_COLOR | Disable ANSI colors in the TUI. | ### Configuration via Environment Variables Any configuration option that is available in the YAML configuration, can be set via environment variables using the WHOSTHERE__ prefix (note the double underscore). Nested configuration keys are separated by double underscores, and keys are case-insensitive. Examples: - WHOSTHERE__SPLASH__ENABLED=false - Disable the splash screen, equivalent to splash.enabled: false in the YAML config - WHOSTHERE__SPLASH__DELAY=2s - Set splash screen delay to 2 seconds, equivalent to splash.delay: 2s in the YAML config - WHOSTHERE__SCAN_INTERVAL=30s - Set scan interval to 30 seconds, equivalent to scan_interval: 30s in the YAML config - WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24 - Set target subnets, equivalent to target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"] in the YAML config - WHOSTHERE__SCANNERS__MDNS__ENABLED=false - Disable mDNS scanner, equivalent to scanners.mdns.enabled: false in the YAML config - WHOSTHERE__PORT_SCANNER__TCP=80,443,8080 - Set custom TCP ports to scan, equivalent to port_scanner.tcp: [80, 443, 8080] in the YAML config - WHOSTHERE__THEME__NAME=cyberpunk - Set theme to cyberpunk, equivalent to theme.name: cyberpunk in the YAML config ## Device aliases Aliases live in a local bbolt database in the state directory. To set many at once, import them from a YAML file (aliases.yaml in the config directory; override with the aliases.file config key or a path argument). The file is a **patch, not a mirror**, and is only ever read: importing upserts the MACs it contains and leaves others untouched, and TUI edits are **never written back to the file**. Use export to regenerate it. yaml version: 1 aliases: aa:bb:cc:dd:ee:ff: \"Living Room TV\" de:ad:be:ef:00:01: \"Office Printer\" - version is the file format version; use 1 (files without it default to 1). - MACs are accepted in any common format and normalized, so AA:BB:CC:DD:EE:FF, aa-bb-cc-dd-ee-ff and aabbccddeeff are equivalent. An empty alias (\"\") clears one. - Invalid MACs are skipped and reported; the rest of the import still goes through. bash whosthere aliases import # from the default location whosthere aliases import ./aliases.yaml whosthere aliases export # to the default location whosthere aliases export --stdout # to stdout Opt in to importing on startup with aliases.auto_import: true. The file is hash-checked and only re-imported when it changed, so an untouched file never clobbers your TUI edits — but a **changed file does overwrite** the aliases for every MAC it contains. Keep TUI-only aliases out of the file, or export after editing to keep it in sync. ## Daemon mode HTTP API When running Whosthere in daemon mode, it exposes an very simplistic HTTP API with the following endpoints: | Method | Endpoint | Description | | ------ | -------------- | ---------------------------------- | | GET | /devices | Get list of all discovered devices | | GET | /device/{ip} | Get details of a specific device | | GET | /health | Health check | ## Themes Theme can be configured via the configuration file, or at runtime via the CTRL+t key binding. A complete list of available themes can be found **here**, feel free to open a PR to add your own theme! Example of theme configuration: yaml theme: enabled: true name: cyberpunk When the name is set to custom, the other color options can be used to create your own custom theme. When the enabled option is set to false, the TUI will use the terminal's default ANSI colors. When NO_COLOR environment variable is set, all ANSI colors will be disabled. ## Logging Logs are written to the application's state directory: - $XDG_STATE_HOME/whosthere/app.log (if XDG_STATE_HOME is set) - ~/.local/state/whosthere/app.log (fallback Linux/MacOS) - %LOCALAPPDATA%/whosthere/app.log (fallback Windows) When not running in TUI mode, logs are also written to the console. ## Platforms Whosthere is supported on the following platforms: - [x] Linux - [x] macOS - [x] Windows ## Known Issues For clipboard functionality to work, a **fork of go-clipboard** is used. Ensure you have the appropriate copy tool installed for your OS: | OS | Supported copy tools | | -------------------------------------- | -------------------------------------------- | | Darwin | pbcopy | | Windows | clip.exe | | Linux/FreeBSD/NetBSD/OpenBSD/Dragonfly | X11: xsel, xclip Wayland: wl-copy | ## Disclaimer Whosthere is intended for use on networks where you have permission to perform network discovery and scanning, such as your own home network. Unauthorized scanning of networks may be illegal and unethical. Always obtain proper authorization before using this tool on any network. This tool was created primarily for educational purposes and home network exploration. While functional and useful, it should not be considered a professional-grade network monitoring solution. Results are based on unprivileged scanning techniques and may not be comprehensive. For critical network analysis or security assessments, consider using established professional tools with formal support. ## Contributing Contributions and suggestions such as feature requests, bug reports, or improvements are welcome! Feel free to open issues or submit pull requests on the GitHub repository. Please make sure to discuss any major changes on a Github issue before implementing them."
+      },
+      {
+        "title": "Environment Variables",
+        "level": 2,
+        "markdown": "### General Environment Variables\n\n| Variable           | Description                                                                     |\n| ------------------ | ------------------------------------------------------------------------------- |\n| `WHOSTHERE_CONFIG` | Path to the configuration file, to be able to overwrite the default location.   |\n| `WHOSTHERE_LOG`    | Set the log level (e.g., `debug`, `info`, `warn`, `error`). Defaults to `info`. |\n| `NO_COLOR`         | Disable ANSI colors in the TUI.                                                 |\n\n### Configuration via Environment Variables\n\nAny configuration option that is available in the YAML configuration, can be set via environment variables using the\n`WHOSTHERE__` prefix (note the double underscore). Nested configuration keys are separated by double underscores, and\nkeys are case-insensitive.\n\nExamples:\n\n- `WHOSTHERE__SPLASH__ENABLED=false` - Disable the splash screen, equivalent to `splash.enabled: false` in the YAML config\n- `WHOSTHERE__SPLASH__DELAY=2s` - Set splash screen delay to 2 seconds, equivalent to `splash.delay: 2s` in the YAML config\n- `WHOSTHERE__SCAN_INTERVAL=30s` - Set scan interval to 30 seconds, equivalent to `scan_interval: 30s` in the YAML config\n- `WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24` - Set target subnets, equivalent to `target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]` in the YAML config\n- `WHOSTHERE__SCANNERS__MDNS__ENABLED=false` - Disable mDNS scanner, equivalent to `scanners.mdns.enabled: false` in the YAML config\n- `WHOSTHERE__PORT_SCANNER__TCP=80,443,8080` - Set custom TCP ports to scan, equivalent to `port_scanner.tcp: [80, 443, 8080]` in the YAML config\n- `WHOSTHERE__THEME__NAME=cyberpunk` - Set theme to cyberpunk, equivalent to `theme.name: cyberpunk` in the YAML config",
+        "plainText": "### General Environment Variables | Variable | Description | | ------------------ | ------------------------------------------------------------------------------- | | WHOSTHERE_CONFIG | Path to the configuration file, to be able to overwrite the default location. | | WHOSTHERE_LOG | Set the log level (e.g., debug, info, warn, error). Defaults to info. | | NO_COLOR | Disable ANSI colors in the TUI. | ### Configuration via Environment Variables Any configuration option that is available in the YAML configuration, can be set via environment variables using the WHOSTHERE__ prefix (note the double underscore). Nested configuration keys are separated by double underscores, and keys are case-insensitive. Examples: - WHOSTHERE__SPLASH__ENABLED=false - Disable the splash screen, equivalent to splash.enabled: false in the YAML config - WHOSTHERE__SPLASH__DELAY=2s - Set splash screen delay to 2 seconds, equivalent to splash.delay: 2s in the YAML config - WHOSTHERE__SCAN_INTERVAL=30s - Set scan interval to 30 seconds, equivalent to scan_interval: 30s in the YAML config - WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24 - Set target subnets, equivalent to target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"] in the YAML config - WHOSTHERE__SCANNERS__MDNS__ENABLED=false - Disable mDNS scanner, equivalent to scanners.mdns.enabled: false in the YAML config - WHOSTHERE__PORT_SCANNER__TCP=80,443,8080 - Set custom TCP ports to scan, equivalent to port_scanner.tcp: [80, 443, 8080] in the YAML config - WHOSTHERE__THEME__NAME=cyberpunk - Set theme to cyberpunk, equivalent to theme.name: cyberpunk in the YAML config"
+      },
+      {
+        "title": "General Environment Variables",
+        "level": 3,
+        "markdown": "| Variable           | Description                                                                     |\n| ------------------ | ------------------------------------------------------------------------------- |\n| `WHOSTHERE_CONFIG` | Path to the configuration file, to be able to overwrite the default location.   |\n| `WHOSTHERE_LOG`    | Set the log level (e.g., `debug`, `info`, `warn`, `error`). Defaults to `info`. |\n| `NO_COLOR`         | Disable ANSI colors in the TUI.                                                 |",
+        "plainText": "| Variable | Description | | ------------------ | ------------------------------------------------------------------------------- | | WHOSTHERE_CONFIG | Path to the configuration file, to be able to overwrite the default location. | | WHOSTHERE_LOG | Set the log level (e.g., debug, info, warn, error). Defaults to info. | | NO_COLOR | Disable ANSI colors in the TUI. |"
+      },
+      {
+        "title": "Configuration via Environment Variables",
+        "level": 3,
+        "markdown": "Any configuration option that is available in the YAML configuration, can be set via environment variables using the\n`WHOSTHERE__` prefix (note the double underscore). Nested configuration keys are separated by double underscores, and\nkeys are case-insensitive.\n\nExamples:\n\n- `WHOSTHERE__SPLASH__ENABLED=false` - Disable the splash screen, equivalent to `splash.enabled: false` in the YAML config\n- `WHOSTHERE__SPLASH__DELAY=2s` - Set splash screen delay to 2 seconds, equivalent to `splash.delay: 2s` in the YAML config\n- `WHOSTHERE__SCAN_INTERVAL=30s` - Set scan interval to 30 seconds, equivalent to `scan_interval: 30s` in the YAML config\n- `WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24` - Set target subnets, equivalent to `target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]` in the YAML config\n- `WHOSTHERE__SCANNERS__MDNS__ENABLED=false` - Disable mDNS scanner, equivalent to `scanners.mdns.enabled: false` in the YAML config\n- `WHOSTHERE__PORT_SCANNER__TCP=80,443,8080` - Set custom TCP ports to scan, equivalent to `port_scanner.tcp: [80, 443, 8080]` in the YAML config\n- `WHOSTHERE__THEME__NAME=cyberpunk` - Set theme to cyberpunk, equivalent to `theme.name: cyberpunk` in the YAML config",
+        "plainText": "Any configuration option that is available in the YAML configuration, can be set via environment variables using the WHOSTHERE__ prefix (note the double underscore). Nested configuration keys are separated by double underscores, and keys are case-insensitive. Examples: - WHOSTHERE__SPLASH__ENABLED=false - Disable the splash screen, equivalent to splash.enabled: false in the YAML config - WHOSTHERE__SPLASH__DELAY=2s - Set splash screen delay to 2 seconds, equivalent to splash.delay: 2s in the YAML config - WHOSTHERE__SCAN_INTERVAL=30s - Set scan interval to 30 seconds, equivalent to scan_interval: 30s in the YAML config - WHOSTHERE__TARGET_SUBNETS=10.0.0.0/24,10.0.1.0/24 - Set target subnets, equivalent to target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"] in the YAML config - WHOSTHERE__SCANNERS__MDNS__ENABLED=false - Disable mDNS scanner, equivalent to scanners.mdns.enabled: false in the YAML config - WHOSTHERE__PORT_SCANNER__TCP=80,443,8080 - Set custom TCP ports to scan, equivalent to port_scanner.tcp: [80, 443, 8080] in the YAML config - WHOSTHERE__THEME__NAME=cyberpunk - Set theme to cyberpunk, equivalent to theme.name: cyberpunk in the YAML config"
+      },
+      {
+        "title": "Device aliases",
+        "level": 2,
+        "markdown": "Aliases live in a local [bbolt](https://github.com/etcd-io/bbolt) database in the state directory. To\nset many at once, import them from a YAML file (`aliases.yaml` in the config directory; override with\nthe `aliases.file` config key or a path argument).\n\nThe file is a **patch, not a mirror**, and is only ever read: importing upserts the MACs it contains\nand leaves others untouched, and TUI edits are **never written back to the file**. Use `export` to\nregenerate it.\n\n```yaml\nversion: 1\naliases:\n  aa:bb:cc:dd:ee:ff: \"Living Room TV\"\n  de:ad:be:ef:00:01: \"Office Printer\"\n```\n\n- `version` is the file format version; use `1` (files without it default to 1).\n- MACs are accepted in any common format and normalized, so `AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`\n  and `aabbccddeeff` are equivalent. An empty alias (`\"\"`) clears one.\n- Invalid MACs are skipped and reported; the rest of the import still goes through.\n\n```bash\nwhosthere aliases import            # from the default location\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export            # to the default location\nwhosthere aliases export --stdout   # to stdout\n```\n\nOpt in to importing on startup with `aliases.auto_import: true`. The file is hash-checked and only\nre-imported when it changed, so an untouched file never clobbers your TUI edits — but a **changed\nfile does overwrite** the aliases for every MAC it contains. Keep TUI-only aliases out of the file,\nor `export` after editing to keep it in sync.",
+        "plainText": "Aliases live in a local bbolt database in the state directory. To set many at once, import them from a YAML file (aliases.yaml in the config directory; override with the aliases.file config key or a path argument). The file is a **patch, not a mirror**, and is only ever read: importing upserts the MACs it contains and leaves others untouched, and TUI edits are **never written back to the file**. Use export to regenerate it. yaml version: 1 aliases: aa:bb:cc:dd:ee:ff: \"Living Room TV\" de:ad:be:ef:00:01: \"Office Printer\" - version is the file format version; use 1 (files without it default to 1). - MACs are accepted in any common format and normalized, so AA:BB:CC:DD:EE:FF, aa-bb-cc-dd-ee-ff and aabbccddeeff are equivalent. An empty alias (\"\") clears one. - Invalid MACs are skipped and reported; the rest of the import still goes through. bash whosthere aliases import # from the default location whosthere aliases import ./aliases.yaml whosthere aliases export # to the default location whosthere aliases export --stdout # to stdout Opt in to importing on startup with aliases.auto_import: true. The file is hash-checked and only re-imported when it changed, so an untouched file never clobbers your TUI edits — but a **changed file does overwrite** the aliases for every MAC it contains. Keep TUI-only aliases out of the file, or export after editing to keep it in sync."
+      },
+      {
+        "title": "Daemon mode HTTP API",
+        "level": 2,
+        "markdown": "When running Whosthere in daemon mode, it exposes an very simplistic HTTP API with the following endpoints:\n\n| Method | Endpoint       | Description                        |\n| ------ | -------------- | ---------------------------------- |\n| GET    | `/devices`     | Get list of all discovered devices |\n| GET    | `/device/{ip}` | Get details of a specific device   |\n| GET    | `/health`      | Health check                       |",
+        "plainText": "When running Whosthere in daemon mode, it exposes an very simplistic HTTP API with the following endpoints: | Method | Endpoint | Description | | ------ | -------------- | ---------------------------------- | | GET | /devices | Get list of all discovered devices | | GET | /device/{ip} | Get details of a specific device | | GET | /health | Health check |"
+      },
+      {
+        "title": "Themes",
+        "level": 2,
+        "markdown": "Theme can be configured via the configuration file, or at runtime via the `CTRL+t` key binding.\nA complete list of available themes can be found [**here**](https://github.com/ramonvermeulen/whosthere/blob/main/internal/ui/theme/theme.go), feel free to open a PR to add your own theme!\n\nExample of theme configuration:\n\n```yaml\ntheme:\n  enabled: true\n  name: cyberpunk\n```\n\nWhen the `name` is set to `custom`, the other color options can be used to create your own custom theme.\nWhen the `enabled` option is set to `false`, the TUI will use the terminal's default ANSI colors.\nWhen `NO_COLOR` environment variable is set, all ANSI colors will be disabled.",
+        "plainText": "Theme can be configured via the configuration file, or at runtime via the CTRL+t key binding. A complete list of available themes can be found **here**, feel free to open a PR to add your own theme! Example of theme configuration: yaml theme: enabled: true name: cyberpunk When the name is set to custom, the other color options can be used to create your own custom theme. When the enabled option is set to false, the TUI will use the terminal's default ANSI colors. When NO_COLOR environment variable is set, all ANSI colors will be disabled."
+      },
+      {
+        "title": "Logging",
+        "level": 2,
+        "markdown": "Logs are written to the application's state directory:\n\n- `$XDG_STATE_HOME/whosthere/app.log` (if `XDG_STATE_HOME` is set)\n- `~/.local/state/whosthere/app.log` (fallback Linux/MacOS)\n- `%LOCALAPPDATA%/whosthere/app.log` (fallback Windows)\n\nWhen not running in TUI mode, logs are also written to the console.",
+        "plainText": "Logs are written to the application's state directory: - $XDG_STATE_HOME/whosthere/app.log (if XDG_STATE_HOME is set) - ~/.local/state/whosthere/app.log (fallback Linux/MacOS) - %LOCALAPPDATA%/whosthere/app.log (fallback Windows) When not running in TUI mode, logs are also written to the console."
+      },
+      {
+        "title": "Platforms",
+        "level": 2,
+        "markdown": "Whosthere is supported on the following platforms:\n\n- [x] Linux\n- [x] macOS\n- [x] Windows",
+        "plainText": "Whosthere is supported on the following platforms: - [x] Linux - [x] macOS - [x] Windows"
+      },
+      {
+        "title": "Known Issues",
+        "level": 2,
+        "markdown": "For clipboard functionality to work, a [**fork of go-clipboard**](https://github.com/dece2183/go-clipboard) is used.\nEnsure you have the appropriate copy tool installed for your OS:\n\n| OS                                     | Supported copy tools                         |\n| -------------------------------------- | -------------------------------------------- |\n| Darwin                                 | `pbcopy`                                     |\n| Windows                                | `clip.exe`                                   |\n| Linux/FreeBSD/NetBSD/OpenBSD/Dragonfly | X11: `xsel`, `xclip` <br> Wayland: `wl-copy` |",
+        "plainText": "For clipboard functionality to work, a **fork of go-clipboard** is used. Ensure you have the appropriate copy tool installed for your OS: | OS | Supported copy tools | | -------------------------------------- | -------------------------------------------- | | Darwin | pbcopy | | Windows | clip.exe | | Linux/FreeBSD/NetBSD/OpenBSD/Dragonfly | X11: xsel, xclip Wayland: wl-copy |"
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "Whosthere is intended for use on networks where you have permission to perform network discovery and scanning,\nsuch as your own home network. Unauthorized scanning of networks may be illegal and unethical.\nAlways obtain proper authorization before using this tool on any network.\n\nThis tool was created primarily for educational purposes and home network exploration. While functional\nand useful, it should not be considered a professional-grade network monitoring solution. Results are\nbased on unprivileged scanning techniques and may not be comprehensive. For critical network analysis\nor security assessments, consider using established professional tools with formal support.",
+        "plainText": "Whosthere is intended for use on networks where you have permission to perform network discovery and scanning, such as your own home network. Unauthorized scanning of networks may be illegal and unethical. Always obtain proper authorization before using this tool on any network. This tool was created primarily for educational purposes and home network exploration. While functional and useful, it should not be considered a professional-grade network monitoring solution. Results are based on unprivileged scanning techniques and may not be comprehensive. For critical network analysis or security assessments, consider using established professional tools with formal support."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Contributions and suggestions such as feature requests, bug reports, or improvements are welcome!\nFeel free to open issues or submit pull requests on the GitHub repository.\nPlease make sure to discuss any major changes on a Github issue before implementing them.",
+        "plainText": "Contributions and suggestions such as feature requests, bug reports, or improvements are welcome! Feel free to open issues or submit pull requests on the GitHub repository. Please make sure to discuss any major changes on a Github issue before implementing them."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "brew install whosthere",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "nix profile install nixpkgs#whosthere",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "yay -S whosthere-bin",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "go install github.com/ramonvermeulen/whosthere@latest",
+        "lineStart": 58,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "git clone https://github.com/ramonvermeulen/whosthere.git\ncd whosthere\nmake build",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "whosthere",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "whosthere scan -t 5",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "whosthere scan -t 5 --json --pretty > devices.json",
+        "lineStart": 89,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "whosthere daemon --port=8080",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "whosthere aliases import ./aliases.yaml\nwhosthere aliases export --stdout",
+        "lineStart": 101,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "whosthere --help",
+        "lineStart": 108,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "yaml",
+        "code": "# Uncomment the next line to configure a specific network interface - uses OS default if not set\n# network_interface: eth0\n\n# When enabled, devices from all network interfaces are shown and persist when switching interfaces\n# Note: if two interfaces share the same subnet (e.g. both use 192.168.1.x), devices may get merged\n# since they are identified by IP address. Use with caution on overlapping subnets.\nall_interfaces: false\n\n# Optional IPv4 CIDR subnets to sweep. When set, the sweeper skips the auto-detected interface subnet unless it is listed here.\n# target_subnets: [\"10.0.0.0/24\", \"10.0.1.0/24\"]\n\n# WARNING: scanning subnets larger than /16 sends packets to 65535+ IPs per subnet. Enable only if you understand the traffic implications. Consider using smaller /24 subnets for targeted scanning.\n# scan_large_subnets: false\n\n# How often to run discovery scans\nscan_interval: 20s\n\n# Maximum timeout for each scan, recommended to be less than the scan interval\nscan_timeout: 10s\n\nscanners:\n  mdns:\n    enabled: true\n  ssdp:\n    enabled: true\n  arp:\n    enabled: true\n\nsweeper:\n  enabled: true\n  interval: 5m\n  timeout: 20s\n\nport_scanner:\n  timeout: 5s\n  # List of TCP ports to scan on discovered devices\n  tcp: [21, 22, 23, 25, 80, 110, 135, 139, 143, 389, 443, 445, 993, 995, 1433, 1521, 3306, 3389, 5432, 5900, 8080, 8443, 9000, 9090, 9200, 9300, 10000, 27017]\n\nsplash:\n  enabled: true\n  delay: 1s\n\ntheme:\n  # When disabled, the TUI will use the terminal it's default ANSI colors\n  # Also see the NO_COLOR environment variable to completely disable ANSI colors\n  enabled: true\n\n  # See the complete list of available themes at https://github.com/ramonvermeulen/whosthere/tree/main/internal/ui/theme/theme.go\n  # Set name to \"custom\" to use the custom colors below\n  # For any color that is not configured it will take the default theme value as fallback\n  name: default\n\n  # Disable ANSI colors completely, overrides theme.enabled\n  # Can also be set via NO_COLOR or WHOSTHERE__THEME__NO_COLOR environment variables\n  # no_color: false\n\n  # Custom theme colors (uncomment and set name: custom to use)\n  # primitive_background_color: \"#000a1a\"\n  # contrast_background_color: \"#001a33\"\n  # more_contrast_background_color: \"#003366\"\n  # border_color: \"#0088ff\"\n  # title_color: \"#00ffff\"\n  # graphics_color: \"#00ffaa\"\n  # primary_text_color: \"#cceeff\"\n  # secondary_text_color: \"#6699ff\"\n  # tertiary_text_color: \"#ffaa00\"\n  # inverse_text_color: \"#000a1a\"\n  # contrast_secondary_text_color: \"#88ddff\"\n\naliases:\n  # Uncomment to import aliases.yaml into the local database on startup (only when it changed)\n  # auto_import: false\n  # Override the aliases file path - defaults to the app config directory\n  # file: \"/path/to/aliases.yaml\"",
+        "lineStart": 150,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "yaml",
+        "code": "version: 1\naliases:\n  aa:bb:cc:dd:ee:ff: \"Living Room TV\"\n  de:ad:be:ef:00:01: \"Office Printer\"",
+        "lineStart": 263,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "whosthere aliases import            # from the default location\nwhosthere aliases import ./aliases.yaml\nwhosthere aliases export            # to the default location\nwhosthere aliases export --stdout   # to stdout",
+        "lineStart": 275,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "yaml",
+        "code": "theme:\n  enabled: true\n  name: cyberpunk",
+        "lineStart": 304,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

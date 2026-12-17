@@ -1,0 +1,94 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-liamg-traitor",
+    "slug": "liamg-traitor",
+    "fullName": "liamg/traitor",
+    "repositoryUrl": "https://github.com/liamg/traitor",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/liamg/traitor/main/README.md",
+      "bytes": 2468,
+      "truncated": false,
+      "content": "# Traitor\n\nAutomatically exploit low-hanging fruit to pop a root shell. Linux privilege escalation made easy!\n\nTraitor packages up a bunch of methods to exploit local misconfigurations and vulnerabilities in order to pop a root shell:\n\n- Nearly all of [GTFOBins](https://gtfobins.github.io/)\n- Writeable docker.sock\n- CVE-2022-0847 (Dirty pipe)\n- CVE-2021-4034 (pwnkit)\n- CVE-2021-3560\n\n![Demo](demo.gif)\n\nIt'll exploit most sudo privileges listed in GTFOBins to pop a root shell, as well as exploiting issues like a writable `docker.sock`, or the recent dirty pipe (CVE-2022-0847). More routes to root will be added over time too.\n\n## Usage\n\nRun with no arguments to find potential vulnerabilities/misconfigurations which could allow privilege escalation. Add the `-p` flag if the current user password is known. The password will be requested if it's needed to analyse sudo permissions etc.\n\n```bash\ntraitor -p\n```\n\nRun with the `-a`/`--any` flag to find potential vulnerabilities, attempting to exploit each, stopping if a root shell is gained. Again, add the `-p` flag if the current user password is known.\n\n```bash\ntraitor -a -p\n```\n\nRun with the `-e`/`--exploit` flag to attempt to exploit a specific vulnerability and gain a root shell.\n\n```bash\ntraitor -p -e docker:writable-socket\n```\n\n## Supported Platforms\n\nTraitor will run on all Unix-like systems, though certain exploits will only function on certain systems.\n\n## Getting Traitor\n\nGrab a binary from the [releases page](https://github.com/liamg/traitor/releases), or use go:\n\n```\nCGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor\n```\n\nFor go1.18:\n\n```\nCGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest\n```\n\nIf the machine you're attempting privesc on cannot reach GitHub to download the binary, and you have no way to upload the binary to the machine over SCP/FTP etc., then you can try base64 encoding the binary on your machine, and echoing the base64 encoded string to `| base64 -d > /tmp/traitor` on the target machine, remembering to `chmod +x` it once it arrives.\n\n## In The News\n- 20/06/21: [Console 58](https://console.substack.com/p/console-58) - Awesome newsletter featuring tools and beta releases for developers.\n- 28/04/21: [Intigriti Bug Bytes #120](https://blog.intigriti.com/2021/04/28/bug-bytes-120-macos-pwned-homebrew-rce-the-worlds-shortest-backdoor/) - Recommended tools\n- 09/03/21: [Hacker News thread](https://news.ycombinator.com/item?id=26224719)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Traitor",
+        "level": 1,
+        "markdown": "Automatically exploit low-hanging fruit to pop a root shell. Linux privilege escalation made easy!\n\nTraitor packages up a bunch of methods to exploit local misconfigurations and vulnerabilities in order to pop a root shell:\n\n- Nearly all of [GTFOBins](https://gtfobins.github.io/)\n- Writeable docker.sock\n- CVE-2022-0847 (Dirty pipe)\n- CVE-2021-4034 (pwnkit)\n- CVE-2021-3560\n\n![Demo](demo.gif)\n\nIt'll exploit most sudo privileges listed in GTFOBins to pop a root shell, as well as exploiting issues like a writable `docker.sock`, or the recent dirty pipe (CVE-2022-0847). More routes to root will be added over time too.\n\n## Usage\n\nRun with no arguments to find potential vulnerabilities/misconfigurations which could allow privilege escalation. Add the `-p` flag if the current user password is known. The password will be requested if it's needed to analyse sudo permissions etc.\n\n```bash\ntraitor -p\n```\n\nRun with the `-a`/`--any` flag to find potential vulnerabilities, attempting to exploit each, stopping if a root shell is gained. Again, add the `-p` flag if the current user password is known.\n\n```bash\ntraitor -a -p\n```\n\nRun with the `-e`/`--exploit` flag to attempt to exploit a specific vulnerability and gain a root shell.\n\n```bash\ntraitor -p -e docker:writable-socket\n```\n\n## Supported Platforms\n\nTraitor will run on all Unix-like systems, though certain exploits will only function on certain systems.\n\n## Getting Traitor\n\nGrab a binary from the [releases page](https://github.com/liamg/traitor/releases), or use go:\n\n```\nCGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor\n```\n\nFor go1.18:\n\n```\nCGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest\n```\n\nIf the machine you're attempting privesc on cannot reach GitHub to download the binary, and you have no way to upload the binary to the machine over SCP/FTP etc., then you can try base64 encoding the binary on your machine, and echoing the base64 encoded string to `| base64 -d > /tmp/traitor` on the target machine, remembering to `chmod +x` it once it arrives.\n\n## In The News\n- 20/06/21: [Console 58](https://console.substack.com/p/console-58) - Awesome newsletter featuring tools and beta releases for developers.\n- 28/04/21: [Intigriti Bug Bytes #120](https://blog.intigriti.com/2021/04/28/bug-bytes-120-macos-pwned-homebrew-rce-the-worlds-shortest-backdoor/) - Recommended tools\n- 09/03/21: [Hacker News thread](https://news.ycombinator.com/item?id=26224719)",
+        "plainText": "Automatically exploit low-hanging fruit to pop a root shell. Linux privilege escalation made easy! Traitor packages up a bunch of methods to exploit local misconfigurations and vulnerabilities in order to pop a root shell: - Nearly all of GTFOBins - Writeable docker.sock - CVE-2022-0847 (Dirty pipe) - CVE-2021-4034 (pwnkit) - CVE-2021-3560 It'll exploit most sudo privileges listed in GTFOBins to pop a root shell, as well as exploiting issues like a writable docker.sock, or the recent dirty pipe (CVE-2022-0847). More routes to root will be added over time too. ## Usage Run with no arguments to find potential vulnerabilities/misconfigurations which could allow privilege escalation. Add the -p flag if the current user password is known. The password will be requested if it's needed to analyse sudo permissions etc. bash traitor -p Run with the -a/--any flag to find potential vulnerabilities, attempting to exploit each, stopping if a root shell is gained. Again, add the -p flag if the current user password is known. bash traitor -a -p Run with the -e/--exploit flag to attempt to exploit a specific vulnerability and gain a root shell. bash traitor -p -e docker:writable-socket ## Supported Platforms Traitor will run on all Unix-like systems, though certain exploits will only function on certain systems. ## Getting Traitor Grab a binary from the releases page, or use go: CGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor For go1.18: CGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest If the machine you're attempting privesc on cannot reach GitHub to download the binary, and you have no way to upload the binary to the machine over SCP/FTP etc., then you can try base64 encoding the binary on your machine, and echoing the base64 encoded string to | base64 -d > /tmp/traitor on the target machine, remembering to chmod +x it once it arrives. ## In The News - 20/06/21: Console 58 - Awesome newsletter featuring tools and beta releases for developers. - 28/04/21: Intigriti Bug Bytes #120 - Recommended tools - 09/03/21: Hacker News thread"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Run with no arguments to find potential vulnerabilities/misconfigurations which could allow privilege escalation. Add the `-p` flag if the current user password is known. The password will be requested if it's needed to analyse sudo permissions etc.\n\n```bash\ntraitor -p\n```\n\nRun with the `-a`/`--any` flag to find potential vulnerabilities, attempting to exploit each, stopping if a root shell is gained. Again, add the `-p` flag if the current user password is known.\n\n```bash\ntraitor -a -p\n```\n\nRun with the `-e`/`--exploit` flag to attempt to exploit a specific vulnerability and gain a root shell.\n\n```bash\ntraitor -p -e docker:writable-socket\n```",
+        "plainText": "Run with no arguments to find potential vulnerabilities/misconfigurations which could allow privilege escalation. Add the -p flag if the current user password is known. The password will be requested if it's needed to analyse sudo permissions etc. bash traitor -p Run with the -a/--any flag to find potential vulnerabilities, attempting to exploit each, stopping if a root shell is gained. Again, add the -p flag if the current user password is known. bash traitor -a -p Run with the -e/--exploit flag to attempt to exploit a specific vulnerability and gain a root shell. bash traitor -p -e docker:writable-socket"
+      },
+      {
+        "title": "Supported Platforms",
+        "level": 2,
+        "markdown": "Traitor will run on all Unix-like systems, though certain exploits will only function on certain systems.",
+        "plainText": "Traitor will run on all Unix-like systems, though certain exploits will only function on certain systems."
+      },
+      {
+        "title": "Getting Traitor",
+        "level": 2,
+        "markdown": "Grab a binary from the [releases page](https://github.com/liamg/traitor/releases), or use go:\n\n```\nCGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor\n```\n\nFor go1.18:\n\n```\nCGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest\n```\n\nIf the machine you're attempting privesc on cannot reach GitHub to download the binary, and you have no way to upload the binary to the machine over SCP/FTP etc., then you can try base64 encoding the binary on your machine, and echoing the base64 encoded string to `| base64 -d > /tmp/traitor` on the target machine, remembering to `chmod +x` it once it arrives.",
+        "plainText": "Grab a binary from the releases page, or use go: CGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor For go1.18: CGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest If the machine you're attempting privesc on cannot reach GitHub to download the binary, and you have no way to upload the binary to the machine over SCP/FTP etc., then you can try base64 encoding the binary on your machine, and echoing the base64 encoded string to | base64 -d > /tmp/traitor on the target machine, remembering to chmod +x it once it arrives."
+      },
+      {
+        "title": "In The News",
+        "level": 2,
+        "markdown": "- 20/06/21: [Console 58](https://console.substack.com/p/console-58) - Awesome newsletter featuring tools and beta releases for developers.\n- 28/04/21: [Intigriti Bug Bytes #120](https://blog.intigriti.com/2021/04/28/bug-bytes-120-macos-pwned-homebrew-rce-the-worlds-shortest-backdoor/) - Recommended tools\n- 09/03/21: [Hacker News thread](https://news.ycombinator.com/item?id=26224719)",
+        "plainText": "- 20/06/21: Console 58 - Awesome newsletter featuring tools and beta releases for developers. - 28/04/21: Intigriti Bug Bytes #120 - Recommended tools - 09/03/21: Hacker News thread"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "traitor -p",
+        "lineStart": 22,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "traitor -a -p",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "traitor -p -e docker:writable-socket",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "CGO_ENABLED=0 go get -u github.com/liamg/traitor/cmd/traitor",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "CGO_ENABLED=0 go install github.com/liamg/traitor/cmd/traitor@latest",
+        "lineStart": 52,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

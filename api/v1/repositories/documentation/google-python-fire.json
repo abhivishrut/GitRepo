@@ -1,0 +1,113 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-google-python-fire",
+    "slug": "google-python-fire",
+    "fullName": "google/python-fire",
+    "repositoryUrl": "https://github.com/google/python-fire",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/google/python-fire/master/README.md",
+      "bytes": 4049,
+      "truncated": false,
+      "content": "# Python Fire [![PyPI](https://img.shields.io/pypi/pyversions/fire.svg?style=plastic)](https://github.com/google/python-fire)\n\n_Python Fire is a library for automatically generating command line interfaces\n(CLIs) from absolutely any Python object._\n\n-   Python Fire is a simple way to create a CLI in Python.\n    [[1]](docs/benefits.md#simple-cli)\n-   Python Fire is a helpful tool for developing and debugging Python code.\n    [[2]](docs/benefits.md#debugging)\n-   Python Fire helps with exploring existing code or turning other people's\n    code into a CLI. [[3]](docs/benefits.md#exploring)\n-   Python Fire makes transitioning between Bash and Python easier.\n    [[4]](docs/benefits.md#bash)\n-   Python Fire makes using a Python REPL easier by setting up the REPL with the\n    modules and variables you'll need already imported and created.\n    [[5]](docs/benefits.md#repl)\n\n## Installation\n\nTo install Python Fire with pip, run: `pip install fire`\n\nTo install Python Fire with conda, run: `conda install fire -c conda-forge`\n\nTo install Python Fire from source, first clone the repository and then run:\n`python setup.py install`\n\n## Basic Usage\n\nYou can call `Fire` on any Python object:<br>\nfunctions, classes, modules, objects, dictionaries, lists, tuples, etc.\nThey all work!\n\nHere's an example of calling Fire on a function.\n\n```python\nimport fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.\n```\n\nHere's an example of calling Fire on a class.\n\n```python\nimport fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython calculator.py double 10  # 20\npython calculator.py double --number=15  # 30\n```\n\nTo learn how Fire behaves on functions, objects, dicts, lists, etc, and to learn\nabout Fire's other features, see the [Using a Fire CLI page](docs/using-cli.md).\n\nFor additional examples, see [The Python Fire Guide](docs/guide.md).\n\n## Why is it called Fire?\n\nWhen you call `Fire`, it fires off (executes) your command.\n\n## Where can I learn more?\n\nPlease see [The Python Fire Guide](docs/guide.md).\n\n## Reference\n\n| Setup   | Command             | Notes\n| :------ | :------------------ | :---------\n| install | `pip install fire`  |\n\n| Creating a CLI | Command                | Notes\n| :--------------| :--------------------- | :---------\n| import         | `import fire`          |\n| Call           | `fire.Fire()`          | Turns the current module into a Fire CLI.\n| Call           | `fire.Fire(component)` | Turns `component` into a Fire CLI.\n\n| Using a CLI                                     | Command                                 | Notes\n| :---------------------------------------------- | :-------------------------------------- | :----\n| [Help](docs/using-cli.md#help-flag)             | `command --help` or `command -- --help` |\n| [REPL](docs/using-cli.md#interactive-flag)      | `command -- --interactive`              | Enters interactive mode.\n| [Separator](docs/using-cli.md#separator-flag)   | `command -- --separator=X`              | Sets the separator to `X`. The default separator is `-`.\n| [Completion](docs/using-cli.md#completion-flag) | `command -- --completion [shell]`       | Generates a completion script for the CLI.\n| [Trace](docs/using-cli.md#trace-flag)           | `command -- --trace`                    | Gets a Fire trace for the command.\n| [Verbose](docs/using-cli.md#verbose-flag)       | `command -- --verbose`                  |\n\n_Note that these flags are separated from the Fire command by an isolated `--`._\n\n## License\n\nLicensed under the\n[Apache 2.0](https://github.com/google/python-fire/blob/master/LICENSE) License.\n\n## Disclaimer\n\nThis is not an official Google product.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/google/python-fire/master/CONTRIBUTING.md",
+        "content": "# How to contribute\n\nWe'd love to accept your patches and contributions to this project. There are\njust a few small guidelines you need to follow.\n\nFirst, read these guidelines.\nBefore you begin making changes, state your intent to do so in an Issue.\nThen, fork the project. Make changes in your copy of the repository.\nThen open a pull request once your changes are ready.\nIf this is your first contribution, sign the Contributor License Agreement.\nA discussion about your change will follow, and if accepted your contribution\nwill be incorporated into the Python Fire codebase.\n\n## Contributor License Agreement\n\nContributions to this project must be accompanied by a Contributor License\nAgreement. You (or your employer) retain the copyright to your contribution,\nthis simply gives us permission to use and redistribute your contributions as\npart of the project. Head over to <https://cla.developers.google.com/> to see\nyour current agreements on file or to sign a new one.\n\nYou generally only need to submit a CLA once, so if you've already submitted one\n(even if it was for a different project), you probably don't need to do it\nagain.\n\n## Code reviews\n\nAll submissions, including submissions by project members, require review.\nFor changes introduced by non-Googlers, we use GitHub pull requests for this\npurpose. Consult [GitHub Help] for more information on using pull requests.\n\n[GitHub Help]: https://help.github.com/articles/about-pull-requests/\n\n## Code style\n\nIn general, Python Fire follows the guidelines in the\n[Google Python Style Guide].\n\nIn addition, the project follows a convention of:\n- Maximum line length: 80 characters\n- Indentation: 2 spaces (4 for line continuation)\n- PascalCase for function and method names.\n- Single quotes around strings, three double quotes around docstrings.\n\n[Google Python Style Guide]: http://google.github.io/styleguide/pyguide.html\n\n## Testing\n\nPython Fire uses [GitHub Actions](https://github.com/google/python-fire/actions) to run tests on each pull request. You can run\nthese tests yourself as well. To do this, first install the test dependencies\nlisted in setup.py (e.g. pytest, mock, termcolor, and hypothesis).\nThen run the tests by running `pytest` in the root directory of the repository.\n\n## Linting\n\nPlease run lint on your pull requests to make accepting the requests easier.\nTo do this, run `pylint fire` in the root directory of the repository.\nNote that even if lint is passing, additional style changes to your submission\nmay be made during merging.\n",
+        "bytes": 2521,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Python Fire [![PyPI](https://img.shields.io/pypi/pyversions/fire.svg?style=plastic)](https://github.com/google/python-fire)",
+        "level": 1,
+        "markdown": "_Python Fire is a library for automatically generating command line interfaces\n(CLIs) from absolutely any Python object._\n\n-   Python Fire is a simple way to create a CLI in Python.\n    [[1]](docs/benefits.md#simple-cli)\n-   Python Fire is a helpful tool for developing and debugging Python code.\n    [[2]](docs/benefits.md#debugging)\n-   Python Fire helps with exploring existing code or turning other people's\n    code into a CLI. [[3]](docs/benefits.md#exploring)\n-   Python Fire makes transitioning between Bash and Python easier.\n    [[4]](docs/benefits.md#bash)\n-   Python Fire makes using a Python REPL easier by setting up the REPL with the\n    modules and variables you'll need already imported and created.\n    [[5]](docs/benefits.md#repl)\n\n## Installation\n\nTo install Python Fire with pip, run: `pip install fire`\n\nTo install Python Fire with conda, run: `conda install fire -c conda-forge`\n\nTo install Python Fire from source, first clone the repository and then run:\n`python setup.py install`\n\n## Basic Usage\n\nYou can call `Fire` on any Python object:<br>\nfunctions, classes, modules, objects, dictionaries, lists, tuples, etc.\nThey all work!\n\nHere's an example of calling Fire on a function.\n\n```python\nimport fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.\n```\n\nHere's an example of calling Fire on a class.\n\n```python\nimport fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython calculator.py double 10  # 20\npython calculator.py double --number=15  # 30\n```\n\nTo learn how Fire behaves on functions, objects, dicts, lists, etc, and to learn\nabout Fire's other features, see the [Using a Fire CLI page](docs/using-cli.md).\n\nFor additional examples, see [The Python Fire Guide](docs/guide.md).\n\n## Why is it called Fire?\n\nWhen you call `Fire`, it fires off (executes) your command.\n\n## Where can I learn more?\n\nPlease see [The Python Fire Guide](docs/guide.md).\n\n## Reference\n\n| Setup   | Command             | Notes\n| :------ | :------------------ | :---------\n| install | `pip install fire`  |\n\n| Creating a CLI | Command                | Notes\n| :--------------| :--------------------- | :---------\n| import         | `import fire`          |\n| Call           | `fire.Fire()`          | Turns the current module into a Fire CLI.\n| Call           | `fire.Fire(component)` | Turns `component` into a Fire CLI.\n\n| Using a CLI                                     | Command                                 | Notes\n| :---------------------------------------------- | :-------------------------------------- | :----\n| [Help](docs/using-cli.md#help-flag)             | `command --help` or `command -- --help` |\n| [REPL](docs/using-cli.md#interactive-flag)      | `command -- --interactive`              | Enters interactive mode.\n| [Separator](docs/using-cli.md#separator-flag)   | `command -- --separator=X`              | Sets the separator to `X`. The default separator is `-`.\n| [Completion](docs/using-cli.md#completion-flag) | `command -- --completion [shell]`       | Generates a completion script for the CLI.\n| [Trace](docs/using-cli.md#trace-flag)           | `command -- --trace`                    | Gets a Fire trace for the command.\n| [Verbose](docs/using-cli.md#verbose-flag)       | `command -- --verbose`                  |\n\n_Note that these flags are separated from the Fire command by an isolated `--`._\n\n## License\n\nLicensed under the\n[Apache 2.0](https://github.com/google/python-fire/blob/master/LICENSE) License.\n\n## Disclaimer\n\nThis is not an official Google product.",
+        "plainText": "_Python Fire is a library for automatically generating command line interfaces (CLIs) from absolutely any Python object._ - Python Fire is a simple way to create a CLI in Python. [[1]](docs/benefits.md#simple-cli) - Python Fire is a helpful tool for developing and debugging Python code. [[2]](docs/benefits.md#debugging) - Python Fire helps with exploring existing code or turning other people's code into a CLI. [[3]](docs/benefits.md#exploring) - Python Fire makes transitioning between Bash and Python easier. [[4]](docs/benefits.md#bash) - Python Fire makes using a Python REPL easier by setting up the REPL with the modules and variables you'll need already imported and created. [[5]](docs/benefits.md#repl) ## Installation To install Python Fire with pip, run: pip install fire To install Python Fire with conda, run: conda install fire -c conda-forge To install Python Fire from source, first clone the repository and then run: python setup.py install ## Basic Usage You can call Fire on any Python object: functions, classes, modules, objects, dictionaries, lists, tuples, etc. They all work! Here's an example of calling Fire on a function. python import fire def hello(name=\"World\"): return \"Hello %s!\" % name if __name__ == '__main__': fire.Fire(hello) Then, from the command line, you can run: bash python hello.py # Hello World! python hello.py --name=David # Hello David! python hello.py --help # Shows usage information. Here's an example of calling Fire on a class. python import fire class Calculator(object): \"\"\"A simple calculator class.\"\"\" def double(self, number): return 2 * number if __name__ == '__main__': fire.Fire(Calculator) Then, from the command line, you can run: bash python calculator.py double 10 # 20 python calculator.py double --number=15 # 30 To learn how Fire behaves on functions, objects, dicts, lists, etc, and to learn about Fire's other features, see the Using a Fire CLI page. For additional examples, see The Python Fire Guide. ## Why is it called Fire? When you call Fire, it fires off (executes) your command. ## Where can I learn more? Please see The Python Fire Guide. ## Reference | Setup | Command | Notes | :------ | :------------------ | :--------- | install | pip install fire | | Creating a CLI | Command | Notes | :--------------| :--------------------- | :--------- | import | import fire | | Call | fire.Fire() | Turns the current module into a Fire CLI. | Call | fire.Fire(component) | Turns component into a Fire CLI. | Using a CLI | Command | Notes | :---------------------------------------------- | :-------------------------------------- | :---- | Help | command --help or command -- --help | | REPL | command -- --interactive | Enters interactive mode. | Separator | command -- --separator=X | Sets the separator to X. The default separator is -. | Completion | command -- --completion [shell] | Generates a completion script for the CLI. | Trace | command -- --trace | Gets a Fire trace for the command. | Verbose | command -- --verbose | _Note that these flags are separated from the Fire command by an isolated --._ ## License Licensed under the Apache 2.0 License. ## Disclaimer This is not an official Google product."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "To install Python Fire with pip, run: `pip install fire`\n\nTo install Python Fire with conda, run: `conda install fire -c conda-forge`\n\nTo install Python Fire from source, first clone the repository and then run:\n`python setup.py install`",
+        "plainText": "To install Python Fire with pip, run: pip install fire To install Python Fire with conda, run: conda install fire -c conda-forge To install Python Fire from source, first clone the repository and then run: python setup.py install"
+      },
+      {
+        "title": "Basic Usage",
+        "level": 2,
+        "markdown": "You can call `Fire` on any Python object:<br>\nfunctions, classes, modules, objects, dictionaries, lists, tuples, etc.\nThey all work!\n\nHere's an example of calling Fire on a function.\n\n```python\nimport fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.\n```\n\nHere's an example of calling Fire on a class.\n\n```python\nimport fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)\n```\n\nThen, from the command line, you can run:\n\n```bash\npython calculator.py double 10  # 20\npython calculator.py double --number=15  # 30\n```\n\nTo learn how Fire behaves on functions, objects, dicts, lists, etc, and to learn\nabout Fire's other features, see the [Using a Fire CLI page](docs/using-cli.md).\n\nFor additional examples, see [The Python Fire Guide](docs/guide.md).",
+        "plainText": "You can call Fire on any Python object: functions, classes, modules, objects, dictionaries, lists, tuples, etc. They all work! Here's an example of calling Fire on a function. python import fire def hello(name=\"World\"): return \"Hello %s!\" % name if __name__ == '__main__': fire.Fire(hello) Then, from the command line, you can run: bash python hello.py # Hello World! python hello.py --name=David # Hello David! python hello.py --help # Shows usage information. Here's an example of calling Fire on a class. python import fire class Calculator(object): \"\"\"A simple calculator class.\"\"\" def double(self, number): return 2 * number if __name__ == '__main__': fire.Fire(Calculator) Then, from the command line, you can run: bash python calculator.py double 10 # 20 python calculator.py double --number=15 # 30 To learn how Fire behaves on functions, objects, dicts, lists, etc, and to learn about Fire's other features, see the Using a Fire CLI page. For additional examples, see The Python Fire Guide."
+      },
+      {
+        "title": "Why is it called Fire?",
+        "level": 2,
+        "markdown": "When you call `Fire`, it fires off (executes) your command.",
+        "plainText": "When you call Fire, it fires off (executes) your command."
+      },
+      {
+        "title": "Where can I learn more?",
+        "level": 2,
+        "markdown": "Please see [The Python Fire Guide](docs/guide.md).",
+        "plainText": "Please see The Python Fire Guide."
+      },
+      {
+        "title": "Reference",
+        "level": 2,
+        "markdown": "| Setup   | Command             | Notes\n| :------ | :------------------ | :---------\n| install | `pip install fire`  |\n\n| Creating a CLI | Command                | Notes\n| :--------------| :--------------------- | :---------\n| import         | `import fire`          |\n| Call           | `fire.Fire()`          | Turns the current module into a Fire CLI.\n| Call           | `fire.Fire(component)` | Turns `component` into a Fire CLI.\n\n| Using a CLI                                     | Command                                 | Notes\n| :---------------------------------------------- | :-------------------------------------- | :----\n| [Help](docs/using-cli.md#help-flag)             | `command --help` or `command -- --help` |\n| [REPL](docs/using-cli.md#interactive-flag)      | `command -- --interactive`              | Enters interactive mode.\n| [Separator](docs/using-cli.md#separator-flag)   | `command -- --separator=X`              | Sets the separator to `X`. The default separator is `-`.\n| [Completion](docs/using-cli.md#completion-flag) | `command -- --completion [shell]`       | Generates a completion script for the CLI.\n| [Trace](docs/using-cli.md#trace-flag)           | `command -- --trace`                    | Gets a Fire trace for the command.\n| [Verbose](docs/using-cli.md#verbose-flag)       | `command -- --verbose`                  |\n\n_Note that these flags are separated from the Fire command by an isolated `--`._",
+        "plainText": "| Setup | Command | Notes | :------ | :------------------ | :--------- | install | pip install fire | | Creating a CLI | Command | Notes | :--------------| :--------------------- | :--------- | import | import fire | | Call | fire.Fire() | Turns the current module into a Fire CLI. | Call | fire.Fire(component) | Turns component into a Fire CLI. | Using a CLI | Command | Notes | :---------------------------------------------- | :-------------------------------------- | :---- | Help | command --help or command -- --help | | REPL | command -- --interactive | Enters interactive mode. | Separator | command -- --separator=X | Sets the separator to X. The default separator is -. | Completion | command -- --completion [shell] | Generates a completion script for the CLI. | Trace | command -- --trace | Gets a Fire trace for the command. | Verbose | command -- --verbose | _Note that these flags are separated from the Fire command by an isolated --._"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Licensed under the\n[Apache 2.0](https://github.com/google/python-fire/blob/master/LICENSE) License.",
+        "plainText": "Licensed under the Apache 2.0 License."
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "This is not an official Google product.",
+        "plainText": "This is not an official Google product."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "import fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "python hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.",
+        "lineStart": 48,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "import fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "python calculator.py double 10  # 20\npython calculator.py double --number=15  # 30",
+        "lineStart": 71,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

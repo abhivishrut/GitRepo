@@ -1,0 +1,113 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-pathsim-pathsim",
+    "slug": "pathsim-pathsim",
+    "fullName": "pathsim/pathsim",
+    "repositoryUrl": "https://github.com/pathsim/pathsim",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/pathsim/pathsim/master/README.md",
+      "bytes": 3756,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/pathsim/pathsim/master/docs/source/logos/pathsim_logo.png\" width=\"300\" alt=\"PathSim Logo\" />\n</p>\n\n<p align=\"center\">\n  <strong>A block-based time-domain system simulation framework in Python</strong>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://doi.org/10.21105/joss.08158\"><img src=\"https://joss.theoj.org/papers/10.21105/joss.08158/status.svg\" alt=\"DOI\"></a>\n  <a href=\"https://pysimhub.io/projects/pathsim\"><img src=\"https://pysimhub.io/badge.svg\" alt=\"PySimHub\"></a>\n  <a href=\"https://pypi.org/project/pathsim/\"><img src=\"https://img.shields.io/pypi/v/pathsim\" alt=\"PyPI\"></a>\n  <a href=\"https://anaconda.org/conda-forge/pathsim\"><img src=\"https://img.shields.io/conda/vn/conda-forge/pathsim\" alt=\"Conda\"></a>\n  <img src=\"https://img.shields.io/github/license/pathsim/pathsim\" alt=\"License\">\n  <img src=\"https://img.shields.io/github/v/release/pathsim/pathsim\" alt=\"Release\">\n  <img src=\"https://img.shields.io/pypi/dw/pathsim\" alt=\"Downloads\">\n  <a href=\"https://codecov.io/gh/pathsim/pathsim\"><img src=\"https://codecov.io/gh/pathsim/pathsim/branch/master/graph/badge.svg\" alt=\"Coverage\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://pathsim.org\">Homepage</a> &bull;\n  <a href=\"https://docs.pathsim.org\">Documentation</a> &bull;\n  <a href=\"https://view.pathsim.org\">PathView Editor</a> &bull;\n  <a href=\"https://github.com/sponsors/milanofthe\">Sponsor</a>\n</p>\n\n---\n\nPathSim lets you model and simulate complex dynamical systems using an intuitive block diagram approach. Connect sources, integrators, functions, and scopes to build continuous-time, discrete-time, or hybrid systems.\n\nMinimal dependencies: just `numpy`, `scipy`, and `matplotlib`.\n\n## Features\n\n- **Hot-swappable** — modify blocks and solvers during simulation\n- **Stiff solvers** — implicit methods (BDF, ESDIRK) for challenging systems\n- **Event handling** — zero-crossing detection for hybrid systems\n- **Hierarchical** — nest subsystems for modular designs\n- **Extensible** — subclass `Block` to create custom components\n\n## Install\n\n```bash\npip install pathsim\n```\n\nor with conda:\n\n```bash\nconda install conda-forge::pathsim\n```\n\n## Quick Example\n\n```python\nfrom pathsim import Simulation, Connection\nfrom pathsim.blocks import Integrator, Amplifier, Adder, Scope\n\n# Damped harmonic oscillator: x'' + 0.5x' + 2x = 0\nint_v = Integrator(5)       # velocity, v0=5\nint_x = Integrator(2)       # position, x0=2\namp_c = Amplifier(-0.5)     # damping\namp_k = Amplifier(-2)       # spring\nadd = Adder()\nscp = Scope()\n\nsim = Simulation(\n    blocks=[int_v, int_x, amp_c, amp_k, add, scp],\n    connections=[\n        Connection(int_v, int_x, amp_c),\n        Connection(int_x, amp_k, scp),\n        Connection(amp_c, add),\n        Connection(amp_k, add[1]),\n        Connection(add, int_v),\n    ],\n    dt=0.05\n)\n\nsim.run(30)\nscp.plot()\n```\n\n## PathView\n\n[PathView](https://view.pathsim.org) is the graphical editor for PathSim — design systems visually and export to Python.\n\n## Learn More\n\n- [Documentation](https://docs.pathsim.org) — tutorials, examples, and API reference\n- [Homepage](https://pathsim.org) — overview and getting started\n- [Contributing](https://docs.pathsim.org/pathsim/latest/contributing) — how to contribute\n- [Consulting & commercial support](https://milanrother.com/consulting/) — integration, custom blocks, migration from closed tools\n\n## Citation\n\nIf you use PathSim in research, please cite:\n\n```bibtex\n@article{Rother2025,\n  author = {Rother, Milan},\n  title = {PathSim - A System Simulation Framework},\n  journal = {Journal of Open Source Software},\n  year = {2025},\n  volume = {10},\n  number = {109},\n  pages = {8158},\n  doi = {10.21105/joss.08158}\n}\n```\n\n## License\n\nMIT\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/pathsim/pathsim/master/CONTRIBUTING.md",
+        "content": "# Contributing to PathSim\n\nThanks for your interest in PathSim. Bug reports, fixes, new blocks and\ndocumentation improvements are all welcome.\n\n## Before you start\n\nFor anything beyond a bug fix, please open an issue or a\n[discussion](https://github.com/orgs/pathsim/discussions) first. PathSim has a\ndeliberate architecture and a companion project ([fastsim](https://fastsim.dev))\nthat it stays aligned with, so a short conversation up front saves everyone from\nbuilding in a direction that won't be merged.\n\nSmall, focused pull requests get reviewed and merged much faster than large ones.\nIf you have found several unrelated things, please split them up — a bug fix that\nstands on its own should not have to wait for a design discussion about a feature.\n\n## Development setup\n\n```bash\ngit clone https://github.com/pathsim/pathsim\ncd pathsim\npip install -e \".[test]\"\n```\n\n## Tests\n\n```bash\npytest                       # default run, excludes slow tests\npytest -m \"slow or not slow\" # everything\n```\n\nNew code needs tests, and they belong in `tests/pathsim/` mirroring the source\ntree. `tests/evals/` is for long-running validation studies only — it is excluded\nfrom the default run, so regular unit tests placed there will not run in CI.\n\n## Code style\n\nPathSim follows a consistent style throughout. Please match the surrounding code\nrather than introducing new conventions:\n\n- NumPy-style docstrings with `Parameters` / `Returns` sections\n- comments start directly after the `#`, no leading space\n- section banners as used in the existing modules\n- no new dependencies in the core — it stays on `numpy`, `scipy`, `matplotlib`\n\n## Commits and pull requests\n\n- Keep commit messages short and factual, one line where possible.\n- Describe what the change does and why. Test results and open questions are\n  useful; marketing is not.\n- **Submit your work under your own name.** Please do not add co-author trailers,\n  attribution footers or generated-by signatures for AI assistants or other tools\n  in commit messages or pull request descriptions. Use whatever tools you like —\n  you are the author, and you are vouching for the code you submit.\n\n## Reporting bugs\n\nPlease include the PathSim version, your Python and NumPy versions, and a minimal\nscript that reproduces the problem.\n\n## License\n\nContributions are made under the MIT License, the same terms as PathSim itself.\n",
+        "bytes": 2386,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **Hot-swappable** — modify blocks and solvers during simulation\n- **Stiff solvers** — implicit methods (BDF, ESDIRK) for challenging systems\n- **Event handling** — zero-crossing detection for hybrid systems\n- **Hierarchical** — nest subsystems for modular designs\n- **Extensible** — subclass `Block` to create custom components",
+        "plainText": "- **Hot-swappable** — modify blocks and solvers during simulation - **Stiff solvers** — implicit methods (BDF, ESDIRK) for challenging systems - **Event handling** — zero-crossing detection for hybrid systems - **Hierarchical** — nest subsystems for modular designs - **Extensible** — subclass Block to create custom components"
+      },
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "```bash\npip install pathsim\n```\n\nor with conda:\n\n```bash\nconda install conda-forge::pathsim\n```",
+        "plainText": "bash pip install pathsim or with conda: bash conda install conda-forge::pathsim"
+      },
+      {
+        "title": "Quick Example",
+        "level": 2,
+        "markdown": "```python\nfrom pathsim import Simulation, Connection\nfrom pathsim.blocks import Integrator, Amplifier, Adder, Scope",
+        "plainText": "python from pathsim import Simulation, Connection from pathsim.blocks import Integrator, Amplifier, Adder, Scope"
+      },
+      {
+        "title": "Damped harmonic oscillator: x'' + 0.5x' + 2x = 0",
+        "level": 1,
+        "markdown": "int_v = Integrator(5)       # velocity, v0=5\nint_x = Integrator(2)       # position, x0=2\namp_c = Amplifier(-0.5)     # damping\namp_k = Amplifier(-2)       # spring\nadd = Adder()\nscp = Scope()\n\nsim = Simulation(\n    blocks=[int_v, int_x, amp_c, amp_k, add, scp],\n    connections=[\n        Connection(int_v, int_x, amp_c),\n        Connection(int_x, amp_k, scp),\n        Connection(amp_c, add),\n        Connection(amp_k, add[1]),\n        Connection(add, int_v),\n    ],\n    dt=0.05\n)\n\nsim.run(30)\nscp.plot()\n```\n\n## PathView\n\n[PathView](https://view.pathsim.org) is the graphical editor for PathSim — design systems visually and export to Python.\n\n## Learn More\n\n- [Documentation](https://docs.pathsim.org) — tutorials, examples, and API reference\n- [Homepage](https://pathsim.org) — overview and getting started\n- [Contributing](https://docs.pathsim.org/pathsim/latest/contributing) — how to contribute\n- [Consulting & commercial support](https://milanrother.com/consulting/) — integration, custom blocks, migration from closed tools\n\n## Citation\n\nIf you use PathSim in research, please cite:\n\n```bibtex\n@article{Rother2025,\n  author = {Rother, Milan},\n  title = {PathSim - A System Simulation Framework},\n  journal = {Journal of Open Source Software},\n  year = {2025},\n  volume = {10},\n  number = {109},\n  pages = {8158},\n  doi = {10.21105/joss.08158}\n}\n```\n\n## License\n\nMIT",
+        "plainText": "int_v = Integrator(5) # velocity, v0=5 int_x = Integrator(2) # position, x0=2 amp_c = Amplifier(-0.5) # damping amp_k = Amplifier(-2) # spring add = Adder() scp = Scope() sim = Simulation( blocks=[int_v, int_x, amp_c, amp_k, add, scp], connections=[ Connection(int_v, int_x, amp_c), Connection(int_x, amp_k, scp), Connection(amp_c, add), Connection(amp_k, add[1]), Connection(add, int_v), ], dt=0.05 ) sim.run(30) scp.plot() ## PathView PathView is the graphical editor for PathSim — design systems visually and export to Python. ## Learn More - Documentation — tutorials, examples, and API reference - Homepage — overview and getting started - Contributing — how to contribute - Consulting & commercial support — integration, custom blocks, migration from closed tools ## Citation If you use PathSim in research, please cite: bibtex @article{Rother2025, author = {Rother, Milan}, title = {PathSim - A System Simulation Framework}, journal = {Journal of Open Source Software}, year = {2025}, volume = {10}, number = {109}, pages = {8158}, doi = {10.21105/joss.08158} } ## License MIT"
+      },
+      {
+        "title": "PathView",
+        "level": 2,
+        "markdown": "[PathView](https://view.pathsim.org) is the graphical editor for PathSim — design systems visually and export to Python.",
+        "plainText": "PathView is the graphical editor for PathSim — design systems visually and export to Python."
+      },
+      {
+        "title": "Learn More",
+        "level": 2,
+        "markdown": "- [Documentation](https://docs.pathsim.org) — tutorials, examples, and API reference\n- [Homepage](https://pathsim.org) — overview and getting started\n- [Contributing](https://docs.pathsim.org/pathsim/latest/contributing) — how to contribute\n- [Consulting & commercial support](https://milanrother.com/consulting/) — integration, custom blocks, migration from closed tools",
+        "plainText": "- Documentation — tutorials, examples, and API reference - Homepage — overview and getting started - Contributing — how to contribute - Consulting & commercial support — integration, custom blocks, migration from closed tools"
+      },
+      {
+        "title": "Citation",
+        "level": 2,
+        "markdown": "If you use PathSim in research, please cite:\n\n```bibtex\n@article{Rother2025,\n  author = {Rother, Milan},\n  title = {PathSim - A System Simulation Framework},\n  journal = {Journal of Open Source Software},\n  year = {2025},\n  volume = {10},\n  number = {109},\n  pages = {8158},\n  doi = {10.21105/joss.08158}\n}\n```",
+        "plainText": "If you use PathSim in research, please cite: bibtex @article{Rother2025, author = {Rother, Milan}, title = {PathSim - A System Simulation Framework}, journal = {Journal of Open Source Software}, year = {2025}, volume = {10}, number = {109}, pages = {8158}, doi = {10.21105/joss.08158} }"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "MIT",
+        "plainText": "MIT"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install pathsim",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "conda install conda-forge::pathsim",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "from pathsim import Simulation, Connection\nfrom pathsim.blocks import Integrator, Amplifier, Adder, Scope\n\n# Damped harmonic oscillator: x'' + 0.5x' + 2x = 0\nint_v = Integrator(5)       # velocity, v0=5\nint_x = Integrator(2)       # position, x0=2\namp_c = Amplifier(-0.5)     # damping\namp_k = Amplifier(-2)       # spring\nadd = Adder()\nscp = Scope()\n\nsim = Simulation(\n    blocks=[int_v, int_x, amp_c, amp_k, add, scp],\n    connections=[\n        Connection(int_v, int_x, amp_c),\n        Connection(int_x, amp_k, scp),\n        Connection(amp_c, add),\n        Connection(amp_k, add[1]),\n        Connection(add, int_v),\n    ],\n    dt=0.05\n)\n\nsim.run(30)\nscp.plot()",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bibtex",
+        "code": "@article{Rother2025,\n  author = {Rother, Milan},\n  title = {PathSim - A System Simulation Framework},\n  journal = {Journal of Open Source Software},\n  year = {2025},\n  volume = {10},\n  number = {109},\n  pages = {8158},\n  doi = {10.21105/joss.08158}\n}",
+        "lineStart": 99,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

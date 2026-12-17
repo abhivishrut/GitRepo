@@ -1,0 +1,119 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-rishuranjanofficial-jwtweak",
+    "slug": "rishuranjanofficial-jwtweak",
+    "fullName": "rishuranjanofficial/JWTweak",
+    "repositoryUrl": "https://github.com/rishuranjanofficial/JWTweak",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/rishuranjanofficial/JWTweak/master/README.md",
+      "bytes": 3780,
+      "truncated": false,
+      "content": "# JWTweak\n[![GitHub stars](https://img.shields.io/github/stars/rishuranjanofficial/JWTweak?logoColor=blue&style=social)](https://github.com/rishuranjanofficial/JWTweak/stargazers)   [![GitHub forks](https://img.shields.io/github/forks/rishuranjanofficial/JWTweak?logoColor=blue&style=social)](https://github.com/rishuranjanofficial/JWTweak/network)\n\n## Introduction\n\n**JWTweak** is a guided, fully-offline JWT security-testing toolkit. It detects the algorithm of an input token, analyses it for risky configuration, recommends the attacks that fit, and walks you through each one — no flags to memorise.\n\nJust run it:\n\n```bash\npython3 JWTweak.py\n```\n\nPaste a token, and JWTweak decodes it, shows a risk report, and presents a smart menu with the relevant attacks highlighted. Every attack runs **100% offline** — nothing is ever sent over the network.\n\n> ⚠️ **For authorised security testing and research only.**\n\n## Download\n\n| Method | Command / Link |\n| --- | --- |\n| Clone the full project (recommended) | `git clone https://github.com/rishuranjanofficial/JWTweak.git` |\n| Direct script download | **[JWTweak.py](https://rishuranjanofficial.github.io/JWTweak/JWTweak.py)** |\n| Latest release | [Releases page](https://github.com/rishuranjanofficial/JWTweak/releases/latest) |\n\n```bash\ngit clone https://github.com/rishuranjanofficial/JWTweak.git\ncd JWTweak\npip install -r requirements.txt\npython3 JWTweak.py\n```\n\n## Highlights\n\n- **Zero flags.** Run it, paste a token, follow the menu. Nothing to look up.\n- **Fully offline.** No attack makes a network call. `jku`/`x5u` artifacts are generated locally, and JWTweak can even spin up a **built-in local web server** so you can host them without any external service.\n- **Smart & guided.** Auto-decodes, runs a risk analysis, and marks the attacks that make sense for *your* token as *recommended*.\n- **Polished TUI** via [`rich`](https://github.com/Textualize/rich) — panels, syntax-highlighted JSON, a risk table, and a live cracking progress bar. Falls back to a clean plain-text UI automatically if `rich` isn't installed.\n\n## Attack coverage\n\n| Area | What it does |\n| --- | --- |\n| Recon | decode + risk analysis |\n| Signature / algorithm | `alg:none` variants, algorithm confusion (RS/ES → HMAC), re-sign with `HS/RS/PS/ES/EdDSA`, signature strip / bit-flip |\n| Key-resolution headers | `jwk` (CVE-2018-0114), `jku`, `x5u`, `x5c` injection — with optional built-in local hosting |\n| Claims / keys | `kid` path traversal / SQLi / command injection, interactive claim tampering, offline HMAC secret cracking |\n| Automation | one-tap \"recommended suite\" that writes every applicable token to a file |\n\n## Requirements\n\n- Python 3.8+\n- `pip install -r requirements.txt`\n\n`PyJWT` and `cryptography` are required; `rich` is optional (recommended) and only affects presentation.\n\n## Usage\n\nNormally you never pass anything:\n\n```bash\npython3 JWTweak.py\n```\n\nFor convenience you can pre-load a token or file, or force the plain UI:\n\n```bash\npython3 JWTweak.py eyJhbG...              # start with a token\npython3 JWTweak.py token.jwt              # start with a file\npython3 JWTweak.py --no-rich --no-color   # plain-text UI\n```\n\n## Read more\n\nA full walkthrough with step-by-step proof-of-concepts (alg:none and algorithm confusion) against a deliberately vulnerable demo app is available here: **[JWTweak: JWT Security Testing Toolkit](https://www.securethy.com/2026/07/jwtweak-jwt-security-testing-advanced-testcases-offline-tool.html)**\n\n## Author\n\n**Rishu Ranjan**\n\n> [![](https://img.shields.io/twitter/follow/secureit_rrj?style=social)](https://twitter.com/intent/follow?screen_name=secureit_rrj)   [![](https://static-exp1.licdn.com/sc/h/95o6rrc5ws6mlw6wqzy0xgj7y)](https://www.linkedin.com/in/rishuranjan/)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/rishuranjanofficial/JWTweak/master/CHANGELOG.md",
+        "content": "# Changelogs\n## Version-1.0 (28-Apr-2020)\n### Feature\n- Option to Detect the algorithm of the input JWT\n- Base64 decode the input JWT Token\n- Generate new JWT Token by changing algorthim to `None` and `HS256/384/512`\n\n## Version-1.1 (29-Apr-2020)\n### Feature\n- Exception Handling implemented\n\n## Version-1.1.1 (30-Apr-2020)\n### Feature\n- Bug fixes\n\n## Version-1.5 (24-May-2020)\n### Feature\n- Generate new JWT Token by changing algorthim to `RS256/384/512`\n- Generate Public and Private key pair, if not provided as input for signing\n\n## Version-1.5.1 (30-May-2020)\n### Feature\n- Bug fixes\n\n## Version-1.6 (03-July-2020)\n### Feature\n- Bug fixes\n\n## Version-1.7 (17-June-2025)\n### Feature\n- Bug fixes\n## Version-2.0 (18-June-2026)\n### Added\n- Algorithm confusion attack (RS/EC public key used as HMAC secret) via manual HMAC signing, effective against libraries that block public keys as HMAC secrets (CVE-2022-29217 hardening).\n- Key-resolution header injection: `jwk` (CVE-2018-0114), `jku` (attacker-hosted JWKS), `x5u` and `x5c` (attacker certificate).\n- `kid` injection payloads: path traversal to `/dev/null` (empty HMAC key), SQL injection, and command-injection probes.\n- Claim tampering: remove/extend `exp`, escalate `role`/`admin`, edit or replace arbitrary claims.\n- Offline HMAC secret brute-force using a wordlist.\n- Re-signing support for modern algorithms: `PS256/384/512`, `ES256/384/512`, and `EdDSA` (in addition to `HS*` and `RS*`).\n- `alg:none` casing variants (`none`, `None`, `NONE`, `nOnE`) plus signature stripping and bit-flip.\n- Input-token risk analysis (flags `none`/empty alg, weak HMAC, `jku`/`jwk`/`x5u`/`kid`, missing/expired `exp`).\n- Full attack-suite mode that writes every candidate token to a file.\n- Non-interactive `argparse` CLI for automation, alongside a reworked grouped/looping interactive menu.\n- Colour output that auto-disables when piped or via `--no-color`; token input from string, file, or stdin.\n\n### Changed\n- Rewrote the tool from a single ~800-line function into modular, de-duplicated functions.\n- Migrated proper base64url handling (no more standard-base64 edge cases).\n- Migrated key/certificate handling from `pycryptodomex` to the maintained `cryptography` library.\n\n### Fixed\n- Compatibility with PyJWT 2.x, where `jwt.encode()` returns `str` (the old `.decode('utf')` calls crashed on modern installs).\n- Bug where changing the algorithm to `RS512` incorrectly set the header to `RS384`.\n- Replaced bare `except:` blocks with targeted error handling and clearer messages.\n## Version-2.1 (18-June-2026)\n### Changed\n- Reworked the entire experience into a guided, flag-free interactive tool: run `python3 JWTweak.py`, paste a token, and follow the menu. No command-line switches are required for any attack.\n- Added a polished `rich`-based TUI (panels, syntax-highlighted JSON, risk table, live cracking progress bar) with automatic fallback to a clean plain-text UI when `rich` is not installed.\n- On load, the token is auto-decoded and risk-analysed, and the menu marks the attacks that fit the detected algorithm/headers as \"recommended\".\n\n### Added\n- Built-in optional local HTTP server so `jku`/`x5u` injection can be tested fully offline, without any external hosting.\n- Interactive claim-tampering workflow with the option to re-sign (none / HS256+secret / keep header) immediately.\n- \"Run recommended suite\" one-tap automation that writes every applicable token to a file.\n- After a successful HMAC secret crack, an offer to immediately forge a tampered token with the recovered secret.\n",
+        "bytes": 3554,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "JWTweak",
+        "level": 1,
+        "markdown": "[![GitHub stars](https://img.shields.io/github/stars/rishuranjanofficial/JWTweak?logoColor=blue&style=social)](https://github.com/rishuranjanofficial/JWTweak/stargazers)   [![GitHub forks](https://img.shields.io/github/forks/rishuranjanofficial/JWTweak?logoColor=blue&style=social)](https://github.com/rishuranjanofficial/JWTweak/network)\n\n## Introduction\n\n**JWTweak** is a guided, fully-offline JWT security-testing toolkit. It detects the algorithm of an input token, analyses it for risky configuration, recommends the attacks that fit, and walks you through each one — no flags to memorise.\n\nJust run it:\n\n```bash\npython3 JWTweak.py\n```\n\nPaste a token, and JWTweak decodes it, shows a risk report, and presents a smart menu with the relevant attacks highlighted. Every attack runs **100% offline** — nothing is ever sent over the network.\n\n> ⚠️ **For authorised security testing and research only.**\n\n## Download\n\n| Method | Command / Link |\n| --- | --- |\n| Clone the full project (recommended) | `git clone https://github.com/rishuranjanofficial/JWTweak.git` |\n| Direct script download | **[JWTweak.py](https://rishuranjanofficial.github.io/JWTweak/JWTweak.py)** |\n| Latest release | [Releases page](https://github.com/rishuranjanofficial/JWTweak/releases/latest) |\n\n```bash\ngit clone https://github.com/rishuranjanofficial/JWTweak.git\ncd JWTweak\npip install -r requirements.txt\npython3 JWTweak.py\n```\n\n## Highlights\n\n- **Zero flags.** Run it, paste a token, follow the menu. Nothing to look up.\n- **Fully offline.** No attack makes a network call. `jku`/`x5u` artifacts are generated locally, and JWTweak can even spin up a **built-in local web server** so you can host them without any external service.\n- **Smart & guided.** Auto-decodes, runs a risk analysis, and marks the attacks that make sense for *your* token as *recommended*.\n- **Polished TUI** via [`rich`](https://github.com/Textualize/rich) — panels, syntax-highlighted JSON, a risk table, and a live cracking progress bar. Falls back to a clean plain-text UI automatically if `rich` isn't installed.\n\n## Attack coverage\n\n| Area | What it does |\n| --- | --- |\n| Recon | decode + risk analysis |\n| Signature / algorithm | `alg:none` variants, algorithm confusion (RS/ES → HMAC), re-sign with `HS/RS/PS/ES/EdDSA`, signature strip / bit-flip |\n| Key-resolution headers | `jwk` (CVE-2018-0114), `jku`, `x5u`, `x5c` injection — with optional built-in local hosting |\n| Claims / keys | `kid` path traversal / SQLi / command injection, interactive claim tampering, offline HMAC secret cracking |\n| Automation | one-tap \"recommended suite\" that writes every applicable token to a file |\n\n## Requirements\n\n- Python 3.8+\n- `pip install -r requirements.txt`\n\n`PyJWT` and `cryptography` are required; `rich` is optional (recommended) and only affects presentation.\n\n## Usage\n\nNormally you never pass anything:\n\n```bash\npython3 JWTweak.py\n```\n\nFor convenience you can pre-load a token or file, or force the plain UI:\n\n```bash\npython3 JWTweak.py eyJhbG...              # start with a token\npython3 JWTweak.py token.jwt              # start with a file\npython3 JWTweak.py --no-rich --no-color   # plain-text UI\n```\n\n## Read more\n\nA full walkthrough with step-by-step proof-of-concepts (alg:none and algorithm confusion) against a deliberately vulnerable demo app is available here: **[JWTweak: JWT Security Testing Toolkit](https://www.securethy.com/2026/07/jwtweak-jwt-security-testing-advanced-testcases-offline-tool.html)**\n\n## Author\n\n**Rishu Ranjan**\n\n> [![](https://img.shields.io/twitter/follow/secureit_rrj?style=social)](https://twitter.com/intent/follow?screen_name=secureit_rrj)   [![](https://static-exp1.licdn.com/sc/h/95o6rrc5ws6mlw6wqzy0xgj7y)](https://www.linkedin.com/in/rishuranjan/)",
+        "plainText": "## Introduction **JWTweak** is a guided, fully-offline JWT security-testing toolkit. It detects the algorithm of an input token, analyses it for risky configuration, recommends the attacks that fit, and walks you through each one — no flags to memorise. Just run it: bash python3 JWTweak.py Paste a token, and JWTweak decodes it, shows a risk report, and presents a smart menu with the relevant attacks highlighted. Every attack runs **100% offline** — nothing is ever sent over the network. > ⚠️ **For authorised security testing and research only.** ## Download | Method | Command / Link | | --- | --- | | Clone the full project (recommended) | git clone https://github.com/rishuranjanofficial/JWTweak.git | | Direct script download | **JWTweak.py** | | Latest release | Releases page | bash git clone https://github.com/rishuranjanofficial/JWTweak.git cd JWTweak pip install -r requirements.txt python3 JWTweak.py ## Highlights - **Zero flags.** Run it, paste a token, follow the menu. Nothing to look up. - **Fully offline.** No attack makes a network call. jku/x5u artifacts are generated locally, and JWTweak can even spin up a **built-in local web server** so you can host them without any external service. - **Smart & guided.** Auto-decodes, runs a risk analysis, and marks the attacks that make sense for *your* token as *recommended*. - **Polished TUI** via rich — panels, syntax-highlighted JSON, a risk table, and a live cracking progress bar. Falls back to a clean plain-text UI automatically if rich isn't installed. ## Attack coverage | Area | What it does | | --- | --- | | Recon | decode + risk analysis | | Signature / algorithm | alg:none variants, algorithm confusion (RS/ES → HMAC), re-sign with HS/RS/PS/ES/EdDSA, signature strip / bit-flip | | Key-resolution headers | jwk (CVE-2018-0114), jku, x5u, x5c injection — with optional built-in local hosting | | Claims / keys | kid path traversal / SQLi / command injection, interactive claim tampering, offline HMAC secret cracking | | Automation | one-tap \"recommended suite\" that writes every applicable token to a file | ## Requirements - Python 3.8+ - pip install -r requirements.txt PyJWT and cryptography are required; rich is optional (recommended) and only affects presentation. ## Usage Normally you never pass anything: bash python3 JWTweak.py For convenience you can pre-load a token or file, or force the plain UI: bash python3 JWTweak.py eyJhbG... # start with a token python3 JWTweak.py token.jwt # start with a file python3 JWTweak.py --no-rich --no-color # plain-text UI ## Read more A full walkthrough with step-by-step proof-of-concepts (alg:none and algorithm confusion) against a deliberately vulnerable demo app is available here: **JWTweak: JWT Security Testing Toolkit** ## Author **Rishu Ranjan** >"
+      },
+      {
+        "title": "Introduction",
+        "level": 2,
+        "markdown": "**JWTweak** is a guided, fully-offline JWT security-testing toolkit. It detects the algorithm of an input token, analyses it for risky configuration, recommends the attacks that fit, and walks you through each one — no flags to memorise.\n\nJust run it:\n\n```bash\npython3 JWTweak.py\n```\n\nPaste a token, and JWTweak decodes it, shows a risk report, and presents a smart menu with the relevant attacks highlighted. Every attack runs **100% offline** — nothing is ever sent over the network.\n\n> ⚠️ **For authorised security testing and research only.**",
+        "plainText": "**JWTweak** is a guided, fully-offline JWT security-testing toolkit. It detects the algorithm of an input token, analyses it for risky configuration, recommends the attacks that fit, and walks you through each one — no flags to memorise. Just run it: bash python3 JWTweak.py Paste a token, and JWTweak decodes it, shows a risk report, and presents a smart menu with the relevant attacks highlighted. Every attack runs **100% offline** — nothing is ever sent over the network. > ⚠️ **For authorised security testing and research only.**"
+      },
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "| Method | Command / Link |\n| --- | --- |\n| Clone the full project (recommended) | `git clone https://github.com/rishuranjanofficial/JWTweak.git` |\n| Direct script download | **[JWTweak.py](https://rishuranjanofficial.github.io/JWTweak/JWTweak.py)** |\n| Latest release | [Releases page](https://github.com/rishuranjanofficial/JWTweak/releases/latest) |\n\n```bash\ngit clone https://github.com/rishuranjanofficial/JWTweak.git\ncd JWTweak\npip install -r requirements.txt\npython3 JWTweak.py\n```",
+        "plainText": "| Method | Command / Link | | --- | --- | | Clone the full project (recommended) | git clone https://github.com/rishuranjanofficial/JWTweak.git | | Direct script download | **JWTweak.py** | | Latest release | Releases page | bash git clone https://github.com/rishuranjanofficial/JWTweak.git cd JWTweak pip install -r requirements.txt python3 JWTweak.py"
+      },
+      {
+        "title": "Highlights",
+        "level": 2,
+        "markdown": "- **Zero flags.** Run it, paste a token, follow the menu. Nothing to look up.\n- **Fully offline.** No attack makes a network call. `jku`/`x5u` artifacts are generated locally, and JWTweak can even spin up a **built-in local web server** so you can host them without any external service.\n- **Smart & guided.** Auto-decodes, runs a risk analysis, and marks the attacks that make sense for *your* token as *recommended*.\n- **Polished TUI** via [`rich`](https://github.com/Textualize/rich) — panels, syntax-highlighted JSON, a risk table, and a live cracking progress bar. Falls back to a clean plain-text UI automatically if `rich` isn't installed.",
+        "plainText": "- **Zero flags.** Run it, paste a token, follow the menu. Nothing to look up. - **Fully offline.** No attack makes a network call. jku/x5u artifacts are generated locally, and JWTweak can even spin up a **built-in local web server** so you can host them without any external service. - **Smart & guided.** Auto-decodes, runs a risk analysis, and marks the attacks that make sense for *your* token as *recommended*. - **Polished TUI** via rich — panels, syntax-highlighted JSON, a risk table, and a live cracking progress bar. Falls back to a clean plain-text UI automatically if rich isn't installed."
+      },
+      {
+        "title": "Attack coverage",
+        "level": 2,
+        "markdown": "| Area | What it does |\n| --- | --- |\n| Recon | decode + risk analysis |\n| Signature / algorithm | `alg:none` variants, algorithm confusion (RS/ES → HMAC), re-sign with `HS/RS/PS/ES/EdDSA`, signature strip / bit-flip |\n| Key-resolution headers | `jwk` (CVE-2018-0114), `jku`, `x5u`, `x5c` injection — with optional built-in local hosting |\n| Claims / keys | `kid` path traversal / SQLi / command injection, interactive claim tampering, offline HMAC secret cracking |\n| Automation | one-tap \"recommended suite\" that writes every applicable token to a file |",
+        "plainText": "| Area | What it does | | --- | --- | | Recon | decode + risk analysis | | Signature / algorithm | alg:none variants, algorithm confusion (RS/ES → HMAC), re-sign with HS/RS/PS/ES/EdDSA, signature strip / bit-flip | | Key-resolution headers | jwk (CVE-2018-0114), jku, x5u, x5c injection — with optional built-in local hosting | | Claims / keys | kid path traversal / SQLi / command injection, interactive claim tampering, offline HMAC secret cracking | | Automation | one-tap \"recommended suite\" that writes every applicable token to a file |"
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "- Python 3.8+\n- `pip install -r requirements.txt`\n\n`PyJWT` and `cryptography` are required; `rich` is optional (recommended) and only affects presentation.",
+        "plainText": "- Python 3.8+ - pip install -r requirements.txt PyJWT and cryptography are required; rich is optional (recommended) and only affects presentation."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Normally you never pass anything:\n\n```bash\npython3 JWTweak.py\n```\n\nFor convenience you can pre-load a token or file, or force the plain UI:\n\n```bash\npython3 JWTweak.py eyJhbG...              # start with a token\npython3 JWTweak.py token.jwt              # start with a file\npython3 JWTweak.py --no-rich --no-color   # plain-text UI\n```",
+        "plainText": "Normally you never pass anything: bash python3 JWTweak.py For convenience you can pre-load a token or file, or force the plain UI: bash python3 JWTweak.py eyJhbG... # start with a token python3 JWTweak.py token.jwt # start with a file python3 JWTweak.py --no-rich --no-color # plain-text UI"
+      },
+      {
+        "title": "Read more",
+        "level": 2,
+        "markdown": "A full walkthrough with step-by-step proof-of-concepts (alg:none and algorithm confusion) against a deliberately vulnerable demo app is available here: **[JWTweak: JWT Security Testing Toolkit](https://www.securethy.com/2026/07/jwtweak-jwt-security-testing-advanced-testcases-offline-tool.html)**",
+        "plainText": "A full walkthrough with step-by-step proof-of-concepts (alg:none and algorithm confusion) against a deliberately vulnerable demo app is available here: **JWTweak: JWT Security Testing Toolkit**"
+      },
+      {
+        "title": "Author",
+        "level": 2,
+        "markdown": "**Rishu Ranjan**\n\n> [![](https://img.shields.io/twitter/follow/secureit_rrj?style=social)](https://twitter.com/intent/follow?screen_name=secureit_rrj)   [![](https://static-exp1.licdn.com/sc/h/95o6rrc5ws6mlw6wqzy0xgj7y)](https://www.linkedin.com/in/rishuranjan/)",
+        "plainText": "**Rishu Ranjan** >"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "python3 JWTweak.py",
+        "lineStart": 11,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "git clone https://github.com/rishuranjanofficial/JWTweak.git\ncd JWTweak\npip install -r requirements.txt\npython3 JWTweak.py",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "python3 JWTweak.py",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "python3 JWTweak.py eyJhbG...              # start with a token\npython3 JWTweak.py token.jwt              # start with a file\npython3 JWTweak.py --no-rich --no-color   # plain-text UI",
+        "lineStart": 68,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,60 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-llogick-zigscient",
+    "slug": "llogick-zigscient",
+    "fullName": "llogick/zigscient",
+    "repositoryUrl": "https://github.com/llogick/zigscient",
+    "defaultBranch": "dev",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/llogick/zigscient/dev/README.md",
+      "bytes": 2620,
+      "truncated": false,
+      "content": "<h1 align=\"center\">Zigscient</h1> \n<h3 align=\"center\">A Zig Language Server</h3>\n<p align=\"center\">A drop-in alternative to ZLS</p>\n\n\n## What's different:\n\n- Improved editing responsiveness for large documents\n  - Uses an extended parser, that reuses tokens and nodes to process document changes faster\n\n- Improved syntax error handling\n  - Uses an extended parser, that works around some common parser deficiencies due to syntax errors\n\n- Reworked Modules Collection and Lookup\n  - Modules are grouped by CompileStep (root ID). See [How to set/switch 'root_id'](https://github.com/llogick/zigscient/wiki/Modules:-Switching-%60root_id%60)\n  \n  (This may look like a step back, but is needed for correct module resolution for modules created using meta-programming that have the same name)\n\n- Propagates error messages originating in currently not-open-in-editor documents based _(0.16.x and earlier)_\n\n    on reference-trace, eg Writers' `print(fmt, args)`\n\n      std.debug.print(\"{}\", .{});      [!] too few arguments\n      std.debug.print(\"\", .{1});       [!] unused argument in ''\n      std.debug.print(\"{s}\", .{1});    [!] invalid format string ..\n      [!] indicates that the error did not originate in the current document/file\n\n- Integrated Incremental Compilation **[Experimental]** _(0.17 +)_\n\n    Performs an incremental compilation update on every document change.\n\n    Does not require saving the document -- uses the in-memory document's data.\n\n    [Basic but important info](https://github.com/llogick/zigscient-next/blob/dev/README.md)\n\n    Zig's incremental compilation is still not fully robust,                                   \n    if you find the experience less than optimal set `disable_compilations` to `true`\n\n## [Settings](https://github.com/llogick/zigscient/blob/dev/src/lsp_server/settings.json)\n\n## Building\n```bash\nZIG_DEBUG_CMD=1 ZIG_LIB_DIR=./lib zig build -Doptimize=ReleaseFast\n```\n\n> [!NOTE]  \n> Remember to rename the executable or update your editor's configuration\n\n<br>\n<br>\n\n## Disclaimer\nThis repository contains an independent derivative work that is not affiliated with or endorsed by The Zig Software Foundation.\n\n* **Support & Maintenance:** All technical support, bug tracking, and maintenance are handled exclusively within this repository. Please **file all issues here** and do not submit bugs or requests upstream.\n* **Contributor Attribution:** Any attribution of upstream developers in the contributor history or commit log is an artifact of git commit migration. It does not imply their active involvement, endorsement, or support of this specific derivative work.\n\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "What's different:",
+        "level": 2,
+        "markdown": "- Improved editing responsiveness for large documents\n  - Uses an extended parser, that reuses tokens and nodes to process document changes faster\n\n- Improved syntax error handling\n  - Uses an extended parser, that works around some common parser deficiencies due to syntax errors\n\n- Reworked Modules Collection and Lookup\n  - Modules are grouped by CompileStep (root ID). See [How to set/switch 'root_id'](https://github.com/llogick/zigscient/wiki/Modules:-Switching-%60root_id%60)\n  \n  (This may look like a step back, but is needed for correct module resolution for modules created using meta-programming that have the same name)\n\n- Propagates error messages originating in currently not-open-in-editor documents based _(0.16.x and earlier)_\n\n    on reference-trace, eg Writers' `print(fmt, args)`\n\n      std.debug.print(\"{}\", .{});      [!] too few arguments\n      std.debug.print(\"\", .{1});       [!] unused argument in ''\n      std.debug.print(\"{s}\", .{1});    [!] invalid format string ..\n      [!] indicates that the error did not originate in the current document/file\n\n- Integrated Incremental Compilation **[Experimental]** _(0.17 +)_\n\n    Performs an incremental compilation update on every document change.\n\n    Does not require saving the document -- uses the in-memory document's data.\n\n    [Basic but important info](https://github.com/llogick/zigscient-next/blob/dev/README.md)\n\n    Zig's incremental compilation is still not fully robust,                                   \n    if you find the experience less than optimal set `disable_compilations` to `true`",
+        "plainText": "- Improved editing responsiveness for large documents - Uses an extended parser, that reuses tokens and nodes to process document changes faster - Improved syntax error handling - Uses an extended parser, that works around some common parser deficiencies due to syntax errors - Reworked Modules Collection and Lookup - Modules are grouped by CompileStep (root ID). See How to set/switch 'root_id' (This may look like a step back, but is needed for correct module resolution for modules created using meta-programming that have the same name) - Propagates error messages originating in currently not-open-in-editor documents based _(0.16.x and earlier)_ on reference-trace, eg Writers' print(fmt, args) std.debug.print(\"{}\", .{}); [!] too few arguments std.debug.print(\"\", .{1}); [!] unused argument in '' std.debug.print(\"{s}\", .{1}); [!] invalid format string .. [!] indicates that the error did not originate in the current document/file - Integrated Incremental Compilation **[Experimental]** _(0.17 +)_ Performs an incremental compilation update on every document change. Does not require saving the document -- uses the in-memory document's data. Basic but important info Zig's incremental compilation is still not fully robust, if you find the experience less than optimal set disable_compilations to true"
+      },
+      {
+        "title": "[Settings](https://github.com/llogick/zigscient/blob/dev/src/lsp_server/settings.json)",
+        "level": 2,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Building",
+        "level": 2,
+        "markdown": "```bash\nZIG_DEBUG_CMD=1 ZIG_LIB_DIR=./lib zig build -Doptimize=ReleaseFast\n```\n\n> [!NOTE]  \n> Remember to rename the executable or update your editor's configuration\n\n<br>\n<br>",
+        "plainText": "bash ZIG_DEBUG_CMD=1 ZIG_LIB_DIR=./lib zig build -Doptimize=ReleaseFast > [!NOTE] > Remember to rename the executable or update your editor's configuration"
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "This repository contains an independent derivative work that is not affiliated with or endorsed by The Zig Software Foundation.\n\n* **Support & Maintenance:** All technical support, bug tracking, and maintenance are handled exclusively within this repository. Please **file all issues here** and do not submit bugs or requests upstream.\n* **Contributor Attribution:** Any attribution of upstream developers in the contributor history or commit log is an artifact of git commit migration. It does not imply their active involvement, endorsement, or support of this specific derivative work.",
+        "plainText": "This repository contains an independent derivative work that is not affiliated with or endorsed by The Zig Software Foundation. * **Support & Maintenance:** All technical support, bug tracking, and maintenance are handled exclusively within this repository. Please **file all issues here** and do not submit bugs or requests upstream. * **Contributor Attribution:** Any attribution of upstream developers in the contributor history or commit log is an artifact of git commit migration. It does not imply their active involvement, endorsement, or support of this specific derivative work."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "ZIG_DEBUG_CMD=1 ZIG_LIB_DIR=./lib zig build -Doptimize=ReleaseFast",
+        "lineStart": 43,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

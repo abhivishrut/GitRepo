@@ -1,0 +1,487 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-shardeum-shardeum",
+    "slug": "shardeum-shardeum",
+    "fullName": "shardeum/shardeum",
+    "repositoryUrl": "https://github.com/shardeum/shardeum",
+    "defaultBranch": "dev",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md",
+      "bytes": 5467,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"https://github.com/shardeum/.github/raw/dev/shardeum-white-bg.png\" alt=\"Shardeum Logo\" width=\"70%\">\n</p>\n\n<p align=\"center\">\n  <strong>An EVM-based autoscaling blockchain platform</strong>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/shardeum/shardeum/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://discord.com/invite/shardeum\"><img src=\"https://img.shields.io/discord/933959587462254612?logo=discord\" alt=\"Discord\"></a>\n  <a href=\"https://x.com/Shardeum\"><img src=\"https://img.shields.io/twitter/follow/Shardeum?style=social\" alt=\"Twitter\"></a>\n</p>\n\n## Table of Contents\n\n- [Introduction](#introduction)\n- [Features](#features)\n- [Getting Started](#getting-started)\n  - [Prerequisites](#prerequisites)\n  - [Installation](#installation)\n- [Running the Network Locally](#running-the-network-locally)\n  - [Running the JSON-RPC Server](#running-the-json-rpc-server)\n- [Testing with MetaMask](#testing-with-metamask)\n- [Testing with Jest](#testing-with-jest)\n- [Stopping and Cleaning Up](#stopping-and-cleaning-up)\n- [Health Checks](#health-checks)\n- [Contributing](#contributing)\n- [Community](#community)\n- [License](#license)\n\n## Introduction\n\nShardeum is an innovative EVM-compliant blockchain platform that leverages dynamic state sharding to achieve unprecedented scalability. By implementing a sharding model, Shardeum ensures faster processing times and lower transaction costs without compromising security or decentralization.\n\n## Features\n\n- **Scalability**: Horizontal scalability through sharding\n- **High Performance**: Low latency and high throughput\n- **Security**: Advanced cryptographic techniques and robust consensus protocols\n- **Decentralization**: Truly decentralized network with no single point of failure\n- **Interoperability**: EVM compatibility for existing DApps and smart contracts\n\n## Getting Started\n\n### Prerequisites\n\n- Node.js (v18.19.1)\n- npm (v10.2.4)\n- Rust (v1.74.1)\n- Docker (optional, for containerized deployment)\n\n### Setting Up Your Environment\n\nShardeum requires specific versions of Nodejs, Rust and other build tools to run. \n\nWe have detailed setup instructions [in this page](local-environment-setup.md) \n\n>[!IMPORTANT] \n> This is a crucial step, ensure your local environment is correctly set up before proceeding with the next steps\n\n### Installation\n\n1. Clone the repository:\n\n```bash\ngit clone https://github.com/shardeum/shardeum.git\ncd shardeum\n```\n\n2. Install dependencies:\n\n```bash\nnpm ci\n```\n\n3. Network Configuration:\n\n```bash\nexport LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json\n```\nFor instance, if your local shardeum repo is on this path `/Users/john/Desktop/projects/shardeum/` then you would run:\n\n```\nexport LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json\n```\n\nLearn more about the different config options [here](local-environment-setup.md)\n\n4. Compile project\n\n```bash\nnpm run prepare\n```\n\n5. Install the Shardus CLI:\n\n```bash\nnpm install -g @shardeum-foundation/tools-shardus-cli\nnpm update @shardeum-foundation/archiver\n```\n\n## Running the Network Locally\n\nTo start a local Shardeum network with 10 nodes, run:\n\n```bash\nshardus start 10\n```\n\n### Running the JSON-RPC Server\n\n1. Clone the JSON-RPC server repository:\n\n```bash\ngit clone https://github.com/shardeum/json-rpc-server.git\ncd json-rpc-server\nnpm install\n```\n\n2. Start the server:\n\n```bash\nnpm run start\n```\n\nThe default RPC URL is `http://localhost:8080`.\n\n## Testing with MetaMask\n\nTo test your local Shardeum network using MetaMask:\n\n1. Install the [MetaMask extension](https://metamask.io/download/).\n2. Add the Shardeum network to MetaMask:\n\n- Network Name: Shardeum\n- RPC URL: http://localhost:8080\n- Chain ID: 8082\n- Currency Symbol: SHM\n- Block Explorer URL: http://localhost:6001/\n\n3. Obtaining Test Tokens and Configuring the Genesis File: To receive SHM tokens for testing on your local Shardeum network, you need to add your wallet address to the [src/config/genesis.json](src/config/genesis.json) file. Open this file in a text editor and add an entry for your wallet address with the desired SHM balance like this:\n\n```json\n\"YOUR-WALLET-ADDRESS\": {\n    \"wei\": \"200000000000000000000000000\"\n},\n```\n\n## Testing with Jest\n\n`src/index.ts` is mocked for all tests. You can see how its mocked out in the `test/unit/setup.ts` file. Don't import the `index` file directly if you can since it has a lot of dependencies, import the specific files you need in your implementation or test files.\n\n## Stopping and Cleaning Up\n\nTo stop the network and clean up resources:\n\n```bash\nshardus stop && shardus clean && rm -rf instances\n```\n\n## Health Checks\nDiagnostic endpoints to check the health of the node\n\n- GET `/is-alive` this endpoint returns 200 if the server is running.\n- GET `/is-healthy` currently the same as `/is-alive` but will be expanded.\n\n## Contributing\n\nWe welcome contributions! Please see our [Contribution Guidelines](CONTRIBUTING.md) for more information. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md).\n\n## Community\n\n- [GitHub Discussions](https://github.com/shardeum/shardeum/discussions)\n- [Discord](https://discord.com/invite/shardeum)\n- [X (formerly Twitter)](https://x.com/Shardeum)\n\n## License\n\nThis project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md",
+        "content": "# Contrubution guide\nThis is a contribution guide for this repository. Recommend to read this before working on the project.\n\n# Branch Organization\n\n- This repo has two long running branch, `main` and `dev`. \n- The two branch are protected.\n- All new branch must be on top of or fork from developement branch `dev`.\n- All branches submiting to development branch must be tested.\n\nThis repo try to keep a clean single straight git history line.\n\n# Pull Requests\n\n- Always start PR creation with `Draft` state.\n- Commit should be atomic. \n- It's okay to commit and push frequeuntly to your branch as long as the branch is rebase and commit are squash before PR.\n- It's okay to have multiple commits if logical. But must keep squashing to single commit as much as possible for PR reviews efficiency. \n- Recommend to use git commit convention when adding messages to commits but this is not mandatory. [(Read Commit Convention Guide)](https://www.conventionalcommits.org/en/v1.0.0/)\n- Make sure your code comply with formatting/linting configs set by the project.\n- Branches must be tested at least with smoke test mannually.\n- Must include test coverage.\n- Must pass CI/CD pipelines.\n- Reqularly pull updates from develeopment branch `dev` by `--rebase`.\n- Do not merge branches outside of a PR, use rebase.\n- Do not submit to `main`.\n- Undraft and request for review when ready.\n\n# Formatting\n- Uses google typescript prettier settings for the most part.\n- `/*prettier-ignore*/` is often used to bypass really long debug code lines, this is a tip, not an instruction.\n- Do not abuse `/*prettier-ignore*/`.\n\n## Using `/* prettier-ignore */`\n\n### What is `/* prettier-ignore */`?\n\n`/* prettier-ignore */` is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons.\n\n### When to Use `/* prettier-ignore */`\n\nThere are a few common scenarios where you might want to use `/* prettier-ignore */`:\n\n1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability.\n2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change.\n3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted.\n\n### How to Use `/* prettier-ignore */`\n\nTo use `/* prettier-ignore */`, simply place the comment on the line before the code you want to ignore. Here is an example:\n\n#### Example\n\n```javascript\n/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)\n```\n",
+        "bytes": 2827,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md",
+        "content": "# Security Policy\n\n## Reporting a Vulnerability\n\nIf you believe you’ve found a security vulnerability in this project, we strongly encourage responsible disclosure and will work with you to resolve the issue promptly.\n\nPlease **do not** create a public issue or discuss the vulnerability in public forums.\n\n### 🔒 Preferred Methods of Disclosure\n\nYou have two options to report security issues:\n\n1. **Private Disclosure via GitHub (Recommended)**\n\n   - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page.\n   - This will privately notify the maintainers through GitHub’s security advisory workflow.\n\n2. **Email**\n   - Send a detailed report to: **security at shardeum dot org**\n\n### What to Include\n\nTo help us understand and resolve the issue quickly, please include (where possible):\n\n- A detailed description of the vulnerability\n- Steps to reproduce it\n- Any relevant proof-of-concept code\n- The potential impact or affected components\n\n### What to Expect\n\n- We will acknowledge your report within **3 business days**.\n- We will investigate and confirm the issue.\n- If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable).\n- We’ll keep you informed throughout the process and credit you if appropriate.\n\nWe appreciate your efforts in keeping our project and its users safe.\n\n### Responsible Disclosure Guidelines\n\nWhen conducting security research and reporting vulnerabilities, we request that you:\n\n- Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data.\n- Only interact with accounts or data that you own or have explicit permission to access.\n- Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability.\n- Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information.\n- Report the vulnerability to us as soon as you discover it.\n- Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.\n\n## Supported Versions\n\nWe only provide security updates for the **latest stable release**. Make sure you're up-to-date.\n\n### 🛡️ Safe Harbor\n\nWe consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us.\n\n---\n\nThank you for helping improve the security of this project!\n",
+        "bytes": 2808,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contribute to creating a positive environment include:\n\n- Using welcoming and inclusive language\n- Being respectful of differing viewpoints and experiences\n- Gracefully accepting constructive criticism\n- Focusing on what is best for the community\n- Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n- The use of sexualized language or imagery and unwelcome sexual attention or advances\n- Trolling, insulting/derogatory comments, and personal or political attacks\n- Public or private harassment\n- Publishing others' private information, such as a physical or electronic address, without explicit permission\n- Other conduct which could reasonably be considered inappropriate in a professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behavior that they deem inappropriate, threatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abuse, harassment, or otherwise unacceptable behavior may be reported by contacting xxx. All\ncomplaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]\n\n[homepage]: http://contributor-covenant.org\n[version]: http://contributor-covenant.org/version/1/4/\n",
+        "bytes": 3182,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/shardeum/shardeum/dev/LICENSE",
+        "content": "MIT License\n\nCopyright (c) 2025 Shardeum\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+        "bytes": 1064,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Table of Contents",
+        "level": 2,
+        "markdown": "- [Introduction](#introduction)\n- [Features](#features)\n- [Getting Started](#getting-started)\n  - [Prerequisites](#prerequisites)\n  - [Installation](#installation)\n- [Running the Network Locally](#running-the-network-locally)\n  - [Running the JSON-RPC Server](#running-the-json-rpc-server)\n- [Testing with MetaMask](#testing-with-metamask)\n- [Testing with Jest](#testing-with-jest)\n- [Stopping and Cleaning Up](#stopping-and-cleaning-up)\n- [Health Checks](#health-checks)\n- [Contributing](#contributing)\n- [Community](#community)\n- [License](#license)",
+        "plainText": "- Introduction - Features - Getting Started - Prerequisites - Installation - Running the Network Locally - Running the JSON-RPC Server - Testing with MetaMask - Testing with Jest - Stopping and Cleaning Up - Health Checks - Contributing - Community - License",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Introduction",
+        "level": 2,
+        "markdown": "Shardeum is an innovative EVM-compliant blockchain platform that leverages dynamic state sharding to achieve unprecedented scalability. By implementing a sharding model, Shardeum ensures faster processing times and lower transaction costs without compromising security or decentralization.",
+        "plainText": "Shardeum is an innovative EVM-compliant blockchain platform that leverages dynamic state sharding to achieve unprecedented scalability. By implementing a sharding model, Shardeum ensures faster processing times and lower transaction costs without compromising security or decentralization.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **Scalability**: Horizontal scalability through sharding\n- **High Performance**: Low latency and high throughput\n- **Security**: Advanced cryptographic techniques and robust consensus protocols\n- **Decentralization**: Truly decentralized network with no single point of failure\n- **Interoperability**: EVM compatibility for existing DApps and smart contracts",
+        "plainText": "- **Scalability**: Horizontal scalability through sharding - **High Performance**: Low latency and high throughput - **Security**: Advanced cryptographic techniques and robust consensus protocols - **Decentralization**: Truly decentralized network with no single point of failure - **Interoperability**: EVM compatibility for existing DApps and smart contracts",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "### Prerequisites\n\n- Node.js (v18.19.1)\n- npm (v10.2.4)\n- Rust (v1.74.1)\n- Docker (optional, for containerized deployment)\n\n### Setting Up Your Environment\n\nShardeum requires specific versions of Nodejs, Rust and other build tools to run. \n\nWe have detailed setup instructions [in this page](local-environment-setup.md) \n\n>[!IMPORTANT] \n> This is a crucial step, ensure your local environment is correctly set up before proceeding with the next steps\n\n### Installation\n\n1. Clone the repository:\n\n```bash\ngit clone https://github.com/shardeum/shardeum.git\ncd shardeum\n```\n\n2. Install dependencies:\n\n```bash\nnpm ci\n```\n\n3. Network Configuration:\n\n```bash\nexport LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json\n```\nFor instance, if your local shardeum repo is on this path `/Users/john/Desktop/projects/shardeum/` then you would run:\n\n```\nexport LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json\n```\n\nLearn more about the different config options [here](local-environment-setup.md)\n\n4. Compile project\n\n```bash\nnpm run prepare\n```\n\n5. Install the Shardus CLI:\n\n```bash\nnpm install -g @shardeum-foundation/tools-shardus-cli\nnpm update @shardeum-foundation/archiver\n```",
+        "plainText": "### Prerequisites - Node.js (v18.19.1) - npm (v10.2.4) - Rust (v1.74.1) - Docker (optional, for containerized deployment) ### Setting Up Your Environment Shardeum requires specific versions of Nodejs, Rust and other build tools to run. We have detailed setup instructions in this page >[!IMPORTANT] > This is a crucial step, ensure your local environment is correctly set up before proceeding with the next steps ### Installation 1. Clone the repository: bash git clone https://github.com/shardeum/shardeum.git cd shardeum 2. Install dependencies: bash npm ci 3. Network Configuration: bash export LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json For instance, if your local shardeum repo is on this path /Users/john/Desktop/projects/shardeum/ then you would run: export LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json Learn more about the different config options here 4. Compile project bash npm run prepare 5. Install the Shardus CLI: bash npm install -g @shardeum-foundation/tools-shardus-cli npm update @shardeum-foundation/archiver",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Prerequisites",
+        "level": 3,
+        "markdown": "- Node.js (v18.19.1)\n- npm (v10.2.4)\n- Rust (v1.74.1)\n- Docker (optional, for containerized deployment)",
+        "plainText": "- Node.js (v18.19.1) - npm (v10.2.4) - Rust (v1.74.1) - Docker (optional, for containerized deployment)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Setting Up Your Environment",
+        "level": 3,
+        "markdown": "Shardeum requires specific versions of Nodejs, Rust and other build tools to run. \n\nWe have detailed setup instructions [in this page](local-environment-setup.md) \n\n>[!IMPORTANT] \n> This is a crucial step, ensure your local environment is correctly set up before proceeding with the next steps",
+        "plainText": "Shardeum requires specific versions of Nodejs, Rust and other build tools to run. We have detailed setup instructions in this page >[!IMPORTANT] > This is a crucial step, ensure your local environment is correctly set up before proceeding with the next steps",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Installation",
+        "level": 3,
+        "markdown": "1. Clone the repository:\n\n```bash\ngit clone https://github.com/shardeum/shardeum.git\ncd shardeum\n```\n\n2. Install dependencies:\n\n```bash\nnpm ci\n```\n\n3. Network Configuration:\n\n```bash\nexport LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json\n```\nFor instance, if your local shardeum repo is on this path `/Users/john/Desktop/projects/shardeum/` then you would run:\n\n```\nexport LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json\n```\n\nLearn more about the different config options [here](local-environment-setup.md)\n\n4. Compile project\n\n```bash\nnpm run prepare\n```\n\n5. Install the Shardus CLI:\n\n```bash\nnpm install -g @shardeum-foundation/tools-shardus-cli\nnpm update @shardeum-foundation/archiver\n```",
+        "plainText": "1. Clone the repository: bash git clone https://github.com/shardeum/shardeum.git cd shardeum 2. Install dependencies: bash npm ci 3. Network Configuration: bash export LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json For instance, if your local shardeum repo is on this path /Users/john/Desktop/projects/shardeum/ then you would run: export LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json Learn more about the different config options here 4. Compile project bash npm run prepare 5. Install the Shardus CLI: bash npm install -g @shardeum-foundation/tools-shardus-cli npm update @shardeum-foundation/archiver",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Running the Network Locally",
+        "level": 2,
+        "markdown": "To start a local Shardeum network with 10 nodes, run:\n\n```bash\nshardus start 10\n```\n\n### Running the JSON-RPC Server\n\n1. Clone the JSON-RPC server repository:\n\n```bash\ngit clone https://github.com/shardeum/json-rpc-server.git\ncd json-rpc-server\nnpm install\n```\n\n2. Start the server:\n\n```bash\nnpm run start\n```\n\nThe default RPC URL is `http://localhost:8080`.",
+        "plainText": "To start a local Shardeum network with 10 nodes, run: bash shardus start 10 ### Running the JSON-RPC Server 1. Clone the JSON-RPC server repository: bash git clone https://github.com/shardeum/json-rpc-server.git cd json-rpc-server npm install 2. Start the server: bash npm run start The default RPC URL is http://localhost:8080.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Running the JSON-RPC Server",
+        "level": 3,
+        "markdown": "1. Clone the JSON-RPC server repository:\n\n```bash\ngit clone https://github.com/shardeum/json-rpc-server.git\ncd json-rpc-server\nnpm install\n```\n\n2. Start the server:\n\n```bash\nnpm run start\n```\n\nThe default RPC URL is `http://localhost:8080`.",
+        "plainText": "1. Clone the JSON-RPC server repository: bash git clone https://github.com/shardeum/json-rpc-server.git cd json-rpc-server npm install 2. Start the server: bash npm run start The default RPC URL is http://localhost:8080.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Testing with MetaMask",
+        "level": 2,
+        "markdown": "To test your local Shardeum network using MetaMask:\n\n1. Install the [MetaMask extension](https://metamask.io/download/).\n2. Add the Shardeum network to MetaMask:\n\n- Network Name: Shardeum\n- RPC URL: http://localhost:8080\n- Chain ID: 8082\n- Currency Symbol: SHM\n- Block Explorer URL: http://localhost:6001/\n\n3. Obtaining Test Tokens and Configuring the Genesis File: To receive SHM tokens for testing on your local Shardeum network, you need to add your wallet address to the [src/config/genesis.json](src/config/genesis.json) file. Open this file in a text editor and add an entry for your wallet address with the desired SHM balance like this:\n\n```json\n\"YOUR-WALLET-ADDRESS\": {\n    \"wei\": \"200000000000000000000000000\"\n},\n```",
+        "plainText": "To test your local Shardeum network using MetaMask: 1. Install the MetaMask extension. 2. Add the Shardeum network to MetaMask: - Network Name: Shardeum - RPC URL: http://localhost:8080 - Chain ID: 8082 - Currency Symbol: SHM - Block Explorer URL: http://localhost:6001/ 3. Obtaining Test Tokens and Configuring the Genesis File: To receive SHM tokens for testing on your local Shardeum network, you need to add your wallet address to the src/config/genesis.json file. Open this file in a text editor and add an entry for your wallet address with the desired SHM balance like this: json \"YOUR-WALLET-ADDRESS\": { \"wei\": \"200000000000000000000000000\" },",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Testing with Jest",
+        "level": 2,
+        "markdown": "`src/index.ts` is mocked for all tests. You can see how its mocked out in the `test/unit/setup.ts` file. Don't import the `index` file directly if you can since it has a lot of dependencies, import the specific files you need in your implementation or test files.",
+        "plainText": "src/index.ts is mocked for all tests. You can see how its mocked out in the test/unit/setup.ts file. Don't import the index file directly if you can since it has a lot of dependencies, import the specific files you need in your implementation or test files.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Stopping and Cleaning Up",
+        "level": 2,
+        "markdown": "To stop the network and clean up resources:\n\n```bash\nshardus stop && shardus clean && rm -rf instances\n```",
+        "plainText": "To stop the network and clean up resources: bash shardus stop && shardus clean && rm -rf instances",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Health Checks",
+        "level": 2,
+        "markdown": "Diagnostic endpoints to check the health of the node\n\n- GET `/is-alive` this endpoint returns 200 if the server is running.\n- GET `/is-healthy` currently the same as `/is-alive` but will be expanded.",
+        "plainText": "Diagnostic endpoints to check the health of the node - GET /is-alive this endpoint returns 200 if the server is running. - GET /is-healthy currently the same as /is-alive but will be expanded.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "We welcome contributions! Please see our [Contribution Guidelines](CONTRIBUTING.md) for more information. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md).",
+        "plainText": "We welcome contributions! Please see our Contribution Guidelines for more information. All contributors are expected to adhere to our Code of Conduct.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "- [GitHub Discussions](https://github.com/shardeum/shardeum/discussions)\n- [Discord](https://discord.com/invite/shardeum)\n- [X (formerly Twitter)](https://x.com/Shardeum)",
+        "plainText": "- GitHub Discussions - Discord - X (formerly Twitter)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.",
+        "plainText": "This project is licensed under the MIT License. See the LICENSE file for details.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "title": "Contrubution guide",
+        "level": 1,
+        "markdown": "This is a contribution guide for this repository. Recommend to read this before working on the project.",
+        "plainText": "This is a contribution guide for this repository. Recommend to read this before working on the project.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Branch Organization",
+        "level": 1,
+        "markdown": "- This repo has two long running branch, `main` and `dev`. \n- The two branch are protected.\n- All new branch must be on top of or fork from developement branch `dev`.\n- All branches submiting to development branch must be tested.\n\nThis repo try to keep a clean single straight git history line.",
+        "plainText": "- This repo has two long running branch, main and dev. - The two branch are protected. - All new branch must be on top of or fork from developement branch dev. - All branches submiting to development branch must be tested. This repo try to keep a clean single straight git history line.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Pull Requests",
+        "level": 1,
+        "markdown": "- Always start PR creation with `Draft` state.\n- Commit should be atomic. \n- It's okay to commit and push frequeuntly to your branch as long as the branch is rebase and commit are squash before PR.\n- It's okay to have multiple commits if logical. But must keep squashing to single commit as much as possible for PR reviews efficiency. \n- Recommend to use git commit convention when adding messages to commits but this is not mandatory. [(Read Commit Convention Guide)](https://www.conventionalcommits.org/en/v1.0.0/)\n- Make sure your code comply with formatting/linting configs set by the project.\n- Branches must be tested at least with smoke test mannually.\n- Must include test coverage.\n- Must pass CI/CD pipelines.\n- Reqularly pull updates from develeopment branch `dev` by `--rebase`.\n- Do not merge branches outside of a PR, use rebase.\n- Do not submit to `main`.\n- Undraft and request for review when ready.",
+        "plainText": "- Always start PR creation with Draft state. - Commit should be atomic. - It's okay to commit and push frequeuntly to your branch as long as the branch is rebase and commit are squash before PR. - It's okay to have multiple commits if logical. But must keep squashing to single commit as much as possible for PR reviews efficiency. - Recommend to use git commit convention when adding messages to commits but this is not mandatory. (Read Commit Convention Guide) - Make sure your code comply with formatting/linting configs set by the project. - Branches must be tested at least with smoke test mannually. - Must include test coverage. - Must pass CI/CD pipelines. - Reqularly pull updates from develeopment branch dev by --rebase. - Do not merge branches outside of a PR, use rebase. - Do not submit to main. - Undraft and request for review when ready.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Formatting",
+        "level": 1,
+        "markdown": "- Uses google typescript prettier settings for the most part.\n- `/*prettier-ignore*/` is often used to bypass really long debug code lines, this is a tip, not an instruction.\n- Do not abuse `/*prettier-ignore*/`.\n\n## Using `/* prettier-ignore */`\n\n### What is `/* prettier-ignore */`?\n\n`/* prettier-ignore */` is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons.\n\n### When to Use `/* prettier-ignore */`\n\nThere are a few common scenarios where you might want to use `/* prettier-ignore */`:\n\n1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability.\n2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change.\n3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted.\n\n### How to Use `/* prettier-ignore */`\n\nTo use `/* prettier-ignore */`, simply place the comment on the line before the code you want to ignore. Here is an example:\n\n#### Example\n\n```javascript\n/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)\n```",
+        "plainText": "- Uses google typescript prettier settings for the most part. - /*prettier-ignore*/ is often used to bypass really long debug code lines, this is a tip, not an instruction. - Do not abuse /*prettier-ignore*/. ## Using /* prettier-ignore */ ### What is /* prettier-ignore */? /* prettier-ignore */ is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons. ### When to Use /* prettier-ignore */ There are a few common scenarios where you might want to use /* prettier-ignore */: 1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability. 2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change. 3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted. ### How to Use /* prettier-ignore */ To use /* prettier-ignore */, simply place the comment on the line before the code you want to ignore. Here is an example: #### Example javascript /* prettier-ignore */ if (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Using `/* prettier-ignore */`",
+        "level": 2,
+        "markdown": "### What is `/* prettier-ignore */`?\n\n`/* prettier-ignore */` is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons.\n\n### When to Use `/* prettier-ignore */`\n\nThere are a few common scenarios where you might want to use `/* prettier-ignore */`:\n\n1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability.\n2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change.\n3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted.\n\n### How to Use `/* prettier-ignore */`\n\nTo use `/* prettier-ignore */`, simply place the comment on the line before the code you want to ignore. Here is an example:\n\n#### Example\n\n```javascript\n/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)\n```",
+        "plainText": "### What is /* prettier-ignore */? /* prettier-ignore */ is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons. ### When to Use /* prettier-ignore */ There are a few common scenarios where you might want to use /* prettier-ignore */: 1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability. 2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change. 3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted. ### How to Use /* prettier-ignore */ To use /* prettier-ignore */, simply place the comment on the line before the code you want to ignore. Here is an example: #### Example javascript /* prettier-ignore */ if (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "What is `/* prettier-ignore */`?",
+        "level": 3,
+        "markdown": "`/* prettier-ignore */` is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons.",
+        "plainText": "/* prettier-ignore */ is a directive used in Prettier to prevent the code formatter from formatting a specific piece of code. This can be useful when you have lines of code that should remain unchanged for readability, debugging, or other specific reasons.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "When to Use `/* prettier-ignore */`",
+        "level": 3,
+        "markdown": "There are a few common scenarios where you might want to use `/* prettier-ignore */`:\n\n1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability.\n2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change.\n3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted.",
+        "plainText": "There are a few common scenarios where you might want to use /* prettier-ignore */: 1. **Long Debug Lines**: When you have long lines of code for debugging purposes that you want to keep on a single line for easier readability. 2. **Special Formatting**: When you have specific formatting that you want to maintain that Prettier would otherwise change. 3. **Temporary Code**: When you have temporary code that is meant for testing and you don’t want it to be auto-formatted.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "How to Use `/* prettier-ignore */`",
+        "level": 3,
+        "markdown": "To use `/* prettier-ignore */`, simply place the comment on the line before the code you want to ignore. Here is an example:\n\n#### Example\n\n```javascript\n/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)\n```",
+        "plainText": "To use /* prettier-ignore */, simply place the comment on the line before the code you want to ignore. Here is an example: #### Example javascript /* prettier-ignore */ if (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Example",
+        "level": 4,
+        "markdown": "```javascript\n/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)\n```",
+        "plainText": "javascript /* prettier-ignore */ if (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Security Policy",
+        "level": 1,
+        "markdown": "## Reporting a Vulnerability\n\nIf you believe you’ve found a security vulnerability in this project, we strongly encourage responsible disclosure and will work with you to resolve the issue promptly.\n\nPlease **do not** create a public issue or discuss the vulnerability in public forums.\n\n### 🔒 Preferred Methods of Disclosure\n\nYou have two options to report security issues:\n\n1. **Private Disclosure via GitHub (Recommended)**\n\n   - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page.\n   - This will privately notify the maintainers through GitHub’s security advisory workflow.\n\n2. **Email**\n   - Send a detailed report to: **security at shardeum dot org**\n\n### What to Include\n\nTo help us understand and resolve the issue quickly, please include (where possible):\n\n- A detailed description of the vulnerability\n- Steps to reproduce it\n- Any relevant proof-of-concept code\n- The potential impact or affected components\n\n### What to Expect\n\n- We will acknowledge your report within **3 business days**.\n- We will investigate and confirm the issue.\n- If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable).\n- We’ll keep you informed throughout the process and credit you if appropriate.\n\nWe appreciate your efforts in keeping our project and its users safe.\n\n### Responsible Disclosure Guidelines\n\nWhen conducting security research and reporting vulnerabilities, we request that you:\n\n- Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data.\n- Only interact with accounts or data that you own or have explicit permission to access.\n- Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability.\n- Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information.\n- Report the vulnerability to us as soon as you discover it.\n- Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.\n\n## Supported Versions\n\nWe only provide security updates for the **latest stable release**. Make sure you're up-to-date.\n\n### 🛡️ Safe Harbor\n\nWe consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us.\n\n---\n\nThank you for helping improve the security of this project!",
+        "plainText": "## Reporting a Vulnerability If you believe you’ve found a security vulnerability in this project, we strongly encourage responsible disclosure and will work with you to resolve the issue promptly. Please **do not** create a public issue or discuss the vulnerability in public forums. ### 🔒 Preferred Methods of Disclosure You have two options to report security issues: 1. **Private Disclosure via GitHub (Recommended)** - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page. - This will privately notify the maintainers through GitHub’s security advisory workflow. 2. **Email** - Send a detailed report to: **security at shardeum dot org** ### What to Include To help us understand and resolve the issue quickly, please include (where possible): - A detailed description of the vulnerability - Steps to reproduce it - Any relevant proof-of-concept code - The potential impact or affected components ### What to Expect - We will acknowledge your report within **3 business days**. - We will investigate and confirm the issue. - If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable). - We’ll keep you informed throughout the process and credit you if appropriate. We appreciate your efforts in keeping our project and its users safe. ### Responsible Disclosure Guidelines When conducting security research and reporting vulnerabilities, we request that you: - Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data. - Only interact with accounts or data that you own or have explicit permission to access. - Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability. - Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information. - Report the vulnerability to us as soon as you discover it. - Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public. ## Supported Versions We only provide security updates for the **latest stable release**. Make sure you're up-to-date. ### 🛡️ Safe Harbor We consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us. --- Thank you for helping improve the security of this project!",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "Reporting a Vulnerability",
+        "level": 2,
+        "markdown": "If you believe you’ve found a security vulnerability in this project, we strongly encourage responsible disclosure and will work with you to resolve the issue promptly.\n\nPlease **do not** create a public issue or discuss the vulnerability in public forums.\n\n### 🔒 Preferred Methods of Disclosure\n\nYou have two options to report security issues:\n\n1. **Private Disclosure via GitHub (Recommended)**\n\n   - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page.\n   - This will privately notify the maintainers through GitHub’s security advisory workflow.\n\n2. **Email**\n   - Send a detailed report to: **security at shardeum dot org**\n\n### What to Include\n\nTo help us understand and resolve the issue quickly, please include (where possible):\n\n- A detailed description of the vulnerability\n- Steps to reproduce it\n- Any relevant proof-of-concept code\n- The potential impact or affected components\n\n### What to Expect\n\n- We will acknowledge your report within **3 business days**.\n- We will investigate and confirm the issue.\n- If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable).\n- We’ll keep you informed throughout the process and credit you if appropriate.\n\nWe appreciate your efforts in keeping our project and its users safe.\n\n### Responsible Disclosure Guidelines\n\nWhen conducting security research and reporting vulnerabilities, we request that you:\n\n- Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data.\n- Only interact with accounts or data that you own or have explicit permission to access.\n- Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability.\n- Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information.\n- Report the vulnerability to us as soon as you discover it.\n- Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.",
+        "plainText": "If you believe you’ve found a security vulnerability in this project, we strongly encourage responsible disclosure and will work with you to resolve the issue promptly. Please **do not** create a public issue or discuss the vulnerability in public forums. ### 🔒 Preferred Methods of Disclosure You have two options to report security issues: 1. **Private Disclosure via GitHub (Recommended)** - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page. - This will privately notify the maintainers through GitHub’s security advisory workflow. 2. **Email** - Send a detailed report to: **security at shardeum dot org** ### What to Include To help us understand and resolve the issue quickly, please include (where possible): - A detailed description of the vulnerability - Steps to reproduce it - Any relevant proof-of-concept code - The potential impact or affected components ### What to Expect - We will acknowledge your report within **3 business days**. - We will investigate and confirm the issue. - If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable). - We’ll keep you informed throughout the process and credit you if appropriate. We appreciate your efforts in keeping our project and its users safe. ### Responsible Disclosure Guidelines When conducting security research and reporting vulnerabilities, we request that you: - Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data. - Only interact with accounts or data that you own or have explicit permission to access. - Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability. - Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information. - Report the vulnerability to us as soon as you discover it. - Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "🔒 Preferred Methods of Disclosure",
+        "level": 3,
+        "markdown": "You have two options to report security issues:\n\n1. **Private Disclosure via GitHub (Recommended)**\n\n   - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page.\n   - This will privately notify the maintainers through GitHub’s security advisory workflow.\n\n2. **Email**\n   - Send a detailed report to: **security at shardeum dot org**",
+        "plainText": "You have two options to report security issues: 1. **Private Disclosure via GitHub (Recommended)** - Use the **\"Report a vulnerability\"** button in the GitHub repository's **/security/advisories** page. - This will privately notify the maintainers through GitHub’s security advisory workflow. 2. **Email** - Send a detailed report to: **security at shardeum dot org**",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "What to Include",
+        "level": 3,
+        "markdown": "To help us understand and resolve the issue quickly, please include (where possible):\n\n- A detailed description of the vulnerability\n- Steps to reproduce it\n- Any relevant proof-of-concept code\n- The potential impact or affected components",
+        "plainText": "To help us understand and resolve the issue quickly, please include (where possible): - A detailed description of the vulnerability - Steps to reproduce it - Any relevant proof-of-concept code - The potential impact or affected components",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "What to Expect",
+        "level": 3,
+        "markdown": "- We will acknowledge your report within **3 business days**.\n- We will investigate and confirm the issue.\n- If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable).\n- We’ll keep you informed throughout the process and credit you if appropriate.\n\nWe appreciate your efforts in keeping our project and its users safe.",
+        "plainText": "- We will acknowledge your report within **3 business days**. - We will investigate and confirm the issue. - If a fix is needed, we’ll prepare a patch and may issue a **GitHub Security Advisory** (and CVE if applicable). - We’ll keep you informed throughout the process and credit you if appropriate. We appreciate your efforts in keeping our project and its users safe.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "Responsible Disclosure Guidelines",
+        "level": 3,
+        "markdown": "When conducting security research and reporting vulnerabilities, we request that you:\n\n- Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data.\n- Only interact with accounts or data that you own or have explicit permission to access.\n- Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability.\n- Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information.\n- Report the vulnerability to us as soon as you discover it.\n- Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.",
+        "plainText": "When conducting security research and reporting vulnerabilities, we request that you: - Make every effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data. - Only interact with accounts or data that you own or have explicit permission to access. - Limit the amount of data you access or download to the minimum necessary to demonstrate the vulnerability. - Do not use a vulnerability to gain persistent access to systems or exfiltrate sensitive information. - Report the vulnerability to us as soon as you discover it. - Allow us a reasonable timeframe to investigate, fix, and announce the vulnerability before making it public.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "Supported Versions",
+        "level": 2,
+        "markdown": "We only provide security updates for the **latest stable release**. Make sure you're up-to-date.\n\n### 🛡️ Safe Harbor\n\nWe consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us.\n\n---\n\nThank you for helping improve the security of this project!",
+        "plainText": "We only provide security updates for the **latest stable release**. Make sure you're up-to-date. ### 🛡️ Safe Harbor We consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us. --- Thank you for helping improve the security of this project!",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "🛡️ Safe Harbor",
+        "level": 3,
+        "markdown": "We consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us.\n\n---\n\nThank you for helping improve the security of this project!",
+        "plainText": "We consider security research conducted in accordance with this policy to be authorized. If you make a good faith effort to discover and report vulnerabilities by following these guidelines, we will not initiate legal action against you or ask law enforcement to investigate you. If any third party initiates legal action against you related to research conducted under this policy, we will make it known that your actions were authorized by us. --- Thank you for helping improve the security of this project!",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/SECURITY.md"
+      },
+      {
+        "title": "Contributor Covenant Code of Conduct",
+        "level": 1,
+        "markdown": "## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contribute to creating a positive environment include:\n\n- Using welcoming and inclusive language\n- Being respectful of differing viewpoints and experiences\n- Gracefully accepting constructive criticism\n- Focusing on what is best for the community\n- Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n- The use of sexualized language or imagery and unwelcome sexual attention or advances\n- Trolling, insulting/derogatory comments, and personal or political attacks\n- Public or private harassment\n- Publishing others' private information, such as a physical or electronic address, without explicit permission\n- Other conduct which could reasonably be considered inappropriate in a professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behavior that they deem inappropriate, threatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abuse, harassment, or otherwise unacceptable behavior may be reported by contacting xxx. All\ncomplaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]\n\n[homepage]: http://contributor-covenant.org\n[version]: http://contributor-covenant.org/version/1/4/",
+        "plainText": "## Our Pledge In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation. ## Our Standards Examples of behavior that contribute to creating a positive environment include: - Using welcoming and inclusive language - Being respectful of differing viewpoints and experiences - Gracefully accepting constructive criticism - Focusing on what is best for the community - Showing empathy towards other community members Examples of unacceptable behavior by participants include: - The use of sexualized language or imagery and unwelcome sexual attention or advances - Trolling, insulting/derogatory comments, and personal or political attacks - Public or private harassment - Publishing others' private information, such as a physical or electronic address, without explicit permission - Other conduct which could reasonably be considered inappropriate in a professional setting ## Our Responsibilities Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior. Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behavior that they deem inappropriate, threatening, offensive, or harmful. ## Scope This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers. ## Enforcement Instances of abuse, harassment, or otherwise unacceptable behavior may be reported by contacting xxx. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately. Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership. ## Attribution This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version] [homepage]: http://contributor-covenant.org [version]: http://contributor-covenant.org/version/1/4/",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Pledge",
+        "level": 2,
+        "markdown": "In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.",
+        "plainText": "In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Standards",
+        "level": 2,
+        "markdown": "Examples of behavior that contribute to creating a positive environment include:\n\n- Using welcoming and inclusive language\n- Being respectful of differing viewpoints and experiences\n- Gracefully accepting constructive criticism\n- Focusing on what is best for the community\n- Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n- The use of sexualized language or imagery and unwelcome sexual attention or advances\n- Trolling, insulting/derogatory comments, and personal or political attacks\n- Public or private harassment\n- Publishing others' private information, such as a physical or electronic address, without explicit permission\n- Other conduct which could reasonably be considered inappropriate in a professional setting",
+        "plainText": "Examples of behavior that contribute to creating a positive environment include: - Using welcoming and inclusive language - Being respectful of differing viewpoints and experiences - Gracefully accepting constructive criticism - Focusing on what is best for the community - Showing empathy towards other community members Examples of unacceptable behavior by participants include: - The use of sexualized language or imagery and unwelcome sexual attention or advances - Trolling, insulting/derogatory comments, and personal or political attacks - Public or private harassment - Publishing others' private information, such as a physical or electronic address, without explicit permission - Other conduct which could reasonably be considered inappropriate in a professional setting",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Responsibilities",
+        "level": 2,
+        "markdown": "Project maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behavior that they deem inappropriate, threatening, offensive, or harmful.",
+        "plainText": "Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior. Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behavior that they deem inappropriate, threatening, offensive, or harmful.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Scope",
+        "level": 2,
+        "markdown": "This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.",
+        "plainText": "This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Enforcement",
+        "level": 2,
+        "markdown": "Instances of abuse, harassment, or otherwise unacceptable behavior may be reported by contacting xxx. All\ncomplaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.",
+        "plainText": "Instances of abuse, harassment, or otherwise unacceptable behavior may be reported by contacting xxx. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately. Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Attribution",
+        "level": 2,
+        "markdown": "This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]\n\n[homepage]: http://contributor-covenant.org\n[version]: http://contributor-covenant.org/version/1/4/",
+        "plainText": "This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version] [homepage]: http://contributor-covenant.org [version]: http://contributor-covenant.org/version/1/4/",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CODE_OF_CONDUCT.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "git clone https://github.com/shardeum/shardeum.git\ncd shardeum",
+        "lineStart": 67,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "npm ci",
+        "lineStart": 74,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "export LOAD_JSON_CONFIGS=[full-path-to-your-local-shardeum-repo]/debug-10-nodes.config.json",
+        "lineStart": 80,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "export LOAD_JSON_CONFIGS=/Users/john/Desktop/projects/shardeum/debug-10-nodes.config.json",
+        "lineStart": 85,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "npm run prepare",
+        "lineStart": 93,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "npm install -g @shardeum-foundation/tools-shardus-cli\nnpm update @shardeum-foundation/archiver",
+        "lineStart": 99,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "shardus start 10",
+        "lineStart": 108,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "git clone https://github.com/shardeum/json-rpc-server.git\ncd json-rpc-server\nnpm install",
+        "lineStart": 116,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "npm run start",
+        "lineStart": 124,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-10",
+        "language": "json",
+        "code": "\"YOUR-WALLET-ADDRESS\": {\n    \"wei\": \"200000000000000000000000000\"\n},",
+        "lineStart": 145,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "shardus stop && shardus clean && rm -rf instances",
+        "lineStart": 159,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/README.md"
+      },
+      {
+        "id": "code-12",
+        "language": "javascript",
+        "code": "/* prettier-ignore */\nif (ShardeumFlags.VerboseLogs) console.log('Lengths of blocks after pruning', Object.keys(blocksByHash).length, Object.keys(readableBlocks).length)",
+        "lineStart": 55,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/shardeum/shardeum/dev/CONTRIBUTING.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,493 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-acro5piano-typed-graphqlify",
+    "slug": "acro5piano-typed-graphqlify",
+    "fullName": "acro5piano/typed-graphqlify",
+    "repositoryUrl": "https://github.com/acro5piano/typed-graphqlify",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/acro5piano/typed-graphqlify/main/README.md",
+      "bytes": 15399,
+      "truncated": false,
+      "content": "![release](https://github.com/acro5piano/typed-graphqlify/workflows/release/badge.svg)\n![test](https://github.com/acro5piano/typed-graphqlify/workflows/test/badge.svg)\n[![npm version](https://badge.fury.io/js/typed-graphqlify.svg)](https://badge.fury.io/js/typed-graphqlify)\n[![codecov](https://codecov.io/gh/acro5piano/typed-graphqlify/branch/master/graph/badge.svg)](https://codecov.io/gh/acro5piano/typed-graphqlify)\n\n![image](images/logo-fixed.png)\n\n# typed-graphqlify\n\nBuild Typed GraphQL Queries in TypeScript. A better TypeScript + GraphQL experience.\n\n# Install\n\n```\nnpm install --save typed-graphqlify\n```\n\nOr if you use Yarn:\n\n```\nyarn add typed-graphqlify\n```\n\n# Motivation\n\nWe all know that GraphQL is so great and solves many problems that we have with REST APIs, like overfetching and underfetching. But developing a GraphQL Client in TypeScript is sometimes a bit of pain. Why? Let's take a look at the example we usually have to make.\n\nWhen we use GraphQL library such as Apollo, We have to define a query and its interface like this:\n\n```typescript\ninterface GetUserQueryData {\n  getUser: {\n    id: number\n    name: string\n    bankAccount: {\n      id: number\n      branch?: string\n    }\n  }\n}\n\nconst query = graphql(gql`\n  query getUser {\n    user {\n      id\n      name\n      bankAccount {\n        id\n        branch\n      }\n    }\n  }\n`)\n\napolloClient.query<GetUserQueryData>(query).then(data => ...)\n```\n\nThis is so painful.\n\nThe biggest problem is the redundancy in our codebase, which makes it difficult to keep things in sync. To add a new field to our entity, we have to care about both GraphQL and TypeScript interface. And type checking does not work if we do something wrong.\n\n**typed-graphqlify** comes in to address this issues, based on experience from over a dozen months of developing with GraphQL APIs in TypeScript. The main idea is to have only one source of truth by defining the schema using GraphQL-like object and a bit of helper class. Additional features including graphql-tag, or Fragment can be implemented by other tools like Apollo.\n\n# How to use\n\nDefine GraphQL-like JS Object:\n\n```typescript\nimport { query, types, alias } from 'typed-graphqlify'\n\nconst getUserQuery = query('GetUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    bankAccount: {\n      id: types.number,\n      branch: types.optional.string,\n    },\n  },\n})\n```\n\nNote that we use our `types` helper to define types in the result.\n\nThe `getUserQuery` has `toString()` method which converts the JS object into GraphQL string:\n\n```typescript\nconsole.log(getUserQuery.toString())\n// =>\n//   query getUser {\n//     user {\n//       id\n//       name\n//       bankAccount {\n//         id\n//         branch\n//       }\n//     }\n//   }\n```\n\nFinally, execute the GraphQL and type its result:\n\n```typescript\nimport { executeGraphql } from 'some-graphql-request-library'\n\n// We would like to type this!\nconst data: typeof getUserQuery.data = await executeGraphql(getUserQuery.toString())\n\n// As we cast `data` to `typeof getUserQuery.data`,\n// Now, `data` type looks like this:\n// interface result {\n//   user: {\n//     id: number\n//     name: string\n//     bankAccount: {\n//       id: number\n//       branch?: string\n//     }\n//   }\n// }\n```\n\n![image](https://user-images.githubusercontent.com/10719495/96347801-f5598180-10de-11eb-9283-78998a6a963e.png)\n\n# Features\n\nCurrently `typed-graphqlify` can convert these GraphQL features:\n\n- Operations\n  - Query\n  - Mutation\n  - Subscription\n- Inputs\n  - Variables\n  - Parameters\n- Data structures\n  - Nested object query\n  - Array query\n- Scalar types\n  - `number`\n  - `string`\n  - `boolean`\n  - Enum\n  - Constant\n  - Custom type\n  - Optional types, e.g.) `number | undefined`\n- Fragments\n- Inline Fragments\n\n# Examples\n\n## Basic Query\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```\n\nOr without query name\n\n```graphql\nquery {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery({\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```\n\n## Basic Mutation\n\nUse `mutation`. Note that you should use `alias` to remove arguments.\n\nNote: When `Template Literal Type` is supported officially, we don't have to write `alias`. See https://github.com/acro5piano/typed-graphqlify/issues/158\n\n```graphql\nmutation updateUserMutation($input: UserInput!) {\n  updateUser: updateUser(input: $input) {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { mutation, alias } from 'typed-graphqlify'\n\nmutation('updateUserMutation($input: UserInput!)', {\n  [alias('updateUser', 'updateUser(input: $input)')]: {\n    id: types.number,\n    name: types.string,\n  },\n})\n```\n\nOr, you can also use `params` helper which is useful for inline arguments.\n\n```typescript\nimport { mutation, params, rawString } from 'typed-graphqlify'\n\nmutation('updateUserMutation', {\n  updateUser: params(\n    {\n      input: {\n        name: rawString('Ben'),\n        slug: rawString('/ben'),\n      },\n    },\n    {\n      id: types.number,\n      name: types.string,\n    },\n  ),\n})\n```\n\n## Nested Query\n\nWrite nested objects just like GraphQL.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    parent {\n      id\n      name\n      grandParent {\n        id\n        name\n        children {\n          id\n          name\n        }\n      }\n    }\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    parent: {\n      id: types.number,\n      name: types.string,\n      grandParent: {\n        id: types.number,\n        name: types.string,\n        children: {\n          id: types.number,\n          name: types.string,\n        },\n      },\n    },\n  },\n})\n```\n\n## Array Field\n\nJust add array to your query. This does not change the result, but TypeScript will be aware the field is an array.\n\n```graphql\nquery getUsers {\n  users: users(status: \"active\") {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getUsers', {\n  [alias('users', 'users(status: \"active\")')]: [{\n    id: types.number,\n    name: types.string,\n  )],\n})\n```\n\n## Optional Field\n\nAdd `types.optional` or `optional` helper method to define optional field.\n\n```typescript\nimport { optional, query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.optional.string, // <-- user.name is `string | undefined`\n    bankAccount: optional({      // <-- user.bankAccount is `{ id: number } | undefined`\n      id: types.number,\n    }),\n  },\n}\n```\n\n## Constant field\n\nUse `types.constant` method to define constant field.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    __typename # <-- Always `User`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    __typename: types.constant('User'),\n  },\n})\n```\n\n## Enum field\n\nUse `types.oneOf` method to define Enum field. It accepts an instance of `Array`, `Object` and `Enum`.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    type # <-- `STUDENT` or `TEACHER`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = ['STUDENT', 'TEACHER'] as const\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = {\n  STUDENT: 'STUDENT',\n  TEACHER: 'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\nYou can also use `enum`:\n\n**Deprecated: Don't use enum, use array or plain object to define enum if possible. typed-graphqlify can't guarantee inferred type is correct.**\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nenum UserType {\n  'STUDENT',\n  'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(UserType),\n  },\n})\n```\n\n## Field with arguments\n\nUse `params` to define field with arguments.\n\n```graphql\nquery getUser {\n  user {\n    id\n    createdAt(format: \"d.m.Y\")\n  }\n}\n```\n\n```typescript\nimport { query, types, params, rawString } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    createdAt: params({ format: rawString('d.m.Y') }, types.string),\n  },\n})\n```\n\n## Multiple Queries\n\nAdd other queries at the same level of the other query.\n\n```graphql\nquery getFatherAndMother {\n  father {\n    id\n    name\n  }\n  mother {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getFatherAndMother', {\n  father: {\n    id: types.number,\n    name: types.string,\n  },\n  mother: {\n    id: types.number,\n    name: types.number,\n  },\n})\n```\n\n## Query Alias\n\nQuery alias is implemented via a dynamic property.\n\n```graphql\nquery getMaleUser {\n  maleUser: user {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getMaleUser', {\n  [alias('maleUser', 'user')]: {\n    id: types.number,\n    name: types.string,\n  },\n}\n```\n\n## Standard fragments\n\nUse the `fragment` helper to create GraphQL Fragment, and spread the result into places the fragment is used.\n\n```graphql\nquery {\n  user: user(id: 1) {\n    ...userFragment\n  }\n  maleUsers: users(sex: MALE) {\n    ...userFragment\n  }\n}\n\nfragment userFragment on User {\n  id\n  name\n  bankAccount {\n    ...bankAccountFragment\n  }\n}\n\nfragment bankAccountFragment on BankAccount {\n  id\n  branch\n}\n```\n\n```typescript\nimport { alias, fragment, query } from 'typed-graphqlify'\n\nconst bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', {\n  id: types.number,\n  branch: types.string,\n})\n\nconst userFragment = fragment('userFragment', 'User', {\n  id: types.number,\n  name: types.string,\n  bankAccount: {\n    ...bankAccountFragment,\n  },\n})\n\nquery({\n  [alias('user', 'user(id: 1)')], {\n    ...userFragment,\n  },\n  [alias('maleUsers', 'users(sex: MALE)')], {\n    ...userFragment,\n  },\n}\n```\n\n## Inline Fragment\n\nUse `on` helper to write inline fragments.\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      primaryFunction\n    }\n    ... on Human {\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { on, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...on('Droid', {\n      primaryFunction: types.string,\n    }),\n    ...on('Human', {\n      height: types.number,\n    }),\n  },\n})\n```\n\nIf you are using a discriminated union pattern, then you can use the `onUnion` helper, which will automatically generate the union type for you:\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      kind\n      primaryFunction\n    }\n    ... on Human {\n      kind\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { onUnion, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...onUnion({\n      Droid: {\n        kind: types.constant('Droid'),\n        primaryFunction: types.string,\n      },\n      Human: {\n        kind: types.constant('Human'),\n        height: types.number,\n      },\n    }),\n  },\n})\n```\n\nThis function will return a type of `A | B`, meaning that you can use the following logic to differentiate between the 2 types:\n\n```typescript\nconst droidOrHuman = queryResult.hero\nif (droidOrHuman.kind === 'Droid') {\n  const droid = droidOrHuman\n  // ... handle droid\n} else if (droidOrHument.kind === 'Human') {\n  const human = droidOrHuman\n  // ... handle human\n}\n```\n\n## Directive\n\nDirective is not supported, but you can use `alias` to render it.\n\n```graphql\nquery {\n  myState: myState @client\n}\n```\n\n```typescript\nimport { alias, query } from 'typed-graphqlify'\n\nquery({\n  [alias('myState', 'myState @client')]: types.string,\n})\n```\n\nSee more examples at [`src/__tests__/index.test.ts`](https://github.com/acro5piano/typed-graphqlify/blob/master/src/__tests__/index.test.ts)\n\n# Usage with React Native\n\nThis library uses `Symbol` and `Map`, meaning that if you are targeting ES5 and lower, you will need to polyfill both of them.\n\nSo, you may need to import `babel-polyfill` in `App.tsx`.\n\n```typescript\nimport 'babel-polyfill'\nimport * as React from 'react'\nimport { View, Text } from 'react-native'\nimport { query, types } from 'typed-graphqlify'\n\nconst queryString = query({\n  getUser: {\n    user: {\n      id: types.number,\n    },\n  },\n})\n\nexport class App extends React.Component<{}> {\n  render() {\n    return (\n      <View>\n        <Text>{queryString}</Text>\n      </View>\n    )\n  }\n}\n```\n\nSee: https://github.com/facebook/react-native/issues/18932\n\n# Why not use `apollo client:codegen`?\n\nThere are some GraphQL -> TypeScript convertion tools. The most famous one is Apollo codegen:\n\nhttps://github.com/apollographql/apollo-tooling#apollo-clientcodegen-output\n\nIn this section, we will go over why `typed-graphqlify` is a good alternative.\n\nDisclaimer: I am not a heavy user of Apollo codegen, so the following points could be wrong. And I totally don't mean disrespect Apollo codegen.\n\n## Simplicity\n\nApollo codegen is a great tool. In addition to generating query interfaces, it does a lot of tasks including downloading schemas, schema validation, fragment spreading, etc.\n\nHowever, great usability is the tradeoff of complexity.\n\nThere are some issues to generate interfaces with Apollo codegen.\n\n- https://github.com/apollographql/apollo-tooling/issues/791\n- https://github.com/apollographql/apollo-tooling/issues/678\n\nI (and maybe everyone) don't know the exact reasons, but Apollo's codebase is too large to find out what the problem is.\n\nOn the other hand, `typed-graphqlify` is as simple as possible by design, and the logic is quite easy. If some issues happen, we can fix them easily.\n\n## Multiple Schemas problem\n\nCurrently Apollo codegen cannot handle multiple schemas.\n\n- https://github.com/apollographql/apollo-tooling/issues/588\n- https://github.com/apollographql/apollo-tooling/issues/554\n\nAlthough I know this is a kind of edge case, but if we have the same type name on different schemas, which schema is used?\n\n## typed-graphqlify works even without schema\n\nSome graphql frameworks, such as laravel-graphql, cannot print schema as far as I know.\nI agree that we should avoid to use such frameworks, but there must be situations that we cannot get graphql schema for some reasons.\n\n## Write GraphQL programmatically\n\nIt is useful to write GraphQL programmatically, although that is an edge case.\n\nImagine AWS management console:\n\n![image](https://user-images.githubusercontent.com/10719495/50487625-79420580-0a42-11e9-882f-2b5d571ebd13.png)\n\nIf you build something like that with GraphQL, you have to build GraphQL dynamically and programmatically.\n\ntyped-graphqlify works for such cases without losing type information.\n\n# Contributing\n\nTo get started with a development installation of the typed-graphqlify, follow the instructions at our [Contribution Guide](./CONTRIBUTING.md).\n\n# Thanks\n\nInspired by\n\n- https://github.com/kadirahq/graphqlify\n- https://github.com/19majkel94/type-graphql\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/acro5piano/typed-graphqlify/main/CONTRIBUTING.md",
+        "content": "## Thank you\n\nFirst off, thanks for your interest in typed-graphlify and for wanting to contribute!\n\n## Installation\n\nAfter cheking out the repo, to install:\n\n```\nyarn install\n```\n\nAnd confirm that you can successfully build typed-graphqlify:\n\n```\nyarn build\n```\n\nAnd run test to confirm that everything works as expected:\n\n```\nyarn test\n```\n\n## Development process\n\n- Fork it\n- Add your commit\n- Send PR to `master` branch\n\nAnd then maintainer (currently only @acro5piano) will review your code. We might request changes, so please discuss with us.\n\n## Release\n\n@acro5piano will do the following to update version:\n\n- Create new branch from master e.g.) `git checkout -b 2.2.0`\n- Edit `package.json` and bump version\n- Add summary to `Changelog.md`\n- Create a pull request to `master`\n- Merge it\n- Add new release from `master` on GitHub\n- Then, a new version will be publisehd to NPM automatically via GitHub Actions\n\n## Versioning\n\nWe follow semantic versioning.\n",
+        "bytes": 966,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/acro5piano/typed-graphqlify/main/CHANGELOG.md",
+        "content": "# Changelog\n\n## 3.1.6\n\n- Update deps by @acro5piano\n- Remove typescript as a peer dependency by @kevinsimper in https://github.com/acro5piano/typed-graphqlify/pull/344\n\n## 3.1.5\n\n### New Features\n\n- Update deps by @acro5piano\n- Fix index.test.ts link in README.md by @vkrol in https://github.com/acro5piano/typed-graphqlify/pull/267\n- Export all files by @acro5piano\n- Replace husky with simple-git-hooks by @acro5piano in https://github.com/acro5piano/typed-graphqlify/pull/334\n\n### New Contributors\n\n- @vkrol made their first contribution in https://github.com/acro5piano/typed-graphqlify/pull/267\n\n**Full Changelog**: https://github.com/acro5piano/typed-graphqlify/compare/v3.1.4...v3.1.5\n\n## 3.1.4\n\n- Update deps by @acro5piano\n\n## 3.1.2\n\n- Update deps by @acro5piano\n\n## 3.1.1\n\n- Keep comments in compiled code by @acro5piano\n\n## 3.1.0\n\n- Parameter Arrays #209 by @alewgbl\n\n## 3.0.3\n\n- Bump deps by @acro5piano\n\n## 3.0.2\n\n- Add QueryObject and CompiledResult to index.ts by @GSA05\n- Bump deps by @acro5piano\n\n## 3.0.1\n\n- Fix null in params by @acro5piano\n- Bump deps by @acro5piano\n\n## 3.0.0\n\n⚠ Breaking: `query`, `mutation`, `subscription` now returns `CompiledResult` (not returns GraphQL string).\n\n```typescript\ninterface CompiledResult<D, V> {\n  toString: () => string\n  data: D\n  variable: V\n  result: { data: D }\n}\n```\n\n**Migration Guide**\n\n2.x\n\n```typescript\nconst queryObject = {\n  user: {\n    id: types.number,\n    name: types.string,\n    bankAccount: {\n      id: types.number,\n      branch: types.string,\n    },\n  },\n}\n\nconst queryString = query('GetUser', queryObject)\n\ntype Result = typeof queryObject\n```\n\n3.x\n\n```typescript\nconst q = query('GetUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    bankAccount: {\n      id: types.number,\n      branch: types.string,\n    },\n  },\n})\n\nconst queryString = q.toString()\n\ntype Result = typeof q.data\n```\n\n## 2.4.2\n\n- Bump deps by @acro5piano\n\n## 2.4.1\n\n- Bump deps by @acro5piano\n\n## 2.4.0\n\n- Allow render a single fragment by @kevinsimper\n\n## 2.3.0\n\n- Array enum support by @acro5piano\n- Make enum to accept both `ValueOf<T>` and `keyof T` by @acro5piano\n\n## 2.2.3\n\n- Fix vulnerability, and typing by @acro5piano\n\n## 2.2.2\n\n- Use `ValueOf<T>` instead of `keyof T` in types.enum by @acro5piano\n\n## 2.2.1\n\n- Fix rollup config: exluding 'tslib' by @acro5piano\n\n## 2.2.0\n\n- union fragment support by @luvies\n\n## 2.1.1\n\n- Fix function export by @acro5piano\n\n## 2.1.0\n\n**Features**\n\n- Fragment support by @luvies\n\n**Breaking changes**\n\n- `query`, `mutation`, `subscription` are now top-level export by @acro5piano\n- Replace `__params` with `params` helper by @luvies\n\nFor more detail, please see https://github.com/acro5piano/typed-graphqlify/pull/54\n\n## 2.0.11-alpha\n\n- Add rawString helper function by @Zzzen\n\n## 2.0.10-alpha\n\n- Refactor rendering GraphQL\n- Fix #41\n\nAll by @luvies\n\n## 2.0.9-alpha\n\n- fix Using a scalar in an array outputs incorrect GraphQL @acro5piano and @luvies\n\n## 2.0.8-alpha\n\n- Bugfix: Nested fragment objects by @luvies\n\n## 2.0.7-alpha\n\n- Add npmignore files by @acro5piano\n\n## 2.0.6-alpha\n\n- Add custom scalar property by @luvies and @acro5piano\n\n## 2.0.5-alpha\n\n- Support inline fragment by @acro5piano\n\n## 2.0.4-alpha\n\n- Support for nested params added by @mlegenhausen\n\n## 2.0.3-alpha\n\n- Add type inference to query alias by @acro5piano\n\n## 2.0.2-alpha\n\n- add alias feature by @YardWill\n\n## 2.0.1-alpha\n\n- Delete type helper and fix readme by @acro5piano\n\n## 2.0.0-alpha\n\n- Split the code and Overload the query function by @YardWill\n\n## 1.0.1\n\n- Adds a proper ES6 entry point by Jiri Spac @capaj\n- Removed superfluous TS strict options by @arjunyel\n\n## 1.0.0\n\n- Instead of passing the type of the graphql operation as first parameter typed-graphqlify now has methods on the `graphqlify` exported object by Jiri Spac @capaj\n\n## 0.2.0\n\n- First stable release by Kazuya Gosho @acro5piano\n",
+        "bytes": 3890,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/acro5piano/typed-graphqlify/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at ketsume0211@gmail.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq\n",
+        "bytes": 3353,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "typed-graphqlify",
+        "level": 1,
+        "markdown": "Build Typed GraphQL Queries in TypeScript. A better TypeScript + GraphQL experience.",
+        "plainText": "Build Typed GraphQL Queries in TypeScript. A better TypeScript + GraphQL experience."
+      },
+      {
+        "title": "Install",
+        "level": 1,
+        "markdown": "```\nnpm install --save typed-graphqlify\n```\n\nOr if you use Yarn:\n\n```\nyarn add typed-graphqlify\n```",
+        "plainText": "npm install --save typed-graphqlify Or if you use Yarn: yarn add typed-graphqlify"
+      },
+      {
+        "title": "Motivation",
+        "level": 1,
+        "markdown": "We all know that GraphQL is so great and solves many problems that we have with REST APIs, like overfetching and underfetching. But developing a GraphQL Client in TypeScript is sometimes a bit of pain. Why? Let's take a look at the example we usually have to make.\n\nWhen we use GraphQL library such as Apollo, We have to define a query and its interface like this:\n\n```typescript\ninterface GetUserQueryData {\n  getUser: {\n    id: number\n    name: string\n    bankAccount: {\n      id: number\n      branch?: string\n    }\n  }\n}\n\nconst query = graphql(gql`\n  query getUser {\n    user {\n      id\n      name\n      bankAccount {\n        id\n        branch\n      }\n    }\n  }\n`)\n\napolloClient.query<GetUserQueryData>(query).then(data => ...)\n```\n\nThis is so painful.\n\nThe biggest problem is the redundancy in our codebase, which makes it difficult to keep things in sync. To add a new field to our entity, we have to care about both GraphQL and TypeScript interface. And type checking does not work if we do something wrong.\n\n**typed-graphqlify** comes in to address this issues, based on experience from over a dozen months of developing with GraphQL APIs in TypeScript. The main idea is to have only one source of truth by defining the schema using GraphQL-like object and a bit of helper class. Additional features including graphql-tag, or Fragment can be implemented by other tools like Apollo.",
+        "plainText": "We all know that GraphQL is so great and solves many problems that we have with REST APIs, like overfetching and underfetching. But developing a GraphQL Client in TypeScript is sometimes a bit of pain. Why? Let's take a look at the example we usually have to make. When we use GraphQL library such as Apollo, We have to define a query and its interface like this: typescript interface GetUserQueryData { getUser: { id: number name: string bankAccount: { id: number branch?: string } } } const query = graphql(gql query getUser { user { id name bankAccount { id branch } } } ) apolloClient.query (query).then(data => ...) This is so painful. The biggest problem is the redundancy in our codebase, which makes it difficult to keep things in sync. To add a new field to our entity, we have to care about both GraphQL and TypeScript interface. And type checking does not work if we do something wrong. **typed-graphqlify** comes in to address this issues, based on experience from over a dozen months of developing with GraphQL APIs in TypeScript. The main idea is to have only one source of truth by defining the schema using GraphQL-like object and a bit of helper class. Additional features including graphql-tag, or Fragment can be implemented by other tools like Apollo."
+      },
+      {
+        "title": "How to use",
+        "level": 1,
+        "markdown": "Define GraphQL-like JS Object:\n\n```typescript\nimport { query, types, alias } from 'typed-graphqlify'\n\nconst getUserQuery = query('GetUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    bankAccount: {\n      id: types.number,\n      branch: types.optional.string,\n    },\n  },\n})\n```\n\nNote that we use our `types` helper to define types in the result.\n\nThe `getUserQuery` has `toString()` method which converts the JS object into GraphQL string:\n\n```typescript\nconsole.log(getUserQuery.toString())\n// =>\n//   query getUser {\n//     user {\n//       id\n//       name\n//       bankAccount {\n//         id\n//         branch\n//       }\n//     }\n//   }\n```\n\nFinally, execute the GraphQL and type its result:\n\n```typescript\nimport { executeGraphql } from 'some-graphql-request-library'\n\n// We would like to type this!\nconst data: typeof getUserQuery.data = await executeGraphql(getUserQuery.toString())\n\n// As we cast `data` to `typeof getUserQuery.data`,\n// Now, `data` type looks like this:\n// interface result {\n//   user: {\n//     id: number\n//     name: string\n//     bankAccount: {\n//       id: number\n//       branch?: string\n//     }\n//   }\n// }\n```\n\n![image](https://user-images.githubusercontent.com/10719495/96347801-f5598180-10de-11eb-9283-78998a6a963e.png)",
+        "plainText": "Define GraphQL-like JS Object: typescript import { query, types, alias } from 'typed-graphqlify' const getUserQuery = query('GetUser', { user: { id: types.number, name: types.string, bankAccount: { id: types.number, branch: types.optional.string, }, }, }) Note that we use our types helper to define types in the result. The getUserQuery has toString() method which converts the JS object into GraphQL string: typescript console.log(getUserQuery.toString()) // => // query getUser { // user { // id // name // bankAccount { // id // branch // } // } // } Finally, execute the GraphQL and type its result: typescript import { executeGraphql } from 'some-graphql-request-library' // We would like to type this! const data: typeof getUserQuery.data = await executeGraphql(getUserQuery.toString()) // As we cast data to typeof getUserQuery.data, // Now, data type looks like this: // interface result { // user: { // id: number // name: string // bankAccount: { // id: number // branch?: string // } // } // }"
+      },
+      {
+        "title": "Features",
+        "level": 1,
+        "markdown": "Currently `typed-graphqlify` can convert these GraphQL features:\n\n- Operations\n  - Query\n  - Mutation\n  - Subscription\n- Inputs\n  - Variables\n  - Parameters\n- Data structures\n  - Nested object query\n  - Array query\n- Scalar types\n  - `number`\n  - `string`\n  - `boolean`\n  - Enum\n  - Constant\n  - Custom type\n  - Optional types, e.g.) `number | undefined`\n- Fragments\n- Inline Fragments",
+        "plainText": "Currently typed-graphqlify can convert these GraphQL features: - Operations - Query - Mutation - Subscription - Inputs - Variables - Parameters - Data structures - Nested object query - Array query - Scalar types - number - string - boolean - Enum - Constant - Custom type - Optional types, e.g.) number | undefined - Fragments - Inline Fragments"
+      },
+      {
+        "title": "Examples",
+        "level": 1,
+        "markdown": "## Basic Query\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```\n\nOr without query name\n\n```graphql\nquery {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery({\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```\n\n## Basic Mutation\n\nUse `mutation`. Note that you should use `alias` to remove arguments.\n\nNote: When `Template Literal Type` is supported officially, we don't have to write `alias`. See https://github.com/acro5piano/typed-graphqlify/issues/158\n\n```graphql\nmutation updateUserMutation($input: UserInput!) {\n  updateUser: updateUser(input: $input) {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { mutation, alias } from 'typed-graphqlify'\n\nmutation('updateUserMutation($input: UserInput!)', {\n  [alias('updateUser', 'updateUser(input: $input)')]: {\n    id: types.number,\n    name: types.string,\n  },\n})\n```\n\nOr, you can also use `params` helper which is useful for inline arguments.\n\n```typescript\nimport { mutation, params, rawString } from 'typed-graphqlify'\n\nmutation('updateUserMutation', {\n  updateUser: params(\n    {\n      input: {\n        name: rawString('Ben'),\n        slug: rawString('/ben'),\n      },\n    },\n    {\n      id: types.number,\n      name: types.string,\n    },\n  ),\n})\n```\n\n## Nested Query\n\nWrite nested objects just like GraphQL.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    parent {\n      id\n      name\n      grandParent {\n        id\n        name\n        children {\n          id\n          name\n        }\n      }\n    }\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    parent: {\n      id: types.number,\n      name: types.string,\n      grandParent: {\n        id: types.number,\n        name: types.string,\n        children: {\n          id: types.number,\n          name: types.string,\n        },\n      },\n    },\n  },\n})\n```\n\n## Array Field\n\nJust add array to your query. This does not change the result, but TypeScript will be aware the field is an array.\n\n```graphql\nquery getUsers {\n  users: users(status: \"active\") {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getUsers', {\n  [alias('users', 'users(status: \"active\")')]: [{\n    id: types.number,\n    name: types.string,\n  )],\n})\n```\n\n## Optional Field\n\nAdd `types.optional` or `optional` helper method to define optional field.\n\n```typescript\nimport { optional, query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.optional.string, // <-- user.name is `string | undefined`\n    bankAccount: optional({      // <-- user.bankAccount is `{ id: number } | undefined`\n      id: types.number,\n    }),\n  },\n}\n```\n\n## Constant field\n\nUse `types.constant` method to define constant field.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    __typename # <-- Always `User`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    __typename: types.constant('User'),\n  },\n})\n```\n\n## Enum field\n\nUse `types.oneOf` method to define Enum field. It accepts an instance of `Array`, `Object` and `Enum`.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    type # <-- `STUDENT` or `TEACHER`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = ['STUDENT', 'TEACHER'] as const\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = {\n  STUDENT: 'STUDENT',\n  TEACHER: 'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\nYou can also use `enum`:\n\n**Deprecated: Don't use enum, use array or plain object to define enum if possible. typed-graphqlify can't guarantee inferred type is correct.**\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nenum UserType {\n  'STUDENT',\n  'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(UserType),\n  },\n})\n```\n\n## Field with arguments\n\nUse `params` to define field with arguments.\n\n```graphql\nquery getUser {\n  user {\n    id\n    createdAt(format: \"d.m.Y\")\n  }\n}\n```\n\n```typescript\nimport { query, types, params, rawString } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    createdAt: params({ format: rawString('d.m.Y') }, types.string),\n  },\n})\n```\n\n## Multiple Queries\n\nAdd other queries at the same level of the other query.\n\n```graphql\nquery getFatherAndMother {\n  father {\n    id\n    name\n  }\n  mother {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getFatherAndMother', {\n  father: {\n    id: types.number,\n    name: types.string,\n  },\n  mother: {\n    id: types.number,\n    name: types.number,\n  },\n})\n```\n\n## Query Alias\n\nQuery alias is implemented via a dynamic property.\n\n```graphql\nquery getMaleUser {\n  maleUser: user {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getMaleUser', {\n  [alias('maleUser', 'user')]: {\n    id: types.number,\n    name: types.string,\n  },\n}\n```\n\n## Standard fragments\n\nUse the `fragment` helper to create GraphQL Fragment, and spread the result into places the fragment is used.\n\n```graphql\nquery {\n  user: user(id: 1) {\n    ...userFragment\n  }\n  maleUsers: users(sex: MALE) {\n    ...userFragment\n  }\n}\n\nfragment userFragment on User {\n  id\n  name\n  bankAccount {\n    ...bankAccountFragment\n  }\n}\n\nfragment bankAccountFragment on BankAccount {\n  id\n  branch\n}\n```\n\n```typescript\nimport { alias, fragment, query } from 'typed-graphqlify'\n\nconst bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', {\n  id: types.number,\n  branch: types.string,\n})\n\nconst userFragment = fragment('userFragment', 'User', {\n  id: types.number,\n  name: types.string,\n  bankAccount: {\n    ...bankAccountFragment,\n  },\n})\n\nquery({\n  [alias('user', 'user(id: 1)')], {\n    ...userFragment,\n  },\n  [alias('maleUsers', 'users(sex: MALE)')], {\n    ...userFragment,\n  },\n}\n```\n\n## Inline Fragment\n\nUse `on` helper to write inline fragments.\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      primaryFunction\n    }\n    ... on Human {\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { on, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...on('Droid', {\n      primaryFunction: types.string,\n    }),\n    ...on('Human', {\n      height: types.number,\n    }),\n  },\n})\n```\n\nIf you are using a discriminated union pattern, then you can use the `onUnion` helper, which will automatically generate the union type for you:\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      kind\n      primaryFunction\n    }\n    ... on Human {\n      kind\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { onUnion, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...onUnion({\n      Droid: {\n        kind: types.constant('Droid'),\n        primaryFunction: types.string,\n      },\n      Human: {\n        kind: types.constant('Human'),\n        height: types.number,\n      },\n    }),\n  },\n})\n```\n\nThis function will return a type of `A | B`, meaning that you can use the following logic to differentiate between the 2 types:\n\n```typescript\nconst droidOrHuman = queryResult.hero\nif (droidOrHuman.kind === 'Droid') {\n  const droid = droidOrHuman\n  // ... handle droid\n} else if (droidOrHument.kind === 'Human') {\n  const human = droidOrHuman\n  // ... handle human\n}\n```\n\n## Directive\n\nDirective is not supported, but you can use `alias` to render it.\n\n```graphql\nquery {\n  myState: myState @client\n}\n```\n\n```typescript\nimport { alias, query } from 'typed-graphqlify'\n\nquery({\n  [alias('myState', 'myState @client')]: types.string,\n})\n```\n\nSee more examples at [`src/__tests__/index.test.ts`](https://github.com/acro5piano/typed-graphqlify/blob/master/src/__tests__/index.test.ts)",
+        "plainText": "## Basic Query graphql query getUser { user { id name isActive } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, isActive: types.boolean, }, }) Or without query name graphql query { user { id name isActive } } typescript import { query, types } from 'typed-graphqlify' query({ user: { id: types.number, name: types.string, isActive: types.boolean, }, }) ## Basic Mutation Use mutation. Note that you should use alias to remove arguments. Note: When Template Literal Type is supported officially, we don't have to write alias. See https://github.com/acro5piano/typed-graphqlify/issues/158 graphql mutation updateUserMutation($input: UserInput!) { updateUser: updateUser(input: $input) { id name } } typescript import { mutation, alias } from 'typed-graphqlify' mutation('updateUserMutation($input: UserInput!)', { [alias('updateUser', 'updateUser(input: $input)')]: { id: types.number, name: types.string, }, }) Or, you can also use params helper which is useful for inline arguments. typescript import { mutation, params, rawString } from 'typed-graphqlify' mutation('updateUserMutation', { updateUser: params( { input: { name: rawString('Ben'), slug: rawString('/ben'), }, }, { id: types.number, name: types.string, }, ), }) ## Nested Query Write nested objects just like GraphQL. graphql query getUser { user { id name parent { id name grandParent { id name children { id name } } } } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, parent: { id: types.number, name: types.string, grandParent: { id: types.number, name: types.string, children: { id: types.number, name: types.string, }, }, }, }, }) ## Array Field Just add array to your query. This does not change the result, but TypeScript will be aware the field is an array. graphql query getUsers { users: users(status: \"active\") { id name } } typescript import { alias, query, types } from 'typed-graphqlify' query('getUsers', { [alias('users', 'users(status: \"active\")')]: [{ id: types.number, name: types.string, )], }) ## Optional Field Add types.optional or optional helper method to define optional field. typescript import { optional, query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.optional.string, // <-- user.name is string | undefined bankAccount: optional({ // <-- user.bankAccount is { id: number } | undefined id: types.number, }), }, } ## Constant field Use types.constant method to define constant field. graphql query getUser { user { id name __typename # <-- Always User } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, __typename: types.constant('User'), }, }) ## Enum field Use types.oneOf method to define Enum field. It accepts an instance of Array, Object and Enum. graphql query getUser { user { id name type # <-- STUDENT or TEACHER } } typescript import { query, types } from 'typed-graphqlify' const userType = ['STUDENT', 'TEACHER'] as const query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(userType), }, }) typescript import { query, types } from 'typed-graphqlify' const userType = { STUDENT: 'STUDENT', TEACHER: 'TEACHER', } query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(userType), }, }) You can also use enum: **Deprecated: Don't use enum, use array or plain object to define enum if possible. typed-graphqlify can't guarantee inferred type is correct.** typescript import { query, types } from 'typed-graphqlify' enum UserType { 'STUDENT', 'TEACHER', } query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(UserType), }, }) ## Field with arguments Use params to define field with arguments. graphql query getUser { user { id createdAt(format: \"d.m.Y\") } } typescript import { query, types, params, rawString } from 'typed-graphqlify' query('getUser', { user: { id: types.number, createdAt: params({ format: rawString('d.m.Y') }, types.string), }, }) ## Multiple Queries Add other queries at the same level of the other query. graphql query getFatherAndMother { father { id name } mother { id name } } typescript import { query, types } from 'typed-graphqlify' query('getFatherAndMother', { father: { id: types.number, name: types.string, }, mother: { id: types.number, name: types.number, }, }) ## Query Alias Query alias is implemented via a dynamic property. graphql query getMaleUser { maleUser: user { id name } } typescript import { alias, query, types } from 'typed-graphqlify' query('getMaleUser', { [alias('maleUser', 'user')]: { id: types.number, name: types.string, }, } ## Standard fragments Use the fragment helper to create GraphQL Fragment, and spread the result into places the fragment is used. graphql query { user: user(id: 1) { ...userFragment } maleUsers: users(sex: MALE) { ...userFragment } } fragment userFragment on User { id name bankAccount { ...bankAccountFragment } } fragment bankAccountFragment on BankAccount { id branch } typescript import { alias, fragment, query } from 'typed-graphqlify' const bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', { id: types.number, branch: types.string, }) const userFragment = fragment('userFragment', 'User', { id: types.number, name: types.string, bankAccount: { ...bankAccountFragment, }, }) query({ [alias('user', 'user(id: 1)')], { ...userFragment, }, [alias('maleUsers', 'users(sex: MALE)')], { ...userFragment, }, } ## Inline Fragment Use on helper to write inline fragments. graphql query getHeroForEpisode { hero { id ... on Droid { primaryFunction } ... on Human { height } } } typescript import { on, query, types } from 'typed-graphqlify' query('getHeroForEpisode', { hero: { id: types.number, ...on('Droid', { primaryFunction: types.string, }), ...on('Human', { height: types.number, }), }, }) If you are using a discriminated union pattern, then you can use the onUnion helper, which will automatically generate the union type for you: graphql query getHeroForEpisode { hero { id ... on Droid { kind primaryFunction } ... on Human { kind height } } } typescript import { onUnion, query, types } from 'typed-graphqlify' query('getHeroForEpisode', { hero: { id: types.number, ...onUnion({ Droid: { kind: types.constant('Droid'), primaryFunction: types.string, }, Human: { kind: types.constant('Human'), height: types.number, }, }), }, }) This function will return a type of A | B, meaning that you can use the following logic to differentiate between the 2 types: typescript const droidOrHuman = queryResult.hero if (droidOrHuman.kind === 'Droid') { const droid = droidOrHuman // ... handle droid } else if (droidOrHument.kind === 'Human') { const human = droidOrHuman // ... handle human } ## Directive Directive is not supported, but you can use alias to render it. graphql query { myState: myState @client } typescript import { alias, query } from 'typed-graphqlify' query({ [alias('myState', 'myState @client')]: types.string, }) See more examples at src/__tests__/index.test.ts"
+      },
+      {
+        "title": "Basic Query",
+        "level": 2,
+        "markdown": "```graphql\nquery getUser {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```\n\nOr without query name\n\n```graphql\nquery {\n  user {\n    id\n    name\n    isActive\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery({\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})\n```",
+        "plainText": "graphql query getUser { user { id name isActive } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, isActive: types.boolean, }, }) Or without query name graphql query { user { id name isActive } } typescript import { query, types } from 'typed-graphqlify' query({ user: { id: types.number, name: types.string, isActive: types.boolean, }, })"
+      },
+      {
+        "title": "Basic Mutation",
+        "level": 2,
+        "markdown": "Use `mutation`. Note that you should use `alias` to remove arguments.\n\nNote: When `Template Literal Type` is supported officially, we don't have to write `alias`. See https://github.com/acro5piano/typed-graphqlify/issues/158\n\n```graphql\nmutation updateUserMutation($input: UserInput!) {\n  updateUser: updateUser(input: $input) {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { mutation, alias } from 'typed-graphqlify'\n\nmutation('updateUserMutation($input: UserInput!)', {\n  [alias('updateUser', 'updateUser(input: $input)')]: {\n    id: types.number,\n    name: types.string,\n  },\n})\n```\n\nOr, you can also use `params` helper which is useful for inline arguments.\n\n```typescript\nimport { mutation, params, rawString } from 'typed-graphqlify'\n\nmutation('updateUserMutation', {\n  updateUser: params(\n    {\n      input: {\n        name: rawString('Ben'),\n        slug: rawString('/ben'),\n      },\n    },\n    {\n      id: types.number,\n      name: types.string,\n    },\n  ),\n})\n```",
+        "plainText": "Use mutation. Note that you should use alias to remove arguments. Note: When Template Literal Type is supported officially, we don't have to write alias. See https://github.com/acro5piano/typed-graphqlify/issues/158 graphql mutation updateUserMutation($input: UserInput!) { updateUser: updateUser(input: $input) { id name } } typescript import { mutation, alias } from 'typed-graphqlify' mutation('updateUserMutation($input: UserInput!)', { [alias('updateUser', 'updateUser(input: $input)')]: { id: types.number, name: types.string, }, }) Or, you can also use params helper which is useful for inline arguments. typescript import { mutation, params, rawString } from 'typed-graphqlify' mutation('updateUserMutation', { updateUser: params( { input: { name: rawString('Ben'), slug: rawString('/ben'), }, }, { id: types.number, name: types.string, }, ), })"
+      },
+      {
+        "title": "Nested Query",
+        "level": 2,
+        "markdown": "Write nested objects just like GraphQL.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    parent {\n      id\n      name\n      grandParent {\n        id\n        name\n        children {\n          id\n          name\n        }\n      }\n    }\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    parent: {\n      id: types.number,\n      name: types.string,\n      grandParent: {\n        id: types.number,\n        name: types.string,\n        children: {\n          id: types.number,\n          name: types.string,\n        },\n      },\n    },\n  },\n})\n```",
+        "plainText": "Write nested objects just like GraphQL. graphql query getUser { user { id name parent { id name grandParent { id name children { id name } } } } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, parent: { id: types.number, name: types.string, grandParent: { id: types.number, name: types.string, children: { id: types.number, name: types.string, }, }, }, }, })"
+      },
+      {
+        "title": "Array Field",
+        "level": 2,
+        "markdown": "Just add array to your query. This does not change the result, but TypeScript will be aware the field is an array.\n\n```graphql\nquery getUsers {\n  users: users(status: \"active\") {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getUsers', {\n  [alias('users', 'users(status: \"active\")')]: [{\n    id: types.number,\n    name: types.string,\n  )],\n})\n```",
+        "plainText": "Just add array to your query. This does not change the result, but TypeScript will be aware the field is an array. graphql query getUsers { users: users(status: \"active\") { id name } } typescript import { alias, query, types } from 'typed-graphqlify' query('getUsers', { [alias('users', 'users(status: \"active\")')]: [{ id: types.number, name: types.string, )], })"
+      },
+      {
+        "title": "Optional Field",
+        "level": 2,
+        "markdown": "Add `types.optional` or `optional` helper method to define optional field.\n\n```typescript\nimport { optional, query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.optional.string, // <-- user.name is `string | undefined`\n    bankAccount: optional({      // <-- user.bankAccount is `{ id: number } | undefined`\n      id: types.number,\n    }),\n  },\n}\n```",
+        "plainText": "Add types.optional or optional helper method to define optional field. typescript import { optional, query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.optional.string, // <-- user.name is string | undefined bankAccount: optional({ // <-- user.bankAccount is { id: number } | undefined id: types.number, }), }, }"
+      },
+      {
+        "title": "Constant field",
+        "level": 2,
+        "markdown": "Use `types.constant` method to define constant field.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    __typename # <-- Always `User`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    __typename: types.constant('User'),\n  },\n})\n```",
+        "plainText": "Use types.constant method to define constant field. graphql query getUser { user { id name __typename # <-- Always User } } typescript import { query, types } from 'typed-graphqlify' query('getUser', { user: { id: types.number, name: types.string, __typename: types.constant('User'), }, })"
+      },
+      {
+        "title": "Enum field",
+        "level": 2,
+        "markdown": "Use `types.oneOf` method to define Enum field. It accepts an instance of `Array`, `Object` and `Enum`.\n\n```graphql\nquery getUser {\n  user {\n    id\n    name\n    type # <-- `STUDENT` or `TEACHER`\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = ['STUDENT', 'TEACHER'] as const\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nconst userType = {\n  STUDENT: 'STUDENT',\n  TEACHER: 'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})\n```\n\nYou can also use `enum`:\n\n**Deprecated: Don't use enum, use array or plain object to define enum if possible. typed-graphqlify can't guarantee inferred type is correct.**\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nenum UserType {\n  'STUDENT',\n  'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(UserType),\n  },\n})\n```",
+        "plainText": "Use types.oneOf method to define Enum field. It accepts an instance of Array, Object and Enum. graphql query getUser { user { id name type # <-- STUDENT or TEACHER } } typescript import { query, types } from 'typed-graphqlify' const userType = ['STUDENT', 'TEACHER'] as const query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(userType), }, }) typescript import { query, types } from 'typed-graphqlify' const userType = { STUDENT: 'STUDENT', TEACHER: 'TEACHER', } query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(userType), }, }) You can also use enum: **Deprecated: Don't use enum, use array or plain object to define enum if possible. typed-graphqlify can't guarantee inferred type is correct.** typescript import { query, types } from 'typed-graphqlify' enum UserType { 'STUDENT', 'TEACHER', } query('getUser', { user: { id: types.number, name: types.string, type: types.oneOf(UserType), }, })"
+      },
+      {
+        "title": "Field with arguments",
+        "level": 2,
+        "markdown": "Use `params` to define field with arguments.\n\n```graphql\nquery getUser {\n  user {\n    id\n    createdAt(format: \"d.m.Y\")\n  }\n}\n```\n\n```typescript\nimport { query, types, params, rawString } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    createdAt: params({ format: rawString('d.m.Y') }, types.string),\n  },\n})\n```",
+        "plainText": "Use params to define field with arguments. graphql query getUser { user { id createdAt(format: \"d.m.Y\") } } typescript import { query, types, params, rawString } from 'typed-graphqlify' query('getUser', { user: { id: types.number, createdAt: params({ format: rawString('d.m.Y') }, types.string), }, })"
+      },
+      {
+        "title": "Multiple Queries",
+        "level": 2,
+        "markdown": "Add other queries at the same level of the other query.\n\n```graphql\nquery getFatherAndMother {\n  father {\n    id\n    name\n  }\n  mother {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { query, types } from 'typed-graphqlify'\n\nquery('getFatherAndMother', {\n  father: {\n    id: types.number,\n    name: types.string,\n  },\n  mother: {\n    id: types.number,\n    name: types.number,\n  },\n})\n```",
+        "plainText": "Add other queries at the same level of the other query. graphql query getFatherAndMother { father { id name } mother { id name } } typescript import { query, types } from 'typed-graphqlify' query('getFatherAndMother', { father: { id: types.number, name: types.string, }, mother: { id: types.number, name: types.number, }, })"
+      },
+      {
+        "title": "Query Alias",
+        "level": 2,
+        "markdown": "Query alias is implemented via a dynamic property.\n\n```graphql\nquery getMaleUser {\n  maleUser: user {\n    id\n    name\n  }\n}\n```\n\n```typescript\nimport { alias, query, types } from 'typed-graphqlify'\n\nquery('getMaleUser', {\n  [alias('maleUser', 'user')]: {\n    id: types.number,\n    name: types.string,\n  },\n}\n```",
+        "plainText": "Query alias is implemented via a dynamic property. graphql query getMaleUser { maleUser: user { id name } } typescript import { alias, query, types } from 'typed-graphqlify' query('getMaleUser', { [alias('maleUser', 'user')]: { id: types.number, name: types.string, }, }"
+      },
+      {
+        "title": "Standard fragments",
+        "level": 2,
+        "markdown": "Use the `fragment` helper to create GraphQL Fragment, and spread the result into places the fragment is used.\n\n```graphql\nquery {\n  user: user(id: 1) {\n    ...userFragment\n  }\n  maleUsers: users(sex: MALE) {\n    ...userFragment\n  }\n}\n\nfragment userFragment on User {\n  id\n  name\n  bankAccount {\n    ...bankAccountFragment\n  }\n}\n\nfragment bankAccountFragment on BankAccount {\n  id\n  branch\n}\n```\n\n```typescript\nimport { alias, fragment, query } from 'typed-graphqlify'\n\nconst bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', {\n  id: types.number,\n  branch: types.string,\n})\n\nconst userFragment = fragment('userFragment', 'User', {\n  id: types.number,\n  name: types.string,\n  bankAccount: {\n    ...bankAccountFragment,\n  },\n})\n\nquery({\n  [alias('user', 'user(id: 1)')], {\n    ...userFragment,\n  },\n  [alias('maleUsers', 'users(sex: MALE)')], {\n    ...userFragment,\n  },\n}\n```",
+        "plainText": "Use the fragment helper to create GraphQL Fragment, and spread the result into places the fragment is used. graphql query { user: user(id: 1) { ...userFragment } maleUsers: users(sex: MALE) { ...userFragment } } fragment userFragment on User { id name bankAccount { ...bankAccountFragment } } fragment bankAccountFragment on BankAccount { id branch } typescript import { alias, fragment, query } from 'typed-graphqlify' const bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', { id: types.number, branch: types.string, }) const userFragment = fragment('userFragment', 'User', { id: types.number, name: types.string, bankAccount: { ...bankAccountFragment, }, }) query({ [alias('user', 'user(id: 1)')], { ...userFragment, }, [alias('maleUsers', 'users(sex: MALE)')], { ...userFragment, }, }"
+      },
+      {
+        "title": "Inline Fragment",
+        "level": 2,
+        "markdown": "Use `on` helper to write inline fragments.\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      primaryFunction\n    }\n    ... on Human {\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { on, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...on('Droid', {\n      primaryFunction: types.string,\n    }),\n    ...on('Human', {\n      height: types.number,\n    }),\n  },\n})\n```\n\nIf you are using a discriminated union pattern, then you can use the `onUnion` helper, which will automatically generate the union type for you:\n\n```graphql\nquery getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      kind\n      primaryFunction\n    }\n    ... on Human {\n      kind\n      height\n    }\n  }\n}\n```\n\n```typescript\nimport { onUnion, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...onUnion({\n      Droid: {\n        kind: types.constant('Droid'),\n        primaryFunction: types.string,\n      },\n      Human: {\n        kind: types.constant('Human'),\n        height: types.number,\n      },\n    }),\n  },\n})\n```\n\nThis function will return a type of `A | B`, meaning that you can use the following logic to differentiate between the 2 types:\n\n```typescript\nconst droidOrHuman = queryResult.hero\nif (droidOrHuman.kind === 'Droid') {\n  const droid = droidOrHuman\n  // ... handle droid\n} else if (droidOrHument.kind === 'Human') {\n  const human = droidOrHuman\n  // ... handle human\n}\n```",
+        "plainText": "Use on helper to write inline fragments. graphql query getHeroForEpisode { hero { id ... on Droid { primaryFunction } ... on Human { height } } } typescript import { on, query, types } from 'typed-graphqlify' query('getHeroForEpisode', { hero: { id: types.number, ...on('Droid', { primaryFunction: types.string, }), ...on('Human', { height: types.number, }), }, }) If you are using a discriminated union pattern, then you can use the onUnion helper, which will automatically generate the union type for you: graphql query getHeroForEpisode { hero { id ... on Droid { kind primaryFunction } ... on Human { kind height } } } typescript import { onUnion, query, types } from 'typed-graphqlify' query('getHeroForEpisode', { hero: { id: types.number, ...onUnion({ Droid: { kind: types.constant('Droid'), primaryFunction: types.string, }, Human: { kind: types.constant('Human'), height: types.number, }, }), }, }) This function will return a type of A | B, meaning that you can use the following logic to differentiate between the 2 types: typescript const droidOrHuman = queryResult.hero if (droidOrHuman.kind === 'Droid') { const droid = droidOrHuman // ... handle droid } else if (droidOrHument.kind === 'Human') { const human = droidOrHuman // ... handle human }"
+      },
+      {
+        "title": "Directive",
+        "level": 2,
+        "markdown": "Directive is not supported, but you can use `alias` to render it.\n\n```graphql\nquery {\n  myState: myState @client\n}\n```\n\n```typescript\nimport { alias, query } from 'typed-graphqlify'\n\nquery({\n  [alias('myState', 'myState @client')]: types.string,\n})\n```\n\nSee more examples at [`src/__tests__/index.test.ts`](https://github.com/acro5piano/typed-graphqlify/blob/master/src/__tests__/index.test.ts)",
+        "plainText": "Directive is not supported, but you can use alias to render it. graphql query { myState: myState @client } typescript import { alias, query } from 'typed-graphqlify' query({ [alias('myState', 'myState @client')]: types.string, }) See more examples at src/__tests__/index.test.ts"
+      },
+      {
+        "title": "Usage with React Native",
+        "level": 1,
+        "markdown": "This library uses `Symbol` and `Map`, meaning that if you are targeting ES5 and lower, you will need to polyfill both of them.\n\nSo, you may need to import `babel-polyfill` in `App.tsx`.\n\n```typescript\nimport 'babel-polyfill'\nimport * as React from 'react'\nimport { View, Text } from 'react-native'\nimport { query, types } from 'typed-graphqlify'\n\nconst queryString = query({\n  getUser: {\n    user: {\n      id: types.number,\n    },\n  },\n})\n\nexport class App extends React.Component<{}> {\n  render() {\n    return (\n      <View>\n        <Text>{queryString}</Text>\n      </View>\n    )\n  }\n}\n```\n\nSee: https://github.com/facebook/react-native/issues/18932",
+        "plainText": "This library uses Symbol and Map, meaning that if you are targeting ES5 and lower, you will need to polyfill both of them. So, you may need to import babel-polyfill in App.tsx. typescript import 'babel-polyfill' import * as React from 'react' import { View, Text } from 'react-native' import { query, types } from 'typed-graphqlify' const queryString = query({ getUser: { user: { id: types.number, }, }, }) export class App extends React.Component { render() { return ( {queryString} ) } } See: https://github.com/facebook/react-native/issues/18932"
+      },
+      {
+        "title": "Why not use `apollo client:codegen`?",
+        "level": 1,
+        "markdown": "There are some GraphQL -> TypeScript convertion tools. The most famous one is Apollo codegen:\n\nhttps://github.com/apollographql/apollo-tooling#apollo-clientcodegen-output\n\nIn this section, we will go over why `typed-graphqlify` is a good alternative.\n\nDisclaimer: I am not a heavy user of Apollo codegen, so the following points could be wrong. And I totally don't mean disrespect Apollo codegen.\n\n## Simplicity\n\nApollo codegen is a great tool. In addition to generating query interfaces, it does a lot of tasks including downloading schemas, schema validation, fragment spreading, etc.\n\nHowever, great usability is the tradeoff of complexity.\n\nThere are some issues to generate interfaces with Apollo codegen.\n\n- https://github.com/apollographql/apollo-tooling/issues/791\n- https://github.com/apollographql/apollo-tooling/issues/678\n\nI (and maybe everyone) don't know the exact reasons, but Apollo's codebase is too large to find out what the problem is.\n\nOn the other hand, `typed-graphqlify` is as simple as possible by design, and the logic is quite easy. If some issues happen, we can fix them easily.\n\n## Multiple Schemas problem\n\nCurrently Apollo codegen cannot handle multiple schemas.\n\n- https://github.com/apollographql/apollo-tooling/issues/588\n- https://github.com/apollographql/apollo-tooling/issues/554\n\nAlthough I know this is a kind of edge case, but if we have the same type name on different schemas, which schema is used?\n\n## typed-graphqlify works even without schema\n\nSome graphql frameworks, such as laravel-graphql, cannot print schema as far as I know.\nI agree that we should avoid to use such frameworks, but there must be situations that we cannot get graphql schema for some reasons.\n\n## Write GraphQL programmatically\n\nIt is useful to write GraphQL programmatically, although that is an edge case.\n\nImagine AWS management console:\n\n![image](https://user-images.githubusercontent.com/10719495/50487625-79420580-0a42-11e9-882f-2b5d571ebd13.png)\n\nIf you build something like that with GraphQL, you have to build GraphQL dynamically and programmatically.\n\ntyped-graphqlify works for such cases without losing type information.",
+        "plainText": "There are some GraphQL -> TypeScript convertion tools. The most famous one is Apollo codegen: https://github.com/apollographql/apollo-tooling#apollo-clientcodegen-output In this section, we will go over why typed-graphqlify is a good alternative. Disclaimer: I am not a heavy user of Apollo codegen, so the following points could be wrong. And I totally don't mean disrespect Apollo codegen. ## Simplicity Apollo codegen is a great tool. In addition to generating query interfaces, it does a lot of tasks including downloading schemas, schema validation, fragment spreading, etc. However, great usability is the tradeoff of complexity. There are some issues to generate interfaces with Apollo codegen. - https://github.com/apollographql/apollo-tooling/issues/791 - https://github.com/apollographql/apollo-tooling/issues/678 I (and maybe everyone) don't know the exact reasons, but Apollo's codebase is too large to find out what the problem is. On the other hand, typed-graphqlify is as simple as possible by design, and the logic is quite easy. If some issues happen, we can fix them easily. ## Multiple Schemas problem Currently Apollo codegen cannot handle multiple schemas. - https://github.com/apollographql/apollo-tooling/issues/588 - https://github.com/apollographql/apollo-tooling/issues/554 Although I know this is a kind of edge case, but if we have the same type name on different schemas, which schema is used? ## typed-graphqlify works even without schema Some graphql frameworks, such as laravel-graphql, cannot print schema as far as I know. I agree that we should avoid to use such frameworks, but there must be situations that we cannot get graphql schema for some reasons. ## Write GraphQL programmatically It is useful to write GraphQL programmatically, although that is an edge case. Imagine AWS management console: If you build something like that with GraphQL, you have to build GraphQL dynamically and programmatically. typed-graphqlify works for such cases without losing type information."
+      },
+      {
+        "title": "Simplicity",
+        "level": 2,
+        "markdown": "Apollo codegen is a great tool. In addition to generating query interfaces, it does a lot of tasks including downloading schemas, schema validation, fragment spreading, etc.\n\nHowever, great usability is the tradeoff of complexity.\n\nThere are some issues to generate interfaces with Apollo codegen.\n\n- https://github.com/apollographql/apollo-tooling/issues/791\n- https://github.com/apollographql/apollo-tooling/issues/678\n\nI (and maybe everyone) don't know the exact reasons, but Apollo's codebase is too large to find out what the problem is.\n\nOn the other hand, `typed-graphqlify` is as simple as possible by design, and the logic is quite easy. If some issues happen, we can fix them easily.",
+        "plainText": "Apollo codegen is a great tool. In addition to generating query interfaces, it does a lot of tasks including downloading schemas, schema validation, fragment spreading, etc. However, great usability is the tradeoff of complexity. There are some issues to generate interfaces with Apollo codegen. - https://github.com/apollographql/apollo-tooling/issues/791 - https://github.com/apollographql/apollo-tooling/issues/678 I (and maybe everyone) don't know the exact reasons, but Apollo's codebase is too large to find out what the problem is. On the other hand, typed-graphqlify is as simple as possible by design, and the logic is quite easy. If some issues happen, we can fix them easily."
+      },
+      {
+        "title": "Multiple Schemas problem",
+        "level": 2,
+        "markdown": "Currently Apollo codegen cannot handle multiple schemas.\n\n- https://github.com/apollographql/apollo-tooling/issues/588\n- https://github.com/apollographql/apollo-tooling/issues/554\n\nAlthough I know this is a kind of edge case, but if we have the same type name on different schemas, which schema is used?",
+        "plainText": "Currently Apollo codegen cannot handle multiple schemas. - https://github.com/apollographql/apollo-tooling/issues/588 - https://github.com/apollographql/apollo-tooling/issues/554 Although I know this is a kind of edge case, but if we have the same type name on different schemas, which schema is used?"
+      },
+      {
+        "title": "typed-graphqlify works even without schema",
+        "level": 2,
+        "markdown": "Some graphql frameworks, such as laravel-graphql, cannot print schema as far as I know.\nI agree that we should avoid to use such frameworks, but there must be situations that we cannot get graphql schema for some reasons.",
+        "plainText": "Some graphql frameworks, such as laravel-graphql, cannot print schema as far as I know. I agree that we should avoid to use such frameworks, but there must be situations that we cannot get graphql schema for some reasons."
+      },
+      {
+        "title": "Write GraphQL programmatically",
+        "level": 2,
+        "markdown": "It is useful to write GraphQL programmatically, although that is an edge case.\n\nImagine AWS management console:\n\n![image](https://user-images.githubusercontent.com/10719495/50487625-79420580-0a42-11e9-882f-2b5d571ebd13.png)\n\nIf you build something like that with GraphQL, you have to build GraphQL dynamically and programmatically.\n\ntyped-graphqlify works for such cases without losing type information.",
+        "plainText": "It is useful to write GraphQL programmatically, although that is an edge case. Imagine AWS management console: If you build something like that with GraphQL, you have to build GraphQL dynamically and programmatically. typed-graphqlify works for such cases without losing type information."
+      },
+      {
+        "title": "Contributing",
+        "level": 1,
+        "markdown": "To get started with a development installation of the typed-graphqlify, follow the instructions at our [Contribution Guide](./CONTRIBUTING.md).",
+        "plainText": "To get started with a development installation of the typed-graphqlify, follow the instructions at our Contribution Guide."
+      },
+      {
+        "title": "Thanks",
+        "level": 1,
+        "markdown": "Inspired by\n\n- https://github.com/kadirahq/graphqlify\n- https://github.com/19majkel94/type-graphql",
+        "plainText": "Inspired by - https://github.com/kadirahq/graphqlify - https://github.com/19majkel94/type-graphql"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "npm install --save typed-graphqlify",
+        "lineStart": 15,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "yarn add typed-graphqlify",
+        "lineStart": 21,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "typescript",
+        "code": "interface GetUserQueryData {\n  getUser: {\n    id: number\n    name: string\n    bankAccount: {\n      id: number\n      branch?: string\n    }\n  }\n}\n\nconst query = graphql(gql`\n  query getUser {\n    user {\n      id\n      name\n      bankAccount {\n        id\n        branch\n      }\n    }\n  }\n`)\n\napolloClient.query<GetUserQueryData>(query).then(data => ...)",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "typescript",
+        "code": "import { query, types, alias } from 'typed-graphqlify'\n\nconst getUserQuery = query('GetUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    bankAccount: {\n      id: types.number,\n      branch: types.optional.string,\n    },\n  },\n})",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "typescript",
+        "code": "console.log(getUserQuery.toString())\n// =>\n//   query getUser {\n//     user {\n//       id\n//       name\n//       bankAccount {\n//         id\n//         branch\n//       }\n//     }\n//   }",
+        "lineStart": 88,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "typescript",
+        "code": "import { executeGraphql } from 'some-graphql-request-library'\n\n// We would like to type this!\nconst data: typeof getUserQuery.data = await executeGraphql(getUserQuery.toString())\n\n// As we cast `data` to `typeof getUserQuery.data`,\n// Now, `data` type looks like this:\n// interface result {\n//   user: {\n//     id: number\n//     name: string\n//     bankAccount: {\n//       id: number\n//       branch?: string\n//     }\n//   }\n// }",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "graphql",
+        "code": "query getUser {\n  user {\n    id\n    name\n    isActive\n  }\n}",
+        "lineStart": 156,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})",
+        "lineStart": 166,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "graphql",
+        "code": "query {\n  user {\n    id\n    name\n    isActive\n  }\n}",
+        "lineStart": 180,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nquery({\n  user: {\n    id: types.number,\n    name: types.string,\n    isActive: types.boolean,\n  },\n})",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "graphql",
+        "code": "mutation updateUserMutation($input: UserInput!) {\n  updateUser: updateUser(input: $input) {\n    id\n    name\n  }\n}",
+        "lineStart": 208,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "typescript",
+        "code": "import { mutation, alias } from 'typed-graphqlify'\n\nmutation('updateUserMutation($input: UserInput!)', {\n  [alias('updateUser', 'updateUser(input: $input)')]: {\n    id: types.number,\n    name: types.string,\n  },\n})",
+        "lineStart": 217,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "typescript",
+        "code": "import { mutation, params, rawString } from 'typed-graphqlify'\n\nmutation('updateUserMutation', {\n  updateUser: params(\n    {\n      input: {\n        name: rawString('Ben'),\n        slug: rawString('/ben'),\n      },\n    },\n    {\n      id: types.number,\n      name: types.string,\n    },\n  ),\n})",
+        "lineStart": 230,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "graphql",
+        "code": "query getUser {\n  user {\n    id\n    name\n    parent {\n      id\n      name\n      grandParent {\n        id\n        name\n        children {\n          id\n          name\n        }\n      }\n    }\n  }\n}",
+        "lineStart": 253,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    parent: {\n      id: types.number,\n      name: types.string,\n      grandParent: {\n        id: types.number,\n        name: types.string,\n        children: {\n          id: types.number,\n          name: types.string,\n        },\n      },\n    },\n  },\n})",
+        "lineStart": 274,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "graphql",
+        "code": "query getUsers {\n  users: users(status: \"active\") {\n    id\n    name\n  }\n}",
+        "lineStart": 301,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "typescript",
+        "code": "import { alias, query, types } from 'typed-graphqlify'\n\nquery('getUsers', {\n  [alias('users', 'users(status: \"active\")')]: [{\n    id: types.number,\n    name: types.string,\n  )],\n})",
+        "lineStart": 310,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "typescript",
+        "code": "import { optional, query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.optional.string, // <-- user.name is `string | undefined`\n    bankAccount: optional({      // <-- user.bankAccount is `{ id: number } | undefined`\n      id: types.number,\n    }),\n  },\n}",
+        "lineStart": 325,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "graphql",
+        "code": "query getUser {\n  user {\n    id\n    name\n    __typename # <-- Always `User`\n  }\n}",
+        "lineStart": 343,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    __typename: types.constant('User'),\n  },\n})",
+        "lineStart": 353,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "graphql",
+        "code": "query getUser {\n  user {\n    id\n    name\n    type # <-- `STUDENT` or `TEACHER`\n  }\n}",
+        "lineStart": 369,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nconst userType = ['STUDENT', 'TEACHER'] as const\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})",
+        "lineStart": 379,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nconst userType = {\n  STUDENT: 'STUDENT',\n  TEACHER: 'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(userType),\n  },\n})",
+        "lineStart": 393,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nenum UserType {\n  'STUDENT',\n  'TEACHER',\n}\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    name: types.string,\n    type: types.oneOf(UserType),\n  },\n})",
+        "lineStart": 414,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "graphql",
+        "code": "query getUser {\n  user {\n    id\n    createdAt(format: \"d.m.Y\")\n  }\n}",
+        "lineStart": 435,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "typescript",
+        "code": "import { query, types, params, rawString } from 'typed-graphqlify'\n\nquery('getUser', {\n  user: {\n    id: types.number,\n    createdAt: params({ format: rawString('d.m.Y') }, types.string),\n  },\n})",
+        "lineStart": 444,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "graphql",
+        "code": "query getFatherAndMother {\n  father {\n    id\n    name\n  }\n  mother {\n    id\n    name\n  }\n}",
+        "lineStart": 459,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "typescript",
+        "code": "import { query, types } from 'typed-graphqlify'\n\nquery('getFatherAndMother', {\n  father: {\n    id: types.number,\n    name: types.string,\n  },\n  mother: {\n    id: types.number,\n    name: types.number,\n  },\n})",
+        "lineStart": 472,
+        "truncated": false
+      },
+      {
+        "id": "code-29",
+        "language": "graphql",
+        "code": "query getMaleUser {\n  maleUser: user {\n    id\n    name\n  }\n}",
+        "lineStart": 491,
+        "truncated": false
+      },
+      {
+        "id": "code-30",
+        "language": "typescript",
+        "code": "import { alias, query, types } from 'typed-graphqlify'\n\nquery('getMaleUser', {\n  [alias('maleUser', 'user')]: {\n    id: types.number,\n    name: types.string,\n  },\n}",
+        "lineStart": 500,
+        "truncated": false
+      },
+      {
+        "id": "code-31",
+        "language": "graphql",
+        "code": "query {\n  user: user(id: 1) {\n    ...userFragment\n  }\n  maleUsers: users(sex: MALE) {\n    ...userFragment\n  }\n}\n\nfragment userFragment on User {\n  id\n  name\n  bankAccount {\n    ...bankAccountFragment\n  }\n}\n\nfragment bankAccountFragment on BankAccount {\n  id\n  branch\n}",
+        "lineStart": 515,
+        "truncated": false
+      },
+      {
+        "id": "code-32",
+        "language": "typescript",
+        "code": "import { alias, fragment, query } from 'typed-graphqlify'\n\nconst bankAccountFragment = fragment('bankAccountFragment', 'BankAccount', {\n  id: types.number,\n  branch: types.string,\n})\n\nconst userFragment = fragment('userFragment', 'User', {\n  id: types.number,\n  name: types.string,\n  bankAccount: {\n    ...bankAccountFragment,\n  },\n})\n\nquery({\n  [alias('user', 'user(id: 1)')], {\n    ...userFragment,\n  },\n  [alias('maleUsers', 'users(sex: MALE)')], {\n    ...userFragment,\n  },\n}",
+        "lineStart": 539,
+        "truncated": false
+      },
+      {
+        "id": "code-33",
+        "language": "graphql",
+        "code": "query getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      primaryFunction\n    }\n    ... on Human {\n      height\n    }\n  }\n}",
+        "lineStart": 569,
+        "truncated": false
+      },
+      {
+        "id": "code-34",
+        "language": "typescript",
+        "code": "import { on, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...on('Droid', {\n      primaryFunction: types.string,\n    }),\n    ...on('Human', {\n      height: types.number,\n    }),\n  },\n})",
+        "lineStart": 583,
+        "truncated": false
+      },
+      {
+        "id": "code-35",
+        "language": "graphql",
+        "code": "query getHeroForEpisode {\n  hero {\n    id\n    ... on Droid {\n      kind\n      primaryFunction\n    }\n    ... on Human {\n      kind\n      height\n    }\n  }\n}",
+        "lineStart": 601,
+        "truncated": false
+      },
+      {
+        "id": "code-36",
+        "language": "typescript",
+        "code": "import { onUnion, query, types } from 'typed-graphqlify'\n\nquery('getHeroForEpisode', {\n  hero: {\n    id: types.number,\n    ...onUnion({\n      Droid: {\n        kind: types.constant('Droid'),\n        primaryFunction: types.string,\n      },\n      Human: {\n        kind: types.constant('Human'),\n        height: types.number,\n      },\n    }),\n  },\n})",
+        "lineStart": 617,
+        "truncated": false
+      },
+      {
+        "id": "code-37",
+        "language": "typescript",
+        "code": "const droidOrHuman = queryResult.hero\nif (droidOrHuman.kind === 'Droid') {\n  const droid = droidOrHuman\n  // ... handle droid\n} else if (droidOrHument.kind === 'Human') {\n  const human = droidOrHuman\n  // ... handle human\n}",
+        "lineStart": 639,
+        "truncated": false
+      },
+      {
+        "id": "code-38",
+        "language": "graphql",
+        "code": "query {\n  myState: myState @client\n}",
+        "lineStart": 654,
+        "truncated": false
+      },
+      {
+        "id": "code-39",
+        "language": "typescript",
+        "code": "import { alias, query } from 'typed-graphqlify'\n\nquery({\n  [alias('myState', 'myState @client')]: types.string,\n})",
+        "lineStart": 660,
+        "truncated": false
+      },
+      {
+        "id": "code-40",
+        "language": "typescript",
+        "code": "import 'babel-polyfill'\nimport * as React from 'react'\nimport { View, Text } from 'react-native'\nimport { query, types } from 'typed-graphqlify'\n\nconst queryString = query({\n  getUser: {\n    user: {\n      id: types.number,\n    },\n  },\n})\n\nexport class App extends React.Component<{}> {\n  render() {\n    return (\n      <View>\n        <Text>{queryString}</Text>\n      </View>\n    )\n  }\n}",
+        "lineStart": 676,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,78 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-piqnt-planck-js",
+    "slug": "piqnt-planck-js",
+    "fullName": "piqnt/planck.js",
+    "repositoryUrl": "https://github.com/piqnt/planck.js",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/piqnt/planck.js/master/README.md",
+      "bytes": 781,
+      "truncated": false,
+      "content": "# Planck.js\n\nPlanck.js is JavaScript/TypeScript rewrite of Box2D physics engine for cross-platform HTML5 game development.\n\n#### Motivations\n\n- Taking advantage of Box2D's efforts and achievements\n- Developing readable and editable code in JavaScript/TypeScript\n- Providing idiomatic JavaScript/TypeScript API\n- Optimizing the library for web and mobile platforms\n\n#### [Documentation](https://piqnt.com/planck.js/docs/)\n\n#### [Examples](https://piqnt.com/planck.js/)\n\n#### [Discord](https://discord.com/invite/znjh6J7)\n\n#### [Made with Planck.js](https://github.com/piqnt/planck.js/wiki/)\n\n#### [Report Issues](https://github.com/piqnt/planck.js/issues)\nTo speed up resolving issues, please provide [testbed](https://piqnt.com/planck.js/docs/testbed) code to reproduce the issue.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/piqnt/planck.js/master/CHANGELOG.md",
+        "content": "# planck\n\n## 1.6.0\n\n### Minor Changes\n\n- ce65dd2: New testbed with WebGL and polymatic\n- 46aa765: Publish the library and its sources — `src`, `testbed`, `dist`, the type entry point and the changelog — rather than the whole repository.\n\n### Patch Changes\n\n- b93ed7e: `DataDriver` is deprecated; it was experimental, use polymatic data-binder instead.\n\n## 1.5.1\n\n### Patch Changes\n\n- acbed6b: `DistanceProxy.getSupport` starts at index 0 as in Box2D, so a body whose state has become non-finite no longer makes `World.step()` throw from the time-of-impact solver.\n- 6ae0fc1: `TimeOfImpact` returns `e_failed` at once when a sweep is non-finite instead of spending the whole root-finder budget on it; `Sweep.isValid()` is new.\n- c48cb32: Fix duplicate contact ids in edge- and chain-vs-polygon manifolds, which let warm-start impulses grow without bound on a jammed body and made `World.step()` throw from the time-of-impact solver (#315). Simulations with such contacts may not replay bit-identically to 1.5.0.\n\n  Fix the inverted `isValid` assertions in the math types.\n\n## 1.5.0\n\n### Minor Changes\n\n- 6ede4f3: Publish add-body, add-fixture, add-joint events\n\n### Patch Changes\n\n- 9415379: Add fixedRotation to body serialize\n- 7791ea1: Remove temp fields from distance-joint serialization\n- 86c9079: Remove hasVertex0 and hasVertex3 from serialize Edge\n- 4fc10a7: In polygon and chain \\_deserialize use Vec2Value\n\n## 1.4.3\n\n### Patch Changes\n\n- 0bba3b2: Bug fix addVec2\n\n## 1.4.2\n\n### Patch Changes\n\n- 9343ffc: Fix testbed drawing\n\n## 1.4.1\n\n### Patch Changes\n\n- d12d0cc: Fix shape name alias export\n\n## 1.4.0\n\n### Minor Changes\n\n- 0dcc98b: Split TestbedInterface and Testbed class\n\n### Patch Changes\n\n- e1a2717: Mark serialize and deserialize functions as @hidden instead of @internal\n- 3446820: Fix AABB.rayCast\n\n## 1.3.0\n\n### Minor Changes\n\n- bb9bb87: Testbed rendering rewrite\n- 56193e7: Add DataDriver (experimental for demo use-case)\n\n### Patch Changes\n\n- ce1c486: No pointer interaction when mouseForce===0\n\n## 1.2.0\n\n### Minor Changes\n\n- f0127f4: Add world.queueUpdate() to queue and defer updates after current simulation step\n\n### Patch Changes\n\n- 97bb79e: Improve world.queueUpdate\n\n## 1.1.6\n\n### Patch Changes\n\n- f31114b: Add static Vec2.normalize\n- bee0e16: Change clampVec2 arg to Vec2Value\n\n## 1.1.5\n\n### Patch Changes\n\n- fbd0021: Un-hidden style field type\n\n---\n\nVersions below predate this file; their notes were kept by hand in CHANGES.md, merged here.\n1.0.2, 1.0.5, 1.0.6, 1.1.1, 1.1.2 and 1.1.4 were released without notes.\n\n## 1.1.0\n\n- Vite build migration\n\n## 1.0.0\n\n- Typescript migration\n- Performance improvements\n\n## 0.2\n\n- TypeScript definitions added\n- wSet/wAdd/wSub(a, v, b, w) replaced with combine/setCombine/addCombine/subCombine(a, v, b, w)\n- wSet/wAdd/wSub(a, v) replaced with mul/setMul/addMul/subMul(a, v)\n- Joints constructors cleanup\n\n## 0.1\n\n- source code directory layout changed, classes moved around!\n- b2Class renamed to Class\n- Dumping is removed, Drawing is moved to tesbed\n- GrowableStack replaced with native array, Timer is changed\n- Math is changed and split\n- Contact and Collide classes merged, Contact registration/creation is changes\n- Shape.computeDistanceProxy is added\n- Collision and WorldCallback files merged with others\n- TestOverlap moved from Collision to Distance\n- Manifold files is added, WorldManifold.Initialize moved to Manifold.getWorldManifold\n- ContactFilter.ShouldCollide moved to Fixture?\n- ContactSolver/VelocityConstraint/PositionConstraint merged with Contact\n- ContactManager/ContactListener merged into World (and Contact)\n- Island/World.Solve/SolveTOI moved to new Solver\n- Position/Velocity correction objects assigned to owner bodies\n- binary flags changes to boolean fields (awakeFlag, autoSleepFlag, bulletFlag, fixedRotationFlag, activeFlag, enabledFlag, islandFlag, touchingFlag, filterFlag, bulletHitFlag, toiFlag, clearForces, newFixture, locked)\n- Body.Is[Type]/Set[Type] added\n- Shape, Body and Joint string types ('circle', 'dynamic', 'mouse-joint', etc.)\n- Vec2.Min/Max renamed to Vec2.Upper/Lower and several other methods added\n- Distance method, DistanceInput/Output and SimplexCache merged into a stateful Distance class\n- Fixture.Filter merged with Fixture\n- World listeners changed to events: PostSolve, PreSolve, EndContact, BeginContact, SayGoodby to post-solve, pre-solve, end-contact, begin-contact, remove-body, remove-joint, remove-fixture\n- Callbacks classes changed to functions: DynamicTree.query DynamicTree.rayCast BroadPhase.updatePairs BroadPhase.rayCast BroadPhase.query World.queryAAB World.rayCast\n",
+        "bytes": 4618,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Planck.js",
+        "level": 1,
+        "markdown": "Planck.js is JavaScript/TypeScript rewrite of Box2D physics engine for cross-platform HTML5 game development.\n\n#### Motivations\n\n- Taking advantage of Box2D's efforts and achievements\n- Developing readable and editable code in JavaScript/TypeScript\n- Providing idiomatic JavaScript/TypeScript API\n- Optimizing the library for web and mobile platforms\n\n#### [Documentation](https://piqnt.com/planck.js/docs/)\n\n#### [Examples](https://piqnt.com/planck.js/)\n\n#### [Discord](https://discord.com/invite/znjh6J7)\n\n#### [Made with Planck.js](https://github.com/piqnt/planck.js/wiki/)\n\n#### [Report Issues](https://github.com/piqnt/planck.js/issues)\nTo speed up resolving issues, please provide [testbed](https://piqnt.com/planck.js/docs/testbed) code to reproduce the issue.",
+        "plainText": "Planck.js is JavaScript/TypeScript rewrite of Box2D physics engine for cross-platform HTML5 game development. #### Motivations - Taking advantage of Box2D's efforts and achievements - Developing readable and editable code in JavaScript/TypeScript - Providing idiomatic JavaScript/TypeScript API - Optimizing the library for web and mobile platforms #### Documentation #### Examples #### Discord #### Made with Planck.js #### Report Issues To speed up resolving issues, please provide testbed code to reproduce the issue."
+      },
+      {
+        "title": "Motivations",
+        "level": 4,
+        "markdown": "- Taking advantage of Box2D's efforts and achievements\n- Developing readable and editable code in JavaScript/TypeScript\n- Providing idiomatic JavaScript/TypeScript API\n- Optimizing the library for web and mobile platforms",
+        "plainText": "- Taking advantage of Box2D's efforts and achievements - Developing readable and editable code in JavaScript/TypeScript - Providing idiomatic JavaScript/TypeScript API - Optimizing the library for web and mobile platforms"
+      },
+      {
+        "title": "[Documentation](https://piqnt.com/planck.js/docs/)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Examples](https://piqnt.com/planck.js/)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Discord](https://discord.com/invite/znjh6J7)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Made with Planck.js](https://github.com/piqnt/planck.js/wiki/)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Report Issues](https://github.com/piqnt/planck.js/issues)",
+        "level": 4,
+        "markdown": "To speed up resolving issues, please provide [testbed](https://piqnt.com/planck.js/docs/testbed) code to reproduce the issue.",
+        "plainText": "To speed up resolving issues, please provide testbed code to reproduce the issue."
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

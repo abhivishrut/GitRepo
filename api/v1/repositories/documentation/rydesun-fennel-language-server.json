@@ -1,0 +1,79 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-rydesun-fennel-language-server",
+    "slug": "rydesun-fennel-language-server",
+    "fullName": "rydesun/fennel-language-server",
+    "repositoryUrl": "https://github.com/rydesun/fennel-language-server",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/rydesun/fennel-language-server/main/README.md",
+      "bytes": 2609,
+      "truncated": false,
+      "content": "# fennel-language-server\n\n[![Test](https://github.com/rydesun/fennel-language-server/actions/workflows/test.yaml/badge.svg)](https://github.com/rydesun/fennel-language-server/actions/workflows/test.yaml)\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/rydesun/fennel-language-server/blob/master/LICENSE)\n\nFennel language server protocol (LSP) support.\n\n`fennel-language-server` is currently in a very early stage and unreliable.\nUse it just for an encouraging try.\n\n## Installation\n\nBecause it is written in pure Rust language,\nthe server should be installed via `cargo`.\n\n```sh\ncargo install --git https://github.com/rydesun/fennel-language-server\n```\n\nNo demand for the Fennel environment. You don't even need Fennel runtime!\n(It sounds a little weird but that's the truth)\n\n## Integration\n\n**NOTE**: The executable file is now named `fennel-language-server`.\nThe former name `fennel-ls` has been abandoned.\n\n### Neovim\n\nFor Nvim user to setup `fennel-language-server` with `nvim-lspconfig`,\nadd the following code to your configuration.\n\n```lua\nlocal lspconfig = require 'lspconfig'\nrequire 'lspconfig.configs'.fennel_language_server = {\n  default_config = {\n    -- replace it with true path\n    cmd = {'/PATH/TO/BINFILE'},\n    filetypes = {'fennel'},\n    single_file_support = true,\n    -- source code resides in directory `fnl/`\n    root_dir = lspconfig.util.root_pattern(\"fnl\"),\n    settings = {\n      fennel = {\n        workspace = {\n          -- If you are using hotpot.nvim or aniseed,\n          -- make the server aware of neovim runtime files.\n          library = vim.api.nvim_list_runtime_paths(),\n        },\n        diagnostics = {\n          globals = {'vim'},\n        },\n      },\n    },\n  },\n}\n\nlspconfig.fennel_language_server.setup{}\n```\n\n## Status\n\nThere is a long way to go.\nFeatures are partially completed:\n\n- [x] `Diagnostics`: Be careful these are not fully provided!\n- [x] `Goto Definition`\n- [x] `Code Completion`\n- [x] `References`\n- [x] `Hover` \n- [x] `Rename` \n- [ ] `Formatter`\n\n**All features don't work properly on multi-symbols.**\nIt means that you cannot hover on the part after the dot, for example.\n\nThe following are also known issues:\n\n- Macro grammar support is very limited.\n  You may suffer from wrong diagnostics.\n- Type checking is very weak.\n- Lack of cross-file operation.\n  Such as `require-macros` still does not analyzed.\n  You should use `import-macros` for a clear namespace.\n\n## Also See\n\nXeroOl `fennel-ls` written in pure fennel you may love\n\n[https://git.sr.ht/~xerool/fennel-ls](https://git.sr.ht/~xerool/fennel-ls)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "fennel-language-server",
+        "level": 1,
+        "markdown": "[![Test](https://github.com/rydesun/fennel-language-server/actions/workflows/test.yaml/badge.svg)](https://github.com/rydesun/fennel-language-server/actions/workflows/test.yaml)\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/rydesun/fennel-language-server/blob/master/LICENSE)\n\nFennel language server protocol (LSP) support.\n\n`fennel-language-server` is currently in a very early stage and unreliable.\nUse it just for an encouraging try.\n\n## Installation\n\nBecause it is written in pure Rust language,\nthe server should be installed via `cargo`.\n\n```sh\ncargo install --git https://github.com/rydesun/fennel-language-server\n```\n\nNo demand for the Fennel environment. You don't even need Fennel runtime!\n(It sounds a little weird but that's the truth)\n\n## Integration\n\n**NOTE**: The executable file is now named `fennel-language-server`.\nThe former name `fennel-ls` has been abandoned.\n\n### Neovim\n\nFor Nvim user to setup `fennel-language-server` with `nvim-lspconfig`,\nadd the following code to your configuration.\n\n```lua\nlocal lspconfig = require 'lspconfig'\nrequire 'lspconfig.configs'.fennel_language_server = {\n  default_config = {\n    -- replace it with true path\n    cmd = {'/PATH/TO/BINFILE'},\n    filetypes = {'fennel'},\n    single_file_support = true,\n    -- source code resides in directory `fnl/`\n    root_dir = lspconfig.util.root_pattern(\"fnl\"),\n    settings = {\n      fennel = {\n        workspace = {\n          -- If you are using hotpot.nvim or aniseed,\n          -- make the server aware of neovim runtime files.\n          library = vim.api.nvim_list_runtime_paths(),\n        },\n        diagnostics = {\n          globals = {'vim'},\n        },\n      },\n    },\n  },\n}\n\nlspconfig.fennel_language_server.setup{}\n```\n\n## Status\n\nThere is a long way to go.\nFeatures are partially completed:\n\n- [x] `Diagnostics`: Be careful these are not fully provided!\n- [x] `Goto Definition`\n- [x] `Code Completion`\n- [x] `References`\n- [x] `Hover` \n- [x] `Rename` \n- [ ] `Formatter`\n\n**All features don't work properly on multi-symbols.**\nIt means that you cannot hover on the part after the dot, for example.\n\nThe following are also known issues:\n\n- Macro grammar support is very limited.\n  You may suffer from wrong diagnostics.\n- Type checking is very weak.\n- Lack of cross-file operation.\n  Such as `require-macros` still does not analyzed.\n  You should use `import-macros` for a clear namespace.\n\n## Also See\n\nXeroOl `fennel-ls` written in pure fennel you may love\n\n[https://git.sr.ht/~xerool/fennel-ls](https://git.sr.ht/~xerool/fennel-ls)",
+        "plainText": "Fennel language server protocol (LSP) support. fennel-language-server is currently in a very early stage and unreliable. Use it just for an encouraging try. ## Installation Because it is written in pure Rust language, the server should be installed via cargo. sh cargo install --git https://github.com/rydesun/fennel-language-server No demand for the Fennel environment. You don't even need Fennel runtime! (It sounds a little weird but that's the truth) ## Integration **NOTE**: The executable file is now named fennel-language-server. The former name fennel-ls has been abandoned. ### Neovim For Nvim user to setup fennel-language-server with nvim-lspconfig, add the following code to your configuration. lua local lspconfig = require 'lspconfig' require 'lspconfig.configs'.fennel_language_server = { default_config = { -- replace it with true path cmd = {'/PATH/TO/BINFILE'}, filetypes = {'fennel'}, single_file_support = true, -- source code resides in directory fnl/ root_dir = lspconfig.util.root_pattern(\"fnl\"), settings = { fennel = { workspace = { -- If you are using hotpot.nvim or aniseed, -- make the server aware of neovim runtime files. library = vim.api.nvim_list_runtime_paths(), }, diagnostics = { globals = {'vim'}, }, }, }, }, } lspconfig.fennel_language_server.setup{} ## Status There is a long way to go. Features are partially completed: - [x] Diagnostics: Be careful these are not fully provided! - [x] Goto Definition - [x] Code Completion - [x] References - [x] Hover - [x] Rename - [ ] Formatter **All features don't work properly on multi-symbols.** It means that you cannot hover on the part after the dot, for example. The following are also known issues: - Macro grammar support is very limited. You may suffer from wrong diagnostics. - Type checking is very weak. - Lack of cross-file operation. Such as require-macros still does not analyzed. You should use import-macros for a clear namespace. ## Also See XeroOl fennel-ls written in pure fennel you may love https://git.sr.ht/~xerool/fennel-ls"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "Because it is written in pure Rust language,\nthe server should be installed via `cargo`.\n\n```sh\ncargo install --git https://github.com/rydesun/fennel-language-server\n```\n\nNo demand for the Fennel environment. You don't even need Fennel runtime!\n(It sounds a little weird but that's the truth)",
+        "plainText": "Because it is written in pure Rust language, the server should be installed via cargo. sh cargo install --git https://github.com/rydesun/fennel-language-server No demand for the Fennel environment. You don't even need Fennel runtime! (It sounds a little weird but that's the truth)"
+      },
+      {
+        "title": "Integration",
+        "level": 2,
+        "markdown": "**NOTE**: The executable file is now named `fennel-language-server`.\nThe former name `fennel-ls` has been abandoned.\n\n### Neovim\n\nFor Nvim user to setup `fennel-language-server` with `nvim-lspconfig`,\nadd the following code to your configuration.\n\n```lua\nlocal lspconfig = require 'lspconfig'\nrequire 'lspconfig.configs'.fennel_language_server = {\n  default_config = {\n    -- replace it with true path\n    cmd = {'/PATH/TO/BINFILE'},\n    filetypes = {'fennel'},\n    single_file_support = true,\n    -- source code resides in directory `fnl/`\n    root_dir = lspconfig.util.root_pattern(\"fnl\"),\n    settings = {\n      fennel = {\n        workspace = {\n          -- If you are using hotpot.nvim or aniseed,\n          -- make the server aware of neovim runtime files.\n          library = vim.api.nvim_list_runtime_paths(),\n        },\n        diagnostics = {\n          globals = {'vim'},\n        },\n      },\n    },\n  },\n}\n\nlspconfig.fennel_language_server.setup{}\n```",
+        "plainText": "**NOTE**: The executable file is now named fennel-language-server. The former name fennel-ls has been abandoned. ### Neovim For Nvim user to setup fennel-language-server with nvim-lspconfig, add the following code to your configuration. lua local lspconfig = require 'lspconfig' require 'lspconfig.configs'.fennel_language_server = { default_config = { -- replace it with true path cmd = {'/PATH/TO/BINFILE'}, filetypes = {'fennel'}, single_file_support = true, -- source code resides in directory fnl/ root_dir = lspconfig.util.root_pattern(\"fnl\"), settings = { fennel = { workspace = { -- If you are using hotpot.nvim or aniseed, -- make the server aware of neovim runtime files. library = vim.api.nvim_list_runtime_paths(), }, diagnostics = { globals = {'vim'}, }, }, }, }, } lspconfig.fennel_language_server.setup{}"
+      },
+      {
+        "title": "Neovim",
+        "level": 3,
+        "markdown": "For Nvim user to setup `fennel-language-server` with `nvim-lspconfig`,\nadd the following code to your configuration.\n\n```lua\nlocal lspconfig = require 'lspconfig'\nrequire 'lspconfig.configs'.fennel_language_server = {\n  default_config = {\n    -- replace it with true path\n    cmd = {'/PATH/TO/BINFILE'},\n    filetypes = {'fennel'},\n    single_file_support = true,\n    -- source code resides in directory `fnl/`\n    root_dir = lspconfig.util.root_pattern(\"fnl\"),\n    settings = {\n      fennel = {\n        workspace = {\n          -- If you are using hotpot.nvim or aniseed,\n          -- make the server aware of neovim runtime files.\n          library = vim.api.nvim_list_runtime_paths(),\n        },\n        diagnostics = {\n          globals = {'vim'},\n        },\n      },\n    },\n  },\n}\n\nlspconfig.fennel_language_server.setup{}\n```",
+        "plainText": "For Nvim user to setup fennel-language-server with nvim-lspconfig, add the following code to your configuration. lua local lspconfig = require 'lspconfig' require 'lspconfig.configs'.fennel_language_server = { default_config = { -- replace it with true path cmd = {'/PATH/TO/BINFILE'}, filetypes = {'fennel'}, single_file_support = true, -- source code resides in directory fnl/ root_dir = lspconfig.util.root_pattern(\"fnl\"), settings = { fennel = { workspace = { -- If you are using hotpot.nvim or aniseed, -- make the server aware of neovim runtime files. library = vim.api.nvim_list_runtime_paths(), }, diagnostics = { globals = {'vim'}, }, }, }, }, } lspconfig.fennel_language_server.setup{}"
+      },
+      {
+        "title": "Status",
+        "level": 2,
+        "markdown": "There is a long way to go.\nFeatures are partially completed:\n\n- [x] `Diagnostics`: Be careful these are not fully provided!\n- [x] `Goto Definition`\n- [x] `Code Completion`\n- [x] `References`\n- [x] `Hover` \n- [x] `Rename` \n- [ ] `Formatter`\n\n**All features don't work properly on multi-symbols.**\nIt means that you cannot hover on the part after the dot, for example.\n\nThe following are also known issues:\n\n- Macro grammar support is very limited.\n  You may suffer from wrong diagnostics.\n- Type checking is very weak.\n- Lack of cross-file operation.\n  Such as `require-macros` still does not analyzed.\n  You should use `import-macros` for a clear namespace.",
+        "plainText": "There is a long way to go. Features are partially completed: - [x] Diagnostics: Be careful these are not fully provided! - [x] Goto Definition - [x] Code Completion - [x] References - [x] Hover - [x] Rename - [ ] Formatter **All features don't work properly on multi-symbols.** It means that you cannot hover on the part after the dot, for example. The following are also known issues: - Macro grammar support is very limited. You may suffer from wrong diagnostics. - Type checking is very weak. - Lack of cross-file operation. Such as require-macros still does not analyzed. You should use import-macros for a clear namespace."
+      },
+      {
+        "title": "Also See",
+        "level": 2,
+        "markdown": "XeroOl `fennel-ls` written in pure fennel you may love\n\n[https://git.sr.ht/~xerool/fennel-ls](https://git.sr.ht/~xerool/fennel-ls)",
+        "plainText": "XeroOl fennel-ls written in pure fennel you may love https://git.sr.ht/~xerool/fennel-ls"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "cargo install --git https://github.com/rydesun/fennel-language-server",
+        "lineStart": 17,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "lua",
+        "code": "local lspconfig = require 'lspconfig'\nrequire 'lspconfig.configs'.fennel_language_server = {\n  default_config = {\n    -- replace it with true path\n    cmd = {'/PATH/TO/BINFILE'},\n    filetypes = {'fennel'},\n    single_file_support = true,\n    -- source code resides in directory `fnl/`\n    root_dir = lspconfig.util.root_pattern(\"fnl\"),\n    settings = {\n      fennel = {\n        workspace = {\n          -- If you are using hotpot.nvim or aniseed,\n          -- make the server aware of neovim runtime files.\n          library = vim.api.nvim_list_runtime_paths(),\n        },\n        diagnostics = {\n          globals = {'vim'},\n        },\n      },\n    },\n  },\n}\n\nlspconfig.fennel_language_server.setup{}",
+        "lineStart": 34,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

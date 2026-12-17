@@ -1,0 +1,98 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-ntex-rs-ntex",
+    "slug": "ntex-rs-ntex",
+    "fullName": "ntex-rs/ntex",
+    "repositoryUrl": "https://github.com/ntex-rs/ntex",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/ntex-rs/ntex/main/README.md",
+      "bytes": 4193,
+      "truncated": false,
+      "content": "<div>\n  <h1>ntex</h1>\n  <p><strong>Framework for composable network services.</strong></p>\n\n[![Linux](https://github.com/ntex-rs/ntex/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/ntex-rs/ntex/actions/workflows/linux.yml)\n[![codecov](https://codecov.io/gh/ntex-rs/ntex/branch/main/graph/badge.svg)](https://codecov.io/gh/ntex-rs/ntex/tree/main)\n[![crates.io](https://img.shields.io/crates/v/ntex.svg)](https://crates.io/crates/ntex)\n[![Documentation](https://img.shields.io/docsrs/ntex/latest)](https://docs.rs/ntex)\n[![MSRV](https://img.shields.io/badge/rustc-1.97+-lightgray.svg)](https://releases.rs/docs/1.97.0/)\n[![License](https://img.shields.io/crates/l/ntex.svg)](https://github.com/ntex-rs/ntex#license)\n[![Discord](https://img.shields.io/discord/919288597826387979?label=chat&logo=discord)](https://discord.gg/4GtaeP5Uqu)\n</div>\n\nntex provides a strongly typed component for building\nasynchronous network applications. It includes HTTP/1, HTTP/2, WebSocket,\nTLS, and runtime-independent I/O support. MQTT, AMQP, and gRPC are provided\nby [related projects](#related-projects).\n\n## Documentation\n\n- [Framework guide](https://docs.ntex.rs/index.html)\n- [Examples repository](https://github.com/ntex-rs/examples)\n- [API documentation](https://docs.ntex.rs/api/ntex/index.html)\n\n## Usage\n\nAdd ntex to your project:\n\n```toml\n[dependencies]\nntex = \"4\"\n```\n\nA minimal web server looks like this:\n\n```rust\nuse ntex::{SharedCfg, web};\n\n#[web::get(\"/\")]\nasync fn index() -> &'static str {\n    \"Hello world!\"\n}\n\n#[ntex::main]\nasync fn main() -> std::io::Result<()> {\n    web::HttpServer::new(async |_| web::App::new().service(index))\n        .bind(\"127.0.0.1:8080\", SharedCfg::new(\"hello-world\"))?\n        .run()\n        .await\n}\n```\n\n## Runtime selection\n\nWithout an explicit runtime feature, ntex uses its native single-threaded\nruntime and automatically selects a platform I/O reactor:\n\n- Linux tries `io_uring`, which requires Linux 6.1 or later, and falls back to\n  polling.\n- Other Unix platforms use polling.\n- Windows uses IOCP.\n\nAlternative runtimes and native reactors can be selected with Cargo features:\n\n| Feature | Runtime or reactor |\n| --- | --- |\n| `tokio` | Tokio local runtime and I/O driver |\n| `compio` | Compio runtime and completion-based I/O |\n| `neon-polling` | Native runtime with the polling reactor on Unix |\n| `neon-uring` | Native runtime with `io_uring` on Linux 6.1 or later |\n\nEnable at most one runtime or native-reactor selection feature. For example:\n\n```toml\n[dependencies]\nntex = { version = \"4\", features = [\"tokio\"] }\n```\n\n## Optional features\n\n- `openssl` and `rustls` enable the corresponding TLS integrations.\n- `compress` enables HTTP content compression (gzip, deflate and zstd).\n- `cookie` enables cookie support.\n- `ws` enables WebSocket APIs and is enabled by default.\n\n## Related projects\n\n| Project | Description |\n| --- | --- |\n| [ntex-mqtt](https://github.com/ntex-rs/ntex-mqtt) | Client and server framework for MQTT v5 and v3.1.1 |\n| [ntex-amqp](https://github.com/ntex-rs/ntex-amqp) | Client and server framework for AMQP 1.0 |\n| [ntex-grpc](https://github.com/ntex-rs/ntex-grpc) | Client and server framework for gRPC |\n\n## Benchmarks\n\nntex ranks among the fastest frameworks on [HTTP Arena](https://http-arena.com/#scope=all).\n\n## Documentation and community\n\n- [Framework guide](https://docs.ntex.rs/index.html)\n- [Web framework documentation](https://ntex.rs)\n- [API documentation](https://docs.ntex.rs/api/ntex/index.html)\n- [LLM guide](https://docs.ntex.rs/llms.txt) ([full text](https://docs.ntex.rs/llms-full.txt))\n- [Examples](https://github.com/ntex-rs/examples)\n- [Release changes](https://github.com/ntex-rs/ntex/blob/main/ntex/CHANGES.md)\n- [Migrating from ntex 3 to ntex 4](https://docs.ntex.rs/migration_3to4.html)\n- Minimum supported Rust version: 1.97\n\n## License\n\nThis project is licensed under either of:\n\n- Apache License, Version 2.0\n  ([LICENSE-APACHE](https://github.com/ntex-rs/ntex/blob/main/LICENSE-APACHE) or\n  <https://www.apache.org/licenses/LICENSE-2.0>)\n- MIT license\n  ([LICENSE-MIT](https://github.com/ntex-rs/ntex/blob/main/LICENSE-MIT) or\n  <https://opensource.org/licenses/MIT>)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "- [Framework guide](https://docs.ntex.rs/index.html)\n- [Examples repository](https://github.com/ntex-rs/examples)\n- [API documentation](https://docs.ntex.rs/api/ntex/index.html)",
+        "plainText": "- Framework guide - Examples repository - API documentation"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Add ntex to your project:\n\n```toml\n[dependencies]\nntex = \"4\"\n```\n\nA minimal web server looks like this:\n\n```rust\nuse ntex::{SharedCfg, web};\n\n#[web::get(\"/\")]\nasync fn index() -> &'static str {\n    \"Hello world!\"\n}\n\n#[ntex::main]\nasync fn main() -> std::io::Result<()> {\n    web::HttpServer::new(async |_| web::App::new().service(index))\n        .bind(\"127.0.0.1:8080\", SharedCfg::new(\"hello-world\"))?\n        .run()\n        .await\n}\n```",
+        "plainText": "Add ntex to your project: toml [dependencies] ntex = \"4\" A minimal web server looks like this: rust use ntex::{SharedCfg, web}; #[web::get(\"/\")] async fn index() -> &'static str { \"Hello world!\" } #[ntex::main] async fn main() -> std::io::Result { web::HttpServer::new(async |_| web::App::new().service(index)) .bind(\"127.0.0.1:8080\", SharedCfg::new(\"hello-world\"))? .run() .await }"
+      },
+      {
+        "title": "Runtime selection",
+        "level": 2,
+        "markdown": "Without an explicit runtime feature, ntex uses its native single-threaded\nruntime and automatically selects a platform I/O reactor:\n\n- Linux tries `io_uring`, which requires Linux 6.1 or later, and falls back to\n  polling.\n- Other Unix platforms use polling.\n- Windows uses IOCP.\n\nAlternative runtimes and native reactors can be selected with Cargo features:\n\n| Feature | Runtime or reactor |\n| --- | --- |\n| `tokio` | Tokio local runtime and I/O driver |\n| `compio` | Compio runtime and completion-based I/O |\n| `neon-polling` | Native runtime with the polling reactor on Unix |\n| `neon-uring` | Native runtime with `io_uring` on Linux 6.1 or later |\n\nEnable at most one runtime or native-reactor selection feature. For example:\n\n```toml\n[dependencies]\nntex = { version = \"4\", features = [\"tokio\"] }\n```",
+        "plainText": "Without an explicit runtime feature, ntex uses its native single-threaded runtime and automatically selects a platform I/O reactor: - Linux tries io_uring, which requires Linux 6.1 or later, and falls back to polling. - Other Unix platforms use polling. - Windows uses IOCP. Alternative runtimes and native reactors can be selected with Cargo features: | Feature | Runtime or reactor | | --- | --- | | tokio | Tokio local runtime and I/O driver | | compio | Compio runtime and completion-based I/O | | neon-polling | Native runtime with the polling reactor on Unix | | neon-uring | Native runtime with io_uring on Linux 6.1 or later | Enable at most one runtime or native-reactor selection feature. For example: toml [dependencies] ntex = { version = \"4\", features = [\"tokio\"] }"
+      },
+      {
+        "title": "Optional features",
+        "level": 2,
+        "markdown": "- `openssl` and `rustls` enable the corresponding TLS integrations.\n- `compress` enables HTTP content compression (gzip, deflate and zstd).\n- `cookie` enables cookie support.\n- `ws` enables WebSocket APIs and is enabled by default.",
+        "plainText": "- openssl and rustls enable the corresponding TLS integrations. - compress enables HTTP content compression (gzip, deflate and zstd). - cookie enables cookie support. - ws enables WebSocket APIs and is enabled by default."
+      },
+      {
+        "title": "Related projects",
+        "level": 2,
+        "markdown": "| Project | Description |\n| --- | --- |\n| [ntex-mqtt](https://github.com/ntex-rs/ntex-mqtt) | Client and server framework for MQTT v5 and v3.1.1 |\n| [ntex-amqp](https://github.com/ntex-rs/ntex-amqp) | Client and server framework for AMQP 1.0 |\n| [ntex-grpc](https://github.com/ntex-rs/ntex-grpc) | Client and server framework for gRPC |",
+        "plainText": "| Project | Description | | --- | --- | | ntex-mqtt | Client and server framework for MQTT v5 and v3.1.1 | | ntex-amqp | Client and server framework for AMQP 1.0 | | ntex-grpc | Client and server framework for gRPC |"
+      },
+      {
+        "title": "Benchmarks",
+        "level": 2,
+        "markdown": "ntex ranks among the fastest frameworks on [HTTP Arena](https://http-arena.com/#scope=all).",
+        "plainText": "ntex ranks among the fastest frameworks on HTTP Arena."
+      },
+      {
+        "title": "Documentation and community",
+        "level": 2,
+        "markdown": "- [Framework guide](https://docs.ntex.rs/index.html)\n- [Web framework documentation](https://ntex.rs)\n- [API documentation](https://docs.ntex.rs/api/ntex/index.html)\n- [LLM guide](https://docs.ntex.rs/llms.txt) ([full text](https://docs.ntex.rs/llms-full.txt))\n- [Examples](https://github.com/ntex-rs/examples)\n- [Release changes](https://github.com/ntex-rs/ntex/blob/main/ntex/CHANGES.md)\n- [Migrating from ntex 3 to ntex 4](https://docs.ntex.rs/migration_3to4.html)\n- Minimum supported Rust version: 1.97",
+        "plainText": "- Framework guide - Web framework documentation - API documentation - LLM guide (full text) - Examples - Release changes - Migrating from ntex 3 to ntex 4 - Minimum supported Rust version: 1.97"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "This project is licensed under either of:\n\n- Apache License, Version 2.0\n  ([LICENSE-APACHE](https://github.com/ntex-rs/ntex/blob/main/LICENSE-APACHE) or\n  <https://www.apache.org/licenses/LICENSE-2.0>)\n- MIT license\n  ([LICENSE-MIT](https://github.com/ntex-rs/ntex/blob/main/LICENSE-MIT) or\n  <https://opensource.org/licenses/MIT>)",
+        "plainText": "This project is licensed under either of: - Apache License, Version 2.0 (LICENSE-APACHE or ) - MIT license (LICENSE-MIT or )"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "toml",
+        "code": "[dependencies]\nntex = \"4\"",
+        "lineStart": 30,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "rust",
+        "code": "use ntex::{SharedCfg, web};\n\n#[web::get(\"/\")]\nasync fn index() -> &'static str {\n    \"Hello world!\"\n}\n\n#[ntex::main]\nasync fn main() -> std::io::Result<()> {\n    web::HttpServer::new(async |_| web::App::new().service(index))\n        .bind(\"127.0.0.1:8080\", SharedCfg::new(\"hello-world\"))?\n        .run()\n        .await\n}",
+        "lineStart": 37,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "toml",
+        "code": "[dependencies]\nntex = { version = \"4\", features = [\"tokio\"] }",
+        "lineStart": 75,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

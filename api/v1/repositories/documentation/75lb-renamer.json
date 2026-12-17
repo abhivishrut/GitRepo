@@ -1,0 +1,160 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-75lb-renamer",
+    "slug": "75lb-renamer",
+    "fullName": "75lb/renamer",
+    "repositoryUrl": "https://github.com/75lb/renamer",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/75lb/renamer/master/README.md",
+      "bytes": 4873,
+      "truncated": false,
+      "content": "[![view on npm](https://badgen.net/npm/v/renamer)](https://www.npmjs.org/package/renamer)\n[![npm module downloads](https://badgen.net/npm/dt/renamer)](https://www.npmjs.org/package/renamer)\n[![Gihub repo dependents](https://badgen.net/github/dependents-repo/75lb/renamer)](https://github.com/75lb/renamer/network/dependents?dependent_type=REPOSITORY)\n[![Gihub package dependents](https://badgen.net/github/dependents-pkg/75lb/renamer)](https://github.com/75lb/renamer/network/dependents?dependent_type=PACKAGE)\n[![Node.js CI](https://github.com/75lb/renamer/actions/workflows/node.js.yml/badge.svg)](https://github.com/75lb/renamer/actions/workflows/node.js.yml)\n\n***Upgraders, please read the [release notes](https://github.com/75lb/renamer/releases). Please share feedback and improvement ideas [here](https://github.com/75lb/renamer/discussions).***\n\n# renamer\n\nRenamer is a command-line utility to help rename files and folders. It is flexible and extensible via plugins.\n\n## Disclaimer\n\nAlways run this tool with the `--dry-run` option until you are confident the results look correct.\n\n## Synopsis\n\n_The examples below use double quotes to suit Windows users. MacOS & Linux users should use single quotes._\n\n\nAs input, renamer takes a list of filenames or glob patterns plus some options describing how you would like the files to be renamed.\n\n```\n$ renamer [options] [file...]\n```\n\nThis trivial example will replace the text `jpeg` with `jpg` in all file and directory names in the current directory.\n\n```\n$ renamer --find jpeg --replace jpg *\n```\n\nAs above but operates on all files and folders recursively.\n\n```\n$ renamer --find jpeg --replace jpg \"**\"\n```\n\n### Fine-tune which files to process\n\nIf no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like `find`. This example operates on files modified less than 20 minutes ago.\n\n```\n$ find . -mtime -20m | renamer --find jpeg --replace jpg\n```\n\nSame again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. `files.txt`:\n\n```\nhouse.jpeg\ngarden.jpeg\nimg/*\n```\n\nThen pipe it into renamer.\n\n```\n$ cat files.txt | renamer --find jpeg --replace jpg\n```\n\n### Rename using regular expressions\n\nSimple example using a [regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). The case-insensitive pattern `/one/i` matches the input file `ONE.jpg`, renaming it to `two.jpg`.\n\n```\n$ renamer --find \"/one/i\" --replace \"two\" ONE.jpg\n```\n\n### Rename using JavaScript\n\nFor more complex renames, or if you just prefer using code, you can write a [replace function](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin). Create a module exporting a class which defines a `replace` method. This trivial example appends the text `[DONE]` to each file name.\n\n```js\nimport path from 'node:path'\n\nclass Suffix {\n  replace (filePath) {\n    const file = path.parse(filePath)\n    const newName = file.name + ' [DONE]' + file.ext\n    return path.join(file.dir, newName)\n  }\n}\n\nexport default Suffix\n```\n\nSave the above as `suffix.js` then process all files in the current directory using the above plugin as the replace chain.\n\n```\n$ renamer --dry-run --chain suffix.js *\n\nDry run\n\n✔︎ pic1.jpg → pic1 [DONE].jpg\n✔︎ pic2.jpg → pic2 [DONE].jpg\n\nRename complete: 2 of 6 files renamed.\n```\n\n## Views\n\nThe following gif demonstrates the default view (with and without `--verbose` mode), the built-in alternative views (`long`, `diff` and `one-line`) and a [custom view](https://github.com/75lb/renamer/tree/master/example/view).\n\n<img src=\"https://i.imgur.com/7830Y9N.gif\" width=\"620px\" title=\"Renamer views demo\">\n\n## Further reading\n\nPlease see [the wiki](https://github.com/75lb/renamer/wiki) for\n\n* [Usage examples](https://github.com/75lb/renamer/wiki/examples).\n*  More information about [using plugins](https://github.com/75lb/renamer/wiki/How-to-use-replace-chain-plugins) and [writing plugins](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin).\n* The [full list of command-line options](https://github.com/75lb/renamer/wiki/Renamer-CLI-docs).\n\nFor more information on Regular Expressions, see [this useful guide](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).\n\n## Install\n\nFirst, ensure [Node.js](https://nodejs.org/en/) v14 or above is installed.\n\nTo install renamer globally as a part of your regular command-line tool kit:\n\n```\n$ npm install --global renamer\n```\n\nTo install renamer as a development dependency of your project: \n\n```\n$ npm install --save-dev renamer\n```\n\n* * *\n\n&copy; 2012-26 Lloyd Brookes \\<opensource@75lb.com\\>.\n\nTested by [test-runner](https://github.com/test-runner-js/test-runner).\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "renamer",
+        "level": 1,
+        "markdown": "Renamer is a command-line utility to help rename files and folders. It is flexible and extensible via plugins.\n\n## Disclaimer\n\nAlways run this tool with the `--dry-run` option until you are confident the results look correct.\n\n## Synopsis\n\n_The examples below use double quotes to suit Windows users. MacOS & Linux users should use single quotes._\n\n\nAs input, renamer takes a list of filenames or glob patterns plus some options describing how you would like the files to be renamed.\n\n```\n$ renamer [options] [file...]\n```\n\nThis trivial example will replace the text `jpeg` with `jpg` in all file and directory names in the current directory.\n\n```\n$ renamer --find jpeg --replace jpg *\n```\n\nAs above but operates on all files and folders recursively.\n\n```\n$ renamer --find jpeg --replace jpg \"**\"\n```\n\n### Fine-tune which files to process\n\nIf no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like `find`. This example operates on files modified less than 20 minutes ago.\n\n```\n$ find . -mtime -20m | renamer --find jpeg --replace jpg\n```\n\nSame again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. `files.txt`:\n\n```\nhouse.jpeg\ngarden.jpeg\nimg/*\n```\n\nThen pipe it into renamer.\n\n```\n$ cat files.txt | renamer --find jpeg --replace jpg\n```\n\n### Rename using regular expressions\n\nSimple example using a [regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). The case-insensitive pattern `/one/i` matches the input file `ONE.jpg`, renaming it to `two.jpg`.\n\n```\n$ renamer --find \"/one/i\" --replace \"two\" ONE.jpg\n```\n\n### Rename using JavaScript\n\nFor more complex renames, or if you just prefer using code, you can write a [replace function](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin). Create a module exporting a class which defines a `replace` method. This trivial example appends the text `[DONE]` to each file name.\n\n```js\nimport path from 'node:path'\n\nclass Suffix {\n  replace (filePath) {\n    const file = path.parse(filePath)\n    const newName = file.name + ' [DONE]' + file.ext\n    return path.join(file.dir, newName)\n  }\n}\n\nexport default Suffix\n```\n\nSave the above as `suffix.js` then process all files in the current directory using the above plugin as the replace chain.\n\n```\n$ renamer --dry-run --chain suffix.js *\n\nDry run\n\n✔︎ pic1.jpg → pic1 [DONE].jpg\n✔︎ pic2.jpg → pic2 [DONE].jpg\n\nRename complete: 2 of 6 files renamed.\n```\n\n## Views\n\nThe following gif demonstrates the default view (with and without `--verbose` mode), the built-in alternative views (`long`, `diff` and `one-line`) and a [custom view](https://github.com/75lb/renamer/tree/master/example/view).\n\n<img src=\"https://i.imgur.com/7830Y9N.gif\" width=\"620px\" title=\"Renamer views demo\">\n\n## Further reading\n\nPlease see [the wiki](https://github.com/75lb/renamer/wiki) for\n\n* [Usage examples](https://github.com/75lb/renamer/wiki/examples).\n*  More information about [using plugins](https://github.com/75lb/renamer/wiki/How-to-use-replace-chain-plugins) and [writing plugins](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin).\n* The [full list of command-line options](https://github.com/75lb/renamer/wiki/Renamer-CLI-docs).\n\nFor more information on Regular Expressions, see [this useful guide](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).\n\n## Install\n\nFirst, ensure [Node.js](https://nodejs.org/en/) v14 or above is installed.\n\nTo install renamer globally as a part of your regular command-line tool kit:\n\n```\n$ npm install --global renamer\n```\n\nTo install renamer as a development dependency of your project: \n\n```\n$ npm install --save-dev renamer\n```\n\n* * *\n\n&copy; 2012-26 Lloyd Brookes \\<opensource@75lb.com\\>.\n\nTested by [test-runner](https://github.com/test-runner-js/test-runner).",
+        "plainText": "Renamer is a command-line utility to help rename files and folders. It is flexible and extensible via plugins. ## Disclaimer Always run this tool with the --dry-run option until you are confident the results look correct. ## Synopsis _The examples below use double quotes to suit Windows users. MacOS & Linux users should use single quotes._ As input, renamer takes a list of filenames or glob patterns plus some options describing how you would like the files to be renamed. $ renamer [options] [file...] This trivial example will replace the text jpeg with jpg in all file and directory names in the current directory. $ renamer --find jpeg --replace jpg * As above but operates on all files and folders recursively. $ renamer --find jpeg --replace jpg \"**\" ### Fine-tune which files to process If no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like find. This example operates on files modified less than 20 minutes ago. $ find . -mtime -20m | renamer --find jpeg --replace jpg Same again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. files.txt: house.jpeg garden.jpeg img/* Then pipe it into renamer. $ cat files.txt | renamer --find jpeg --replace jpg ### Rename using regular expressions Simple example using a regular expression literal. The case-insensitive pattern /one/i matches the input file ONE.jpg, renaming it to two.jpg. $ renamer --find \"/one/i\" --replace \"two\" ONE.jpg ### Rename using JavaScript For more complex renames, or if you just prefer using code, you can write a replace function. Create a module exporting a class which defines a replace method. This trivial example appends the text [DONE] to each file name. js import path from 'node:path' class Suffix { replace (filePath) { const file = path.parse(filePath) const newName = file.name + ' [DONE]' + file.ext return path.join(file.dir, newName) } } export default Suffix Save the above as suffix.js then process all files in the current directory using the above plugin as the replace chain. $ renamer --dry-run --chain suffix.js * Dry run ✔︎ pic1.jpg → pic1 [DONE].jpg ✔︎ pic2.jpg → pic2 [DONE].jpg Rename complete: 2 of 6 files renamed. ## Views The following gif demonstrates the default view (with and without --verbose mode), the built-in alternative views (long, diff and one-line) and a custom view. ## Further reading Please see the wiki for * Usage examples. * More information about using plugins and writing plugins. * The full list of command-line options. For more information on Regular Expressions, see this useful guide. ## Install First, ensure Node.js v14 or above is installed. To install renamer globally as a part of your regular command-line tool kit: $ npm install --global renamer To install renamer as a development dependency of your project: $ npm install --save-dev renamer * * * © 2012-26 Lloyd Brookes \\ . Tested by test-runner."
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "Always run this tool with the `--dry-run` option until you are confident the results look correct.",
+        "plainText": "Always run this tool with the --dry-run option until you are confident the results look correct."
+      },
+      {
+        "title": "Synopsis",
+        "level": 2,
+        "markdown": "_The examples below use double quotes to suit Windows users. MacOS & Linux users should use single quotes._\n\n\nAs input, renamer takes a list of filenames or glob patterns plus some options describing how you would like the files to be renamed.\n\n```\n$ renamer [options] [file...]\n```\n\nThis trivial example will replace the text `jpeg` with `jpg` in all file and directory names in the current directory.\n\n```\n$ renamer --find jpeg --replace jpg *\n```\n\nAs above but operates on all files and folders recursively.\n\n```\n$ renamer --find jpeg --replace jpg \"**\"\n```\n\n### Fine-tune which files to process\n\nIf no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like `find`. This example operates on files modified less than 20 minutes ago.\n\n```\n$ find . -mtime -20m | renamer --find jpeg --replace jpg\n```\n\nSame again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. `files.txt`:\n\n```\nhouse.jpeg\ngarden.jpeg\nimg/*\n```\n\nThen pipe it into renamer.\n\n```\n$ cat files.txt | renamer --find jpeg --replace jpg\n```\n\n### Rename using regular expressions\n\nSimple example using a [regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). The case-insensitive pattern `/one/i` matches the input file `ONE.jpg`, renaming it to `two.jpg`.\n\n```\n$ renamer --find \"/one/i\" --replace \"two\" ONE.jpg\n```\n\n### Rename using JavaScript\n\nFor more complex renames, or if you just prefer using code, you can write a [replace function](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin). Create a module exporting a class which defines a `replace` method. This trivial example appends the text `[DONE]` to each file name.\n\n```js\nimport path from 'node:path'\n\nclass Suffix {\n  replace (filePath) {\n    const file = path.parse(filePath)\n    const newName = file.name + ' [DONE]' + file.ext\n    return path.join(file.dir, newName)\n  }\n}\n\nexport default Suffix\n```\n\nSave the above as `suffix.js` then process all files in the current directory using the above plugin as the replace chain.\n\n```\n$ renamer --dry-run --chain suffix.js *\n\nDry run\n\n✔︎ pic1.jpg → pic1 [DONE].jpg\n✔︎ pic2.jpg → pic2 [DONE].jpg\n\nRename complete: 2 of 6 files renamed.\n```",
+        "plainText": "_The examples below use double quotes to suit Windows users. MacOS & Linux users should use single quotes._ As input, renamer takes a list of filenames or glob patterns plus some options describing how you would like the files to be renamed. $ renamer [options] [file...] This trivial example will replace the text jpeg with jpg in all file and directory names in the current directory. $ renamer --find jpeg --replace jpg * As above but operates on all files and folders recursively. $ renamer --find jpeg --replace jpg \"**\" ### Fine-tune which files to process If no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like find. This example operates on files modified less than 20 minutes ago. $ find . -mtime -20m | renamer --find jpeg --replace jpg Same again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. files.txt: house.jpeg garden.jpeg img/* Then pipe it into renamer. $ cat files.txt | renamer --find jpeg --replace jpg ### Rename using regular expressions Simple example using a regular expression literal. The case-insensitive pattern /one/i matches the input file ONE.jpg, renaming it to two.jpg. $ renamer --find \"/one/i\" --replace \"two\" ONE.jpg ### Rename using JavaScript For more complex renames, or if you just prefer using code, you can write a replace function. Create a module exporting a class which defines a replace method. This trivial example appends the text [DONE] to each file name. js import path from 'node:path' class Suffix { replace (filePath) { const file = path.parse(filePath) const newName = file.name + ' [DONE]' + file.ext return path.join(file.dir, newName) } } export default Suffix Save the above as suffix.js then process all files in the current directory using the above plugin as the replace chain. $ renamer --dry-run --chain suffix.js * Dry run ✔︎ pic1.jpg → pic1 [DONE].jpg ✔︎ pic2.jpg → pic2 [DONE].jpg Rename complete: 2 of 6 files renamed."
+      },
+      {
+        "title": "Fine-tune which files to process",
+        "level": 3,
+        "markdown": "If no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like `find`. This example operates on files modified less than 20 minutes ago.\n\n```\n$ find . -mtime -20m | renamer --find jpeg --replace jpg\n```\n\nSame again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. `files.txt`:\n\n```\nhouse.jpeg\ngarden.jpeg\nimg/*\n```\n\nThen pipe it into renamer.\n\n```\n$ cat files.txt | renamer --find jpeg --replace jpg\n```",
+        "plainText": "If no filenames or patterns are specified, renamer will look for a newline-separated list of filenames on standard input. This approach is useful for crafting a specific input list using tools like find. This example operates on files modified less than 20 minutes ago. $ find . -mtime -20m | renamer --find jpeg --replace jpg Same again but with a hand-rolled input of filenames and glob patterns. Create an input text file, e.g. files.txt: house.jpeg garden.jpeg img/* Then pipe it into renamer. $ cat files.txt | renamer --find jpeg --replace jpg"
+      },
+      {
+        "title": "Rename using regular expressions",
+        "level": 3,
+        "markdown": "Simple example using a [regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). The case-insensitive pattern `/one/i` matches the input file `ONE.jpg`, renaming it to `two.jpg`.\n\n```\n$ renamer --find \"/one/i\" --replace \"two\" ONE.jpg\n```",
+        "plainText": "Simple example using a regular expression literal. The case-insensitive pattern /one/i matches the input file ONE.jpg, renaming it to two.jpg. $ renamer --find \"/one/i\" --replace \"two\" ONE.jpg"
+      },
+      {
+        "title": "Rename using JavaScript",
+        "level": 3,
+        "markdown": "For more complex renames, or if you just prefer using code, you can write a [replace function](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin). Create a module exporting a class which defines a `replace` method. This trivial example appends the text `[DONE]` to each file name.\n\n```js\nimport path from 'node:path'\n\nclass Suffix {\n  replace (filePath) {\n    const file = path.parse(filePath)\n    const newName = file.name + ' [DONE]' + file.ext\n    return path.join(file.dir, newName)\n  }\n}\n\nexport default Suffix\n```\n\nSave the above as `suffix.js` then process all files in the current directory using the above plugin as the replace chain.\n\n```\n$ renamer --dry-run --chain suffix.js *\n\nDry run\n\n✔︎ pic1.jpg → pic1 [DONE].jpg\n✔︎ pic2.jpg → pic2 [DONE].jpg\n\nRename complete: 2 of 6 files renamed.\n```",
+        "plainText": "For more complex renames, or if you just prefer using code, you can write a replace function. Create a module exporting a class which defines a replace method. This trivial example appends the text [DONE] to each file name. js import path from 'node:path' class Suffix { replace (filePath) { const file = path.parse(filePath) const newName = file.name + ' [DONE]' + file.ext return path.join(file.dir, newName) } } export default Suffix Save the above as suffix.js then process all files in the current directory using the above plugin as the replace chain. $ renamer --dry-run --chain suffix.js * Dry run ✔︎ pic1.jpg → pic1 [DONE].jpg ✔︎ pic2.jpg → pic2 [DONE].jpg Rename complete: 2 of 6 files renamed."
+      },
+      {
+        "title": "Views",
+        "level": 2,
+        "markdown": "The following gif demonstrates the default view (with and without `--verbose` mode), the built-in alternative views (`long`, `diff` and `one-line`) and a [custom view](https://github.com/75lb/renamer/tree/master/example/view).\n\n<img src=\"https://i.imgur.com/7830Y9N.gif\" width=\"620px\" title=\"Renamer views demo\">",
+        "plainText": "The following gif demonstrates the default view (with and without --verbose mode), the built-in alternative views (long, diff and one-line) and a custom view."
+      },
+      {
+        "title": "Further reading",
+        "level": 2,
+        "markdown": "Please see [the wiki](https://github.com/75lb/renamer/wiki) for\n\n* [Usage examples](https://github.com/75lb/renamer/wiki/examples).\n*  More information about [using plugins](https://github.com/75lb/renamer/wiki/How-to-use-replace-chain-plugins) and [writing plugins](https://github.com/75lb/renamer/wiki/How-to-write-a-replace-chain-plugin).\n* The [full list of command-line options](https://github.com/75lb/renamer/wiki/Renamer-CLI-docs).\n\nFor more information on Regular Expressions, see [this useful guide](https://developer.mozilla.org/en/docs/Web/JavaScript/Guide/Regular_Expressions).",
+        "plainText": "Please see the wiki for * Usage examples. * More information about using plugins and writing plugins. * The full list of command-line options. For more information on Regular Expressions, see this useful guide."
+      },
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "First, ensure [Node.js](https://nodejs.org/en/) v14 or above is installed.\n\nTo install renamer globally as a part of your regular command-line tool kit:\n\n```\n$ npm install --global renamer\n```\n\nTo install renamer as a development dependency of your project: \n\n```\n$ npm install --save-dev renamer\n```\n\n* * *\n\n&copy; 2012-26 Lloyd Brookes \\<opensource@75lb.com\\>.\n\nTested by [test-runner](https://github.com/test-runner-js/test-runner).",
+        "plainText": "First, ensure Node.js v14 or above is installed. To install renamer globally as a part of your regular command-line tool kit: $ npm install --global renamer To install renamer as a development dependency of your project: $ npm install --save-dev renamer * * * © 2012-26 Lloyd Brookes \\ . Tested by test-runner."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "$ renamer [options] [file...]",
+        "lineStart": 25,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "$ renamer --find jpeg --replace jpg *",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "$ renamer --find jpeg --replace jpg \"**\"",
+        "lineStart": 37,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "$ find . -mtime -20m | renamer --find jpeg --replace jpg",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "house.jpeg\ngarden.jpeg\nimg/*",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "$ cat files.txt | renamer --find jpeg --replace jpg",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "$ renamer --find \"/one/i\" --replace \"two\" ONE.jpg",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "js",
+        "code": "import path from 'node:path'\n\nclass Suffix {\n  replace (filePath) {\n    const file = path.parse(filePath)\n    const newName = file.name + ' [DONE]' + file.ext\n    return path.join(file.dir, newName)\n  }\n}\n\nexport default Suffix",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "$ renamer --dry-run --chain suffix.js *\n\nDry run\n\n✔︎ pic1.jpg → pic1 [DONE].jpg\n✔︎ pic2.jpg → pic2 [DONE].jpg\n\nRename complete: 2 of 6 files renamed.",
+        "lineStart": 91,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "$ npm install --global renamer",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "$ npm install --save-dev renamer",
+        "lineStart": 130,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

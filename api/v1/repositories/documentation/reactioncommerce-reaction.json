@@ -1,0 +1,272 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-reactioncommerce-reaction",
+    "slug": "reactioncommerce-reaction",
+    "fullName": "reactioncommerce/reaction",
+    "repositoryUrl": "https://github.com/reactioncommerce/reaction",
+    "defaultBranch": "trunk",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/reactioncommerce/reaction/trunk/README.md",
+      "bytes": 7889,
+      "truncated": false,
+      "content": "<h1 align=\"center\">\n  Mailchimp Open Commerce (formerly Reaction Commerce)\n</h1>\n\n<h4 align=\"center\">\n  <a href=\"https://mailchimp.com/developer/open-commerce/\">Open Commerce Website</a> |\n  <a href=\"https://twitter.com/getreaction\">Twitter</a> |\n  <a href=\"https://mailchimp.com/developer/open-commerce/\">Documentation</a> |\n  <a href=\"https://discord.gg/Bwm63tBcQY\">Discord</a> |\n  <a href=\"https://github.com/reactioncommerce/reaction/discussions\">Discussions</a>\n</h4>\n\n[Mailchimp Open Commerce](https://mailchimp.com/developer/open-commerce/) is an API-first, headless commerce platform built using Node.js, MongoDB, and GraphQL. It plays nicely with npm, Docker and Kubernetes.\n\n![MOC Admin](https://user-images.githubusercontent.com/20409254/61161477-bb033c80-a4b8-11e9-9c5e-4f4f6a68b8d0.png)\n\n\n# Features\n\n<table>\n<tr><td><strong>Fast</strong></td><td>Returns data in split seconds, and faster queries mean faster web pages</td></tr>\n<tr><td><strong>Proven</strong></td><td>Open Commerce fuels sites doing 10's of thousands of orders per day with 100's of thousands of products</td></tr>\n<tr><td><strong>Composable</strong></td><td>A flexible plugin system allows you to pick and choose which integrations work best for you</td></tr>\n<tr><td><strong>Multi-tenant</strong></td><td>Host multiple shops in the same installation</td></tr>\n<tr><td><strong>Scalable</strong></td><td>Start out with a single server and scale up to hundreds</td></tr>\n<tr><td><strong>Flexible Products</strong></td><td>Allows Products, with options and variants to fit a wide variety of needs</td></tr>\n<tr><td><strong>Inventory</strong></td><td>Track inventory, allow or disallow backorders and more</td></tr>\n<tr><td><strong>Shipping</strong></td><td>Integrate with a shipping rate provider or build your own custom table</td></tr>\n<tr><td><strong>Taxes</strong></td><td>Integrate with a tax rate provider or build your own custom tax table</td></tr>\n<tr><td><strong>Fulfillment</strong></td><td>Flexible fulfillment system allows you create your own fulfillment methods</td></tr>\n<tr><td><strong>Order Tracking</strong></td><td>View and manage your orders in the included admin system</td></tr>\n<tr><td><strong>Emails</strong></td><td>Customizable templates for Order confirmations and more</td></tr>\n<tr><td><strong>Open</strong></td><td>Fully open source. Never be locked in again</td></tr>\n</table>\n\n\n# Getting started\n\nTo start working with your own project built on Mailchimp Open Commerce you can start by using our new CLI. The CLI is \nthe quickest and easiest way to develop on Open Commerce. It allows you to create and work with API, Admin, and Storefront projects all via the command line.\n\n## What you need\n- We recommend installing [nvm](https://github.com/nvm-sh/nvm)\n- [14.18.1 ≤ Node version < 16](https://nodejs.org/ja/blog/release/v14.18.1/)\n- [Git](https://git-scm.com/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)\n\n  In addition, you need to have your system setup for [SSH authentication with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)\n\n## Install the CLI\nFirst install the cli by running:\n```\nnpm install -g reaction-cli\n```\n\nYou can test to see if it has worked here by running:\n\n```\nreaction help\n```\n\n## Creating a project\n\nYou can create your Open Commerce project by running:\n```\nreaction create-project api <your-project-name>\n ```\nThis will create an Open Commerce project in the directory <your-project-name>.\nOnce this is complete, navigate to the project directory:\n```\ncd <your-project-name> \n ```\nInstall the project dependencies:\n```\nnpm install \n```\nFinally, start the server in development mode:\n```\nreaction develop api\n  ```\n\nNote: Optionally, from within the project-directory you may issue the above command without mentioning the project type and the CLI would check your package.json for the \"projectType\" and pick it up from there. This expects that the project itself was built using the latest version of the CLI as explained in the above steps.\n\nExample, instead of the above command, you may skip mentioning 'api' and just use:\n  ```\n  reaction develop\n  ```\n\nThis will start the Open Commerce GraphQL server and Mongo Server. Press Ctrl+C to stop.\n\n- A sample custom plugin has been installed, and you should see its output in the logs. (Your Sample Plugin)\n- To add a new plugin based on our plugin template run:\n```\nreaction create-plugin api <your-plugin-name>\n```\nValidate whether the plugin was created in the `custom-packages`\n```\ncd custom-packages\n```\n``` \ncd <your-plugin-name>\n```\n```\nnpm install \n```\nYou now need to change back up to the root:\n```\ncd ../../\n```\nnow you can run:\n```\nreaction develop\n```\nThis plugin will now be loaded the next time you start Open Commerce.\n\n### Congratulations!! You're ready to start developing with Open Commerce\n\nSee the [Complete CLI instructions](https://github.com/reactioncommerce/cli) for how to create your local storefront and admin.\n\n\nGo to the complete [installation instructions](https://mailchimp.com/developer/open-commerce/guides/quick-start/#access-the-dashboard-playground-and-storefront) to see how to set up your store\n\n# API development\nIf you are working on core plugins (not developing plugins for your own installation) you should follow these \ninstructions\n\n## What you need\n\n- [pnpm](https://pnpm.io/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)\n\n## Install PNPM\n```bash\nnpm i -g pnpm@7.11.0\n```\n\n## Clone and Start the source\n\n```bash\ngit clone https://github.com/reactioncommerce/reaction.git\ncd reaction\npnpm install\ncp apps/reaction/.env.example apps/reaction/.env\n```\n\nStart dev-server with mongo on local:\n\n```bash\n## you must change MONGO_URL in the .env to mongodb://localhost:27017/reaction before start\npnpm run start:dev\n```\n\nStart dev-server with mongodb on docker\n\n```bash\ndocker-compose up -d\npnpm run start:dev\n```\n\n## Development Flow\n\n1. Make some changes in one or more packages.\n2. [Add a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md) in that same PR.\n3. Repeat the process of making changes and adding changesets.\n4. Create PR\n\n## How to release\n\n1. Run `release` action to create `Version PR`. This PR will remove all changeset files, bump up packages versions, update CHANGELOG files.\n2. Merge `Version PR` into trunk, CircleCI will publish all the packages into npm.\n\n## Prerelease flows\n1. All PRs will be merged into `prerelease` branch before triggering `PRERELEASE` action.\n2. Before merging PRs into `prerelease` branch, please make sure that all the changesets are added.\n3. Manually trigger `PRERELEASE` action to create `Version Packages (next)` PR. After merged, the changeset/action will bump up packages versions as `{next-version}-next.{number}`, update CHANGELOG files.\n4. Merge `Version Packages (next)` PR into `prerelease` branch, action will publish all the packages into npm.\n\n# Get involved\n## Contribute\n\n:star: If you like what you see, star us on GitHub.\n\nFind a bug, a typo, or something that’s not documented well? We’d love for you to [open an issue](https://github.com/reactioncommerce/reaction/issues) telling us what we can improve! This project uses [commitlint](https://commitlint.js.org/), please use their [commit message format](https://www.conventionalcommits.org/en/v1.0.0/#summary).\n\nWe love your pull requests! Check out our [`Good First Issue`](https://github.com/reactioncommerce/reaction/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) and [`Help Wanted`](https://github.com/reactioncommerce/reaction/issues?q=label%3A%22help+wanted%22) tags for good issues to tackle.\nCheck out our [contributors guide](CONTRIBUTING.md) for more information\n\n### License\n\nReaction is [GNU GPLv3 Licensed](./LICENSE.md)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/reactioncommerce/reaction/trunk/CONTRIBUTING.md",
+        "content": "# Contributing\n\nAt Mailchimp Open Commerce (from now MOC for brevity) we're dedicated to the open source community. In fact, we've designed our entire platform and business to grow from the passion and creativity that an open source community ignites.\n\n## At a glance\n\nWe've already attracted a small, dedicated team of open source contributors, and there's always room for more. If you'd like to join us, here's how to get started.\n\n### Step 1: Get MOC running\n\nIf you haven't already, get MOC running locally.\n\nInstructions are [here](https://www.mailchimp.com/developer/open-commerce/guides/quick-start) for Windows, Mac OSX and Linux.\n\n### Step 2: Find or open an issue\n\nThere are two ways to go about contributing to MOC: file a bug or work on an issue that is already created and vetted by the team.\n\n#### File a bug\nBefore you file a bug, please search existing issues first.\nAre you looking for support instead? Please go to our [Discord chat](https://discord.gg/Bwm63tBcQY) instead.\nMake sure to follow the issue template.\nOnce your bug issue is filed, the community team will evaluate and prioritize using the following label/criteria:\n\n- **impact-critical** (do now): Blocks core functionality which would include checking out, processing orders, adding a product, etc.\n- **impact-major** (do next): Blocks important functionality but there is a workaround or the problem doesn't inhibit shopping/purchasing.\n- **impact-minor** (do eventually): Impacts peripheral functionality or there is a reasonable workaround (UI glitches, etc).\nOnce it's been triaged and verified, a Community Engineering team member will work on it according the above criteria.\n\n#### Find an issue and claim it\nExplore the *Help Wanted* or *Good First Issue* issues on our GitHub repos.\nIf you find something you want to work on, let us know right there in the comment with how you want to approach the problem.\nIf you are a first-time contributor, also mention the @reactioncommerce/community team in the comment so you can request to be made a contributor.\n\n\n### Step 3: Prepare a pull request for review\nBranch off `trunk` for your PR branch, unless you're fixing an urgent issue to a specific release that is still supported.\n\nOnce your branch fulfills the issue it tackles, you are ready to create a pull request (PR).\n\nSelect `trunk` as the base branch (the branch you want your changes pulled into).\n\nFill out the pull request template\nBefore you are ready for a team code review, you will also have to fill out the following sections in the template:\n\n- **Resolves** - Note issue number: Link to the GitHub issue number.\nIf you're resolving an unreported bug, note: Resolves unreported issue.\nWe do not accept PRs for features without issues.\n- **Impact** - Choose from one of the following:\n    - **breaking**: introduces breaking changes to the app.\n    - **critical**: resolves a critical bug blocking core functionality. Examples include browsing products, adding products to cart, checking out, processing orders, etc.\n    - **major**: resolves a major bug or introduces significant new feature.\n    - **minor**: resolves a minor bug, minor changes to the app, or minor new feature\n\n- **Type** - Choose from one of the following:\n    - **feature**: A new feature or functionality\n    - **bugfix**: A bug fix\n    - **performance**: A code change that improves performance\n    - **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)\n    - **test**: Adding missing or correcting existing tests\n    - **refactor**: A code change that neither fixes a bug nor adds a feature\n    - **docs**: Documentation only changes\n    - **chore**: Changes to the build process or auxiliary tools and libraries such as documentation generation\n\n- **Issue Description** - Describe the issue this PR is solving with the knowledge you've gained by fixing it. This may differ from the original ticket as you now have more information at your disposal.\nInclude additional information gathered during the process of resolving the ticket that might be helpful to reviewers or other users who might encounter the same problem.\nInclude all information necessary to understand the issue this PR resolves so that the reviewer does not need to look at the original ticket.\n - **Solution** - Summarize your solution to the problem. Please include short descriptions of any solutions you tested before arriving at your final solution. This will help reviewers know why you decided to solve this problem in this particular way and will speed up the review process.\nNote new dependencies: If you have introduced any new dependencies, please list them, explain how they are used in your solution and any other libs that you considered.\n- **Breaking changes** - List breaking changes, or otherwise list none.\n    - Changing file names\n    - Moving files\n    - Deleting files\n    - Renaming functions or exports\n    - Changes to code which might cause previous versions of MOC or third-party code not to work as expecteNote any work that you did to mitigate the effect of any breaking changes such as creating migrations, deprecation warnings, etc.\n\n- **Testing Instructions** - Write instructions for testing your changes. You can assume that reviewers know how to start the app and how to perform basic setup tasks. For any task where there may be multiple ways to do something, be explicit. (e.g. there are several ways to \"Create a Product\" and many options once created before a product is published).\nThe steps you list should guide the reviewer through testing the feature or fix you've implemented. These steps will generally be very similar to the reproduction steps in the issue.\n\n#### Pass all tests\nAs soon as your PR is pushed, automated tests run to ensure:\n\n`npm run lint`: Code style is correct\n`npm run test`: All unit and integration tests pass\n\n### Step 4: PR review process begins\nThe Community team triages all new pull requests as soon as the PR is complete.\n\n#### PR gets reviewed\nThe team reviews code quality rules including:\n\n- **PR template**: If the PR doesn't follow the our template, reject and point the author of the PR to this doc.\n\n- **Issue description**: Use this information as the starting point for your review. If something is not clear, reject the PR and ask for clarity by requesting changes. While the original issue may have useful information, the PR should contain the most up to date representation of the issue.\n\n- **Solution**: Use this information to help determine a path to test this PR. Research any included packages or techniques that may have been used that you're not familiar with. Ask questions if you're confused.\n\n- **Breaking changes**: Test by applying this patch to an existing install of MOC with existing users, orders, carts, etc. Specifically, test any parts of the app where the breaking change is involved and any data set that is involved in a migration.\n\n- **Testing**: Run through the author's steps to verify that it works as they've tested it. Then run through the app on your own as you would test it. Run through the app as many times as you feel comfortable before approving or requesting changes.\n\n- **Readability**: the linter will help with this, but call out anything that is difficult to understand or that you feel needs comments\n\n- **Documentation**: all code added or touched should have proper JSDoc, any new functionality should be documented, as outlined in JSDoc Style Guide.\n\n- **Security**: Code should only be usable by users with the correct roles. Any data published should be filtered to ensure that only users with the correct roles for the correct shops have access to it.\n\n- **Performance**: Code should be written with performance in mind. Data publications should only publish data necessary to accomplish the specific goal at hand.\n\n- **Tests**: Any new functionality should include tests\n\n- **Dependencies**: Any newly introduced dependencies should be updated to the latest version. No Meteor dependencies.\n\n- **i18n**: All static copy should use i18next. Include definitions in the appropriate en.json file.\n\n- **a11y**: Code should be accesibility compliant.\n\nReviewers will note any changes that they will want to QA in the app, even if they aren't listed in the testing steps (e.g if the code changes a cart button, ensure that the button still works).\n\n#### PR is ready to merge\nCongrats - Once you have all the green lights with an approved PR, you are ready to merge.\n\nDoes your new feature require new user documentation or developer documentation? Make an issue for that in *reaction-docs*.\n\n### Step 5: Congrats! It's merged. What happens next?\nNow that your PR is merged, the feature will be released in the next release. ",
+        "bytes": 8757,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/reactioncommerce/reaction/trunk/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nThese are the versions currently supported with security updates.\n\n| Version | Supported          |\n| ------- | ------------------ |\n| 4.x.x   | :white_check_mark: |\n| < 4.0   | :x:                |\n\n## Reporting a Vulnerability\n\nShould you discover a vulnerability, you should not open an issue. Please email\n[hello-open-commerce@mailchimp.com](mailto:hello-open-commerce@mailchimp.com). We will work with you directly\nand correct the vulnerability and then make an announcement once a release is available.\n",
+        "bytes": 551,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/reactioncommerce/reaction/trunk/CODE_OF_CONDUCT.md",
+        "content": "# Reaction Commerce Code of Conduct\n\nAll Community Guidelines content is licensed under a [Creative Commons Attribution](https://creativecommons.org/licenses/by/3.0/) license.\n\nLike the technical community as a whole, the Reaction team and community is made up of a mixture of professionals and volunteers from all over the world, working on every aspect of the mission - including mentorship, teaching, and connecting people.\n\nDiversity is one of our huge strengths, but it can also lead to communication issues and unhappiness. To that end, we have a few ground rules that we ask people to adhere to. This code applies equally to founders, mentors, and those seeking help and guidance.\n\nThis isn’t an exhaustive list of things that you can’t do. Rather, take it in the spirit in which it’s intended - a guide to make it easier to enrich all of us and the broader communities in which we participate.\n\nThis code of conduct applies to all spaces managed by Reaction Commerce. This includes our [discord server](https://discord.gg/Bwm63tBcQY), [issue tracker](https://github.com/reactioncommerce/reaction/issues), [project boards](https://github.com/reactioncommerce/reaction/projects), Reaction events and meetups, and any other forums or service created by the core project team which the community uses for communication. In addition, violations of this code outside these spaces may affect a person's ability to participate within them.\n\nIf you believe someone is violating the code of conduct, we ask that you report it by emailing <mailto:hello-open-commerce@mailchimp.com>.\n\n-   **Be friendly and patient.**\n\n-   **Be welcoming.** We strive to be a community that welcomes and supports people of all backgrounds and identities. This includes, but is not limited to members of any race, ethnicity, culture, national origin, color, immigration status, social and economic class, educational level, sex, sexual orientation, gender identity and expression, age, size, family status, political belief, religion, and mental and physical ability.\n\n-   **Be considerate.** Your work will be used by other people, and you in turn will depend on the work of others. Any decision you take will affect users and colleagues, and you should take those consequences into account when making decisions. Remember that we're a world-wide community, so you might not be communicating in someone else's primary language.\n\n-   **Be respectful.** Not all of us will agree all the time, but disagreement is no excuse for poor behavior and poor manners. We might all experience some frustration now and then, but we cannot allow that frustration to turn into a personal attack. It’s important to remember that a community where people feel uncomfortable or threatened is not a productive one. Members of the Reaction community should be respectful when dealing with other members as well as with people outside the Reaction community.\n\n-   **Be careful in the words that you choose.** We are a community of professionals, and we conduct ourselves professionally. Be kind to others. Do not insult or put down other participants. Harassment and other exclusionary behavior aren't acceptable. This includes, but is not limited to:\n\n  -   Violent threats or language directed against another person.\n  -   Discriminatory jokes and language.\n  -   Posting sexually explicit or violent material.\n  -   Posting (or threatening to post) other people's personally identifying information (\"doxing\").\n  -   Personal insults, especially those using racist or sexist terms.\n  -   Unwelcome sexual attention.\n  -   Advocating for, or encouraging, any of the above behavior.\n  -   Repeated harassment of others. In general, if someone asks you to stop, then stop.\n\n-   **When we disagree, try to understand why.** Disagreements, both social and technical, happen all the time and Reaction is no exception. It is important that we resolve disagreements and differing views constructively. Remember that we’re different. The strength of Reaction comes from its varied community, people from a wide range of backgrounds. Different people have different perspectives on issues. Being unable to understand why someone holds a viewpoint doesn’t mean that they’re wrong. Don’t forget that it is human to err and blaming each other doesn’t get us anywhere. Instead, focus on helping to resolve issues and learning from mistakes.\n\n## Questions?\n\nIf you have questions, please visit our [Discord server](https://discord.gg/Bwm63tBcQY) and we'll do our best to help you\n",
+        "bytes": 4545,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 1,
+        "markdown": "<table>\n<tr><td><strong>Fast</strong></td><td>Returns data in split seconds, and faster queries mean faster web pages</td></tr>\n<tr><td><strong>Proven</strong></td><td>Open Commerce fuels sites doing 10's of thousands of orders per day with 100's of thousands of products</td></tr>\n<tr><td><strong>Composable</strong></td><td>A flexible plugin system allows you to pick and choose which integrations work best for you</td></tr>\n<tr><td><strong>Multi-tenant</strong></td><td>Host multiple shops in the same installation</td></tr>\n<tr><td><strong>Scalable</strong></td><td>Start out with a single server and scale up to hundreds</td></tr>\n<tr><td><strong>Flexible Products</strong></td><td>Allows Products, with options and variants to fit a wide variety of needs</td></tr>\n<tr><td><strong>Inventory</strong></td><td>Track inventory, allow or disallow backorders and more</td></tr>\n<tr><td><strong>Shipping</strong></td><td>Integrate with a shipping rate provider or build your own custom table</td></tr>\n<tr><td><strong>Taxes</strong></td><td>Integrate with a tax rate provider or build your own custom tax table</td></tr>\n<tr><td><strong>Fulfillment</strong></td><td>Flexible fulfillment system allows you create your own fulfillment methods</td></tr>\n<tr><td><strong>Order Tracking</strong></td><td>View and manage your orders in the included admin system</td></tr>\n<tr><td><strong>Emails</strong></td><td>Customizable templates for Order confirmations and more</td></tr>\n<tr><td><strong>Open</strong></td><td>Fully open source. Never be locked in again</td></tr>\n</table>",
+        "plainText": "Fast Returns data in split seconds, and faster queries mean faster web pages Proven Open Commerce fuels sites doing 10's of thousands of orders per day with 100's of thousands of products Composable A flexible plugin system allows you to pick and choose which integrations work best for you Multi-tenant Host multiple shops in the same installation Scalable Start out with a single server and scale up to hundreds Flexible Products Allows Products, with options and variants to fit a wide variety of needs Inventory Track inventory, allow or disallow backorders and more Shipping Integrate with a shipping rate provider or build your own custom table Taxes Integrate with a tax rate provider or build your own custom tax table Fulfillment Flexible fulfillment system allows you create your own fulfillment methods Order Tracking View and manage your orders in the included admin system Emails Customizable templates for Order confirmations and more Open Fully open source. Never be locked in again"
+      },
+      {
+        "title": "Getting started",
+        "level": 1,
+        "markdown": "To start working with your own project built on Mailchimp Open Commerce you can start by using our new CLI. The CLI is \nthe quickest and easiest way to develop on Open Commerce. It allows you to create and work with API, Admin, and Storefront projects all via the command line.\n\n## What you need\n- We recommend installing [nvm](https://github.com/nvm-sh/nvm)\n- [14.18.1 ≤ Node version < 16](https://nodejs.org/ja/blog/release/v14.18.1/)\n- [Git](https://git-scm.com/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)\n\n  In addition, you need to have your system setup for [SSH authentication with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)\n\n## Install the CLI\nFirst install the cli by running:\n```\nnpm install -g reaction-cli\n```\n\nYou can test to see if it has worked here by running:\n\n```\nreaction help\n```\n\n## Creating a project\n\nYou can create your Open Commerce project by running:\n```\nreaction create-project api <your-project-name>\n ```\nThis will create an Open Commerce project in the directory <your-project-name>.\nOnce this is complete, navigate to the project directory:\n```\ncd <your-project-name> \n ```\nInstall the project dependencies:\n```\nnpm install \n```\nFinally, start the server in development mode:\n```\nreaction develop api\n  ```\n\nNote: Optionally, from within the project-directory you may issue the above command without mentioning the project type and the CLI would check your package.json for the \"projectType\" and pick it up from there. This expects that the project itself was built using the latest version of the CLI as explained in the above steps.\n\nExample, instead of the above command, you may skip mentioning 'api' and just use:\n  ```\n  reaction develop\n  ```\n\nThis will start the Open Commerce GraphQL server and Mongo Server. Press Ctrl+C to stop.\n\n- A sample custom plugin has been installed, and you should see its output in the logs. (Your Sample Plugin)\n- To add a new plugin based on our plugin template run:\n```\nreaction create-plugin api <your-plugin-name>\n```\nValidate whether the plugin was created in the `custom-packages`\n```\ncd custom-packages\n```\n``` \ncd <your-plugin-name>\n```\n```\nnpm install \n```\nYou now need to change back up to the root:\n```\ncd ../../\n```\nnow you can run:\n```\nreaction develop\n```\nThis plugin will now be loaded the next time you start Open Commerce.\n\n### Congratulations!! You're ready to start developing with Open Commerce\n\nSee the [Complete CLI instructions](https://github.com/reactioncommerce/cli) for how to create your local storefront and admin.\n\n\nGo to the complete [installation instructions](https://mailchimp.com/developer/open-commerce/guides/quick-start/#access-the-dashboard-playground-and-storefront) to see how to set up your store",
+        "plainText": "To start working with your own project built on Mailchimp Open Commerce you can start by using our new CLI. The CLI is the quickest and easiest way to develop on Open Commerce. It allows you to create and work with API, Admin, and Storefront projects all via the command line. ## What you need - We recommend installing nvm - 14.18.1 ≤ Node version This will create an Open Commerce project in the directory . Once this is complete, navigate to the project directory: cd Install the project dependencies: npm install Finally, start the server in development mode: reaction develop api Note: Optionally, from within the project-directory you may issue the above command without mentioning the project type and the CLI would check your package.json for the \"projectType\" and pick it up from there. This expects that the project itself was built using the latest version of the CLI as explained in the above steps. Example, instead of the above command, you may skip mentioning 'api' and just use: reaction develop This will start the Open Commerce GraphQL server and Mongo Server. Press Ctrl+C to stop. - A sample custom plugin has been installed, and you should see its output in the logs. (Your Sample Plugin) - To add a new plugin based on our plugin template run: reaction create-plugin api Validate whether the plugin was created in the custom-packages cd custom-packages cd npm install You now need to change back up to the root: cd ../../ now you can run: reaction develop This plugin will now be loaded the next time you start Open Commerce. ### Congratulations!! You're ready to start developing with Open Commerce See the [Complete CLI instructions for how to create your local storefront and admin. Go to the complete installation instructions to see how to set up your store"
+      },
+      {
+        "title": "What you need",
+        "level": 2,
+        "markdown": "- We recommend installing [nvm](https://github.com/nvm-sh/nvm)\n- [14.18.1 ≤ Node version < 16](https://nodejs.org/ja/blog/release/v14.18.1/)\n- [Git](https://git-scm.com/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)\n\n  In addition, you need to have your system setup for [SSH authentication with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)",
+        "plainText": "- We recommend installing nvm - 14.18.1 ≤ Node version < 16 - Git - Docker - Docker Compose In addition, you need to have your system setup for SSH authentication with GitHub"
+      },
+      {
+        "title": "Install the CLI",
+        "level": 2,
+        "markdown": "First install the cli by running:\n```\nnpm install -g reaction-cli\n```\n\nYou can test to see if it has worked here by running:\n\n```\nreaction help\n```",
+        "plainText": "First install the cli by running: npm install -g reaction-cli You can test to see if it has worked here by running: reaction help"
+      },
+      {
+        "title": "Creating a project",
+        "level": 2,
+        "markdown": "You can create your Open Commerce project by running:\n```\nreaction create-project api <your-project-name>\n ```\nThis will create an Open Commerce project in the directory <your-project-name>.\nOnce this is complete, navigate to the project directory:\n```\ncd <your-project-name> \n ```\nInstall the project dependencies:\n```\nnpm install \n```\nFinally, start the server in development mode:\n```\nreaction develop api\n  ```\n\nNote: Optionally, from within the project-directory you may issue the above command without mentioning the project type and the CLI would check your package.json for the \"projectType\" and pick it up from there. This expects that the project itself was built using the latest version of the CLI as explained in the above steps.\n\nExample, instead of the above command, you may skip mentioning 'api' and just use:\n  ```\n  reaction develop\n  ```\n\nThis will start the Open Commerce GraphQL server and Mongo Server. Press Ctrl+C to stop.\n\n- A sample custom plugin has been installed, and you should see its output in the logs. (Your Sample Plugin)\n- To add a new plugin based on our plugin template run:\n```\nreaction create-plugin api <your-plugin-name>\n```\nValidate whether the plugin was created in the `custom-packages`\n```\ncd custom-packages\n```\n``` \ncd <your-plugin-name>\n```\n```\nnpm install \n```\nYou now need to change back up to the root:\n```\ncd ../../\n```\nnow you can run:\n```\nreaction develop\n```\nThis plugin will now be loaded the next time you start Open Commerce.\n\n### Congratulations!! You're ready to start developing with Open Commerce\n\nSee the [Complete CLI instructions](https://github.com/reactioncommerce/cli) for how to create your local storefront and admin.\n\n\nGo to the complete [installation instructions](https://mailchimp.com/developer/open-commerce/guides/quick-start/#access-the-dashboard-playground-and-storefront) to see how to set up your store",
+        "plainText": "You can create your Open Commerce project by running: reaction create-project api This will create an Open Commerce project in the directory . Once this is complete, navigate to the project directory: cd Install the project dependencies: npm install Finally, start the server in development mode: reaction develop api Note: Optionally, from within the project-directory you may issue the above command without mentioning the project type and the CLI would check your package.json for the \"projectType\" and pick it up from there. This expects that the project itself was built using the latest version of the CLI as explained in the above steps. Example, instead of the above command, you may skip mentioning 'api' and just use: reaction develop This will start the Open Commerce GraphQL server and Mongo Server. Press Ctrl+C to stop. - A sample custom plugin has been installed, and you should see its output in the logs. (Your Sample Plugin) - To add a new plugin based on our plugin template run: reaction create-plugin api Validate whether the plugin was created in the custom-packages cd custom-packages cd npm install You now need to change back up to the root: cd ../../ now you can run: reaction develop This plugin will now be loaded the next time you start Open Commerce. ### Congratulations!! You're ready to start developing with Open Commerce See the Complete CLI instructions for how to create your local storefront and admin. Go to the complete installation instructions to see how to set up your store"
+      },
+      {
+        "title": "Congratulations!! You're ready to start developing with Open Commerce",
+        "level": 3,
+        "markdown": "See the [Complete CLI instructions](https://github.com/reactioncommerce/cli) for how to create your local storefront and admin.\n\n\nGo to the complete [installation instructions](https://mailchimp.com/developer/open-commerce/guides/quick-start/#access-the-dashboard-playground-and-storefront) to see how to set up your store",
+        "plainText": "See the Complete CLI instructions for how to create your local storefront and admin. Go to the complete installation instructions to see how to set up your store"
+      },
+      {
+        "title": "API development",
+        "level": 1,
+        "markdown": "If you are working on core plugins (not developing plugins for your own installation) you should follow these \ninstructions\n\n## What you need\n\n- [pnpm](https://pnpm.io/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)\n\n## Install PNPM\n```bash\nnpm i -g pnpm@7.11.0\n```\n\n## Clone and Start the source\n\n```bash\ngit clone https://github.com/reactioncommerce/reaction.git\ncd reaction\npnpm install\ncp apps/reaction/.env.example apps/reaction/.env\n```\n\nStart dev-server with mongo on local:\n\n```bash\n## you must change MONGO_URL in the .env to mongodb://localhost:27017/reaction before start\npnpm run start:dev\n```\n\nStart dev-server with mongodb on docker\n\n```bash\ndocker-compose up -d\npnpm run start:dev\n```\n\n## Development Flow\n\n1. Make some changes in one or more packages.\n2. [Add a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md) in that same PR.\n3. Repeat the process of making changes and adding changesets.\n4. Create PR\n\n## How to release\n\n1. Run `release` action to create `Version PR`. This PR will remove all changeset files, bump up packages versions, update CHANGELOG files.\n2. Merge `Version PR` into trunk, CircleCI will publish all the packages into npm.\n\n## Prerelease flows\n1. All PRs will be merged into `prerelease` branch before triggering `PRERELEASE` action.\n2. Before merging PRs into `prerelease` branch, please make sure that all the changesets are added.\n3. Manually trigger `PRERELEASE` action to create `Version Packages (next)` PR. After merged, the changeset/action will bump up packages versions as `{next-version}-next.{number}`, update CHANGELOG files.\n4. Merge `Version Packages (next)` PR into `prerelease` branch, action will publish all the packages into npm.",
+        "plainText": "If you are working on core plugins (not developing plugins for your own installation) you should follow these instructions ## What you need - pnpm - Docker - Docker Compose ## Install PNPM bash npm i -g pnpm@7.11.0 ## Clone and Start the source bash git clone https://github.com/reactioncommerce/reaction.git cd reaction pnpm install cp apps/reaction/.env.example apps/reaction/.env Start dev-server with mongo on local: bash ## you must change MONGO_URL in the .env to mongodb://localhost:27017/reaction before start pnpm run start:dev Start dev-server with mongodb on docker bash docker-compose up -d pnpm run start:dev ## Development Flow 1. Make some changes in one or more packages. 2. Add a changeset in that same PR. 3. Repeat the process of making changes and adding changesets. 4. Create PR ## How to release 1. Run release action to create Version PR. This PR will remove all changeset files, bump up packages versions, update CHANGELOG files. 2. Merge Version PR into trunk, CircleCI will publish all the packages into npm. ## Prerelease flows 1. All PRs will be merged into prerelease branch before triggering PRERELEASE action. 2. Before merging PRs into prerelease branch, please make sure that all the changesets are added. 3. Manually trigger PRERELEASE action to create Version Packages (next) PR. After merged, the changeset/action will bump up packages versions as {next-version}-next.{number}, update CHANGELOG files. 4. Merge Version Packages (next) PR into prerelease branch, action will publish all the packages into npm."
+      },
+      {
+        "title": "What you need",
+        "level": 2,
+        "markdown": "- [pnpm](https://pnpm.io/)\n- [Docker](https://www.docker.com/get-started/)\n- [Docker Compose](https://docs.docker.com/compose/)",
+        "plainText": "- pnpm - Docker - Docker Compose"
+      },
+      {
+        "title": "Install PNPM",
+        "level": 2,
+        "markdown": "```bash\nnpm i -g pnpm@7.11.0\n```",
+        "plainText": "bash npm i -g pnpm@7.11.0"
+      },
+      {
+        "title": "Clone and Start the source",
+        "level": 2,
+        "markdown": "```bash\ngit clone https://github.com/reactioncommerce/reaction.git\ncd reaction\npnpm install\ncp apps/reaction/.env.example apps/reaction/.env\n```\n\nStart dev-server with mongo on local:\n\n```bash",
+        "plainText": "bash git clone https://github.com/reactioncommerce/reaction.git cd reaction pnpm install cp apps/reaction/.env.example apps/reaction/.env Start dev-server with mongo on local: bash"
+      },
+      {
+        "title": "you must change MONGO_URL in the .env to mongodb://localhost:27017/reaction before start",
+        "level": 2,
+        "markdown": "pnpm run start:dev\n```\n\nStart dev-server with mongodb on docker\n\n```bash\ndocker-compose up -d\npnpm run start:dev\n```",
+        "plainText": "pnpm run start:dev Start dev-server with mongodb on docker bash docker-compose up -d pnpm run start:dev"
+      },
+      {
+        "title": "Development Flow",
+        "level": 2,
+        "markdown": "1. Make some changes in one or more packages.\n2. [Add a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md) in that same PR.\n3. Repeat the process of making changes and adding changesets.\n4. Create PR",
+        "plainText": "1. Make some changes in one or more packages. 2. Add a changeset in that same PR. 3. Repeat the process of making changes and adding changesets. 4. Create PR"
+      },
+      {
+        "title": "How to release",
+        "level": 2,
+        "markdown": "1. Run `release` action to create `Version PR`. This PR will remove all changeset files, bump up packages versions, update CHANGELOG files.\n2. Merge `Version PR` into trunk, CircleCI will publish all the packages into npm.",
+        "plainText": "1. Run release action to create Version PR. This PR will remove all changeset files, bump up packages versions, update CHANGELOG files. 2. Merge Version PR into trunk, CircleCI will publish all the packages into npm."
+      },
+      {
+        "title": "Prerelease flows",
+        "level": 2,
+        "markdown": "1. All PRs will be merged into `prerelease` branch before triggering `PRERELEASE` action.\n2. Before merging PRs into `prerelease` branch, please make sure that all the changesets are added.\n3. Manually trigger `PRERELEASE` action to create `Version Packages (next)` PR. After merged, the changeset/action will bump up packages versions as `{next-version}-next.{number}`, update CHANGELOG files.\n4. Merge `Version Packages (next)` PR into `prerelease` branch, action will publish all the packages into npm.",
+        "plainText": "1. All PRs will be merged into prerelease branch before triggering PRERELEASE action. 2. Before merging PRs into prerelease branch, please make sure that all the changesets are added. 3. Manually trigger PRERELEASE action to create Version Packages (next) PR. After merged, the changeset/action will bump up packages versions as {next-version}-next.{number}, update CHANGELOG files. 4. Merge Version Packages (next) PR into prerelease branch, action will publish all the packages into npm."
+      },
+      {
+        "title": "Get involved",
+        "level": 1,
+        "markdown": "## Contribute\n\n:star: If you like what you see, star us on GitHub.\n\nFind a bug, a typo, or something that’s not documented well? We’d love for you to [open an issue](https://github.com/reactioncommerce/reaction/issues) telling us what we can improve! This project uses [commitlint](https://commitlint.js.org/), please use their [commit message format](https://www.conventionalcommits.org/en/v1.0.0/#summary).\n\nWe love your pull requests! Check out our [`Good First Issue`](https://github.com/reactioncommerce/reaction/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) and [`Help Wanted`](https://github.com/reactioncommerce/reaction/issues?q=label%3A%22help+wanted%22) tags for good issues to tackle.\nCheck out our [contributors guide](CONTRIBUTING.md) for more information\n\n### License\n\nReaction is [GNU GPLv3 Licensed](./LICENSE.md)",
+        "plainText": "## Contribute :star: If you like what you see, star us on GitHub. Find a bug, a typo, or something that’s not documented well? We’d love for you to open an issue telling us what we can improve! This project uses commitlint, please use their commit message format. We love your pull requests! Check out our Good First Issue and Help Wanted tags for good issues to tackle. Check out our contributors guide for more information ### License Reaction is GNU GPLv3 Licensed"
+      },
+      {
+        "title": "Contribute",
+        "level": 2,
+        "markdown": ":star: If you like what you see, star us on GitHub.\n\nFind a bug, a typo, or something that’s not documented well? We’d love for you to [open an issue](https://github.com/reactioncommerce/reaction/issues) telling us what we can improve! This project uses [commitlint](https://commitlint.js.org/), please use their [commit message format](https://www.conventionalcommits.org/en/v1.0.0/#summary).\n\nWe love your pull requests! Check out our [`Good First Issue`](https://github.com/reactioncommerce/reaction/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) and [`Help Wanted`](https://github.com/reactioncommerce/reaction/issues?q=label%3A%22help+wanted%22) tags for good issues to tackle.\nCheck out our [contributors guide](CONTRIBUTING.md) for more information\n\n### License\n\nReaction is [GNU GPLv3 Licensed](./LICENSE.md)",
+        "plainText": ":star: If you like what you see, star us on GitHub. Find a bug, a typo, or something that’s not documented well? We’d love for you to open an issue telling us what we can improve! This project uses commitlint, please use their commit message format. We love your pull requests! Check out our Good First Issue and Help Wanted tags for good issues to tackle. Check out our contributors guide for more information ### License Reaction is GNU GPLv3 Licensed"
+      },
+      {
+        "title": "License",
+        "level": 3,
+        "markdown": "Reaction is [GNU GPLv3 Licensed](./LICENSE.md)",
+        "plainText": "Reaction is GNU GPLv3 Licensed"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "npm install -g reaction-cli",
+        "lineStart": 54,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "reaction help",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "reaction create-project api <your-project-name>",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "cd <your-project-name> ",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "npm install ",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "reaction develop api",
+        "lineStart": 80,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "  reaction develop",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "reaction create-plugin api <your-plugin-name>",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "cd custom-packages",
+        "lineStart": 99,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "cd <your-plugin-name>",
+        "lineStart": 102,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "npm install ",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "cd ../../",
+        "lineStart": 109,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "text",
+        "code": "reaction develop",
+        "lineStart": 113,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "npm i -g pnpm@7.11.0",
+        "lineStart": 136,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "git clone https://github.com/reactioncommerce/reaction.git\ncd reaction\npnpm install\ncp apps/reaction/.env.example apps/reaction/.env",
+        "lineStart": 142,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "## you must change MONGO_URL in the .env to mongodb://localhost:27017/reaction before start\npnpm run start:dev",
+        "lineStart": 151,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "docker-compose up -d\npnpm run start:dev",
+        "lineStart": 158,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

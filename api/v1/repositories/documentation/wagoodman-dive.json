@@ -1,0 +1,417 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-wagoodman-dive",
+    "slug": "wagoodman-dive",
+    "fullName": "wagoodman/dive",
+    "repositoryUrl": "https://github.com/wagoodman/dive",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/wagoodman/dive/main/README.md",
+      "bytes": 15101,
+      "truncated": false,
+      "content": "# dive\n[![GitHub release](https://img.shields.io/github/release/wagoodman/dive.svg)](https://github.com/wagoodman/dive/releases/latest)\n[![Validations](https://github.com/wagoodman/dive/actions/workflows/validations.yaml/badge.svg)](https://github.com/wagoodman/dive/actions/workflows/validations.yaml)\n[![Go Report Card](https://goreportcard.com/badge/github.com/wagoodman/dive)](https://goreportcard.com/report/github.com/wagoodman/dive)\n[![License: MIT](https://img.shields.io/badge/License-MIT%202.0-blue.svg)](https://github.com/wagoodman/dive/blob/main/LICENSE)\n[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?style=flat)](https://www.paypal.me/wagoodman)\n\n**A tool for exploring a Docker image, layer contents, and discovering ways to shrink the size of your Docker/OCI image.**\n\n\n![Image](.data/demo.gif)\n\nTo analyze a Docker image simply run dive with an image tag/id/digest:\n```bash\ndive <your-image-tag>\n```\n\nor you can dive with Docker directly:\n```\nalias dive=\"docker run -ti --rm  -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive\"\ndive <your-image-tag>\n\n# for example\ndive nginx:latest\n```\n\nor if you want to build your image then jump straight into analyzing it:\n```bash\ndive build -t <some-tag> .\n```\n\nBuilding on macOS (supporting only the Docker container engine):\n\n```bash\ndocker run --rm -it \\\n      -v /var/run/docker.sock:/var/run/docker.sock \\\n      -v  \"$(pwd)\":\"$(pwd)\" \\\n      -w \"$(pwd)\" \\\n      -v \"$HOME/.dive.yaml\":\"$HOME/.dive.yaml\" \\\n      docker.io/wagoodman/dive:latest build -t <some-tag> .\n```\n\nAdditionally you can run this in your CI pipeline to ensure you're keeping wasted space to a minimum (this skips the UI):\n```\nCI=true dive <your-image>\n```\n\n![Image](.data/demo-ci.png)\n\n**This is beta quality!** *Feel free to submit an issue if you want a new feature or find a bug :)*\n\n## Basic Features\n\n**Show Docker image contents broken down by layer**\n\nAs you select a layer on the left, you are shown the contents of that layer combined with all previous layers on the right. Also, you can fully explore the file tree with the arrow keys.\n\n**Indicate what's changed in each layer**\n\nFiles that have changed, been modified, added, or removed are indicated in the file tree. This can be adjusted to show changes for a specific layer, or aggregated changes up to this layer.\n\n**Estimate \"image efficiency\"**\n\nThe lower left pane shows basic layer info and an experimental metric that will guess how much wasted space your image contains. This might be from duplicating files across layers, moving files across layers, or not fully removing files. Both a percentage \"score\" and total wasted file space is provided.\n\n**Quick build/analysis cycles**\n\nYou can build a Docker image and do an immediate analysis with one command:\n`dive build -t some-tag .`\n\nYou only need to replace your `docker build` command with the same `dive build`\ncommand.\n\n**CI Integration**\n\nAnalyze an image and get a pass/fail result based on the image efficiency and wasted space. Simply set `CI=true` in the environment when invoking any valid dive command.\n\n**Multiple Image Sources and Container Engines Supported**\n\nWith the `--source` option, you can select where to fetch the container image from:\n```bash\ndive <your-image> --source <source>\n```\nor prefix the image with a `<source>://` scheme:\n```bash\ndive <source>://<your-image>\n```\nThe file based sources also take the `<source>:<path>` form other anchore tools use (e.g. `dive oci-dir:./layout`).\nFor every other source a single colon is read as an image name and tag, so `dive docker:dind` analyzes the\n`docker:dind` image.\n\nSource | Reads the image from\n-------|---------------------\n`docker` | the Docker engine (the default). Images missing locally are pulled through the docker API, with credentials from your docker config. `DOCKER_HOST`, `DOCKER_CONTEXT` and the current docker context are honored\n`podman` | Podman. On linux the local store is read directly (no socket needed, see `containers-storage`, and a short name like `myapp` also finds podman's `localhost/myapp`), falling back to the podman socket. On macOS the running podman machine's API socket is used (found through `podman machine inspect`); `CONTAINER_HOST=unix://...` overrides it, ssh connections are refused\n`docker-archive` | a `docker save` tarball on disk, or an OCI archive (`docker-tar` is an alias)\n`oci-archive` | an OCI image layout tarball on disk\n`oci-dir` | an OCI image layout directory on disk\n`registry` | a registry, without a container engine (credentials from your docker config). Registries on private IP addresses are refused, since they would be reached over plain http\n`containerd` | the containerd daemon (`CONTAINERD_NAMESPACE` selects the namespace)\n`containers-storage` | the local podman/buildah store (linux only, see below)\n`auto` | detect it: files on disk first, then docker, podman, containerd and containers-storage, then a registry pull. The source it picked is reported, since an image no local engine has quietly comes from a registry (Docker Hub for a short name). Only valid for `--source`, not as a scheme\n\nFor a multi-platform image, `--platform` picks the variant to analyze (e.g. `--platform linux/arm64`). A `docker save`\ntarball holds a single platform, dive reports when it doesn't match.\n\n`containers-storage` support is compiled in only with the `containers_image_openpgp` build tag, which the linux\nrelease builds (and the docker image) have. Without it the source reports that it isn't available. To build it\nyourself: `go build -tags containers_image_openpgp,exclude_graphdriver_btrfs ./cmd/dive`.\n\n**JSON export**\n\n`--json <path>` skips the UI and writes the analysis to a file. Each layer's `id` is the layer's diff ID (the same value as `digestId`).\n\n## Installation\n\n**Ubuntu/Debian**\n\nUsing debs:\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\"\nsudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb\n```\n\nUsing snap:\n```bash\nsudo snap install docker\nsudo snap install dive\nsudo snap connect dive:docker-executables docker:docker-executables\nsudo snap connect dive:docker-daemon docker:docker-daemon\n```\n\n> [!CAUTION]\n> The Snap method is not recommended if you installed Docker via `apt-get`, since it might break your existing Docker daemon.\n> \n> See also: https://github.com/wagoodman/dive/issues/546\n\n\n**RHEL/Centos**\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\"\nrpm -i dive_${DIVE_VERSION}_linux_amd64.rpm\n```\n\n**Arch Linux**\n\nAvailable in the [extra repository](https://archlinux.org/packages/extra/x86_64/dive/) and can be installed via [pacman](https://wiki.archlinux.org/title/Pacman):\n\n```bash\npacman -S dive\n```\n\n**Mac**\n\nIf you use [Homebrew](https://brew.sh):\n\n```bash\nbrew install dive\n```\n\nIf you use [MacPorts](https://www.macports.org):\n\n```bash\nsudo port install dive\n```\n\nOr download the latest Darwin build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Windows**\n\nIf you use [Chocolatey](https://chocolatey.org)\n\n```powershell\nchoco install dive\n```\n\nIf you use [scoop](https://scoop.sh/)\n\n```powershell\nscoop install main/dive\n```\n\nIf you use [winget](https://learn.microsoft.com/en-gb/windows/package-manager/):\n\n```powershell\nwinget install --id wagoodman.dive\n```\n\nOr download the latest Windows build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Go tools**\nRequires Go version 1.26 or higher (add `-tags containers_image_openpgp,exclude_graphdriver_btrfs` on linux for `containers-storage` support).\n\n```bash\ngo install github.com/wagoodman/dive@latest\n```\n*Note*: installing in this way you will not see a proper version when running `dive -v`.\n\n**Nix/NixOS**\n\nOn NixOS:\n```bash\nnix-env -iA nixos.dive\n```\nOn non-NixOS (Linux, Mac)\n```bash\nnix-env -iA nixpkgs.dive\n```\n\n**X-CMD**\n\n[x-cmd](https://www.x-cmd.com/) is a **toolbox for Posix Shell**, offering a lightweight package manager built using shell and awk.\n```sh\nx env use dive\n```\n\n**Docker**\n```bash\ndocker pull docker.io/wagoodman/dive\n# or alternatively\ndocker pull ghcr.io/wagoodman/dive\n```\n\nWhen running you'll need to include the Docker socket file:\n```bash\ndocker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\n\nDocker for Windows (showing PowerShell compatible line breaks; collapse to a single line for Command Prompt compatibility)\n```bash\ndocker run --rm -it `\n    -v /var/run/docker.sock:/var/run/docker.sock `\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\n\n**Note:** depending on the version of docker you are running locally you may need to specify the docker API version as an environment variable:\n```bash\n   DOCKER_API_VERSION=1.37 dive ...\n```\nor if you are running with a docker image:\n```bash\ndocker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    -e DOCKER_API_VERSION=1.37 \\\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\nif you are using an alternative runtime (Colima etc) then you may need to specify the docker host as an environment variable in order to pull local images:\n```bash\n   export DOCKER_HOST=$(docker context inspect -f '{{ .Endpoints.docker.Host }}')\n```\n\n## CI Integration\n\nWhen running dive with the environment variable `CI=true` then the dive UI will be bypassed and will instead analyze your docker image, giving it a pass/fail indication via return code. Currently there are three metrics supported via a `.dive-ci` file that you can put at the root of your repo:\n```\nrules:\n  # If the efficiency is measured below X%, mark as failed.\n  # Expressed as a ratio between 0-1.\n  lowestEfficiency: 0.95\n\n  # If the amount of wasted space is more than X, mark as failed.\n  # Expressed in B, KB, MB, and GB.\n  highestWastedBytes: 20MB\n\n  # If the amount of wasted space makes up more than X% of the image, mark as failed.\n  # Note: the base image layer is NOT included in the total image size.\n  # Expressed as a ratio between 0-1.\n  highestUserWastedPercent: 0.20\n```\nYou can override the CI config path with the `--ci-config` option.\n\n## KeyBindings\n\nKey Binding                                | Description\n-------------------------------------------|---------------------------------------------------------\n<kbd>Ctrl + C</kbd>                        | Exit\n<kbd>Tab</kbd>                             | Switch between the layer and filetree views\n<kbd>Ctrl + F</kbd>                        | Filter files\n<kbd>ESC</kbd>                             | Close filter files\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Scroll down a page\n<kbd>Up</kbd> or <kbd>K</kbd>              | Move up one line within a page\n<kbd>Down</kbd> or <kbd>J</kbd>            | Move down one line within a page\n<kbd>Ctrl + A</kbd>                        | Layer view: see aggregated image modifications\n<kbd>Ctrl + L</kbd>                        | Layer view: see current layer modifications\n<kbd>Space</kbd>                           | Filetree view: collapse/uncollapse a directory\n<kbd>Ctrl + Space</kbd>                    | Filetree view: collapse/uncollapse all directories\n<kbd>Ctrl + A</kbd>                        | Filetree view: show/hide added files\n<kbd>Ctrl + R</kbd>                        | Filetree view: show/hide removed files\n<kbd>Ctrl + N</kbd>                        | Filetree view: show/hide modified files\n<kbd>Ctrl + U</kbd>                        | Filetree view: show/hide unmodified files\n<kbd>Ctrl + B</kbd>                        | Filetree view: show/hide file attributes\n<kbd>Ctrl + O</kbd>                        | Filetree view: toggle sort order\n<kbd>Ctrl + P</kbd>                        | Filetree view: toggle line wrapping\n<kbd>Ctrl + E</kbd>                        | Filetree view: extract the selected file or directory into the current directory\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Filetree view: scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Filetree view: scroll down a page\n\n## UI Configuration\n\nNo configuration is necessary, however, you can create a config file and override values:\n```yaml\n# where to load an image without a scheme from: docker, podman, docker-archive, oci-archive, oci-dir, registry,\n# containerd, containers-storage or auto\ncontainer-engine: docker\n# platform to select from a multi-platform image (e.g. linux/arm64), empty means the source's default\nplatform: \"\"\n# deprecated and has no effect (kept so existing configs still load), same for the --ignore-errors flag\nignore-errors: false\nlog:\n  # suppress all logging output\n  quiet: false\n  # error, warn, info, debug or trace\n  level: warn\n  # file path to write logs to (no log file is written when empty)\n  file: ./dive.log\n\n# Note: you can specify multiple bindings by separating values with a comma.\n# Note: UI hinting is derived from the first binding\nkeybinding:\n  # Global bindings\n  quit: ctrl+c\n  toggle-view: tab\n  filter-files: ctrl+f, ctrl+slash\n  close-filter-files: esc\n  up: up,k\n  down: down,j\n  left: left,h\n  right: right,l\n\n  # Layer view specific bindings\n  compare-all: ctrl+a\n  compare-layer: ctrl+l\n\n  # File view specific bindings\n  toggle-collapse-dir: space\n  toggle-collapse-all-dir: ctrl+space\n  toggle-added-files: ctrl+a\n  toggle-removed-files: ctrl+r\n  toggle-modified-files: ctrl+n\n  toggle-unmodified-files: ctrl+u\n  toggle-filetree-attributes: ctrl+b\n  toggle-sort-order: ctrl+o\n  toggle-wrap-tree: ctrl+p\n  extract-file: ctrl+e\n  page-up: pgup,u\n  page-down: pgdn,d\n\ndiff:\n  # You can change the default files shown in the filetree (right pane). All diff types are shown by default.\n  hide:\n    - added\n    - removed\n    - modified\n    - unmodified\n\nfiletree:\n  # The default directory-collapse state\n  collapse-dir: false\n\n  # The percentage of screen width the filetree should take on the screen (must be >0 and <1)\n  pane-width: 0.5\n\n  # Show the file attributes next to the filetree\n  show-attributes: true\n\nlayer:\n  # Enable showing all changes from this layer and every previous layer\n  show-aggregated-changes: false\n\n```\n\ndive will search for configs in the following locations, merging every file it finds (earlier files take priority):\n- `./.dive.yaml`\n- `./.dive/config.yaml`\n- `~/.dive.yaml`\n- `$XDG_CONFIG_HOME/dive/config.yaml` (usually `~/.config/dive/config.yaml`)\n- `$XDG_CONFIG_DIRS/dive/config.yaml`\n\n`.yml` can be used instead of `.yaml` if desired. Only files named `config.yaml` are read from the `dive` config directories. Run `dive config locations` to see the exact paths on your system, or pass a file explicitly with `-c` / `--config` (or `DIVE_CONFIG`).\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "dive",
+        "level": 1,
+        "markdown": "[![GitHub release](https://img.shields.io/github/release/wagoodman/dive.svg)](https://github.com/wagoodman/dive/releases/latest)\n[![Validations](https://github.com/wagoodman/dive/actions/workflows/validations.yaml/badge.svg)](https://github.com/wagoodman/dive/actions/workflows/validations.yaml)\n[![Go Report Card](https://goreportcard.com/badge/github.com/wagoodman/dive)](https://goreportcard.com/report/github.com/wagoodman/dive)\n[![License: MIT](https://img.shields.io/badge/License-MIT%202.0-blue.svg)](https://github.com/wagoodman/dive/blob/main/LICENSE)\n[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?style=flat)](https://www.paypal.me/wagoodman)\n\n**A tool for exploring a Docker image, layer contents, and discovering ways to shrink the size of your Docker/OCI image.**\n\n\n![Image](.data/demo.gif)\n\nTo analyze a Docker image simply run dive with an image tag/id/digest:\n```bash\ndive <your-image-tag>\n```\n\nor you can dive with Docker directly:\n```\nalias dive=\"docker run -ti --rm  -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive\"\ndive <your-image-tag>",
+        "plainText": "**A tool for exploring a Docker image, layer contents, and discovering ways to shrink the size of your Docker/OCI image.** To analyze a Docker image simply run dive with an image tag/id/digest: bash dive or you can dive with Docker directly: alias dive=\"docker run -ti --rm -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive\" dive"
+      },
+      {
+        "title": "for example",
+        "level": 1,
+        "markdown": "dive nginx:latest\n```\n\nor if you want to build your image then jump straight into analyzing it:\n```bash\ndive build -t <some-tag> .\n```\n\nBuilding on macOS (supporting only the Docker container engine):\n\n```bash\ndocker run --rm -it \\\n      -v /var/run/docker.sock:/var/run/docker.sock \\\n      -v  \"$(pwd)\":\"$(pwd)\" \\\n      -w \"$(pwd)\" \\\n      -v \"$HOME/.dive.yaml\":\"$HOME/.dive.yaml\" \\\n      docker.io/wagoodman/dive:latest build -t <some-tag> .\n```\n\nAdditionally you can run this in your CI pipeline to ensure you're keeping wasted space to a minimum (this skips the UI):\n```\nCI=true dive <your-image>\n```\n\n![Image](.data/demo-ci.png)\n\n**This is beta quality!** *Feel free to submit an issue if you want a new feature or find a bug :)*\n\n## Basic Features\n\n**Show Docker image contents broken down by layer**\n\nAs you select a layer on the left, you are shown the contents of that layer combined with all previous layers on the right. Also, you can fully explore the file tree with the arrow keys.\n\n**Indicate what's changed in each layer**\n\nFiles that have changed, been modified, added, or removed are indicated in the file tree. This can be adjusted to show changes for a specific layer, or aggregated changes up to this layer.\n\n**Estimate \"image efficiency\"**\n\nThe lower left pane shows basic layer info and an experimental metric that will guess how much wasted space your image contains. This might be from duplicating files across layers, moving files across layers, or not fully removing files. Both a percentage \"score\" and total wasted file space is provided.\n\n**Quick build/analysis cycles**\n\nYou can build a Docker image and do an immediate analysis with one command:\n`dive build -t some-tag .`\n\nYou only need to replace your `docker build` command with the same `dive build`\ncommand.\n\n**CI Integration**\n\nAnalyze an image and get a pass/fail result based on the image efficiency and wasted space. Simply set `CI=true` in the environment when invoking any valid dive command.\n\n**Multiple Image Sources and Container Engines Supported**\n\nWith the `--source` option, you can select where to fetch the container image from:\n```bash\ndive <your-image> --source <source>\n```\nor prefix the image with a `<source>://` scheme:\n```bash\ndive <source>://<your-image>\n```\nThe file based sources also take the `<source>:<path>` form other anchore tools use (e.g. `dive oci-dir:./layout`).\nFor every other source a single colon is read as an image name and tag, so `dive docker:dind` analyzes the\n`docker:dind` image.\n\nSource | Reads the image from\n-------|---------------------\n`docker` | the Docker engine (the default). Images missing locally are pulled through the docker API, with credentials from your docker config. `DOCKER_HOST`, `DOCKER_CONTEXT` and the current docker context are honored\n`podman` | Podman. On linux the local store is read directly (no socket needed, see `containers-storage`, and a short name like `myapp` also finds podman's `localhost/myapp`), falling back to the podman socket. On macOS the running podman machine's API socket is used (found through `podman machine inspect`); `CONTAINER_HOST=unix://...` overrides it, ssh connections are refused\n`docker-archive` | a `docker save` tarball on disk, or an OCI archive (`docker-tar` is an alias)\n`oci-archive` | an OCI image layout tarball on disk\n`oci-dir` | an OCI image layout directory on disk\n`registry` | a registry, without a container engine (credentials from your docker config). Registries on private IP addresses are refused, since they would be reached over plain http\n`containerd` | the containerd daemon (`CONTAINERD_NAMESPACE` selects the namespace)\n`containers-storage` | the local podman/buildah store (linux only, see below)\n`auto` | detect it: files on disk first, then docker, podman, containerd and containers-storage, then a registry pull. The source it picked is reported, since an image no local engine has quietly comes from a registry (Docker Hub for a short name). Only valid for `--source`, not as a scheme\n\nFor a multi-platform image, `--platform` picks the variant to analyze (e.g. `--platform linux/arm64`). A `docker save`\ntarball holds a single platform, dive reports when it doesn't match.\n\n`containers-storage` support is compiled in only with the `containers_image_openpgp` build tag, which the linux\nrelease builds (and the docker image) have. Without it the source reports that it isn't available. To build it\nyourself: `go build -tags containers_image_openpgp,exclude_graphdriver_btrfs ./cmd/dive`.\n\n**JSON export**\n\n`--json <path>` skips the UI and writes the analysis to a file. Each layer's `id` is the layer's diff ID (the same value as `digestId`).\n\n## Installation\n\n**Ubuntu/Debian**\n\nUsing debs:\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\"\nsudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb\n```\n\nUsing snap:\n```bash\nsudo snap install docker\nsudo snap install dive\nsudo snap connect dive:docker-executables docker:docker-executables\nsudo snap connect dive:docker-daemon docker:docker-daemon\n```\n\n> [!CAUTION]\n> The Snap method is not recommended if you installed Docker via `apt-get`, since it might break your existing Docker daemon.\n> \n> See also: https://github.com/wagoodman/dive/issues/546\n\n\n**RHEL/Centos**\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\"\nrpm -i dive_${DIVE_VERSION}_linux_amd64.rpm\n```\n\n**Arch Linux**\n\nAvailable in the [extra repository](https://archlinux.org/packages/extra/x86_64/dive/) and can be installed via [pacman](https://wiki.archlinux.org/title/Pacman):\n\n```bash\npacman -S dive\n```\n\n**Mac**\n\nIf you use [Homebrew](https://brew.sh):\n\n```bash\nbrew install dive\n```\n\nIf you use [MacPorts](https://www.macports.org):\n\n```bash\nsudo port install dive\n```\n\nOr download the latest Darwin build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Windows**\n\nIf you use [Chocolatey](https://chocolatey.org)\n\n```powershell\nchoco install dive\n```\n\nIf you use [scoop](https://scoop.sh/)\n\n```powershell\nscoop install main/dive\n```\n\nIf you use [winget](https://learn.microsoft.com/en-gb/windows/package-manager/):\n\n```powershell\nwinget install --id wagoodman.dive\n```\n\nOr download the latest Windows build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Go tools**\nRequires Go version 1.26 or higher (add `-tags containers_image_openpgp,exclude_graphdriver_btrfs` on linux for `containers-storage` support).\n\n```bash\ngo install github.com/wagoodman/dive@latest\n```\n*Note*: installing in this way you will not see a proper version when running `dive -v`.\n\n**Nix/NixOS**\n\nOn NixOS:\n```bash\nnix-env -iA nixos.dive\n```\nOn non-NixOS (Linux, Mac)\n```bash\nnix-env -iA nixpkgs.dive\n```\n\n**X-CMD**\n\n[x-cmd](https://www.x-cmd.com/) is a **toolbox for Posix Shell**, offering a lightweight package manager built using shell and awk.\n```sh\nx env use dive\n```\n\n**Docker**\n```bash\ndocker pull docker.io/wagoodman/dive",
+        "plainText": "dive nginx:latest or if you want to build your image then jump straight into analyzing it: bash dive build -t . Building on macOS (supporting only the Docker container engine): bash docker run --rm -it \\ -v /var/run/docker.sock:/var/run/docker.sock \\ -v \"$(pwd)\":\"$(pwd)\" \\ -w \"$(pwd)\" \\ -v \"$HOME/.dive.yaml\":\"$HOME/.dive.yaml\" \\ docker.io/wagoodman/dive:latest build -t . Additionally you can run this in your CI pipeline to ensure you're keeping wasted space to a minimum (this skips the UI): CI=true dive **This is beta quality!** *Feel free to submit an issue if you want a new feature or find a bug :)* ## Basic Features **Show Docker image contents broken down by layer** As you select a layer on the left, you are shown the contents of that layer combined with all previous layers on the right. Also, you can fully explore the file tree with the arrow keys. **Indicate what's changed in each layer** Files that have changed, been modified, added, or removed are indicated in the file tree. This can be adjusted to show changes for a specific layer, or aggregated changes up to this layer. **Estimate \"image efficiency\"** The lower left pane shows basic layer info and an experimental metric that will guess how much wasted space your image contains. This might be from duplicating files across layers, moving files across layers, or not fully removing files. Both a percentage \"score\" and total wasted file space is provided. **Quick build/analysis cycles** You can build a Docker image and do an immediate analysis with one command: dive build -t some-tag . You only need to replace your docker build command with the same dive build command. **CI Integration** Analyze an image and get a pass/fail result based on the image efficiency and wasted space. Simply set CI=true in the environment when invoking any valid dive command. **Multiple Image Sources and Container Engines Supported** With the --source option, you can select where to fetch the container image from: bash dive --source or prefix the image with a :// scheme: bash dive :// The file based sources also take the : form other anchore tools use (e.g. dive oci-dir:./layout). For every other source a single colon is read as an image name and tag, so dive docker:dind analyzes the docker:dind image. Source | Reads the image from -------|--------------------- docker | the Docker engine (the default). Images missing locally are pulled through the docker API, with credentials from your docker config. DOCKER_HOST, DOCKER_CONTEXT and the current docker context are honored podman | Podman. On linux the local store is read directly (no socket needed, see containers-storage, and a short name like myapp also finds podman's localhost/myapp), falling back to the podman socket. On macOS the running podman machine's API socket is used (found through podman machine inspect); CONTAINER_HOST=unix://... overrides it, ssh connections are refused docker-archive | a docker save tarball on disk, or an OCI archive (docker-tar is an alias) oci-archive | an OCI image layout tarball on disk oci-dir | an OCI image layout directory on disk registry | a registry, without a container engine (credentials from your docker config). Registries on private IP addresses are refused, since they would be reached over plain http containerd | the containerd daemon (CONTAINERD_NAMESPACE selects the namespace) containers-storage | the local podman/buildah store (linux only, see below) auto | detect it: files on disk first, then docker, podman, containerd and containers-storage, then a registry pull. The source it picked is reported, since an image no local engine has quietly comes from a registry (Docker Hub for a short name). Only valid for --source, not as a scheme For a multi-platform image, --platform picks the variant to analyze (e.g. --platform linux/arm64). A docker save tarball holds a single platform, dive reports when it doesn't match. containers-storage support is compiled in only with the containers_image_openpgp build tag, which the linux release builds (and the docker image) have. Without it the source reports that it isn't available. To build it yourself: go build -tags containers_image_openpgp,exclude_graphdriver_btrfs ./cmd/dive. **JSON export** --json skips the UI and writes the analysis to a file. Each layer's id is the layer's diff ID (the same value as digestId). ## Installation **Ubuntu/Debian** Using debs: bash DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/') curl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\" sudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb Using snap: bash sudo snap install docker sudo snap install dive sudo snap connect dive:docker-executables docker:docker-executables sudo snap connect dive:docker-daemon docker:docker-daemon > [!CAUTION] > The Snap method is not recommended if you installed Docker via apt-get, since it might break your existing Docker daemon. > > See also: https://github.com/wagoodman/dive/issues/546 **RHEL/Centos** bash DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/') curl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\" rpm -i dive_${DIVE_VERSION}_linux_amd64.rpm **Arch Linux** Available in the extra repository and can be installed via pacman: bash pacman -S dive **Mac** If you use Homebrew: bash brew install dive If you use MacPorts: bash sudo port install dive Or download the latest Darwin build from the releases page. **Windows** If you use Chocolatey powershell choco install dive If you use scoop powershell scoop install main/dive If you use winget: powershell winget install --id wagoodman.dive Or download the latest Windows build from the releases page. **Go tools** Requires Go version 1.26 or higher (add -tags containers_image_openpgp,exclude_graphdriver_btrfs on linux for containers-storage support). bash go install github.com/wagoodman/dive@latest *Note*: installing in this way you will not see a proper version when running dive -v. **Nix/NixOS** On NixOS: bash nix-env -iA nixos.dive On non-NixOS (Linux, Mac) bash nix-env -iA nixpkgs.dive **X-CMD** x-cmd is a **toolbox for Posix Shell**, offering a lightweight package manager built using shell and awk. sh x env use dive **Docker** bash docker pull docker.io/wagoodman/dive"
+      },
+      {
+        "title": "Basic Features",
+        "level": 2,
+        "markdown": "**Show Docker image contents broken down by layer**\n\nAs you select a layer on the left, you are shown the contents of that layer combined with all previous layers on the right. Also, you can fully explore the file tree with the arrow keys.\n\n**Indicate what's changed in each layer**\n\nFiles that have changed, been modified, added, or removed are indicated in the file tree. This can be adjusted to show changes for a specific layer, or aggregated changes up to this layer.\n\n**Estimate \"image efficiency\"**\n\nThe lower left pane shows basic layer info and an experimental metric that will guess how much wasted space your image contains. This might be from duplicating files across layers, moving files across layers, or not fully removing files. Both a percentage \"score\" and total wasted file space is provided.\n\n**Quick build/analysis cycles**\n\nYou can build a Docker image and do an immediate analysis with one command:\n`dive build -t some-tag .`\n\nYou only need to replace your `docker build` command with the same `dive build`\ncommand.\n\n**CI Integration**\n\nAnalyze an image and get a pass/fail result based on the image efficiency and wasted space. Simply set `CI=true` in the environment when invoking any valid dive command.\n\n**Multiple Image Sources and Container Engines Supported**\n\nWith the `--source` option, you can select where to fetch the container image from:\n```bash\ndive <your-image> --source <source>\n```\nor prefix the image with a `<source>://` scheme:\n```bash\ndive <source>://<your-image>\n```\nThe file based sources also take the `<source>:<path>` form other anchore tools use (e.g. `dive oci-dir:./layout`).\nFor every other source a single colon is read as an image name and tag, so `dive docker:dind` analyzes the\n`docker:dind` image.\n\nSource | Reads the image from\n-------|---------------------\n`docker` | the Docker engine (the default). Images missing locally are pulled through the docker API, with credentials from your docker config. `DOCKER_HOST`, `DOCKER_CONTEXT` and the current docker context are honored\n`podman` | Podman. On linux the local store is read directly (no socket needed, see `containers-storage`, and a short name like `myapp` also finds podman's `localhost/myapp`), falling back to the podman socket. On macOS the running podman machine's API socket is used (found through `podman machine inspect`); `CONTAINER_HOST=unix://...` overrides it, ssh connections are refused\n`docker-archive` | a `docker save` tarball on disk, or an OCI archive (`docker-tar` is an alias)\n`oci-archive` | an OCI image layout tarball on disk\n`oci-dir` | an OCI image layout directory on disk\n`registry` | a registry, without a container engine (credentials from your docker config). Registries on private IP addresses are refused, since they would be reached over plain http\n`containerd` | the containerd daemon (`CONTAINERD_NAMESPACE` selects the namespace)\n`containers-storage` | the local podman/buildah store (linux only, see below)\n`auto` | detect it: files on disk first, then docker, podman, containerd and containers-storage, then a registry pull. The source it picked is reported, since an image no local engine has quietly comes from a registry (Docker Hub for a short name). Only valid for `--source`, not as a scheme\n\nFor a multi-platform image, `--platform` picks the variant to analyze (e.g. `--platform linux/arm64`). A `docker save`\ntarball holds a single platform, dive reports when it doesn't match.\n\n`containers-storage` support is compiled in only with the `containers_image_openpgp` build tag, which the linux\nrelease builds (and the docker image) have. Without it the source reports that it isn't available. To build it\nyourself: `go build -tags containers_image_openpgp,exclude_graphdriver_btrfs ./cmd/dive`.\n\n**JSON export**\n\n`--json <path>` skips the UI and writes the analysis to a file. Each layer's `id` is the layer's diff ID (the same value as `digestId`).",
+        "plainText": "**Show Docker image contents broken down by layer** As you select a layer on the left, you are shown the contents of that layer combined with all previous layers on the right. Also, you can fully explore the file tree with the arrow keys. **Indicate what's changed in each layer** Files that have changed, been modified, added, or removed are indicated in the file tree. This can be adjusted to show changes for a specific layer, or aggregated changes up to this layer. **Estimate \"image efficiency\"** The lower left pane shows basic layer info and an experimental metric that will guess how much wasted space your image contains. This might be from duplicating files across layers, moving files across layers, or not fully removing files. Both a percentage \"score\" and total wasted file space is provided. **Quick build/analysis cycles** You can build a Docker image and do an immediate analysis with one command: dive build -t some-tag . You only need to replace your docker build command with the same dive build command. **CI Integration** Analyze an image and get a pass/fail result based on the image efficiency and wasted space. Simply set CI=true in the environment when invoking any valid dive command. **Multiple Image Sources and Container Engines Supported** With the --source option, you can select where to fetch the container image from: bash dive --source or prefix the image with a :// scheme: bash dive :// The file based sources also take the : form other anchore tools use (e.g. dive oci-dir:./layout). For every other source a single colon is read as an image name and tag, so dive docker:dind analyzes the docker:dind image. Source | Reads the image from -------|--------------------- docker | the Docker engine (the default). Images missing locally are pulled through the docker API, with credentials from your docker config. DOCKER_HOST, DOCKER_CONTEXT and the current docker context are honored podman | Podman. On linux the local store is read directly (no socket needed, see containers-storage, and a short name like myapp also finds podman's localhost/myapp), falling back to the podman socket. On macOS the running podman machine's API socket is used (found through podman machine inspect); CONTAINER_HOST=unix://... overrides it, ssh connections are refused docker-archive | a docker save tarball on disk, or an OCI archive (docker-tar is an alias) oci-archive | an OCI image layout tarball on disk oci-dir | an OCI image layout directory on disk registry | a registry, without a container engine (credentials from your docker config). Registries on private IP addresses are refused, since they would be reached over plain http containerd | the containerd daemon (CONTAINERD_NAMESPACE selects the namespace) containers-storage | the local podman/buildah store (linux only, see below) auto | detect it: files on disk first, then docker, podman, containerd and containers-storage, then a registry pull. The source it picked is reported, since an image no local engine has quietly comes from a registry (Docker Hub for a short name). Only valid for --source, not as a scheme For a multi-platform image, --platform picks the variant to analyze (e.g. --platform linux/arm64). A docker save tarball holds a single platform, dive reports when it doesn't match. containers-storage support is compiled in only with the containers_image_openpgp build tag, which the linux release builds (and the docker image) have. Without it the source reports that it isn't available. To build it yourself: go build -tags containers_image_openpgp,exclude_graphdriver_btrfs ./cmd/dive. **JSON export** --json skips the UI and writes the analysis to a file. Each layer's id is the layer's diff ID (the same value as digestId)."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "**Ubuntu/Debian**\n\nUsing debs:\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\"\nsudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb\n```\n\nUsing snap:\n```bash\nsudo snap install docker\nsudo snap install dive\nsudo snap connect dive:docker-executables docker:docker-executables\nsudo snap connect dive:docker-daemon docker:docker-daemon\n```\n\n> [!CAUTION]\n> The Snap method is not recommended if you installed Docker via `apt-get`, since it might break your existing Docker daemon.\n> \n> See also: https://github.com/wagoodman/dive/issues/546\n\n\n**RHEL/Centos**\n```bash\nDIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\"\nrpm -i dive_${DIVE_VERSION}_linux_amd64.rpm\n```\n\n**Arch Linux**\n\nAvailable in the [extra repository](https://archlinux.org/packages/extra/x86_64/dive/) and can be installed via [pacman](https://wiki.archlinux.org/title/Pacman):\n\n```bash\npacman -S dive\n```\n\n**Mac**\n\nIf you use [Homebrew](https://brew.sh):\n\n```bash\nbrew install dive\n```\n\nIf you use [MacPorts](https://www.macports.org):\n\n```bash\nsudo port install dive\n```\n\nOr download the latest Darwin build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Windows**\n\nIf you use [Chocolatey](https://chocolatey.org)\n\n```powershell\nchoco install dive\n```\n\nIf you use [scoop](https://scoop.sh/)\n\n```powershell\nscoop install main/dive\n```\n\nIf you use [winget](https://learn.microsoft.com/en-gb/windows/package-manager/):\n\n```powershell\nwinget install --id wagoodman.dive\n```\n\nOr download the latest Windows build from the [releases page](https://github.com/wagoodman/dive/releases/latest).\n\n**Go tools**\nRequires Go version 1.26 or higher (add `-tags containers_image_openpgp,exclude_graphdriver_btrfs` on linux for `containers-storage` support).\n\n```bash\ngo install github.com/wagoodman/dive@latest\n```\n*Note*: installing in this way you will not see a proper version when running `dive -v`.\n\n**Nix/NixOS**\n\nOn NixOS:\n```bash\nnix-env -iA nixos.dive\n```\nOn non-NixOS (Linux, Mac)\n```bash\nnix-env -iA nixpkgs.dive\n```\n\n**X-CMD**\n\n[x-cmd](https://www.x-cmd.com/) is a **toolbox for Posix Shell**, offering a lightweight package manager built using shell and awk.\n```sh\nx env use dive\n```\n\n**Docker**\n```bash\ndocker pull docker.io/wagoodman/dive",
+        "plainText": "**Ubuntu/Debian** Using debs: bash DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/') curl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\" sudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb Using snap: bash sudo snap install docker sudo snap install dive sudo snap connect dive:docker-executables docker:docker-executables sudo snap connect dive:docker-daemon docker:docker-daemon > [!CAUTION] > The Snap method is not recommended if you installed Docker via apt-get, since it might break your existing Docker daemon. > > See also: https://github.com/wagoodman/dive/issues/546 **RHEL/Centos** bash DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/') curl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\" rpm -i dive_${DIVE_VERSION}_linux_amd64.rpm **Arch Linux** Available in the extra repository and can be installed via pacman: bash pacman -S dive **Mac** If you use Homebrew: bash brew install dive If you use MacPorts: bash sudo port install dive Or download the latest Darwin build from the releases page. **Windows** If you use Chocolatey powershell choco install dive If you use scoop powershell scoop install main/dive If you use winget: powershell winget install --id wagoodman.dive Or download the latest Windows build from the releases page. **Go tools** Requires Go version 1.26 or higher (add -tags containers_image_openpgp,exclude_graphdriver_btrfs on linux for containers-storage support). bash go install github.com/wagoodman/dive@latest *Note*: installing in this way you will not see a proper version when running dive -v. **Nix/NixOS** On NixOS: bash nix-env -iA nixos.dive On non-NixOS (Linux, Mac) bash nix-env -iA nixpkgs.dive **X-CMD** x-cmd is a **toolbox for Posix Shell**, offering a lightweight package manager built using shell and awk. sh x env use dive **Docker** bash docker pull docker.io/wagoodman/dive"
+      },
+      {
+        "title": "or alternatively",
+        "level": 1,
+        "markdown": "docker pull ghcr.io/wagoodman/dive\n```\n\nWhen running you'll need to include the Docker socket file:\n```bash\ndocker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\n\nDocker for Windows (showing PowerShell compatible line breaks; collapse to a single line for Command Prompt compatibility)\n```bash\ndocker run --rm -it `\n    -v /var/run/docker.sock:/var/run/docker.sock `\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\n\n**Note:** depending on the version of docker you are running locally you may need to specify the docker API version as an environment variable:\n```bash\n   DOCKER_API_VERSION=1.37 dive ...\n```\nor if you are running with a docker image:\n```bash\ndocker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    -e DOCKER_API_VERSION=1.37 \\\n    docker.io/wagoodman/dive:latest <dive arguments...>\n```\nif you are using an alternative runtime (Colima etc) then you may need to specify the docker host as an environment variable in order to pull local images:\n```bash\n   export DOCKER_HOST=$(docker context inspect -f '{{ .Endpoints.docker.Host }}')\n```\n\n## CI Integration\n\nWhen running dive with the environment variable `CI=true` then the dive UI will be bypassed and will instead analyze your docker image, giving it a pass/fail indication via return code. Currently there are three metrics supported via a `.dive-ci` file that you can put at the root of your repo:\n```\nrules:",
+        "plainText": "docker pull ghcr.io/wagoodman/dive When running you'll need to include the Docker socket file: bash docker run --rm -it \\ -v /var/run/docker.sock:/var/run/docker.sock \\ docker.io/wagoodman/dive:latest Docker for Windows (showing PowerShell compatible line breaks; collapse to a single line for Command Prompt compatibility) bash docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive:latest **Note:** depending on the version of docker you are running locally you may need to specify the docker API version as an environment variable: bash DOCKER_API_VERSION=1.37 dive ... or if you are running with a docker image: bash docker run --rm -it \\ -v /var/run/docker.sock:/var/run/docker.sock \\ -e DOCKER_API_VERSION=1.37 \\ docker.io/wagoodman/dive:latest if you are using an alternative runtime (Colima etc) then you may need to specify the docker host as an environment variable in order to pull local images: bash export DOCKER_HOST=$(docker context inspect -f '{{ .Endpoints.docker.Host }}') ## CI Integration When running dive with the environment variable CI=true then the dive UI will be bypassed and will instead analyze your docker image, giving it a pass/fail indication via return code. Currently there are three metrics supported via a .dive-ci file that you can put at the root of your repo: rules:"
+      },
+      {
+        "title": "CI Integration",
+        "level": 2,
+        "markdown": "When running dive with the environment variable `CI=true` then the dive UI will be bypassed and will instead analyze your docker image, giving it a pass/fail indication via return code. Currently there are three metrics supported via a `.dive-ci` file that you can put at the root of your repo:\n```\nrules:",
+        "plainText": "When running dive with the environment variable CI=true then the dive UI will be bypassed and will instead analyze your docker image, giving it a pass/fail indication via return code. Currently there are three metrics supported via a .dive-ci file that you can put at the root of your repo: rules:"
+      },
+      {
+        "title": "If the efficiency is measured below X%, mark as failed.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Expressed as a ratio between 0-1.",
+        "level": 1,
+        "markdown": "lowestEfficiency: 0.95",
+        "plainText": "lowestEfficiency: 0.95"
+      },
+      {
+        "title": "If the amount of wasted space is more than X, mark as failed.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Expressed in B, KB, MB, and GB.",
+        "level": 1,
+        "markdown": "highestWastedBytes: 20MB",
+        "plainText": "highestWastedBytes: 20MB"
+      },
+      {
+        "title": "If the amount of wasted space makes up more than X% of the image, mark as failed.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Note: the base image layer is NOT included in the total image size.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Expressed as a ratio between 0-1.",
+        "level": 1,
+        "markdown": "highestUserWastedPercent: 0.20\n```\nYou can override the CI config path with the `--ci-config` option.\n\n## KeyBindings\n\nKey Binding                                | Description\n-------------------------------------------|---------------------------------------------------------\n<kbd>Ctrl + C</kbd>                        | Exit\n<kbd>Tab</kbd>                             | Switch between the layer and filetree views\n<kbd>Ctrl + F</kbd>                        | Filter files\n<kbd>ESC</kbd>                             | Close filter files\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Scroll down a page\n<kbd>Up</kbd> or <kbd>K</kbd>              | Move up one line within a page\n<kbd>Down</kbd> or <kbd>J</kbd>            | Move down one line within a page\n<kbd>Ctrl + A</kbd>                        | Layer view: see aggregated image modifications\n<kbd>Ctrl + L</kbd>                        | Layer view: see current layer modifications\n<kbd>Space</kbd>                           | Filetree view: collapse/uncollapse a directory\n<kbd>Ctrl + Space</kbd>                    | Filetree view: collapse/uncollapse all directories\n<kbd>Ctrl + A</kbd>                        | Filetree view: show/hide added files\n<kbd>Ctrl + R</kbd>                        | Filetree view: show/hide removed files\n<kbd>Ctrl + N</kbd>                        | Filetree view: show/hide modified files\n<kbd>Ctrl + U</kbd>                        | Filetree view: show/hide unmodified files\n<kbd>Ctrl + B</kbd>                        | Filetree view: show/hide file attributes\n<kbd>Ctrl + O</kbd>                        | Filetree view: toggle sort order\n<kbd>Ctrl + P</kbd>                        | Filetree view: toggle line wrapping\n<kbd>Ctrl + E</kbd>                        | Filetree view: extract the selected file or directory into the current directory\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Filetree view: scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Filetree view: scroll down a page\n\n## UI Configuration\n\nNo configuration is necessary, however, you can create a config file and override values:\n```yaml",
+        "plainText": "highestUserWastedPercent: 0.20 You can override the CI config path with the --ci-config option. ## KeyBindings Key Binding | Description -------------------------------------------|--------------------------------------------------------- Ctrl + C | Exit Tab | Switch between the layer and filetree views Ctrl + F | Filter files ESC | Close filter files PageUp or U | Scroll up a page PageDown or D | Scroll down a page Up or K | Move up one line within a page Down or J | Move down one line within a page Ctrl + A | Layer view: see aggregated image modifications Ctrl + L | Layer view: see current layer modifications Space | Filetree view: collapse/uncollapse a directory Ctrl + Space | Filetree view: collapse/uncollapse all directories Ctrl + A | Filetree view: show/hide added files Ctrl + R | Filetree view: show/hide removed files Ctrl + N | Filetree view: show/hide modified files Ctrl + U | Filetree view: show/hide unmodified files Ctrl + B | Filetree view: show/hide file attributes Ctrl + O | Filetree view: toggle sort order Ctrl + P | Filetree view: toggle line wrapping Ctrl + E | Filetree view: extract the selected file or directory into the current directory PageUp or U | Filetree view: scroll up a page PageDown or D | Filetree view: scroll down a page ## UI Configuration No configuration is necessary, however, you can create a config file and override values: yaml"
+      },
+      {
+        "title": "KeyBindings",
+        "level": 2,
+        "markdown": "Key Binding                                | Description\n-------------------------------------------|---------------------------------------------------------\n<kbd>Ctrl + C</kbd>                        | Exit\n<kbd>Tab</kbd>                             | Switch between the layer and filetree views\n<kbd>Ctrl + F</kbd>                        | Filter files\n<kbd>ESC</kbd>                             | Close filter files\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Scroll down a page\n<kbd>Up</kbd> or <kbd>K</kbd>              | Move up one line within a page\n<kbd>Down</kbd> or <kbd>J</kbd>            | Move down one line within a page\n<kbd>Ctrl + A</kbd>                        | Layer view: see aggregated image modifications\n<kbd>Ctrl + L</kbd>                        | Layer view: see current layer modifications\n<kbd>Space</kbd>                           | Filetree view: collapse/uncollapse a directory\n<kbd>Ctrl + Space</kbd>                    | Filetree view: collapse/uncollapse all directories\n<kbd>Ctrl + A</kbd>                        | Filetree view: show/hide added files\n<kbd>Ctrl + R</kbd>                        | Filetree view: show/hide removed files\n<kbd>Ctrl + N</kbd>                        | Filetree view: show/hide modified files\n<kbd>Ctrl + U</kbd>                        | Filetree view: show/hide unmodified files\n<kbd>Ctrl + B</kbd>                        | Filetree view: show/hide file attributes\n<kbd>Ctrl + O</kbd>                        | Filetree view: toggle sort order\n<kbd>Ctrl + P</kbd>                        | Filetree view: toggle line wrapping\n<kbd>Ctrl + E</kbd>                        | Filetree view: extract the selected file or directory into the current directory\n<kbd>PageUp</kbd> or <kbd>U</kbd>          | Filetree view: scroll up a page\n<kbd>PageDown</kbd> or <kbd>D</kbd>        | Filetree view: scroll down a page",
+        "plainText": "Key Binding | Description -------------------------------------------|--------------------------------------------------------- Ctrl + C | Exit Tab | Switch between the layer and filetree views Ctrl + F | Filter files ESC | Close filter files PageUp or U | Scroll up a page PageDown or D | Scroll down a page Up or K | Move up one line within a page Down or J | Move down one line within a page Ctrl + A | Layer view: see aggregated image modifications Ctrl + L | Layer view: see current layer modifications Space | Filetree view: collapse/uncollapse a directory Ctrl + Space | Filetree view: collapse/uncollapse all directories Ctrl + A | Filetree view: show/hide added files Ctrl + R | Filetree view: show/hide removed files Ctrl + N | Filetree view: show/hide modified files Ctrl + U | Filetree view: show/hide unmodified files Ctrl + B | Filetree view: show/hide file attributes Ctrl + O | Filetree view: toggle sort order Ctrl + P | Filetree view: toggle line wrapping Ctrl + E | Filetree view: extract the selected file or directory into the current directory PageUp or U | Filetree view: scroll up a page PageDown or D | Filetree view: scroll down a page"
+      },
+      {
+        "title": "UI Configuration",
+        "level": 2,
+        "markdown": "No configuration is necessary, however, you can create a config file and override values:\n```yaml",
+        "plainText": "No configuration is necessary, however, you can create a config file and override values: yaml"
+      },
+      {
+        "title": "where to load an image without a scheme from: docker, podman, docker-archive, oci-archive, oci-dir, registry,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "containerd, containers-storage or auto",
+        "level": 1,
+        "markdown": "container-engine: docker",
+        "plainText": "container-engine: docker"
+      },
+      {
+        "title": "platform to select from a multi-platform image (e.g. linux/arm64), empty means the source's default",
+        "level": 1,
+        "markdown": "platform: \"\"",
+        "plainText": "platform: \"\""
+      },
+      {
+        "title": "deprecated and has no effect (kept so existing configs still load), same for the --ignore-errors flag",
+        "level": 1,
+        "markdown": "ignore-errors: false\nlog:",
+        "plainText": "ignore-errors: false log:"
+      },
+      {
+        "title": "suppress all logging output",
+        "level": 1,
+        "markdown": "quiet: false",
+        "plainText": "quiet: false"
+      },
+      {
+        "title": "error, warn, info, debug or trace",
+        "level": 1,
+        "markdown": "level: warn",
+        "plainText": "level: warn"
+      },
+      {
+        "title": "file path to write logs to (no log file is written when empty)",
+        "level": 1,
+        "markdown": "file: ./dive.log",
+        "plainText": "file: ./dive.log"
+      },
+      {
+        "title": "Note: you can specify multiple bindings by separating values with a comma.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Note: UI hinting is derived from the first binding",
+        "level": 1,
+        "markdown": "keybinding:",
+        "plainText": "keybinding:"
+      },
+      {
+        "title": "Global bindings",
+        "level": 1,
+        "markdown": "quit: ctrl+c\n  toggle-view: tab\n  filter-files: ctrl+f, ctrl+slash\n  close-filter-files: esc\n  up: up,k\n  down: down,j\n  left: left,h\n  right: right,l",
+        "plainText": "quit: ctrl+c toggle-view: tab filter-files: ctrl+f, ctrl+slash close-filter-files: esc up: up,k down: down,j left: left,h right: right,l"
+      },
+      {
+        "title": "Layer view specific bindings",
+        "level": 1,
+        "markdown": "compare-all: ctrl+a\n  compare-layer: ctrl+l",
+        "plainText": "compare-all: ctrl+a compare-layer: ctrl+l"
+      },
+      {
+        "title": "File view specific bindings",
+        "level": 1,
+        "markdown": "toggle-collapse-dir: space\n  toggle-collapse-all-dir: ctrl+space\n  toggle-added-files: ctrl+a\n  toggle-removed-files: ctrl+r\n  toggle-modified-files: ctrl+n\n  toggle-unmodified-files: ctrl+u\n  toggle-filetree-attributes: ctrl+b\n  toggle-sort-order: ctrl+o\n  toggle-wrap-tree: ctrl+p\n  extract-file: ctrl+e\n  page-up: pgup,u\n  page-down: pgdn,d\n\ndiff:",
+        "plainText": "toggle-collapse-dir: space toggle-collapse-all-dir: ctrl+space toggle-added-files: ctrl+a toggle-removed-files: ctrl+r toggle-modified-files: ctrl+n toggle-unmodified-files: ctrl+u toggle-filetree-attributes: ctrl+b toggle-sort-order: ctrl+o toggle-wrap-tree: ctrl+p extract-file: ctrl+e page-up: pgup,u page-down: pgdn,d diff:"
+      },
+      {
+        "title": "You can change the default files shown in the filetree (right pane). All diff types are shown by default.",
+        "level": 1,
+        "markdown": "hide:\n    - added\n    - removed\n    - modified\n    - unmodified\n\nfiletree:",
+        "plainText": "hide: - added - removed - modified - unmodified filetree:"
+      },
+      {
+        "title": "The default directory-collapse state",
+        "level": 1,
+        "markdown": "collapse-dir: false",
+        "plainText": "collapse-dir: false"
+      },
+      {
+        "title": "The percentage of screen width the filetree should take on the screen (must be >0 and <1)",
+        "level": 1,
+        "markdown": "pane-width: 0.5",
+        "plainText": "pane-width: 0.5"
+      },
+      {
+        "title": "Show the file attributes next to the filetree",
+        "level": 1,
+        "markdown": "show-attributes: true\n\nlayer:",
+        "plainText": "show-attributes: true layer:"
+      },
+      {
+        "title": "Enable showing all changes from this layer and every previous layer",
+        "level": 1,
+        "markdown": "show-aggregated-changes: false\n\n```\n\ndive will search for configs in the following locations, merging every file it finds (earlier files take priority):\n- `./.dive.yaml`\n- `./.dive/config.yaml`\n- `~/.dive.yaml`\n- `$XDG_CONFIG_HOME/dive/config.yaml` (usually `~/.config/dive/config.yaml`)\n- `$XDG_CONFIG_DIRS/dive/config.yaml`\n\n`.yml` can be used instead of `.yaml` if desired. Only files named `config.yaml` are read from the `dive` config directories. Run `dive config locations` to see the exact paths on your system, or pass a file explicitly with `-c` / `--config` (or `DIVE_CONFIG`).",
+        "plainText": "show-aggregated-changes: false dive will search for configs in the following locations, merging every file it finds (earlier files take priority): - ./.dive.yaml - ./.dive/config.yaml - ~/.dive.yaml - $XDG_CONFIG_HOME/dive/config.yaml (usually ~/.config/dive/config.yaml) - $XDG_CONFIG_DIRS/dive/config.yaml .yml can be used instead of .yaml if desired. Only files named config.yaml are read from the dive config directories. Run dive config locations to see the exact paths on your system, or pass a file explicitly with -c / --config (or DIVE_CONFIG)."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "dive <your-image-tag>",
+        "lineStart": 15,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "alias dive=\"docker run -ti --rm  -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive\"\ndive <your-image-tag>\n\n# for example\ndive nginx:latest",
+        "lineStart": 20,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "dive build -t <some-tag> .",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "docker run --rm -it \\\n      -v /var/run/docker.sock:/var/run/docker.sock \\\n      -v  \"$(pwd)\":\"$(pwd)\" \\\n      -w \"$(pwd)\" \\\n      -v \"$HOME/.dive.yaml\":\"$HOME/.dive.yaml\" \\\n      docker.io/wagoodman/dive:latest build -t <some-tag> .",
+        "lineStart": 35,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "CI=true dive <your-image>",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "dive <your-image> --source <source>",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "dive <source>://<your-image>",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb\"\nsudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "sudo snap install docker\nsudo snap install dive\nsudo snap connect dive:docker-executables docker:docker-executables\nsudo snap connect dive:docker-daemon docker:docker-daemon",
+        "lineStart": 128,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "DIVE_VERSION=$(curl -sL \"https://api.github.com/repos/wagoodman/dive/releases/latest\" | grep '\"tag_name\":' | sed -E 's/.*\"v([^\"]+)\".*/\\1/')\ncurl -fOL \"https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.rpm\"\nrpm -i dive_${DIVE_VERSION}_linux_amd64.rpm",
+        "lineStart": 142,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "pacman -S dive",
+        "lineStart": 152,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "brew install dive",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "sudo port install dive",
+        "lineStart": 166,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "powershell",
+        "code": "choco install dive",
+        "lineStart": 176,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "powershell",
+        "code": "scoop install main/dive",
+        "lineStart": 182,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "powershell",
+        "code": "winget install --id wagoodman.dive",
+        "lineStart": 188,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "go install github.com/wagoodman/dive@latest",
+        "lineStart": 197,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "nix-env -iA nixos.dive",
+        "lineStart": 205,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "bash",
+        "code": "nix-env -iA nixpkgs.dive",
+        "lineStart": 209,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "sh",
+        "code": "x env use dive",
+        "lineStart": 216,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "bash",
+        "code": "docker pull docker.io/wagoodman/dive\n# or alternatively\ndocker pull ghcr.io/wagoodman/dive",
+        "lineStart": 221,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "bash",
+        "code": "docker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    docker.io/wagoodman/dive:latest <dive arguments...>",
+        "lineStart": 228,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "bash",
+        "code": "docker run --rm -it `\n    -v /var/run/docker.sock:/var/run/docker.sock `\n    docker.io/wagoodman/dive:latest <dive arguments...>",
+        "lineStart": 235,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "bash",
+        "code": "   DOCKER_API_VERSION=1.37 dive ...",
+        "lineStart": 242,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "bash",
+        "code": "docker run --rm -it \\\n    -v /var/run/docker.sock:/var/run/docker.sock \\\n    -e DOCKER_API_VERSION=1.37 \\\n    docker.io/wagoodman/dive:latest <dive arguments...>",
+        "lineStart": 246,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "bash",
+        "code": "   export DOCKER_HOST=$(docker context inspect -f '{{ .Endpoints.docker.Host }}')",
+        "lineStart": 253,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "text",
+        "code": "rules:\n  # If the efficiency is measured below X%, mark as failed.\n  # Expressed as a ratio between 0-1.\n  lowestEfficiency: 0.95\n\n  # If the amount of wasted space is more than X, mark as failed.\n  # Expressed in B, KB, MB, and GB.\n  highestWastedBytes: 20MB\n\n  # If the amount of wasted space makes up more than X% of the image, mark as failed.\n  # Note: the base image layer is NOT included in the total image size.\n  # Expressed as a ratio between 0-1.\n  highestUserWastedPercent: 0.20",
+        "lineStart": 260,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "yaml",
+        "code": "# where to load an image without a scheme from: docker, podman, docker-archive, oci-archive, oci-dir, registry,\n# containerd, containers-storage or auto\ncontainer-engine: docker\n# platform to select from a multi-platform image (e.g. linux/arm64), empty means the source's default\nplatform: \"\"\n# deprecated and has no effect (kept so existing configs still load), same for the --ignore-errors flag\nignore-errors: false\nlog:\n  # suppress all logging output\n  quiet: false\n  # error, warn, info, debug or trace\n  level: warn\n  # file path to write logs to (no log file is written when empty)\n  file: ./dive.log\n\n# Note: you can specify multiple bindings by separating values with a comma.\n# Note: UI hinting is derived from the first binding\nkeybinding:\n  # Global bindings\n  quit: ctrl+c\n  toggle-view: tab\n  filter-files: ctrl+f, ctrl+slash\n  close-filter-files: esc\n  up: up,k\n  down: down,j\n  left: left,h\n  right: right,l\n\n  # Layer view specific bindings\n  compare-all: ctrl+a\n  compare-layer: ctrl+l\n\n  # File view specific bindings\n  toggle-collapse-dir: space\n  toggle-collapse-all-dir: ctrl+space\n  toggle-added-files: ctrl+a\n  toggle-removed-files: ctrl+r\n  toggle-modified-files: ctrl+n\n  toggle-unmodified-files: ctrl+u\n  toggle-filetree-attributes: ctrl+b\n  toggle-sort-order: ctrl+o\n  toggle-wrap-tree: ctrl+p\n  extract-file: ctrl+e\n  page-up: pgup,u\n  page-down: pgdn,d\n\ndiff:\n  # You can change the default files shown in the filetree (right pane). All diff types are shown by default.\n  hide:\n    - added\n    - removed\n    - modified\n    - unmodified\n\nfiletree:\n  # The default directory-collapse state\n  collapse-dir: false\n\n  # The percentage of screen width the filetree should take on the screen (must be >0 and <1)\n  pane-width: 0.5\n\n  # Show the file attributes next to the filetree\n  show-attributes: true\n\nlayer:\n  # Enable showing all changes from this layer and every previous layer\n  show-aggregated-changes: false\n",
+        "lineStart": 307,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

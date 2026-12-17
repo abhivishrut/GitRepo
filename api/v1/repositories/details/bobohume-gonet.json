@@ -1,0 +1,477 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-bobohume-gonet",
+    "slug": "bobohume-gonet",
+    "name": "gonet",
+    "owner": {
+      "name": "bobohume",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/22991737?v=4"
+    },
+    "fullName": "bobohume/gonet",
+    "repositoryUrl": "https://github.com/bobohume/gonet",
+    "officialWebsite": null,
+    "shortDescription": "go分布式服务器，基于内存mmo",
+    "fullDescription": "go分布式服务器，基于内存mmo",
+    "repositoryType": "framework",
+    "categoryId": "cat-databases-storage",
+    "additionalCategoryIds": [
+      "cat-game-development"
+    ],
+    "subcategoryIds": [],
+    "tags": [
+      "cluster",
+      "etcd",
+      "game",
+      "game-framework",
+      "gogame",
+      "golang",
+      "golang-server",
+      "gommo",
+      "mmo",
+      "nats",
+      "orm",
+      "rpc",
+      "server",
+      "snowflake",
+      "library-catalogue",
+      "databases-storage",
+      "game-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/22991737?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/bobohume/gonet",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "go分布式服务器，基于内存mmo",
+      "whatItDoes": "go分布式服务器，基于内存mmo",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/bobohume/gonet#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the databases-storage category after a public GitHub topic search (topic:orm), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "gonet 游戏服务器架构。 框架优势 每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。 降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。 stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank, 只需要一个rpcgm即可 每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题 区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构 无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。 出故障影响部分玩家，高可用在lease内不可用。 参考下图的stub高可用(hash一致性) 以及player的mailbox(lease一致性) rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理 采用snowflake + etcd动态分配机器码 优势 5级时间轮性能更佳O(1) 对比timer go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu 微服务，微服务之间使用分布式消息队列 不需要数据分离,应用更广泛的textcode jmp 基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步 类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build 如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64) 自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId) 流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器 actor之间消息队列采用mpsc的mailbox 优势 actor适合mpsc的模式,消息队列满足邮件思想 对比channel 1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑 2.性能在多生产者消费者急剧下降(内部是锁) 基准测试 i7 10700 2.9GHZ 16核 执行10万次生产和消费 channel BenchmarkChanPushPop/100000_1-16 252 4715405 ns/op BenchmarkChanPushPop/100000_2-16 174 6881893 ns/op BenchmarkChanPushPop/100000_4-16 180 6635532 ns/op BenchmarkChanPushPop/100000_8-16 142 8440178 ns/op BenchmarkChanPushPop/100000_16-16 129 9312717 ns/op mailbox BenchmarkPushPopActor/100000_1-16 252 4748732 ns/op BenchmarkPushPopActor/100000_2-16 205 5818782 ns/op BenchmarkPushPopActor/100000_4-16 278 4348560 ns/op BenchmarkPushPopActor/100000_8-16 297 3986121 ns/op BenchmarkPushPopActor/100000_16-16 304 3839012 ns/op WIKI QQ群:950288306 QQ群2:991398832",
+        "sourceUrl": "https://raw.githubusercontent.com/bobohume/gonet/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Go",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "cluster",
+        "etcd",
+        "game",
+        "game-framework",
+        "gogame",
+        "golang",
+        "golang-server",
+        "gommo",
+        "mmo",
+        "nats",
+        "orm",
+        "rpc",
+        "server",
+        "snowflake",
+        "library-catalogue",
+        "databases-storage"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/bobohume/gonet/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 1611,
+      "forks": 351,
+      "watchers": 1611,
+      "openIssuesAndPullRequests": 6,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2025-10-24T03:18:56Z",
+      "createdAt": "2018-02-28T01:35:36Z",
+      "updatedAt": "2026-11-30T09:16:18Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/bobohume/gonet",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/bobohume-gonet.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/bobohume/gonet",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/bobohume/gonet#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/bobohume/gonet/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/bobohume/gonet/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/bobohume/gonet/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2025-10-24T03:18:56Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 6,
+      "securityAdvisoriesUrl": "https://github.com/bobohume/gonet/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/bobohume/gonet/contribute",
+      "issueReportingUrl": "https://github.com/bobohume/gonet/issues",
+      "pullRequestUrl": "https://github.com/bobohume/gonet/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "go分布式服务器，基于内存mmo",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/bobohume/gonet",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/bobohume/gonet/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-databases-storage",
+      "githubTopic": "orm",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub topic-based library discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "orm",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "game-framework",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/bobohume-gonet.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/bobohume/gonet/master/README.md",
+      "readmeBytes": 3790,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 21,
+      "codeExampleCount": 0,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "go-server",
+      "readmeIntroduction": "gonet 游戏服务器架构。 框架优势 每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。 降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。 stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank, 只需要一个rpcgm即可 每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题 区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构 无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。 出故障影响部分玩家，高可用在lease内不可用。 参考下图的stub高可用(hash一致性) 以及player的mailbox(lease一致性) rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理 采用snowflake + etcd动态分配机器码 优势 5级时间轮性能更佳O(1) 对比timer go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu 微服务，微服务之间使用分布式消息队列 不需要数据分离,应用更广泛的textcode jmp 基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步 类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build 如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64) 自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId) 流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器 actor之间消息队列采用mpsc的mailbox 优势 actor适合mpsc的模式,消息队列满足邮件思想 对比channel 1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑 2.性能在多生产者消费者急剧下降(内部是锁) 基准测试 i7 10700 2.9GHZ 16核 执行10万次生产和消费 channel BenchmarkChanPushPop/100000_1-16 252 4715405 ns/op BenchmarkChanPushPop/100000_2-16 174 6881893 ns/op BenchmarkChanPushPop/100000_4-16 180 6635532 ns/op BenchmarkChanPushPop/100000_8-16 142 8440178 ns/op BenchmarkChanPushPop/100000_16-16 129 9312717 ns/op mailbox BenchmarkPushPopActor/100000_1-16 252 4748732 ns/op BenchmarkPushPopActor/100000_2-16 205 5818782 ns/op BenchmarkPushPopActor/100000_4-16 278 4348560 ns/op BenchmarkPushPopActor/100000_8-16 297 3986121 ns/op BenchmarkPushPopActor/100000_16-16 304 3839012 ns/op WIKI QQ群:950288306 QQ群2:991398832",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/bobohume/gonet/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/bobohume-gonet.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "go-server",
+          "level": 1,
+          "markdown": "gonet 游戏服务器架构。\n\n框架优势\n## actor\n每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。\n\n## virtual actor\n降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。\n\n## 微服务\nstub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank,\n只需要一个rpcgm即可\n\n## 玩家actor\n每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题\n\n## orm\n区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构\n\n## 高可用\n无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。\n出故障影响部分玩家，高可用在lease内不可用。\n\n## 分布式\n参考下图的stub高可用(hash一致性)\n以及player的mailbox(lease一致性)\n\n## rpc\nrpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理\n\n## uuid\n采用snowflake + etcd动态分配机器码\n\n## 时间轮\n    优势\n    5级时间轮性能更佳O(1)\n    对比timer\n    go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu\n    \n## 分布式消息队列\n微服务，微服务之间使用分布式消息队列\n\n\n## hotfix(进阶版)\n不需要数据分离,应用更广泛的textcode jmp\n\n## 属性同步(进阶版)\n基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步\n\n## rpc(进阶版)\n类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build\n如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64)\n自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId)\n\n## 进阶版有偿提供联系群主\n\n## 流程图\n流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器\n\n## mailbox\n    actor之间消息队列采用mpsc的mailbox \n    优势\n    actor适合mpsc的模式,消息队列满足邮件思想\n    对比channel\n    1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑\n\n    2.性能在多生产者消费者急剧下降(内部是锁)\n    基准测试\n    i7 10700 2.9GHZ 16核 执行10万次生产和消费         \n    channel         \n    BenchmarkChanPushPop/100000_1-16             252           4715405 ns/op\n    BenchmarkChanPushPop/100000_2-16             174           6881893 ns/op\n    BenchmarkChanPushPop/100000_4-16             180           6635532 ns/op\n    BenchmarkChanPushPop/100000_8-16             142           8440178 ns/op\n    BenchmarkChanPushPop/100000_16-16            129           9312717 ns/op            \n    mailbox             \n    BenchmarkPushPopActor/100000_1-16            252           4748732 ns/op\n    BenchmarkPushPopActor/100000_2-16            205           5818782 ns/op\n    BenchmarkPushPopActor/100000_4-16            278           4348560 ns/op\n    BenchmarkPushPopActor/100000_8-16            297           3986121 ns/op\n    BenchmarkPushPopActor/100000_16-16           304           3839012 ns/op\n\n[WIKI](https://github.com/bobohume/gonet/wiki)",
+          "plainText": "gonet 游戏服务器架构。 框架优势 ## actor 每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。 ## virtual actor 降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。 ## 微服务 stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank, 只需要一个rpcgm即可 ## 玩家actor 每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题 ## orm 区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构 ## 高可用 无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。 出故障影响部分玩家，高可用在lease内不可用。 ## 分布式 参考下图的stub高可用(hash一致性) 以及player的mailbox(lease一致性) ## rpc rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理 ## uuid 采用snowflake + etcd动态分配机器码 ## 时间轮 优势 5级时间轮性能更佳O(1) 对比timer go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu ## 分布式消息队列 微服务，微服务之间使用分布式消息队列 ## hotfix(进阶版) 不需要数据分离,应用更广泛的textcode jmp ## 属性同步(进阶版) 基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步 ## rpc(进阶版) 类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build 如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64) 自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId) ## 进阶版有偿提供联系群主 ## 流程图 流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器 ## mailbox actor之间消息队列采用mpsc的mailbox 优势 actor适合mpsc的模式,消息队列满足邮件思想 对比channel 1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑 2.性能在多生产者消费者急剧下降(内部是锁) 基准测试 i7 10700 2.9GHZ 16核 执行10万次生产和消费 channel BenchmarkChanPushPop/100000_1-16 252 4715405 ns/op BenchmarkChanPushPop/100000_2-16 174 6881893 ns/op BenchmarkChanPushPop/100000_4-16 180 6635532 ns/op BenchmarkChanPushPop/100000_8-16 142 8440178 ns/op BenchmarkChanPushPop/100000_16-16 129 9312717 ns/op mailbox BenchmarkPushPopActor/100000_1-16 252 4748732 ns/op BenchmarkPushPopActor/100000_2-16 205 5818782 ns/op BenchmarkPushPopActor/100000_4-16 278 4348560 ns/op BenchmarkPushPopActor/100000_8-16 297 3986121 ns/op BenchmarkPushPopActor/100000_16-16 304 3839012 ns/op WIKI"
+        },
+        {
+          "title": "actor",
+          "level": 2,
+          "markdown": "每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。",
+          "plainText": "每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。"
+        },
+        {
+          "title": "virtual actor",
+          "level": 2,
+          "markdown": "降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。",
+          "plainText": "降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。"
+        },
+        {
+          "title": "微服务",
+          "level": 2,
+          "markdown": "stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank,\n只需要一个rpcgm即可",
+          "plainText": "stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank, 只需要一个rpcgm即可"
+        },
+        {
+          "title": "玩家actor",
+          "level": 2,
+          "markdown": "每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题",
+          "plainText": "每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题"
+        },
+        {
+          "title": "orm",
+          "level": 2,
+          "markdown": "区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构",
+          "plainText": "区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构"
+        },
+        {
+          "title": "高可用",
+          "level": 2,
+          "markdown": "无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。\n出故障影响部分玩家，高可用在lease内不可用。",
+          "plainText": "无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。 出故障影响部分玩家，高可用在lease内不可用。"
+        },
+        {
+          "title": "分布式",
+          "level": 2,
+          "markdown": "参考下图的stub高可用(hash一致性)\n以及player的mailbox(lease一致性)",
+          "plainText": "参考下图的stub高可用(hash一致性) 以及player的mailbox(lease一致性)"
+        },
+        {
+          "title": "rpc",
+          "level": 2,
+          "markdown": "rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理",
+          "plainText": "rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理"
+        },
+        {
+          "title": "uuid",
+          "level": 2,
+          "markdown": "采用snowflake + etcd动态分配机器码",
+          "plainText": "采用snowflake + etcd动态分配机器码"
+        },
+        {
+          "title": "时间轮",
+          "level": 2,
+          "markdown": "优势\n    5级时间轮性能更佳O(1)\n    对比timer\n    go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu",
+          "plainText": "优势 5级时间轮性能更佳O(1) 对比timer go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu"
+        },
+        {
+          "title": "分布式消息队列",
+          "level": 2,
+          "markdown": "微服务，微服务之间使用分布式消息队列",
+          "plainText": "微服务，微服务之间使用分布式消息队列"
+        },
+        {
+          "title": "hotfix(进阶版)",
+          "level": 2,
+          "markdown": "不需要数据分离,应用更广泛的textcode jmp",
+          "plainText": "不需要数据分离,应用更广泛的textcode jmp"
+        },
+        {
+          "title": "属性同步(进阶版)",
+          "level": 2,
+          "markdown": "基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步",
+          "plainText": "基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步"
+        },
+        {
+          "title": "rpc(进阶版)",
+          "level": 2,
+          "markdown": "类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build\n如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64)\n自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId)",
+          "plainText": "类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build 如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64) 自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId)"
+        },
+        {
+          "title": "进阶版有偿提供联系群主",
+          "level": 2,
+          "markdown": "",
+          "plainText": ""
+        },
+        {
+          "title": "流程图",
+          "level": 2,
+          "markdown": "流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器",
+          "plainText": "流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器"
+        },
+        {
+          "title": "mailbox",
+          "level": 2,
+          "markdown": "actor之间消息队列采用mpsc的mailbox \n    优势\n    actor适合mpsc的模式,消息队列满足邮件思想\n    对比channel\n    1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑\n\n    2.性能在多生产者消费者急剧下降(内部是锁)\n    基准测试\n    i7 10700 2.9GHZ 16核 执行10万次生产和消费         \n    channel         \n    BenchmarkChanPushPop/100000_1-16             252           4715405 ns/op\n    BenchmarkChanPushPop/100000_2-16             174           6881893 ns/op\n    BenchmarkChanPushPop/100000_4-16             180           6635532 ns/op\n    BenchmarkChanPushPop/100000_8-16             142           8440178 ns/op\n    BenchmarkChanPushPop/100000_16-16            129           9312717 ns/op            \n    mailbox             \n    BenchmarkPushPopActor/100000_1-16            252           4748732 ns/op\n    BenchmarkPushPopActor/100000_2-16            205           5818782 ns/op\n    BenchmarkPushPopActor/100000_4-16            278           4348560 ns/op\n    BenchmarkPushPopActor/100000_8-16            297           3986121 ns/op\n    BenchmarkPushPopActor/100000_16-16           304           3839012 ns/op\n\n[WIKI](https://github.com/bobohume/gonet/wiki)",
+          "plainText": "actor之间消息队列采用mpsc的mailbox 优势 actor适合mpsc的模式,消息队列满足邮件思想 对比channel 1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑 2.性能在多生产者消费者急剧下降(内部是锁) 基准测试 i7 10700 2.9GHZ 16核 执行10万次生产和消费 channel BenchmarkChanPushPop/100000_1-16 252 4715405 ns/op BenchmarkChanPushPop/100000_2-16 174 6881893 ns/op BenchmarkChanPushPop/100000_4-16 180 6635532 ns/op BenchmarkChanPushPop/100000_8-16 142 8440178 ns/op BenchmarkChanPushPop/100000_16-16 129 9312717 ns/op mailbox BenchmarkPushPopActor/100000_1-16 252 4748732 ns/op BenchmarkPushPopActor/100000_2-16 205 5818782 ns/op BenchmarkPushPopActor/100000_4-16 278 4348560 ns/op BenchmarkPushPopActor/100000_8-16 297 3986121 ns/op BenchmarkPushPopActor/100000_16-16 304 3839012 ns/op WIKI"
+        },
+        {
+          "title": "交流",
+          "level": 1,
+          "markdown": "QQ群:950288306\nQQ群2:991398832",
+          "plainText": "QQ群:950288306 QQ群2:991398832"
+        },
+        {
+          "title": "服务器架构如下：",
+          "level": 1,
+          "markdown": "![image](框架.jpg)",
+          "plainText": ""
+        },
+        {
+          "title": "gm stub",
+          "level": 1,
+          "markdown": "![image](gm_stub.jpg)",
+          "plainText": ""
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "go分布式服务器，基于内存mmo",
+      "upstreamIntroduction": "gonet 游戏服务器架构。 框架优势 每个Actor都是一个独立的计算实体，Actor之间不共享数据，各个Actor只能操作自己的数据，所有的交互全部通过传递消息的方式进行，可以有效避免共享数据带来的并发竞争问题。 降低分布式开发的复杂性，Actor总是存在，即不用关心代码在那个进程上运行，比如gm可以运行任一模块org,rank,activity具体模块actor怎么运行参考下面的stub。 stub模型微服务,解决微服务每个模块是不同的二进制,导致部署麻烦,新加进程会很繁琐,stub更像是插件模式,启用不同模块调用不同的微服务,在rpc通信上也无需区别rpcorg或者rpcrank, 只需要一个rpcgm即可 每个玩家一个actor,解耦,模块耦合性弱,lease一致性保证分布式一致性问题 区别gorm,方便开发,玩家存储类似文档,玩家内存改变了定时同步给db,可以为各种嵌套结构 无单点服务,raft一致性同步元数组(mailbox(id->ip+port),stub),stub保证virtual actor高可用模式。 出故障影响部分玩家，高可用在lease内不可用。 参考下图的stub高可用(hash一致性) 以及player的mailbox(lease一致性) rpc模块脱离传统的注册-回调模式，只需要继承actor即可，actor的成员就是消息处理 采用snowflake + etcd动态分配机器码 优势 5级时间轮性能更佳O(1) 对比timer go的定时器是大小堆,对高精度10毫秒定时器会吃掉大部分cpu 微服务，微服务之间使用分布式消息队列 不需要数据分离,应用更广泛的textcode jmp 基于内存对比的属性同步,不需要写orm,a.b=1自动存盘,自动同步 类似grpc,写好回调函数,无需定义proto结构,自动生成rpc代码,无需build 如回调函数是:func (p *PlayerMgr) PlayerOnUnRegister(head rpc.RpcHead, playerId int64) 自动生成代码,rpc发起就直接rpcgame.PlayerMgr.PlayerOnUnRegister(rpc.RpcHead{SendType: rpc.SEND_LOCAL}, p.PlayerId) 流程图替代一些配表,比如ai,目前在开发一个web段的流程图编辑器 actor之间消息队列采用mpsc的mailbox 优势 actor适合mpsc的模式,消息队列满足邮件思想 对比channel 1.channel弊端在队列满了,投递消息会阻塞,假如actor处理过慢,大家都等着,谁也别想跑 2.性能在多生产者消费者急剧下降(内部是锁) 基准测试 i7 10700 2.9GHZ 16核 执行10万次生产和消费 channel BenchmarkChanPushPop/100000_1-16 252 4715405 ns/op BenchmarkChanPushPop/100000_2-16 174 6881893 ns/op BenchmarkChanPushPop/100000_4-16 180 6635532 ns/op BenchmarkChanPushPop/100000_8-16 142 8440178 ns/op BenchmarkChanPushPop/100000_16-16 129 9312717 ns/op mailbox BenchmarkPushPopActor/100000_1-16 252 4748732 ns/op BenchmarkPushPopActor/100000_2-16 205 5818782 ns/op BenchmarkPushPopActor/100000_4-16 278 4348560 ns/op BenchmarkPushPopActor/100000_8-16 297 3986121 ns/op BenchmarkPushPopActor/100000_16-16 304 3839012 ns/op WIKI QQ群:950288306 QQ群2:991398832",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/bobohume/gonet/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": []
+  }
+}

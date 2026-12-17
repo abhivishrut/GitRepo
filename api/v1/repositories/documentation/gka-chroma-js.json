@@ -1,0 +1,146 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-gka-chroma-js",
+    "slug": "gka-chroma-js",
+    "fullName": "gka/chroma.js",
+    "repositoryUrl": "https://github.com/gka/chroma.js",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "readme.md",
+      "url": "https://raw.githubusercontent.com/gka/chroma.js/main/readme.md",
+      "bytes": 3705,
+      "truncated": false,
+      "content": "# Chroma.js\n\n[Chroma.js](https://vis4.net/chromajs/) is a ~~tiny~~ [small-ish](https://bundlejs.com/?q=chroma-js) zero-dependency JavaScript library for all kinds of color conversions and color scales.\n\n[![Build Status](https://api.travis-ci.com/gka/chroma.js.svg?branch=master)](https://travis-ci.com/gka/chroma.js)\n[![Build size](https://deno.bundlejs.com/?q=chroma-js&badge)](https://bundlejs.com/?q=chroma-js)\n\n\n\n### Usage\n\nInstall from npm\n\n```\nnpm install chroma-js\n```\n\nImport package into project\n\n```javascript\nimport chroma from \"chroma-js\";\n```\n\nInitiate and manipulate colors:\n\n```javascript\nchroma('#D4F880').darken().hex();  // #a1c550\n```\n\nWorking with color scales is easy, too:\n\n```javascript\nscale = chroma.scale(['white', 'red']);\nscale(0.5).hex(); // #FF7F7F\n```\n\nLab/Lch interpolation looks better than RGB\n\n```javascript\nchroma.scale(['white', 'red']).mode('lab');\n```\n\nCustom domains! Quantiles! Color Brewer!!\n\n```javascript\nchroma.scale('RdYlBu').domain(myValues, 7, 'quantiles');\n```\n\nAnd why not use logarithmic color scales once in your life?\n\n```javascript\nchroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log');\n```\n\n### Like it?\n\nWhy not dive into the [interactive documentation](http://gka.github.io/chroma.js/) (there's a [static version](https://github.com/gka/chroma.js/blob/master/docs/src/index.md), too). You can download [chroma.min.js](https://raw.github.com/gka/chroma.js/master/chroma.min.js) or use the [hosted version on unpkg.com](https://app.unpkg.com/chroma-js@latest/files/dist).\n\nYou can use it in node.js, too!\n\n    npm install chroma-js\n\nOr you can use it in SASS using [chromatic-sass](https://github.com/bugsnag/chromatic-sass)!\n\n### Want to contribute?\n\nCome over and say hi in our [Discord channel](https://discord.gg/7fgurEqTRe)!\n\n### Build instructions\n\nFirst clone the repository and install the dev dependencies:\n\n    git clone git@github.com:gka/chroma.js.git\n    cd chroma.js\n    npm install\n\nThen compile the coffee-script source files to the build files:\n\n    npm run build\n\nDon't forget to tests your changes! You will probably also want to add new test to the `/test` folder in case you added a feature.\n\n    npm test\n\nAnd to update the documentation just run\n\n    npm run docs\n\nTo preview the docs locally you can use\n\n    npm run docs-preview\n\n### Similar Libraries / Prior Art\n\n* [Chromatist](https://github.com/jrus/chromatist)\n* [GrapeFruit](https://github.com/xav/Grapefruit) (Python)\n* [colors.py](https://github.com/mattrobenolt/colors.py) (Python)\n* [d3.js](https://github.com/mbostock/d3)\n* [Color Art](https://github.com/JiatLn/color-art) (Rust)\n\n\n\n### Author\n\nChroma.js is written by [Gregor Aisch](http://driven-by-data.net).\n\n### License\n\nReleased under [BSD license](http://opensource.org/licenses/BSD-3-Clause).\nVersions prior to 0.4 were released under [GPL](http://www.gnu.org/licenses/gpl-3.0).\n\n### Further reading\n\n* [How To Avoid Equidistant HSV Colors](https://www.vis4.net/blog/avoid-equidistant-hsv-colors/)\n* [Mastering Multi-hued Color Scales with Chroma.js](https://www.vis4.net/blog/mastering-multi-hued-color-scales/)\n\n### FAQ\n\n**There have been no commits in X weeks. Is chroma.js dead?**\n\nNo! It's just that the author of this library has other things to do than devoting every week of his life to making cosmetic changes to a piece of software that is working just fine as it is, just so that people like you don't feel like it's abandoned and left alone in this world to die. Bugs will be fixed. Some new things will come at some point. Patience.\n\n**I want to help maintaining chroma.js!**\n\nYay, that's awesome! Please say hi at our [Discord chat](https://discord.gg/m2M7k5Nf) to get in touch\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/gka/chroma.js/main/CHANGELOG.md",
+        "content": "## Changelog\n\n### 3.3.0\n\n- `chroma.blend()` now takes the alpha of both colors into account, compositing the second color over the first (source-over). Previously alpha was discarded, so a transparent top color still changed the result and two translucent colors produced an opaque one. Blending opaque colors gives the same results as before. Results can now be translucent, in which case `hex()` returns eight digits (e.g. `chroma.blend('rgba(0,0,255,0.5)', 'rgba(255,0,0,0.5)', 'normal').hex()` is `'#aa0055bf'`). Also fixes `burn` throwing for a white backdrop with a black source, which now returns white.\n- Fix `chroma.average()` in hue-based modes (`hsl`, `hsv`, `lch`, `hcl`, …) depending on the order of the colors. The first color's weight was applied to its hue angle as well as its contribution, and an achromatic first color (e.g. white or gray) was counted as hue 0° (red). For example, `chroma.average(['white', 'blue'], 'hsl')` returned `#df9fdf` instead of `#9f9fdf`.\n- Fix hcl/lch/oklch interpolation not reaching pure black/white exactly when interpolating from a saturated color\n- Preserve full alpha precision when parsing `#rrggbbaa` / `#rgba` hex colors. `hex2rgb` rounded the alpha channel to two decimals, so 136 of 256 alpha bytes did not round-trip (for example `chroma('#ff000088').hex()` returned `#ff000087`). Alpha is now parsed exactly as `aa / 255`, matching the RGB channels and CSS Color 4.\n- Fix the `hcg` color space. `color.hcg()` returned chroma and grayness on a 0–100 scale while `chroma.hcg()` expects 0–1, so converting a color to HCG and back, as well as mixing, averaging or building scales in `hcg` mode, produced black or threw an error. `color.hcg()` now returns chroma and grayness on a 0–1 scale.\n- Keep the alpha channel when constructing a color from an HSL object. `chroma({ h: 120, s: 0.8, l: 0.75, a: 0.5 })` previously returned an opaque color; it now has an alpha of `0.5`, like the RGB object form already did.\n- Fix `chroma.limits(data, 'k', n)` (k-means) dropping clusters. The cluster tally was incremented inside the nearest-centroid loop, so each point was counted up to `n` times against intermediate best-so-far indices, corrupting the centroid means. It is now counted once per point after the argmin, so well-separated data yields the expected breaks (`chroma.limits([0,1,2,50,51,52,100,101,102], 'k', 3)` returns `[0, 2, 52, 102]`).\n- Handle missing LCH lightness as zero when parsing CSS colors.\n- Fix parsing of legacy `rgba(r, g, b, a)` CSS colors: percentage alpha (e.g. `rgba(255,0,0,50%)`) was read on the 0–255 channel scale and clamped to 1, and `none` produced `NaN` channels\n- Fix alpha being `NaN` for colors constructed without an alpha channel from `oklab`, `oklch` or `gl`\n- Reject non-numeric RGB channels instead of silently treating them as `0`. `chroma('nonsense', 0, 255, 'rgb')` and `chroma(null, 0, 255, 'rgb')` now throw `invalid rgb color`, as do `NaN` channels or alpha. Out-of-range numbers are still clipped as before.\n- Rename the internal RGB-to-HSV converter from `rgb2hsl` to `rgb2hsv`, so stack traces and debugging show the correct name. No change in behavior.\n- Fix `scale.classes(n)` ignoring a later `scale.domain()` call. Class boundaries set with a number are now recomputed when the domain changes, so `.classes(5).domain([-2, 2])` gives the same five colors as `.domain([-2, 2]).classes(5)` instead of only black and white. Explicit class breaks passed as an array are unchanged when the domain changes.\n- Fix scales with a `gamma()` throwing for values outside the domain. `chroma.scale('YlGn').domain([5, 15]).gamma(1.2)(4)` previously threw an error; out-of-domain values are now clamped to the nearest end of the scale, as they are without a gamma.\n- Preserve opacity when setting an individual color channel.\n\n### 3.2.0\n\n- scale.domain now returns the original domain array when called with no arguments\n\n### 3.1.3\n\n- updated dependencies\n\n### 3.1.2\n\n- fixed a bug in Lch interpolation of hue-less colors\n\n### 3.1.1\n\n- fix: allow deep-imports in vite projects\n\n### 3.1.0\n\n- feat: parse `'transparent'` as black with 0% opacity - resolves [#280](https://github.com/gka/chroma.js/issues/280)\n- make it easier to access colorbrewer palette names - resolves [#314](https://github.com/gka/chroma.js/issues/314)\n- docs: explain differences to official colorbrewer scales - resolves [#316](https://github.com/gka/chroma.js/issues/316)\n- fix: correct parsing of modern css colors with percentage alpha - resolves [#297](https://github.com/gka/chroma.js/issues/297)\n- fix: css output for hue-less colors in lch() and oklch() - resolves [#357](https://github.com/gka/chroma.js/issues/357)\n\n### 3.0.0\n\n- 🎉 NEW: Add support for modern CSS color spaces. This means you can now export and parse CSS colors in `lab()`, `lch()`, `oklab()`, `oklch()` space.\n- 🎉 NEW: you can now control the standard white reference point for the CIE Lab and CIE Lch color spaces via `setLabWhitePoint`.\n- Breaking: `color.css()` will no longer return [legacy CSS colors](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/rgb#legacy_syntax_comma-separated_values) like `rgb(255, 255, 0)` but use modern CSS colors like `rgb(255 255 0)` instead.\n- fix: you can now use chroma.js both via the default export as well as named exports in ES6.\n- fix: switch to W3C implementation of OKLab color space\n\n### 2.6.0\n\n- 🎉 NEW: add [`color.shade()`](#color-shade), [`color.tint()`](#color-shade).\n- fix: remove false w3c color cornflower\n\n### 2.5.0\n\n- refactored code base to ES6 modules\n\n### 2.4.0\n\n- add support for Oklab and Oklch color spaces\n\n### 2.3.0\n\n- use binom of degree n in chroma.bezier\n\n### 2.2.0\n\n- use Delta e2000 for chroma.deltaE #269\n\n### 2.0.3\n\n- hsl2rgb will, like other x2rgb conversions now set the default alpha to 1\n\n### 2.0.2\n\n- use a more mangle-safe check for Color class constructor to fix issues with uglifyjs and terser\n\n### 2.0.1\n\n- added `chroma.valid()` for checking if a color can be parsed by chroma.js\n\n### 2.0.0\n\n- chroma.js has been ported from CoffeeScript to ES6! This means you can now import parts of chroma in your projects!\n- changed HCG input space from [0..360,0..100,0..100] to [0..360,0..1,0..1] (to be in line with HSL)\n- added new object unpacking (e.g. `hsl2rgb({h,s,l})`)\n- changed default interpolation to `lrgb` in mix/interpolate and average.\n- if colors can't be parsed correctly, chroma will now throw Errors instead of silently failing with console.errors\n\n### 1.4.1\n\n- chroma.scale() now interprets `null` as NaN and returns the fallback color. Before it had interpreted `null` as `0`\n- added `scale.nodata()` to allow customizing the previously hard-coded fallback (aka \"no data\") color #cccccc\n\n### 1.4.0\n\n- color.hex() now automatically sets the mode to 'rgba' if the colors alpha channel is < 1. so `chroma('rgba(255,0,0,.5)').hex()` will now return `\"#ff000080\"` instead of `\"#ff0000\"`. if this is not what you want, you must explicitly set the mode to `rgb` using `.hex(\"rgb\")`.\n- bugfix in chroma.average in LRGB mode ([#187](https://github.com/gka/chroma.js/issues/187))\n- chroma.scale now also works with just one color ([#180](https://github.com/gka/chroma.js/issues/180))\n\n### 1.3.5\n\n- added LRGB interpolation\n\n### 1.3.4\n\n- passing _null_ as mode in scale.colors will return chroma objects\n\n### 1.3.3\n\n- added [color.clipped](https://gka.github.io/chroma.js/#color-clipped)\n- added [chroma.distance](https://gka.github.io/chroma.js/#chroma-distance)\n- added [chroma.deltaE](https://gka.github.io/chroma.js/#chroma-deltae)\n- [color.set](https://gka.github.io/chroma.js/#color-set) now returns a new chroma instance\n- chroma.scale now allows [disabling of internal cache](https://gka.github.io/chroma.js/#scale-cache)\n- [chroma.average](https://gka.github.io/chroma.js/#chroma-average) now works with any color mode\n- added unit tests for color conversions\n- use hex colors as default string representation\n- RGB channels are now stored as floats internally for higher precision\n- bugfix with cubehelix and constant lightness\n- bugfix in chroma.limits quantiles\n- bugfix when running scale.colors(1)\n- bugfix in hsi2rgb color conversion\n\n### 1.2.2\n\n- scale.colors() now returns the original colors instead of just min/max range\n\n### 1.2.0\n\n- added chroma.average for averaging colors\n\n### 1.1.0\n\n- refactored chroma.scale\n- changed behaviour of scale.domain\n- added scale.classes\n- added scale.padding\n\n### 1.0.2\n\n- standardized alpha channel construction\n- chroma.bezier automatically returns chroma.scale\n\n### 1.0.1\n\n- added simple color output to chroma.scale().colors()\n\n### 1.0.0\n\n- numeric interpolation does what it should\n- refactored and modularized code base\n- changed argument order of Color::interpolate\n",
+        "bytes": 8784,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Chroma.js",
+        "level": 1,
+        "markdown": "[Chroma.js](https://vis4.net/chromajs/) is a ~~tiny~~ [small-ish](https://bundlejs.com/?q=chroma-js) zero-dependency JavaScript library for all kinds of color conversions and color scales.\n\n[![Build Status](https://api.travis-ci.com/gka/chroma.js.svg?branch=master)](https://travis-ci.com/gka/chroma.js)\n[![Build size](https://deno.bundlejs.com/?q=chroma-js&badge)](https://bundlejs.com/?q=chroma-js)\n\n\n\n### Usage\n\nInstall from npm\n\n```\nnpm install chroma-js\n```\n\nImport package into project\n\n```javascript\nimport chroma from \"chroma-js\";\n```\n\nInitiate and manipulate colors:\n\n```javascript\nchroma('#D4F880').darken().hex();  // #a1c550\n```\n\nWorking with color scales is easy, too:\n\n```javascript\nscale = chroma.scale(['white', 'red']);\nscale(0.5).hex(); // #FF7F7F\n```\n\nLab/Lch interpolation looks better than RGB\n\n```javascript\nchroma.scale(['white', 'red']).mode('lab');\n```\n\nCustom domains! Quantiles! Color Brewer!!\n\n```javascript\nchroma.scale('RdYlBu').domain(myValues, 7, 'quantiles');\n```\n\nAnd why not use logarithmic color scales once in your life?\n\n```javascript\nchroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log');\n```\n\n### Like it?\n\nWhy not dive into the [interactive documentation](http://gka.github.io/chroma.js/) (there's a [static version](https://github.com/gka/chroma.js/blob/master/docs/src/index.md), too). You can download [chroma.min.js](https://raw.github.com/gka/chroma.js/master/chroma.min.js) or use the [hosted version on unpkg.com](https://app.unpkg.com/chroma-js@latest/files/dist).\n\nYou can use it in node.js, too!\n\n    npm install chroma-js\n\nOr you can use it in SASS using [chromatic-sass](https://github.com/bugsnag/chromatic-sass)!\n\n### Want to contribute?\n\nCome over and say hi in our [Discord channel](https://discord.gg/7fgurEqTRe)!\n\n### Build instructions\n\nFirst clone the repository and install the dev dependencies:\n\n    git clone git@github.com:gka/chroma.js.git\n    cd chroma.js\n    npm install\n\nThen compile the coffee-script source files to the build files:\n\n    npm run build\n\nDon't forget to tests your changes! You will probably also want to add new test to the `/test` folder in case you added a feature.\n\n    npm test\n\nAnd to update the documentation just run\n\n    npm run docs\n\nTo preview the docs locally you can use\n\n    npm run docs-preview\n\n### Similar Libraries / Prior Art\n\n* [Chromatist](https://github.com/jrus/chromatist)\n* [GrapeFruit](https://github.com/xav/Grapefruit) (Python)\n* [colors.py](https://github.com/mattrobenolt/colors.py) (Python)\n* [d3.js](https://github.com/mbostock/d3)\n* [Color Art](https://github.com/JiatLn/color-art) (Rust)\n\n\n\n### Author\n\nChroma.js is written by [Gregor Aisch](http://driven-by-data.net).\n\n### License\n\nReleased under [BSD license](http://opensource.org/licenses/BSD-3-Clause).\nVersions prior to 0.4 were released under [GPL](http://www.gnu.org/licenses/gpl-3.0).\n\n### Further reading\n\n* [How To Avoid Equidistant HSV Colors](https://www.vis4.net/blog/avoid-equidistant-hsv-colors/)\n* [Mastering Multi-hued Color Scales with Chroma.js](https://www.vis4.net/blog/mastering-multi-hued-color-scales/)\n\n### FAQ\n\n**There have been no commits in X weeks. Is chroma.js dead?**\n\nNo! It's just that the author of this library has other things to do than devoting every week of his life to making cosmetic changes to a piece of software that is working just fine as it is, just so that people like you don't feel like it's abandoned and left alone in this world to die. Bugs will be fixed. Some new things will come at some point. Patience.\n\n**I want to help maintaining chroma.js!**\n\nYay, that's awesome! Please say hi at our [Discord chat](https://discord.gg/m2M7k5Nf) to get in touch",
+        "plainText": "Chroma.js is a ~~tiny~~ small-ish zero-dependency JavaScript library for all kinds of color conversions and color scales. ### Usage Install from npm npm install chroma-js Import package into project javascript import chroma from \"chroma-js\"; Initiate and manipulate colors: javascript chroma('#D4F880').darken().hex(); // #a1c550 Working with color scales is easy, too: javascript scale = chroma.scale(['white', 'red']); scale(0.5).hex(); // #FF7F7F Lab/Lch interpolation looks better than RGB javascript chroma.scale(['white', 'red']).mode('lab'); Custom domains! Quantiles! Color Brewer!! javascript chroma.scale('RdYlBu').domain(myValues, 7, 'quantiles'); And why not use logarithmic color scales once in your life? javascript chroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log'); ### Like it? Why not dive into the interactive documentation (there's a static version, too). You can download chroma.min.js or use the hosted version on unpkg.com. You can use it in node.js, too! npm install chroma-js Or you can use it in SASS using chromatic-sass! ### Want to contribute? Come over and say hi in our Discord channel! ### Build instructions First clone the repository and install the dev dependencies: git clone git@github.com:gka/chroma.js.git cd chroma.js npm install Then compile the coffee-script source files to the build files: npm run build Don't forget to tests your changes! You will probably also want to add new test to the /test folder in case you added a feature. npm test And to update the documentation just run npm run docs To preview the docs locally you can use npm run docs-preview ### Similar Libraries / Prior Art * Chromatist * GrapeFruit (Python) * colors.py (Python) * d3.js * Color Art (Rust) ### Author Chroma.js is written by Gregor Aisch. ### License Released under BSD license. Versions prior to 0.4 were released under GPL. ### Further reading * How To Avoid Equidistant HSV Colors * Mastering Multi-hued Color Scales with Chroma.js ### FAQ **There have been no commits in X weeks. Is chroma.js dead?** No! It's just that the author of this library has other things to do than devoting every week of his life to making cosmetic changes to a piece of software that is working just fine as it is, just so that people like you don't feel like it's abandoned and left alone in this world to die. Bugs will be fixed. Some new things will come at some point. Patience. **I want to help maintaining chroma.js!** Yay, that's awesome! Please say hi at our Discord chat to get in touch"
+      },
+      {
+        "title": "Usage",
+        "level": 3,
+        "markdown": "Install from npm\n\n```\nnpm install chroma-js\n```\n\nImport package into project\n\n```javascript\nimport chroma from \"chroma-js\";\n```\n\nInitiate and manipulate colors:\n\n```javascript\nchroma('#D4F880').darken().hex();  // #a1c550\n```\n\nWorking with color scales is easy, too:\n\n```javascript\nscale = chroma.scale(['white', 'red']);\nscale(0.5).hex(); // #FF7F7F\n```\n\nLab/Lch interpolation looks better than RGB\n\n```javascript\nchroma.scale(['white', 'red']).mode('lab');\n```\n\nCustom domains! Quantiles! Color Brewer!!\n\n```javascript\nchroma.scale('RdYlBu').domain(myValues, 7, 'quantiles');\n```\n\nAnd why not use logarithmic color scales once in your life?\n\n```javascript\nchroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log');\n```",
+        "plainText": "Install from npm npm install chroma-js Import package into project javascript import chroma from \"chroma-js\"; Initiate and manipulate colors: javascript chroma('#D4F880').darken().hex(); // #a1c550 Working with color scales is easy, too: javascript scale = chroma.scale(['white', 'red']); scale(0.5).hex(); // #FF7F7F Lab/Lch interpolation looks better than RGB javascript chroma.scale(['white', 'red']).mode('lab'); Custom domains! Quantiles! Color Brewer!! javascript chroma.scale('RdYlBu').domain(myValues, 7, 'quantiles'); And why not use logarithmic color scales once in your life? javascript chroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log');"
+      },
+      {
+        "title": "Like it?",
+        "level": 3,
+        "markdown": "Why not dive into the [interactive documentation](http://gka.github.io/chroma.js/) (there's a [static version](https://github.com/gka/chroma.js/blob/master/docs/src/index.md), too). You can download [chroma.min.js](https://raw.github.com/gka/chroma.js/master/chroma.min.js) or use the [hosted version on unpkg.com](https://app.unpkg.com/chroma-js@latest/files/dist).\n\nYou can use it in node.js, too!\n\n    npm install chroma-js\n\nOr you can use it in SASS using [chromatic-sass](https://github.com/bugsnag/chromatic-sass)!",
+        "plainText": "Why not dive into the interactive documentation (there's a static version, too). You can download chroma.min.js or use the hosted version on unpkg.com. You can use it in node.js, too! npm install chroma-js Or you can use it in SASS using chromatic-sass!"
+      },
+      {
+        "title": "Want to contribute?",
+        "level": 3,
+        "markdown": "Come over and say hi in our [Discord channel](https://discord.gg/7fgurEqTRe)!",
+        "plainText": "Come over and say hi in our Discord channel!"
+      },
+      {
+        "title": "Build instructions",
+        "level": 3,
+        "markdown": "First clone the repository and install the dev dependencies:\n\n    git clone git@github.com:gka/chroma.js.git\n    cd chroma.js\n    npm install\n\nThen compile the coffee-script source files to the build files:\n\n    npm run build\n\nDon't forget to tests your changes! You will probably also want to add new test to the `/test` folder in case you added a feature.\n\n    npm test\n\nAnd to update the documentation just run\n\n    npm run docs\n\nTo preview the docs locally you can use\n\n    npm run docs-preview",
+        "plainText": "First clone the repository and install the dev dependencies: git clone git@github.com:gka/chroma.js.git cd chroma.js npm install Then compile the coffee-script source files to the build files: npm run build Don't forget to tests your changes! You will probably also want to add new test to the /test folder in case you added a feature. npm test And to update the documentation just run npm run docs To preview the docs locally you can use npm run docs-preview"
+      },
+      {
+        "title": "Similar Libraries / Prior Art",
+        "level": 3,
+        "markdown": "* [Chromatist](https://github.com/jrus/chromatist)\n* [GrapeFruit](https://github.com/xav/Grapefruit) (Python)\n* [colors.py](https://github.com/mattrobenolt/colors.py) (Python)\n* [d3.js](https://github.com/mbostock/d3)\n* [Color Art](https://github.com/JiatLn/color-art) (Rust)",
+        "plainText": "* Chromatist * GrapeFruit (Python) * colors.py (Python) * d3.js * Color Art (Rust)"
+      },
+      {
+        "title": "Author",
+        "level": 3,
+        "markdown": "Chroma.js is written by [Gregor Aisch](http://driven-by-data.net).",
+        "plainText": "Chroma.js is written by Gregor Aisch."
+      },
+      {
+        "title": "License",
+        "level": 3,
+        "markdown": "Released under [BSD license](http://opensource.org/licenses/BSD-3-Clause).\nVersions prior to 0.4 were released under [GPL](http://www.gnu.org/licenses/gpl-3.0).",
+        "plainText": "Released under BSD license. Versions prior to 0.4 were released under GPL."
+      },
+      {
+        "title": "Further reading",
+        "level": 3,
+        "markdown": "* [How To Avoid Equidistant HSV Colors](https://www.vis4.net/blog/avoid-equidistant-hsv-colors/)\n* [Mastering Multi-hued Color Scales with Chroma.js](https://www.vis4.net/blog/mastering-multi-hued-color-scales/)",
+        "plainText": "* How To Avoid Equidistant HSV Colors * Mastering Multi-hued Color Scales with Chroma.js"
+      },
+      {
+        "title": "FAQ",
+        "level": 3,
+        "markdown": "**There have been no commits in X weeks. Is chroma.js dead?**\n\nNo! It's just that the author of this library has other things to do than devoting every week of his life to making cosmetic changes to a piece of software that is working just fine as it is, just so that people like you don't feel like it's abandoned and left alone in this world to die. Bugs will be fixed. Some new things will come at some point. Patience.\n\n**I want to help maintaining chroma.js!**\n\nYay, that's awesome! Please say hi at our [Discord chat](https://discord.gg/m2M7k5Nf) to get in touch",
+        "plainText": "**There have been no commits in X weeks. Is chroma.js dead?** No! It's just that the author of this library has other things to do than devoting every week of his life to making cosmetic changes to a piece of software that is working just fine as it is, just so that people like you don't feel like it's abandoned and left alone in this world to die. Bugs will be fixed. Some new things will come at some point. Patience. **I want to help maintaining chroma.js!** Yay, that's awesome! Please say hi at our Discord chat to get in touch"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "npm install chroma-js",
+        "lineStart": 15,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "javascript",
+        "code": "import chroma from \"chroma-js\";",
+        "lineStart": 21,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "javascript",
+        "code": "chroma('#D4F880').darken().hex();  // #a1c550",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "javascript",
+        "code": "scale = chroma.scale(['white', 'red']);\nscale(0.5).hex(); // #FF7F7F",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "javascript",
+        "code": "chroma.scale(['white', 'red']).mode('lab');",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "javascript",
+        "code": "chroma.scale('RdYlBu').domain(myValues, 7, 'quantiles');",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "javascript",
+        "code": "chroma.scale(['lightyellow', 'navy']).domain([1, 100000], 7, 'log');",
+        "lineStart": 52,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

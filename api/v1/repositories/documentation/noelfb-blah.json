@@ -1,0 +1,60 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-noelfb-blah",
+    "slug": "noelfb-blah",
+    "fullName": "NoelFB/blah",
+    "repositoryUrl": "https://github.com/NoelFB/blah",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/NoelFB/blah/master/README.md",
+      "bytes": 1721,
+      "truncated": false,
+      "content": "## blah\r\nA small 2D C++ Game Framework, using few dependencies and simple code to maintain easy building and portability.\r\n\r\n**☆ This will likely see breaking changes! Use at your own risk! ☆**\r\n\r\n#### a sample application\r\n\r\n```cpp\r\n#include <blah.h>\r\nusing namespace Blah;\r\n\r\nBatch batch;\r\n\r\nint main()\r\n{\r\n    Config config;\r\n    config.name = \"blah app\";\r\n    config.on_render = []()\r\n    {\r\n        auto target = App::backbuffer();\r\n        target->clear(Color::black);\r\n\r\n        auto center = Vec2f(target->width(), target->height()) / 2;\r\n        auto rotation = Time::seconds * Calc::TAU;\r\n        auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation);\r\n\r\n        batch.push_matrix(transform);\r\n        batch.rect(Rectf(-32, -32, 64, 64), Color::red);\r\n        batch.pop_matrix();\r\n\r\n        batch.render(target);\r\n        batch.clear();\r\n    };\r\n\r\n    return App::run(&config);\r\n}\r\n\r\n```\r\n\r\n#### building\r\n - Requires C++17 and CMake 3.14+\r\n - At least one **Renderer** implementation must be enabled in CMake:\r\n\t- [OpenGL](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_opengl.cpp) (Default on Linux/macOS) `BLAH_RENDERER_OPENGL`\r\n\t- [D3D11](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_d3d11.cpp) (Default on Windows) `BLAH_RENDERER_D3D11`\r\n\t- Additional renderers can be added by implementing the [Renderer Backend](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer.h)\r\n \r\n#### notes\r\n - There's no Shader abstraction, so you need to swap between GLSL/HLSL depending on the Renderer.\r\n - Only floatN/mat3x2/mat4x4 uniforms are supported.\r\n - No threaded rendering, so it will explode if you try that.\r\n\r\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "blah",
+        "level": 2,
+        "markdown": "A small 2D C++ Game Framework, using few dependencies and simple code to maintain easy building and portability.\n\n**☆ This will likely see breaking changes! Use at your own risk! ☆**\n\n#### a sample application\n\n```cpp\n#include <blah.h>\nusing namespace Blah;\n\nBatch batch;\n\nint main()\n{\n    Config config;\n    config.name = \"blah app\";\n    config.on_render = []()\n    {\n        auto target = App::backbuffer();\n        target->clear(Color::black);\n\n        auto center = Vec2f(target->width(), target->height()) / 2;\n        auto rotation = Time::seconds * Calc::TAU;\n        auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation);\n\n        batch.push_matrix(transform);\n        batch.rect(Rectf(-32, -32, 64, 64), Color::red);\n        batch.pop_matrix();\n\n        batch.render(target);\n        batch.clear();\n    };\n\n    return App::run(&config);\n}\n\n```\n\n#### building\n - Requires C++17 and CMake 3.14+\n - At least one **Renderer** implementation must be enabled in CMake:\n\t- [OpenGL](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_opengl.cpp) (Default on Linux/macOS) `BLAH_RENDERER_OPENGL`\n\t- [D3D11](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_d3d11.cpp) (Default on Windows) `BLAH_RENDERER_D3D11`\n\t- Additional renderers can be added by implementing the [Renderer Backend](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer.h)\n \n#### notes\n - There's no Shader abstraction, so you need to swap between GLSL/HLSL depending on the Renderer.\n - Only floatN/mat3x2/mat4x4 uniforms are supported.\n - No threaded rendering, so it will explode if you try that.",
+        "plainText": "A small 2D C++ Game Framework, using few dependencies and simple code to maintain easy building and portability. **☆ This will likely see breaking changes! Use at your own risk! ☆** #### a sample application cpp #include using namespace Blah; Batch batch; int main() { Config config; config.name = \"blah app\"; config.on_render = []() { auto target = App::backbuffer(); target->clear(Color::black); auto center = Vec2f(target->width(), target->height()) / 2; auto rotation = Time::seconds * Calc::TAU; auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation); batch.push_matrix(transform); batch.rect(Rectf(-32, -32, 64, 64), Color::red); batch.pop_matrix(); batch.render(target); batch.clear(); }; return App::run(&config); } #### building - Requires C++17 and CMake 3.14+ - At least one **Renderer** implementation must be enabled in CMake: - OpenGL (Default on Linux/macOS) BLAH_RENDERER_OPENGL - D3D11 (Default on Windows) BLAH_RENDERER_D3D11 - Additional renderers can be added by implementing the Renderer Backend #### notes - There's no Shader abstraction, so you need to swap between GLSL/HLSL depending on the Renderer. - Only floatN/mat3x2/mat4x4 uniforms are supported. - No threaded rendering, so it will explode if you try that."
+      },
+      {
+        "title": "a sample application",
+        "level": 4,
+        "markdown": "```cpp\n#include <blah.h>\nusing namespace Blah;\n\nBatch batch;\n\nint main()\n{\n    Config config;\n    config.name = \"blah app\";\n    config.on_render = []()\n    {\n        auto target = App::backbuffer();\n        target->clear(Color::black);\n\n        auto center = Vec2f(target->width(), target->height()) / 2;\n        auto rotation = Time::seconds * Calc::TAU;\n        auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation);\n\n        batch.push_matrix(transform);\n        batch.rect(Rectf(-32, -32, 64, 64), Color::red);\n        batch.pop_matrix();\n\n        batch.render(target);\n        batch.clear();\n    };\n\n    return App::run(&config);\n}\n\n```",
+        "plainText": "cpp #include using namespace Blah; Batch batch; int main() { Config config; config.name = \"blah app\"; config.on_render = []() { auto target = App::backbuffer(); target->clear(Color::black); auto center = Vec2f(target->width(), target->height()) / 2; auto rotation = Time::seconds * Calc::TAU; auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation); batch.push_matrix(transform); batch.rect(Rectf(-32, -32, 64, 64), Color::red); batch.pop_matrix(); batch.render(target); batch.clear(); }; return App::run(&config); }"
+      },
+      {
+        "title": "building",
+        "level": 4,
+        "markdown": "- Requires C++17 and CMake 3.14+\n - At least one **Renderer** implementation must be enabled in CMake:\n\t- [OpenGL](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_opengl.cpp) (Default on Linux/macOS) `BLAH_RENDERER_OPENGL`\n\t- [D3D11](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer_d3d11.cpp) (Default on Windows) `BLAH_RENDERER_D3D11`\n\t- Additional renderers can be added by implementing the [Renderer Backend](https://github.com/NoelFB/blah/blob/master/src/internal/blah_renderer.h)",
+        "plainText": "- Requires C++17 and CMake 3.14+ - At least one **Renderer** implementation must be enabled in CMake: - OpenGL (Default on Linux/macOS) BLAH_RENDERER_OPENGL - D3D11 (Default on Windows) BLAH_RENDERER_D3D11 - Additional renderers can be added by implementing the Renderer Backend"
+      },
+      {
+        "title": "notes",
+        "level": 4,
+        "markdown": "- There's no Shader abstraction, so you need to swap between GLSL/HLSL depending on the Renderer.\n - Only floatN/mat3x2/mat4x4 uniforms are supported.\n - No threaded rendering, so it will explode if you try that.",
+        "plainText": "- There's no Shader abstraction, so you need to swap between GLSL/HLSL depending on the Renderer. - Only floatN/mat3x2/mat4x4 uniforms are supported. - No threaded rendering, so it will explode if you try that."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "cpp",
+        "code": "#include <blah.h>\nusing namespace Blah;\n\nBatch batch;\n\nint main()\n{\n    Config config;\n    config.name = \"blah app\";\n    config.on_render = []()\n    {\n        auto target = App::backbuffer();\n        target->clear(Color::black);\n\n        auto center = Vec2f(target->width(), target->height()) / 2;\n        auto rotation = Time::seconds * Calc::TAU;\n        auto transform = Mat3x2f::create_transform(center, Vec2f::zero, Vec2f::one, rotation);\n\n        batch.push_matrix(transform);\n        batch.rect(Rectf(-32, -32, 64, 64), Color::red);\n        batch.pop_matrix();\n\n        batch.render(target);\n        batch.clear();\n    };\n\n    return App::run(&config);\n}\n",
+        "lineStart": 9,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

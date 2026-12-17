@@ -1,0 +1,149 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-pubglite55-findn2-ksu-chain",
+    "slug": "pubglite55-findn2-ksu-chain",
+    "fullName": "pubglite55/findn2-ksu-chain",
+    "repositoryUrl": "https://github.com/pubglite55/findn2-ksu-chain",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/pubglite55/findn2-ksu-chain/main/README.md",
+      "bytes": 4493,
+      "truncated": false,
+      "content": "<div align=\"center\">\n\n[English](README.md) | [简体中文](README.zh-CN.md)\n\n# findn2-ksu-chain\n\n**KernelSU late-load on a locked OPPO Find N2 — full chain, self-built LKM, no unlocked bootloader.**\n\n`futex-PI write primitive → cred overwrite → ADRP overflow fixed → kernelsu.ko live`\n\n![root](https://img.shields.io/badge/root-achieved-brightgreen)\n![KMI](https://img.shields.io/badge/KMI-android12--5.10-blue)\n![SoC](https://img.shields.io/badge/SoC-SM8475-orange)\n![SELinux](https://img.shields.io/badge/SELinux-Enforcing-success)\n\n</div>\n\n---\n\n## ✨ What is this\n\nA complete, working research chain that loads a self-compiled KernelSU kernel module into a\n**stock, OTA-locked OPPO Find N2 (PGU110 / SM8475)** — ending with\n`su -c id → uid=0 … context=u:r:ksu:s0` while SELinux stays **Enforcing**.\n\nEverything in `lkm-build/` (the loader, the symbol-wall shim, the build system) is **original\nwork from this repo**; the userland exploit is a GPL-3.0 port of the matisse framework adapted\nto this device (see [NOTICE](exploit-v29/NOTICE.md)).\n\n## 🏗️ How it works\n\n```\n ① futex PI requeue race      →  kernel write primitive  (GhostLock, CVE-2026-43499)\n ② task->cred = &init_cred    →  CapEff 0000000000000000 → 000001ffffffffff\n ③ gate check                 →  capable() ✓ SELinux ✓ domain ✓  (the wall was never here)\n ④ finit_module               →  R_AARCH64_ADR_PREL_PG_HI21 overflow  ← the real wall\n                                fixed by -mcmodel=large: reloc-275 1497 → 0\n ⑤ kernelsu.ko live           →  /system/bin/su · u:r:ksu:s0 · SELinux Enforcing\n```\n\n## 📊 Results\n\n| | |\n|---|---|\n| **Write primitive** | `CapEff: 000001ffffffffff` observed on-device (3/3 runs) |\n| **Relocation fix** | type-275 count **1497 → 0** (ELF `.rela` histogram verified) |\n| **Symbol wall** | TRIM_UNUSED_KSYMS cut 49 symbols → kprobe bootstrap + forward defs → **0 undefined** |\n| **SCM gate** | `scmversion` pinned to `g74d132f4467a`, byte-exact |\n| **Stability** | preflight gate + reduced-pressure recipe; final uptime **27h+ zero crash** |\n\n## 🚀 Quick start\n\n<details>\n<summary><b>Build & run</b> (click to expand)</summary>\n\n```bash\n# 1) kernel modules are built by GitHub Actions (build-lkm.yml) — download artifacts,\n#    or build locally:\nKSRC=<vendor-tree> KSU=<KernelSU> CLANG=<clang12> CONFIG=config-5.10.236 \\\n    bash lkm-build/build-lkm.sh\n\n# 2) stage-A write primitive (userland)\nadb push exploit-v29/build/oppo-find_n2/bin/preload.so /data/local/tmp/preload29.so\nadb shell \"LD_PRELOAD=/data/local/tmp/preload29.so /system/bin/toybox id\"   # uid=0\n\n# 3) stage-B late-load\nadb push lkm-build/out/ksu_min_load.ko lkm-build/out/kernelsu.ko /data/local/tmp/\n\n# 4) verify\nadb shell \"su -c id\"                     # uid=0 … context=u:r:ksu:s0\nadb shell \"grep kernelsu /proc/modules\"  # kernelsu … Live\n```\n\n</details>\n\n## 📁 Repository map\n\n```\nexploit-v29/     userland exploit (matisse port, GPL-3.0) + Find-N2 offsets\nlkm-build/       ★ original build system: loader · symbol shim · CI scripts\nanalysis-scripts/  ELF / symbol / offset tooling\ntest-programs/   standalone PoC probes (C sources only)\ndocs/            research notes · evidence logs · handoff snapshots\nRESEARCH.md      ★ full technical write-up (§1–§10)\n```\n\n## 📜 The full story\n\nEvery dead end, dmesg line and fix is documented in **[RESEARCH.md](RESEARCH.md)** —\nincluding why the permission gate was never the problem, how the ADRP overflow was found\nand killed, and what changed after the 5.10.246 OTA.\n\n## 🙏 Credits\n\n- **NebuSec/CyberMeowfia** — GhostLock (CVE-2026-43499) research & exploit framework\n- **ihamn/matisse-public** (GPL-3.0) — upstream of `exploit-v29/`\n- **Dere3046/ElevateMe** — rb_erase cred-overwrite mechanism\n- **JoinChang/ghostlock-oneplus** — same-SoC offset cross-validation\n- **DirtyFrag / DFRoot community (CVE-2026-43284)** — *ideas* only (page-cache clean-up,\n  DEFEX stubs, STATIC_USERMODEHELPER bypass); **no code** was taken — `lkm-build/minload/`\n  is an original implementation, comparison in [RESEARCH.md §8](RESEARCH.md)\n- lspromise & kanxue community discussions\n\n## ⚖️ License & disclaimer\n\n- `lkm-build/`, docs, scripts: **GPL-2.0-only** · `exploit-v29/`: **GPL-3.0** (upstream)\n- Research/education only, on your own device, at your own risk. Bricking, data loss and\n  warranty loss are real possibilities. No OPPO proprietary firmware is included in this repo.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/pubglite55/findn2-ksu-chain/main/CONTRIBUTING.md",
+        "content": "# 贡献指南\n\n> 状态（2026-10-05 冻结）：本项目已达成「零环境变量单条命令真 root（uid=0）」（产物 `preloadP.so`，sha256 `b5128c72…`，214,040 B）；KernelSU 未 Live。当前构建走 `bash C:/Users/L1872/Desktop/oppo-2/build_v29.sh`，产物在 `exploit-v29/build/oppo-find_n2/bin/preload.so`。最新权威记录见 [`_docs/handoff/preload一键提权-mt99K-20261005-1600.md`](_docs/handoff/preload一键提权-mt99K-20261005-1600.md)。\n\n感谢你对本项目的关注！本项目是 OPPO Find N2 上 GhostLock (CVE-2026-43499) 漏洞利用的研究项目。\n\n## 贡献方式\n\n### 报告问题\n\n如果你发现了 bug 或有改进建议，请创建 [Issue](https://github.com/pubglite55/oppo-ghostlock/issues)。\n\n### 提交代码\n\n1. Fork 本仓库\n2. 创建你的特性分支 (`git checkout -b feature/amazing-feature`)\n3. 提交你的更改 (`git commit -m 'Add some amazing feature'`)\n4. 推送到分支 (`git push origin feature/amazing-feature`)\n5. 创建一个 Pull Request\n\n## 开发规范\n\n### 代码风格\n\n- 使用 2 空格缩进\n- 函数名使用小写下划线\n- 宏定义使用大写下划线\n- 变量名使用小写下划线\n\n### 提交信息\n\n- 使用中文或英文\n- 简洁明了地描述更改内容\n- 使用 `feat:`, `fix:`, `docs:` 等前缀\n\n### 测试\n\n- 确保代码能在 OPPO Find N2 上编译和运行\n- 测试关键功能点\n- 更新相关文档\n\n## 免责声明\n\n本项目仅供安全研究和教育目的。未经授权对他人设备进行测试是违法的。贡献者应确保其贡献符合相关法律法规。\n",
+        "bytes": 1585,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/pubglite55/findn2-ksu-chain/main/CHANGELOG.md",
+        "content": "# CHANGELOG.md\n\n# 版本更新日志\n\n> 状态（2026-10-05 冻结）：历史更新日志逐条保留；最新冻结状态见文末追加的 [2.0-preload]。\n\n## [1.2-research] - 2026-10-04\n\n### 🔧 偏移审计与修复 (output.elf 实测)\n\n**修复**:\n- 修正 `target.h` 中 ashmem 函数偏移(原整体错位一个函数):\n  `ASHMEM_IOCTL/COMPAT_IOCTL/MMAP/OPEN/RELEASE/SHOW_FDINFO` → 正确符号地址\n- 补充 `ASHMEM_LLSEEK_OFF` / `ASHMEM_READ_ITER_OFF` 并导出对应宏\n- 更正 `docs/knowledge-notes.md` 的 `file_operations` 偏移表\n  (本 build `unlocked_ioctl` 在 0x50,自该字段起整体 +8)\n\n**新增**:\n- `analysis-scripts/audit_target_offsets.py` — 纯 stdlib(无需 pyelftools/IDA)的偏移审计脚本\n- `docs/offset-audit.md` — 完整审计报告(方法/证据/修正值)\n\n**死代码清理**(无调用者,已移出构建并加注记):\n- `slide.c` — pselect boot_id KASLR 泄漏,已被 PR #13 直接映射取代\n- `heap_spray.c` — 与 pipe physrw 循环依赖,无法自举\n- `fops.c::do_pselect_fake_lock_route()` — 无调用者\n\n**验证结果**: `audit_target_offsets.py` → **exact=22 / mismatch=0**。\n\n**修订说明**: 此前 \"IDA Pro 全量偏移验证 (70+ 偏移)\" 仅部分成立 — 数据符号全部正确,\n但 ashmem 函数指针 6 项系统性错位。详见 `docs/offset-audit.md`。\n\n## [1.1-research] - 2026-08-02\n\n### 🔬 Poll Stamping 分析 (MCAST_JOIN_SOURCE_GROUP)\n\n**新增功能**:\n- IDA 验证 MCAST_JOIN_SOURCE_GROUP 栈帧 offset: delta=0x108 (264 字节)\n- 实现 UNLOCK_PI 竞态: owner 释放 f_pi_target 唤醒 waiter, pi_blocked_on 残留\n- 实现 waiter2 线程: 2 节点 rb-tree 确保 rb_erase 执行 rebalancing\n- 修复 errno=35 (EDEADLK): owner 等待 requeue 完成后再阻塞\n- rb_payload[0]=fake_fops: rb_set_parent 写原语修正\n\n**测试结果**:\n- 轮次 1: offset 0x34, errno=35 → 修复同步顺序\n- 轮次 2: offset 0x108, errno=0 → requeue 成功\n- 轮次 3: UNLOCK_PI 竞态 → waiter 被唤醒, WRPI ret=0\n- 轮次 4: owner sched_setattr → pi_waiters 为空, chain walk 无操作\n- 轮次 5: waiter2 (2 节点 rb-tree) → rb_erase 在 waiter 返回用户态前执行\n\n**关键发现**:\n- rb_erase 在 waiter 线程上下文中执行 (`rt_mutex_slowlock` → `remove_waiter`)\n- spray (MCAST_JOIN_SOURCE_GROUP) 在 waiter 返回用户态后执行\n- 时序约束: rb_erase 和 spray 无法重叠, MCAST_JOIN_SOURCE_GROUP 无法作为写原语\n- lock 字段残留为 f_pi_target 的 rt_mutex 指针 (有效), 不是 NULL\n\n**新增文档**:\n- docs/poll-stamping-mcast-analysis.md: 完整 IDA 分析、offset 计算、测试过程\n- docs/poll-stamping-bypass-plan.md: 绕过方案、rb_erase 时序问题\n\n## [1.0-research] - 2026-07-14\n\n### ✨ 新增功能\n- Firefox CVE-2026-10702 exploit 在设备上验证通过\n- KernelSnitch mm_struct 泄漏 7-bug 修复已验证\n- GhostLock FUTEX CMP_REQUEUE_PI 触发成功 (ret=0)\n- sk_buff 堆喷射 4/4 send 成功\n- PR #13 KASLR bypass 实施完成 (绕过 slide，直接计算 kaslr_base)\n- IDA Pro 全量偏移验证 (70+ 偏移)\n- CVE-2026-23274 IDLETIMER UAF ARM64 适配 (最终 DEAD END)\n\n### 🐛 问题修复\n- 修复 KernelSnitch IDENTITY range 错误 (0xffffff80-0xffffffc0)\n- 修复 MM_STRUCT_SZ 错误 (0x500 → 0x3c0)\n- 修复 hashsize 未对齐问题 (roundup_pow2)\n- 修复 nr_cpu_ids 读取方式 (读取 /sys/devices/system/cpu/possible)\n- 修复 pile-up 验证 (sched_yield 16 次)\n- 修复 futex_hash_table_size 计算 (使用 futex_hashsize)\n- 修复 kaslr_base/text_addr 架构性错误\n\n### ⚡ 性能优化\n- KernelSnitch KSNITCH_COLLISIONS 从 4 增加到 16，提升可靠性\n- PR #13 bypass 移除 slide.c，直接计算 kaslr_base，100% 可靠\n\n### 📝 文档/配置更新\n- 创建 TESTED_METHODS.md (56+ 方法完整记录)\n- 创建 AGENTS.md (智能体说明)\n- 创建 TROUBLESHOOTING.md (问题排查手册)\n- 创建 FAQ.md (常见问题)\n- 创建 问题描述.md (项目问题梳理)\n- 创建 handoff.md (项目交接文档)\n- 创建 CHANGELOG.md (版本更新日志)\n- 更新 docs/architecture.md (架构设计文档)\n- 更新 docs/setup.md (环境搭建文档)\n- 更新 docs/best-practice.md (开发最佳实践)\n- 更新 docs/knowledge-notes.md (技术知识沉淀)\n- GitHub Issues #10, #15, #16 已回复\n- GitHub Issue #17 已创建 (CVE-2026-23274 DEAD END)\n\n## [0.1-research] - 2026-07-12\n\n### ✨ 新增功能\n- 克隆 NebuSec/CyberMeowfia 仓库\n- 创建 OPPO Find N2 target.h\n- IDA Pro 打开 output.elf (MCP port 13337)\n- IDA 验证 8 个内核符号地址\n- 更新 target.h 3 个偏移\n\n### 📝 文档/配置更新\n- 创建 docs/architecture.md\n- 创建 docs/setup.md\n- 创建 docs/knowledge-notes.md\n\n## [2.0-preload] - 2026-10-05\n\n> 冻结状态附录（旧条目逐条保留不动）。\n\n### ✨ 零环境变量单条命令真 root（已复现）\n\n- 一条命令即可拿到真 root，且提权体现在**调用者自己的进程**内：\n  `adb shell \"LD_PRELOAD=/data/local/tmp/preloadP.so /system/bin/toybox id\"` → `uid=0(root)`。\n- 产物 `preload.so` sha256 `b5128c725216aad1464bc5c54e39bb2d980c2b3a474adc17278a4f9100acdb54`（214,040 B）。\n- 链路：autopwn 编排器 → stage 1（SELinux→Permissive，`TREE_PC=ffffff802aa793c0 / TREE_RIGHT=SPRAY`）\n  → stage 2（CAPS-ONLY 写 `cred->cap_effective`）→ `setresgid/setresuid(0,0,0)` → hand-off `execve`\n  原始命令行 → 调用者打印 `uid=0` → worker `pause()` park。\n\n### ⚠️ 已知边界（冻结原因）\n\n- **KernelSU 未 Live**：`ksud late-load` 从已安装 manager APK 取模块（本机未装 ⇒ 静默 `rc=0`）；\n  `ksud insmod` 死于 `Cannot parse kallsyms`（需 `CAP_SYSLOG`）；唯一可行 `finit_module(ko_fd,\"\",3)`，\n  只差 `CAP_SYS_MODULE(bit16)`，而 bit16 无法确定性置位 ⇒ 剩余是抽奖。官方 KO\n  `lkm-aarch64-android12-5.10`（349,936 B）与本机同 KMI。\n- **健康代价**：约一半运行在写入落地后 framework 会塌；未命中的发也可能打死设备（prep 机器本身）。\n  **唯一有效软重启 = `adb shell 'svc power reboot'`**（其它全部无效），且必须用 `boot_id` 变化验证。\n\n### 📝 文档更新\n- 追加本条冻结状态附录；旧条目不作改动。\n- 权威记录：[`_docs/handoff/preload一键提权-mt99K-20261005-1600.md`](_docs/handoff/preload一键提权-mt99K-20261005-1600.md)。\n\n---\n\n> [!NOTE]\n> 版本号格式: `<主版本>-<阶段>`，阶段包括 `research`、`poc`、`release`\n",
+        "bytes": 6475,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "findn2-ksu-chain",
+        "level": 1,
+        "markdown": "**KernelSU late-load on a locked OPPO Find N2 — full chain, self-built LKM, no unlocked bootloader.**\n\n`futex-PI write primitive → cred overwrite → ADRP overflow fixed → kernelsu.ko live`\n\n![root](https://img.shields.io/badge/root-achieved-brightgreen)\n![KMI](https://img.shields.io/badge/KMI-android12--5.10-blue)\n![SoC](https://img.shields.io/badge/SoC-SM8475-orange)\n![SELinux](https://img.shields.io/badge/SELinux-Enforcing-success)\n\n</div>\n\n---\n\n## ✨ What is this\n\nA complete, working research chain that loads a self-compiled KernelSU kernel module into a\n**stock, OTA-locked OPPO Find N2 (PGU110 / SM8475)** — ending with\n`su -c id → uid=0 … context=u:r:ksu:s0` while SELinux stays **Enforcing**.\n\nEverything in `lkm-build/` (the loader, the symbol-wall shim, the build system) is **original\nwork from this repo**; the userland exploit is a GPL-3.0 port of the matisse framework adapted\nto this device (see [NOTICE](exploit-v29/NOTICE.md)).\n\n## 🏗️ How it works\n\n```\n ① futex PI requeue race      →  kernel write primitive  (GhostLock, CVE-2026-43499)\n ② task->cred = &init_cred    →  CapEff 0000000000000000 → 000001ffffffffff\n ③ gate check                 →  capable() ✓ SELinux ✓ domain ✓  (the wall was never here)\n ④ finit_module               →  R_AARCH64_ADR_PREL_PG_HI21 overflow  ← the real wall\n                                fixed by -mcmodel=large: reloc-275 1497 → 0\n ⑤ kernelsu.ko live           →  /system/bin/su · u:r:ksu:s0 · SELinux Enforcing\n```\n\n## 📊 Results\n\n| | |\n|---|---|\n| **Write primitive** | `CapEff: 000001ffffffffff` observed on-device (3/3 runs) |\n| **Relocation fix** | type-275 count **1497 → 0** (ELF `.rela` histogram verified) |\n| **Symbol wall** | TRIM_UNUSED_KSYMS cut 49 symbols → kprobe bootstrap + forward defs → **0 undefined** |\n| **SCM gate** | `scmversion` pinned to `g74d132f4467a`, byte-exact |\n| **Stability** | preflight gate + reduced-pressure recipe; final uptime **27h+ zero crash** |\n\n## 🚀 Quick start\n\n<details>\n<summary><b>Build & run</b> (click to expand)</summary>\n\n```bash",
+        "plainText": "**KernelSU late-load on a locked OPPO Find N2 — full chain, self-built LKM, no unlocked bootloader.** futex-PI write primitive → cred overwrite → ADRP overflow fixed → kernelsu.ko live --- ## ✨ What is this A complete, working research chain that loads a self-compiled KernelSU kernel module into a **stock, OTA-locked OPPO Find N2 (PGU110 / SM8475)** — ending with su -c id → uid=0 … context=u:r:ksu:s0 while SELinux stays **Enforcing**. Everything in lkm-build/ (the loader, the symbol-wall shim, the build system) is **original work from this repo**; the userland exploit is a GPL-3.0 port of the matisse framework adapted to this device (see NOTICE). ## 🏗️ How it works ① futex PI requeue race → kernel write primitive (GhostLock, CVE-2026-43499) ② task->cred = &init_cred → CapEff 0000000000000000 → 000001ffffffffff ③ gate check → capable() ✓ SELinux ✓ domain ✓ (the wall was never here) ④ finit_module → R_AARCH64_ADR_PREL_PG_HI21 overflow ← the real wall fixed by -mcmodel=large: reloc-275 1497 → 0 ⑤ kernelsu.ko live → /system/bin/su · u:r:ksu:s0 · SELinux Enforcing ## 📊 Results | | | |---|---| | **Write primitive** | CapEff: 000001ffffffffff observed on-device (3/3 runs) | | **Relocation fix** | type-275 count **1497 → 0** (ELF .rela histogram verified) | | **Symbol wall** | TRIM_UNUSED_KSYMS cut 49 symbols → kprobe bootstrap + forward defs → **0 undefined** | | **SCM gate** | scmversion pinned to g74d132f4467a, byte-exact | | **Stability** | preflight gate + reduced-pressure recipe; final uptime **27h+ zero crash** | ## 🚀 Quick start Build & run (click to expand) bash"
+      },
+      {
+        "title": "✨ What is this",
+        "level": 2,
+        "markdown": "A complete, working research chain that loads a self-compiled KernelSU kernel module into a\n**stock, OTA-locked OPPO Find N2 (PGU110 / SM8475)** — ending with\n`su -c id → uid=0 … context=u:r:ksu:s0` while SELinux stays **Enforcing**.\n\nEverything in `lkm-build/` (the loader, the symbol-wall shim, the build system) is **original\nwork from this repo**; the userland exploit is a GPL-3.0 port of the matisse framework adapted\nto this device (see [NOTICE](exploit-v29/NOTICE.md)).",
+        "plainText": "A complete, working research chain that loads a self-compiled KernelSU kernel module into a **stock, OTA-locked OPPO Find N2 (PGU110 / SM8475)** — ending with su -c id → uid=0 … context=u:r:ksu:s0 while SELinux stays **Enforcing**. Everything in lkm-build/ (the loader, the symbol-wall shim, the build system) is **original work from this repo**; the userland exploit is a GPL-3.0 port of the matisse framework adapted to this device (see NOTICE)."
+      },
+      {
+        "title": "🏗️ How it works",
+        "level": 2,
+        "markdown": "```\n ① futex PI requeue race      →  kernel write primitive  (GhostLock, CVE-2026-43499)\n ② task->cred = &init_cred    →  CapEff 0000000000000000 → 000001ffffffffff\n ③ gate check                 →  capable() ✓ SELinux ✓ domain ✓  (the wall was never here)\n ④ finit_module               →  R_AARCH64_ADR_PREL_PG_HI21 overflow  ← the real wall\n                                fixed by -mcmodel=large: reloc-275 1497 → 0\n ⑤ kernelsu.ko live           →  /system/bin/su · u:r:ksu:s0 · SELinux Enforcing\n```",
+        "plainText": "① futex PI requeue race → kernel write primitive (GhostLock, CVE-2026-43499) ② task->cred = &init_cred → CapEff 0000000000000000 → 000001ffffffffff ③ gate check → capable() ✓ SELinux ✓ domain ✓ (the wall was never here) ④ finit_module → R_AARCH64_ADR_PREL_PG_HI21 overflow ← the real wall fixed by -mcmodel=large: reloc-275 1497 → 0 ⑤ kernelsu.ko live → /system/bin/su · u:r:ksu:s0 · SELinux Enforcing"
+      },
+      {
+        "title": "📊 Results",
+        "level": 2,
+        "markdown": "| | |\n|---|---|\n| **Write primitive** | `CapEff: 000001ffffffffff` observed on-device (3/3 runs) |\n| **Relocation fix** | type-275 count **1497 → 0** (ELF `.rela` histogram verified) |\n| **Symbol wall** | TRIM_UNUSED_KSYMS cut 49 symbols → kprobe bootstrap + forward defs → **0 undefined** |\n| **SCM gate** | `scmversion` pinned to `g74d132f4467a`, byte-exact |\n| **Stability** | preflight gate + reduced-pressure recipe; final uptime **27h+ zero crash** |",
+        "plainText": "| | | |---|---| | **Write primitive** | CapEff: 000001ffffffffff observed on-device (3/3 runs) | | **Relocation fix** | type-275 count **1497 → 0** (ELF .rela histogram verified) | | **Symbol wall** | TRIM_UNUSED_KSYMS cut 49 symbols → kprobe bootstrap + forward defs → **0 undefined** | | **SCM gate** | scmversion pinned to g74d132f4467a, byte-exact | | **Stability** | preflight gate + reduced-pressure recipe; final uptime **27h+ zero crash** |"
+      },
+      {
+        "title": "🚀 Quick start",
+        "level": 2,
+        "markdown": "<details>\n<summary><b>Build & run</b> (click to expand)</summary>\n\n```bash",
+        "plainText": "Build & run (click to expand) bash"
+      },
+      {
+        "title": "1) kernel modules are built by GitHub Actions (build-lkm.yml) — download artifacts,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "or build locally:",
+        "level": 1,
+        "markdown": "KSRC=<vendor-tree> KSU=<KernelSU> CLANG=<clang12> CONFIG=config-5.10.236 \\\n    bash lkm-build/build-lkm.sh",
+        "plainText": "KSRC= KSU= CLANG= CONFIG=config-5.10.236 \\ bash lkm-build/build-lkm.sh"
+      },
+      {
+        "title": "2) stage-A write primitive (userland)",
+        "level": 1,
+        "markdown": "adb push exploit-v29/build/oppo-find_n2/bin/preload.so /data/local/tmp/preload29.so\nadb shell \"LD_PRELOAD=/data/local/tmp/preload29.so /system/bin/toybox id\"   # uid=0",
+        "plainText": "adb push exploit-v29/build/oppo-find_n2/bin/preload.so /data/local/tmp/preload29.so adb shell \"LD_PRELOAD=/data/local/tmp/preload29.so /system/bin/toybox id\" # uid=0"
+      },
+      {
+        "title": "3) stage-B late-load",
+        "level": 1,
+        "markdown": "adb push lkm-build/out/ksu_min_load.ko lkm-build/out/kernelsu.ko /data/local/tmp/",
+        "plainText": "adb push lkm-build/out/ksu_min_load.ko lkm-build/out/kernelsu.ko /data/local/tmp/"
+      },
+      {
+        "title": "4) verify",
+        "level": 1,
+        "markdown": "adb shell \"su -c id\"                     # uid=0 … context=u:r:ksu:s0\nadb shell \"grep kernelsu /proc/modules\"  # kernelsu … Live\n```\n\n</details>\n\n## 📁 Repository map\n\n```\nexploit-v29/     userland exploit (matisse port, GPL-3.0) + Find-N2 offsets\nlkm-build/       ★ original build system: loader · symbol shim · CI scripts\nanalysis-scripts/  ELF / symbol / offset tooling\ntest-programs/   standalone PoC probes (C sources only)\ndocs/            research notes · evidence logs · handoff snapshots\nRESEARCH.md      ★ full technical write-up (§1–§10)\n```\n\n## 📜 The full story\n\nEvery dead end, dmesg line and fix is documented in **[RESEARCH.md](RESEARCH.md)** —\nincluding why the permission gate was never the problem, how the ADRP overflow was found\nand killed, and what changed after the 5.10.246 OTA.\n\n## 🙏 Credits\n\n- **NebuSec/CyberMeowfia** — GhostLock (CVE-2026-43499) research & exploit framework\n- **ihamn/matisse-public** (GPL-3.0) — upstream of `exploit-v29/`\n- **Dere3046/ElevateMe** — rb_erase cred-overwrite mechanism\n- **JoinChang/ghostlock-oneplus** — same-SoC offset cross-validation\n- **DirtyFrag / DFRoot community (CVE-2026-43284)** — *ideas* only (page-cache clean-up,\n  DEFEX stubs, STATIC_USERMODEHELPER bypass); **no code** was taken — `lkm-build/minload/`\n  is an original implementation, comparison in [RESEARCH.md §8](RESEARCH.md)\n- lspromise & kanxue community discussions\n\n## ⚖️ License & disclaimer\n\n- `lkm-build/`, docs, scripts: **GPL-2.0-only** · `exploit-v29/`: **GPL-3.0** (upstream)\n- Research/education only, on your own device, at your own risk. Bricking, data loss and\n  warranty loss are real possibilities. No OPPO proprietary firmware is included in this repo.",
+        "plainText": "adb shell \"su -c id\" # uid=0 … context=u:r:ksu:s0 adb shell \"grep kernelsu /proc/modules\" # kernelsu … Live ## 📁 Repository map exploit-v29/ userland exploit (matisse port, GPL-3.0) + Find-N2 offsets lkm-build/ ★ original build system: loader · symbol shim · CI scripts analysis-scripts/ ELF / symbol / offset tooling test-programs/ standalone PoC probes (C sources only) docs/ research notes · evidence logs · handoff snapshots RESEARCH.md ★ full technical write-up (§1–§10) ## 📜 The full story Every dead end, dmesg line and fix is documented in **RESEARCH.md** — including why the permission gate was never the problem, how the ADRP overflow was found and killed, and what changed after the 5.10.246 OTA. ## 🙏 Credits - **NebuSec/CyberMeowfia** — GhostLock (CVE-2026-43499) research & exploit framework - **ihamn/matisse-public** (GPL-3.0) — upstream of exploit-v29/ - **Dere3046/ElevateMe** — rb_erase cred-overwrite mechanism - **JoinChang/ghostlock-oneplus** — same-SoC offset cross-validation - **DirtyFrag / DFRoot community (CVE-2026-43284)** — *ideas* only (page-cache clean-up, DEFEX stubs, STATIC_USERMODEHELPER bypass); **no code** was taken — lkm-build/minload/ is an original implementation, comparison in RESEARCH.md §8 - lspromise & kanxue community discussions ## ⚖️ License & disclaimer - lkm-build/, docs, scripts: **GPL-2.0-only** · exploit-v29/: **GPL-3.0** (upstream) - Research/education only, on your own device, at your own risk. Bricking, data loss and warranty loss are real possibilities. No OPPO proprietary firmware is included in this repo."
+      },
+      {
+        "title": "📁 Repository map",
+        "level": 2,
+        "markdown": "```\nexploit-v29/     userland exploit (matisse port, GPL-3.0) + Find-N2 offsets\nlkm-build/       ★ original build system: loader · symbol shim · CI scripts\nanalysis-scripts/  ELF / symbol / offset tooling\ntest-programs/   standalone PoC probes (C sources only)\ndocs/            research notes · evidence logs · handoff snapshots\nRESEARCH.md      ★ full technical write-up (§1–§10)\n```",
+        "plainText": "exploit-v29/ userland exploit (matisse port, GPL-3.0) + Find-N2 offsets lkm-build/ ★ original build system: loader · symbol shim · CI scripts analysis-scripts/ ELF / symbol / offset tooling test-programs/ standalone PoC probes (C sources only) docs/ research notes · evidence logs · handoff snapshots RESEARCH.md ★ full technical write-up (§1–§10)"
+      },
+      {
+        "title": "📜 The full story",
+        "level": 2,
+        "markdown": "Every dead end, dmesg line and fix is documented in **[RESEARCH.md](RESEARCH.md)** —\nincluding why the permission gate was never the problem, how the ADRP overflow was found\nand killed, and what changed after the 5.10.246 OTA.",
+        "plainText": "Every dead end, dmesg line and fix is documented in **RESEARCH.md** — including why the permission gate was never the problem, how the ADRP overflow was found and killed, and what changed after the 5.10.246 OTA."
+      },
+      {
+        "title": "🙏 Credits",
+        "level": 2,
+        "markdown": "- **NebuSec/CyberMeowfia** — GhostLock (CVE-2026-43499) research & exploit framework\n- **ihamn/matisse-public** (GPL-3.0) — upstream of `exploit-v29/`\n- **Dere3046/ElevateMe** — rb_erase cred-overwrite mechanism\n- **JoinChang/ghostlock-oneplus** — same-SoC offset cross-validation\n- **DirtyFrag / DFRoot community (CVE-2026-43284)** — *ideas* only (page-cache clean-up,\n  DEFEX stubs, STATIC_USERMODEHELPER bypass); **no code** was taken — `lkm-build/minload/`\n  is an original implementation, comparison in [RESEARCH.md §8](RESEARCH.md)\n- lspromise & kanxue community discussions",
+        "plainText": "- **NebuSec/CyberMeowfia** — GhostLock (CVE-2026-43499) research & exploit framework - **ihamn/matisse-public** (GPL-3.0) — upstream of exploit-v29/ - **Dere3046/ElevateMe** — rb_erase cred-overwrite mechanism - **JoinChang/ghostlock-oneplus** — same-SoC offset cross-validation - **DirtyFrag / DFRoot community (CVE-2026-43284)** — *ideas* only (page-cache clean-up, DEFEX stubs, STATIC_USERMODEHELPER bypass); **no code** was taken — lkm-build/minload/ is an original implementation, comparison in RESEARCH.md §8 - lspromise & kanxue community discussions"
+      },
+      {
+        "title": "⚖️ License & disclaimer",
+        "level": 2,
+        "markdown": "- `lkm-build/`, docs, scripts: **GPL-2.0-only** · `exploit-v29/`: **GPL-3.0** (upstream)\n- Research/education only, on your own device, at your own risk. Bricking, data loss and\n  warranty loss are real possibilities. No OPPO proprietary firmware is included in this repo.",
+        "plainText": "- lkm-build/, docs, scripts: **GPL-2.0-only** · exploit-v29/: **GPL-3.0** (upstream) - Research/education only, on your own device, at your own risk. Bricking, data loss and warranty loss are real possibilities. No OPPO proprietary firmware is included in this repo."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": " ① futex PI requeue race      →  kernel write primitive  (GhostLock, CVE-2026-43499)\n ② task->cred = &init_cred    →  CapEff 0000000000000000 → 000001ffffffffff\n ③ gate check                 →  capable() ✓ SELinux ✓ domain ✓  (the wall was never here)\n ④ finit_module               →  R_AARCH64_ADR_PREL_PG_HI21 overflow  ← the real wall\n                                fixed by -mcmodel=large: reloc-275 1497 → 0\n ⑤ kernelsu.ko live           →  /system/bin/su · u:r:ksu:s0 · SELinux Enforcing",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# 1) kernel modules are built by GitHub Actions (build-lkm.yml) — download artifacts,\n#    or build locally:\nKSRC=<vendor-tree> KSU=<KernelSU> CLANG=<clang12> CONFIG=config-5.10.236 \\\n    bash lkm-build/build-lkm.sh\n\n# 2) stage-A write primitive (userland)\nadb push exploit-v29/build/oppo-find_n2/bin/preload.so /data/local/tmp/preload29.so\nadb shell \"LD_PRELOAD=/data/local/tmp/preload29.so /system/bin/toybox id\"   # uid=0\n\n# 3) stage-B late-load\nadb push lkm-build/out/ksu_min_load.ko lkm-build/out/kernelsu.ko /data/local/tmp/\n\n# 4) verify\nadb shell \"su -c id\"                     # uid=0 … context=u:r:ksu:s0\nadb shell \"grep kernelsu /proc/modules\"  # kernelsu … Live",
+        "lineStart": 57,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "exploit-v29/     userland exploit (matisse port, GPL-3.0) + Find-N2 offsets\nlkm-build/       ★ original build system: loader · symbol shim · CI scripts\nanalysis-scripts/  ELF / symbol / offset tooling\ntest-programs/   standalone PoC probes (C sources only)\ndocs/            research notes · evidence logs · handoff snapshots\nRESEARCH.md      ★ full technical write-up (§1–§10)",
+        "lineStart": 79,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,214 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-txn2-kubefwd",
+    "slug": "txn2-kubefwd",
+    "fullName": "txn2/kubefwd",
+    "repositoryUrl": "https://github.com/txn2/kubefwd",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/txn2/kubefwd/master/README.md",
+      "bytes": 6716,
+      "truncated": false,
+      "content": "# kubefwd (Kube Forward)\n\n![kubefwd - kubernetes bulk port forwarding](kubefwd-mast2.jpg)\n\n[![CNCF Landscape](https://img.shields.io/badge/CNCF%20Landscape-5699C6?logo=cncf&logoColor=fff)](https://landscape.cncf.io/?item=app-definition-and-development--application-definition-image-build--kubefwd)\n[![GitHub license](https://img.shields.io/github/license/txn2/kubefwd.svg)](https://github.com/txn2/kubefwd/blob/master/LICENSE)\n[![codecov](https://codecov.io/gh/txn2/kubefwd/branch/master/graph/badge.svg)](https://codecov.io/gh/txn2/kubefwd)\n[![Go Report Card](https://goreportcard.com/badge/github.com/txn2/kubefwd)](https://goreportcard.com/report/github.com/txn2/kubefwd)\n[![GitHub release](https://img.shields.io/github/release/txn2/kubefwd.svg)](https://github.com/txn2/kubefwd/releases)\n[![GitHub Downloads](https://img.shields.io/github/downloads/txn2/kubefwd/total)](https://github.com/txn2/kubefwd/releases)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/txn2/kubefwd/badge)](https://scorecard.dev/viewer/?uri=github.com/txn2/kubefwd)\n[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/11659/badge)](https://www.bestpractices.dev/projects/11659)\n[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)\n\n\n**[Documentation](https://kubefwd.com)** | **[Getting Started](https://kubefwd.com/getting-started/)** | **[User Guide](https://kubefwd.com/user-guide/)** | **[API Reference](https://kubefwd.com/api-reference/)** | **[MCP (AI Integration)](https://kubefwd.com/mcp-integration/)**\n\n## Develop Locally, Connect to Kubernetes\n\n**kubefwd** enables developers to work on their local machine while seamlessly accessing services running in a Kubernetes cluster. If you're building a new API that needs to connect to a database at `db:5432`, an auth service at `auth:443`, and a cache at `redis:6379`, all running in your development cluster, kubefwd makes them available locally by their service names, exactly as they would appear in-cluster. No environment-specific configuration, no local service setup, no Docker Compose files. Just run `kubefwd` and your application's existing connection strings work.\n\nThis is the essential use case: **reduce or eliminate environment-specific connection setup and configurations** during local development. Your code uses `http://api-gateway:8080` in production? It works the same way on your laptop with kubefwd.\n\n> Bulk Kubernetes port forwarding with an interactive TUI, unique IPs per service, and automatic reconnection.\n\n**kubefwd** is a command-line utility that bulk port forwards Kubernetes services to your local workstation. Each service gets its own unique loopback IP (127.x.x.x), eliminating port conflicts and enabling realistic local development with cluster services accessible by name.\n\n![kubefwd TUI - Main View](docs/images/tui-110-main-active.png)\n\n## Quick Start\n\n```bash\n# Install (macOS)\nbrew install kubefwd\n\n# Forward all services in a namespace with the interactive TUI\nsudo -E kubefwd svc -n my-namespace --tui\n```\n\nPress `?` for help, `q` to quit. See [Getting Started](https://kubefwd.com/getting-started/) for detailed installation and setup.\n\n## How It Works\n\n<div align=\"center\">\n  <img width=\"654\" alt=\"kubefwd - Kubernetes Port Forward Diagram\" src=\"https://mk.imti.co/images/content/kubefwd-net.png\">\n</div>\n\nkubefwd discovers services in your namespace, assigns each a unique loopback IP, updates `/etc/hosts` with service names, and establishes port forwards through the Kubernetes API. Access services by name just like in-cluster:\n\n```bash\ncurl http://api-service:8080\nmysql -h database -P 3306\nredis-cli -h cache -p 6379\n```\n\n## Features\n\n- **Interactive TUI**: Real-time service monitoring with traffic metrics\n- **Unique IP per Service**: Each service gets its own 127.x.x.x address\n- **Auto-Reconnect**: Reconnects when pods restart or connections drop\n- **Bulk Forwarding**: Forward all services in a namespace with one command\n- **Live Traffic Monitoring**: See bytes in/out and HTTP activity\n- **Pod Log Streaming**: View container logs in the TUI\n- **REST API**: Programmatic control via HTTP endpoints\n- **MCP Support**: Integration with AI assistants (Claude Code, Cursor)\n\n## Installation\n\n**macOS:**\n```bash\nbrew install kubefwd\n```\n\n**Linux:** Download `.deb`, `.rpm`, or `.tar.gz` from [releases](https://github.com/txn2/kubefwd/releases)\n\n**Windows:**\n```powershell\nwinget install txn2.kubefwd\n# or\nscoop install kubefwd\n```\n\n**Docker:**\n```bash\ndocker run -it --rm --privileged \\\n  -v \"$HOME/.kube:/root/.kube:ro\" \\\n  txn2/kubefwd services -n my-namespace --tui\n```\n\n## Usage\n\n```bash\n# Interactive mode (recommended)\nsudo -E kubefwd svc -n default --tui\n\n# Multiple namespaces\nsudo -E kubefwd svc -n default,staging --tui\n\n# Filter by label\nsudo -E kubefwd svc -n default -l app=api --tui\n\n# With REST API enabled\nsudo -E kubefwd svc -n default --tui --api\n```\n\n## Why kubefwd?\n\nUnlike `kubectl port-forward`, kubefwd:\n\n| Feature | kubectl port-forward | kubefwd |\n|---------|---------------------|---------|\n| Services per command | One | All in namespace |\n| IP allocation | localhost only | Unique IP per service |\n| Port conflicts | Manual management | None (unique IPs) |\n| Service name resolution | Not supported | Automatic (/etc/hosts) |\n| Auto-reconnect | No | Yes |\n| Real-time monitoring | No | TUI with metrics |\n\nSee [Comparison](https://kubefwd.com/comparison/) for detailed comparisons with Telepresence, mirrord, and other tools.\n\n## Documentation\n\nFull documentation at **[kubefwd.com](https://kubefwd.com)**:\n\n- [Getting Started](https://kubefwd.com/getting-started/) - Installation and setup\n- [User Guide](https://kubefwd.com/user-guide/) - Interface and shortcuts\n- [Configuration](https://kubefwd.com/configuration/) - CLI options\n- [Advanced Usage](https://kubefwd.com/advanced-usage/) - Multi-cluster, selectors\n- [REST API](https://kubefwd.com/api-reference/) - API reference\n- [MCP Integration](https://kubefwd.com/mcp-integration/) - AI assistant setup\n- [Troubleshooting](https://kubefwd.com/troubleshooting/) - Common issues\n- [Architecture](https://kubefwd.com/architecture/) - Technical details\n- [Comparison](https://kubefwd.com/comparison/) - vs Telepresence, mirrord\n\n## Requirements\n\n- kubectl configured with cluster access\n- Root/sudo access (for /etc/hosts and network interfaces)\n\n## Contributing\n\nWe welcome contributions for bug fixes, tests, and documentation. Feature development is limited to maintainers. See [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## License\n\n[Apache License 2.0](LICENSE)\n\n---\n\nOpen source by [Craig Johnston](https://twitter.com/cjimti), sponsored by [Deasil Works, Inc.](https://deasil.works/)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/txn2/kubefwd/master/CONTRIBUTING.md",
+        "content": "# Contributing to kubefwd\n\nThank you for your interest in contributing to kubefwd!\n\n## Pull Request Policy\n\nWe welcome pull requests for:\n\n- **Bug fixes** - Fixing issues and errors\n- **Tests** - Improving test coverage\n- **Documentation** - Clarifying usage, fixing typos, adding examples\n- **Stability improvements** - Performance, error handling, compatibility\n\n**Note:** We are not currently accepting new feature PRs. Feature development is limited to maintainers.\n\n## Development Setup\n\n### Prerequisites\n\n- Go: the version in `go.mod`'s `toolchain` line. With the default `GOTOOLCHAIN=auto`, `go` downloads it for you.\n- Python 3 (for the govulncheck gate and semgrep, which `make` installs into `.tools/`)\n- Access to a Kubernetes cluster for testing\n- `kubectl` configured with cluster access\n\n### Building\n\n```bash\n# Clone the repository\ngit clone https://github.com/txn2/kubefwd.git\ncd kubefwd\n\n# Build\ngo build -o kubefwd ./cmd/kubefwd/kubefwd.go\n\n# Build with version\ngo build -ldflags \"-X main.Version=dev\" -o kubefwd ./cmd/kubefwd/kubefwd.go\n```\n\n### Running Tests\n\n```bash\n# Run every check CI runs\nmake verify\n\n# Run all tests\ngo test ./...\n\n# Run with verbose output\ngo test -v ./...\n\n# Run specific package tests\ngo test -v ./pkg/fwdport\n\n# Run with coverage\ngo test -cover ./...\n```\n\n### Running Locally\n\n```bash\n# Requires sudo for network interface and hosts file access\nsudo -E ./kubefwd svc -n default --tui\n\n# With debug logging\nsudo -E ./kubefwd svc -n default --tui -v\n```\n\n## Code Style\n\n### Go Conventions\n\n- Follow standard Go formatting (`gofmt`)\n- Use meaningful variable names\n- Add comments for exported functions\n- Handle errors explicitly\n\n### Project Conventions\n\n- Use `logrus` for logging\n- Use mutex for concurrent access to shared state\n- Prefer channels for goroutine communication\n- Follow existing patterns in the codebase\n\n### Running Linters\n\n```bash\n# Apply gofmt, goimports and gofumpt\nmake fmt\n\n# Lint the lines you changed (installs the pinned golangci-lint into .tools/)\nmake lint\n\n# Lint the whole repository, including pre-existing issues\nmake lint-full\n```\n\nCI and `make lint` report only issues on lines changed since the merge base with `master`. Pre-existing issues elsewhere don't fail the build, but anything you add or modify has to pass every linter in `.golangci.yml`. A `//nolint` or `#nosec` needs a reason after it.\n\n## Quality Gates\n\n`make verify` runs everything CI runs. Run it before you push; a PR that passes it locally passes the same checks in CI. Every tool is installed at a pinned version into `.tools/`, and CI calls the same `make` targets.\n\n| Gate | Rule | Target |\n|---|---|---|\n| Formatting | gofmt, goimports (kubefwd local prefix) and gofumpt, whole tree | `make fmt-check` |\n| Lint | Every linter in `.golangci.yml`, on changed lines | `make lint` |\n| Complexity | Cyclomatic 10, cognitive 15, nesting 5, duplication 150 tokens, naked returns in functions over 30 lines (production code; changed lines) | `make lint` |\n| Layering | `depguard` rules in `.golangci.yml`, e.g. the forwarding core must not import the API or MCP packages | `make lint` |\n| Tests | `go test -race ./...` | `make test` |\n| Coverage | Total at least 80% | `make coverage-check` |\n| Patch coverage | Changed lines at least 80% | `make patch-coverage` |\n| Security | gosec over the whole tree; govulncheck on both modules, judged against `.govulncheck-allow.txt`; osv-scanner, judged against `osv-scanner.toml` | `make security` |\n| SAST | Semgrep `p/golang` over the whole tree; `.semgrep-diff/` rules on changed lines; CodeQL `security-and-quality` in CI | `make semgrep`, `make semgrep-diff` |\n| Modules | `go mod tidy` is a no-op; `go mod verify` passes | `make tidy-check`, `make mod-verify` |\n| Mutation | gremlins test efficacy at least 60%, weekly in CI | `make mutate` |\n\n`make dead-code` reports unreachable functions; it's informational.\n\nAccepting a vulnerability is a last resort. An entry in `.govulncheck-allow.txt` or `osv-scanner.toml` needs a reason, and the gates fail once a fix ships, the advisory stops being reported, or (for osv-scanner) the `ignoreUntil` date passes.\n\nCode that only runs as root or against a live cluster still counts toward patch coverage. Make it testable by injecting the OS or cluster call, as `pkg/fwdapi/network.go` does with `runCommand`, rather than leaving it uncovered.\n\n## Making Changes\n\n### Before You Start\n\n1. Check existing issues and PRs for similar work\n2. For non-trivial changes, open an issue first to discuss\n3. Ensure you understand the scope of your change\n\n### Development Process\n\n1. Fork the repository\n2. Create a feature branch: `git checkout -b fix/issue-description`\n3. Make your changes\n4. Add tests for new functionality\n5. Ensure `make verify` passes\n6. Commit with clear messages\n\n### Commit Messages\n\nUse clear, descriptive commit messages:\n\n```\nFix: Handle pod deletion during port forward\n\n- Add check for nil channel before send\n- Improve error message for connection failures\n- Add test for pod deletion scenario\n```\n\n### Pull Request Guidelines\n\n1. **Title**: Clear description of the change\n2. **Description**: Explain what and why, not just what\n3. **Tests**: Include tests for bug fixes and new behavior\n4. **Documentation**: Update docs if behavior changes\n5. **Size**: Keep PRs focused; split large changes\n\n### PR Template\n\n```markdown\n## Description\nBrief description of changes\n\n## Type of Change\n- [ ] Bug fix\n- [ ] Test improvement\n- [ ] Documentation update\n- [ ] Stability/performance improvement\n\n## Testing\nHow was this tested?\n\n## Checklist\n- [ ] Tests pass locally\n- [ ] Code follows project style\n- [ ] Documentation updated (if applicable)\n```\n\n## Testing\n\n### Unit Tests\n\n- Test individual functions and methods\n- Use table-driven tests where appropriate\n- Mock external dependencies\n\n### Integration Tests\n\nLocated in `test/integration/`:\n\n```bash\n# Run integration tests (requires cluster)\nsudo -E go test -tags=integration -v ./test/integration/\n```\n\n### Test Coverage\n\nTotal coverage must stay at or above 80%, and lines a PR changes must be at least 80% covered (see [Quality Gates](#quality-gates)):\n\n```bash\n# Check both floors\nmake test coverage-check patch-coverage\n\n# View coverage report\ngo tool cover -html=coverage.txt\n```\n\n## Reporting Issues\n\n### Bug Reports\n\nInclude:\n- kubefwd version (`kubefwd version`)\n- Kubernetes version (`kubectl version`)\n- Operating system and version\n- Steps to reproduce\n- Expected vs actual behavior\n- Verbose output if applicable (`-v` flag)\n\n### Security Issues\n\nFor security vulnerabilities, please see [SECURITY.md](SECURITY.md).\n\n## Code of Conduct\n\nPlease review our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.\n\n## Questions?\n\n- Open a [GitHub issue](https://github.com/txn2/kubefwd/issues) for questions\n- Check existing documentation in the `docs/` directory\n\n## License\n\nBy contributing, you agree that your contributions will be licensed under the Apache License 2.0.\n",
+        "bytes": 6999,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/txn2/kubefwd/master/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\n| Version | Supported |\n| ------- | --------- |\n| 1.25.x  | Yes       |\n| < 1.25  | No        |\n\n## Supply Chain Security\n\n### Signed Releases\n\nAll release artifacts are signed using [Cosign](https://github.com/sigstore/cosign) with keyless signing (Sigstore). To verify a release:\n\n```bash\n# Download the checksum file and its signature for the desired release version\ncurl -LO https://github.com/txn2/kubefwd/releases/download/{VERSION}/kubefwd_checksums.txt\ncurl -LO https://github.com/txn2/kubefwd/releases/download/{VERSION}/kubefwd_checksums.txt.sigstore.json\n\n# Verify the signature\ncosign verify-blob \\\n  --bundle kubefwd_checksums.txt.sigstore.json \\\n  --certificate-identity-regexp \"https://github.com/txn2/kubefwd\" \\\n  --certificate-oidc-issuer \"https://token.actions.githubusercontent.com\" \\\n  kubefwd_checksums.txt\n```\n\n### SLSA Provenance\n\nReleases include [SLSA](https://slsa.dev) build provenance attestations generated by GitHub's [attest](https://github.com/actions/attest) action. This provides a verifiable record that artifacts were built from this repository using the documented build process. Verify an artifact with the GitHub CLI:\n\n```bash\n# Download a release artifact, then verify its provenance attestation\ngh attestation verify kubefwd_{VERSION}_linux_amd64.tar.gz --repo txn2/kubefwd\n```\n\n### Software Bill of Materials (SBOM)\n\nEach release archive includes an SBOM generated by [Syft](https://github.com/anchore/syft) in SPDX format. SBOMs list all dependencies, enabling vulnerability scanning and license compliance verification.\n\n## Automated Security Scanning\n\n- **CodeQL** - Static analysis on every PR and push\n- **Dependabot** - Automated dependency updates for security patches\n- **govulncheck** - Go vulnerability database scanning\n- **golangci-lint** - Static analysis with security-focused linters\n\n## Reporting a Vulnerability\n\nEmail security concerns to the maintainers at <security@txn2.com>.\n\nPlease include:\n- Description of the vulnerability\n- Steps to reproduce\n- Potential impact\n\nYou can expect an initial response within 72 hours.\n",
+        "bytes": 2126,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/txn2/kubefwd/master/CHANGELOG.md",
+        "content": "# Changelog\n\nAll notable changes to kubefwd are documented in [GitHub Releases](https://github.com/txn2/kubefwd/releases).\n\nEach release includes:\n- Highlights and summary\n- New features\n- Improvements\n- Bug fixes\n- Breaking changes (when applicable)\n\n## Release History\n\nSee [all releases](https://github.com/txn2/kubefwd/releases) for detailed changelogs.\n",
+        "bytes": 358,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/txn2/kubefwd/master/CODE_OF_CONDUCT.md",
+        "content": "# Code of Conduct\n\n## Principle\n\nTreat everyone with respect. We're here to write good software.\n\n## Expected Behavior\n\n- Be professional and courteous\n- Focus on the technical merits of contributions\n- Accept constructive criticism gracefully\n- Disagree respectfully when you disagree\n\n## Unacceptable Behavior\n\n- Harassment of any kind\n- Personal attacks or insults\n- Publishing others' private information without consent\n- Conduct inappropriate for a professional setting\n\n## Enforcement\n\nUnacceptable behavior can be reported to Craig Johnston <cj@imti.co>. Reports will be reviewed and addressed appropriately. Maintainers may remove comments, commits, or contributions that violate this code, and may ban repeat offenders.\n\n## Scope\n\nThis code applies to project spaces (issues, PRs, discussions) and when representing the project publicly.\n",
+        "bytes": 848,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "kubefwd (Kube Forward)",
+        "level": 1,
+        "markdown": "![kubefwd - kubernetes bulk port forwarding](kubefwd-mast2.jpg)\n\n[![CNCF Landscape](https://img.shields.io/badge/CNCF%20Landscape-5699C6?logo=cncf&logoColor=fff)](https://landscape.cncf.io/?item=app-definition-and-development--application-definition-image-build--kubefwd)\n[![GitHub license](https://img.shields.io/github/license/txn2/kubefwd.svg)](https://github.com/txn2/kubefwd/blob/master/LICENSE)\n[![codecov](https://codecov.io/gh/txn2/kubefwd/branch/master/graph/badge.svg)](https://codecov.io/gh/txn2/kubefwd)\n[![Go Report Card](https://goreportcard.com/badge/github.com/txn2/kubefwd)](https://goreportcard.com/report/github.com/txn2/kubefwd)\n[![GitHub release](https://img.shields.io/github/release/txn2/kubefwd.svg)](https://github.com/txn2/kubefwd/releases)\n[![GitHub Downloads](https://img.shields.io/github/downloads/txn2/kubefwd/total)](https://github.com/txn2/kubefwd/releases)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/txn2/kubefwd/badge)](https://scorecard.dev/viewer/?uri=github.com/txn2/kubefwd)\n[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/11659/badge)](https://www.bestpractices.dev/projects/11659)\n[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)\n\n\n**[Documentation](https://kubefwd.com)** | **[Getting Started](https://kubefwd.com/getting-started/)** | **[User Guide](https://kubefwd.com/user-guide/)** | **[API Reference](https://kubefwd.com/api-reference/)** | **[MCP (AI Integration)](https://kubefwd.com/mcp-integration/)**\n\n## Develop Locally, Connect to Kubernetes\n\n**kubefwd** enables developers to work on their local machine while seamlessly accessing services running in a Kubernetes cluster. If you're building a new API that needs to connect to a database at `db:5432`, an auth service at `auth:443`, and a cache at `redis:6379`, all running in your development cluster, kubefwd makes them available locally by their service names, exactly as they would appear in-cluster. No environment-specific configuration, no local service setup, no Docker Compose files. Just run `kubefwd` and your application's existing connection strings work.\n\nThis is the essential use case: **reduce or eliminate environment-specific connection setup and configurations** during local development. Your code uses `http://api-gateway:8080` in production? It works the same way on your laptop with kubefwd.\n\n> Bulk Kubernetes port forwarding with an interactive TUI, unique IPs per service, and automatic reconnection.\n\n**kubefwd** is a command-line utility that bulk port forwards Kubernetes services to your local workstation. Each service gets its own unique loopback IP (127.x.x.x), eliminating port conflicts and enabling realistic local development with cluster services accessible by name.\n\n![kubefwd TUI - Main View](docs/images/tui-110-main-active.png)\n\n## Quick Start\n\n```bash",
+        "plainText": "**Documentation** | **Getting Started** | **User Guide** | **API Reference** | **MCP (AI Integration)** ## Develop Locally, Connect to Kubernetes **kubefwd** enables developers to work on their local machine while seamlessly accessing services running in a Kubernetes cluster. If you're building a new API that needs to connect to a database at db:5432, an auth service at auth:443, and a cache at redis:6379, all running in your development cluster, kubefwd makes them available locally by their service names, exactly as they would appear in-cluster. No environment-specific configuration, no local service setup, no Docker Compose files. Just run kubefwd and your application's existing connection strings work. This is the essential use case: **reduce or eliminate environment-specific connection setup and configurations** during local development. Your code uses http://api-gateway:8080 in production? It works the same way on your laptop with kubefwd. > Bulk Kubernetes port forwarding with an interactive TUI, unique IPs per service, and automatic reconnection. **kubefwd** is a command-line utility that bulk port forwards Kubernetes services to your local workstation. Each service gets its own unique loopback IP (127.x.x.x), eliminating port conflicts and enabling realistic local development with cluster services accessible by name. ## Quick Start bash"
+      },
+      {
+        "title": "Develop Locally, Connect to Kubernetes",
+        "level": 2,
+        "markdown": "**kubefwd** enables developers to work on their local machine while seamlessly accessing services running in a Kubernetes cluster. If you're building a new API that needs to connect to a database at `db:5432`, an auth service at `auth:443`, and a cache at `redis:6379`, all running in your development cluster, kubefwd makes them available locally by their service names, exactly as they would appear in-cluster. No environment-specific configuration, no local service setup, no Docker Compose files. Just run `kubefwd` and your application's existing connection strings work.\n\nThis is the essential use case: **reduce or eliminate environment-specific connection setup and configurations** during local development. Your code uses `http://api-gateway:8080` in production? It works the same way on your laptop with kubefwd.\n\n> Bulk Kubernetes port forwarding with an interactive TUI, unique IPs per service, and automatic reconnection.\n\n**kubefwd** is a command-line utility that bulk port forwards Kubernetes services to your local workstation. Each service gets its own unique loopback IP (127.x.x.x), eliminating port conflicts and enabling realistic local development with cluster services accessible by name.\n\n![kubefwd TUI - Main View](docs/images/tui-110-main-active.png)",
+        "plainText": "**kubefwd** enables developers to work on their local machine while seamlessly accessing services running in a Kubernetes cluster. If you're building a new API that needs to connect to a database at db:5432, an auth service at auth:443, and a cache at redis:6379, all running in your development cluster, kubefwd makes them available locally by their service names, exactly as they would appear in-cluster. No environment-specific configuration, no local service setup, no Docker Compose files. Just run kubefwd and your application's existing connection strings work. This is the essential use case: **reduce or eliminate environment-specific connection setup and configurations** during local development. Your code uses http://api-gateway:8080 in production? It works the same way on your laptop with kubefwd. > Bulk Kubernetes port forwarding with an interactive TUI, unique IPs per service, and automatic reconnection. **kubefwd** is a command-line utility that bulk port forwards Kubernetes services to your local workstation. Each service gets its own unique loopback IP (127.x.x.x), eliminating port conflicts and enabling realistic local development with cluster services accessible by name."
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Install (macOS)",
+        "level": 1,
+        "markdown": "brew install kubefwd",
+        "plainText": "brew install kubefwd"
+      },
+      {
+        "title": "Forward all services in a namespace with the interactive TUI",
+        "level": 1,
+        "markdown": "sudo -E kubefwd svc -n my-namespace --tui\n```\n\nPress `?` for help, `q` to quit. See [Getting Started](https://kubefwd.com/getting-started/) for detailed installation and setup.\n\n## How It Works\n\n<div align=\"center\">\n  <img width=\"654\" alt=\"kubefwd - Kubernetes Port Forward Diagram\" src=\"https://mk.imti.co/images/content/kubefwd-net.png\">\n</div>\n\nkubefwd discovers services in your namespace, assigns each a unique loopback IP, updates `/etc/hosts` with service names, and establishes port forwards through the Kubernetes API. Access services by name just like in-cluster:\n\n```bash\ncurl http://api-service:8080\nmysql -h database -P 3306\nredis-cli -h cache -p 6379\n```\n\n## Features\n\n- **Interactive TUI**: Real-time service monitoring with traffic metrics\n- **Unique IP per Service**: Each service gets its own 127.x.x.x address\n- **Auto-Reconnect**: Reconnects when pods restart or connections drop\n- **Bulk Forwarding**: Forward all services in a namespace with one command\n- **Live Traffic Monitoring**: See bytes in/out and HTTP activity\n- **Pod Log Streaming**: View container logs in the TUI\n- **REST API**: Programmatic control via HTTP endpoints\n- **MCP Support**: Integration with AI assistants (Claude Code, Cursor)\n\n## Installation\n\n**macOS:**\n```bash\nbrew install kubefwd\n```\n\n**Linux:** Download `.deb`, `.rpm`, or `.tar.gz` from [releases](https://github.com/txn2/kubefwd/releases)\n\n**Windows:**\n```powershell\nwinget install txn2.kubefwd",
+        "plainText": "sudo -E kubefwd svc -n my-namespace --tui Press ? for help, q to quit. See Getting Started for detailed installation and setup. ## How It Works kubefwd discovers services in your namespace, assigns each a unique loopback IP, updates /etc/hosts with service names, and establishes port forwards through the Kubernetes API. Access services by name just like in-cluster: bash curl http://api-service:8080 mysql -h database -P 3306 redis-cli -h cache -p 6379 ## Features - **Interactive TUI**: Real-time service monitoring with traffic metrics - **Unique IP per Service**: Each service gets its own 127.x.x.x address - **Auto-Reconnect**: Reconnects when pods restart or connections drop - **Bulk Forwarding**: Forward all services in a namespace with one command - **Live Traffic Monitoring**: See bytes in/out and HTTP activity - **Pod Log Streaming**: View container logs in the TUI - **REST API**: Programmatic control via HTTP endpoints - **MCP Support**: Integration with AI assistants (Claude Code, Cursor) ## Installation **macOS:** bash brew install kubefwd **Linux:** Download .deb, .rpm, or .tar.gz from releases **Windows:** powershell winget install txn2.kubefwd"
+      },
+      {
+        "title": "How It Works",
+        "level": 2,
+        "markdown": "<div align=\"center\">\n  <img width=\"654\" alt=\"kubefwd - Kubernetes Port Forward Diagram\" src=\"https://mk.imti.co/images/content/kubefwd-net.png\">\n</div>\n\nkubefwd discovers services in your namespace, assigns each a unique loopback IP, updates `/etc/hosts` with service names, and establishes port forwards through the Kubernetes API. Access services by name just like in-cluster:\n\n```bash\ncurl http://api-service:8080\nmysql -h database -P 3306\nredis-cli -h cache -p 6379\n```",
+        "plainText": "kubefwd discovers services in your namespace, assigns each a unique loopback IP, updates /etc/hosts with service names, and establishes port forwards through the Kubernetes API. Access services by name just like in-cluster: bash curl http://api-service:8080 mysql -h database -P 3306 redis-cli -h cache -p 6379"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **Interactive TUI**: Real-time service monitoring with traffic metrics\n- **Unique IP per Service**: Each service gets its own 127.x.x.x address\n- **Auto-Reconnect**: Reconnects when pods restart or connections drop\n- **Bulk Forwarding**: Forward all services in a namespace with one command\n- **Live Traffic Monitoring**: See bytes in/out and HTTP activity\n- **Pod Log Streaming**: View container logs in the TUI\n- **REST API**: Programmatic control via HTTP endpoints\n- **MCP Support**: Integration with AI assistants (Claude Code, Cursor)",
+        "plainText": "- **Interactive TUI**: Real-time service monitoring with traffic metrics - **Unique IP per Service**: Each service gets its own 127.x.x.x address - **Auto-Reconnect**: Reconnects when pods restart or connections drop - **Bulk Forwarding**: Forward all services in a namespace with one command - **Live Traffic Monitoring**: See bytes in/out and HTTP activity - **Pod Log Streaming**: View container logs in the TUI - **REST API**: Programmatic control via HTTP endpoints - **MCP Support**: Integration with AI assistants (Claude Code, Cursor)"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "**macOS:**\n```bash\nbrew install kubefwd\n```\n\n**Linux:** Download `.deb`, `.rpm`, or `.tar.gz` from [releases](https://github.com/txn2/kubefwd/releases)\n\n**Windows:**\n```powershell\nwinget install txn2.kubefwd",
+        "plainText": "**macOS:** bash brew install kubefwd **Linux:** Download .deb, .rpm, or .tar.gz from releases **Windows:** powershell winget install txn2.kubefwd"
+      },
+      {
+        "title": "or",
+        "level": 1,
+        "markdown": "scoop install kubefwd\n```\n\n**Docker:**\n```bash\ndocker run -it --rm --privileged \\\n  -v \"$HOME/.kube:/root/.kube:ro\" \\\n  txn2/kubefwd services -n my-namespace --tui\n```\n\n## Usage\n\n```bash",
+        "plainText": "scoop install kubefwd **Docker:** bash docker run -it --rm --privileged \\ -v \"$HOME/.kube:/root/.kube:ro\" \\ txn2/kubefwd services -n my-namespace --tui ## Usage bash"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Interactive mode (recommended)",
+        "level": 1,
+        "markdown": "sudo -E kubefwd svc -n default --tui",
+        "plainText": "sudo -E kubefwd svc -n default --tui"
+      },
+      {
+        "title": "Multiple namespaces",
+        "level": 1,
+        "markdown": "sudo -E kubefwd svc -n default,staging --tui",
+        "plainText": "sudo -E kubefwd svc -n default,staging --tui"
+      },
+      {
+        "title": "Filter by label",
+        "level": 1,
+        "markdown": "sudo -E kubefwd svc -n default -l app=api --tui",
+        "plainText": "sudo -E kubefwd svc -n default -l app=api --tui"
+      },
+      {
+        "title": "With REST API enabled",
+        "level": 1,
+        "markdown": "sudo -E kubefwd svc -n default --tui --api\n```\n\n## Why kubefwd?\n\nUnlike `kubectl port-forward`, kubefwd:\n\n| Feature | kubectl port-forward | kubefwd |\n|---------|---------------------|---------|\n| Services per command | One | All in namespace |\n| IP allocation | localhost only | Unique IP per service |\n| Port conflicts | Manual management | None (unique IPs) |\n| Service name resolution | Not supported | Automatic (/etc/hosts) |\n| Auto-reconnect | No | Yes |\n| Real-time monitoring | No | TUI with metrics |\n\nSee [Comparison](https://kubefwd.com/comparison/) for detailed comparisons with Telepresence, mirrord, and other tools.\n\n## Documentation\n\nFull documentation at **[kubefwd.com](https://kubefwd.com)**:\n\n- [Getting Started](https://kubefwd.com/getting-started/) - Installation and setup\n- [User Guide](https://kubefwd.com/user-guide/) - Interface and shortcuts\n- [Configuration](https://kubefwd.com/configuration/) - CLI options\n- [Advanced Usage](https://kubefwd.com/advanced-usage/) - Multi-cluster, selectors\n- [REST API](https://kubefwd.com/api-reference/) - API reference\n- [MCP Integration](https://kubefwd.com/mcp-integration/) - AI assistant setup\n- [Troubleshooting](https://kubefwd.com/troubleshooting/) - Common issues\n- [Architecture](https://kubefwd.com/architecture/) - Technical details\n- [Comparison](https://kubefwd.com/comparison/) - vs Telepresence, mirrord\n\n## Requirements\n\n- kubectl configured with cluster access\n- Root/sudo access (for /etc/hosts and network interfaces)\n\n## Contributing\n\nWe welcome contributions for bug fixes, tests, and documentation. Feature development is limited to maintainers. See [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## License\n\n[Apache License 2.0](LICENSE)\n\n---\n\nOpen source by [Craig Johnston](https://twitter.com/cjimti), sponsored by [Deasil Works, Inc.](https://deasil.works/)",
+        "plainText": "sudo -E kubefwd svc -n default --tui --api ## Why kubefwd? Unlike kubectl port-forward, kubefwd: | Feature | kubectl port-forward | kubefwd | |---------|---------------------|---------| | Services per command | One | All in namespace | | IP allocation | localhost only | Unique IP per service | | Port conflicts | Manual management | None (unique IPs) | | Service name resolution | Not supported | Automatic (/etc/hosts) | | Auto-reconnect | No | Yes | | Real-time monitoring | No | TUI with metrics | See Comparison for detailed comparisons with Telepresence, mirrord, and other tools. ## Documentation Full documentation at **kubefwd.com**: - Getting Started - Installation and setup - User Guide - Interface and shortcuts - Configuration - CLI options - Advanced Usage - Multi-cluster, selectors - REST API - API reference - MCP Integration - AI assistant setup - Troubleshooting - Common issues - Architecture - Technical details - Comparison - vs Telepresence, mirrord ## Requirements - kubectl configured with cluster access - Root/sudo access (for /etc/hosts and network interfaces) ## Contributing We welcome contributions for bug fixes, tests, and documentation. Feature development is limited to maintainers. See CONTRIBUTING.md. ## License Apache License 2.0 --- Open source by Craig Johnston, sponsored by Deasil Works, Inc."
+      },
+      {
+        "title": "Why kubefwd?",
+        "level": 2,
+        "markdown": "Unlike `kubectl port-forward`, kubefwd:\n\n| Feature | kubectl port-forward | kubefwd |\n|---------|---------------------|---------|\n| Services per command | One | All in namespace |\n| IP allocation | localhost only | Unique IP per service |\n| Port conflicts | Manual management | None (unique IPs) |\n| Service name resolution | Not supported | Automatic (/etc/hosts) |\n| Auto-reconnect | No | Yes |\n| Real-time monitoring | No | TUI with metrics |\n\nSee [Comparison](https://kubefwd.com/comparison/) for detailed comparisons with Telepresence, mirrord, and other tools.",
+        "plainText": "Unlike kubectl port-forward, kubefwd: | Feature | kubectl port-forward | kubefwd | |---------|---------------------|---------| | Services per command | One | All in namespace | | IP allocation | localhost only | Unique IP per service | | Port conflicts | Manual management | None (unique IPs) | | Service name resolution | Not supported | Automatic (/etc/hosts) | | Auto-reconnect | No | Yes | | Real-time monitoring | No | TUI with metrics | See Comparison for detailed comparisons with Telepresence, mirrord, and other tools."
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Full documentation at **[kubefwd.com](https://kubefwd.com)**:\n\n- [Getting Started](https://kubefwd.com/getting-started/) - Installation and setup\n- [User Guide](https://kubefwd.com/user-guide/) - Interface and shortcuts\n- [Configuration](https://kubefwd.com/configuration/) - CLI options\n- [Advanced Usage](https://kubefwd.com/advanced-usage/) - Multi-cluster, selectors\n- [REST API](https://kubefwd.com/api-reference/) - API reference\n- [MCP Integration](https://kubefwd.com/mcp-integration/) - AI assistant setup\n- [Troubleshooting](https://kubefwd.com/troubleshooting/) - Common issues\n- [Architecture](https://kubefwd.com/architecture/) - Technical details\n- [Comparison](https://kubefwd.com/comparison/) - vs Telepresence, mirrord",
+        "plainText": "Full documentation at **kubefwd.com**: - Getting Started - Installation and setup - User Guide - Interface and shortcuts - Configuration - CLI options - Advanced Usage - Multi-cluster, selectors - REST API - API reference - MCP Integration - AI assistant setup - Troubleshooting - Common issues - Architecture - Technical details - Comparison - vs Telepresence, mirrord"
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "- kubectl configured with cluster access\n- Root/sudo access (for /etc/hosts and network interfaces)",
+        "plainText": "- kubectl configured with cluster access - Root/sudo access (for /etc/hosts and network interfaces)"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "We welcome contributions for bug fixes, tests, and documentation. Feature development is limited to maintainers. See [CONTRIBUTING.md](CONTRIBUTING.md).",
+        "plainText": "We welcome contributions for bug fixes, tests, and documentation. Feature development is limited to maintainers. See CONTRIBUTING.md."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[Apache License 2.0](LICENSE)\n\n---\n\nOpen source by [Craig Johnston](https://twitter.com/cjimti), sponsored by [Deasil Works, Inc.](https://deasil.works/)",
+        "plainText": "Apache License 2.0 --- Open source by Craig Johnston, sponsored by Deasil Works, Inc."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# Install (macOS)\nbrew install kubefwd\n\n# Forward all services in a namespace with the interactive TUI\nsudo -E kubefwd svc -n my-namespace --tui",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "curl http://api-service:8080\nmysql -h database -P 3306\nredis-cli -h cache -p 6379",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "brew install kubefwd",
+        "lineStart": 71,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "powershell",
+        "code": "winget install txn2.kubefwd\n# or\nscoop install kubefwd",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "docker run -it --rm --privileged \\\n  -v \"$HOME/.kube:/root/.kube:ro\" \\\n  txn2/kubefwd services -n my-namespace --tui",
+        "lineStart": 85,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# Interactive mode (recommended)\nsudo -E kubefwd svc -n default --tui\n\n# Multiple namespaces\nsudo -E kubefwd svc -n default,staging --tui\n\n# Filter by label\nsudo -E kubefwd svc -n default -l app=api --tui\n\n# With REST API enabled\nsudo -E kubefwd svc -n default --tui --api",
+        "lineStart": 93,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

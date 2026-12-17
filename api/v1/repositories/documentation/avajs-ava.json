@@ -1,0 +1,286 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-avajs-ava",
+    "slug": "avajs-ava",
+    "fullName": "avajs/ava",
+    "repositoryUrl": "https://github.com/avajs/ava",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "readme.md",
+      "url": "https://raw.githubusercontent.com/avajs/ava/main/readme.md",
+      "bytes": 7930,
+      "truncated": false,
+      "content": "*[Please support our friend Vadim Demedes and the people in Ukraine.](https://stand-with-ukraine.pp.ua/)*\n\n---\n\n# <img src=\"media/header.png\" title=\"AVA\" alt=\"AVA logo\" width=\"530\">\n\nAVA is a test runner for Node.js with a concise API, detailed error output, embrace of new language features and thread isolation that lets you develop with confidence 🚀\n\nWatch this repository and follow the [Discussions](https://github.com/avajs/ava/discussions) for updates.\n\nRead our [contributing guide](.github/CONTRIBUTING.md) if you're looking to contribute (issues / PRs / etc).\n\n![](media/verbose-reporter.png)\n\n\nTranslations: [Español](https://github.com/avajs/ava-docs/blob/main/es_ES/readme.md), [Français](https://github.com/avajs/ava-docs/blob/main/fr_FR/readme.md), [Italiano](https://github.com/avajs/ava-docs/blob/main/it_IT/readme.md), [日本語](https://github.com/avajs/ava-docs/blob/main/ja_JP/readme.md), [한국어](https://github.com/avajs/ava-docs/blob/main/ko_KR/readme.md), [Português](https://github.com/avajs/ava-docs/blob/main/pt_BR/readme.md), [Русский](https://github.com/avajs/ava-docs/blob/main/ru_RU/readme.md), [简体中文](https://github.com/avajs/ava-docs/blob/main/zh_CN/readme.md)\n\n\n## Why AVA?\n\n- Minimal and fast\n- Simple test syntax\n- Runs tests concurrently\n- Enforces writing atomic tests\n- No implicit globals\n- Includes TypeScript definitions\n- [Magic assert](#magic-assert)\n- [Isolated environment for each test file](./docs/01-writing-tests.md#test-isolation)\n- [Promise support](./docs/01-writing-tests.md#promise-support)\n- [Async function support](./docs/01-writing-tests.md#async-function-support)\n- [Observable support](./docs/01-writing-tests.md#observable-support)\n- [Enhanced assertion messages](./docs/03-assertions.md#enhanced-assertion-messages)\n- [Automatic parallel test runs in CI](#parallel-runs-in-ci)\n- [TAP reporter](./docs/05-command-line.md#tap-reporter)\n\n\n## Usage\n\nTo install and set up AVA, run:\n\n```console\nnpm init ava\n```\n\nYour `package.json` will then look like this (exact version notwithstanding):\n\n```json\n{\n\t\"name\": \"awesome-package\",\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"test\": \"ava\"\n\t},\n\t\"devDependencies\": {\n\t\t\"ava\": \"^5.0.0\"\n\t}\n}\n```\n\nOr if you prefer using Yarn:\n\n```console\nyarn add ava --dev\n```\n\nAlternatively you can install `ava` manually:\n\n```console\nnpm install --save-dev ava\n```\n\n*Make sure to install AVA locally. AVA cannot be run globally.*\n\nDon't forget to configure the `test` script in your `package.json` as per above.\n\n### Create your test file\n\nCreate a file named `test.js` in the project root directory.\n\n_Note that AVA's documentation assumes you're using ES modules._\n\n```js\nimport test from 'ava';\n\ntest('foo', t => {\n\tt.pass();\n});\n\ntest('bar', async t => {\n\tconst bar = Promise.resolve('bar');\n\tt.is(await bar, 'bar');\n});\n```\n\n### Running your tests\n\n```console\nnpm test\n```\n\nOr with `npx`:\n\n```console\nnpx ava\n```\n\nRun with the `--watch` flag to enable AVA's [watch mode](docs/recipes/watch-mode.md):\n\n```console\nnpx ava --watch\n```\n\n## Supported Node.js versions\n\nAVA supports the latest release of any major version that [is supported by Node.js itself](https://github.com/nodejs/Release#release-schedule). Read more in our [support statement](docs/support-statement.md).\n\n## Highlights\n\n### Magic assert\n\nAVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters.\n\n![](media/magic-assert-combined.png)\n\n### Clean stack traces\n\nAVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above.\n\n### Parallel runs in CI\n\nAVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the [`ci-parallel-vars`](https://www.npmjs.com/package/ci-parallel-vars) package for a list of supported CI environments.\n\n## Documentation\n\nPlease see the [files in the `docs` directory](./docs):\n\n* [Writing tests](./docs/01-writing-tests.md)\n* [Execution context](./docs/02-execution-context.md)\n* [Assertions](./docs/03-assertions.md)\n* [Snapshot testing](./docs/04-snapshot-testing.md)\n* [Command line (CLI)](./docs/05-command-line.md)\n* [Configuration](./docs/06-configuration.md)\n* [Test timeouts](./docs/07-test-timeouts.md)\n\n### Common pitfalls\n\nWe have a growing list of [common pitfalls](docs/08-common-pitfalls.md) you may experience while using AVA. If you encounter any issues you think are common, comment in [this issue](https://github.com/avajs/ava/issues/404).\n\n### Recipes\n\n- [Test setup](docs/recipes/test-setup.md)\n- [TypeScript](docs/recipes/typescript.md)\n- [Shared workers](docs/recipes/shared-workers.md)\n- [Watch mode](docs/recipes/watch-mode.md)\n- [When to use `t.plan()`](docs/recipes/when-to-use-plan.md)\n- [Passing arguments to your test files](docs/recipes/passing-arguments-to-your-test-files.md)\n- [Splitting tests in CI](docs/recipes/splitting-tests-ci.md)\n- [Code coverage](docs/recipes/code-coverage.md)\n- [Endpoint testing](docs/recipes/endpoint-testing.md)\n- [Browser testing](docs/recipes/browser-testing.md)\n- [Testing Vue.js components](docs/recipes/vue.md)\n- [Debugging tests with Chrome DevTools](docs/recipes/debugging-with-chrome-devtools.md)\n- [Debugging tests with VSCode](docs/recipes/debugging-with-vscode.md)\n- [Debugging tests with WebStorm](docs/recipes/debugging-with-webstorm.md)\n- [Isolated MongoDB integration tests](docs/recipes/isolated-mongodb-integration-tests.md)\n- [Testing web apps using Puppeteer](docs/recipes/puppeteer.md)\n- [Testing web apps using Selenium WebDriverJS](docs/recipes/testing-with-selenium-webdriverjs.md)\n\n## FAQ\n\n### How is the name written and pronounced?\n\nAVA, not Ava or ava. Pronounced [`/ˈeɪvə/`](media/pronunciation.m4a?raw=true): Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go)\n\n### What is the header background?\n\nIt's the [Andromeda galaxy](https://simple.wikipedia.org/wiki/Andromeda_galaxy).\n\n### What is the difference between concurrency and parallelism?\n\n[Concurrency is not parallelism. It enables parallelism.](https://stackoverflow.com/q/1050222)\n\n## Support\n\n- [GitHub Discussions](https://github.com/avajs/ava/discussions)\n\n## Related\n\n- [eslint-plugin-ava](https://github.com/avajs/eslint-plugin-ava) — Lint rules for AVA tests\n- [@ava/typescript](https://github.com/avajs/typescript) — Test TypeScript projects\n- [@ava/cooperate](https://github.com/avajs/cooperate) — Low-level primitives to enable cooperation between test files\n- [@ava/get-port](https://github.com/avajs/get-port) — Reserve a port while testing\n\n## Links\n\n- [AVA stickers, t-shirts, etc](https://www.redbubble.com/people/sindresorhus/works/30330590-ava-logo)\n- [Awesome list](https://github.com/avajs/awesome-ava)\n- [Do you like AVA? Donate here!](https://opencollective.com/ava)\n- [More…](https://github.com/avajs/awesome-ava)\n\n## Team\n\n[![Mark Wubben](https://github.com/novemberborn.png?size=100)](https://github.com/novemberborn) | [![Sindre Sorhus](https://github.com/sindresorhus.png?size=100)](https://github.com/sindresorhus)\n---|---\n[Mark Wubben](https://novemberborn.net) | [Sindre Sorhus](https://sindresorhus.com)\n\n###### Former\n\n- [Kevin Mårtensson](https://github.com/kevva)\n- [James Talmage](https://github.com/jamestalmage)\n- [Juan Soto](https://github.com/sotojuan)\n- [Jeroen Engels](https://github.com/jfmengels)\n- [Vadim Demedes](https://github.com/vadimdemedes)\n\n\n<div align=\"center\">\n\t<br>\n\t<br>\n\t<br>\n\t<a href=\"https://avajs.dev\">\n\t\t<img src=\"media/logo.svg\" width=\"200\" alt=\"AVA\">\n\t</a>\n\t<br>\n\t<br>\n</div>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": ".github/CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/avajs/ava/main/.github/CONTRIBUTING.md",
+        "content": "# Contributing to AVA\n\n✨ Thanks for contributing to AVA! ✨\n\nPlease note that this project is released with a [Contributor Code of Conduct](/.github/CODE_OF_CONDUCT.md). By participating in this project you agree to abide by its terms.\n\nTranslations: [Español](https://github.com/avajs/ava-docs/blob/main/es_ES/contributing.md), [Français](https://github.com/avajs/ava-docs/blob/main/fr_FR/contributing.md), [Italiano](https://github.com/avajs/ava-docs/blob/main/it_IT/contributing.md), [日本語](https://github.com/avajs/ava-docs/blob/main/ja_JP/contributing.md), [Português](https://github.com/avajs/ava-docs/blob/main/pt_BR/contributing.md), [Русский](https://github.com/avajs/ava-docs/blob/main/ru_RU/contributing.md), [简体中文](https://github.com/avajs/ava-docs/blob/main/zh_CN/contributing.md)\n\n## How can I contribute?\n\n### Improve documentation\n\nAs a user of AVA you're the perfect candidate to help us improve our documentation. Typo corrections, error fixes, better explanations, more examples, etc. Open issues for things that could be improved. [Help translate our docs.](https://github.com/avajs/ava-docs) Anything. Even improvements to this document.\n\nUse the [`scope:documentation` label](https://github.com/avajs/ava/labels/scope%3Adocumentation) to find suggestions for what we'd love to see more documentation on.\n\n### Improve issues\n\nSome issues are created with missing information, not reproducible, or plain invalid. Help make them easier to resolve. Handling issues takes a lot of time that we could rather spend on fixing bugs and adding features.\n\n### Give feedback on issues\n\nWe're always looking for more opinions on discussions in the issue tracker. It's a good opportunity to influence the future direction of AVA.\n\nThe [`needs triage`](https://github.com/avajs/ava/labels/needs%20triage) and [`question`](https://github.com/avajs/ava/labels/question) labels are a good place to find ongoing discussions.\n\n### Help out\n\nYou can use issue labels to discover issues you could help out with:\n\n* [`blocked` issues](https://github.com/avajs/ava/labels/blocked) need help getting unstuck\n* [`bug` issues](https://github.com/avajs/ava/labels/bug) are known bugs we'd like to fix\n* [`enhancement` issues](https://github.com/avajs/ava/labels/enhancement) are features we're open to including\n* [`performance` issues](https://github.com/avajs/ava/labels/performance) track ideas on how to improve AVA's performance\n\nThe [`help wanted`](https://github.com/avajs/ava/labels/help%20wanted) and [`good for beginner`](https://github.com/avajs/ava/labels/good%20for%20beginner) labels are especially useful.\n\nYou may find an issue is assigned. Please double-check before starting on this issue because somebody else is likely already working on it.\n\nWe'd like to fix [`priority` issues](https://github.com/avajs/ava/labels/priority) first. We'd love to see progress on [`low-priority` issues](https://github.com/avajs/ava/labels/low%20priority) too. [`future` issues](https://github.com/avajs/ava/labels/future) are those that we'd like to get to, but not anytime soon. Please check before working on these since we may not yet want to take on the burden of supporting those features.\n\nRead on for tips on contributing code.\n\n### Hang out and chat\n\nWe're using [GitHub Discussions](https://github.com/avajs/ava/discussions). Jump in there and lurk, talk to us, and help others.\n\n## Contributing code\n\nOnce you find an issue you'd like to work on leave a comment so others are aware. We'll then assign you to the issue.\n\nOf course you can work on things that do not yet have an issue. However if you're going to be putting in a lot of effort it's best to discuss it first.\n\nWhen you're ready to get feedback on your work, open a [draft pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests#draft-pull-requests). It's fine if the work's not yet done, but please do let us know what's remaining. This lets reviewers know not to nit-pick small details or point out improvements you already know you need to make.\n\nReviewing large pull requests can take a lot of time. Time that may not always be available. Smaller pull requests may land more quickly. If you're introducing a new feature think about how it might be broken up. It's OK to land features as [opt-in experiments](https://github.com/avajs/ava/blob/master/docs/06-configuration.md#experiments). These require less documentation and test coverage.\n\nTry and avoid making breaking changes. Those take more time to ship. Instead make the new behavior opt-in. This way your feature can ship, and you can use it, on its own schedule.\n\nNon-experimental features should be accompanied with tests and documentation.\n\nDon't include unrelated changes in your pull request. Make sure tests pass on your machine by running `pnpm test`. You can run specific test files as well using `pnpm exec tap test-tap/{file}.js` or `pnpm exec test-ava test/{file}.js`.\n\nWhen you make a pull request please use a clear and descriptive title. Be specific about what's changed and why.\n\nPlease make sure the *Allow edits from maintainers* box is checked. That way we can make certain minor changes ourselves, allowing your pull request to be merged sooner.\n\nYou might be asked to make changes to your pull request. There's never a need to open another pull request. Push more commits to your existing branch. We'll squash them when we merge the PR.\n\nDependencies are managed using `pnpm`. Only update dependencies when needed for your pull request. Don't rebuild the lockfile.\n\nAnd finally, have fun!\n",
+        "bytes": 5621,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "<img src=\"media/header.png\" title=\"AVA\" alt=\"AVA logo\" width=\"530\">",
+        "level": 1,
+        "markdown": "AVA is a test runner for Node.js with a concise API, detailed error output, embrace of new language features and thread isolation that lets you develop with confidence 🚀\n\nWatch this repository and follow the [Discussions](https://github.com/avajs/ava/discussions) for updates.\n\nRead our [contributing guide](.github/CONTRIBUTING.md) if you're looking to contribute (issues / PRs / etc).\n\n![](media/verbose-reporter.png)\n\n\nTranslations: [Español](https://github.com/avajs/ava-docs/blob/main/es_ES/readme.md), [Français](https://github.com/avajs/ava-docs/blob/main/fr_FR/readme.md), [Italiano](https://github.com/avajs/ava-docs/blob/main/it_IT/readme.md), [日本語](https://github.com/avajs/ava-docs/blob/main/ja_JP/readme.md), [한국어](https://github.com/avajs/ava-docs/blob/main/ko_KR/readme.md), [Português](https://github.com/avajs/ava-docs/blob/main/pt_BR/readme.md), [Русский](https://github.com/avajs/ava-docs/blob/main/ru_RU/readme.md), [简体中文](https://github.com/avajs/ava-docs/blob/main/zh_CN/readme.md)\n\n\n## Why AVA?\n\n- Minimal and fast\n- Simple test syntax\n- Runs tests concurrently\n- Enforces writing atomic tests\n- No implicit globals\n- Includes TypeScript definitions\n- [Magic assert](#magic-assert)\n- [Isolated environment for each test file](./docs/01-writing-tests.md#test-isolation)\n- [Promise support](./docs/01-writing-tests.md#promise-support)\n- [Async function support](./docs/01-writing-tests.md#async-function-support)\n- [Observable support](./docs/01-writing-tests.md#observable-support)\n- [Enhanced assertion messages](./docs/03-assertions.md#enhanced-assertion-messages)\n- [Automatic parallel test runs in CI](#parallel-runs-in-ci)\n- [TAP reporter](./docs/05-command-line.md#tap-reporter)\n\n\n## Usage\n\nTo install and set up AVA, run:\n\n```console\nnpm init ava\n```\n\nYour `package.json` will then look like this (exact version notwithstanding):\n\n```json\n{\n\t\"name\": \"awesome-package\",\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"test\": \"ava\"\n\t},\n\t\"devDependencies\": {\n\t\t\"ava\": \"^5.0.0\"\n\t}\n}\n```\n\nOr if you prefer using Yarn:\n\n```console\nyarn add ava --dev\n```\n\nAlternatively you can install `ava` manually:\n\n```console\nnpm install --save-dev ava\n```\n\n*Make sure to install AVA locally. AVA cannot be run globally.*\n\nDon't forget to configure the `test` script in your `package.json` as per above.\n\n### Create your test file\n\nCreate a file named `test.js` in the project root directory.\n\n_Note that AVA's documentation assumes you're using ES modules._\n\n```js\nimport test from 'ava';\n\ntest('foo', t => {\n\tt.pass();\n});\n\ntest('bar', async t => {\n\tconst bar = Promise.resolve('bar');\n\tt.is(await bar, 'bar');\n});\n```\n\n### Running your tests\n\n```console\nnpm test\n```\n\nOr with `npx`:\n\n```console\nnpx ava\n```\n\nRun with the `--watch` flag to enable AVA's [watch mode](docs/recipes/watch-mode.md):\n\n```console\nnpx ava --watch\n```\n\n## Supported Node.js versions\n\nAVA supports the latest release of any major version that [is supported by Node.js itself](https://github.com/nodejs/Release#release-schedule). Read more in our [support statement](docs/support-statement.md).\n\n## Highlights\n\n### Magic assert\n\nAVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters.\n\n![](media/magic-assert-combined.png)\n\n### Clean stack traces\n\nAVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above.\n\n### Parallel runs in CI\n\nAVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the [`ci-parallel-vars`](https://www.npmjs.com/package/ci-parallel-vars) package for a list of supported CI environments.\n\n## Documentation\n\nPlease see the [files in the `docs` directory](./docs):\n\n* [Writing tests](./docs/01-writing-tests.md)\n* [Execution context](./docs/02-execution-context.md)\n* [Assertions](./docs/03-assertions.md)\n* [Snapshot testing](./docs/04-snapshot-testing.md)\n* [Command line (CLI)](./docs/05-command-line.md)\n* [Configuration](./docs/06-configuration.md)\n* [Test timeouts](./docs/07-test-timeouts.md)\n\n### Common pitfalls\n\nWe have a growing list of [common pitfalls](docs/08-common-pitfalls.md) you may experience while using AVA. If you encounter any issues you think are common, comment in [this issue](https://github.com/avajs/ava/issues/404).\n\n### Recipes\n\n- [Test setup](docs/recipes/test-setup.md)\n- [TypeScript](docs/recipes/typescript.md)\n- [Shared workers](docs/recipes/shared-workers.md)\n- [Watch mode](docs/recipes/watch-mode.md)\n- [When to use `t.plan()`](docs/recipes/when-to-use-plan.md)\n- [Passing arguments to your test files](docs/recipes/passing-arguments-to-your-test-files.md)\n- [Splitting tests in CI](docs/recipes/splitting-tests-ci.md)\n- [Code coverage](docs/recipes/code-coverage.md)\n- [Endpoint testing](docs/recipes/endpoint-testing.md)\n- [Browser testing](docs/recipes/browser-testing.md)\n- [Testing Vue.js components](docs/recipes/vue.md)\n- [Debugging tests with Chrome DevTools](docs/recipes/debugging-with-chrome-devtools.md)\n- [Debugging tests with VSCode](docs/recipes/debugging-with-vscode.md)\n- [Debugging tests with WebStorm](docs/recipes/debugging-with-webstorm.md)\n- [Isolated MongoDB integration tests](docs/recipes/isolated-mongodb-integration-tests.md)\n- [Testing web apps using Puppeteer](docs/recipes/puppeteer.md)\n- [Testing web apps using Selenium WebDriverJS](docs/recipes/testing-with-selenium-webdriverjs.md)\n\n## FAQ\n\n### How is the name written and pronounced?\n\nAVA, not Ava or ava. Pronounced [`/ˈeɪvə/`](media/pronunciation.m4a?raw=true): Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go)\n\n### What is the header background?\n\nIt's the [Andromeda galaxy](https://simple.wikipedia.org/wiki/Andromeda_galaxy).\n\n### What is the difference between concurrency and parallelism?\n\n[Concurrency is not parallelism. It enables parallelism.](https://stackoverflow.com/q/1050222)\n\n## Support\n\n- [GitHub Discussions](https://github.com/avajs/ava/discussions)\n\n## Related\n\n- [eslint-plugin-ava](https://github.com/avajs/eslint-plugin-ava) — Lint rules for AVA tests\n- [@ava/typescript](https://github.com/avajs/typescript) — Test TypeScript projects\n- [@ava/cooperate](https://github.com/avajs/cooperate) — Low-level primitives to enable cooperation between test files\n- [@ava/get-port](https://github.com/avajs/get-port) — Reserve a port while testing\n\n## Links\n\n- [AVA stickers, t-shirts, etc](https://www.redbubble.com/people/sindresorhus/works/30330590-ava-logo)\n- [Awesome list](https://github.com/avajs/awesome-ava)\n- [Do you like AVA? Donate here!](https://opencollective.com/ava)\n- [More…](https://github.com/avajs/awesome-ava)\n\n## Team\n\n[![Mark Wubben](https://github.com/novemberborn.png?size=100)](https://github.com/novemberborn) | [![Sindre Sorhus](https://github.com/sindresorhus.png?size=100)](https://github.com/sindresorhus)\n---|---\n[Mark Wubben](https://novemberborn.net) | [Sindre Sorhus](https://sindresorhus.com)\n\n###### Former\n\n- [Kevin Mårtensson](https://github.com/kevva)\n- [James Talmage](https://github.com/jamestalmage)\n- [Juan Soto](https://github.com/sotojuan)\n- [Jeroen Engels](https://github.com/jfmengels)\n- [Vadim Demedes](https://github.com/vadimdemedes)\n\n\n<div align=\"center\">\n\t<br>\n\t<br>\n\t<br>\n\t<a href=\"https://avajs.dev\">\n\t\t<img src=\"media/logo.svg\" width=\"200\" alt=\"AVA\">\n\t</a>\n\t<br>\n\t<br>\n</div>",
+        "plainText": "AVA is a test runner for Node.js with a concise API, detailed error output, embrace of new language features and thread isolation that lets you develop with confidence 🚀 Watch this repository and follow the Discussions for updates. Read our contributing guide if you're looking to contribute (issues / PRs / etc). Translations: Español, Français, Italiano, 日本語, 한국어, Português, Русский, 简体中文 ## Why AVA? - Minimal and fast - Simple test syntax - Runs tests concurrently - Enforces writing atomic tests - No implicit globals - Includes TypeScript definitions - Magic assert - Isolated environment for each test file - Promise support - Async function support - Observable support - Enhanced assertion messages - Automatic parallel test runs in CI - TAP reporter ## Usage To install and set up AVA, run: console npm init ava Your package.json will then look like this (exact version notwithstanding): json { \"name\": \"awesome-package\", \"type\": \"module\", \"scripts\": { \"test\": \"ava\" }, \"devDependencies\": { \"ava\": \"^5.0.0\" } } Or if you prefer using Yarn: console yarn add ava --dev Alternatively you can install ava manually: console npm install --save-dev ava *Make sure to install AVA locally. AVA cannot be run globally.* Don't forget to configure the test script in your package.json as per above. ### Create your test file Create a file named test.js in the project root directory. _Note that AVA's documentation assumes you're using ES modules._ js import test from 'ava'; test('foo', t => { t.pass(); }); test('bar', async t => { const bar = Promise.resolve('bar'); t.is(await bar, 'bar'); }); ### Running your tests console npm test Or with npx: console npx ava Run with the --watch flag to enable AVA's watch mode: console npx ava --watch ## Supported Node.js versions AVA supports the latest release of any major version that is supported by Node.js itself. Read more in our support statement. ## Highlights ### Magic assert AVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters. ### Clean stack traces AVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above. ### Parallel runs in CI AVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the ci-parallel-vars package for a list of supported CI environments. ## Documentation Please see the files in the docs directory: * Writing tests * Execution context * Assertions * Snapshot testing * Command line (CLI) * Configuration * Test timeouts ### Common pitfalls We have a growing list of common pitfalls you may experience while using AVA. If you encounter any issues you think are common, comment in this issue. ### Recipes - Test setup - TypeScript - Shared workers - Watch mode - When to use t.plan() - Passing arguments to your test files - Splitting tests in CI - Code coverage - Endpoint testing - Browser testing - Testing Vue.js components - Debugging tests with Chrome DevTools - Debugging tests with VSCode - Debugging tests with WebStorm - Isolated MongoDB integration tests - Testing web apps using Puppeteer - Testing web apps using Selenium WebDriverJS ## FAQ ### How is the name written and pronounced? AVA, not Ava or ava. Pronounced /ˈeɪvə/: Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go) ### What is the header background? It's the Andromeda galaxy. ### What is the difference between concurrency and parallelism? Concurrency is not parallelism. It enables parallelism. ## Support - GitHub Discussions ## Related - eslint-plugin-ava — Lint rules for AVA tests - @ava/typescript — Test TypeScript projects - @ava/cooperate — Low-level primitives to enable cooperation between test files - @ava/get-port — Reserve a port while testing ## Links - AVA stickers, t-shirts, etc - Awesome list - Do you like AVA? Donate here! - More… ## Team | ---|--- Mark Wubben | Sindre Sorhus ###### Former - Kevin Mårtensson - James Talmage - Juan Soto - Jeroen Engels - Vadim Demedes",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Why AVA?",
+        "level": 2,
+        "markdown": "- Minimal and fast\n- Simple test syntax\n- Runs tests concurrently\n- Enforces writing atomic tests\n- No implicit globals\n- Includes TypeScript definitions\n- [Magic assert](#magic-assert)\n- [Isolated environment for each test file](./docs/01-writing-tests.md#test-isolation)\n- [Promise support](./docs/01-writing-tests.md#promise-support)\n- [Async function support](./docs/01-writing-tests.md#async-function-support)\n- [Observable support](./docs/01-writing-tests.md#observable-support)\n- [Enhanced assertion messages](./docs/03-assertions.md#enhanced-assertion-messages)\n- [Automatic parallel test runs in CI](#parallel-runs-in-ci)\n- [TAP reporter](./docs/05-command-line.md#tap-reporter)",
+        "plainText": "- Minimal and fast - Simple test syntax - Runs tests concurrently - Enforces writing atomic tests - No implicit globals - Includes TypeScript definitions - Magic assert - Isolated environment for each test file - Promise support - Async function support - Observable support - Enhanced assertion messages - Automatic parallel test runs in CI - TAP reporter",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "To install and set up AVA, run:\n\n```console\nnpm init ava\n```\n\nYour `package.json` will then look like this (exact version notwithstanding):\n\n```json\n{\n\t\"name\": \"awesome-package\",\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"test\": \"ava\"\n\t},\n\t\"devDependencies\": {\n\t\t\"ava\": \"^5.0.0\"\n\t}\n}\n```\n\nOr if you prefer using Yarn:\n\n```console\nyarn add ava --dev\n```\n\nAlternatively you can install `ava` manually:\n\n```console\nnpm install --save-dev ava\n```\n\n*Make sure to install AVA locally. AVA cannot be run globally.*\n\nDon't forget to configure the `test` script in your `package.json` as per above.\n\n### Create your test file\n\nCreate a file named `test.js` in the project root directory.\n\n_Note that AVA's documentation assumes you're using ES modules._\n\n```js\nimport test from 'ava';\n\ntest('foo', t => {\n\tt.pass();\n});\n\ntest('bar', async t => {\n\tconst bar = Promise.resolve('bar');\n\tt.is(await bar, 'bar');\n});\n```\n\n### Running your tests\n\n```console\nnpm test\n```\n\nOr with `npx`:\n\n```console\nnpx ava\n```\n\nRun with the `--watch` flag to enable AVA's [watch mode](docs/recipes/watch-mode.md):\n\n```console\nnpx ava --watch\n```",
+        "plainText": "To install and set up AVA, run: console npm init ava Your package.json will then look like this (exact version notwithstanding): json { \"name\": \"awesome-package\", \"type\": \"module\", \"scripts\": { \"test\": \"ava\" }, \"devDependencies\": { \"ava\": \"^5.0.0\" } } Or if you prefer using Yarn: console yarn add ava --dev Alternatively you can install ava manually: console npm install --save-dev ava *Make sure to install AVA locally. AVA cannot be run globally.* Don't forget to configure the test script in your package.json as per above. ### Create your test file Create a file named test.js in the project root directory. _Note that AVA's documentation assumes you're using ES modules._ js import test from 'ava'; test('foo', t => { t.pass(); }); test('bar', async t => { const bar = Promise.resolve('bar'); t.is(await bar, 'bar'); }); ### Running your tests console npm test Or with npx: console npx ava Run with the --watch flag to enable AVA's watch mode: console npx ava --watch",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Create your test file",
+        "level": 3,
+        "markdown": "Create a file named `test.js` in the project root directory.\n\n_Note that AVA's documentation assumes you're using ES modules._\n\n```js\nimport test from 'ava';\n\ntest('foo', t => {\n\tt.pass();\n});\n\ntest('bar', async t => {\n\tconst bar = Promise.resolve('bar');\n\tt.is(await bar, 'bar');\n});\n```",
+        "plainText": "Create a file named test.js in the project root directory. _Note that AVA's documentation assumes you're using ES modules._ js import test from 'ava'; test('foo', t => { t.pass(); }); test('bar', async t => { const bar = Promise.resolve('bar'); t.is(await bar, 'bar'); });",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Running your tests",
+        "level": 3,
+        "markdown": "```console\nnpm test\n```\n\nOr with `npx`:\n\n```console\nnpx ava\n```\n\nRun with the `--watch` flag to enable AVA's [watch mode](docs/recipes/watch-mode.md):\n\n```console\nnpx ava --watch\n```",
+        "plainText": "console npm test Or with npx: console npx ava Run with the --watch flag to enable AVA's watch mode: console npx ava --watch",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Supported Node.js versions",
+        "level": 2,
+        "markdown": "AVA supports the latest release of any major version that [is supported by Node.js itself](https://github.com/nodejs/Release#release-schedule). Read more in our [support statement](docs/support-statement.md).",
+        "plainText": "AVA supports the latest release of any major version that is supported by Node.js itself. Read more in our support statement.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Highlights",
+        "level": 2,
+        "markdown": "### Magic assert\n\nAVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters.\n\n![](media/magic-assert-combined.png)\n\n### Clean stack traces\n\nAVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above.\n\n### Parallel runs in CI\n\nAVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the [`ci-parallel-vars`](https://www.npmjs.com/package/ci-parallel-vars) package for a list of supported CI environments.",
+        "plainText": "### Magic assert AVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters. ### Clean stack traces AVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above. ### Parallel runs in CI AVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the ci-parallel-vars package for a list of supported CI environments.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Magic assert",
+        "level": 3,
+        "markdown": "AVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters.\n\n![](media/magic-assert-combined.png)",
+        "plainText": "AVA adds code excerpts and clean diffs for actual and expected values. If values in the assertion are objects or arrays, only a diff is displayed, to remove the noise and focus on the problem. The diff is syntax-highlighted too! If you are comparing strings, both single and multi line, AVA displays a different kind of output, highlighting the added or missing characters.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Clean stack traces",
+        "level": 3,
+        "markdown": "AVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above.",
+        "plainText": "AVA automatically removes unrelated lines in stack traces, allowing you to find the source of an error much faster, as seen above.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Parallel runs in CI",
+        "level": 3,
+        "markdown": "AVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the [`ci-parallel-vars`](https://www.npmjs.com/package/ci-parallel-vars) package for a list of supported CI environments.",
+        "plainText": "AVA automatically detects whether your CI environment supports parallel builds. Each build will run a subset of all test files, while still making sure all tests get executed. See the ci-parallel-vars package for a list of supported CI environments.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Please see the [files in the `docs` directory](./docs):\n\n* [Writing tests](./docs/01-writing-tests.md)\n* [Execution context](./docs/02-execution-context.md)\n* [Assertions](./docs/03-assertions.md)\n* [Snapshot testing](./docs/04-snapshot-testing.md)\n* [Command line (CLI)](./docs/05-command-line.md)\n* [Configuration](./docs/06-configuration.md)\n* [Test timeouts](./docs/07-test-timeouts.md)\n\n### Common pitfalls\n\nWe have a growing list of [common pitfalls](docs/08-common-pitfalls.md) you may experience while using AVA. If you encounter any issues you think are common, comment in [this issue](https://github.com/avajs/ava/issues/404).\n\n### Recipes\n\n- [Test setup](docs/recipes/test-setup.md)\n- [TypeScript](docs/recipes/typescript.md)\n- [Shared workers](docs/recipes/shared-workers.md)\n- [Watch mode](docs/recipes/watch-mode.md)\n- [When to use `t.plan()`](docs/recipes/when-to-use-plan.md)\n- [Passing arguments to your test files](docs/recipes/passing-arguments-to-your-test-files.md)\n- [Splitting tests in CI](docs/recipes/splitting-tests-ci.md)\n- [Code coverage](docs/recipes/code-coverage.md)\n- [Endpoint testing](docs/recipes/endpoint-testing.md)\n- [Browser testing](docs/recipes/browser-testing.md)\n- [Testing Vue.js components](docs/recipes/vue.md)\n- [Debugging tests with Chrome DevTools](docs/recipes/debugging-with-chrome-devtools.md)\n- [Debugging tests with VSCode](docs/recipes/debugging-with-vscode.md)\n- [Debugging tests with WebStorm](docs/recipes/debugging-with-webstorm.md)\n- [Isolated MongoDB integration tests](docs/recipes/isolated-mongodb-integration-tests.md)\n- [Testing web apps using Puppeteer](docs/recipes/puppeteer.md)\n- [Testing web apps using Selenium WebDriverJS](docs/recipes/testing-with-selenium-webdriverjs.md)",
+        "plainText": "Please see the files in the docs directory: * Writing tests * Execution context * Assertions * Snapshot testing * Command line (CLI) * Configuration * Test timeouts ### Common pitfalls We have a growing list of common pitfalls you may experience while using AVA. If you encounter any issues you think are common, comment in this issue. ### Recipes - Test setup - TypeScript - Shared workers - Watch mode - When to use t.plan() - Passing arguments to your test files - Splitting tests in CI - Code coverage - Endpoint testing - Browser testing - Testing Vue.js components - Debugging tests with Chrome DevTools - Debugging tests with VSCode - Debugging tests with WebStorm - Isolated MongoDB integration tests - Testing web apps using Puppeteer - Testing web apps using Selenium WebDriverJS",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Common pitfalls",
+        "level": 3,
+        "markdown": "We have a growing list of [common pitfalls](docs/08-common-pitfalls.md) you may experience while using AVA. If you encounter any issues you think are common, comment in [this issue](https://github.com/avajs/ava/issues/404).",
+        "plainText": "We have a growing list of common pitfalls you may experience while using AVA. If you encounter any issues you think are common, comment in this issue.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Recipes",
+        "level": 3,
+        "markdown": "- [Test setup](docs/recipes/test-setup.md)\n- [TypeScript](docs/recipes/typescript.md)\n- [Shared workers](docs/recipes/shared-workers.md)\n- [Watch mode](docs/recipes/watch-mode.md)\n- [When to use `t.plan()`](docs/recipes/when-to-use-plan.md)\n- [Passing arguments to your test files](docs/recipes/passing-arguments-to-your-test-files.md)\n- [Splitting tests in CI](docs/recipes/splitting-tests-ci.md)\n- [Code coverage](docs/recipes/code-coverage.md)\n- [Endpoint testing](docs/recipes/endpoint-testing.md)\n- [Browser testing](docs/recipes/browser-testing.md)\n- [Testing Vue.js components](docs/recipes/vue.md)\n- [Debugging tests with Chrome DevTools](docs/recipes/debugging-with-chrome-devtools.md)\n- [Debugging tests with VSCode](docs/recipes/debugging-with-vscode.md)\n- [Debugging tests with WebStorm](docs/recipes/debugging-with-webstorm.md)\n- [Isolated MongoDB integration tests](docs/recipes/isolated-mongodb-integration-tests.md)\n- [Testing web apps using Puppeteer](docs/recipes/puppeteer.md)\n- [Testing web apps using Selenium WebDriverJS](docs/recipes/testing-with-selenium-webdriverjs.md)",
+        "plainText": "- Test setup - TypeScript - Shared workers - Watch mode - When to use t.plan() - Passing arguments to your test files - Splitting tests in CI - Code coverage - Endpoint testing - Browser testing - Testing Vue.js components - Debugging tests with Chrome DevTools - Debugging tests with VSCode - Debugging tests with WebStorm - Isolated MongoDB integration tests - Testing web apps using Puppeteer - Testing web apps using Selenium WebDriverJS",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "FAQ",
+        "level": 2,
+        "markdown": "### How is the name written and pronounced?\n\nAVA, not Ava or ava. Pronounced [`/ˈeɪvə/`](media/pronunciation.m4a?raw=true): Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go)\n\n### What is the header background?\n\nIt's the [Andromeda galaxy](https://simple.wikipedia.org/wiki/Andromeda_galaxy).\n\n### What is the difference between concurrency and parallelism?\n\n[Concurrency is not parallelism. It enables parallelism.](https://stackoverflow.com/q/1050222)",
+        "plainText": "### How is the name written and pronounced? AVA, not Ava or ava. Pronounced /ˈeɪvə/: Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go) ### What is the header background? It's the Andromeda galaxy. ### What is the difference between concurrency and parallelism? Concurrency is not parallelism. It enables parallelism.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "How is the name written and pronounced?",
+        "level": 3,
+        "markdown": "AVA, not Ava or ava. Pronounced [`/ˈeɪvə/`](media/pronunciation.m4a?raw=true): Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go)",
+        "plainText": "AVA, not Ava or ava. Pronounced /ˈeɪvə/: Ay (f**a**ce, m**a**de) V (**v**ie, ha**v**e) A (comm**a**, **a**go)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "What is the header background?",
+        "level": 3,
+        "markdown": "It's the [Andromeda galaxy](https://simple.wikipedia.org/wiki/Andromeda_galaxy).",
+        "plainText": "It's the Andromeda galaxy.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "What is the difference between concurrency and parallelism?",
+        "level": 3,
+        "markdown": "[Concurrency is not parallelism. It enables parallelism.](https://stackoverflow.com/q/1050222)",
+        "plainText": "Concurrency is not parallelism. It enables parallelism.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Support",
+        "level": 2,
+        "markdown": "- [GitHub Discussions](https://github.com/avajs/ava/discussions)",
+        "plainText": "- GitHub Discussions",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Related",
+        "level": 2,
+        "markdown": "- [eslint-plugin-ava](https://github.com/avajs/eslint-plugin-ava) — Lint rules for AVA tests\n- [@ava/typescript](https://github.com/avajs/typescript) — Test TypeScript projects\n- [@ava/cooperate](https://github.com/avajs/cooperate) — Low-level primitives to enable cooperation between test files\n- [@ava/get-port](https://github.com/avajs/get-port) — Reserve a port while testing",
+        "plainText": "- eslint-plugin-ava — Lint rules for AVA tests - @ava/typescript — Test TypeScript projects - @ava/cooperate — Low-level primitives to enable cooperation between test files - @ava/get-port — Reserve a port while testing",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Links",
+        "level": 2,
+        "markdown": "- [AVA stickers, t-shirts, etc](https://www.redbubble.com/people/sindresorhus/works/30330590-ava-logo)\n- [Awesome list](https://github.com/avajs/awesome-ava)\n- [Do you like AVA? Donate here!](https://opencollective.com/ava)\n- [More…](https://github.com/avajs/awesome-ava)",
+        "plainText": "- AVA stickers, t-shirts, etc - Awesome list - Do you like AVA? Donate here! - More…",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Team",
+        "level": 2,
+        "markdown": "[![Mark Wubben](https://github.com/novemberborn.png?size=100)](https://github.com/novemberborn) | [![Sindre Sorhus](https://github.com/sindresorhus.png?size=100)](https://github.com/sindresorhus)\n---|---\n[Mark Wubben](https://novemberborn.net) | [Sindre Sorhus](https://sindresorhus.com)\n\n###### Former\n\n- [Kevin Mårtensson](https://github.com/kevva)\n- [James Talmage](https://github.com/jamestalmage)\n- [Juan Soto](https://github.com/sotojuan)\n- [Jeroen Engels](https://github.com/jfmengels)\n- [Vadim Demedes](https://github.com/vadimdemedes)\n\n\n<div align=\"center\">\n\t<br>\n\t<br>\n\t<br>\n\t<a href=\"https://avajs.dev\">\n\t\t<img src=\"media/logo.svg\" width=\"200\" alt=\"AVA\">\n\t</a>\n\t<br>\n\t<br>\n</div>",
+        "plainText": "| ---|--- Mark Wubben | Sindre Sorhus ###### Former - Kevin Mårtensson - James Talmage - Juan Soto - Jeroen Engels - Vadim Demedes",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "title": "Former",
+        "level": 6,
+        "markdown": "- [Kevin Mårtensson](https://github.com/kevva)\n- [James Talmage](https://github.com/jamestalmage)\n- [Juan Soto](https://github.com/sotojuan)\n- [Jeroen Engels](https://github.com/jfmengels)\n- [Vadim Demedes](https://github.com/vadimdemedes)\n\n\n<div align=\"center\">\n\t<br>\n\t<br>\n\t<br>\n\t<a href=\"https://avajs.dev\">\n\t\t<img src=\"media/logo.svg\" width=\"200\" alt=\"AVA\">\n\t</a>\n\t<br>\n\t<br>\n</div>",
+        "plainText": "- Kevin Mårtensson - James Talmage - Juan Soto - Jeroen Engels - Vadim Demedes",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "console",
+        "code": "npm init ava",
+        "lineStart": 42,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-2",
+        "language": "json",
+        "code": "{\n\t\"name\": \"awesome-package\",\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"test\": \"ava\"\n\t},\n\t\"devDependencies\": {\n\t\t\"ava\": \"^5.0.0\"\n\t}\n}",
+        "lineStart": 48,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-3",
+        "language": "console",
+        "code": "yarn add ava --dev",
+        "lineStart": 63,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-4",
+        "language": "console",
+        "code": "npm install --save-dev ava",
+        "lineStart": 69,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-5",
+        "language": "js",
+        "code": "import test from 'ava';\n\ntest('foo', t => {\n\tt.pass();\n});\n\ntest('bar', async t => {\n\tconst bar = Promise.resolve('bar');\n\tt.is(await bar, 'bar');\n});",
+        "lineStart": 83,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-6",
+        "language": "console",
+        "code": "npm test",
+        "lineStart": 98,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-7",
+        "language": "console",
+        "code": "npx ava",
+        "lineStart": 104,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      },
+      {
+        "id": "code-8",
+        "language": "console",
+        "code": "npx ava --watch",
+        "lineStart": 110,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/avajs/ava/main/readme.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

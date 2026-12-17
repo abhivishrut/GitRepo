@@ -1,0 +1,250 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-salamek-huawei-lte-api",
+    "slug": "salamek-huawei-lte-api",
+    "fullName": "Salamek/huawei-lte-api",
+    "repositoryUrl": "https://github.com/Salamek/huawei-lte-api",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Salamek/huawei-lte-api/master/README.md",
+      "bytes": 7279,
+      "truncated": false,
+      "content": "# huawei-lte-api\nAPI For huawei LAN/WAN LTE Modems,\nyou can use this to simply send SMS, get information about your internet usage, signal, and tons of other stuff\n\n[![Tox tests](https://github.com/Salamek/huawei-lte-api/actions/workflows/python-test.yml/badge.svg)](https://github.com/Salamek/huawei-lte-api/actions/workflows/python-test.yml)\n\n> Please consider sponsoring if you're using this package commercially, my time is not free :) You can sponsor me by clicking on \"Sponsor\" button in top button row. Thank You.\n\n\n## Tested on:\n#### 3G/LTE Routers:\n* Huawei B310s-22 (tested with firmware `21.311.06.03.55` and `21.329.01.01.55`)\n* Huawei B311-221\n* Huawei B315s-22\n* Huawei B525s-23a\n* Huawei B525s-65a\n* Huawei B715s-23c\n* Huawei B528s\n* Huawei B535-232\n* Huawei B628-265\n* Huawei B612-233\n* Huawei B818-263\n* Huawei E5180s-22\n* Huawei E5186s-22a\n* Huawei E5576-320\n* Huawei E5577Cs-321\n* Huawei E8231\n* Huawei E5573s-320\n* SoyeaLink B535-333\n  \n \n#### 3G/LTE USB sticks:\n(Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode)\n* Huawei E3131\n* Huawei E8372h-608\n* Huawei E3372\n* Huawei E3531\n* Huawei E5530As-2\n\n\n#### 5G Routers:\n* Huawei 5G CPE Pro 2 (H122-373)\n* Huawei 5G CPE Pro (H112-372)\n* Huawei 5G CPE 5s (H153-381) — [Home Assistant may display 4G instead of 5G](https://github.com/Salamek/huawei-lte-api/issues/265)\n* Huawei 5G CPE6 (H165-383)\n* Huawei 5G CPE C7 (H173-381)\n\n(probably will work for other Huawei LTE devices too)\n\n### Will NOT work on:\n#### LTE Routers:\n* Huawei B2368-22 (Incompatible firmware, testing device needed!)\n* Huawei B593s-22 (Incompatible firmware, testing device needed!)\n\n\n## Installation\n\n### PIP (pip3 on some distros)\n```bash\npip install huawei-lte-api\n```\n### Repository\nYou can also use these repositories maintained by me\n#### Debian and derivatives\n\nAdd repository by running these commands\n\n```bash\nwget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list\n```\n\nAnd then you can install a package python3-huawei-lte-api\n\n```bash\napt update && apt install python3-huawei-lte-api\n```\n\n#### Archlinux\n\nAdd repository by adding this at end of file /etc/pacman.conf\n\n```\n[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional\n```\n\nand then install by running\n\n```bash\npacman -Sy python-huawei-lte-api\n```\n\n#### Gentoo\n\n```bash\nemerge dev-python/huawei-lte-api\n```\n\n\n## Usage\n\n```python3\nfrom huawei_lte_api.Client import Client\nfrom huawei_lte_api.Connection import Connection\n\n# with Connection('http://192.168.8.1/') as connection: For limited access, I have valid credentials no need for limited access\nwith Connection(\"http://admin:MY_SUPER_TRUPER_PASSWORD@192.168.8.1/\") as connection:\n    client = Client(connection)  # This just simplifies access to separate API groups, you can use device = Device(connection) if you want\n\n    print(client.device.signal())  # Can be accessed without authorization\n    print(client.device.information())  # Needs valid authorization, will throw exception if invalid credentials are passed in URL\n\n\n# For more API calls just look on code in the huawei_lte_api/api folder, there is no separate DOC yet\n```\nResult dict\n```python\n{\n    \"DeviceName\": \"B310s-22\",\n    \"SerialNumber\": \"MY_SERIAL_NUMBER\",\n    \"Imei\": \"MY_IMEI\",\n    \"Imsi\": \"MY_IMSI\",\n    \"Iccid\": \"MY_ICCID\",\n    \"Msisdn\": None,\n    \"HardwareVersion\": \"WL1B310FM03\",\n    \"SoftwareVersion\": \"21.311.06.03.55\",\n    \"WebUIVersion\": \"17.100.09.00.03\",\n    \"MacAddress1\": \"EHM:MY:MAC\",\n    \"MacAddress2\": None,\n    \"ProductFamily\": \"LTE\",\n    \"Classify\": \"cpe\",\n    \"supportmode\": None,\n    \"workmode\": \"LTE\",\n}\n```\n\n### Choosing a CSRF token source\n\nBy default, `TokenResolver.AUTO` looks for tokens on the router homepage. If none are\npresent, it tries `webserver/token`, then `webserver/SesTokInfo` if the first endpoint\nreports that it is unsupported.\n\nIf your firmware requires a specific source, pass `token_resolver` to `Connection`\nor `Session`. For example:\n\n```python\nfrom huawei_lte_api.Connection import Connection\nfrom huawei_lte_api.enums.client import TokenResolver\n\nwith Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection:\n    print(connection.get(\"device/information\"))\n```\n\n`HTML`, `WEB_SERVER_TOKEN` and `SES_TOK_INFO` use only the selected source, including\non session reload. The two API options skip the homepage entirely.\n\n### Editing Wi-Fi networks\n\nUse `client.wlan.settings()` and `client.wlan.set_settings()` instead of the deprecated\n`wifi_network_switch()` and `wifi_guest_network_switch()` helpers. For example, to\ndisable only guest networks:\n\n```python\nguests = [network for network in client.wlan.settings() if network.is_guest_network]\nif guests:\n    for network in guests:\n        network.enabled = False\n    client.wlan.set_settings(guests)\n```\n\n`settings()` reads the profiles once. `set_settings()` sends only the supplied\nprofiles and requests a Wi-Fi restart. An empty selection raises `ValueError`\nwithout sending a request.\n\n## Code examples\n\nSome code [examples](examples/) are in [/examples](examples/)  folder\n\n### Local firmware update\n\nWe tested [firmware_update.py](examples/firmware_update.py) on a Huawei B310s-22\n(hardware `WL1B310FM03`), upgrading from `21.311.06.03.55` to `21.329.01.01.55`.\n\nFrom the repository root, preview a local `.bin` or `.zip` file without uploading it:\n\n```sh\npython -m examples.firmware_update http://192.168.8.1/ firmware.BIN\n```\n\nThe script prompts for the router password and shows the model, installed firmware,\nupdate status, file name and size. It does **not** verify the package's authenticity\nor compatibility with your hardware.\n\n**Uploading can immediately start installation and reboot the router.** Verify the\npackage for your exact device first. To proceed, append `--upload` to the command\nand type `INSTALL` when prompted. Keep the router powered throughout the update.\n\nIf the connection drops during upload, the script checks the update status without\nresending the file. If the outcome is unclear, check the installed version in the\nWebUI before attempting another upload.\n\n### Monitoring\n\n* Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples\n* Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte\n* Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper\n* Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop\n\n### SMS\n\n* Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender\n\n## Ports to other languages\n\n* TypeScript/JavaScript https://github.com/Salamek/huawei-lte-api-ts\n* PHP https://github.com/icetee/huawei-lte-api-php\n\n## Donations\n\n* 250 CZK (9.79 EUR) for B535-232 fund, thx @larsvinc !\n* 371,69 CZK (14.32 EUR) by Oleg Jusaew\n* 292 CZK (11.50 EUR) by Toth-Mate Akos\n* 441 CZK (18.12 EUR) by Olexandr Shamin\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "huawei-lte-api",
+        "level": 1,
+        "markdown": "API For huawei LAN/WAN LTE Modems,\nyou can use this to simply send SMS, get information about your internet usage, signal, and tons of other stuff\n\n[![Tox tests](https://github.com/Salamek/huawei-lte-api/actions/workflows/python-test.yml/badge.svg)](https://github.com/Salamek/huawei-lte-api/actions/workflows/python-test.yml)\n\n> Please consider sponsoring if you're using this package commercially, my time is not free :) You can sponsor me by clicking on \"Sponsor\" button in top button row. Thank You.\n\n\n## Tested on:\n#### 3G/LTE Routers:\n* Huawei B310s-22 (tested with firmware `21.311.06.03.55` and `21.329.01.01.55`)\n* Huawei B311-221\n* Huawei B315s-22\n* Huawei B525s-23a\n* Huawei B525s-65a\n* Huawei B715s-23c\n* Huawei B528s\n* Huawei B535-232\n* Huawei B628-265\n* Huawei B612-233\n* Huawei B818-263\n* Huawei E5180s-22\n* Huawei E5186s-22a\n* Huawei E5576-320\n* Huawei E5577Cs-321\n* Huawei E8231\n* Huawei E5573s-320\n* SoyeaLink B535-333\n  \n \n#### 3G/LTE USB sticks:\n(Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode)\n* Huawei E3131\n* Huawei E8372h-608\n* Huawei E3372\n* Huawei E3531\n* Huawei E5530As-2\n\n\n#### 5G Routers:\n* Huawei 5G CPE Pro 2 (H122-373)\n* Huawei 5G CPE Pro (H112-372)\n* Huawei 5G CPE 5s (H153-381) — [Home Assistant may display 4G instead of 5G](https://github.com/Salamek/huawei-lte-api/issues/265)\n* Huawei 5G CPE6 (H165-383)\n* Huawei 5G CPE C7 (H173-381)\n\n(probably will work for other Huawei LTE devices too)\n\n### Will NOT work on:\n#### LTE Routers:\n* Huawei B2368-22 (Incompatible firmware, testing device needed!)\n* Huawei B593s-22 (Incompatible firmware, testing device needed!)\n\n\n## Installation\n\n### PIP (pip3 on some distros)\n```bash\npip install huawei-lte-api\n```\n### Repository\nYou can also use these repositories maintained by me\n#### Debian and derivatives\n\nAdd repository by running these commands\n\n```bash\nwget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list\n```\n\nAnd then you can install a package python3-huawei-lte-api\n\n```bash\napt update && apt install python3-huawei-lte-api\n```\n\n#### Archlinux\n\nAdd repository by adding this at end of file /etc/pacman.conf\n\n```\n[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional\n```\n\nand then install by running\n\n```bash\npacman -Sy python-huawei-lte-api\n```\n\n#### Gentoo\n\n```bash\nemerge dev-python/huawei-lte-api\n```\n\n\n## Usage\n\n```python3\nfrom huawei_lte_api.Client import Client\nfrom huawei_lte_api.Connection import Connection",
+        "plainText": "API For huawei LAN/WAN LTE Modems, you can use this to simply send SMS, get information about your internet usage, signal, and tons of other stuff > Please consider sponsoring if you're using this package commercially, my time is not free :) You can sponsor me by clicking on \"Sponsor\" button in top button row. Thank You. ## Tested on: #### 3G/LTE Routers: * Huawei B310s-22 (tested with firmware 21.311.06.03.55 and 21.329.01.01.55) * Huawei B311-221 * Huawei B315s-22 * Huawei B525s-23a * Huawei B525s-65a * Huawei B715s-23c * Huawei B528s * Huawei B535-232 * Huawei B628-265 * Huawei B612-233 * Huawei B818-263 * Huawei E5180s-22 * Huawei E5186s-22a * Huawei E5576-320 * Huawei E5577Cs-321 * Huawei E8231 * Huawei E5573s-320 * SoyeaLink B535-333 #### 3G/LTE USB sticks: (Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode) * Huawei E3131 * Huawei E8372h-608 * Huawei E3372 * Huawei E3531 * Huawei E5530As-2 #### 5G Routers: * Huawei 5G CPE Pro 2 (H122-373) * Huawei 5G CPE Pro (H112-372) * Huawei 5G CPE 5s (H153-381) — Home Assistant may display 4G instead of 5G * Huawei 5G CPE6 (H165-383) * Huawei 5G CPE C7 (H173-381) (probably will work for other Huawei LTE devices too) ### Will NOT work on: #### LTE Routers: * Huawei B2368-22 (Incompatible firmware, testing device needed!) * Huawei B593s-22 (Incompatible firmware, testing device needed!) ## Installation ### PIP (pip3 on some distros) bash pip install huawei-lte-api ### Repository You can also use these repositories maintained by me #### Debian and derivatives Add repository by running these commands bash wget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg echo \"deb [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list And then you can install a package python3-huawei-lte-api bash apt update && apt install python3-huawei-lte-api #### Archlinux Add repository by adding this at end of file /etc/pacman.conf [salamek] Server = https://repository.salamek.cz/arch/pub/any SigLevel = Optional and then install by running bash pacman -Sy python-huawei-lte-api #### Gentoo bash emerge dev-python/huawei-lte-api ## Usage python3 from huawei_lte_api.Client import Client from huawei_lte_api.Connection import Connection"
+      },
+      {
+        "title": "Tested on:",
+        "level": 2,
+        "markdown": "#### 3G/LTE Routers:\n* Huawei B310s-22 (tested with firmware `21.311.06.03.55` and `21.329.01.01.55`)\n* Huawei B311-221\n* Huawei B315s-22\n* Huawei B525s-23a\n* Huawei B525s-65a\n* Huawei B715s-23c\n* Huawei B528s\n* Huawei B535-232\n* Huawei B628-265\n* Huawei B612-233\n* Huawei B818-263\n* Huawei E5180s-22\n* Huawei E5186s-22a\n* Huawei E5576-320\n* Huawei E5577Cs-321\n* Huawei E8231\n* Huawei E5573s-320\n* SoyeaLink B535-333\n  \n \n#### 3G/LTE USB sticks:\n(Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode)\n* Huawei E3131\n* Huawei E8372h-608\n* Huawei E3372\n* Huawei E3531\n* Huawei E5530As-2\n\n\n#### 5G Routers:\n* Huawei 5G CPE Pro 2 (H122-373)\n* Huawei 5G CPE Pro (H112-372)\n* Huawei 5G CPE 5s (H153-381) — [Home Assistant may display 4G instead of 5G](https://github.com/Salamek/huawei-lte-api/issues/265)\n* Huawei 5G CPE6 (H165-383)\n* Huawei 5G CPE C7 (H173-381)\n\n(probably will work for other Huawei LTE devices too)\n\n### Will NOT work on:\n#### LTE Routers:\n* Huawei B2368-22 (Incompatible firmware, testing device needed!)\n* Huawei B593s-22 (Incompatible firmware, testing device needed!)",
+        "plainText": "#### 3G/LTE Routers: * Huawei B310s-22 (tested with firmware 21.311.06.03.55 and 21.329.01.01.55) * Huawei B311-221 * Huawei B315s-22 * Huawei B525s-23a * Huawei B525s-65a * Huawei B715s-23c * Huawei B528s * Huawei B535-232 * Huawei B628-265 * Huawei B612-233 * Huawei B818-263 * Huawei E5180s-22 * Huawei E5186s-22a * Huawei E5576-320 * Huawei E5577Cs-321 * Huawei E8231 * Huawei E5573s-320 * SoyeaLink B535-333 #### 3G/LTE USB sticks: (Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode) * Huawei E3131 * Huawei E8372h-608 * Huawei E3372 * Huawei E3531 * Huawei E5530As-2 #### 5G Routers: * Huawei 5G CPE Pro 2 (H122-373) * Huawei 5G CPE Pro (H112-372) * Huawei 5G CPE 5s (H153-381) — Home Assistant may display 4G instead of 5G * Huawei 5G CPE6 (H165-383) * Huawei 5G CPE C7 (H173-381) (probably will work for other Huawei LTE devices too) ### Will NOT work on: #### LTE Routers: * Huawei B2368-22 (Incompatible firmware, testing device needed!) * Huawei B593s-22 (Incompatible firmware, testing device needed!)"
+      },
+      {
+        "title": "3G/LTE Routers:",
+        "level": 4,
+        "markdown": "* Huawei B310s-22 (tested with firmware `21.311.06.03.55` and `21.329.01.01.55`)\n* Huawei B311-221\n* Huawei B315s-22\n* Huawei B525s-23a\n* Huawei B525s-65a\n* Huawei B715s-23c\n* Huawei B528s\n* Huawei B535-232\n* Huawei B628-265\n* Huawei B612-233\n* Huawei B818-263\n* Huawei E5180s-22\n* Huawei E5186s-22a\n* Huawei E5576-320\n* Huawei E5577Cs-321\n* Huawei E8231\n* Huawei E5573s-320\n* SoyeaLink B535-333",
+        "plainText": "* Huawei B310s-22 (tested with firmware 21.311.06.03.55 and 21.329.01.01.55) * Huawei B311-221 * Huawei B315s-22 * Huawei B525s-23a * Huawei B525s-65a * Huawei B715s-23c * Huawei B528s * Huawei B535-232 * Huawei B628-265 * Huawei B612-233 * Huawei B818-263 * Huawei E5180s-22 * Huawei E5186s-22a * Huawei E5576-320 * Huawei E5577Cs-321 * Huawei E8231 * Huawei E5573s-320 * SoyeaLink B535-333"
+      },
+      {
+        "title": "3G/LTE USB sticks:",
+        "level": 4,
+        "markdown": "(Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode)\n* Huawei E3131\n* Huawei E8372h-608\n* Huawei E3372\n* Huawei E3531\n* Huawei E5530As-2",
+        "plainText": "(Device must support NETWork mode aka. \"HiLink\" version, it wont work with serial mode) * Huawei E3131 * Huawei E8372h-608 * Huawei E3372 * Huawei E3531 * Huawei E5530As-2"
+      },
+      {
+        "title": "5G Routers:",
+        "level": 4,
+        "markdown": "* Huawei 5G CPE Pro 2 (H122-373)\n* Huawei 5G CPE Pro (H112-372)\n* Huawei 5G CPE 5s (H153-381) — [Home Assistant may display 4G instead of 5G](https://github.com/Salamek/huawei-lte-api/issues/265)\n* Huawei 5G CPE6 (H165-383)\n* Huawei 5G CPE C7 (H173-381)\n\n(probably will work for other Huawei LTE devices too)",
+        "plainText": "* Huawei 5G CPE Pro 2 (H122-373) * Huawei 5G CPE Pro (H112-372) * Huawei 5G CPE 5s (H153-381) — Home Assistant may display 4G instead of 5G * Huawei 5G CPE6 (H165-383) * Huawei 5G CPE C7 (H173-381) (probably will work for other Huawei LTE devices too)"
+      },
+      {
+        "title": "Will NOT work on:",
+        "level": 3,
+        "markdown": "#### LTE Routers:\n* Huawei B2368-22 (Incompatible firmware, testing device needed!)\n* Huawei B593s-22 (Incompatible firmware, testing device needed!)",
+        "plainText": "#### LTE Routers: * Huawei B2368-22 (Incompatible firmware, testing device needed!) * Huawei B593s-22 (Incompatible firmware, testing device needed!)"
+      },
+      {
+        "title": "LTE Routers:",
+        "level": 4,
+        "markdown": "* Huawei B2368-22 (Incompatible firmware, testing device needed!)\n* Huawei B593s-22 (Incompatible firmware, testing device needed!)",
+        "plainText": "* Huawei B2368-22 (Incompatible firmware, testing device needed!) * Huawei B593s-22 (Incompatible firmware, testing device needed!)"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### PIP (pip3 on some distros)\n```bash\npip install huawei-lte-api\n```\n### Repository\nYou can also use these repositories maintained by me\n#### Debian and derivatives\n\nAdd repository by running these commands\n\n```bash\nwget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list\n```\n\nAnd then you can install a package python3-huawei-lte-api\n\n```bash\napt update && apt install python3-huawei-lte-api\n```\n\n#### Archlinux\n\nAdd repository by adding this at end of file /etc/pacman.conf\n\n```\n[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional\n```\n\nand then install by running\n\n```bash\npacman -Sy python-huawei-lte-api\n```\n\n#### Gentoo\n\n```bash\nemerge dev-python/huawei-lte-api\n```",
+        "plainText": "### PIP (pip3 on some distros) bash pip install huawei-lte-api ### Repository You can also use these repositories maintained by me #### Debian and derivatives Add repository by running these commands bash wget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg echo \"deb [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list And then you can install a package python3-huawei-lte-api bash apt update && apt install python3-huawei-lte-api #### Archlinux Add repository by adding this at end of file /etc/pacman.conf [salamek] Server = https://repository.salamek.cz/arch/pub/any SigLevel = Optional and then install by running bash pacman -Sy python-huawei-lte-api #### Gentoo bash emerge dev-python/huawei-lte-api"
+      },
+      {
+        "title": "PIP (pip3 on some distros)",
+        "level": 3,
+        "markdown": "```bash\npip install huawei-lte-api\n```",
+        "plainText": "bash pip install huawei-lte-api"
+      },
+      {
+        "title": "Repository",
+        "level": 3,
+        "markdown": "You can also use these repositories maintained by me\n#### Debian and derivatives\n\nAdd repository by running these commands\n\n```bash\nwget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list\n```\n\nAnd then you can install a package python3-huawei-lte-api\n\n```bash\napt update && apt install python3-huawei-lte-api\n```\n\n#### Archlinux\n\nAdd repository by adding this at end of file /etc/pacman.conf\n\n```\n[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional\n```\n\nand then install by running\n\n```bash\npacman -Sy python-huawei-lte-api\n```\n\n#### Gentoo\n\n```bash\nemerge dev-python/huawei-lte-api\n```",
+        "plainText": "You can also use these repositories maintained by me #### Debian and derivatives Add repository by running these commands bash wget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg echo \"deb [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list And then you can install a package python3-huawei-lte-api bash apt update && apt install python3-huawei-lte-api #### Archlinux Add repository by adding this at end of file /etc/pacman.conf [salamek] Server = https://repository.salamek.cz/arch/pub/any SigLevel = Optional and then install by running bash pacman -Sy python-huawei-lte-api #### Gentoo bash emerge dev-python/huawei-lte-api"
+      },
+      {
+        "title": "Debian and derivatives",
+        "level": 4,
+        "markdown": "Add repository by running these commands\n\n```bash\nwget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list\n```\n\nAnd then you can install a package python3-huawei-lte-api\n\n```bash\napt update && apt install python3-huawei-lte-api\n```",
+        "plainText": "Add repository by running these commands bash wget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg echo \"deb [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list And then you can install a package python3-huawei-lte-api bash apt update && apt install python3-huawei-lte-api"
+      },
+      {
+        "title": "Archlinux",
+        "level": 4,
+        "markdown": "Add repository by adding this at end of file /etc/pacman.conf\n\n```\n[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional\n```\n\nand then install by running\n\n```bash\npacman -Sy python-huawei-lte-api\n```",
+        "plainText": "Add repository by adding this at end of file /etc/pacman.conf [salamek] Server = https://repository.salamek.cz/arch/pub/any SigLevel = Optional and then install by running bash pacman -Sy python-huawei-lte-api"
+      },
+      {
+        "title": "Gentoo",
+        "level": 4,
+        "markdown": "```bash\nemerge dev-python/huawei-lte-api\n```",
+        "plainText": "bash emerge dev-python/huawei-lte-api"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "```python3\nfrom huawei_lte_api.Client import Client\nfrom huawei_lte_api.Connection import Connection",
+        "plainText": "python3 from huawei_lte_api.Client import Client from huawei_lte_api.Connection import Connection"
+      },
+      {
+        "title": "with Connection('http://192.168.8.1/') as connection: For limited access, I have valid credentials no need for limited access",
+        "level": 1,
+        "markdown": "with Connection(\"http://admin:MY_SUPER_TRUPER_PASSWORD@192.168.8.1/\") as connection:\n    client = Client(connection)  # This just simplifies access to separate API groups, you can use device = Device(connection) if you want\n\n    print(client.device.signal())  # Can be accessed without authorization\n    print(client.device.information())  # Needs valid authorization, will throw exception if invalid credentials are passed in URL",
+        "plainText": "with Connection(\"http://admin:MY_SUPER_TRUPER_PASSWORD@192.168.8.1/\") as connection: client = Client(connection) # This just simplifies access to separate API groups, you can use device = Device(connection) if you want print(client.device.signal()) # Can be accessed without authorization print(client.device.information()) # Needs valid authorization, will throw exception if invalid credentials are passed in URL"
+      },
+      {
+        "title": "For more API calls just look on code in the huawei_lte_api/api folder, there is no separate DOC yet",
+        "level": 1,
+        "markdown": "```\nResult dict\n```python\n{\n    \"DeviceName\": \"B310s-22\",\n    \"SerialNumber\": \"MY_SERIAL_NUMBER\",\n    \"Imei\": \"MY_IMEI\",\n    \"Imsi\": \"MY_IMSI\",\n    \"Iccid\": \"MY_ICCID\",\n    \"Msisdn\": None,\n    \"HardwareVersion\": \"WL1B310FM03\",\n    \"SoftwareVersion\": \"21.311.06.03.55\",\n    \"WebUIVersion\": \"17.100.09.00.03\",\n    \"MacAddress1\": \"EHM:MY:MAC\",\n    \"MacAddress2\": None,\n    \"ProductFamily\": \"LTE\",\n    \"Classify\": \"cpe\",\n    \"supportmode\": None,\n    \"workmode\": \"LTE\",\n}\n```\n\n### Choosing a CSRF token source\n\nBy default, `TokenResolver.AUTO` looks for tokens on the router homepage. If none are\npresent, it tries `webserver/token`, then `webserver/SesTokInfo` if the first endpoint\nreports that it is unsupported.\n\nIf your firmware requires a specific source, pass `token_resolver` to `Connection`\nor `Session`. For example:\n\n```python\nfrom huawei_lte_api.Connection import Connection\nfrom huawei_lte_api.enums.client import TokenResolver\n\nwith Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection:\n    print(connection.get(\"device/information\"))\n```\n\n`HTML`, `WEB_SERVER_TOKEN` and `SES_TOK_INFO` use only the selected source, including\non session reload. The two API options skip the homepage entirely.\n\n### Editing Wi-Fi networks\n\nUse `client.wlan.settings()` and `client.wlan.set_settings()` instead of the deprecated\n`wifi_network_switch()` and `wifi_guest_network_switch()` helpers. For example, to\ndisable only guest networks:\n\n```python\nguests = [network for network in client.wlan.settings() if network.is_guest_network]\nif guests:\n    for network in guests:\n        network.enabled = False\n    client.wlan.set_settings(guests)\n```\n\n`settings()` reads the profiles once. `set_settings()` sends only the supplied\nprofiles and requests a Wi-Fi restart. An empty selection raises `ValueError`\nwithout sending a request.\n\n## Code examples\n\nSome code [examples](examples/) are in [/examples](examples/)  folder\n\n### Local firmware update\n\nWe tested [firmware_update.py](examples/firmware_update.py) on a Huawei B310s-22\n(hardware `WL1B310FM03`), upgrading from `21.311.06.03.55` to `21.329.01.01.55`.\n\nFrom the repository root, preview a local `.bin` or `.zip` file without uploading it:\n\n```sh\npython -m examples.firmware_update http://192.168.8.1/ firmware.BIN\n```\n\nThe script prompts for the router password and shows the model, installed firmware,\nupdate status, file name and size. It does **not** verify the package's authenticity\nor compatibility with your hardware.\n\n**Uploading can immediately start installation and reboot the router.** Verify the\npackage for your exact device first. To proceed, append `--upload` to the command\nand type `INSTALL` when prompted. Keep the router powered throughout the update.\n\nIf the connection drops during upload, the script checks the update status without\nresending the file. If the outcome is unclear, check the installed version in the\nWebUI before attempting another upload.\n\n### Monitoring\n\n* Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples\n* Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte\n* Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper\n* Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop\n\n### SMS\n\n* Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender\n\n## Ports to other languages\n\n* TypeScript/JavaScript https://github.com/Salamek/huawei-lte-api-ts\n* PHP https://github.com/icetee/huawei-lte-api-php\n\n## Donations\n\n* 250 CZK (9.79 EUR) for B535-232 fund, thx @larsvinc !\n* 371,69 CZK (14.32 EUR) by Oleg Jusaew\n* 292 CZK (11.50 EUR) by Toth-Mate Akos\n* 441 CZK (18.12 EUR) by Olexandr Shamin",
+        "plainText": "Result dict python { \"DeviceName\": \"B310s-22\", \"SerialNumber\": \"MY_SERIAL_NUMBER\", \"Imei\": \"MY_IMEI\", \"Imsi\": \"MY_IMSI\", \"Iccid\": \"MY_ICCID\", \"Msisdn\": None, \"HardwareVersion\": \"WL1B310FM03\", \"SoftwareVersion\": \"21.311.06.03.55\", \"WebUIVersion\": \"17.100.09.00.03\", \"MacAddress1\": \"EHM:MY:MAC\", \"MacAddress2\": None, \"ProductFamily\": \"LTE\", \"Classify\": \"cpe\", \"supportmode\": None, \"workmode\": \"LTE\", } ### Choosing a CSRF token source By default, TokenResolver.AUTO looks for tokens on the router homepage. If none are present, it tries webserver/token, then webserver/SesTokInfo if the first endpoint reports that it is unsupported. If your firmware requires a specific source, pass token_resolver to Connection or Session. For example: python from huawei_lte_api.Connection import Connection from huawei_lte_api.enums.client import TokenResolver with Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection: print(connection.get(\"device/information\")) HTML, WEB_SERVER_TOKEN and SES_TOK_INFO use only the selected source, including on session reload. The two API options skip the homepage entirely. ### Editing Wi-Fi networks Use client.wlan.settings() and client.wlan.set_settings() instead of the deprecated wifi_network_switch() and wifi_guest_network_switch() helpers. For example, to disable only guest networks: python guests = [network for network in client.wlan.settings() if network.is_guest_network] if guests: for network in guests: network.enabled = False client.wlan.set_settings(guests) settings() reads the profiles once. set_settings() sends only the supplied profiles and requests a Wi-Fi restart. An empty selection raises ValueError without sending a request. ## Code examples Some code examples are in /examples folder ### Local firmware update We tested firmware_update.py on a Huawei B310s-22 (hardware WL1B310FM03), upgrading from 21.311.06.03.55 to 21.329.01.01.55. From the repository root, preview a local .bin or .zip file without uploading it: sh python -m examples.firmware_update http://192.168.8.1/ firmware.BIN The script prompts for the router password and shows the model, installed firmware, update status, file name and size. It does **not** verify the package's authenticity or compatibility with your hardware. **Uploading can immediately start installation and reboot the router.** Verify the package for your exact device first. To proceed, append --upload to the command and type INSTALL when prompted. Keep the router powered throughout the update. If the connection drops during upload, the script checks the update status without resending the file. If the outcome is unclear, check the installed version in the WebUI before attempting another upload. ### Monitoring * Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples * Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte * Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper * Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop ### SMS * Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender ## Ports to other languages * TypeScript/JavaScript https://github.com/Salamek/huawei-lte-api-ts * PHP https://github.com/icetee/huawei-lte-api-php ## Donations * 250 CZK (9.79 EUR) for B535-232 fund, thx @larsvinc ! * 371,69 CZK (14.32 EUR) by Oleg Jusaew * 292 CZK (11.50 EUR) by Toth-Mate Akos * 441 CZK (18.12 EUR) by Olexandr Shamin"
+      },
+      {
+        "title": "Choosing a CSRF token source",
+        "level": 3,
+        "markdown": "By default, `TokenResolver.AUTO` looks for tokens on the router homepage. If none are\npresent, it tries `webserver/token`, then `webserver/SesTokInfo` if the first endpoint\nreports that it is unsupported.\n\nIf your firmware requires a specific source, pass `token_resolver` to `Connection`\nor `Session`. For example:\n\n```python\nfrom huawei_lte_api.Connection import Connection\nfrom huawei_lte_api.enums.client import TokenResolver\n\nwith Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection:\n    print(connection.get(\"device/information\"))\n```\n\n`HTML`, `WEB_SERVER_TOKEN` and `SES_TOK_INFO` use only the selected source, including\non session reload. The two API options skip the homepage entirely.",
+        "plainText": "By default, TokenResolver.AUTO looks for tokens on the router homepage. If none are present, it tries webserver/token, then webserver/SesTokInfo if the first endpoint reports that it is unsupported. If your firmware requires a specific source, pass token_resolver to Connection or Session. For example: python from huawei_lte_api.Connection import Connection from huawei_lte_api.enums.client import TokenResolver with Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection: print(connection.get(\"device/information\")) HTML, WEB_SERVER_TOKEN and SES_TOK_INFO use only the selected source, including on session reload. The two API options skip the homepage entirely."
+      },
+      {
+        "title": "Editing Wi-Fi networks",
+        "level": 3,
+        "markdown": "Use `client.wlan.settings()` and `client.wlan.set_settings()` instead of the deprecated\n`wifi_network_switch()` and `wifi_guest_network_switch()` helpers. For example, to\ndisable only guest networks:\n\n```python\nguests = [network for network in client.wlan.settings() if network.is_guest_network]\nif guests:\n    for network in guests:\n        network.enabled = False\n    client.wlan.set_settings(guests)\n```\n\n`settings()` reads the profiles once. `set_settings()` sends only the supplied\nprofiles and requests a Wi-Fi restart. An empty selection raises `ValueError`\nwithout sending a request.",
+        "plainText": "Use client.wlan.settings() and client.wlan.set_settings() instead of the deprecated wifi_network_switch() and wifi_guest_network_switch() helpers. For example, to disable only guest networks: python guests = [network for network in client.wlan.settings() if network.is_guest_network] if guests: for network in guests: network.enabled = False client.wlan.set_settings(guests) settings() reads the profiles once. set_settings() sends only the supplied profiles and requests a Wi-Fi restart. An empty selection raises ValueError without sending a request."
+      },
+      {
+        "title": "Code examples",
+        "level": 2,
+        "markdown": "Some code [examples](examples/) are in [/examples](examples/)  folder\n\n### Local firmware update\n\nWe tested [firmware_update.py](examples/firmware_update.py) on a Huawei B310s-22\n(hardware `WL1B310FM03`), upgrading from `21.311.06.03.55` to `21.329.01.01.55`.\n\nFrom the repository root, preview a local `.bin` or `.zip` file without uploading it:\n\n```sh\npython -m examples.firmware_update http://192.168.8.1/ firmware.BIN\n```\n\nThe script prompts for the router password and shows the model, installed firmware,\nupdate status, file name and size. It does **not** verify the package's authenticity\nor compatibility with your hardware.\n\n**Uploading can immediately start installation and reboot the router.** Verify the\npackage for your exact device first. To proceed, append `--upload` to the command\nand type `INSTALL` when prompted. Keep the router powered throughout the update.\n\nIf the connection drops during upload, the script checks the update status without\nresending the file. If the outcome is unclear, check the installed version in the\nWebUI before attempting another upload.\n\n### Monitoring\n\n* Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples\n* Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte\n* Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper\n* Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop\n\n### SMS\n\n* Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender",
+        "plainText": "Some code examples are in /examples folder ### Local firmware update We tested firmware_update.py on a Huawei B310s-22 (hardware WL1B310FM03), upgrading from 21.311.06.03.55 to 21.329.01.01.55. From the repository root, preview a local .bin or .zip file without uploading it: sh python -m examples.firmware_update http://192.168.8.1/ firmware.BIN The script prompts for the router password and shows the model, installed firmware, update status, file name and size. It does **not** verify the package's authenticity or compatibility with your hardware. **Uploading can immediately start installation and reboot the router.** Verify the package for your exact device first. To proceed, append --upload to the command and type INSTALL when prompted. Keep the router powered throughout the update. If the connection drops during upload, the script checks the update status without resending the file. If the outcome is unclear, check the installed version in the WebUI before attempting another upload. ### Monitoring * Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples * Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte * Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper * Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop ### SMS * Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender"
+      },
+      {
+        "title": "Local firmware update",
+        "level": 3,
+        "markdown": "We tested [firmware_update.py](examples/firmware_update.py) on a Huawei B310s-22\n(hardware `WL1B310FM03`), upgrading from `21.311.06.03.55` to `21.329.01.01.55`.\n\nFrom the repository root, preview a local `.bin` or `.zip` file without uploading it:\n\n```sh\npython -m examples.firmware_update http://192.168.8.1/ firmware.BIN\n```\n\nThe script prompts for the router password and shows the model, installed firmware,\nupdate status, file name and size. It does **not** verify the package's authenticity\nor compatibility with your hardware.\n\n**Uploading can immediately start installation and reboot the router.** Verify the\npackage for your exact device first. To proceed, append `--upload` to the command\nand type `INSTALL` when prompted. Keep the router powered throughout the update.\n\nIf the connection drops during upload, the script checks the update status without\nresending the file. If the outcome is unclear, check the installed version in the\nWebUI before attempting another upload.",
+        "plainText": "We tested firmware_update.py on a Huawei B310s-22 (hardware WL1B310FM03), upgrading from 21.311.06.03.55 to 21.329.01.01.55. From the repository root, preview a local .bin or .zip file without uploading it: sh python -m examples.firmware_update http://192.168.8.1/ firmware.BIN The script prompts for the router password and shows the model, installed firmware, update status, file name and size. It does **not** verify the package's authenticity or compatibility with your hardware. **Uploading can immediately start installation and reboot the router.** Verify the package for your exact device first. To proceed, append --upload to the command and type INSTALL when prompted. Keep the router powered throughout the update. If the connection drops during upload, the script checks the update status without resending the file. If the outcome is unclear, check the installed version in the WebUI before attempting another upload."
+      },
+      {
+        "title": "Monitoring",
+        "level": 3,
+        "markdown": "* Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples\n* Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte\n* Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper\n* Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop",
+        "plainText": "* Monitoring traffic and signal https://github.com/littlejo/huawei-lte-examples * Set band, show signal level and bandwidth for Huawei mobile broadband B525s-23a. https://github.com/octave21/huawei-lte * Application that monitors Internet connectivity and restarts router when internet is not reachable https://github.com/Salamek/netkeeper * Monitoring app with nice TUI interface (just like htop) https://github.com/pdo-smith/5gtop"
+      },
+      {
+        "title": "SMS",
+        "level": 3,
+        "markdown": "* Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender",
+        "plainText": "* Relay received SMS into your email https://github.com/chenwei791129/Huawei-LTE-Router-SMS-to-E-mail-Sender"
+      },
+      {
+        "title": "Ports to other languages",
+        "level": 2,
+        "markdown": "* TypeScript/JavaScript https://github.com/Salamek/huawei-lte-api-ts\n* PHP https://github.com/icetee/huawei-lte-api-php",
+        "plainText": "* TypeScript/JavaScript https://github.com/Salamek/huawei-lte-api-ts * PHP https://github.com/icetee/huawei-lte-api-php"
+      },
+      {
+        "title": "Donations",
+        "level": 2,
+        "markdown": "* 250 CZK (9.79 EUR) for B535-232 fund, thx @larsvinc !\n* 371,69 CZK (14.32 EUR) by Oleg Jusaew\n* 292 CZK (11.50 EUR) by Toth-Mate Akos\n* 441 CZK (18.12 EUR) by Olexandr Shamin",
+        "plainText": "* 250 CZK (9.79 EUR) for B535-232 fund, thx @larsvinc ! * 371,69 CZK (14.32 EUR) by Oleg Jusaew * 292 CZK (11.50 EUR) by Toth-Mate Akos * 441 CZK (18.12 EUR) by Olexandr Shamin"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install huawei-lte-api",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "wget -O- https://repository.salamek.cz/deb/salamek.gpg | sudo tee /usr/share/keyrings/salamek-archive-keyring.gpg\necho \"deb     [signed-by=/usr/share/keyrings/salamek-archive-keyring.gpg] https://repository.salamek.cz/deb/pub all main\" | sudo tee /etc/apt/sources.list.d/salamek.cz.list",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "apt update && apt install python3-huawei-lte-api",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "[salamek]\nServer = https://repository.salamek.cz/arch/pub/any\nSigLevel = Optional",
+        "lineStart": 84,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "pacman -Sy python-huawei-lte-api",
+        "lineStart": 92,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "emerge dev-python/huawei-lte-api",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python3",
+        "code": "from huawei_lte_api.Client import Client\nfrom huawei_lte_api.Connection import Connection\n\n# with Connection('http://192.168.8.1/') as connection: For limited access, I have valid credentials no need for limited access\nwith Connection(\"http://admin:MY_SUPER_TRUPER_PASSWORD@192.168.8.1/\") as connection:\n    client = Client(connection)  # This just simplifies access to separate API groups, you can use device = Device(connection) if you want\n\n    print(client.device.signal())  # Can be accessed without authorization\n    print(client.device.information())  # Needs valid authorization, will throw exception if invalid credentials are passed in URL\n\n\n# For more API calls just look on code in the huawei_lte_api/api folder, there is no separate DOC yet",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": "{\n    \"DeviceName\": \"B310s-22\",\n    \"SerialNumber\": \"MY_SERIAL_NUMBER\",\n    \"Imei\": \"MY_IMEI\",\n    \"Imsi\": \"MY_IMSI\",\n    \"Iccid\": \"MY_ICCID\",\n    \"Msisdn\": None,\n    \"HardwareVersion\": \"WL1B310FM03\",\n    \"SoftwareVersion\": \"21.311.06.03.55\",\n    \"WebUIVersion\": \"17.100.09.00.03\",\n    \"MacAddress1\": \"EHM:MY:MAC\",\n    \"MacAddress2\": None,\n    \"ProductFamily\": \"LTE\",\n    \"Classify\": \"cpe\",\n    \"supportmode\": None,\n    \"workmode\": \"LTE\",\n}",
+        "lineStart": 120,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": "from huawei_lte_api.Connection import Connection\nfrom huawei_lte_api.enums.client import TokenResolver\n\nwith Connection(\"http://admin:password@192.168.8.1/\", token_resolver=TokenResolver.SES_TOK_INFO) as connection:\n    print(connection.get(\"device/information\"))",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "guests = [network for network in client.wlan.settings() if network.is_guest_network]\nif guests:\n    for network in guests:\n        network.enabled = False\n    client.wlan.set_settings(guests)",
+        "lineStart": 166,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "python -m examples.firmware_update http://192.168.8.1/ firmware.BIN",
+        "lineStart": 189,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,237 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-skydoves-androidveil",
+    "slug": "skydoves-androidveil",
+    "fullName": "skydoves/AndroidVeil",
+    "repositoryUrl": "https://github.com/skydoves/AndroidVeil",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/skydoves/AndroidVeil/main/README.md",
+      "bytes": 9158,
+      "truncated": false,
+      "content": "\n<h1 align=\"center\">AndroidVeil</h1></br>\n\n<p align=\"center\">\n<img src=\"https://user-images.githubusercontent.com/24237865/50557081-fdd3a300-0d24-11e9-82e3-6ddad326cd40.png\"/>\n</p>\n<p align=\"center\">\nAn easy, flexible way to implement veil skeletons and shimmering effect for Android.\n</p><br>\n\n<p align=\"center\">\n  <a href=\"https://opensource.org/licenses/Apache-2.0\"><img alt=\"License\" src=\"https://img.shields.io/badge/License-Apache%202.0-blue.svg\"/></a>\n  <a href=\"https://android-arsenal.com/api?level=21\"><img alt=\"API\" src=\"https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat\"/></a>\n  <a href=\"https://github.com/skydoves/AndroidVeil/actions\"><img alt=\"Build Status\" src=\"https://github.com/skydoves/TransformationLayout/workflows/Android%20CI/badge.svg\"/></a> \n  <a href=\"https://androidweekly.net/issues/issue-334\"><img alt=\"Android Weekly\" src=\"https://img.shields.io/badge/Android%20Weekly-%23334-orange.svg\"/></a>\n  <a href=\"https://medium.com/swlh/how-to-implement-veil-skeletons-and-shimmering-effects-to-your-layouts-and-recyclerview-on-android-44af35d90de5\"><img alt=\"Medium\" src=\"https://skydoves.github.io/badges/Story-Medium.svg\"/></a>\n  <a href=\"https://skydoves.github.io/libraries/androidveil/javadoc/androidveil/index.html\"><img alt=\"Android Weekly\" src=\"https://img.shields.io/badge/Javadoc-AndroidVeil-yellow.svg\"/></a>\n</p><br>\n\n<p align=\"center\">\n<img src=\"https://github.com/skydoves/AndroidVeil/blob/master/art/shimmer01.gif\" width=\"32%\"/>\n<img src=\"https://github.com/skydoves/AndroidVeil/blob/master/art/shimmer02.gif\" width=\"32%\"/>\n</p>\n\n## Download\n[![Maven Central](https://img.shields.io/maven-central/v/com.github.skydoves/androidveil.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.skydoves%22%20AND%20a:%22androidveil%22)\n\n### Gradle\nAdd the dependency below to your **module**'s `build.gradle` file:\n\n```gradle\ndependencies {\n    implementation(\"com.github.skydoves:androidveil:1.1.4\")\n}\n```\n\n## Usage\nFirst, add following XML namespace inside your XML layout file:\n\n```gradle\nxmlns:app=\"http://schemas.android.com/apk/res-auto\"\n```\n\n#### VeilLayout in layout\n\n```gradle\n<com.skydoves.androidveil.VeilLayout\n      android:id=\"@+id/veilLayout\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"match_parent\"\n      app:veilLayout_veiled=\"true\" // shows veils initially\n      app:veilLayout_shimmerEnable=\"true\" // sets shimmer enable\n      app:veilLayout_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n      app:veilLayout_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n      app:veilLayout_baseAlpha=\"0.6\" // sets shimmer base alpha value\n      app:veilLayout_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n      app:veilLayout_dropOff=\"0.5\"// sets how quickly the shimmer`s gradient drops-off\n      app:veilLayout_radius=\"6dp\" // sets a corner radius of the whole veiled items >\n\n      <TextView\n         android:layout_width=\"match_parent\"\n         android:layout_height=\"wrap_content\"\n         android:text=\"And now here is my secret, a very simple secret\"\n         android:textColor=\"@android:color/white\"\n         android:textSize=\"22sp\"/>\n\n      <!-- Skip -->    \n\n</com.skydoves.androidveil.VeilLayout>\n```\n#### Veil and UnVeil\nWe can implement veiled skeletons using below methods.\n\n```java\nveilLayout.veil()\nveilLayout.unVeil()\n```\n\n#### Implement veils using layout resource\nWe can implement veiled skeletons using the layout resource.\n\n```java\nveilLayout.layout = R.layout.layout_item_test\n```\n\n## VeilRecyclerFrameView\n`VeilRecyclerFrameView` implements veiled skeletons for RecyclerView with the shimmer effect.\n\n#### VeilRecyclerFrameView in layout\n\n```gradle\n<com.skydoves.androidveil.VeilRecyclerFrameView\n        android:id=\"@+id/veilRecyclerView\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        app:veilFrame_layout=\"@layout/item_profile\" // sets to make veiling target layout\n        app:veilFrame_veiled=\"true\" // shows veils initially\n        app:veilFrame_shimmerEnable=\"true\" // sets shimmer enable\n        app:veilFrame_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n        app:veilFrame_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n        app:veilFrame_baseAlpha=\"0.6\" // sets shimmer base alpha value\n        app:veilFrame_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n        app:veilFrame_radius=\"8dp\" // sets a corner radius of the whole veiled items \n        app:veilFrame_isItemWrapContentHeight=\"true\"  // sets height of list item wrap_content\n        app:veilFrame_isItemWrapContentWidth=\"true\"   // sets width of list item wrap_content />\n```\n\nAnd we should attach our own adapter and LayoutManager.\n```java\nveilRecyclerView.setAdapter(adapter) // sets your own adapter\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager\nveilRecyclerView.addVeiledItems(15) // add veiled 15 items\n```\n\n#### VeilRecyclerFrameView with a horizontal carousel\n\nAutomatically masking a horizontal layout is **not supported yet**. Horizontal (carousel) layouts **can** be used if you specify their shimmer layout yourself in advance (and tell the view to use this prepared layout by setting `isPrepared = true`). See `CarouselActivity` for an example\n```kotlin\nveilRecyclerView.setVeilLayout(\n  layout = R.layout.item_prepared_shimmer_carousel,\n  isPrepared = true\n)\nveilRecyclerView.setAdapter(adapter)\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false))\naddVeiledItems(15)\n```\n\n#### Veil and UnVeil\nWe can implement veiled skeletons using below methods.\n\n```java\nveilRecyclerView.veil() // shows veil skeletons\nveilRecyclerView.unVeil() // disappear veils and shows your own recyclerView\n```\n\n#### RecyclerView\nWe can access our Recyclerview and veiledRecyclerView using the  below methods.\n```java\nveilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true)\nveilRecyclerView.getVeiledRecyclerView()\n```\n\n## Shimmer\nThis library using [shimmer-android](https://github.com/facebook/shimmer-android) by Facebook.<br>\nHere are the detail [shimmer-instruction](http://facebook.github.io/shimmer-android/) about shimmer or you can reference below examples.\n\n### create using Builder\nThis is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```kotlin\nval shimmer = Shimmer.ColorHighlightBuilder()\n      .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0))\n      .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0))\n      .setBaseAlpha(1f)\n      .setHighlightAlpha(1f)\n      .build()\n\nveilLayout.shimmer = shimmer // sets shimmer to VeilLayout\nveilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView\n```\n\n### create using kotlin dsl\nThis is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```\n\n## AndroidVeil Attributes\nAttributes | Type | Default | Description\n--- | --- | --- | ---\nveiled | Boolean | false | shows veils initially.\nlayout | Int | -1 | implement veils using the layout resource.\nradius | dimension | 8dp | sets corner radius to the veil items.\ndrawable | Drawable | null | sets background drawable to the veil items.\nshimmerEnable | Boolean | true | sets shimmer enable.\nbaseColor | ColorInt | Color.LTGRAY | sets shimmer base color.\nhighlightColor | ColorInt | Color.DKGRAY | sets shimmer highlight color.\nbaseAlpha | Float | 1.0f | sets shimmer base alpha value.\nhighlightAlpha | Float | 1.0f | sets shimmer highlight alpha value.\ndropOff | Float | 0.5f | sets how quickly the shimmer's gradient drops-off.\ndefaultChildVisible | Boolean | false | sets the child view's visibility when called veil and unveil.\nisItemWrapContentHeight | Boolean | false | sets height of veiled list item wrap_content\nisItemWrapContentWidth | Boolean | false | sets width of veiled list item wrap_content\n\n## Find this repository useful? :heart:\nSupport it by joining __[stargazers](https://github.com/skydoves/androidveil/stargazers)__ for this repository. :star: <br>\nAlso __[follow](https://github.com/skydoves)__ me for my next creations! 🤩\n\n# License\n```xml\nCopyright 2018 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/skydoves/AndroidVeil/main/CONTRIBUTING.md",
+        "content": "## How to contribute\nWe'd love to accept your patches and contributions to this project. There are just a few small guidelines you need to follow.\n\n## Preparing a pull request for review\nEnsure your change is properly formatted by running:\n\n```gradle\n./gradlew spotlessApply\n```\n\nThen dump binary API of this library that is public in sense of Kotlin visibilities and ensures that the public binary API wasn't changed in a way that make this change binary incompatible. \n\n```gradle\n./gradlew apiDump\n```\n\nPlease correct any failures before requesting a review.\n\n## Code reviews\nAll submissions, including submissions by project members, require review. We use GitHub pull requests for this purpose. Consult [GitHub Help](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) for more information on using pull requests.\n",
+        "bytes": 904,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/skydoves/AndroidVeil/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\nskydoves2@gmail.com.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5221,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "[![Maven Central](https://img.shields.io/maven-central/v/com.github.skydoves/androidveil.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.github.skydoves%22%20AND%20a:%22androidveil%22)\n\n### Gradle\nAdd the dependency below to your **module**'s `build.gradle` file:\n\n```gradle\ndependencies {\n    implementation(\"com.github.skydoves:androidveil:1.1.4\")\n}\n```",
+        "plainText": "### Gradle Add the dependency below to your **module**'s build.gradle file: gradle dependencies { implementation(\"com.github.skydoves:androidveil:1.1.4\") }"
+      },
+      {
+        "title": "Gradle",
+        "level": 3,
+        "markdown": "Add the dependency below to your **module**'s `build.gradle` file:\n\n```gradle\ndependencies {\n    implementation(\"com.github.skydoves:androidveil:1.1.4\")\n}\n```",
+        "plainText": "Add the dependency below to your **module**'s build.gradle file: gradle dependencies { implementation(\"com.github.skydoves:androidveil:1.1.4\") }"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "First, add following XML namespace inside your XML layout file:\n\n```gradle\nxmlns:app=\"http://schemas.android.com/apk/res-auto\"\n```\n\n#### VeilLayout in layout\n\n```gradle\n<com.skydoves.androidveil.VeilLayout\n      android:id=\"@+id/veilLayout\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"match_parent\"\n      app:veilLayout_veiled=\"true\" // shows veils initially\n      app:veilLayout_shimmerEnable=\"true\" // sets shimmer enable\n      app:veilLayout_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n      app:veilLayout_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n      app:veilLayout_baseAlpha=\"0.6\" // sets shimmer base alpha value\n      app:veilLayout_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n      app:veilLayout_dropOff=\"0.5\"// sets how quickly the shimmer`s gradient drops-off\n      app:veilLayout_radius=\"6dp\" // sets a corner radius of the whole veiled items >\n\n      <TextView\n         android:layout_width=\"match_parent\"\n         android:layout_height=\"wrap_content\"\n         android:text=\"And now here is my secret, a very simple secret\"\n         android:textColor=\"@android:color/white\"\n         android:textSize=\"22sp\"/>\n\n      <!-- Skip -->    \n\n</com.skydoves.androidveil.VeilLayout>\n```\n#### Veil and UnVeil\nWe can implement veiled skeletons using below methods.\n\n```java\nveilLayout.veil()\nveilLayout.unVeil()\n```\n\n#### Implement veils using layout resource\nWe can implement veiled skeletons using the layout resource.\n\n```java\nveilLayout.layout = R.layout.layout_item_test\n```",
+        "plainText": "First, add following XML namespace inside your XML layout file: gradle xmlns:app=\"http://schemas.android.com/apk/res-auto\" #### VeilLayout in layout gradle #### Veil and UnVeil We can implement veiled skeletons using below methods. java veilLayout.veil() veilLayout.unVeil() #### Implement veils using layout resource We can implement veiled skeletons using the layout resource. java veilLayout.layout = R.layout.layout_item_test"
+      },
+      {
+        "title": "VeilLayout in layout",
+        "level": 4,
+        "markdown": "```gradle\n<com.skydoves.androidveil.VeilLayout\n      android:id=\"@+id/veilLayout\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"match_parent\"\n      app:veilLayout_veiled=\"true\" // shows veils initially\n      app:veilLayout_shimmerEnable=\"true\" // sets shimmer enable\n      app:veilLayout_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n      app:veilLayout_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n      app:veilLayout_baseAlpha=\"0.6\" // sets shimmer base alpha value\n      app:veilLayout_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n      app:veilLayout_dropOff=\"0.5\"// sets how quickly the shimmer`s gradient drops-off\n      app:veilLayout_radius=\"6dp\" // sets a corner radius of the whole veiled items >\n\n      <TextView\n         android:layout_width=\"match_parent\"\n         android:layout_height=\"wrap_content\"\n         android:text=\"And now here is my secret, a very simple secret\"\n         android:textColor=\"@android:color/white\"\n         android:textSize=\"22sp\"/>\n\n      <!-- Skip -->    \n\n</com.skydoves.androidveil.VeilLayout>\n```",
+        "plainText": "gradle"
+      },
+      {
+        "title": "Veil and UnVeil",
+        "level": 4,
+        "markdown": "We can implement veiled skeletons using below methods.\n\n```java\nveilLayout.veil()\nveilLayout.unVeil()\n```",
+        "plainText": "We can implement veiled skeletons using below methods. java veilLayout.veil() veilLayout.unVeil()"
+      },
+      {
+        "title": "Implement veils using layout resource",
+        "level": 4,
+        "markdown": "We can implement veiled skeletons using the layout resource.\n\n```java\nveilLayout.layout = R.layout.layout_item_test\n```",
+        "plainText": "We can implement veiled skeletons using the layout resource. java veilLayout.layout = R.layout.layout_item_test"
+      },
+      {
+        "title": "VeilRecyclerFrameView",
+        "level": 2,
+        "markdown": "`VeilRecyclerFrameView` implements veiled skeletons for RecyclerView with the shimmer effect.\n\n#### VeilRecyclerFrameView in layout\n\n```gradle\n<com.skydoves.androidveil.VeilRecyclerFrameView\n        android:id=\"@+id/veilRecyclerView\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        app:veilFrame_layout=\"@layout/item_profile\" // sets to make veiling target layout\n        app:veilFrame_veiled=\"true\" // shows veils initially\n        app:veilFrame_shimmerEnable=\"true\" // sets shimmer enable\n        app:veilFrame_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n        app:veilFrame_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n        app:veilFrame_baseAlpha=\"0.6\" // sets shimmer base alpha value\n        app:veilFrame_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n        app:veilFrame_radius=\"8dp\" // sets a corner radius of the whole veiled items \n        app:veilFrame_isItemWrapContentHeight=\"true\"  // sets height of list item wrap_content\n        app:veilFrame_isItemWrapContentWidth=\"true\"   // sets width of list item wrap_content />\n```\n\nAnd we should attach our own adapter and LayoutManager.\n```java\nveilRecyclerView.setAdapter(adapter) // sets your own adapter\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager\nveilRecyclerView.addVeiledItems(15) // add veiled 15 items\n```\n\n#### VeilRecyclerFrameView with a horizontal carousel\n\nAutomatically masking a horizontal layout is **not supported yet**. Horizontal (carousel) layouts **can** be used if you specify their shimmer layout yourself in advance (and tell the view to use this prepared layout by setting `isPrepared = true`). See `CarouselActivity` for an example\n```kotlin\nveilRecyclerView.setVeilLayout(\n  layout = R.layout.item_prepared_shimmer_carousel,\n  isPrepared = true\n)\nveilRecyclerView.setAdapter(adapter)\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false))\naddVeiledItems(15)\n```\n\n#### Veil and UnVeil\nWe can implement veiled skeletons using below methods.\n\n```java\nveilRecyclerView.veil() // shows veil skeletons\nveilRecyclerView.unVeil() // disappear veils and shows your own recyclerView\n```\n\n#### RecyclerView\nWe can access our Recyclerview and veiledRecyclerView using the  below methods.\n```java\nveilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true)\nveilRecyclerView.getVeiledRecyclerView()\n```",
+        "plainText": "VeilRecyclerFrameView implements veiled skeletons for RecyclerView with the shimmer effect. #### VeilRecyclerFrameView in layout gradle And we should attach our own adapter and LayoutManager. java veilRecyclerView.setAdapter(adapter) // sets your own adapter veilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager veilRecyclerView.addVeiledItems(15) // add veiled 15 items #### VeilRecyclerFrameView with a horizontal carousel Automatically masking a horizontal layout is **not supported yet**. Horizontal (carousel) layouts **can** be used if you specify their shimmer layout yourself in advance (and tell the view to use this prepared layout by setting isPrepared = true). See CarouselActivity for an example kotlin veilRecyclerView.setVeilLayout( layout = R.layout.item_prepared_shimmer_carousel, isPrepared = true ) veilRecyclerView.setAdapter(adapter) veilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)) addVeiledItems(15) #### Veil and UnVeil We can implement veiled skeletons using below methods. java veilRecyclerView.veil() // shows veil skeletons veilRecyclerView.unVeil() // disappear veils and shows your own recyclerView #### RecyclerView We can access our Recyclerview and veiledRecyclerView using the below methods. java veilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true) veilRecyclerView.getVeiledRecyclerView()"
+      },
+      {
+        "title": "VeilRecyclerFrameView in layout",
+        "level": 4,
+        "markdown": "```gradle\n<com.skydoves.androidveil.VeilRecyclerFrameView\n        android:id=\"@+id/veilRecyclerView\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        app:veilFrame_layout=\"@layout/item_profile\" // sets to make veiling target layout\n        app:veilFrame_veiled=\"true\" // shows veils initially\n        app:veilFrame_shimmerEnable=\"true\" // sets shimmer enable\n        app:veilFrame_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n        app:veilFrame_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n        app:veilFrame_baseAlpha=\"0.6\" // sets shimmer base alpha value\n        app:veilFrame_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n        app:veilFrame_radius=\"8dp\" // sets a corner radius of the whole veiled items \n        app:veilFrame_isItemWrapContentHeight=\"true\"  // sets height of list item wrap_content\n        app:veilFrame_isItemWrapContentWidth=\"true\"   // sets width of list item wrap_content />\n```\n\nAnd we should attach our own adapter and LayoutManager.\n```java\nveilRecyclerView.setAdapter(adapter) // sets your own adapter\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager\nveilRecyclerView.addVeiledItems(15) // add veiled 15 items\n```",
+        "plainText": "gradle And we should attach our own adapter and LayoutManager. java veilRecyclerView.setAdapter(adapter) // sets your own adapter veilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager veilRecyclerView.addVeiledItems(15) // add veiled 15 items"
+      },
+      {
+        "title": "VeilRecyclerFrameView with a horizontal carousel",
+        "level": 4,
+        "markdown": "Automatically masking a horizontal layout is **not supported yet**. Horizontal (carousel) layouts **can** be used if you specify their shimmer layout yourself in advance (and tell the view to use this prepared layout by setting `isPrepared = true`). See `CarouselActivity` for an example\n```kotlin\nveilRecyclerView.setVeilLayout(\n  layout = R.layout.item_prepared_shimmer_carousel,\n  isPrepared = true\n)\nveilRecyclerView.setAdapter(adapter)\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false))\naddVeiledItems(15)\n```",
+        "plainText": "Automatically masking a horizontal layout is **not supported yet**. Horizontal (carousel) layouts **can** be used if you specify their shimmer layout yourself in advance (and tell the view to use this prepared layout by setting isPrepared = true). See CarouselActivity for an example kotlin veilRecyclerView.setVeilLayout( layout = R.layout.item_prepared_shimmer_carousel, isPrepared = true ) veilRecyclerView.setAdapter(adapter) veilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)) addVeiledItems(15)"
+      },
+      {
+        "title": "Veil and UnVeil",
+        "level": 4,
+        "markdown": "We can implement veiled skeletons using below methods.\n\n```java\nveilRecyclerView.veil() // shows veil skeletons\nveilRecyclerView.unVeil() // disappear veils and shows your own recyclerView\n```",
+        "plainText": "We can implement veiled skeletons using below methods. java veilRecyclerView.veil() // shows veil skeletons veilRecyclerView.unVeil() // disappear veils and shows your own recyclerView"
+      },
+      {
+        "title": "RecyclerView",
+        "level": 4,
+        "markdown": "We can access our Recyclerview and veiledRecyclerView using the  below methods.\n```java\nveilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true)\nveilRecyclerView.getVeiledRecyclerView()\n```",
+        "plainText": "We can access our Recyclerview and veiledRecyclerView using the below methods. java veilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true) veilRecyclerView.getVeiledRecyclerView()"
+      },
+      {
+        "title": "Shimmer",
+        "level": 2,
+        "markdown": "This library using [shimmer-android](https://github.com/facebook/shimmer-android) by Facebook.<br>\nHere are the detail [shimmer-instruction](http://facebook.github.io/shimmer-android/) about shimmer or you can reference below examples.\n\n### create using Builder\nThis is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```kotlin\nval shimmer = Shimmer.ColorHighlightBuilder()\n      .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0))\n      .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0))\n      .setBaseAlpha(1f)\n      .setHighlightAlpha(1f)\n      .build()\n\nveilLayout.shimmer = shimmer // sets shimmer to VeilLayout\nveilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView\n```\n\n### create using kotlin dsl\nThis is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```",
+        "plainText": "This library using shimmer-android by Facebook. Here are the detail shimmer-instruction about shimmer or you can reference below examples. ### create using Builder This is how to create Shimmer's instance using Shimmer.Builder class. kotlin val shimmer = Shimmer.ColorHighlightBuilder() .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0)) .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0)) .setBaseAlpha(1f) .setHighlightAlpha(1f) .build() veilLayout.shimmer = shimmer // sets shimmer to VeilLayout veilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView ### create using kotlin dsl This is how to create Shimmer's instance using kotlin dsl. kotlin val shimmer_alpha = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } val shimmer_color = colorShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary)) setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark)) }"
+      },
+      {
+        "title": "create using Builder",
+        "level": 3,
+        "markdown": "This is how to create `Shimmer`'s instance using `Shimmer.Builder` class.\n```kotlin\nval shimmer = Shimmer.ColorHighlightBuilder()\n      .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0))\n      .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0))\n      .setBaseAlpha(1f)\n      .setHighlightAlpha(1f)\n      .build()\n\nveilLayout.shimmer = shimmer // sets shimmer to VeilLayout\nveilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView\n```",
+        "plainText": "This is how to create Shimmer's instance using Shimmer.Builder class. kotlin val shimmer = Shimmer.ColorHighlightBuilder() .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0)) .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0)) .setBaseAlpha(1f) .setHighlightAlpha(1f) .build() veilLayout.shimmer = shimmer // sets shimmer to VeilLayout veilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView"
+      },
+      {
+        "title": "create using kotlin dsl",
+        "level": 3,
+        "markdown": "This is how to create `Shimmer`'s instance using kotlin dsl.\n```kotlin\nval shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}\n```",
+        "plainText": "This is how to create Shimmer's instance using kotlin dsl. kotlin val shimmer_alpha = alphaShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) } val shimmer_color = colorShimmer { setBaseAlpha(1.0f) setHighlightAlpha(0.5f) setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary)) setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark)) }"
+      },
+      {
+        "title": "AndroidVeil Attributes",
+        "level": 2,
+        "markdown": "Attributes | Type | Default | Description\n--- | --- | --- | ---\nveiled | Boolean | false | shows veils initially.\nlayout | Int | -1 | implement veils using the layout resource.\nradius | dimension | 8dp | sets corner radius to the veil items.\ndrawable | Drawable | null | sets background drawable to the veil items.\nshimmerEnable | Boolean | true | sets shimmer enable.\nbaseColor | ColorInt | Color.LTGRAY | sets shimmer base color.\nhighlightColor | ColorInt | Color.DKGRAY | sets shimmer highlight color.\nbaseAlpha | Float | 1.0f | sets shimmer base alpha value.\nhighlightAlpha | Float | 1.0f | sets shimmer highlight alpha value.\ndropOff | Float | 0.5f | sets how quickly the shimmer's gradient drops-off.\ndefaultChildVisible | Boolean | false | sets the child view's visibility when called veil and unveil.\nisItemWrapContentHeight | Boolean | false | sets height of veiled list item wrap_content\nisItemWrapContentWidth | Boolean | false | sets width of veiled list item wrap_content",
+        "plainText": "Attributes | Type | Default | Description --- | --- | --- | --- veiled | Boolean | false | shows veils initially. layout | Int | -1 | implement veils using the layout resource. radius | dimension | 8dp | sets corner radius to the veil items. drawable | Drawable | null | sets background drawable to the veil items. shimmerEnable | Boolean | true | sets shimmer enable. baseColor | ColorInt | Color.LTGRAY | sets shimmer base color. highlightColor | ColorInt | Color.DKGRAY | sets shimmer highlight color. baseAlpha | Float | 1.0f | sets shimmer base alpha value. highlightAlpha | Float | 1.0f | sets shimmer highlight alpha value. dropOff | Float | 0.5f | sets how quickly the shimmer's gradient drops-off. defaultChildVisible | Boolean | false | sets the child view's visibility when called veil and unveil. isItemWrapContentHeight | Boolean | false | sets height of veiled list item wrap_content isItemWrapContentWidth | Boolean | false | sets width of veiled list item wrap_content"
+      },
+      {
+        "title": "Find this repository useful? :heart:",
+        "level": 2,
+        "markdown": "Support it by joining __[stargazers](https://github.com/skydoves/androidveil/stargazers)__ for this repository. :star: <br>\nAlso __[follow](https://github.com/skydoves)__ me for my next creations! 🤩",
+        "plainText": "Support it by joining __stargazers__ for this repository. :star: Also __follow__ me for my next creations! 🤩"
+      },
+      {
+        "title": "License",
+        "level": 1,
+        "markdown": "```xml\nCopyright 2018 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```",
+        "plainText": "xml Copyright 2018 skydoves Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "gradle",
+        "code": "dependencies {\n    implementation(\"com.github.skydoves:androidveil:1.1.4\")\n}",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "gradle",
+        "code": "xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "lineStart": 41,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "gradle",
+        "code": "<com.skydoves.androidveil.VeilLayout\n      android:id=\"@+id/veilLayout\"\n      android:layout_width=\"match_parent\"\n      android:layout_height=\"match_parent\"\n      app:veilLayout_veiled=\"true\" // shows veils initially\n      app:veilLayout_shimmerEnable=\"true\" // sets shimmer enable\n      app:veilLayout_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n      app:veilLayout_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n      app:veilLayout_baseAlpha=\"0.6\" // sets shimmer base alpha value\n      app:veilLayout_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n      app:veilLayout_dropOff=\"0.5\"// sets how quickly the shimmer`s gradient drops-off\n      app:veilLayout_radius=\"6dp\" // sets a corner radius of the whole veiled items >\n\n      <TextView\n         android:layout_width=\"match_parent\"\n         android:layout_height=\"wrap_content\"\n         android:text=\"And now here is my secret, a very simple secret\"\n         android:textColor=\"@android:color/white\"\n         android:textSize=\"22sp\"/>\n\n      <!-- Skip -->    \n\n</com.skydoves.androidveil.VeilLayout>",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "veilLayout.veil()\nveilLayout.unVeil()",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "veilLayout.layout = R.layout.layout_item_test",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "gradle",
+        "code": "<com.skydoves.androidveil.VeilRecyclerFrameView\n        android:id=\"@+id/veilRecyclerView\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        app:veilFrame_layout=\"@layout/item_profile\" // sets to make veiling target layout\n        app:veilFrame_veiled=\"true\" // shows veils initially\n        app:veilFrame_shimmerEnable=\"true\" // sets shimmer enable\n        app:veilFrame_baseColor=\"@android:color/holo_green_dark\" // sets shimmer base color\n        app:veilFrame_highlightColor=\"@android:color/holo_green_light\" // sets shimmer highlight color\n        app:veilFrame_baseAlpha=\"0.6\" // sets shimmer base alpha value\n        app:veilFrame_highlightAlpha=\"1.0\" // sets shimmer highlight alpha value\n        app:veilFrame_radius=\"8dp\" // sets a corner radius of the whole veiled items \n        app:veilFrame_isItemWrapContentHeight=\"true\"  // sets height of list item wrap_content\n        app:veilFrame_isItemWrapContentWidth=\"true\"   // sets width of list item wrap_content />",
+        "lineStart": 92,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "java",
+        "code": "veilRecyclerView.setAdapter(adapter) // sets your own adapter\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this)) // sets LayoutManager\nveilRecyclerView.addVeiledItems(15) // add veiled 15 items",
+        "lineStart": 110,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "veilRecyclerView.setVeilLayout(\n  layout = R.layout.item_prepared_shimmer_carousel,\n  isPrepared = true\n)\nveilRecyclerView.setAdapter(adapter)\nveilRecyclerView.setLayoutManager(LinearLayoutManager(this, RecyclerView.HORIZONTAL, false))\naddVeiledItems(15)",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "java",
+        "code": "veilRecyclerView.veil() // shows veil skeletons\nveilRecyclerView.unVeil() // disappear veils and shows your own recyclerView",
+        "lineStart": 132,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "java",
+        "code": "veilRecyclerView.getRecyclerView() // veilRecyclerView.getRecyclerView().setHasFixedSize(true)\nveilRecyclerView.getVeiledRecyclerView()",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "kotlin",
+        "code": "val shimmer = Shimmer.ColorHighlightBuilder()\n      .setBaseColor(ContextCompat.getColor(context, R.color.shimmerBase0))\n      .setHighlightColor(ContextCompat.getColor(context, R.color.shimmerHighlight0))\n      .setBaseAlpha(1f)\n      .setHighlightAlpha(1f)\n      .build()\n\nveilLayout.shimmer = shimmer // sets shimmer to VeilLayout\nveilRecyclerView.shimmer = shimmer // sets shimmer to VeilRecyclerView",
+        "lineStart": 150,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "kotlin",
+        "code": "val shimmer_alpha = alphaShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n}\nval shimmer_color = colorShimmer {\n      setBaseAlpha(1.0f)\n      setHighlightAlpha(0.5f)\n      setBaseColor(ContextCompat.getColor(context, R.color.colorPrimary))\n      setHighlightColor(ContextCompat.getColor(context, R.color.colorPrimaryDark))\n}",
+        "lineStart": 164,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "xml",
+        "code": "Copyright 2018 skydoves\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+        "lineStart": 199,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,74 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-composablehorizons-compose-unstyled",
+    "slug": "composablehorizons-compose-unstyled",
+    "fullName": "composablehorizons/compose-unstyled",
+    "repositoryUrl": "https://github.com/composablehorizons/compose-unstyled",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/composablehorizons/compose-unstyled/main/README.md",
+      "bytes": 814,
+      "truncated": false,
+      "content": "# Compose Unstyled\n\nCompose Unstyled is a library built on top of Compose Foundation that provides fully-renderless,\nfully accessible components like Bottom Sheets, Dropdown Menus, and Animated Dialogs, plus a\nflexible theming system – so you can build any design system on every platform, not just Android.\n\n## Documentation\n\nFor full documentation, checkout: https://composeunstyled.com/docs\n\n## Community\n\nGot an idea you want to share? [Open a Github Issue](https://github.com/composablehorizons/compose-unstyled/issues)\n\n## Contributing\n\nWe are currently accepting contributions in the form of bug reports and feature requests, in the\nform of Github issues.\n\nOther ways of contributing is telling your friends about Compose Unstyled, by sharing the repo, writing blog posts, doing video content on Youtube.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/composablehorizons/compose-unstyled/main/CONTRIBUTING.md",
+        "content": "# Contributing\n\n## Changesets\n\nCompose Unstyled uses [Changesets](https://github.com/changesets/changesets) to collect release\nnotes from pull requests.\n\nAdd a changeset when your PR changes published Compose Unstyled behavior, APIs, dependencies, or\ndeveloper-facing release output:\n\n```bash\nnpm run changeset\n```\n\nPRs that only change tests, demos, documentation, internal tooling, or local agent instructions do\nnot need a changeset.\n\nSee [RELEASING.md](RELEASING.md) for the full release flow.\n\n## Visual Regressions\n\nPull requests that can affect rendered output run screenshot tests automatically. See\n[Visual Regressions](visual-regressions/README.md) for when to add coverage, how to investigate a\nfailure, and how to update baselines through the dedicated GitHub Actions workflow.\n\n## Working with Android\n\nThe recommended way to build and develop on Unstyled is using the JVM target. However, for your PRs\nto be merged, the related Android connected tests must pass.\n\nWe use the emulator spec in `android-emulator.properties` for Android tests, and it is recommended\nthat you create the same setup locally.\n\nThis will guarantee that the local tests will behave as close as possible to the environment running\non the CI.\n\nUse the `scripts/createAndroidEmulator` script to create the emulator from that profile.\n\n### Emulator Spec\n\nThe canonical emulator spec lives in `android-emulator.properties`.\n",
+        "bytes": 1408,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/composablehorizons/compose-unstyled/main/CHANGELOG.md",
+        "content": "# compose-unstyled\n\n## 2.11.0\n\n### Minor Changes\n\n- 32faeab: Deprecate Bottom Sheet and Modal Bottom Sheet in favor of Drawer. Both will be removed in 3.0. Their documentation pages include a migration guide to Drawer.\n- dadb2ba: Add new `provide()` property to themes, that you can read via `Theme.get<>()`. This API is an alternative to the existing key/value based Theming API and allows you to create themes based on your own types.\n\n### Patch Changes\n\n- 4eac9c0: Move platform themes to https://github.com/composablehorizons/compose-platform-themes. The umbrella dependency continues to include the published artifact, with the same Maven coordinates and Kotlin packages.\n\n## 2.10.2\n\n### Patch Changes\n\n- 649c471: Make dialogs, modal bottom sheets, and modal drawers behave inside of a Host the same as without. Tab and Shift+Tab now stay inside the topmost modal, background controls receive no keystrokes, and closing the modal restores the previous focus.\n- b59481b: Make dialogs behave inside of a Host the same as without. Background hover, clicks, and scrolling are now blocked when `dismissOnClickOutside` is disabled, even without a scrim.\n- c2ee43f: Make portal content behave the same when rendered in a different Host. Moving a `Portal` between matching host targets now preserves remembered state and running effects.\n- f32815a: Fixed mouse-wheel scrolling leaving BottomSheet and Drawer between snap points.\n\n## 2.10.1\n\n### Patch Changes\n\n- 9658157: Support `dismissOnClickOutside` for `DrawerPresentation.InPlace`\n\n## 2.10.0\n\n### Minor Changes\n\n- 025de18: Introduce new ColorScheme support for themes. It allows you to specify prefered ColorSchemes when creating themes, such as Light and Dark. To use it use the new `buildThemeV2 {}` builder.\n- 448c4f3: Add the Drawer primitive.\n- 9d5c16c: Add a `key` parameter to `PortalHost` and a `target` parameter to `Portal`. Both accept a `PortalTarget` token. A portal uses the nearest host whose key matches its target. `PortalTarget.Unspecified` matches the nearest untargeted host. Portals with no matching host render nothing.\n\n### Patch Changes\n\n- d9b0f78: Fix Bottom Sheet modifiers being clipped, so effects such as shadows can render outside the sheet bounds.\n- 056a111: New documentation site at [composeunstyled.com](https://composeunstyled.com).\n- 25fa1b8: Expose the Android modal window through Compose's `DialogWindowProvider` so window-aware utilities can discover it from modal content.\n- e5c9914: Expose `ModalState.hasMountedFragments` and `ModalState.isAttachedToWindow`.\n- 3625da8: Preserve the caller's layout direction in non-Android modals.\n- 6088abf: Avoid rewriting portal entries when callers recompose.\n- 59d3926: Fix tooltips and modals rendering in the wrong portal host. Each now renders in its matching `TooltipHost` or `ModalHost`, even when another portal host is nested inside. These hosts no longer display unrelated portal content.\n\n  Tooltips that used a generic `PortalHost` now need a `TooltipHost`.\n\n## 2.9.2\n\n### Patch Changes\n\n- c6acc54: Fix the tab group demo screenshot baseline used by visual regression tests.\n\n## 2.9.1\n\n### Patch Changes\n\n- cf1859f: Fix bottom sheet content being squished when collapsed.\n- ffc1ba5: Upgrade Compose Multiplatform to 1.12.0 to prevent desktop accessibility crashes when opening modal content.\n- d05a4cf: Fix modal content not rendering in Compose previews and preview screenshot tests.\n- e442bed: Fix content-sized bottom sheets so short sheets follow upward drags immediately and stop at their measured content height.\n",
+        "bytes": 3563,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/composablehorizons/compose-unstyled/main/docs/README.md",
+        "content": "# Compose Unstyled Docs\n\nThis directory is the source of truth for the current Compose Unstyled documentation.\n\n- `docs.yml` defines the docs navigation.\n- `pages/` contains the markdown docs pages.\n- `assets/` contains images, videos, and other static files referenced by the docs.\n- `<UnstyledDemo id=\"...\">` embeds a destination from the Compose Unstyled demo app and links it to its Kotlin source.\n- `<ApiReference declaration=\"...\">` expands into generated API tables during website preparation.\n\nDemo source attachments are generated from `@UnstyledDemo` declarations in the demo source.\n\n## API references\n\nAPI reference tables are generated from public Kotlin declarations. Add one marker for each\nfully-qualified declaration in the order it should appear:\n\n```md\n## API Reference\n\n<ApiReference declaration=\"com.composeunstyled.UnstyledExample\" />\n<ApiReference declaration=\"com.composeunstyled.ExampleScope.Item\" />\n```\n\nThe generator finds declarations in Compose Unstyled's public `commonMain` Kotlin sources. It\nvalidates every marker, derives the signatures and parameters from Kotlin, and preserves the order\nin the page.\n\nRun the documentation site locally:\n\n```sh\ncd website\nbun run dev\n```\n\nThe website preparation scripts generate markdown pages, demo source snippets, static docs assets, and the demo web app.\n\n## Search discovery\n\nThe website build generates `sitemap-index.xml` and `sitemap-0.xml` for the landing page and all\ndocumentation routes. `robots.txt` and every page link to the sitemap index so crawlers can find it.\n",
+        "bytes": 1550,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Compose Unstyled",
+        "level": 1,
+        "markdown": "Compose Unstyled is a library built on top of Compose Foundation that provides fully-renderless,\nfully accessible components like Bottom Sheets, Dropdown Menus, and Animated Dialogs, plus a\nflexible theming system – so you can build any design system on every platform, not just Android.\n\n## Documentation\n\nFor full documentation, checkout: https://composeunstyled.com/docs\n\n## Community\n\nGot an idea you want to share? [Open a Github Issue](https://github.com/composablehorizons/compose-unstyled/issues)\n\n## Contributing\n\nWe are currently accepting contributions in the form of bug reports and feature requests, in the\nform of Github issues.\n\nOther ways of contributing is telling your friends about Compose Unstyled, by sharing the repo, writing blog posts, doing video content on Youtube.",
+        "plainText": "Compose Unstyled is a library built on top of Compose Foundation that provides fully-renderless, fully accessible components like Bottom Sheets, Dropdown Menus, and Animated Dialogs, plus a flexible theming system – so you can build any design system on every platform, not just Android. ## Documentation For full documentation, checkout: https://composeunstyled.com/docs ## Community Got an idea you want to share? Open a Github Issue ## Contributing We are currently accepting contributions in the form of bug reports and feature requests, in the form of Github issues. Other ways of contributing is telling your friends about Compose Unstyled, by sharing the repo, writing blog posts, doing video content on Youtube."
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "For full documentation, checkout: https://composeunstyled.com/docs",
+        "plainText": "For full documentation, checkout: https://composeunstyled.com/docs"
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "Got an idea you want to share? [Open a Github Issue](https://github.com/composablehorizons/compose-unstyled/issues)",
+        "plainText": "Got an idea you want to share? Open a Github Issue"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "We are currently accepting contributions in the form of bug reports and feature requests, in the\nform of Github issues.\n\nOther ways of contributing is telling your friends about Compose Unstyled, by sharing the repo, writing blog posts, doing video content on Youtube.",
+        "plainText": "We are currently accepting contributions in the form of bug reports and feature requests, in the form of Github issues. Other ways of contributing is telling your friends about Compose Unstyled, by sharing the repo, writing blog posts, doing video content on Youtube."
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

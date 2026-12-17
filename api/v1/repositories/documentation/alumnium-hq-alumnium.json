@@ -1,0 +1,179 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-alumnium-hq-alumnium",
+    "slug": "alumnium-hq-alumnium",
+    "fullName": "alumnium-hq/alumnium",
+    "repositoryUrl": "https://github.com/alumnium-hq/alumnium",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/alumnium-hq/alumnium/main/README.md",
+      "bytes": 4057,
+      "truncated": false,
+      "content": "<h1>\n    <p align=\"center\">\n        <img src=\"https://raw.githubusercontent.com/alumnium-hq/alumnium/78721defa276aec9029f9dcf7cd8e95fd9f7f312/assets/exports/logomark.svg\" height=\"128\" alt=\"Logo\" />\n        <br />\n        Alumnium\n    </p>\n</h1>\n<p align=\"center\">\n    End-to-end Testing Harness\n    <br />\n    <a href=\"#installation\">Installation</a>\n    ·\n    <a href=\"#quick-start\">Quick Start</a>\n    ·\n    <a href=\"https://alumnium.ai/docs/\">Documentation</a>\n</p>\n\nAlumnium is an AI-native library and MCP for end-to-end testing. It builds upon the existing test automation ecosystem and simplifies interactions with applications, providing more robust mechanisms for verifying assertions. It works with Appium, Maestro, Playwright, or Selenium and gives you [state-of-the-art][7] capabilities.\n\nhttps://github.com/user-attachments/assets/d191674e-4e67-41a4-b8fa-1e2f383aed77\n\n## Installation\n\n### MCP\n\n```sh\ncurl -LsSf https://alumnium.ai/install.sh | sh\n```\n\nThen add to your agent:\n\n```sh\nclaude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp\n```\n\nSee [MCP documentation][10] for configuration, different MCP modes, and running over HTTP.\n\n### Java\n\n```groovy\ndependencies {\n  testImplementation 'ai.alumnium:alumnium:0.24.0'\n  testRuntimeOnly    'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0'\n  // Add other platforms as needed\n}\n```\n\n### Python\n\n```bash\npip install alumnium\n```\n\n### TypeScript\n\n```bash\nnpm install alumnium\n```\n\nRefer to [documentation][8] for installation details on other MCP clients.\n\n## Quick Start\n\n### MCP\n\n1. Run your agent (Claude Code).\n2. Tell it to open the URL and test your application.\n\n### Java\n\n```java\nimport ai.alumnium.Alumni;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\nclass AlumniumTest {\n    public static void main(String...args) {\n        ChromeDriver driver = new ChromeDriver();\n        Alumni al = new Alumni(driver);\n        driver.get(\"https://search.brave.com\");\n        al.act(\"type 'selenium' into the search field, then press 'Enter'\");\n        al.check(\"page title contains selenium\");\n        al.check(\"search results contain selenium.dev\");\n        al.quit();\n    }\n}\n```\n\n### Python\n\n```python\nimport os\nfrom alumnium import Alumni\nfrom selenium.webdriver import Chrome\n\nos.environ[\"OPENAI_API_KEY\"] = \"...\"\n\ndriver = Chrome()\ndriver.get(\"https://search.brave.com\")\n\nal = Alumni(driver)\nal.do(\"type 'selenium' into the search field, then press 'Enter'\")\nal.check(\"page title contains selenium\")\nal.check(\"search results contain selenium.dev\")\nassert al.get(\"atomic number\") == 34\n\nal.quit()\n```\n\n### TypeScript\n\n```ts\nimport { Alumni } from \"alumnium\";\nimport { Builder } from \"selenium-webdriver\";\n\nprocess.env.OPENAI_API_KEY = \"...\";\n\nconst driver = await new Builder().forBrowser(\"chrome\").build();\nconst al = new Alumni(driver);\n\nawait driver.get(\"https://search.brave.com\");\nawait al.do(\"type 'selenium' into the search field, then press 'Enter'\");\nawait al.check(\"page title contains selenium\");\nawait al.check(\"search results contain selenium.dev\");\nconsole.assert((await al.get(\"atomic number\")) === 34);\n\nawait al.quit();\n```\n\nCheck out [documentation][1] and more [Java][9], [Python][2] and [TypeScript][6] examples.\n\n## Contributing\n\nSee the [contributing guidelines][4] for information on how to get involved in the project and develop locally.\n\n## Acknowledgments\n\n[<img alt=\"TestMu AI\" src=\"https://assets.testmuai.com/resources/images/testmu-ai/footer/footerLogo.svg\" width=\"150\">][5]\n\nAlumnium is a member of the [TestMu AI][5] Open Source Program, which supports the project community and development with the necessary tools. Thank you! 💚\n\n[1]: https://alumnium.ai/docs/\n[2]: packages/python/examples/\n[3]: https://alumnium.ai/docs/getting-started/configuration/\n[4]: ./CONTRIBUTING.md\n[5]: https://www.testmuai.com/\n[6]: packages/typescript/alumnium/examples/\n[7]: https://alumnium.ai/blog/webvoyager-benchmark/\n[8]: https://alumnium.ai/docs/guides/mcp/\n[9]: packages/java/src/test/java/ai/alumnium/system\n[10]: https://alumnium.ai/docs/mcp/overview/\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/alumnium-hq/alumnium/main/CONTRIBUTING.md",
+        "content": "# Contributing to Alumnium\n\n## Welcome\n\nThank you for your interest in contributing to Alumnium!\n\nAlumnium is an experimental AI-powered test automation solution that aims to simplify test interactions and assertions. Your contributions can help improve this project.\n\n## Project Understanding\n\nBefore contributing, please review:\n\n- Our [README][1] and [documentation][2] help you understand Alumnium's vision of creating higher-level abstractions for test automation that simplify web page interactions and strengthen assertion mechanisms.\n- Our experimental status—we're in early development and value innovative approaches.\n- The core functionality that uses natural language processing to interpret testing commands.\n\n## Monorepo Structure\n\nAlumnium is organized as a monorepo with two main packages:\n\n- **`packages/typescript/`** - TypeScript workspace split into npm packages (`core`, drivers, one package per LLM provider, `test`, `alumnium`) plus the MCP and HTTP servers shipped in the CLI binary\n- **`packages/python/`** - Python client implementation\n\nBoth packages share the same API and can be developed independently or together.\n\n## Finding Your Contribution Opportunity\n\n- Explore the [open issues][3] to find tasks matching your interests\n- We will be glad if you help us with:\n  - Improving test coverage for edge cases.\n  - Enhancing documentation and examples.\n  - Exploring more natural language prompts for test generation.\n  - Reporting usability issues or unexpected test behavior.\n  - Creating sample projects using Alumnium.\n\n## Contribution Workflow\n\n### 1. Environment Setup\n\nFirst, clone the repo:\n\n```bash\n# Fork and clone the repository\ngit clone https://github.com/your-username/alumnium.git\ncd alumnium\n```\n\nThen install [mise] (see the [mise documentation][mise-install] for more installation instructions):\n\n```bash\n# Universal\ncurl https://mise.run | sh\n\n# Homebrew\nbrew install mise\n```\n\nFinally, install dependencies for the project:\n\n```bash\nmise install\n```\n\n### 2. Configure AI Provider Access\n\nConfigure access to AI providers as mentioned in [docs][4].\n\n### 3. Development Guidelines\n\nWhen working on Alumnium:\n\n- Follow the existing code style and patterns in each package.\n- Ensure compatibility with Appium, Playwright, and Selenium.\n- Document new functionality with clear examples.\n- Test your changes thoroughly in the relevant package.\n\n#### Python Development\n\n```bash\ncd packages/python\n\n# Quick testing with REPL\nuv run python -i demo.py\n\n# Run BDD system tests\nTEST_ONLY=behave mise :test/system\n\n# Run pytest system tests\nTEST_ONLY=pytest mise :test/system\n\n# Run all system tests\nmise :test/system\n\n# Run system tests with specific driver\nmise :test/system:selenium\nmise :test/system:playwright\nmise :test/system:appium-ios\nmise :test/system:appium-android\n\n# Run unit tests\nmise :test/unit\n\n# Format code\nmise :format\n\n# Check types\nmise :types\n\n# Run linter\nmise :lint\n```\n\n#### TypeScript Development\n\n```bash\ncd packages/typescript\n\n# Run system tests\nmise :test/system\n\n# Run system tests with specific driver\nmise :test/system:selenium\nmise :test/system:playwright\nmise :test/system:appium-ios\nmise :test/system:appium-android\nmise :test/system:maestro-ios\nmise :test/system:maestro-android\n\n# Run unit tests\nmise :test/unit\n\n# Format code\nmise :format\n\n# Check types\nmise :types\n\n# Run linter\nmise :lint\n```\n\n#### Monorepo Commands\n\nFrom the root directory, you can use `mise` commands:\n\n```bash\n# Run system tests for all packages\nmise :test/system\n\n# Run unit tests for all packages\nmise :test/unit\n\n# Format code for all packages\nmise :format\n\n# Check types for all packages\nmise :types\n```\n\n### 4. Environment Variables\n\nFor local development, you may need to configure the following environment variables:\n\n| Variable Name        | Description                                                                                              | Default Value             |\n| -------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------- |\n| `ALUMNIUM_DRIVER`    | Driver to use for tests (selenium, playwright, appium-ios, appium-android, maestro-ios, maestro-android) | `selenium`                |\n| `ALUMNIUM_MODEL`     | AI model provider (anthropic, openai, google, etc.)                                                      | `openai`                  |\n| `ALUMNIUM_LOG_PATH`  | Path to the alumnium log directory                                                                       | `stdout(logs to console)` |\n| `ALUMNIUM_LOG_LEVEL` | Log level or configuration value                                                                         | `WARNING`                 |\n| `ALUMNIUM_CACHE`     | Cache provider or disable it                                                                             | `filesystem`              |\n\n### 5. Pull Request Process\n\n1. **Create a focused branch** for your contribution.\n2. **Write meaningful commit messages** explaining your changes. We use the [Conventional Commits][5] format.\n3. **Include tests** that verify your contribution works as expected.\n4. **Update documentation** if you're adding or changing features.\n5. **Maintain API parity** - If adding features to one package, consider implementing them in both Python and TypeScript.\n6. **Submit your PR** with a clear description of what it accomplishes.\n\n### 6. Continuous Integration\n\nEvery pull request runs build, formatting, lint, type and unit checks. System tests and agent\nevaluations also run automatically for pull requests opened from branches in this repository,\nusing the `aws` provider only. Pull requests from forks do not receive API keys, so\ntheir system tests are skipped until a maintainer runs them explicitly (see below).\n\nMaintainers can run the full suite manually from the _Actions_ tab or with the GitHub CLI:\n\n```bash\n# Run system tests for a fork pull request after reviewing its changes\ngh workflow run ci.yml -f pr=123\n\n# Run against specific providers and clients (every provider, driver and client is a checkbox input)\ngh workflow run ci.yml -f google=true -f anthropic=true -f typescript=false -f java=false -f selenium=false -f eval=false\n```\n\nOnly `aws` is checked by default. Every provider from `packages/typescript/core/src/Model.ts` is\navailable, but only some have credentials configured in CI (aws, azure, anthropic,\ndeepseek, google, mistralai, openai); the others will fail until secrets are added.\n\n## AI-First Testing Philosophy\n\nAs contributors to an AI-powered testing tool, we value:\n\n- **Natural language over rigid syntax**: Tests should be readable by non-technical stakeholders.\n- **Adaptability over brittleness**: Tests should withstand UI changes.\n- **Intent over implementation**: Focus on what should happen, not how it happens.\n- **Context awareness**: Testing tools should understand the application under test.\n\n## Community Guidelines\n\n- Be respectful and constructive in all interactions. See the [Code of Conduct][6] for more details.\n- Share knowledge generously—we're all learning in this emerging field.\n- Value diverse perspectives—they lead to more robust solutions.\n- Ask questions when unclear—clarity benefits everyone.\n\n## For First-Time Contributors\n\nIf you're new to open-source or AI-powered testing:\n\n1. Try running the demo and experimenting with the Alumnium API. Use the REPL (`poetry run python -i demo.py`) to explore functionality.\n2. Start with documentation improvements or simple bug fixes. Check out the [**good first issue**][7] label.\n3. Ask questions on GitHub, [Discord][8] or [Slack][9].\n4. Found a security issue? Please follow our [Security Policy][10] instead of opening a public issue.\n\n## Recognition\n\nAll contributors will be acknowledged in our releases and documentation. As an experimental project on the cutting edge of testing technology, your contributions here represent pioneering work in the field.\n\n---\n\nThank you for joining us in paving the road towards AI-powered test automation. Together, we can create more intuitive, maintainable, and powerful testing experiences.\n\n[1]: https://github.com/alumnium-hq/alumnium?tab=readme-ov-file\n[2]: https://alumnium.ai/docs/\n[3]: https://github.com/alumnium-hq/alumnium/issues\n[4]: https://alumnium.ai/docs/getting-started/configuration/\n[5]: https://www.conventionalcommits.org/en/v1.0.0/\n[6]: ./CODE_OF_CONDUCT.md\n[7]: https://github.com/alumnium-hq/alumnium/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22\n[8]: https://discord.gg/45hYBf3U\n[9]: https://seleniumhq.slack.com/channels/alumnium\n[10]: ./SECURITY.md\n[mise]: https://mise.jdx.dev/\n[mise-install]: https://mise.jdx.dev/installing-mise.html\n",
+        "bytes": 8749,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/alumnium-hq/alumnium/main/SECURITY.md",
+        "content": "# Security Policy\n\nAlumnium is an experimental project, but we take security seriously. Thank you for helping keep Alumnium and its users safe.\n\n## Reporting a Vulnerability\n\n**Please do not report security vulnerabilities through public GitHub issues, pull requests, Discord, or Slack.**\n\nInstead, use GitHub's private vulnerability reporting: [Report a vulnerability][1]. This opens a private advisory that only the maintainers can see.\n\nWhen reporting, please include as much of the following as you can:\n\n- The affected package (`alumnium` on PyPI, `alumnium` on npm, the Java client, the server, or the MCP) and version.\n- A description of the vulnerability and its potential impact.\n- Steps to reproduce, or a proof of concept.\n- Any suggested mitigation, if you have one.\n\n## What to Expect\n\n- We will acknowledge your report within 5 business days.\n- We will keep you informed as we investigate and work on a fix.\n- We will coordinate a disclosure timeline with you before publishing an advisory.\n- We will credit you in the advisory unless you prefer to remain anonymous.\n\nWe ask that you give us reasonable time to address the issue before disclosing it publicly.\n\n## Supported Versions\n\nAlumnium is pre-1.0 and under active development. Security fixes are applied to the latest release only.\n\n| Version        | Supported |\n| -------------- | --------- |\n| Latest release | ✅        |\n| Older releases | ❌        |\n\n## Scope\n\nThe following are generally out of scope for this policy and should be reported to the relevant upstream project instead:\n\n- Vulnerabilities in LLM providers (Anthropic, OpenAI, Google, etc.) or their SDKs.\n- Vulnerabilities in Selenium, Playwright, or Appium.\n- Issues that require running Alumnium against untrusted web pages or apps with an unprotected provider API key. Alumnium sends page content to your configured LLM provider by design; keep your keys and test targets under your control.\n\n[1]: https://github.com/alumnium-hq/alumnium/security/advisories/new\n",
+        "bytes": 2008,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/alumnium-hq/alumnium/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.\nWe pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our community include:\n\n- Demonstrating empathy and kindness toward other people\n- Being respectful of differing opinions, viewpoints, and experiences\n- Giving and gracefully accepting constructive feedback\n- Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience\n- Focusing on what is best not just for us as individuals, but for the overall community\n\nExamples of unacceptable behavior include:\n\n- The use of sexualized language or imagery, and sexual attention or advances of any kind\n- Trolling, insulting or derogatory comments, and personal or political attacks\n- Public or private harassment\n- Publishing others’ private information, such as a physical or email address, without their explicit permission\n- Other conduct which could reasonably be considered inappropriate in a professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\n## Our Scope\n\nThis Code of Conduct applies within all project spaces, and it also applies when an individual is representing the project or its community in public spaces. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at [Alex Rodionov](https://github.com/p0deje) / [Tatiana Shepeleva](https://github.com/sh3pik) . All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project’s leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the Contributor Covenant, version 1.4, available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\nFor answers to common questions about this code of conduct, see https://www.contributor-covenant.org/faq\n",
+        "bytes": 3267,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### MCP\n\n```sh\ncurl -LsSf https://alumnium.ai/install.sh | sh\n```\n\nThen add to your agent:\n\n```sh\nclaude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp\n```\n\nSee [MCP documentation][10] for configuration, different MCP modes, and running over HTTP.\n\n### Java\n\n```groovy\ndependencies {\n  testImplementation 'ai.alumnium:alumnium:0.24.0'\n  testRuntimeOnly    'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0'\n  // Add other platforms as needed\n}\n```\n\n### Python\n\n```bash\npip install alumnium\n```\n\n### TypeScript\n\n```bash\nnpm install alumnium\n```\n\nRefer to [documentation][8] for installation details on other MCP clients.",
+        "plainText": "### MCP sh curl -LsSf https://alumnium.ai/install.sh | sh Then add to your agent: sh claude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp See [MCP documentation][10] for configuration, different MCP modes, and running over HTTP. ### Java groovy dependencies { testImplementation 'ai.alumnium:alumnium:0.24.0' testRuntimeOnly 'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0' // Add other platforms as needed } ### Python bash pip install alumnium ### TypeScript bash npm install alumnium Refer to [documentation][8] for installation details on other MCP clients."
+      },
+      {
+        "title": "MCP",
+        "level": 3,
+        "markdown": "```sh\ncurl -LsSf https://alumnium.ai/install.sh | sh\n```\n\nThen add to your agent:\n\n```sh\nclaude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp\n```\n\nSee [MCP documentation][10] for configuration, different MCP modes, and running over HTTP.",
+        "plainText": "sh curl -LsSf https://alumnium.ai/install.sh | sh Then add to your agent: sh claude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp See [MCP documentation][10] for configuration, different MCP modes, and running over HTTP."
+      },
+      {
+        "title": "Java",
+        "level": 3,
+        "markdown": "```groovy\ndependencies {\n  testImplementation 'ai.alumnium:alumnium:0.24.0'\n  testRuntimeOnly    'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0'\n  // Add other platforms as needed\n}\n```",
+        "plainText": "groovy dependencies { testImplementation 'ai.alumnium:alumnium:0.24.0' testRuntimeOnly 'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0' // Add other platforms as needed }"
+      },
+      {
+        "title": "Python",
+        "level": 3,
+        "markdown": "```bash\npip install alumnium\n```",
+        "plainText": "bash pip install alumnium"
+      },
+      {
+        "title": "TypeScript",
+        "level": 3,
+        "markdown": "```bash\nnpm install alumnium\n```\n\nRefer to [documentation][8] for installation details on other MCP clients.",
+        "plainText": "bash npm install alumnium Refer to [documentation][8] for installation details on other MCP clients."
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "### MCP\n\n1. Run your agent (Claude Code).\n2. Tell it to open the URL and test your application.\n\n### Java\n\n```java\nimport ai.alumnium.Alumni;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\nclass AlumniumTest {\n    public static void main(String...args) {\n        ChromeDriver driver = new ChromeDriver();\n        Alumni al = new Alumni(driver);\n        driver.get(\"https://search.brave.com\");\n        al.act(\"type 'selenium' into the search field, then press 'Enter'\");\n        al.check(\"page title contains selenium\");\n        al.check(\"search results contain selenium.dev\");\n        al.quit();\n    }\n}\n```\n\n### Python\n\n```python\nimport os\nfrom alumnium import Alumni\nfrom selenium.webdriver import Chrome\n\nos.environ[\"OPENAI_API_KEY\"] = \"...\"\n\ndriver = Chrome()\ndriver.get(\"https://search.brave.com\")\n\nal = Alumni(driver)\nal.do(\"type 'selenium' into the search field, then press 'Enter'\")\nal.check(\"page title contains selenium\")\nal.check(\"search results contain selenium.dev\")\nassert al.get(\"atomic number\") == 34\n\nal.quit()\n```\n\n### TypeScript\n\n```ts\nimport { Alumni } from \"alumnium\";\nimport { Builder } from \"selenium-webdriver\";\n\nprocess.env.OPENAI_API_KEY = \"...\";\n\nconst driver = await new Builder().forBrowser(\"chrome\").build();\nconst al = new Alumni(driver);\n\nawait driver.get(\"https://search.brave.com\");\nawait al.do(\"type 'selenium' into the search field, then press 'Enter'\");\nawait al.check(\"page title contains selenium\");\nawait al.check(\"search results contain selenium.dev\");\nconsole.assert((await al.get(\"atomic number\")) === 34);\n\nawait al.quit();\n```\n\nCheck out [documentation][1] and more [Java][9], [Python][2] and [TypeScript][6] examples.",
+        "plainText": "### MCP 1. Run your agent (Claude Code). 2. Tell it to open the URL and test your application. ### Java java import ai.alumnium.Alumni; import org.openqa.selenium.chrome.ChromeDriver; class AlumniumTest { public static void main(String...args) { ChromeDriver driver = new ChromeDriver(); Alumni al = new Alumni(driver); driver.get(\"https://search.brave.com\"); al.act(\"type 'selenium' into the search field, then press 'Enter'\"); al.check(\"page title contains selenium\"); al.check(\"search results contain selenium.dev\"); al.quit(); } } ### Python python import os from alumnium import Alumni from selenium.webdriver import Chrome os.environ[\"OPENAI_API_KEY\"] = \"...\" driver = Chrome() driver.get(\"https://search.brave.com\") al = Alumni(driver) al.do(\"type 'selenium' into the search field, then press 'Enter'\") al.check(\"page title contains selenium\") al.check(\"search results contain selenium.dev\") assert al.get(\"atomic number\") == 34 al.quit() ### TypeScript ts import { Alumni } from \"alumnium\"; import { Builder } from \"selenium-webdriver\"; process.env.OPENAI_API_KEY = \"...\"; const driver = await new Builder().forBrowser(\"chrome\").build(); const al = new Alumni(driver); await driver.get(\"https://search.brave.com\"); await al.do(\"type 'selenium' into the search field, then press 'Enter'\"); await al.check(\"page title contains selenium\"); await al.check(\"search results contain selenium.dev\"); console.assert((await al.get(\"atomic number\")) === 34); await al.quit(); Check out [documentation][1] and more [Java][9], [Python][2] and [TypeScript][6] examples."
+      },
+      {
+        "title": "MCP",
+        "level": 3,
+        "markdown": "1. Run your agent (Claude Code).\n2. Tell it to open the URL and test your application.",
+        "plainText": "1. Run your agent (Claude Code). 2. Tell it to open the URL and test your application."
+      },
+      {
+        "title": "Java",
+        "level": 3,
+        "markdown": "```java\nimport ai.alumnium.Alumni;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\nclass AlumniumTest {\n    public static void main(String...args) {\n        ChromeDriver driver = new ChromeDriver();\n        Alumni al = new Alumni(driver);\n        driver.get(\"https://search.brave.com\");\n        al.act(\"type 'selenium' into the search field, then press 'Enter'\");\n        al.check(\"page title contains selenium\");\n        al.check(\"search results contain selenium.dev\");\n        al.quit();\n    }\n}\n```",
+        "plainText": "java import ai.alumnium.Alumni; import org.openqa.selenium.chrome.ChromeDriver; class AlumniumTest { public static void main(String...args) { ChromeDriver driver = new ChromeDriver(); Alumni al = new Alumni(driver); driver.get(\"https://search.brave.com\"); al.act(\"type 'selenium' into the search field, then press 'Enter'\"); al.check(\"page title contains selenium\"); al.check(\"search results contain selenium.dev\"); al.quit(); } }"
+      },
+      {
+        "title": "Python",
+        "level": 3,
+        "markdown": "```python\nimport os\nfrom alumnium import Alumni\nfrom selenium.webdriver import Chrome\n\nos.environ[\"OPENAI_API_KEY\"] = \"...\"\n\ndriver = Chrome()\ndriver.get(\"https://search.brave.com\")\n\nal = Alumni(driver)\nal.do(\"type 'selenium' into the search field, then press 'Enter'\")\nal.check(\"page title contains selenium\")\nal.check(\"search results contain selenium.dev\")\nassert al.get(\"atomic number\") == 34\n\nal.quit()\n```",
+        "plainText": "python import os from alumnium import Alumni from selenium.webdriver import Chrome os.environ[\"OPENAI_API_KEY\"] = \"...\" driver = Chrome() driver.get(\"https://search.brave.com\") al = Alumni(driver) al.do(\"type 'selenium' into the search field, then press 'Enter'\") al.check(\"page title contains selenium\") al.check(\"search results contain selenium.dev\") assert al.get(\"atomic number\") == 34 al.quit()"
+      },
+      {
+        "title": "TypeScript",
+        "level": 3,
+        "markdown": "```ts\nimport { Alumni } from \"alumnium\";\nimport { Builder } from \"selenium-webdriver\";\n\nprocess.env.OPENAI_API_KEY = \"...\";\n\nconst driver = await new Builder().forBrowser(\"chrome\").build();\nconst al = new Alumni(driver);\n\nawait driver.get(\"https://search.brave.com\");\nawait al.do(\"type 'selenium' into the search field, then press 'Enter'\");\nawait al.check(\"page title contains selenium\");\nawait al.check(\"search results contain selenium.dev\");\nconsole.assert((await al.get(\"atomic number\")) === 34);\n\nawait al.quit();\n```\n\nCheck out [documentation][1] and more [Java][9], [Python][2] and [TypeScript][6] examples.",
+        "plainText": "ts import { Alumni } from \"alumnium\"; import { Builder } from \"selenium-webdriver\"; process.env.OPENAI_API_KEY = \"...\"; const driver = await new Builder().forBrowser(\"chrome\").build(); const al = new Alumni(driver); await driver.get(\"https://search.brave.com\"); await al.do(\"type 'selenium' into the search field, then press 'Enter'\"); await al.check(\"page title contains selenium\"); await al.check(\"search results contain selenium.dev\"); console.assert((await al.get(\"atomic number\")) === 34); await al.quit(); Check out [documentation][1] and more [Java][9], [Python][2] and [TypeScript][6] examples."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "See the [contributing guidelines][4] for information on how to get involved in the project and develop locally.",
+        "plainText": "See the [contributing guidelines][4] for information on how to get involved in the project and develop locally."
+      },
+      {
+        "title": "Acknowledgments",
+        "level": 2,
+        "markdown": "[<img alt=\"TestMu AI\" src=\"https://assets.testmuai.com/resources/images/testmu-ai/footer/footerLogo.svg\" width=\"150\">][5]\n\nAlumnium is a member of the [TestMu AI][5] Open Source Program, which supports the project community and development with the necessary tools. Thank you! 💚\n\n[1]: https://alumnium.ai/docs/\n[2]: packages/python/examples/\n[3]: https://alumnium.ai/docs/getting-started/configuration/\n[4]: ./CONTRIBUTING.md\n[5]: https://www.testmuai.com/\n[6]: packages/typescript/alumnium/examples/\n[7]: https://alumnium.ai/blog/webvoyager-benchmark/\n[8]: https://alumnium.ai/docs/guides/mcp/\n[9]: packages/java/src/test/java/ai/alumnium/system\n[10]: https://alumnium.ai/docs/mcp/overview/",
+        "plainText": "[ ][5] Alumnium is a member of the [TestMu AI][5] Open Source Program, which supports the project community and development with the necessary tools. Thank you! 💚 [1]: https://alumnium.ai/docs/ [2]: packages/python/examples/ [3]: https://alumnium.ai/docs/getting-started/configuration/ [4]: ./CONTRIBUTING.md [5]: https://www.testmuai.com/ [6]: packages/typescript/alumnium/examples/ [7]: https://alumnium.ai/blog/webvoyager-benchmark/ [8]: https://alumnium.ai/docs/guides/mcp/ [9]: packages/java/src/test/java/ai/alumnium/system [10]: https://alumnium.ai/docs/mcp/overview/"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "curl -LsSf https://alumnium.ai/install.sh | sh",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "claude mcp add alumnium --env OPENAI_API_KEY=... -- alumnium mcp",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "groovy",
+        "code": "dependencies {\n  testImplementation 'ai.alumnium:alumnium:0.24.0'\n  testRuntimeOnly    'ai.alumnium:alumnium-cli-darwin-arm64:0.24.0'\n  // Add other platforms as needed\n}",
+        "lineStart": 41,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "pip install alumnium",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "npm install alumnium",
+        "lineStart": 57,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "import ai.alumnium.Alumni;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\nclass AlumniumTest {\n    public static void main(String...args) {\n        ChromeDriver driver = new ChromeDriver();\n        Alumni al = new Alumni(driver);\n        driver.get(\"https://search.brave.com\");\n        al.act(\"type 'selenium' into the search field, then press 'Enter'\");\n        al.check(\"page title contains selenium\");\n        al.check(\"search results contain selenium.dev\");\n        al.quit();\n    }\n}",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "import os\nfrom alumnium import Alumni\nfrom selenium.webdriver import Chrome\n\nos.environ[\"OPENAI_API_KEY\"] = \"...\"\n\ndriver = Chrome()\ndriver.get(\"https://search.brave.com\")\n\nal = Alumni(driver)\nal.do(\"type 'selenium' into the search field, then press 'Enter'\")\nal.check(\"page title contains selenium\")\nal.check(\"search results contain selenium.dev\")\nassert al.get(\"atomic number\") == 34\n\nal.quit()",
+        "lineStart": 91,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "ts",
+        "code": "import { Alumni } from \"alumnium\";\nimport { Builder } from \"selenium-webdriver\";\n\nprocess.env.OPENAI_API_KEY = \"...\";\n\nconst driver = await new Builder().forBrowser(\"chrome\").build();\nconst al = new Alumni(driver);\n\nawait driver.get(\"https://search.brave.com\");\nawait al.do(\"type 'selenium' into the search field, then press 'Enter'\");\nawait al.check(\"page title contains selenium\");\nawait al.check(\"search results contain selenium.dev\");\nconsole.assert((await al.get(\"atomic number\")) === 34);\n\nawait al.quit();",
+        "lineStart": 112,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

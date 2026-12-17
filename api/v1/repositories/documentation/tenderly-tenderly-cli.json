@@ -1,0 +1,324 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-tenderly-tenderly-cli",
+    "slug": "tenderly-tenderly-cli",
+    "fullName": "Tenderly/tenderly-cli",
+    "repositoryUrl": "https://github.com/Tenderly/tenderly-cli",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/README.md",
+      "bytes": 8092,
+      "truncated": false,
+      "content": "# Tenderly CLI\n\n[![GitHub tag (latest SemVer)](https://img.shields.io/github/tag/Tenderly/tenderly-cli.svg?label=Latest%20Version)](https://github.com/Tenderly/tenderly-cli)\n\nTenderly CLI is a suite of development tools that allows you to debug, monitor and track the execution of your smart\ncontracts. \n\nFor smart contract verification in Tenderly, follow the [Foundry verification guide](https://docs.tenderly.co/contract-verification/foundry) and [Hardhat verification guide](https://docs.tenderly.co/contract-verification/hardhat).\n\n## Table of Contents\n\n* [Installation](#installation)\n* [Usage](#usage)\n    * [Login](#login)\n    * [Init](#init)\n    * [Push](#push)\n    * [Check for updates](#check-for-updates)\n    * [Version](#version)\n    * [Who am I?](#who-am-i)\n    * [Logout](#logout)\n\n## Installation\n\n### macOS\n\nYou can install the Tenderly CLI via the [Homebrew package manager](https://brew.sh/):\n\n```\nbrew tap tenderly/tenderly\nbrew install tenderly\n```\n\nOr if you prefer you can also install by using cURL and running our installation script:\n\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh\n```\n\n### Linux\n\nYou can install the Tenderly CLI by using cURL and running our installation script.\n\nWith `root` privileges user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh\n```\n\nOr with `sudo` user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh\n```\n\n\n### Windows\n\nGo to the [release page](https://github.com/Tenderly/tenderly-cli/releases), download the latest version and put it\nsomewhere in your `$PATH`.\n\n### Updating\n\nYou can check the current version of the CLI by running:\n\n```\ntenderly version\n```\n\nTo upgrade it via Homebrew:\n\n```\nbrew upgrade tenderly\n```\n\n## Usage\n\n### Login\n\nThe `login` command is used to authenticate the Tenderly CLI with\nyour [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly login\n```\n\n#### Command Flags\n\n| Flag | Default | Description                                                            |\n| --- | --- |------------------------------------------------------------------------|\n| --authentication-method | / | Pick the authentication method. Possible values are email or access-key |\n| --email | / | The email used when authentication method is email                     |\n| --password | / | The password used when authentication method is email                  |\n| --access-key | / | The token used when authentication method is access-key         |\n| --force | false | Don't check if you are already logged in                               |\n| --help | / | Help for login command                                                 |\n\n### Init\n\nThe `init` command is used to connect your local project directory with a project in\nthe [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly init\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --project | / | The project name used for generating the configuration file |\n| --create-project | false | Creates the project provided by the --project flag if it doesn't exist |\n| --re-init | false | Force initializes the project if it was already initialized |\n| --help | / | Help for init command |\n\n### Example how to initialize tenderly project\n\nFor Tenderly CLI to work you need to have a `deployments` directory inside your project. You can generate that one\nusing [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme.)\n\n1. To install hardhat-tenderly run.\n\n```bash\nnpm install --save-dev @tenderly/hardhat-tenderly\n```\n\n2. Add the following statement to your `hardhat.config.js`:\n\n```js\nrequire(\"@tenderly/hardhat-tenderly\");\n```\n\nOr, if you are using typescript:\n\n```js\nimport \"@tenderly/hardhat-tenderly\"\n```\n\n3. Then you need to call it from your scripts (using ethers to deploy a contract):\n\n```js\nconst Greeter = await ethers.getContractFactory(\"Greeter\");\nconst greeter = await Greeter.deploy(\"Hello, Hardhat!\");\n\nawait greeter.deployed()\n\nawait hre.tenderly.persistArtifacts({\n    name: \"Greeter\",\n    address: greeter.address,\n})\n```\n\n`persistArtifacts` accept variadic parameters:\n\n```js\nconst contracts = [\n    {\n        name: \"Greeter\",\n        address: \"123\"\n    },\n    {\n        name: \"Greeter2\",\n        address: \"456\"\n    }\n]\n\nawait hre.tenderly.persistArtifacts(...contracts)\n```\n\n4. Run: `npx hardhat compile` to compile contracts\n5. Run: `npx hardhat node --network hardhat` to start a local node\n6. Run: `npx hardhat run scripts/sample-script.js --network localhost` to run a script\n7. And at the end now when `deployments` directory was built you can run `tenderly init`\n\n### Push\n\nIf you are using Hardhat, take a look at [docs](https://docs.tenderly.co/monitoring/smart-contract-verification/verifying-contracts-using-the-tenderly-hardhat-plugin) instead of using this command.\n\nThe `push` command is used to add your contracts to the [Tenderly Dashboard](https://dashboard.tenderly.co).\n\nNote that the `push` command is used **only** for adding contracts that are deployed to a public network.\n\n```\ntenderly contracts push\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to push |\n| --tag | / | Optional tag used for filtering and referencing pushed contracts |\n| --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) |\n| --help | / | Help for push command |\n\n#### Advanced usage\n\nIt is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and\ntheir networks. To do this remove the already provided `project_slug` property and replace it with the `projects`\nproperty like the example below;\n\n```yaml\nprojects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:\n  # if the networks property is not provided or is empty the project will be pushed to all of the migrated networks\n  company-account/my-other-project:\n  # if you want to push to a shared project provide the full project identifier\n  # the identifier can be found in your Tenderly dashboard under the projects name\n```\n\n### Verify\n\nThe `verify` command uploads your smart contracts and verifies them on [Tenderly](https://tenderly.co).\n\n```\ntenderly contracts verify\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to verify |\n| --help | / | Help for verify command |\n\n### Check for updates\n\nThe `update-check` command checks if there is a new version of the Tenderly CLI and gives update instructions and\nchangelog information.\n\n### Version\n\nThe `version` command prints out the current version of the Tenderly CLI.\n\n```\ntenderly version\n```\n\n### Who am I?\n\nThe `whoami` command prints out basic information about the currently logged in account\n\n```\ntenderly whoami\n```\n\n### Logout\n\nThe `logout` command disconnects your local Tenderly CLI from your [Tenderly Dashboard](https://dashboard.tenderly.co)\n\n```\ntenderly logout\n```\n\n### Global Flags\n\nIn addition to command specific flags, the following flags can be passed to any command\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --debug | false | Turn on debug level logging |\n| --output | text | Which output mode to use: text or json. If not provided. text output will be used. |\n| --global-config | config | Global configuration file name (without the extension) |\n| --project-config | tenderly | Project configuration file name (without the extension) |\n| --project-dir | \"./\" | The directory in which your Truffle project resides |\n\n## Report Bugs / Feedback\n\nWe look forward to any feedback you want to share with us or if you're stuck with a problem you can contact us\nat [support@tenderly.co](mailto:support@tenderly.co).\n\n-----\n\nMade with ♥ by [Tenderly](https://tenderly.co)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Tenderly CLI",
+        "level": 1,
+        "markdown": "[![GitHub tag (latest SemVer)](https://img.shields.io/github/tag/Tenderly/tenderly-cli.svg?label=Latest%20Version)](https://github.com/Tenderly/tenderly-cli)\n\nTenderly CLI is a suite of development tools that allows you to debug, monitor and track the execution of your smart\ncontracts. \n\nFor smart contract verification in Tenderly, follow the [Foundry verification guide](https://docs.tenderly.co/contract-verification/foundry) and [Hardhat verification guide](https://docs.tenderly.co/contract-verification/hardhat).\n\n## Table of Contents\n\n* [Installation](#installation)\n* [Usage](#usage)\n    * [Login](#login)\n    * [Init](#init)\n    * [Push](#push)\n    * [Check for updates](#check-for-updates)\n    * [Version](#version)\n    * [Who am I?](#who-am-i)\n    * [Logout](#logout)\n\n## Installation\n\n### macOS\n\nYou can install the Tenderly CLI via the [Homebrew package manager](https://brew.sh/):\n\n```\nbrew tap tenderly/tenderly\nbrew install tenderly\n```\n\nOr if you prefer you can also install by using cURL and running our installation script:\n\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh\n```\n\n### Linux\n\nYou can install the Tenderly CLI by using cURL and running our installation script.\n\nWith `root` privileges user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh\n```\n\nOr with `sudo` user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh\n```\n\n\n### Windows\n\nGo to the [release page](https://github.com/Tenderly/tenderly-cli/releases), download the latest version and put it\nsomewhere in your `$PATH`.\n\n### Updating\n\nYou can check the current version of the CLI by running:\n\n```\ntenderly version\n```\n\nTo upgrade it via Homebrew:\n\n```\nbrew upgrade tenderly\n```\n\n## Usage\n\n### Login\n\nThe `login` command is used to authenticate the Tenderly CLI with\nyour [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly login\n```\n\n#### Command Flags\n\n| Flag | Default | Description                                                            |\n| --- | --- |------------------------------------------------------------------------|\n| --authentication-method | / | Pick the authentication method. Possible values are email or access-key |\n| --email | / | The email used when authentication method is email                     |\n| --password | / | The password used when authentication method is email                  |\n| --access-key | / | The token used when authentication method is access-key         |\n| --force | false | Don't check if you are already logged in                               |\n| --help | / | Help for login command                                                 |\n\n### Init\n\nThe `init` command is used to connect your local project directory with a project in\nthe [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly init\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --project | / | The project name used for generating the configuration file |\n| --create-project | false | Creates the project provided by the --project flag if it doesn't exist |\n| --re-init | false | Force initializes the project if it was already initialized |\n| --help | / | Help for init command |\n\n### Example how to initialize tenderly project\n\nFor Tenderly CLI to work you need to have a `deployments` directory inside your project. You can generate that one\nusing [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme.)\n\n1. To install hardhat-tenderly run.\n\n```bash\nnpm install --save-dev @tenderly/hardhat-tenderly\n```\n\n2. Add the following statement to your `hardhat.config.js`:\n\n```js\nrequire(\"@tenderly/hardhat-tenderly\");\n```\n\nOr, if you are using typescript:\n\n```js\nimport \"@tenderly/hardhat-tenderly\"\n```\n\n3. Then you need to call it from your scripts (using ethers to deploy a contract):\n\n```js\nconst Greeter = await ethers.getContractFactory(\"Greeter\");\nconst greeter = await Greeter.deploy(\"Hello, Hardhat!\");\n\nawait greeter.deployed()\n\nawait hre.tenderly.persistArtifacts({\n    name: \"Greeter\",\n    address: greeter.address,\n})\n```\n\n`persistArtifacts` accept variadic parameters:\n\n```js\nconst contracts = [\n    {\n        name: \"Greeter\",\n        address: \"123\"\n    },\n    {\n        name: \"Greeter2\",\n        address: \"456\"\n    }\n]\n\nawait hre.tenderly.persistArtifacts(...contracts)\n```\n\n4. Run: `npx hardhat compile` to compile contracts\n5. Run: `npx hardhat node --network hardhat` to start a local node\n6. Run: `npx hardhat run scripts/sample-script.js --network localhost` to run a script\n7. And at the end now when `deployments` directory was built you can run `tenderly init`\n\n### Push\n\nIf you are using Hardhat, take a look at [docs](https://docs.tenderly.co/monitoring/smart-contract-verification/verifying-contracts-using-the-tenderly-hardhat-plugin) instead of using this command.\n\nThe `push` command is used to add your contracts to the [Tenderly Dashboard](https://dashboard.tenderly.co).\n\nNote that the `push` command is used **only** for adding contracts that are deployed to a public network.\n\n```\ntenderly contracts push\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to push |\n| --tag | / | Optional tag used for filtering and referencing pushed contracts |\n| --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) |\n| --help | / | Help for push command |\n\n#### Advanced usage\n\nIt is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and\ntheir networks. To do this remove the already provided `project_slug` property and replace it with the `projects`\nproperty like the example below;\n\n```yaml\nprojects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:",
+        "plainText": "Tenderly CLI is a suite of development tools that allows you to debug, monitor and track the execution of your smart contracts. For smart contract verification in Tenderly, follow the Foundry verification guide and Hardhat verification guide. ## Table of Contents * Installation * Usage * Login * Init * Push * Check for updates * Version * Who am I? * Logout ## Installation ### macOS You can install the Tenderly CLI via the Homebrew package manager: brew tap tenderly/tenderly brew install tenderly Or if you prefer you can also install by using cURL and running our installation script: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh ### Linux You can install the Tenderly CLI by using cURL and running our installation script. With root privileges user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh Or with sudo user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh ### Windows Go to the release page, download the latest version and put it somewhere in your $PATH. ### Updating You can check the current version of the CLI by running: tenderly version To upgrade it via Homebrew: brew upgrade tenderly ## Usage ### Login The login command is used to authenticate the Tenderly CLI with your Tenderly Dashboard. tenderly login #### Command Flags | Flag | Default | Description | | --- | --- |------------------------------------------------------------------------| | --authentication-method | / | Pick the authentication method. Possible values are email or access-key | | --email | / | The email used when authentication method is email | | --password | / | The password used when authentication method is email | | --access-key | / | The token used when authentication method is access-key | | --force | false | Don't check if you are already logged in | | --help | / | Help for login command | ### Init The init command is used to connect your local project directory with a project in the Tenderly Dashboard. tenderly init #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --project | / | The project name used for generating the configuration file | | --create-project | false | Creates the project provided by the --project flag if it doesn't exist | | --re-init | false | Force initializes the project if it was already initialized | | --help | / | Help for init command | ### Example how to initialize tenderly project For Tenderly CLI to work you need to have a deployments directory inside your project. You can generate that one using hardhat-tenderly 1. To install hardhat-tenderly run. bash npm install --save-dev @tenderly/hardhat-tenderly 2. Add the following statement to your hardhat.config.js: js require(\"@tenderly/hardhat-tenderly\"); Or, if you are using typescript: js import \"@tenderly/hardhat-tenderly\" 3. Then you need to call it from your scripts (using ethers to deploy a contract): js const Greeter = await ethers.getContractFactory(\"Greeter\"); const greeter = await Greeter.deploy(\"Hello, Hardhat!\"); await greeter.deployed() await hre.tenderly.persistArtifacts({ name: \"Greeter\", address: greeter.address, }) persistArtifacts accept variadic parameters: js const contracts = [ { name: \"Greeter\", address: \"123\" }, { name: \"Greeter2\", address: \"456\" } ] await hre.tenderly.persistArtifacts(...contracts) 4. Run: npx hardhat compile to compile contracts 5. Run: npx hardhat node --network hardhat to start a local node 6. Run: npx hardhat run scripts/sample-script.js --network localhost to run a script 7. And at the end now when deployments directory was built you can run tenderly init ### Push If you are using Hardhat, take a look at docs instead of using this command. The push command is used to add your contracts to the Tenderly Dashboard. Note that the push command is used **only** for adding contracts that are deployed to a public network. tenderly contracts push #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to push | | --tag | / | Optional tag used for filtering and referencing pushed contracts | | --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) | | --help | / | Help for push command | #### Advanced usage It is possible to push to multiple projects by editing the tenderly.yaml file and providing a map of projects and their networks. To do this remove the already provided project_slug property and replace it with the projects property like the example below; yaml projects: # running tenderly push will push the smart contracts to all of the provided projects my-cool-project: networks: - \"1\" # mainnet - \"5\" # goerli my-other-project:"
+      },
+      {
+        "title": "Table of Contents",
+        "level": 2,
+        "markdown": "* [Installation](#installation)\n* [Usage](#usage)\n    * [Login](#login)\n    * [Init](#init)\n    * [Push](#push)\n    * [Check for updates](#check-for-updates)\n    * [Version](#version)\n    * [Who am I?](#who-am-i)\n    * [Logout](#logout)",
+        "plainText": "* Installation * Usage * Login * Init * Push * Check for updates * Version * Who am I? * Logout"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### macOS\n\nYou can install the Tenderly CLI via the [Homebrew package manager](https://brew.sh/):\n\n```\nbrew tap tenderly/tenderly\nbrew install tenderly\n```\n\nOr if you prefer you can also install by using cURL and running our installation script:\n\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh\n```\n\n### Linux\n\nYou can install the Tenderly CLI by using cURL and running our installation script.\n\nWith `root` privileges user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh\n```\n\nOr with `sudo` user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh\n```\n\n\n### Windows\n\nGo to the [release page](https://github.com/Tenderly/tenderly-cli/releases), download the latest version and put it\nsomewhere in your `$PATH`.\n\n### Updating\n\nYou can check the current version of the CLI by running:\n\n```\ntenderly version\n```\n\nTo upgrade it via Homebrew:\n\n```\nbrew upgrade tenderly\n```",
+        "plainText": "### macOS You can install the Tenderly CLI via the Homebrew package manager: brew tap tenderly/tenderly brew install tenderly Or if you prefer you can also install by using cURL and running our installation script: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh ### Linux You can install the Tenderly CLI by using cURL and running our installation script. With root privileges user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh Or with sudo user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh ### Windows Go to the release page, download the latest version and put it somewhere in your $PATH. ### Updating You can check the current version of the CLI by running: tenderly version To upgrade it via Homebrew: brew upgrade tenderly"
+      },
+      {
+        "title": "macOS",
+        "level": 3,
+        "markdown": "You can install the Tenderly CLI via the [Homebrew package manager](https://brew.sh/):\n\n```\nbrew tap tenderly/tenderly\nbrew install tenderly\n```\n\nOr if you prefer you can also install by using cURL and running our installation script:\n\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh\n```",
+        "plainText": "You can install the Tenderly CLI via the Homebrew package manager: brew tap tenderly/tenderly brew install tenderly Or if you prefer you can also install by using cURL and running our installation script: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh"
+      },
+      {
+        "title": "Linux",
+        "level": 3,
+        "markdown": "You can install the Tenderly CLI by using cURL and running our installation script.\n\nWith `root` privileges user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh\n```\n\nOr with `sudo` user:\n```\ncurl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh\n```",
+        "plainText": "You can install the Tenderly CLI by using cURL and running our installation script. With root privileges user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh Or with sudo user: curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh"
+      },
+      {
+        "title": "Windows",
+        "level": 3,
+        "markdown": "Go to the [release page](https://github.com/Tenderly/tenderly-cli/releases), download the latest version and put it\nsomewhere in your `$PATH`.",
+        "plainText": "Go to the release page, download the latest version and put it somewhere in your $PATH."
+      },
+      {
+        "title": "Updating",
+        "level": 3,
+        "markdown": "You can check the current version of the CLI by running:\n\n```\ntenderly version\n```\n\nTo upgrade it via Homebrew:\n\n```\nbrew upgrade tenderly\n```",
+        "plainText": "You can check the current version of the CLI by running: tenderly version To upgrade it via Homebrew: brew upgrade tenderly"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "### Login\n\nThe `login` command is used to authenticate the Tenderly CLI with\nyour [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly login\n```\n\n#### Command Flags\n\n| Flag | Default | Description                                                            |\n| --- | --- |------------------------------------------------------------------------|\n| --authentication-method | / | Pick the authentication method. Possible values are email or access-key |\n| --email | / | The email used when authentication method is email                     |\n| --password | / | The password used when authentication method is email                  |\n| --access-key | / | The token used when authentication method is access-key         |\n| --force | false | Don't check if you are already logged in                               |\n| --help | / | Help for login command                                                 |\n\n### Init\n\nThe `init` command is used to connect your local project directory with a project in\nthe [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly init\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --project | / | The project name used for generating the configuration file |\n| --create-project | false | Creates the project provided by the --project flag if it doesn't exist |\n| --re-init | false | Force initializes the project if it was already initialized |\n| --help | / | Help for init command |\n\n### Example how to initialize tenderly project\n\nFor Tenderly CLI to work you need to have a `deployments` directory inside your project. You can generate that one\nusing [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme.)\n\n1. To install hardhat-tenderly run.\n\n```bash\nnpm install --save-dev @tenderly/hardhat-tenderly\n```\n\n2. Add the following statement to your `hardhat.config.js`:\n\n```js\nrequire(\"@tenderly/hardhat-tenderly\");\n```\n\nOr, if you are using typescript:\n\n```js\nimport \"@tenderly/hardhat-tenderly\"\n```\n\n3. Then you need to call it from your scripts (using ethers to deploy a contract):\n\n```js\nconst Greeter = await ethers.getContractFactory(\"Greeter\");\nconst greeter = await Greeter.deploy(\"Hello, Hardhat!\");\n\nawait greeter.deployed()\n\nawait hre.tenderly.persistArtifacts({\n    name: \"Greeter\",\n    address: greeter.address,\n})\n```\n\n`persistArtifacts` accept variadic parameters:\n\n```js\nconst contracts = [\n    {\n        name: \"Greeter\",\n        address: \"123\"\n    },\n    {\n        name: \"Greeter2\",\n        address: \"456\"\n    }\n]\n\nawait hre.tenderly.persistArtifacts(...contracts)\n```\n\n4. Run: `npx hardhat compile` to compile contracts\n5. Run: `npx hardhat node --network hardhat` to start a local node\n6. Run: `npx hardhat run scripts/sample-script.js --network localhost` to run a script\n7. And at the end now when `deployments` directory was built you can run `tenderly init`\n\n### Push\n\nIf you are using Hardhat, take a look at [docs](https://docs.tenderly.co/monitoring/smart-contract-verification/verifying-contracts-using-the-tenderly-hardhat-plugin) instead of using this command.\n\nThe `push` command is used to add your contracts to the [Tenderly Dashboard](https://dashboard.tenderly.co).\n\nNote that the `push` command is used **only** for adding contracts that are deployed to a public network.\n\n```\ntenderly contracts push\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to push |\n| --tag | / | Optional tag used for filtering and referencing pushed contracts |\n| --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) |\n| --help | / | Help for push command |\n\n#### Advanced usage\n\nIt is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and\ntheir networks. To do this remove the already provided `project_slug` property and replace it with the `projects`\nproperty like the example below;\n\n```yaml\nprojects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:",
+        "plainText": "### Login The login command is used to authenticate the Tenderly CLI with your Tenderly Dashboard. tenderly login #### Command Flags | Flag | Default | Description | | --- | --- |------------------------------------------------------------------------| | --authentication-method | / | Pick the authentication method. Possible values are email or access-key | | --email | / | The email used when authentication method is email | | --password | / | The password used when authentication method is email | | --access-key | / | The token used when authentication method is access-key | | --force | false | Don't check if you are already logged in | | --help | / | Help for login command | ### Init The init command is used to connect your local project directory with a project in the Tenderly Dashboard. tenderly init #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --project | / | The project name used for generating the configuration file | | --create-project | false | Creates the project provided by the --project flag if it doesn't exist | | --re-init | false | Force initializes the project if it was already initialized | | --help | / | Help for init command | ### Example how to initialize tenderly project For Tenderly CLI to work you need to have a deployments directory inside your project. You can generate that one using hardhat-tenderly 1. To install hardhat-tenderly run. bash npm install --save-dev @tenderly/hardhat-tenderly 2. Add the following statement to your hardhat.config.js: js require(\"@tenderly/hardhat-tenderly\"); Or, if you are using typescript: js import \"@tenderly/hardhat-tenderly\" 3. Then you need to call it from your scripts (using ethers to deploy a contract): js const Greeter = await ethers.getContractFactory(\"Greeter\"); const greeter = await Greeter.deploy(\"Hello, Hardhat!\"); await greeter.deployed() await hre.tenderly.persistArtifacts({ name: \"Greeter\", address: greeter.address, }) persistArtifacts accept variadic parameters: js const contracts = [ { name: \"Greeter\", address: \"123\" }, { name: \"Greeter2\", address: \"456\" } ] await hre.tenderly.persistArtifacts(...contracts) 4. Run: npx hardhat compile to compile contracts 5. Run: npx hardhat node --network hardhat to start a local node 6. Run: npx hardhat run scripts/sample-script.js --network localhost to run a script 7. And at the end now when deployments directory was built you can run tenderly init ### Push If you are using Hardhat, take a look at docs instead of using this command. The push command is used to add your contracts to the Tenderly Dashboard. Note that the push command is used **only** for adding contracts that are deployed to a public network. tenderly contracts push #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to push | | --tag | / | Optional tag used for filtering and referencing pushed contracts | | --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) | | --help | / | Help for push command | #### Advanced usage It is possible to push to multiple projects by editing the tenderly.yaml file and providing a map of projects and their networks. To do this remove the already provided project_slug property and replace it with the projects property like the example below; yaml projects: # running tenderly push will push the smart contracts to all of the provided projects my-cool-project: networks: - \"1\" # mainnet - \"5\" # goerli my-other-project:"
+      },
+      {
+        "title": "Login",
+        "level": 3,
+        "markdown": "The `login` command is used to authenticate the Tenderly CLI with\nyour [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly login\n```\n\n#### Command Flags\n\n| Flag | Default | Description                                                            |\n| --- | --- |------------------------------------------------------------------------|\n| --authentication-method | / | Pick the authentication method. Possible values are email or access-key |\n| --email | / | The email used when authentication method is email                     |\n| --password | / | The password used when authentication method is email                  |\n| --access-key | / | The token used when authentication method is access-key         |\n| --force | false | Don't check if you are already logged in                               |\n| --help | / | Help for login command                                                 |",
+        "plainText": "The login command is used to authenticate the Tenderly CLI with your Tenderly Dashboard. tenderly login #### Command Flags | Flag | Default | Description | | --- | --- |------------------------------------------------------------------------| | --authentication-method | / | Pick the authentication method. Possible values are email or access-key | | --email | / | The email used when authentication method is email | | --password | / | The password used when authentication method is email | | --access-key | / | The token used when authentication method is access-key | | --force | false | Don't check if you are already logged in | | --help | / | Help for login command |"
+      },
+      {
+        "title": "Command Flags",
+        "level": 4,
+        "markdown": "| Flag | Default | Description                                                            |\n| --- | --- |------------------------------------------------------------------------|\n| --authentication-method | / | Pick the authentication method. Possible values are email or access-key |\n| --email | / | The email used when authentication method is email                     |\n| --password | / | The password used when authentication method is email                  |\n| --access-key | / | The token used when authentication method is access-key         |\n| --force | false | Don't check if you are already logged in                               |\n| --help | / | Help for login command                                                 |",
+        "plainText": "| Flag | Default | Description | | --- | --- |------------------------------------------------------------------------| | --authentication-method | / | Pick the authentication method. Possible values are email or access-key | | --email | / | The email used when authentication method is email | | --password | / | The password used when authentication method is email | | --access-key | / | The token used when authentication method is access-key | | --force | false | Don't check if you are already logged in | | --help | / | Help for login command |"
+      },
+      {
+        "title": "Init",
+        "level": 3,
+        "markdown": "The `init` command is used to connect your local project directory with a project in\nthe [Tenderly Dashboard](https://dashboard.tenderly.co).\n\n```\ntenderly init\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --project | / | The project name used for generating the configuration file |\n| --create-project | false | Creates the project provided by the --project flag if it doesn't exist |\n| --re-init | false | Force initializes the project if it was already initialized |\n| --help | / | Help for init command |",
+        "plainText": "The init command is used to connect your local project directory with a project in the Tenderly Dashboard. tenderly init #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --project | / | The project name used for generating the configuration file | | --create-project | false | Creates the project provided by the --project flag if it doesn't exist | | --re-init | false | Force initializes the project if it was already initialized | | --help | / | Help for init command |"
+      },
+      {
+        "title": "Command Flags",
+        "level": 4,
+        "markdown": "| Flag | Default | Description |\n| --- | --- | --- |\n| --project | / | The project name used for generating the configuration file |\n| --create-project | false | Creates the project provided by the --project flag if it doesn't exist |\n| --re-init | false | Force initializes the project if it was already initialized |\n| --help | / | Help for init command |",
+        "plainText": "| Flag | Default | Description | | --- | --- | --- | | --project | / | The project name used for generating the configuration file | | --create-project | false | Creates the project provided by the --project flag if it doesn't exist | | --re-init | false | Force initializes the project if it was already initialized | | --help | / | Help for init command |"
+      },
+      {
+        "title": "Example how to initialize tenderly project",
+        "level": 3,
+        "markdown": "For Tenderly CLI to work you need to have a `deployments` directory inside your project. You can generate that one\nusing [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme.)\n\n1. To install hardhat-tenderly run.\n\n```bash\nnpm install --save-dev @tenderly/hardhat-tenderly\n```\n\n2. Add the following statement to your `hardhat.config.js`:\n\n```js\nrequire(\"@tenderly/hardhat-tenderly\");\n```\n\nOr, if you are using typescript:\n\n```js\nimport \"@tenderly/hardhat-tenderly\"\n```\n\n3. Then you need to call it from your scripts (using ethers to deploy a contract):\n\n```js\nconst Greeter = await ethers.getContractFactory(\"Greeter\");\nconst greeter = await Greeter.deploy(\"Hello, Hardhat!\");\n\nawait greeter.deployed()\n\nawait hre.tenderly.persistArtifacts({\n    name: \"Greeter\",\n    address: greeter.address,\n})\n```\n\n`persistArtifacts` accept variadic parameters:\n\n```js\nconst contracts = [\n    {\n        name: \"Greeter\",\n        address: \"123\"\n    },\n    {\n        name: \"Greeter2\",\n        address: \"456\"\n    }\n]\n\nawait hre.tenderly.persistArtifacts(...contracts)\n```\n\n4. Run: `npx hardhat compile` to compile contracts\n5. Run: `npx hardhat node --network hardhat` to start a local node\n6. Run: `npx hardhat run scripts/sample-script.js --network localhost` to run a script\n7. And at the end now when `deployments` directory was built you can run `tenderly init`",
+        "plainText": "For Tenderly CLI to work you need to have a deployments directory inside your project. You can generate that one using hardhat-tenderly 1. To install hardhat-tenderly run. bash npm install --save-dev @tenderly/hardhat-tenderly 2. Add the following statement to your hardhat.config.js: js require(\"@tenderly/hardhat-tenderly\"); Or, if you are using typescript: js import \"@tenderly/hardhat-tenderly\" 3. Then you need to call it from your scripts (using ethers to deploy a contract): js const Greeter = await ethers.getContractFactory(\"Greeter\"); const greeter = await Greeter.deploy(\"Hello, Hardhat!\"); await greeter.deployed() await hre.tenderly.persistArtifacts({ name: \"Greeter\", address: greeter.address, }) persistArtifacts accept variadic parameters: js const contracts = [ { name: \"Greeter\", address: \"123\" }, { name: \"Greeter2\", address: \"456\" } ] await hre.tenderly.persistArtifacts(...contracts) 4. Run: npx hardhat compile to compile contracts 5. Run: npx hardhat node --network hardhat to start a local node 6. Run: npx hardhat run scripts/sample-script.js --network localhost to run a script 7. And at the end now when deployments directory was built you can run tenderly init"
+      },
+      {
+        "title": "Push",
+        "level": 3,
+        "markdown": "If you are using Hardhat, take a look at [docs](https://docs.tenderly.co/monitoring/smart-contract-verification/verifying-contracts-using-the-tenderly-hardhat-plugin) instead of using this command.\n\nThe `push` command is used to add your contracts to the [Tenderly Dashboard](https://dashboard.tenderly.co).\n\nNote that the `push` command is used **only** for adding contracts that are deployed to a public network.\n\n```\ntenderly contracts push\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to push |\n| --tag | / | Optional tag used for filtering and referencing pushed contracts |\n| --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) |\n| --help | / | Help for push command |\n\n#### Advanced usage\n\nIt is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and\ntheir networks. To do this remove the already provided `project_slug` property and replace it with the `projects`\nproperty like the example below;\n\n```yaml\nprojects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:",
+        "plainText": "If you are using Hardhat, take a look at docs instead of using this command. The push command is used to add your contracts to the Tenderly Dashboard. Note that the push command is used **only** for adding contracts that are deployed to a public network. tenderly contracts push #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to push | | --tag | / | Optional tag used for filtering and referencing pushed contracts | | --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) | | --help | / | Help for push command | #### Advanced usage It is possible to push to multiple projects by editing the tenderly.yaml file and providing a map of projects and their networks. To do this remove the already provided project_slug property and replace it with the projects property like the example below; yaml projects: # running tenderly push will push the smart contracts to all of the provided projects my-cool-project: networks: - \"1\" # mainnet - \"5\" # goerli my-other-project:"
+      },
+      {
+        "title": "Command Flags",
+        "level": 4,
+        "markdown": "| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to push |\n| --tag | / | Optional tag used for filtering and referencing pushed contracts |\n| --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) |\n| --help | / | Help for push command |",
+        "plainText": "| Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to push | | --tag | / | Optional tag used for filtering and referencing pushed contracts | | --project-slug | / | Optional project slug used to pick only one project to push (see advanced usage) | | --help | / | Help for push command |"
+      },
+      {
+        "title": "Advanced usage",
+        "level": 4,
+        "markdown": "It is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and\ntheir networks. To do this remove the already provided `project_slug` property and replace it with the `projects`\nproperty like the example below;\n\n```yaml\nprojects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:",
+        "plainText": "It is possible to push to multiple projects by editing the tenderly.yaml file and providing a map of projects and their networks. To do this remove the already provided project_slug property and replace it with the projects property like the example below; yaml projects: # running tenderly push will push the smart contracts to all of the provided projects my-cool-project: networks: - \"1\" # mainnet - \"5\" # goerli my-other-project:"
+      },
+      {
+        "title": "if the networks property is not provided or is empty the project will be pushed to all of the migrated networks",
+        "level": 1,
+        "markdown": "company-account/my-other-project:",
+        "plainText": "company-account/my-other-project:"
+      },
+      {
+        "title": "if you want to push to a shared project provide the full project identifier",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "the identifier can be found in your Tenderly dashboard under the projects name",
+        "level": 1,
+        "markdown": "```\n\n### Verify\n\nThe `verify` command uploads your smart contracts and verifies them on [Tenderly](https://tenderly.co).\n\n```\ntenderly contracts verify\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to verify |\n| --help | / | Help for verify command |\n\n### Check for updates\n\nThe `update-check` command checks if there is a new version of the Tenderly CLI and gives update instructions and\nchangelog information.\n\n### Version\n\nThe `version` command prints out the current version of the Tenderly CLI.\n\n```\ntenderly version\n```\n\n### Who am I?\n\nThe `whoami` command prints out basic information about the currently logged in account\n\n```\ntenderly whoami\n```\n\n### Logout\n\nThe `logout` command disconnects your local Tenderly CLI from your [Tenderly Dashboard](https://dashboard.tenderly.co)\n\n```\ntenderly logout\n```\n\n### Global Flags\n\nIn addition to command specific flags, the following flags can be passed to any command\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --debug | false | Turn on debug level logging |\n| --output | text | Which output mode to use: text or json. If not provided. text output will be used. |\n| --global-config | config | Global configuration file name (without the extension) |\n| --project-config | tenderly | Project configuration file name (without the extension) |\n| --project-dir | \"./\" | The directory in which your Truffle project resides |\n\n## Report Bugs / Feedback\n\nWe look forward to any feedback you want to share with us or if you're stuck with a problem you can contact us\nat [support@tenderly.co](mailto:support@tenderly.co).\n\n-----\n\nMade with ♥ by [Tenderly](https://tenderly.co)",
+        "plainText": "### Verify The verify command uploads your smart contracts and verifies them on Tenderly. tenderly contracts verify #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to verify | | --help | / | Help for verify command | ### Check for updates The update-check command checks if there is a new version of the Tenderly CLI and gives update instructions and changelog information. ### Version The version command prints out the current version of the Tenderly CLI. tenderly version ### Who am I? The whoami command prints out basic information about the currently logged in account tenderly whoami ### Logout The logout command disconnects your local Tenderly CLI from your Tenderly Dashboard tenderly logout ### Global Flags In addition to command specific flags, the following flags can be passed to any command | Flag | Default | Description | | --- | --- | --- | | --debug | false | Turn on debug level logging | | --output | text | Which output mode to use: text or json. If not provided. text output will be used. | | --global-config | config | Global configuration file name (without the extension) | | --project-config | tenderly | Project configuration file name (without the extension) | | --project-dir | \"./\" | The directory in which your Truffle project resides | ## Report Bugs / Feedback We look forward to any feedback you want to share with us or if you're stuck with a problem you can contact us at support@tenderly.co. ----- Made with ♥ by Tenderly"
+      },
+      {
+        "title": "Verify",
+        "level": 3,
+        "markdown": "The `verify` command uploads your smart contracts and verifies them on [Tenderly](https://tenderly.co).\n\n```\ntenderly contracts verify\n```\n\n#### Command Flags\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to verify |\n| --help | / | Help for verify command |",
+        "plainText": "The verify command uploads your smart contracts and verifies them on Tenderly. tenderly contracts verify #### Command Flags | Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to verify | | --help | / | Help for verify command |"
+      },
+      {
+        "title": "Command Flags",
+        "level": 4,
+        "markdown": "| Flag | Default | Description |\n| --- | --- | --- |\n| --networks | / | A comma separated list of network ids to verify |\n| --help | / | Help for verify command |",
+        "plainText": "| Flag | Default | Description | | --- | --- | --- | | --networks | / | A comma separated list of network ids to verify | | --help | / | Help for verify command |"
+      },
+      {
+        "title": "Check for updates",
+        "level": 3,
+        "markdown": "The `update-check` command checks if there is a new version of the Tenderly CLI and gives update instructions and\nchangelog information.",
+        "plainText": "The update-check command checks if there is a new version of the Tenderly CLI and gives update instructions and changelog information."
+      },
+      {
+        "title": "Version",
+        "level": 3,
+        "markdown": "The `version` command prints out the current version of the Tenderly CLI.\n\n```\ntenderly version\n```",
+        "plainText": "The version command prints out the current version of the Tenderly CLI. tenderly version"
+      },
+      {
+        "title": "Who am I?",
+        "level": 3,
+        "markdown": "The `whoami` command prints out basic information about the currently logged in account\n\n```\ntenderly whoami\n```",
+        "plainText": "The whoami command prints out basic information about the currently logged in account tenderly whoami"
+      },
+      {
+        "title": "Logout",
+        "level": 3,
+        "markdown": "The `logout` command disconnects your local Tenderly CLI from your [Tenderly Dashboard](https://dashboard.tenderly.co)\n\n```\ntenderly logout\n```",
+        "plainText": "The logout command disconnects your local Tenderly CLI from your Tenderly Dashboard tenderly logout"
+      },
+      {
+        "title": "Global Flags",
+        "level": 3,
+        "markdown": "In addition to command specific flags, the following flags can be passed to any command\n\n| Flag | Default | Description |\n| --- | --- | --- |\n| --debug | false | Turn on debug level logging |\n| --output | text | Which output mode to use: text or json. If not provided. text output will be used. |\n| --global-config | config | Global configuration file name (without the extension) |\n| --project-config | tenderly | Project configuration file name (without the extension) |\n| --project-dir | \"./\" | The directory in which your Truffle project resides |",
+        "plainText": "In addition to command specific flags, the following flags can be passed to any command | Flag | Default | Description | | --- | --- | --- | | --debug | false | Turn on debug level logging | | --output | text | Which output mode to use: text or json. If not provided. text output will be used. | | --global-config | config | Global configuration file name (without the extension) | | --project-config | tenderly | Project configuration file name (without the extension) | | --project-dir | \"./\" | The directory in which your Truffle project resides |"
+      },
+      {
+        "title": "Report Bugs / Feedback",
+        "level": 2,
+        "markdown": "We look forward to any feedback you want to share with us or if you're stuck with a problem you can contact us\nat [support@tenderly.co](mailto:support@tenderly.co).\n\n-----\n\nMade with ♥ by [Tenderly](https://tenderly.co)",
+        "plainText": "We look forward to any feedback you want to share with us or if you're stuck with a problem you can contact us at support@tenderly.co. ----- Made with ♥ by Tenderly"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "brew tap tenderly/tenderly\nbrew install tenderly",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-macos.sh | sh",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sh",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "curl https://raw.githubusercontent.com/Tenderly/tenderly-cli/master/scripts/install-linux.sh | sudo sh",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "tenderly version",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "brew upgrade tenderly",
+        "lineStart": 70,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "tenderly login",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "tenderly init",
+        "lineStart": 101,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "npm install --save-dev @tenderly/hardhat-tenderly",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "js",
+        "code": "require(\"@tenderly/hardhat-tenderly\");",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "js",
+        "code": "import \"@tenderly/hardhat-tenderly\"",
+        "lineStart": 133,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "js",
+        "code": "const Greeter = await ethers.getContractFactory(\"Greeter\");\nconst greeter = await Greeter.deploy(\"Hello, Hardhat!\");\n\nawait greeter.deployed()\n\nawait hre.tenderly.persistArtifacts({\n    name: \"Greeter\",\n    address: greeter.address,\n})",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "js",
+        "code": "const contracts = [\n    {\n        name: \"Greeter\",\n        address: \"123\"\n    },\n    {\n        name: \"Greeter2\",\n        address: \"456\"\n    }\n]\n\nawait hre.tenderly.persistArtifacts(...contracts)",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "text",
+        "code": "tenderly contracts push",
+        "lineStart": 181,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "yaml",
+        "code": "projects: # running tenderly push will push the smart contracts to all of the provided projects\n  my-cool-project:\n    networks:\n      - \"1\" # mainnet\n      - \"5\" # goerli\n  my-other-project:\n  # if the networks property is not provided or is empty the project will be pushed to all of the migrated networks\n  company-account/my-other-project:\n  # if you want to push to a shared project provide the full project identifier\n  # the identifier can be found in your Tenderly dashboard under the projects name",
+        "lineStart": 200,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "text",
+        "code": "tenderly contracts verify",
+        "lineStart": 217,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "text",
+        "code": "tenderly version",
+        "lineStart": 237,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "text",
+        "code": "tenderly whoami",
+        "lineStart": 245,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "text",
+        "code": "tenderly logout",
+        "lineStart": 253,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

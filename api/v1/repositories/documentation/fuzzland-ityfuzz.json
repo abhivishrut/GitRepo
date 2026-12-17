@@ -1,0 +1,116 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-fuzzland-ityfuzz",
+    "slug": "fuzzland-ityfuzz",
+    "fullName": "fuzzland/ityfuzz",
+    "repositoryUrl": "https://github.com/fuzzland/ityfuzz",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/fuzzland/ityfuzz/master/README.md",
+      "bytes": 4629,
+      "truncated": false,
+      "content": "# 🍦 ItyFuzz\n![Demo](https://ityfuzz.assets.fuzz.land/demo-out.png)\n\n[\\[Docs\\]](https://docs.ityfuzz.rs) /\n[\\[Research Paper\\]](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059) / \n[\\[Twitter\\]](https://twitter.com/fuzzland_) / \n[\\[Discord\\]](https://discord.com/invite/qQa436VEwt) / \n[\\[Telegram\\]](https://t.me/fuzzland) \n\n\n\nItyFuzz is a blazing-fast EVM and MoveVM smart contract hybrid fuzzer that combines symbolic execution and fuzzing to find bugs in smart contracts offchain and onchain. \n\n## Install\n```\ncurl -L https://ity.fuzz.land/ | bash\nityfuzzup\n```\n\n## Example\n#### Fuzzing Deployed Smart Contract\n\nGenerating full exploit to steal funds from a [contract](https://polygonscan.com/address/0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb) with flashloan + read-only reentrancy vulnerability on Polygon.\n\n```bash\n# Fork Polygon at block 35718198 and fuzz the contract\nETH_RPC_URL=https://polygon-rpc.com ityfuzz evm\\\n    -t 0xbcf6e9d27bf95f3f5eddb93c38656d684317d5b4,0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb\\\n    -c polygon\\\n    --flashloan\\\n    --onchain-block-number 35718198\\\n    --onchain-etherscan-api-key TR24XDQF35QCNK9PZBV8XEH2XRSWTPWFWT # <-- Get your own API key at https://polygonscan.com/apis if this one is rate limited \n```\n\n#### Foundry Invariant Test\nRun a Foundry invariant test defined in `Invariant` contract in `test/Invariant.sol`.\n\n```bash\n# Replaces: forge test --mc test/Invariant.sol:Invariant\nityfuzz evm -m test/Invariant.sol:Invariant -- forge test\n```\n\nFor other examples and usages, check out the [docs](https://docs.ityfuzz.rs).\n\n## Performance\nOn large real-world smart contract projects, ItyFuzz finds 126 vulnerabilities while Echidna finds 0 and Mythril finds 9. For details, refer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks), [research paper](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059), and [new bugs discovered](#bugs-found).\n\nOn small real-world smart contracts (ERC20, lottery, etc.), ItyFuzz gains 10% more test coverage than academia state-of-the-art fuzzer SMARTIAN using 1/30 of the time.\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz3.png\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz1.png\" width=\"49%\">\n</p>\n\nOn Consensys's [Daedaluzz](https://github.com/Consensys/daedaluzz) benchmark, ItyFuzz *without symbolic execution* finds 44% more bugs than Echidna and 31% more bugs than Foundry. ItyFuzz is also 2.5x faster than Echidna and 1.5x faster than Foundry.\n\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/daedaluzz-bar.jpeg\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/FvRIuhfWwAEdBBz.jpg\" width=\"49%\">\n</p>\n\n## Features\n\n* **Chain forking** to fuzz contracts on any chain at any block number.\n* **Accurate exploit generation** for precision loss, integer overflow, fund stealing, Uniswap pair misuse etc.\n* **Reentrancy support** to concretely leverage potential reentrancy opportunities for exploring more code paths.\n* **Blazing fast power scheduling** to prioritize fuzzing on code that is more likely to have bugs.\n* **Symbolic execution** to generate test cases that cover more code paths than fuzzing alone.\n* **Flashloan support** assuming attackers have infinite funds to exploit flashloan vulnerabilities.\n* **Liquidation support** to simulate buying and selling any token from liquidity pools during fuzzing.\n* **Decompilation support** for fuzzing contracts without source code.\n* **Supports complex contracts initialization** using Foundry setup script, forking Anvil RPC, or providing a JSON config file.\n* Backed by SOTA fuzzing engine [LibAFL](https://github.com/AFLplusplus/LibAFL).\n\n## Bugs Found\n\nSelected new vulnerabilities found:\n\n| Project | Vulnerability | Assets at Risks |\n| --- | --- | --- |\n| BSC $rats NFT | Integer overflow leading to unlimited minting | $79k |\n| 9419 Token | Incorrect logic leading to price manipulation | $35k |\n| BSC Mevbot | Unguarded DPPFlashLoanCall | $19k |\n| FreeCash | Incorrect logic leading to price manipulation | $12k |\n| 0xnoob Token | Incorrect logic leading to price manipulation | $7k |\n| Baby Wojak Token | Incorrect logic leading to price manipulation | $4k |\n| Arrow | Incorrect position logic leading to fund loss | Found During Audit |\n\nItyFuzz can automatically generate exploits for >80% of previous hacks without any knowledge of the hack. \nRefer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks) for running previously hacked protocols.\n\n\n## Sponsors & Grants\n* [Manifold Finance](https://www.manifoldfinance.com/)\n* [Sui](https://sui.io/)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "🍦 ItyFuzz",
+        "level": 1,
+        "markdown": "![Demo](https://ityfuzz.assets.fuzz.land/demo-out.png)\n\n[\\[Docs\\]](https://docs.ityfuzz.rs) /\n[\\[Research Paper\\]](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059) / \n[\\[Twitter\\]](https://twitter.com/fuzzland_) / \n[\\[Discord\\]](https://discord.com/invite/qQa436VEwt) / \n[\\[Telegram\\]](https://t.me/fuzzland) \n\n\n\nItyFuzz is a blazing-fast EVM and MoveVM smart contract hybrid fuzzer that combines symbolic execution and fuzzing to find bugs in smart contracts offchain and onchain. \n\n## Install\n```\ncurl -L https://ity.fuzz.land/ | bash\nityfuzzup\n```\n\n## Example\n#### Fuzzing Deployed Smart Contract\n\nGenerating full exploit to steal funds from a [contract](https://polygonscan.com/address/0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb) with flashloan + read-only reentrancy vulnerability on Polygon.\n\n```bash",
+        "plainText": "[\\[Docs\\]](https://docs.ityfuzz.rs) / [\\[Research Paper\\]](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059) / [\\[Twitter\\]](https://twitter.com/fuzzland_) / [\\[Discord\\]](https://discord.com/invite/qQa436VEwt) / [\\[Telegram\\]](https://t.me/fuzzland) ItyFuzz is a blazing-fast EVM and MoveVM smart contract hybrid fuzzer that combines symbolic execution and fuzzing to find bugs in smart contracts offchain and onchain. ## Install curl -L https://ity.fuzz.land/ | bash ityfuzzup ## Example #### Fuzzing Deployed Smart Contract Generating full exploit to steal funds from a contract with flashloan + read-only reentrancy vulnerability on Polygon. bash"
+      },
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "```\ncurl -L https://ity.fuzz.land/ | bash\nityfuzzup\n```",
+        "plainText": "curl -L https://ity.fuzz.land/ | bash ityfuzzup"
+      },
+      {
+        "title": "Example",
+        "level": 2,
+        "markdown": "#### Fuzzing Deployed Smart Contract\n\nGenerating full exploit to steal funds from a [contract](https://polygonscan.com/address/0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb) with flashloan + read-only reentrancy vulnerability on Polygon.\n\n```bash",
+        "plainText": "#### Fuzzing Deployed Smart Contract Generating full exploit to steal funds from a contract with flashloan + read-only reentrancy vulnerability on Polygon. bash"
+      },
+      {
+        "title": "Fuzzing Deployed Smart Contract",
+        "level": 4,
+        "markdown": "Generating full exploit to steal funds from a [contract](https://polygonscan.com/address/0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb) with flashloan + read-only reentrancy vulnerability on Polygon.\n\n```bash",
+        "plainText": "Generating full exploit to steal funds from a contract with flashloan + read-only reentrancy vulnerability on Polygon. bash"
+      },
+      {
+        "title": "Fork Polygon at block 35718198 and fuzz the contract",
+        "level": 1,
+        "markdown": "ETH_RPC_URL=https://polygon-rpc.com ityfuzz evm\\\n    -t 0xbcf6e9d27bf95f3f5eddb93c38656d684317d5b4,0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb\\\n    -c polygon\\\n    --flashloan\\\n    --onchain-block-number 35718198\\\n    --onchain-etherscan-api-key TR24XDQF35QCNK9PZBV8XEH2XRSWTPWFWT # <-- Get your own API key at https://polygonscan.com/apis if this one is rate limited \n```\n\n#### Foundry Invariant Test\nRun a Foundry invariant test defined in `Invariant` contract in `test/Invariant.sol`.\n\n```bash",
+        "plainText": "ETH_RPC_URL=https://polygon-rpc.com ityfuzz evm\\ -t 0xbcf6e9d27bf95f3f5eddb93c38656d684317d5b4,0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb\\ -c polygon\\ --flashloan\\ --onchain-block-number 35718198\\ --onchain-etherscan-api-key TR24XDQF35QCNK9PZBV8XEH2XRSWTPWFWT # <-- Get your own API key at https://polygonscan.com/apis if this one is rate limited #### Foundry Invariant Test Run a Foundry invariant test defined in Invariant contract in test/Invariant.sol. bash"
+      },
+      {
+        "title": "Foundry Invariant Test",
+        "level": 4,
+        "markdown": "Run a Foundry invariant test defined in `Invariant` contract in `test/Invariant.sol`.\n\n```bash",
+        "plainText": "Run a Foundry invariant test defined in Invariant contract in test/Invariant.sol. bash"
+      },
+      {
+        "title": "Replaces: forge test --mc test/Invariant.sol:Invariant",
+        "level": 1,
+        "markdown": "ityfuzz evm -m test/Invariant.sol:Invariant -- forge test\n```\n\nFor other examples and usages, check out the [docs](https://docs.ityfuzz.rs).\n\n## Performance\nOn large real-world smart contract projects, ItyFuzz finds 126 vulnerabilities while Echidna finds 0 and Mythril finds 9. For details, refer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks), [research paper](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059), and [new bugs discovered](#bugs-found).\n\nOn small real-world smart contracts (ERC20, lottery, etc.), ItyFuzz gains 10% more test coverage than academia state-of-the-art fuzzer SMARTIAN using 1/30 of the time.\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz3.png\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz1.png\" width=\"49%\">\n</p>\n\nOn Consensys's [Daedaluzz](https://github.com/Consensys/daedaluzz) benchmark, ItyFuzz *without symbolic execution* finds 44% more bugs than Echidna and 31% more bugs than Foundry. ItyFuzz is also 2.5x faster than Echidna and 1.5x faster than Foundry.\n\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/daedaluzz-bar.jpeg\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/FvRIuhfWwAEdBBz.jpg\" width=\"49%\">\n</p>\n\n## Features\n\n* **Chain forking** to fuzz contracts on any chain at any block number.\n* **Accurate exploit generation** for precision loss, integer overflow, fund stealing, Uniswap pair misuse etc.\n* **Reentrancy support** to concretely leverage potential reentrancy opportunities for exploring more code paths.\n* **Blazing fast power scheduling** to prioritize fuzzing on code that is more likely to have bugs.\n* **Symbolic execution** to generate test cases that cover more code paths than fuzzing alone.\n* **Flashloan support** assuming attackers have infinite funds to exploit flashloan vulnerabilities.\n* **Liquidation support** to simulate buying and selling any token from liquidity pools during fuzzing.\n* **Decompilation support** for fuzzing contracts without source code.\n* **Supports complex contracts initialization** using Foundry setup script, forking Anvil RPC, or providing a JSON config file.\n* Backed by SOTA fuzzing engine [LibAFL](https://github.com/AFLplusplus/LibAFL).\n\n## Bugs Found\n\nSelected new vulnerabilities found:\n\n| Project | Vulnerability | Assets at Risks |\n| --- | --- | --- |\n| BSC $rats NFT | Integer overflow leading to unlimited minting | $79k |\n| 9419 Token | Incorrect logic leading to price manipulation | $35k |\n| BSC Mevbot | Unguarded DPPFlashLoanCall | $19k |\n| FreeCash | Incorrect logic leading to price manipulation | $12k |\n| 0xnoob Token | Incorrect logic leading to price manipulation | $7k |\n| Baby Wojak Token | Incorrect logic leading to price manipulation | $4k |\n| Arrow | Incorrect position logic leading to fund loss | Found During Audit |\n\nItyFuzz can automatically generate exploits for >80% of previous hacks without any knowledge of the hack. \nRefer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks) for running previously hacked protocols.\n\n\n## Sponsors & Grants\n* [Manifold Finance](https://www.manifoldfinance.com/)\n* [Sui](https://sui.io/)",
+        "plainText": "ityfuzz evm -m test/Invariant.sol:Invariant -- forge test For other examples and usages, check out the docs. ## Performance On large real-world smart contract projects, ItyFuzz finds 126 vulnerabilities while Echidna finds 0 and Mythril finds 9. For details, refer to backtesting, research paper, and new bugs discovered. On small real-world smart contracts (ERC20, lottery, etc.), ItyFuzz gains 10% more test coverage than academia state-of-the-art fuzzer SMARTIAN using 1/30 of the time. On Consensys's Daedaluzz benchmark, ItyFuzz *without symbolic execution* finds 44% more bugs than Echidna and 31% more bugs than Foundry. ItyFuzz is also 2.5x faster than Echidna and 1.5x faster than Foundry. ## Features * **Chain forking** to fuzz contracts on any chain at any block number. * **Accurate exploit generation** for precision loss, integer overflow, fund stealing, Uniswap pair misuse etc. * **Reentrancy support** to concretely leverage potential reentrancy opportunities for exploring more code paths. * **Blazing fast power scheduling** to prioritize fuzzing on code that is more likely to have bugs. * **Symbolic execution** to generate test cases that cover more code paths than fuzzing alone. * **Flashloan support** assuming attackers have infinite funds to exploit flashloan vulnerabilities. * **Liquidation support** to simulate buying and selling any token from liquidity pools during fuzzing. * **Decompilation support** for fuzzing contracts without source code. * **Supports complex contracts initialization** using Foundry setup script, forking Anvil RPC, or providing a JSON config file. * Backed by SOTA fuzzing engine LibAFL. ## Bugs Found Selected new vulnerabilities found: | Project | Vulnerability | Assets at Risks | | --- | --- | --- | | BSC $rats NFT | Integer overflow leading to unlimited minting | $79k | | 9419 Token | Incorrect logic leading to price manipulation | $35k | | BSC Mevbot | Unguarded DPPFlashLoanCall | $19k | | FreeCash | Incorrect logic leading to price manipulation | $12k | | 0xnoob Token | Incorrect logic leading to price manipulation | $7k | | Baby Wojak Token | Incorrect logic leading to price manipulation | $4k | | Arrow | Incorrect position logic leading to fund loss | Found During Audit | ItyFuzz can automatically generate exploits for >80% of previous hacks without any knowledge of the hack. Refer to backtesting for running previously hacked protocols. ## Sponsors & Grants * Manifold Finance * Sui"
+      },
+      {
+        "title": "Performance",
+        "level": 2,
+        "markdown": "On large real-world smart contract projects, ItyFuzz finds 126 vulnerabilities while Echidna finds 0 and Mythril finds 9. For details, refer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks), [research paper](https://dl.acm.org/doi/pdf/10.1145/3597926.3598059), and [new bugs discovered](#bugs-found).\n\nOn small real-world smart contracts (ERC20, lottery, etc.), ItyFuzz gains 10% more test coverage than academia state-of-the-art fuzzer SMARTIAN using 1/30 of the time.\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz3.png\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/ityfuzz1.png\" width=\"49%\">\n</p>\n\nOn Consensys's [Daedaluzz](https://github.com/Consensys/daedaluzz) benchmark, ItyFuzz *without symbolic execution* finds 44% more bugs than Echidna and 31% more bugs than Foundry. ItyFuzz is also 2.5x faster than Echidna and 1.5x faster than Foundry.\n\n<p align=\"middle\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/daedaluzz-bar.jpeg\" width=\"49%\">\n    <img src=\"https://ityfuzz.assets.fuzz.land/FvRIuhfWwAEdBBz.jpg\" width=\"49%\">\n</p>",
+        "plainText": "On large real-world smart contract projects, ItyFuzz finds 126 vulnerabilities while Echidna finds 0 and Mythril finds 9. For details, refer to backtesting, research paper, and new bugs discovered. On small real-world smart contracts (ERC20, lottery, etc.), ItyFuzz gains 10% more test coverage than academia state-of-the-art fuzzer SMARTIAN using 1/30 of the time. On Consensys's Daedaluzz benchmark, ItyFuzz *without symbolic execution* finds 44% more bugs than Echidna and 31% more bugs than Foundry. ItyFuzz is also 2.5x faster than Echidna and 1.5x faster than Foundry."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "* **Chain forking** to fuzz contracts on any chain at any block number.\n* **Accurate exploit generation** for precision loss, integer overflow, fund stealing, Uniswap pair misuse etc.\n* **Reentrancy support** to concretely leverage potential reentrancy opportunities for exploring more code paths.\n* **Blazing fast power scheduling** to prioritize fuzzing on code that is more likely to have bugs.\n* **Symbolic execution** to generate test cases that cover more code paths than fuzzing alone.\n* **Flashloan support** assuming attackers have infinite funds to exploit flashloan vulnerabilities.\n* **Liquidation support** to simulate buying and selling any token from liquidity pools during fuzzing.\n* **Decompilation support** for fuzzing contracts without source code.\n* **Supports complex contracts initialization** using Foundry setup script, forking Anvil RPC, or providing a JSON config file.\n* Backed by SOTA fuzzing engine [LibAFL](https://github.com/AFLplusplus/LibAFL).",
+        "plainText": "* **Chain forking** to fuzz contracts on any chain at any block number. * **Accurate exploit generation** for precision loss, integer overflow, fund stealing, Uniswap pair misuse etc. * **Reentrancy support** to concretely leverage potential reentrancy opportunities for exploring more code paths. * **Blazing fast power scheduling** to prioritize fuzzing on code that is more likely to have bugs. * **Symbolic execution** to generate test cases that cover more code paths than fuzzing alone. * **Flashloan support** assuming attackers have infinite funds to exploit flashloan vulnerabilities. * **Liquidation support** to simulate buying and selling any token from liquidity pools during fuzzing. * **Decompilation support** for fuzzing contracts without source code. * **Supports complex contracts initialization** using Foundry setup script, forking Anvil RPC, or providing a JSON config file. * Backed by SOTA fuzzing engine LibAFL."
+      },
+      {
+        "title": "Bugs Found",
+        "level": 2,
+        "markdown": "Selected new vulnerabilities found:\n\n| Project | Vulnerability | Assets at Risks |\n| --- | --- | --- |\n| BSC $rats NFT | Integer overflow leading to unlimited minting | $79k |\n| 9419 Token | Incorrect logic leading to price manipulation | $35k |\n| BSC Mevbot | Unguarded DPPFlashLoanCall | $19k |\n| FreeCash | Incorrect logic leading to price manipulation | $12k |\n| 0xnoob Token | Incorrect logic leading to price manipulation | $7k |\n| Baby Wojak Token | Incorrect logic leading to price manipulation | $4k |\n| Arrow | Incorrect position logic leading to fund loss | Found During Audit |\n\nItyFuzz can automatically generate exploits for >80% of previous hacks without any knowledge of the hack. \nRefer to [backtesting](https://docs.ityfuzz.rs/tutorials/exp-known-working-hacks) for running previously hacked protocols.",
+        "plainText": "Selected new vulnerabilities found: | Project | Vulnerability | Assets at Risks | | --- | --- | --- | | BSC $rats NFT | Integer overflow leading to unlimited minting | $79k | | 9419 Token | Incorrect logic leading to price manipulation | $35k | | BSC Mevbot | Unguarded DPPFlashLoanCall | $19k | | FreeCash | Incorrect logic leading to price manipulation | $12k | | 0xnoob Token | Incorrect logic leading to price manipulation | $7k | | Baby Wojak Token | Incorrect logic leading to price manipulation | $4k | | Arrow | Incorrect position logic leading to fund loss | Found During Audit | ItyFuzz can automatically generate exploits for >80% of previous hacks without any knowledge of the hack. Refer to backtesting for running previously hacked protocols."
+      },
+      {
+        "title": "Sponsors & Grants",
+        "level": 2,
+        "markdown": "* [Manifold Finance](https://www.manifoldfinance.com/)\n* [Sui](https://sui.io/)",
+        "plainText": "* Manifold Finance * Sui"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "curl -L https://ity.fuzz.land/ | bash\nityfuzzup",
+        "lineStart": 16,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# Fork Polygon at block 35718198 and fuzz the contract\nETH_RPC_URL=https://polygon-rpc.com ityfuzz evm\\\n    -t 0xbcf6e9d27bf95f3f5eddb93c38656d684317d5b4,0x5d6c48f05ad0fde3f64bab50628637d73b1eb0bb\\\n    -c polygon\\\n    --flashloan\\\n    --onchain-block-number 35718198\\\n    --onchain-etherscan-api-key TR24XDQF35QCNK9PZBV8XEH2XRSWTPWFWT # <-- Get your own API key at https://polygonscan.com/apis if this one is rate limited ",
+        "lineStart": 26,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# Replaces: forge test --mc test/Invariant.sol:Invariant\nityfuzz evm -m test/Invariant.sol:Invariant -- forge test",
+        "lineStart": 39,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

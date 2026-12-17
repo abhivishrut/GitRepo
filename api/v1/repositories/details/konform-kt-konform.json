@@ -1,0 +1,611 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-konform-kt-konform",
+    "slug": "konform-kt-konform",
+    "name": "konform",
+    "owner": {
+      "name": "konform-kt",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/37158521?v=4"
+    },
+    "fullName": "konform-kt/konform",
+    "repositoryUrl": "https://github.com/konform-kt/konform",
+    "officialWebsite": "https://www.konform.io",
+    "shortDescription": "Portable validations for Kotlin",
+    "fullDescription": "Portable validations for Kotlin",
+    "repositoryType": "application",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "kotlin",
+      "kotlin-multiplatform",
+      "validation",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/37158521?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/konform-kt/konform",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Portable validations for Kotlin",
+      "whatItDoes": "Portable validations for Kotlin",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/konform-kt/konform#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the android-development category after a public GitHub topic search (topic:kotlin-multiplatform), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "- **✅ Type-safe DSL** - **🔗 Multi-platform support** (JVM, JS, Native, Wasm) - **🐥 Zero dependencies** For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") } Suppose you have a data class like this: data class UserProfile( val fullName: String, val age: Int? ) Using the Konform type-safe DSL you can quickly write up a validation val validateUser = Validation { UserProfile::fullName { minLength(2) maxLength(100) } UserProfile::age ifPresent { minimum(0) maximum(150) } } and apply it to your data val invalidUser = UserProfile(\"A\", -1) val validationResult = validateUser(invalidUser) since the validation fails the validationResult will be of type Invalid and you can get a list of validation errors by indexed access: validationResult.errors.messagesAtPath(UserProfile::fullName) // yields listOf(\"must have at least 2 characters\") validationResult.errors.messagesAtPath(UserProfile::age) // yields listOf(\"must be at least '0'\") or you can get all validation errors with details as a list: validationResult.errors // yields listOf( // ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters), // ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0') // ) In case the validation went through successfully you get a result of type Valid with the validated value in the value field. val validUser = UserProfile(\"Alice\", 25) val validationResult = validateUser(validUser) // yields Valid(UserProfile(\"Alice\", 25)) You can add custom hints to validations val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } You can add customs context to validation errors val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at ",
+        "sourceUrl": "https://raw.githubusercontent.com/konform-kt/konform/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Kotlin",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "kotlin",
+        "kotlin-multiplatform",
+        "validation",
+        "library-catalogue",
+        "android-development"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/konform-kt/konform/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 823,
+      "forks": 43,
+      "watchers": 823,
+      "openIssuesAndPullRequests": 25,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-12T00:12:34Z",
+      "createdAt": "2018-03-07T20:32:19Z",
+      "updatedAt": "2026-12-05T23:34:01Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/konform-kt/konform",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/konform-kt-konform.json",
+      "upstreamSections": [
+        {
+          "title": "Installation",
+          "level": 3,
+          "markdown": "For multiplatform projects:\n\n```\nkotlin {\n    sourceSets {\n        commonMain {\n            dependencies {\n                implementation(\"io.konform:konform:0.11.0\")\n            }\n        }\n    }\n}\n```\n\nFor jvm-only projects add:\n\n```\ndependencies {\n    implementation(\"io.konform:konform-jvm:0.11.0\")\n}\n```",
+          "plainText": "For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") }"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/konform-kt/konform",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/konform-kt/konform#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/konform-kt/konform/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/konform-kt/konform/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/konform-kt/konform/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-12T00:12:34Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 25,
+      "securityAdvisoriesUrl": "https://github.com/konform-kt/konform/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/konform-kt/konform/contribute",
+      "issueReportingUrl": "https://github.com/konform-kt/konform/issues",
+      "pullRequestUrl": "https://github.com/konform-kt/konform/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Portable validations for Kotlin",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/konform-kt/konform",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/konform-kt/konform/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "kotlin-multiplatform",
+      "query": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "application",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "kotlin-multiplatform",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/konform-kt-konform.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/konform-kt/konform/main/README.md",
+      "readmeBytes": 10696,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 17,
+      "codeExampleCount": 21,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Portable validations for Kotlin",
+      "readmeIntroduction": "- **✅ Type-safe DSL** - **🔗 Multi-platform support** (JVM, JS, Native, Wasm) - **🐥 Zero dependencies** For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") } Suppose you have a data class like this: data class UserProfile( val fullName: String, val age: Int? ) Using the Konform type-safe DSL you can quickly write up a validation val validateUser = Validation { UserProfile::fullName { minLength(2) maxLength(100) } UserProfile::age ifPresent { minimum(0) maximum(150) } } and apply it to your data val invalidUser = UserProfile(\"A\", -1) val validationResult = validateUser(invalidUser) since the validation fails the validationResult will be of type Invalid and you can get a list of validation errors by indexed access: validationResult.errors.messagesAtPath(UserProfile::fullName) // yields listOf(\"must have at least 2 characters\") validationResult.errors.messagesAtPath(UserProfile::age) // yields listOf(\"must be at least '0'\") or you can get all validation errors with details as a list: validationResult.errors // yields listOf( // ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters), // ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0') // ) In case the validation went through successfully you get a result of type Valid with the validated value in the value field. val validUser = UserProfile(\"Alice\", 25) val validationResult = validateUser(validUser) // yields Valid(UserProfile(\"Alice\", 25)) You can add custom hints to validations val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } You can add customs context to validation errors val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at ",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/konform-kt/konform/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/konform-kt-konform.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "Portable validations for Kotlin",
+          "level": 1,
+          "markdown": "- **✅ Type-safe DSL**\n- **🔗 Multi-platform support** (JVM, JS, Native, Wasm)\n- **🐥 Zero dependencies**\n\n### Installation\n\nFor multiplatform projects:\n\n```\nkotlin {\n    sourceSets {\n        commonMain {\n            dependencies {\n                implementation(\"io.konform:konform:0.11.0\")\n            }\n        }\n    }\n}\n```\n\nFor jvm-only projects add:\n\n```\ndependencies {\n    implementation(\"io.konform:konform-jvm:0.11.0\")\n}\n```\n\n### Use\n\nSuppose you have a data class like this:\n\n```kotlin\ndata class UserProfile(\n    val fullName: String,\n    val age: Int?\n)\n```\n\nUsing the Konform type-safe DSL you can quickly write up a validation\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2)\n        maxLength(100)\n    }\n\n    UserProfile::age ifPresent {\n        minimum(0)\n        maximum(150)\n    }\n}\n```\n\nand apply it to your data\n\n```kotlin\nval invalidUser = UserProfile(\"A\", -1)\nval validationResult = validateUser(invalidUser)\n```\n\nsince the validation fails the `validationResult` will be of type `Invalid` and you can get a list of validation errors by indexed access:\n\n```kotlin\nvalidationResult.errors.messagesAtPath(UserProfile::fullName)\n// yields listOf(\"must have at least 2 characters\")\n\nvalidationResult.errors.messagesAtPath(UserProfile::age)\n// yields listOf(\"must be at least '0'\")\n```\n\nor you can get all validation errors with details as a list:\n\n```kotlin\nvalidationResult.errors\n// yields listOf(\n//     ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters),\n//     ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0')\n// )\n```\n\nIn case the validation went through successfully you get a result of type `Valid` with the validated value in the `value` field.\n\n```kotlin\nval validUser = UserProfile(\"Alice\", 25)\nval validationResult = validateUser(validUser)\n// yields Valid(UserProfile(\"Alice\", 25))\n```\n\n### Detailed usage\n\n#### Hints\n\nYou can add custom hints to validations\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age ifPresent {\n        minimum(0) hint \"Registering before birth is not supported\"\n    }\n}\n```\n\nYou can use `{value}` to include the `.toString()`-ed data in the hint\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\"\n    }\n}\n```\n\n#### Custom context\n\nYou can add customs context to validation errors\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        minimum(0) userContext Severity.ERROR\n        // You can also set multiple things at once\n        minimum(0).replace(\n            hint = \"Registering before birth is not supported\",\n            userContext = Severity.ERROR,\n        )\n    }\n}\n```\n\n#### Custom validations\n\nYou can add custom validations on properties by using `constrain`\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") }\n        // Set a custom path for the error\n        constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) {\n            it.trim().isNotEmpty()\n        }\n        // Set custom context\n        constrain(\"Must have 5 characters\", userContext = Severity.ERROR) {\n            it.size >= 5\n        }\n    }\n}\n```\n\nYou can transform data and then add a validation on the result\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    validate(\"trimmedName\", { it.fullName.trim() }) {\n        minLength(5)\n    }\n    // This also required and ifPresent for nullable values\n    required(\"yourName\", /* ...*/) {\n        // your validations, giving an error out if the result is null\n    }\n    ifPresent(\"yourName\", /* ... */) {\n        // your validations, only running if the result is not null\n    }\n    // You can use a more extensive path, for example\n    // the path will be \".fullName.trimmed\" here:\n    validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) {\n        /* ... */\n    }\n}\n```\n\n#### Split validations\n\nYou can define validations separately and run them from other validations\n\n```kotlin\nval ageCheck = Validation<Int?> {\n    required {\n        minimum(21)\n    }\n}\n\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        run(ageCheck)\n    }\n\n    // You can also transform the data and then run a validation against the result\n    validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) {\n        run(ageCheck)\n    }\n}\n```\n\n#### Collections\n\nIt is also possible to validate nested data classes and properties that are collections (List, Map, etc...)\n\n```kotlin\ndata class Person(val name: String, val email: String?, val age: Int)\n\ndata class Event(\n    val organizer: Person,\n    val attendees: List<Person>,\n    val ticketPrices: Map<String, Double?>\n)\n\nval validateEvent = Validation<Event> {\n    Event::organizer {\n        // even though the email is nullable you can force it to be set in the validation\n        Person::email required {\n            // Optionally set a hint, default hint is \"is required\"\n            hint = \"Email address must be given\"\n            // Optionally set a user context, default is `null`\n            userContext = Severity.ERROR\n            pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\"\n        }\n    }\n\n    // validation on the attendees list\n    Event::attendees {\n        maxItems(100)\n    }\n\n    // validation on individual attendees\n    Event::attendees onEach {\n        Person::name {\n            minLength(2)\n        }\n        Person::age {\n            minimum(18) hint \"Attendees must be 18 years or older\"\n        }\n        // Email is optional but if it is set it must be valid\n        Person::email ifPresent {\n            pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\"\n        }\n    }\n\n    // validation on the ticketPrices Map as a whole\n    Event::ticketPrices {\n        minItems(1) hint \"Provide at least one ticket price\"\n    }\n\n    // validations for the individual entries\n    Event::ticketPrices onEach {\n        // Tickets may be free in which case they are null\n        Entry<String, Double?>::value ifPresent {\n            minimum(0.01)\n        }\n    }\n}\n```\n\nErrors in the `ValidationResult` can also be accessed using the index access method. In case of `Iterables` and `Arrays` you use the\nnumerical index and in case of `Maps` you use the key as string.\n\n```kotlin\n// get the error messages for the first attendees age if any\nresult.errors.messagesAtPath(Event::attendees, 0, Person::age)\n\n// get the error messages for the free ticket if any\nresult.errors.messagesAtPath(Event::ticketPrices, \"free\")\n```\n\n#### Dynamic Validations\n\nSometimes you want to create validations that depend on the context of the actual value being validated,\nor define validations for fields that depend on other fields.\nNote that this will generally have worse performance than using static validations.\n\n```kotlin\nValidation<Address> {\n    Address::postalCode dynamic { address ->\n        when (address.countryCode) {\n            \"US\" -> pattern(\"[0-9]{5}\")\n            else -> pattern(\"[A-Z]+\")\n        }\n    }\n}\n```\n\nif you need to use a value further in, you can capture an earlier value with `dynamic`.\n\n```kotlin\ndata class Numbers(val minimum: Int, val numbers: List<Int>)\n\nValidation<Numbers> {\n    dynamic { numbers ->\n        Numbers::numbers onEach {\n            minimum(numbers.minimum)\n        }\n    }\n}\n```\n\n#### Subtypes\n\nYou can run validations only if the value is of a specific subtype, or require it to be specific subtype.\n\n```kotlin\nsealed interface Animal {\n    val name: String\n}\ndata class Cat(override val name: String, val favoritePrey: String) : Animal\ndata class Dog(override val name: String) : Animal\n\nval validateAnimal = Validation<Animal> {\n    Animal::name {\n        notBlank()\n    }\n    // Only run this validation if the current Animal is a Cat and not null\n    ifInstanceOf<Cat> {\n        Cat::favoritePrey {\n            notBlank()\n        }\n    }\n}\nval requireCat = Validation<Animal> {\n    // This will return an invalid result is the current Animal is not a Cat or null\n    requireInstanceOf<Cat> {\n        Cat::favoritePrey {\n            // ...\n        }\n    }\n}\n```\n\n#### Recursive validation\n\nIf you have a recursive type that you can validate, this requires\n\n1) an extra getter to get a self-reference to the validation, and\n2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop\n\n```kotlin\ndata class Node(val children: List<Node>)\nval validation = Validation<Node> {\n  // Use dynamic and a function to get the current validation again\n  Node::children onEach {\n    runDynamic { validationRef() }\n  }\n}\n// Type must be explicitly specified on either this or the val\nprivate val validationRef get(): Validation<Node> = validation\n```\n\n#### Fail-fast validations\n\nKonform is primarily intended to validate the complete data and return all validation errors.\nHowever, if you want to \"fail fast\" and not run later validations, you can do this with `andThen`\non `Validation` or `flatten` on a list of validations.\n\n```kotlin\nval fastValidation = Validation<String> { /* ... */ }\nval slowValidation = Validation<String> { /* ... */ }\n\nval runSlowOnlyIfFastValidationSucceeds = Validation<String> {\n    run(fastValidation andThen slowValidation)\n}\n```\n\n### Other validation libraries for Kotlin\n\n- Akkurate: https://akkurate.dev/docs/overview.html\n- Kalidation: https://github.com/rcapraro/kalidation\n- Valikator: https://github.com/valiktor/valiktor\n\n### Integration with testing libraries\n\n- [Kotest](https://kotest.io) provides various matchers for use with Konform. They can be used in your tests to assert that a given object\n  is validated successfully or fails validation with specific error messages.\n  See [documentation](https://kotest.io/docs/assertions/konform-matchers.html).\n\n##### Maintainer\n\n[David Hoepelman](https://hoepelman.dev/) (Current maintainer)\n[Niklas Lochschmidt](https://niklaslochschmidt.com) (Original author, co-maintainer)\n\n##### License\n\n[MIT License](https://github.com/konform-kt/konform/blob/main/LICENSE)",
+          "plainText": "- **✅ Type-safe DSL** - **🔗 Multi-platform support** (JVM, JS, Native, Wasm) - **🐥 Zero dependencies** ### Installation For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") } ### Use Suppose you have a data class like this: kotlin data class UserProfile( val fullName: String, val age: Int? ) Using the Konform type-safe DSL you can quickly write up a validation kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) maxLength(100) } UserProfile::age ifPresent { minimum(0) maximum(150) } } and apply it to your data kotlin val invalidUser = UserProfile(\"A\", -1) val validationResult = validateUser(invalidUser) since the validation fails the validationResult will be of type Invalid and you can get a list of validation errors by indexed access: kotlin validationResult.errors.messagesAtPath(UserProfile::fullName) // yields listOf(\"must have at least 2 characters\") validationResult.errors.messagesAtPath(UserProfile::age) // yields listOf(\"must be at least '0'\") or you can get all validation errors with details as a list: kotlin validationResult.errors // yields listOf( // ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters), // ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0') // ) In case the validation went through successfully you get a result of type Valid with the validated value in the value field. kotlin val validUser = UserProfile(\"Alice\", 25) val validationResult = validateUser(validUser) // yields Valid(UserProfile(\"Alice\", 25)) ### Detailed usage #### Hints You can add custom hints to validations kotlin val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } #### Custom context You can add customs context to validation errors kotlin val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at once minimum(0).replace( hint = \"Registering before birth is not supported\", userContext = Severity.ERROR, ) } } #### Custom validations You can add custom validations on properties by using constrain kotlin val validateUser = Validation { UserProfile::fullName { constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") } // Set a custom path for the error constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) { it.trim().isNotEmpty() } // Set custom context constrain(\"Must have 5 characters\", userContext = Severity.ERROR) { it.size >= 5 } } } You can transform data and then add a validation on the result kotlin val validateUser = Validation { validate(\"trimmedName\", { it.fullName.trim() }) { minLength(5) } // This also required and ifPresent for nullable values required(\"yourName\", /* ...*/) { // your validations, giving an error out if the result is null } ifPresent(\"yourName\", /* ... */) { // your validations, only running if the result is not null } // You can use a more extensive path, for example // the path will be \".fullName.trimmed\" here: validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) { /* ... */ } } #### Split validations You can define validations separately and run them from other validations kotlin val ageCheck = Validation { required { minimum(21) } } val validateUser = Validation { UserProfile::age { run(ageCheck) } // You can also transform the data and then run a validation against the result validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) { run(ageCheck) } } #### Collections It is also possible to validate nested data classes and properties that are collections (List, Map, etc...) kotlin data class Person(val name: String, val email: String?, val age: Int) data class Event( val organizer: Person, val attendees: List , val ticketPrices: Map ) val validateEvent = Validation { Event::organizer { // even though the email is nullable you can force it to be set in the validation Person::email required { // Optionally set a hint, default hint is \"is required\" hint = \"Email address must be given\" // Optionally set a user context, default is null userContext = Severity.ERROR pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\" } } // validation on the attendees list Event::attendees { maxItems(100) } // validation on individual attendees Event::attendees onEach { Person::name { minLength(2) } Person::age { minimum(18) hint \"Attendees must be 18 years or older\" } // Email is optional but if it is set it must be valid Person::email ifPresent { pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\" } } // validation on the ticketPrices Map as a whole Event::ticketPrices { minItems(1) hint \"Provide at least one ticket price\" } // validations for the individual entries Event::ticketPrices onEach { // Tickets may be free in which case they are null Entry ::value ifPresent { minimum(0.01) } } } Errors in the ValidationResult can also be accessed using the index access method. In case of Iterables and Arrays you use the numerical index and in case of Maps you use the key as string. kotlin // get the error messages for the first attendees age if any result.errors.messagesAtPath(Event::attendees, 0, Person::age) // get the error messages for the free ticket if any result.errors.messagesAtPath(Event::ticketPrices, \"free\") #### Dynamic Validations Sometimes you want to create validations that depend on the context of the actual value being validated, or define validations for fields that depend on other fields. Note that this will generally have worse performance than using static validations. kotlin Validation { Address::postalCode dynamic { address -> when (address.countryCode) { \"US\" -> pattern(\"[0-9]{5}\") else -> pattern(\"[A-Z]+\") } } } if you need to use a value further in, you can capture an earlier value with dynamic. kotlin data class Numbers(val minimum: Int, val numbers: List ) Validation { dynamic { numbers -> Numbers::numbers onEach { minimum(numbers.minimum) } } } #### Subtypes You can run validations only if the value is of a specific subtype, or require it to be specific subtype. kotlin sealed interface Animal { val name: String } data class Cat(override val name: String, val favoritePrey: String) : Animal data class Dog(override val name: String) : Animal val validateAnimal = Validation { Animal::name { notBlank() } // Only run this validation if the current Animal is a Cat and not null ifInstanceOf { Cat::favoritePrey { notBlank() } } } val requireCat = Validation { // This will return an invalid result is the current Animal is not a Cat or null requireInstanceOf { Cat::favoritePrey { // ... } } } #### Recursive validation If you have a recursive type that you can validate, this requires 1) an extra getter to get a self-reference to the validation, and 2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop kotlin data class Node(val children: List ) val validation = Validation { // Use dynamic and a function to get the current validation again Node::children onEach { runDynamic { validationRef() } } } // Type must be explicitly specified on either this or the val private val validationRef get(): Validation = validation #### Fail-fast validations Konform is primarily intended to validate the complete data and return all validation errors. However, if you want to \"fail fast\" and not run later validations, you can do this with andThen on Validation or flatten on a list of validations. kotlin val fastValidation = Validation { /* ... */ } val slowValidation = Validation { /* ... */ } val runSlowOnlyIfFastValidationSucceeds = Validation { run(fastValidation andThen slowValidation) } ### Other validation libraries for Kotlin - Akkurate: https://akkurate.dev/docs/overview.html - Kalidation: https://github.com/rcapraro/kalidation - Valikator: https://github.com/valiktor/valiktor ### Integration with testing libraries - Kotest provides various matchers for use with Konform. They can be used in your tests to assert that a given object is validated successfully or fails validation with specific error messages. See documentation. ##### Maintainer David Hoepelman (Current maintainer) Niklas Lochschmidt (Original author, co-maintainer) ##### License MIT License"
+        },
+        {
+          "title": "Installation",
+          "level": 3,
+          "markdown": "For multiplatform projects:\n\n```\nkotlin {\n    sourceSets {\n        commonMain {\n            dependencies {\n                implementation(\"io.konform:konform:0.11.0\")\n            }\n        }\n    }\n}\n```\n\nFor jvm-only projects add:\n\n```\ndependencies {\n    implementation(\"io.konform:konform-jvm:0.11.0\")\n}\n```",
+          "plainText": "For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") }"
+        },
+        {
+          "title": "Use",
+          "level": 3,
+          "markdown": "Suppose you have a data class like this:\n\n```kotlin\ndata class UserProfile(\n    val fullName: String,\n    val age: Int?\n)\n```\n\nUsing the Konform type-safe DSL you can quickly write up a validation\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2)\n        maxLength(100)\n    }\n\n    UserProfile::age ifPresent {\n        minimum(0)\n        maximum(150)\n    }\n}\n```\n\nand apply it to your data\n\n```kotlin\nval invalidUser = UserProfile(\"A\", -1)\nval validationResult = validateUser(invalidUser)\n```\n\nsince the validation fails the `validationResult` will be of type `Invalid` and you can get a list of validation errors by indexed access:\n\n```kotlin\nvalidationResult.errors.messagesAtPath(UserProfile::fullName)\n// yields listOf(\"must have at least 2 characters\")\n\nvalidationResult.errors.messagesAtPath(UserProfile::age)\n// yields listOf(\"must be at least '0'\")\n```\n\nor you can get all validation errors with details as a list:\n\n```kotlin\nvalidationResult.errors\n// yields listOf(\n//     ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters),\n//     ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0')\n// )\n```\n\nIn case the validation went through successfully you get a result of type `Valid` with the validated value in the `value` field.\n\n```kotlin\nval validUser = UserProfile(\"Alice\", 25)\nval validationResult = validateUser(validUser)\n// yields Valid(UserProfile(\"Alice\", 25))\n```",
+          "plainText": "Suppose you have a data class like this: kotlin data class UserProfile( val fullName: String, val age: Int? ) Using the Konform type-safe DSL you can quickly write up a validation kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) maxLength(100) } UserProfile::age ifPresent { minimum(0) maximum(150) } } and apply it to your data kotlin val invalidUser = UserProfile(\"A\", -1) val validationResult = validateUser(invalidUser) since the validation fails the validationResult will be of type Invalid and you can get a list of validation errors by indexed access: kotlin validationResult.errors.messagesAtPath(UserProfile::fullName) // yields listOf(\"must have at least 2 characters\") validationResult.errors.messagesAtPath(UserProfile::age) // yields listOf(\"must be at least '0'\") or you can get all validation errors with details as a list: kotlin validationResult.errors // yields listOf( // ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters), // ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0') // ) In case the validation went through successfully you get a result of type Valid with the validated value in the value field. kotlin val validUser = UserProfile(\"Alice\", 25) val validationResult = validateUser(validUser) // yields Valid(UserProfile(\"Alice\", 25))"
+        },
+        {
+          "title": "Detailed usage",
+          "level": 3,
+          "markdown": "#### Hints\n\nYou can add custom hints to validations\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age ifPresent {\n        minimum(0) hint \"Registering before birth is not supported\"\n    }\n}\n```\n\nYou can use `{value}` to include the `.toString()`-ed data in the hint\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\"\n    }\n}\n```\n\n#### Custom context\n\nYou can add customs context to validation errors\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        minimum(0) userContext Severity.ERROR\n        // You can also set multiple things at once\n        minimum(0).replace(\n            hint = \"Registering before birth is not supported\",\n            userContext = Severity.ERROR,\n        )\n    }\n}\n```\n\n#### Custom validations\n\nYou can add custom validations on properties by using `constrain`\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") }\n        // Set a custom path for the error\n        constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) {\n            it.trim().isNotEmpty()\n        }\n        // Set custom context\n        constrain(\"Must have 5 characters\", userContext = Severity.ERROR) {\n            it.size >= 5\n        }\n    }\n}\n```\n\nYou can transform data and then add a validation on the result\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    validate(\"trimmedName\", { it.fullName.trim() }) {\n        minLength(5)\n    }\n    // This also required and ifPresent for nullable values\n    required(\"yourName\", /* ...*/) {\n        // your validations, giving an error out if the result is null\n    }\n    ifPresent(\"yourName\", /* ... */) {\n        // your validations, only running if the result is not null\n    }\n    // You can use a more extensive path, for example\n    // the path will be \".fullName.trimmed\" here:\n    validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) {\n        /* ... */\n    }\n}\n```\n\n#### Split validations\n\nYou can define validations separately and run them from other validations\n\n```kotlin\nval ageCheck = Validation<Int?> {\n    required {\n        minimum(21)\n    }\n}\n\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        run(ageCheck)\n    }\n\n    // You can also transform the data and then run a validation against the result\n    validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) {\n        run(ageCheck)\n    }\n}\n```\n\n#### Collections\n\nIt is also possible to validate nested data classes and properties that are collections (List, Map, etc...)\n\n```kotlin\ndata class Person(val name: String, val email: String?, val age: Int)\n\ndata class Event(\n    val organizer: Person,\n    val attendees: List<Person>,\n    val ticketPrices: Map<String, Double?>\n)\n\nval validateEvent = Validation<Event> {\n    Event::organizer {\n        // even though the email is nullable you can force it to be set in the validation\n        Person::email required {\n            // Optionally set a hint, default hint is \"is required\"\n            hint = \"Email address must be given\"\n            // Optionally set a user context, default is `null`\n            userContext = Severity.ERROR\n            pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\"\n        }\n    }\n\n    // validation on the attendees list\n    Event::attendees {\n        maxItems(100)\n    }\n\n    // validation on individual attendees\n    Event::attendees onEach {\n        Person::name {\n            minLength(2)\n        }\n        Person::age {\n            minimum(18) hint \"Attendees must be 18 years or older\"\n        }\n        // Email is optional but if it is set it must be valid\n        Person::email ifPresent {\n            pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\"\n        }\n    }\n\n    // validation on the ticketPrices Map as a whole\n    Event::ticketPrices {\n        minItems(1) hint \"Provide at least one ticket price\"\n    }\n\n    // validations for the individual entries\n    Event::ticketPrices onEach {\n        // Tickets may be free in which case they are null\n        Entry<String, Double?>::value ifPresent {\n            minimum(0.01)\n        }\n    }\n}\n```\n\nErrors in the `ValidationResult` can also be accessed using the index access method. In case of `Iterables` and `Arrays` you use the\nnumerical index and in case of `Maps` you use the key as string.\n\n```kotlin\n// get the error messages for the first attendees age if any\nresult.errors.messagesAtPath(Event::attendees, 0, Person::age)\n\n// get the error messages for the free ticket if any\nresult.errors.messagesAtPath(Event::ticketPrices, \"free\")\n```\n\n#### Dynamic Validations\n\nSometimes you want to create validations that depend on the context of the actual value being validated,\nor define validations for fields that depend on other fields.\nNote that this will generally have worse performance than using static validations.\n\n```kotlin\nValidation<Address> {\n    Address::postalCode dynamic { address ->\n        when (address.countryCode) {\n            \"US\" -> pattern(\"[0-9]{5}\")\n            else -> pattern(\"[A-Z]+\")\n        }\n    }\n}\n```\n\nif you need to use a value further in, you can capture an earlier value with `dynamic`.\n\n```kotlin\ndata class Numbers(val minimum: Int, val numbers: List<Int>)\n\nValidation<Numbers> {\n    dynamic { numbers ->\n        Numbers::numbers onEach {\n            minimum(numbers.minimum)\n        }\n    }\n}\n```\n\n#### Subtypes\n\nYou can run validations only if the value is of a specific subtype, or require it to be specific subtype.\n\n```kotlin\nsealed interface Animal {\n    val name: String\n}\ndata class Cat(override val name: String, val favoritePrey: String) : Animal\ndata class Dog(override val name: String) : Animal\n\nval validateAnimal = Validation<Animal> {\n    Animal::name {\n        notBlank()\n    }\n    // Only run this validation if the current Animal is a Cat and not null\n    ifInstanceOf<Cat> {\n        Cat::favoritePrey {\n            notBlank()\n        }\n    }\n}\nval requireCat = Validation<Animal> {\n    // This will return an invalid result is the current Animal is not a Cat or null\n    requireInstanceOf<Cat> {\n        Cat::favoritePrey {\n            // ...\n        }\n    }\n}\n```\n\n#### Recursive validation\n\nIf you have a recursive type that you can validate, this requires\n\n1) an extra getter to get a self-reference to the validation, and\n2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop\n\n```kotlin\ndata class Node(val children: List<Node>)\nval validation = Validation<Node> {\n  // Use dynamic and a function to get the current validation again\n  Node::children onEach {\n    runDynamic { validationRef() }\n  }\n}\n// Type must be explicitly specified on either this or the val\nprivate val validationRef get(): Validation<Node> = validation\n```\n\n#### Fail-fast validations\n\nKonform is primarily intended to validate the complete data and return all validation errors.\nHowever, if you want to \"fail fast\" and not run later validations, you can do this with `andThen`\non `Validation` or `flatten` on a list of validations.\n\n```kotlin\nval fastValidation = Validation<String> { /* ... */ }\nval slowValidation = Validation<String> { /* ... */ }\n\nval runSlowOnlyIfFastValidationSucceeds = Validation<String> {\n    run(fastValidation andThen slowValidation)\n}\n```",
+          "plainText": "#### Hints You can add custom hints to validations kotlin val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } #### Custom context You can add customs context to validation errors kotlin val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at once minimum(0).replace( hint = \"Registering before birth is not supported\", userContext = Severity.ERROR, ) } } #### Custom validations You can add custom validations on properties by using constrain kotlin val validateUser = Validation { UserProfile::fullName { constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") } // Set a custom path for the error constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) { it.trim().isNotEmpty() } // Set custom context constrain(\"Must have 5 characters\", userContext = Severity.ERROR) { it.size >= 5 } } } You can transform data and then add a validation on the result kotlin val validateUser = Validation { validate(\"trimmedName\", { it.fullName.trim() }) { minLength(5) } // This also required and ifPresent for nullable values required(\"yourName\", /* ...*/) { // your validations, giving an error out if the result is null } ifPresent(\"yourName\", /* ... */) { // your validations, only running if the result is not null } // You can use a more extensive path, for example // the path will be \".fullName.trimmed\" here: validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) { /* ... */ } } #### Split validations You can define validations separately and run them from other validations kotlin val ageCheck = Validation { required { minimum(21) } } val validateUser = Validation { UserProfile::age { run(ageCheck) } // You can also transform the data and then run a validation against the result validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) { run(ageCheck) } } #### Collections It is also possible to validate nested data classes and properties that are collections (List, Map, etc...) kotlin data class Person(val name: String, val email: String?, val age: Int) data class Event( val organizer: Person, val attendees: List , val ticketPrices: Map ) val validateEvent = Validation { Event::organizer { // even though the email is nullable you can force it to be set in the validation Person::email required { // Optionally set a hint, default hint is \"is required\" hint = \"Email address must be given\" // Optionally set a user context, default is null userContext = Severity.ERROR pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\" } } // validation on the attendees list Event::attendees { maxItems(100) } // validation on individual attendees Event::attendees onEach { Person::name { minLength(2) } Person::age { minimum(18) hint \"Attendees must be 18 years or older\" } // Email is optional but if it is set it must be valid Person::email ifPresent { pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\" } } // validation on the ticketPrices Map as a whole Event::ticketPrices { minItems(1) hint \"Provide at least one ticket price\" } // validations for the individual entries Event::ticketPrices onEach { // Tickets may be free in which case they are null Entry ::value ifPresent { minimum(0.01) } } } Errors in the ValidationResult can also be accessed using the index access method. In case of Iterables and Arrays you use the numerical index and in case of Maps you use the key as string. kotlin // get the error messages for the first attendees age if any result.errors.messagesAtPath(Event::attendees, 0, Person::age) // get the error messages for the free ticket if any result.errors.messagesAtPath(Event::ticketPrices, \"free\") #### Dynamic Validations Sometimes you want to create validations that depend on the context of the actual value being validated, or define validations for fields that depend on other fields. Note that this will generally have worse performance than using static validations. kotlin Validation { Address::postalCode dynamic { address -> when (address.countryCode) { \"US\" -> pattern(\"[0-9]{5}\") else -> pattern(\"[A-Z]+\") } } } if you need to use a value further in, you can capture an earlier value with dynamic. kotlin data class Numbers(val minimum: Int, val numbers: List ) Validation { dynamic { numbers -> Numbers::numbers onEach { minimum(numbers.minimum) } } } #### Subtypes You can run validations only if the value is of a specific subtype, or require it to be specific subtype. kotlin sealed interface Animal { val name: String } data class Cat(override val name: String, val favoritePrey: String) : Animal data class Dog(override val name: String) : Animal val validateAnimal = Validation { Animal::name { notBlank() } // Only run this validation if the current Animal is a Cat and not null ifInstanceOf { Cat::favoritePrey { notBlank() } } } val requireCat = Validation { // This will return an invalid result is the current Animal is not a Cat or null requireInstanceOf { Cat::favoritePrey { // ... } } } #### Recursive validation If you have a recursive type that you can validate, this requires 1) an extra getter to get a self-reference to the validation, and 2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop kotlin data class Node(val children: List ) val validation = Validation { // Use dynamic and a function to get the current validation again Node::children onEach { runDynamic { validationRef() } } } // Type must be explicitly specified on either this or the val private val validationRef get(): Validation = validation #### Fail-fast validations Konform is primarily intended to validate the complete data and return all validation errors. However, if you want to \"fail fast\" and not run later validations, you can do this with andThen on Validation or flatten on a list of validations. kotlin val fastValidation = Validation { /* ... */ } val slowValidation = Validation { /* ... */ } val runSlowOnlyIfFastValidationSucceeds = Validation { run(fastValidation andThen slowValidation) }"
+        },
+        {
+          "title": "Hints",
+          "level": 4,
+          "markdown": "You can add custom hints to validations\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age ifPresent {\n        minimum(0) hint \"Registering before birth is not supported\"\n    }\n}\n```\n\nYou can use `{value}` to include the `.toString()`-ed data in the hint\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\"\n    }\n}\n```",
+          "plainText": "You can add custom hints to validations kotlin val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } }"
+        },
+        {
+          "title": "Custom context",
+          "level": 4,
+          "markdown": "You can add customs context to validation errors\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        minimum(0) userContext Severity.ERROR\n        // You can also set multiple things at once\n        minimum(0).replace(\n            hint = \"Registering before birth is not supported\",\n            userContext = Severity.ERROR,\n        )\n    }\n}\n```",
+          "plainText": "You can add customs context to validation errors kotlin val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at once minimum(0).replace( hint = \"Registering before birth is not supported\", userContext = Severity.ERROR, ) } }"
+        },
+        {
+          "title": "Custom validations",
+          "level": 4,
+          "markdown": "You can add custom validations on properties by using `constrain`\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") }\n        // Set a custom path for the error\n        constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) {\n            it.trim().isNotEmpty()\n        }\n        // Set custom context\n        constrain(\"Must have 5 characters\", userContext = Severity.ERROR) {\n            it.size >= 5\n        }\n    }\n}\n```\n\nYou can transform data and then add a validation on the result\n\n```kotlin\nval validateUser = Validation<UserProfile> {\n    validate(\"trimmedName\", { it.fullName.trim() }) {\n        minLength(5)\n    }\n    // This also required and ifPresent for nullable values\n    required(\"yourName\", /* ...*/) {\n        // your validations, giving an error out if the result is null\n    }\n    ifPresent(\"yourName\", /* ... */) {\n        // your validations, only running if the result is not null\n    }\n    // You can use a more extensive path, for example\n    // the path will be \".fullName.trimmed\" here:\n    validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) {\n        /* ... */\n    }\n}\n```",
+          "plainText": "You can add custom validations on properties by using constrain kotlin val validateUser = Validation { UserProfile::fullName { constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") } // Set a custom path for the error constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) { it.trim().isNotEmpty() } // Set custom context constrain(\"Must have 5 characters\", userContext = Severity.ERROR) { it.size >= 5 } } } You can transform data and then add a validation on the result kotlin val validateUser = Validation { validate(\"trimmedName\", { it.fullName.trim() }) { minLength(5) } // This also required and ifPresent for nullable values required(\"yourName\", /* ...*/) { // your validations, giving an error out if the result is null } ifPresent(\"yourName\", /* ... */) { // your validations, only running if the result is not null } // You can use a more extensive path, for example // the path will be \".fullName.trimmed\" here: validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) { /* ... */ } }"
+        },
+        {
+          "title": "Split validations",
+          "level": 4,
+          "markdown": "You can define validations separately and run them from other validations\n\n```kotlin\nval ageCheck = Validation<Int?> {\n    required {\n        minimum(21)\n    }\n}\n\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        run(ageCheck)\n    }\n\n    // You can also transform the data and then run a validation against the result\n    validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) {\n        run(ageCheck)\n    }\n}\n```",
+          "plainText": "You can define validations separately and run them from other validations kotlin val ageCheck = Validation { required { minimum(21) } } val validateUser = Validation { UserProfile::age { run(ageCheck) } // You can also transform the data and then run a validation against the result validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) { run(ageCheck) } }"
+        },
+        {
+          "title": "Collections",
+          "level": 4,
+          "markdown": "It is also possible to validate nested data classes and properties that are collections (List, Map, etc...)\n\n```kotlin\ndata class Person(val name: String, val email: String?, val age: Int)\n\ndata class Event(\n    val organizer: Person,\n    val attendees: List<Person>,\n    val ticketPrices: Map<String, Double?>\n)\n\nval validateEvent = Validation<Event> {\n    Event::organizer {\n        // even though the email is nullable you can force it to be set in the validation\n        Person::email required {\n            // Optionally set a hint, default hint is \"is required\"\n            hint = \"Email address must be given\"\n            // Optionally set a user context, default is `null`\n            userContext = Severity.ERROR\n            pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\"\n        }\n    }\n\n    // validation on the attendees list\n    Event::attendees {\n        maxItems(100)\n    }\n\n    // validation on individual attendees\n    Event::attendees onEach {\n        Person::name {\n            minLength(2)\n        }\n        Person::age {\n            minimum(18) hint \"Attendees must be 18 years or older\"\n        }\n        // Email is optional but if it is set it must be valid\n        Person::email ifPresent {\n            pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\"\n        }\n    }\n\n    // validation on the ticketPrices Map as a whole\n    Event::ticketPrices {\n        minItems(1) hint \"Provide at least one ticket price\"\n    }\n\n    // validations for the individual entries\n    Event::ticketPrices onEach {\n        // Tickets may be free in which case they are null\n        Entry<String, Double?>::value ifPresent {\n            minimum(0.01)\n        }\n    }\n}\n```\n\nErrors in the `ValidationResult` can also be accessed using the index access method. In case of `Iterables` and `Arrays` you use the\nnumerical index and in case of `Maps` you use the key as string.\n\n```kotlin\n// get the error messages for the first attendees age if any\nresult.errors.messagesAtPath(Event::attendees, 0, Person::age)\n\n// get the error messages for the free ticket if any\nresult.errors.messagesAtPath(Event::ticketPrices, \"free\")\n```",
+          "plainText": "It is also possible to validate nested data classes and properties that are collections (List, Map, etc...) kotlin data class Person(val name: String, val email: String?, val age: Int) data class Event( val organizer: Person, val attendees: List , val ticketPrices: Map ) val validateEvent = Validation { Event::organizer { // even though the email is nullable you can force it to be set in the validation Person::email required { // Optionally set a hint, default hint is \"is required\" hint = \"Email address must be given\" // Optionally set a user context, default is null userContext = Severity.ERROR pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\" } } // validation on the attendees list Event::attendees { maxItems(100) } // validation on individual attendees Event::attendees onEach { Person::name { minLength(2) } Person::age { minimum(18) hint \"Attendees must be 18 years or older\" } // Email is optional but if it is set it must be valid Person::email ifPresent { pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\" } } // validation on the ticketPrices Map as a whole Event::ticketPrices { minItems(1) hint \"Provide at least one ticket price\" } // validations for the individual entries Event::ticketPrices onEach { // Tickets may be free in which case they are null Entry ::value ifPresent { minimum(0.01) } } } Errors in the ValidationResult can also be accessed using the index access method. In case of Iterables and Arrays you use the numerical index and in case of Maps you use the key as string. kotlin // get the error messages for the first attendees age if any result.errors.messagesAtPath(Event::attendees, 0, Person::age) // get the error messages for the free ticket if any result.errors.messagesAtPath(Event::ticketPrices, \"free\")"
+        },
+        {
+          "title": "Dynamic Validations",
+          "level": 4,
+          "markdown": "Sometimes you want to create validations that depend on the context of the actual value being validated,\nor define validations for fields that depend on other fields.\nNote that this will generally have worse performance than using static validations.\n\n```kotlin\nValidation<Address> {\n    Address::postalCode dynamic { address ->\n        when (address.countryCode) {\n            \"US\" -> pattern(\"[0-9]{5}\")\n            else -> pattern(\"[A-Z]+\")\n        }\n    }\n}\n```\n\nif you need to use a value further in, you can capture an earlier value with `dynamic`.\n\n```kotlin\ndata class Numbers(val minimum: Int, val numbers: List<Int>)\n\nValidation<Numbers> {\n    dynamic { numbers ->\n        Numbers::numbers onEach {\n            minimum(numbers.minimum)\n        }\n    }\n}\n```",
+          "plainText": "Sometimes you want to create validations that depend on the context of the actual value being validated, or define validations for fields that depend on other fields. Note that this will generally have worse performance than using static validations. kotlin Validation { Address::postalCode dynamic { address -> when (address.countryCode) { \"US\" -> pattern(\"[0-9]{5}\") else -> pattern(\"[A-Z]+\") } } } if you need to use a value further in, you can capture an earlier value with dynamic. kotlin data class Numbers(val minimum: Int, val numbers: List ) Validation { dynamic { numbers -> Numbers::numbers onEach { minimum(numbers.minimum) } } }"
+        },
+        {
+          "title": "Subtypes",
+          "level": 4,
+          "markdown": "You can run validations only if the value is of a specific subtype, or require it to be specific subtype.\n\n```kotlin\nsealed interface Animal {\n    val name: String\n}\ndata class Cat(override val name: String, val favoritePrey: String) : Animal\ndata class Dog(override val name: String) : Animal\n\nval validateAnimal = Validation<Animal> {\n    Animal::name {\n        notBlank()\n    }\n    // Only run this validation if the current Animal is a Cat and not null\n    ifInstanceOf<Cat> {\n        Cat::favoritePrey {\n            notBlank()\n        }\n    }\n}\nval requireCat = Validation<Animal> {\n    // This will return an invalid result is the current Animal is not a Cat or null\n    requireInstanceOf<Cat> {\n        Cat::favoritePrey {\n            // ...\n        }\n    }\n}\n```",
+          "plainText": "You can run validations only if the value is of a specific subtype, or require it to be specific subtype. kotlin sealed interface Animal { val name: String } data class Cat(override val name: String, val favoritePrey: String) : Animal data class Dog(override val name: String) : Animal val validateAnimal = Validation { Animal::name { notBlank() } // Only run this validation if the current Animal is a Cat and not null ifInstanceOf { Cat::favoritePrey { notBlank() } } } val requireCat = Validation { // This will return an invalid result is the current Animal is not a Cat or null requireInstanceOf { Cat::favoritePrey { // ... } } }"
+        },
+        {
+          "title": "Recursive validation",
+          "level": 4,
+          "markdown": "If you have a recursive type that you can validate, this requires\n\n1) an extra getter to get a self-reference to the validation, and\n2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop\n\n```kotlin\ndata class Node(val children: List<Node>)\nval validation = Validation<Node> {\n  // Use dynamic and a function to get the current validation again\n  Node::children onEach {\n    runDynamic { validationRef() }\n  }\n}\n// Type must be explicitly specified on either this or the val\nprivate val validationRef get(): Validation<Node> = validation\n```",
+          "plainText": "If you have a recursive type that you can validate, this requires 1) an extra getter to get a self-reference to the validation, and 2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop kotlin data class Node(val children: List ) val validation = Validation { // Use dynamic and a function to get the current validation again Node::children onEach { runDynamic { validationRef() } } } // Type must be explicitly specified on either this or the val private val validationRef get(): Validation = validation"
+        },
+        {
+          "title": "Fail-fast validations",
+          "level": 4,
+          "markdown": "Konform is primarily intended to validate the complete data and return all validation errors.\nHowever, if you want to \"fail fast\" and not run later validations, you can do this with `andThen`\non `Validation` or `flatten` on a list of validations.\n\n```kotlin\nval fastValidation = Validation<String> { /* ... */ }\nval slowValidation = Validation<String> { /* ... */ }\n\nval runSlowOnlyIfFastValidationSucceeds = Validation<String> {\n    run(fastValidation andThen slowValidation)\n}\n```",
+          "plainText": "Konform is primarily intended to validate the complete data and return all validation errors. However, if you want to \"fail fast\" and not run later validations, you can do this with andThen on Validation or flatten on a list of validations. kotlin val fastValidation = Validation { /* ... */ } val slowValidation = Validation { /* ... */ } val runSlowOnlyIfFastValidationSucceeds = Validation { run(fastValidation andThen slowValidation) }"
+        },
+        {
+          "title": "Other validation libraries for Kotlin",
+          "level": 3,
+          "markdown": "- Akkurate: https://akkurate.dev/docs/overview.html\n- Kalidation: https://github.com/rcapraro/kalidation\n- Valikator: https://github.com/valiktor/valiktor",
+          "plainText": "- Akkurate: https://akkurate.dev/docs/overview.html - Kalidation: https://github.com/rcapraro/kalidation - Valikator: https://github.com/valiktor/valiktor"
+        },
+        {
+          "title": "Integration with testing libraries",
+          "level": 3,
+          "markdown": "- [Kotest](https://kotest.io) provides various matchers for use with Konform. They can be used in your tests to assert that a given object\n  is validated successfully or fails validation with specific error messages.\n  See [documentation](https://kotest.io/docs/assertions/konform-matchers.html).\n\n##### Maintainer\n\n[David Hoepelman](https://hoepelman.dev/) (Current maintainer)\n[Niklas Lochschmidt](https://niklaslochschmidt.com) (Original author, co-maintainer)\n\n##### License\n\n[MIT License](https://github.com/konform-kt/konform/blob/main/LICENSE)",
+          "plainText": "- Kotest provides various matchers for use with Konform. They can be used in your tests to assert that a given object is validated successfully or fails validation with specific error messages. See documentation. ##### Maintainer David Hoepelman (Current maintainer) Niklas Lochschmidt (Original author, co-maintainer) ##### License MIT License"
+        },
+        {
+          "title": "Maintainer",
+          "level": 5,
+          "markdown": "[David Hoepelman](https://hoepelman.dev/) (Current maintainer)\n[Niklas Lochschmidt](https://niklaslochschmidt.com) (Original author, co-maintainer)",
+          "plainText": "David Hoepelman (Current maintainer) Niklas Lochschmidt (Original author, co-maintainer)"
+        },
+        {
+          "title": "License",
+          "level": 5,
+          "markdown": "[MIT License](https://github.com/konform-kt/konform/blob/main/LICENSE)",
+          "plainText": "MIT License"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Portable validations for Kotlin",
+      "upstreamIntroduction": "- **✅ Type-safe DSL** - **🔗 Multi-platform support** (JVM, JS, Native, Wasm) - **🐥 Zero dependencies** For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") } Suppose you have a data class like this: data class UserProfile( val fullName: String, val age: Int? ) Using the Konform type-safe DSL you can quickly write up a validation val validateUser = Validation { UserProfile::fullName { minLength(2) maxLength(100) } UserProfile::age ifPresent { minimum(0) maximum(150) } } and apply it to your data val invalidUser = UserProfile(\"A\", -1) val validationResult = validateUser(invalidUser) since the validation fails the validationResult will be of type Invalid and you can get a list of validation errors by indexed access: validationResult.errors.messagesAtPath(UserProfile::fullName) // yields listOf(\"must have at least 2 characters\") validationResult.errors.messagesAtPath(UserProfile::age) // yields listOf(\"must be at least '0'\") or you can get all validation errors with details as a list: validationResult.errors // yields listOf( // ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters), // ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0') // ) In case the validation went through successfully you get a result of type Valid with the validated value in the value field. val validUser = UserProfile(\"Alice\", 25) val validationResult = validateUser(validUser) // yields Valid(UserProfile(\"Alice\", 25)) You can add custom hints to validations val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } You can add customs context to validation errors val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at ",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/konform-kt/konform/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Detailed usage",
+        "description": "#### Hints You can add custom hints to validations kotlin val validateUser = Validation { UserProfile::age ifPresent { minimum(0) hint \"Registering before birth is not supported\" } } You can use {value} to include the .toString()-ed data in the hint kotlin val validateUser = Validation { UserProfile::fullName { minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\" } } #### Custom context You can add customs context to validation errors kotlin val validateUser = Validation { UserProfile::age { minimum(0) userContext Severity.ERROR // You can also set multiple things at once minimum(0).replace( hint = \"Registering before birth is not supported\", userContext = Severity.ERROR, ) } } #### Custom validations You can add custom validations on properties by using constrain kotlin val validateUser = Validation { UserProfile::fullName { constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") } // Set a custom path for the error constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) { it.trim().isNotEmpty() } // Set custom context constrain(\"Must have 5 characters\", userContext = Severity.ERROR) { it.size >= 5 } } } You can transform data and then add a validation on the result kotlin val validateUser = Validation { validate(\"trimmedName\", { it.fullName.trim() }) { minLength(5) } // This also required and ifPresent for nullable values required(\"yourName\", /* ...*/) { // your validations, giving an error out if the result is null } ifPresent(\"yourName\", /* ... */) { // your validations, only running if the result is not null } // You can use a more extensive path, for example // the path will be \".fullName.trimmed\" here: validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) { /* ... */ } } #### Split validations You can define validations separately and run them from other validations kotlin val ageCheck = Validation { required { minimum(21) } } val validateUser = Validation { UserProfile::age { run(ageCheck) } // You can also transform the data and then run a validation against the result validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) { run(ageCheck) } } #### Collections It is also possible to validate nested data classes and properties that are collections (List, Map, etc...) kotlin data class Person(val name: String, val email: String?, val age: Int) data class Event( val organizer: Person, val attendees: List , val ticketPrices: Map ) val validateEvent = Validation { Event::organizer { // even though the email is nullable you can force it to be set in the validation Person::email required { // Optionally set a hint, default hint is \"is required\" hint = \"Email address must be given\" // Optionally set a user context, default is null userContext = Severity.ERROR pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\" } } // validation on the attendees list Event::attendees { maxItems(100) } // validation on individual attendees Event::attendees onEach { Person::name { minLength(2) } Person::age { minimum(18) hint \"Attendees must be 18 years or older\" } // Email is optional but if it is set it must be valid Person::email ifPresent { pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\" } } // validation on the ticketPrices Map as a whole Event::ticketPrices { minItems(1) hint \"Provide at least one ticket price\" } // validations for the individual entries Event::ticketPrices onEach { // Tickets may be free in which case they are null Entry ::value ifPresent { minimum(0.01) } } } Errors in the ValidationResult can also be accessed using the index access method. In case of Iterables and Arrays you use the numerical index and in case of Maps you use the key as string. kotlin // get the error messages for the first attendees age if any result.errors.messagesAtPath(Event::attendees, 0, Person::age) // get the error messages for the free ticket if any result.errors.messagesAtPath(Event::ticketPrices, \"free\") #### Dynamic Validations Sometimes you want to create validations that depend on the context of the actual value being validated, or define validations for fields that depend on other fields. Note that this will generally have worse performance than using static validations. kotlin Validation { Address::postalCode dynamic { address -> when (address.countryCode) { \"US\" -> pattern(\"[0-9]{5}\") else -> pattern(\"[A-Z]+\") } } } if you need to use a value further in, you can capture an earlier value with dynamic. kotlin data class Numbers(val minimum: Int, val numbers: List ) Validation { dynamic { numbers -> Numbers::numbers onEach { minimum(numbers.minimum) } } } #### Subtypes You can run validations only if the value is of a specific subtype, or require it to be specific subtype. kotlin sealed interface Animal { val name: String } data class Cat(override val name: String, val favoritePrey: String) : Animal data class Dog(override val name: String) : Animal val validateAnimal = Validation { Animal::name { notBlank() } // Only run this validation if the current Animal is a Cat and not null ifInstanceOf { Cat::favoritePrey { notBlank() } } } val requireCat = Validation { // This will return an invalid result is the current Animal is not a Cat or null requireInstanceOf { Cat::favoritePrey { // ... } } } #### Recursive validation If you have a recursive type that you can validate, this requires 1) an extra getter to get a self-reference to the validation, and 2) dynamic to create an extra instance of the validation as-needed to avoid an infinite loop kotlin data class Node(val children: List ) val validation = Validation { // Use dynamic and a function to get the current validation again Node::children onEach { runDynamic { validationRef() } } } // Type must be explicitly specified on either this or the val private val validationRef get(): Validation = validation #### Fail-fast validations Konform is primarily intended to validate the complete data and return all validation errors. However, if you want to \"fail fast\" and not run later validations, you can do this with andThen on Validation or flatten on a list of validations. kotlin val fastValidation = Validation { /* ... */ } val slowValidation = Validation { /* ... */ } val runSlowOnlyIfFastValidationSucceeds = Validation { run(fastValidation andThen slowValidation) }",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Installation",
+          "level": 3,
+          "markdown": "For multiplatform projects:\n\n```\nkotlin {\n    sourceSets {\n        commonMain {\n            dependencies {\n                implementation(\"io.konform:konform:0.11.0\")\n            }\n        }\n    }\n}\n```\n\nFor jvm-only projects add:\n\n```\ndependencies {\n    implementation(\"io.konform:konform-jvm:0.11.0\")\n}\n```",
+          "plainText": "For multiplatform projects: kotlin { sourceSets { commonMain { dependencies { implementation(\"io.konform:konform:0.11.0\") } } } } For jvm-only projects add: dependencies { implementation(\"io.konform:konform-jvm:0.11.0\") }"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "kotlin {\n    sourceSets {\n        commonMain {\n            dependencies {\n                implementation(\"io.konform:konform:0.11.0\")\n            }\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 15,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "dependencies {\n    implementation(\"io.konform:konform-jvm:0.11.0\")\n}",
+        "source": "README",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "data class UserProfile(\n    val fullName: String,\n    val age: Int?\n)",
+        "source": "README",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2)\n        maxLength(100)\n    }\n\n    UserProfile::age ifPresent {\n        minimum(0)\n        maximum(150)\n    }\n}",
+        "source": "README",
+        "lineStart": 48,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "kotlin",
+        "code": "val invalidUser = UserProfile(\"A\", -1)\nval validationResult = validateUser(invalidUser)",
+        "source": "README",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "validationResult.errors.messagesAtPath(UserProfile::fullName)\n// yields listOf(\"must have at least 2 characters\")\n\nvalidationResult.errors.messagesAtPath(UserProfile::age)\n// yields listOf(\"must be at least '0'\")",
+        "source": "README",
+        "lineStart": 71,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "kotlin",
+        "code": "validationResult.errors\n// yields listOf(\n//     ValidationError(path=ValidationPath(Prop(fullName)), message=must have at least 2 characters),\n//     ValidationError(path=ValidationPath(Prop(age)), message=must be at least '0')\n// )",
+        "source": "README",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "val validUser = UserProfile(\"Alice\", 25)\nval validationResult = validateUser(validUser)\n// yields Valid(UserProfile(\"Alice\", 25))",
+        "source": "README",
+        "lineStart": 91,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    UserProfile::age ifPresent {\n        minimum(0) hint \"Registering before birth is not supported\"\n    }\n}",
+        "source": "README",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        minLength(2) hint \"'{value}' is too short a name, must be at least 2 characters long.\"\n    }\n}",
+        "source": "README",
+        "lineStart": 113,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        minimum(0) userContext Severity.ERROR\n        // You can also set multiple things at once\n        minimum(0).replace(\n            hint = \"Registering before birth is not supported\",\n            userContext = Severity.ERROR,\n        )\n    }\n}",
+        "source": "README",
+        "lineStart": 125,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    UserProfile::fullName {\n        constrain(\"Name cannot contain a tab\") { !it.contains(\"\\t\") }\n        // Set a custom path for the error\n        constrain(\"Name must have a non-whitespace character\", path = ValidationPath.of(\"trimmedName\")) {\n            it.trim().isNotEmpty()\n        }\n        // Set custom context\n        constrain(\"Must have 5 characters\", userContext = Severity.ERROR) {\n            it.size >= 5\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 142,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "kotlin",
+        "code": "val validateUser = Validation<UserProfile> {\n    validate(\"trimmedName\", { it.fullName.trim() }) {\n        minLength(5)\n    }\n    // This also required and ifPresent for nullable values\n    required(\"yourName\", /* ...*/) {\n        // your validations, giving an error out if the result is null\n    }\n    ifPresent(\"yourName\", /* ... */) {\n        // your validations, only running if the result is not null\n    }\n    // You can use a more extensive path, for example\n    // the path will be \".fullName.trimmed\" here:\n    validate(ValidationPath.of(UserProfile::fullName, \"trimmed\"), { /* ... */ }) {\n        /* ... */\n    }\n}",
+        "source": "README",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "kotlin",
+        "code": "val ageCheck = Validation<Int?> {\n    required {\n        minimum(21)\n    }\n}\n\nval validateUser = Validation<UserProfile> {\n    UserProfile::age {\n        run(ageCheck)\n    }\n\n    // You can also transform the data and then run a validation against the result\n    validate(\"ageMinus10\", { it.age?.let { age -> age - 10 } }) {\n        run(ageCheck)\n    }\n}",
+        "source": "README",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "kotlin",
+        "code": "data class Person(val name: String, val email: String?, val age: Int)\n\ndata class Event(\n    val organizer: Person,\n    val attendees: List<Person>,\n    val ticketPrices: Map<String, Double?>\n)\n\nval validateEvent = Validation<Event> {\n    Event::organizer {\n        // even though the email is nullable you can force it to be set in the validation\n        Person::email required {\n            // Optionally set a hint, default hint is \"is required\"\n            hint = \"Email address must be given\"\n            // Optionally set a user context, default is `null`\n            userContext = Severity.ERROR\n            pattern(\".+@bigcorp.com\") hint \"Organizers must have a BigCorp email address\"\n        }\n    }\n\n    // validation on the attendees list\n    Event::attendees {\n        maxItems(100)\n    }\n\n    // validation on individual attendees\n    Event::attendees onEach {\n        Person::name {\n            minLength(2)\n        }\n        Person::age {\n            minimum(18) hint \"Attendees must be 18 years or older\"\n        }\n        // Email is optional but if it is set it must be valid\n        Person::email ifPresent {\n            pattern(\".+@.+\\..+\") hint \"Please provide a valid email address (optional)\"\n        }\n    }\n\n    // validation on the ticketPrices Map as a whole\n    Event::ticketPrices {\n        minItems(1) hint \"Provide at least one ticket price\"\n    }\n\n    // validations for the individual entries\n    Event::ticketPrices onEach {\n        // Tickets may be free in which case they are null\n        Entry<String, Double?>::value ifPresent {\n            minimum(0.01)\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 207,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "kotlin",
+        "code": "// get the error messages for the first attendees age if any\nresult.errors.messagesAtPath(Event::attendees, 0, Person::age)\n\n// get the error messages for the free ticket if any\nresult.errors.messagesAtPath(Event::ticketPrices, \"free\")",
+        "source": "README",
+        "lineStart": 265,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "kotlin",
+        "code": "Validation<Address> {\n    Address::postalCode dynamic { address ->\n        when (address.countryCode) {\n            \"US\" -> pattern(\"[0-9]{5}\")\n            else -> pattern(\"[A-Z]+\")\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 279,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "kotlin",
+        "code": "data class Numbers(val minimum: Int, val numbers: List<Int>)\n\nValidation<Numbers> {\n    dynamic { numbers ->\n        Numbers::numbers onEach {\n            minimum(numbers.minimum)\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 292,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "kotlin",
+        "code": "sealed interface Animal {\n    val name: String\n}\ndata class Cat(override val name: String, val favoritePrey: String) : Animal\ndata class Dog(override val name: String) : Animal\n\nval validateAnimal = Validation<Animal> {\n    Animal::name {\n        notBlank()\n    }\n    // Only run this validation if the current Animal is a Cat and not null\n    ifInstanceOf<Cat> {\n        Cat::favoritePrey {\n            notBlank()\n        }\n    }\n}\nval requireCat = Validation<Animal> {\n    // This will return an invalid result is the current Animal is not a Cat or null\n    requireInstanceOf<Cat> {\n        Cat::favoritePrey {\n            // ...\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 308,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "kotlin",
+        "code": "data class Node(val children: List<Node>)\nval validation = Validation<Node> {\n  // Use dynamic and a function to get the current validation again\n  Node::children onEach {\n    runDynamic { validationRef() }\n  }\n}\n// Type must be explicitly specified on either this or the val\nprivate val validationRef get(): Validation<Node> = validation",
+        "source": "README",
+        "lineStart": 343,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "kotlin",
+        "code": "val fastValidation = Validation<String> { /* ... */ }\nval slowValidation = Validation<String> { /* ... */ }\n\nval runSlowOnlyIfFastValidationSucceeds = Validation<String> {\n    run(fastValidation andThen slowValidation)\n}",
+        "source": "README",
+        "lineStart": 361,
+        "truncated": false
+      }
+    ]
+  }
+}

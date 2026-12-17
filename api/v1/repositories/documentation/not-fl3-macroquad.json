@@ -1,0 +1,215 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-not-fl3-macroquad",
+    "slug": "not-fl3-macroquad",
+    "fullName": "not-fl3/macroquad",
+    "repositoryUrl": "https://github.com/not-fl3/macroquad",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/not-fl3/macroquad/master/README.md",
+      "bytes": 6830,
+      "truncated": false,
+      "content": "# macroquad\n\n[![Github Actions](https://github.com/not-fl3/macroquad/workflows/CI/badge.svg)](https://github.com/not-fl3/macroquad/actions?query=workflow%3A)\n[![Docs](https://docs.rs/macroquad/badge.svg?version=0.4.5)](https://docs.rs/macroquad/0.4.5/macroquad/index.html)\n[![Crates.io version](https://img.shields.io/crates/v/macroquad.svg)](https://crates.io/crates/macroquad)\n[![Discord chat](https://img.shields.io/discord/710177966440579103.svg?label=discord%20chat)](https://discord.gg/WfEp6ut)\n\n`macroquad` is a simple and easy to use game library for Rust programming language, heavily inspired by [raylib](https://github.com/raysan5/raylib).\n\n## Features\n\n* Same code for all supported platforms, no platform dependent defines required.\n* Efficient 2D rendering with automatic geometry batching.\n* Minimal amount of dependencies: build after `cargo clean` takes only 16s on x230(~6 years old laptop).\n* Immediate mode UI library included.\n* Single command deploy for both WASM and Android.\n\n## Supported Platforms\n\n* PC: Windows/Linux/macOS;\n* HTML5;\n* Android;\n* IOS.\n\n## Build Instructions\n\n### Setting Up a Macroquad Project\n\nMacroquad is a normal rust dependency, therefore an empty macroquad project may be created with:\n\n```sh\n# Create empty cargo project\ncargo init --bin\n```\n\nAdd macroquad as a dependency to Cargo.toml:\n```toml\n\n[dependencies]\nmacroquad = \"0.4\"\n```\n\nPut some macroquad code in `src/main.rs`:\n```rust\nuse macroquad::prelude::*;\n\n#[macroquad::main(\"BasicShapes\")]\nasync fn main() {\n    loop {\n        clear_background(RED);\n\n        draw_line(40.0, 40.0, 100.0, 200.0, 15.0, BLUE);\n        draw_rectangle(screen_width() / 2.0 - 60.0, 100.0, 120.0, 60.0, GREEN);\n        draw_circle(screen_width() - 30.0, screen_height() - 30.0, 15.0, YELLOW);\n\n        draw_text(\"IT WORKS!\", 20.0, 20.0, 30.0, DARKGRAY);\n\n        next_frame().await\n    }\n}\n```\n\nAnd to run it natively:\n```sh\ncargo run\n```\n\nFor more examples take a look at [Macroquad examples folder](https://github.com/not-fl3/macroquad/tree/master/examples)\n\n### Linux\n\n```sh\n# ubuntu system dependencies\napt install pkg-config libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev\n\n# fedora system dependencies\ndnf install libX11-devel libXi-devel mesa-libGL-devel alsa-lib-devel\n\n# arch linux system dependencies\npacman -S pkg-config libx11 libxi mesa-libgl alsa-lib\n```\n\n### Windows\n\nOn windows both MSVC and GNU target are supported, no additional dependencies required.\n\nAlso cross-compilation to windows from linux is supported:\n\n```sh\nrustup target add x86_64-pc-windows-gnu\n\ncargo run --target x86_64-pc-windows-gnu\n```\n\n### WASM\n\n```sh\nrustup target add wasm32-unknown-unknown\ncargo build --target wasm32-unknown-unknown\n```\n\nThis will produce .wasm file in `target/wasm32-unknown-unknown/debug/CRATENAME.wasm` or in `target/wasm32-unknown-unknown/release/CRATENAME.wasm` if built with `--release`.\n\nAnd then use the following .html to load it:\n\n<details><summary>index.html</summary>\n\n```html\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>TITLE</title>\n    <style>\n        html,\n        body,\n        canvas {\n            margin: 0px;\n            padding: 0px;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            position: absolute;\n            background: black;\n            z-index: 0;\n        }\n    </style>\n</head>\n\n<body>\n    <canvas id=\"glcanvas\" tabindex='1'></canvas>\n    <!-- Minified and statically hosted version of https://github.com/not-fl3/macroquad/blob/master/js/mq_js_bundle.js -->\n    <script src=\"https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js\"></script>\n    <script>load(\"CRATENAME.wasm\");</script> <!-- Your compiled wasm file -->\n</body>\n\n</html>\n```\n</details>\n\nOne of the ways to server static .wasm and .html:\n\n```sh\ncargo install basic-http-server\nbasic-http-server .\n```\n\n### IOS\n\nTo run on the simulator:\n\n```sh\nmkdir MyGame.app\ncargo build --target x86_64-apple-ios --release\ncp target/x86_64-apple-ios/release/mygame MyGame.app\n# only if the game have any assets\ncp -r assets MyGame.app\ncat > MyGame.app/Info.plist << EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleExecutable</key>\n<string>mygame</string>\n<key>CFBundleIdentifier</key>\n<string>com.mygame</string>\n<key>CFBundleName</key>\n<string>mygame</string>\n<key>CFBundleVersion</key>\n<string>1</string>\n<key>CFBundleShortVersionString</key>\n<string>1.0</string>\n</dict>\n</plist>\nEOF\n\nxcrun simctl install booted MyGame.app/\nxcrun simctl launch booted com.mygame\n```\n\nFor details and instructions on provisioning for real iphone, check [https://macroquad.rs/articles/ios/](https://macroquad.rs/articles/ios/)\n\n<details>\n<summary>Tips</summary>\nAdding the following snippet to your Cargo.toml ensures that all dependencies compile in release even in debug mode. In macroquad, this has the effect of making images load several times faster and your applications much more performant, while keeping compile times miraculously low.\n\n```toml\n[profile.dev.package.'*']\nopt-level = 3\n```\n</details>\n\n## async/await\n\nWhile macroquad attempts to use as few Rust-specific concepts as possible, `.await` in all examples looks a bit scary.\nRust's `async/await` is used to solve just one problem - cross platform main loop organization.\n\n<details>\n<summary>Details</summary>\n\n\nThe problem: on WASM and android it's not really easy to organize the main loop like this:\n```rust\nfn main() {\n    // do some initialization\n\n    // start main loop\n    loop {\n        // handle input\n\n        // update logic\n\n        // draw frame\n    }\n}\n```\n\nIt is fixable on Android with threads, but on web there is not way to \"pause\" and \"resume\" WASM execution, so no WASM code should block ever.\nWhile that loop is blocking for the entire game execution!\nThe C++ solution for that problem: https://kripken.github.io/blog/wasm/2019/07/16/asyncify.html\n\nBut in Rust we have async/await. Rust's `futures` are basically continuations - `future`'s stack may be stored into a variable to pause/resume execution of future's code at a later point.\n\nasync/await support in macroquad comes without any external dependencies - no runtime, no executors and futures-rs is not involved. It's just a way to preserve `main`'s stack on WASM and keep the code cross platform without any WASM-specific main loop.\n</Details>\n\n## Community\n\n- [Quads Discord server](https://discord.gg/WfEp6ut) - a place to chat with the library's devs and other community members.\n- [Awesome Quads](https://github.com/ozkriff/awesome-quads) - a curated list of links to miniquad/macroquad-related code & resources.\n\n# Platinum sponsors\n\nMacroquad is supported by:\n\n[SourceGear](https://www.sourcegear.com/)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "macroquad",
+        "level": 1,
+        "markdown": "[![Github Actions](https://github.com/not-fl3/macroquad/workflows/CI/badge.svg)](https://github.com/not-fl3/macroquad/actions?query=workflow%3A)\n[![Docs](https://docs.rs/macroquad/badge.svg?version=0.4.5)](https://docs.rs/macroquad/0.4.5/macroquad/index.html)\n[![Crates.io version](https://img.shields.io/crates/v/macroquad.svg)](https://crates.io/crates/macroquad)\n[![Discord chat](https://img.shields.io/discord/710177966440579103.svg?label=discord%20chat)](https://discord.gg/WfEp6ut)\n\n`macroquad` is a simple and easy to use game library for Rust programming language, heavily inspired by [raylib](https://github.com/raysan5/raylib).\n\n## Features\n\n* Same code for all supported platforms, no platform dependent defines required.\n* Efficient 2D rendering with automatic geometry batching.\n* Minimal amount of dependencies: build after `cargo clean` takes only 16s on x230(~6 years old laptop).\n* Immediate mode UI library included.\n* Single command deploy for both WASM and Android.\n\n## Supported Platforms\n\n* PC: Windows/Linux/macOS;\n* HTML5;\n* Android;\n* IOS.\n\n## Build Instructions\n\n### Setting Up a Macroquad Project\n\nMacroquad is a normal rust dependency, therefore an empty macroquad project may be created with:\n\n```sh",
+        "plainText": "macroquad is a simple and easy to use game library for Rust programming language, heavily inspired by raylib. ## Features * Same code for all supported platforms, no platform dependent defines required. * Efficient 2D rendering with automatic geometry batching. * Minimal amount of dependencies: build after cargo clean takes only 16s on x230(~6 years old laptop). * Immediate mode UI library included. * Single command deploy for both WASM and Android. ## Supported Platforms * PC: Windows/Linux/macOS; * HTML5; * Android; * IOS. ## Build Instructions ### Setting Up a Macroquad Project Macroquad is a normal rust dependency, therefore an empty macroquad project may be created with: sh"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "* Same code for all supported platforms, no platform dependent defines required.\n* Efficient 2D rendering with automatic geometry batching.\n* Minimal amount of dependencies: build after `cargo clean` takes only 16s on x230(~6 years old laptop).\n* Immediate mode UI library included.\n* Single command deploy for both WASM and Android.",
+        "plainText": "* Same code for all supported platforms, no platform dependent defines required. * Efficient 2D rendering with automatic geometry batching. * Minimal amount of dependencies: build after cargo clean takes only 16s on x230(~6 years old laptop). * Immediate mode UI library included. * Single command deploy for both WASM and Android."
+      },
+      {
+        "title": "Supported Platforms",
+        "level": 2,
+        "markdown": "* PC: Windows/Linux/macOS;\n* HTML5;\n* Android;\n* IOS.",
+        "plainText": "* PC: Windows/Linux/macOS; * HTML5; * Android; * IOS."
+      },
+      {
+        "title": "Build Instructions",
+        "level": 2,
+        "markdown": "### Setting Up a Macroquad Project\n\nMacroquad is a normal rust dependency, therefore an empty macroquad project may be created with:\n\n```sh",
+        "plainText": "### Setting Up a Macroquad Project Macroquad is a normal rust dependency, therefore an empty macroquad project may be created with: sh"
+      },
+      {
+        "title": "Setting Up a Macroquad Project",
+        "level": 3,
+        "markdown": "Macroquad is a normal rust dependency, therefore an empty macroquad project may be created with:\n\n```sh",
+        "plainText": "Macroquad is a normal rust dependency, therefore an empty macroquad project may be created with: sh"
+      },
+      {
+        "title": "Create empty cargo project",
+        "level": 1,
+        "markdown": "cargo init --bin\n```\n\nAdd macroquad as a dependency to Cargo.toml:\n```toml\n\n[dependencies]\nmacroquad = \"0.4\"\n```\n\nPut some macroquad code in `src/main.rs`:\n```rust\nuse macroquad::prelude::*;\n\n#[macroquad::main(\"BasicShapes\")]\nasync fn main() {\n    loop {\n        clear_background(RED);\n\n        draw_line(40.0, 40.0, 100.0, 200.0, 15.0, BLUE);\n        draw_rectangle(screen_width() / 2.0 - 60.0, 100.0, 120.0, 60.0, GREEN);\n        draw_circle(screen_width() - 30.0, screen_height() - 30.0, 15.0, YELLOW);\n\n        draw_text(\"IT WORKS!\", 20.0, 20.0, 30.0, DARKGRAY);\n\n        next_frame().await\n    }\n}\n```\n\nAnd to run it natively:\n```sh\ncargo run\n```\n\nFor more examples take a look at [Macroquad examples folder](https://github.com/not-fl3/macroquad/tree/master/examples)\n\n### Linux\n\n```sh",
+        "plainText": "cargo init --bin Add macroquad as a dependency to Cargo.toml: toml [dependencies] macroquad = \"0.4\" Put some macroquad code in src/main.rs: rust use macroquad::prelude::*; #[macroquad::main(\"BasicShapes\")] async fn main() { loop { clear_background(RED); draw_line(40.0, 40.0, 100.0, 200.0, 15.0, BLUE); draw_rectangle(screen_width() / 2.0 - 60.0, 100.0, 120.0, 60.0, GREEN); draw_circle(screen_width() - 30.0, screen_height() - 30.0, 15.0, YELLOW); draw_text(\"IT WORKS!\", 20.0, 20.0, 30.0, DARKGRAY); next_frame().await } } And to run it natively: sh cargo run For more examples take a look at Macroquad examples folder ### Linux sh"
+      },
+      {
+        "title": "Linux",
+        "level": 3,
+        "markdown": "```sh",
+        "plainText": "sh"
+      },
+      {
+        "title": "ubuntu system dependencies",
+        "level": 1,
+        "markdown": "apt install pkg-config libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev",
+        "plainText": "apt install pkg-config libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev"
+      },
+      {
+        "title": "fedora system dependencies",
+        "level": 1,
+        "markdown": "dnf install libX11-devel libXi-devel mesa-libGL-devel alsa-lib-devel",
+        "plainText": "dnf install libX11-devel libXi-devel mesa-libGL-devel alsa-lib-devel"
+      },
+      {
+        "title": "arch linux system dependencies",
+        "level": 1,
+        "markdown": "pacman -S pkg-config libx11 libxi mesa-libgl alsa-lib\n```\n\n### Windows\n\nOn windows both MSVC and GNU target are supported, no additional dependencies required.\n\nAlso cross-compilation to windows from linux is supported:\n\n```sh\nrustup target add x86_64-pc-windows-gnu\n\ncargo run --target x86_64-pc-windows-gnu\n```\n\n### WASM\n\n```sh\nrustup target add wasm32-unknown-unknown\ncargo build --target wasm32-unknown-unknown\n```\n\nThis will produce .wasm file in `target/wasm32-unknown-unknown/debug/CRATENAME.wasm` or in `target/wasm32-unknown-unknown/release/CRATENAME.wasm` if built with `--release`.\n\nAnd then use the following .html to load it:\n\n<details><summary>index.html</summary>\n\n```html\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>TITLE</title>\n    <style>\n        html,\n        body,\n        canvas {\n            margin: 0px;\n            padding: 0px;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            position: absolute;\n            background: black;\n            z-index: 0;\n        }\n    </style>\n</head>\n\n<body>\n    <canvas id=\"glcanvas\" tabindex='1'></canvas>\n    <!-- Minified and statically hosted version of https://github.com/not-fl3/macroquad/blob/master/js/mq_js_bundle.js -->\n    <script src=\"https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js\"></script>\n    <script>load(\"CRATENAME.wasm\");</script> <!-- Your compiled wasm file -->\n</body>\n\n</html>\n```\n</details>\n\nOne of the ways to server static .wasm and .html:\n\n```sh\ncargo install basic-http-server\nbasic-http-server .\n```\n\n### IOS\n\nTo run on the simulator:\n\n```sh\nmkdir MyGame.app\ncargo build --target x86_64-apple-ios --release\ncp target/x86_64-apple-ios/release/mygame MyGame.app",
+        "plainText": "pacman -S pkg-config libx11 libxi mesa-libgl alsa-lib ### Windows On windows both MSVC and GNU target are supported, no additional dependencies required. Also cross-compilation to windows from linux is supported: sh rustup target add x86_64-pc-windows-gnu cargo run --target x86_64-pc-windows-gnu ### WASM sh rustup target add wasm32-unknown-unknown cargo build --target wasm32-unknown-unknown This will produce .wasm file in target/wasm32-unknown-unknown/debug/CRATENAME.wasm or in target/wasm32-unknown-unknown/release/CRATENAME.wasm if built with --release. And then use the following .html to load it: index.html html TITLE html, body, canvas { margin: 0px; padding: 0px; width: 100%; height: 100%; overflow: hidden; position: absolute; background: black; z-index: 0; } load(\"CRATENAME.wasm\"); One of the ways to server static .wasm and .html: sh cargo install basic-http-server basic-http-server . ### IOS To run on the simulator: sh mkdir MyGame.app cargo build --target x86_64-apple-ios --release cp target/x86_64-apple-ios/release/mygame MyGame.app"
+      },
+      {
+        "title": "Windows",
+        "level": 3,
+        "markdown": "On windows both MSVC and GNU target are supported, no additional dependencies required.\n\nAlso cross-compilation to windows from linux is supported:\n\n```sh\nrustup target add x86_64-pc-windows-gnu\n\ncargo run --target x86_64-pc-windows-gnu\n```",
+        "plainText": "On windows both MSVC and GNU target are supported, no additional dependencies required. Also cross-compilation to windows from linux is supported: sh rustup target add x86_64-pc-windows-gnu cargo run --target x86_64-pc-windows-gnu"
+      },
+      {
+        "title": "WASM",
+        "level": 3,
+        "markdown": "```sh\nrustup target add wasm32-unknown-unknown\ncargo build --target wasm32-unknown-unknown\n```\n\nThis will produce .wasm file in `target/wasm32-unknown-unknown/debug/CRATENAME.wasm` or in `target/wasm32-unknown-unknown/release/CRATENAME.wasm` if built with `--release`.\n\nAnd then use the following .html to load it:\n\n<details><summary>index.html</summary>\n\n```html\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>TITLE</title>\n    <style>\n        html,\n        body,\n        canvas {\n            margin: 0px;\n            padding: 0px;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            position: absolute;\n            background: black;\n            z-index: 0;\n        }\n    </style>\n</head>\n\n<body>\n    <canvas id=\"glcanvas\" tabindex='1'></canvas>\n    <!-- Minified and statically hosted version of https://github.com/not-fl3/macroquad/blob/master/js/mq_js_bundle.js -->\n    <script src=\"https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js\"></script>\n    <script>load(\"CRATENAME.wasm\");</script> <!-- Your compiled wasm file -->\n</body>\n\n</html>\n```\n</details>\n\nOne of the ways to server static .wasm and .html:\n\n```sh\ncargo install basic-http-server\nbasic-http-server .\n```",
+        "plainText": "sh rustup target add wasm32-unknown-unknown cargo build --target wasm32-unknown-unknown This will produce .wasm file in target/wasm32-unknown-unknown/debug/CRATENAME.wasm or in target/wasm32-unknown-unknown/release/CRATENAME.wasm if built with --release. And then use the following .html to load it: index.html html TITLE html, body, canvas { margin: 0px; padding: 0px; width: 100%; height: 100%; overflow: hidden; position: absolute; background: black; z-index: 0; } load(\"CRATENAME.wasm\"); One of the ways to server static .wasm and .html: sh cargo install basic-http-server basic-http-server ."
+      },
+      {
+        "title": "IOS",
+        "level": 3,
+        "markdown": "To run on the simulator:\n\n```sh\nmkdir MyGame.app\ncargo build --target x86_64-apple-ios --release\ncp target/x86_64-apple-ios/release/mygame MyGame.app",
+        "plainText": "To run on the simulator: sh mkdir MyGame.app cargo build --target x86_64-apple-ios --release cp target/x86_64-apple-ios/release/mygame MyGame.app"
+      },
+      {
+        "title": "only if the game have any assets",
+        "level": 1,
+        "markdown": "cp -r assets MyGame.app\ncat > MyGame.app/Info.plist << EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleExecutable</key>\n<string>mygame</string>\n<key>CFBundleIdentifier</key>\n<string>com.mygame</string>\n<key>CFBundleName</key>\n<string>mygame</string>\n<key>CFBundleVersion</key>\n<string>1</string>\n<key>CFBundleShortVersionString</key>\n<string>1.0</string>\n</dict>\n</plist>\nEOF\n\nxcrun simctl install booted MyGame.app/\nxcrun simctl launch booted com.mygame\n```\n\nFor details and instructions on provisioning for real iphone, check [https://macroquad.rs/articles/ios/](https://macroquad.rs/articles/ios/)\n\n<details>\n<summary>Tips</summary>\nAdding the following snippet to your Cargo.toml ensures that all dependencies compile in release even in debug mode. In macroquad, this has the effect of making images load several times faster and your applications much more performant, while keeping compile times miraculously low.\n\n```toml\n[profile.dev.package.'*']\nopt-level = 3\n```\n</details>\n\n## async/await\n\nWhile macroquad attempts to use as few Rust-specific concepts as possible, `.await` in all examples looks a bit scary.\nRust's `async/await` is used to solve just one problem - cross platform main loop organization.\n\n<details>\n<summary>Details</summary>\n\n\nThe problem: on WASM and android it's not really easy to organize the main loop like this:\n```rust\nfn main() {\n    // do some initialization\n\n    // start main loop\n    loop {\n        // handle input\n\n        // update logic\n\n        // draw frame\n    }\n}\n```\n\nIt is fixable on Android with threads, but on web there is not way to \"pause\" and \"resume\" WASM execution, so no WASM code should block ever.\nWhile that loop is blocking for the entire game execution!\nThe C++ solution for that problem: https://kripken.github.io/blog/wasm/2019/07/16/asyncify.html\n\nBut in Rust we have async/await. Rust's `futures` are basically continuations - `future`'s stack may be stored into a variable to pause/resume execution of future's code at a later point.\n\nasync/await support in macroquad comes without any external dependencies - no runtime, no executors and futures-rs is not involved. It's just a way to preserve `main`'s stack on WASM and keep the code cross platform without any WASM-specific main loop.\n</Details>\n\n## Community\n\n- [Quads Discord server](https://discord.gg/WfEp6ut) - a place to chat with the library's devs and other community members.\n- [Awesome Quads](https://github.com/ozkriff/awesome-quads) - a curated list of links to miniquad/macroquad-related code & resources.",
+        "plainText": "cp -r assets MyGame.app cat > MyGame.app/Info.plist CFBundleExecutable mygame CFBundleIdentifier com.mygame CFBundleName mygame CFBundleVersion 1 CFBundleShortVersionString 1.0 EOF xcrun simctl install booted MyGame.app/ xcrun simctl launch booted com.mygame For details and instructions on provisioning for real iphone, check https://macroquad.rs/articles/ios/ Tips Adding the following snippet to your Cargo.toml ensures that all dependencies compile in release even in debug mode. In macroquad, this has the effect of making images load several times faster and your applications much more performant, while keeping compile times miraculously low. toml [profile.dev.package.'*'] opt-level = 3 ## async/await While macroquad attempts to use as few Rust-specific concepts as possible, .await in all examples looks a bit scary. Rust's async/await is used to solve just one problem - cross platform main loop organization. Details The problem: on WASM and android it's not really easy to organize the main loop like this: rust fn main() { // do some initialization // start main loop loop { // handle input // update logic // draw frame } } It is fixable on Android with threads, but on web there is not way to \"pause\" and \"resume\" WASM execution, so no WASM code should block ever. While that loop is blocking for the entire game execution! The C++ solution for that problem: https://kripken.github.io/blog/wasm/2019/07/16/asyncify.html But in Rust we have async/await. Rust's futures are basically continuations - future's stack may be stored into a variable to pause/resume execution of future's code at a later point. async/await support in macroquad comes without any external dependencies - no runtime, no executors and futures-rs is not involved. It's just a way to preserve main's stack on WASM and keep the code cross platform without any WASM-specific main loop. ## Community - Quads Discord server - a place to chat with the library's devs and other community members. - Awesome Quads - a curated list of links to miniquad/macroquad-related code & resources."
+      },
+      {
+        "title": "async/await",
+        "level": 2,
+        "markdown": "While macroquad attempts to use as few Rust-specific concepts as possible, `.await` in all examples looks a bit scary.\nRust's `async/await` is used to solve just one problem - cross platform main loop organization.\n\n<details>\n<summary>Details</summary>\n\n\nThe problem: on WASM and android it's not really easy to organize the main loop like this:\n```rust\nfn main() {\n    // do some initialization\n\n    // start main loop\n    loop {\n        // handle input\n\n        // update logic\n\n        // draw frame\n    }\n}\n```\n\nIt is fixable on Android with threads, but on web there is not way to \"pause\" and \"resume\" WASM execution, so no WASM code should block ever.\nWhile that loop is blocking for the entire game execution!\nThe C++ solution for that problem: https://kripken.github.io/blog/wasm/2019/07/16/asyncify.html\n\nBut in Rust we have async/await. Rust's `futures` are basically continuations - `future`'s stack may be stored into a variable to pause/resume execution of future's code at a later point.\n\nasync/await support in macroquad comes without any external dependencies - no runtime, no executors and futures-rs is not involved. It's just a way to preserve `main`'s stack on WASM and keep the code cross platform without any WASM-specific main loop.\n</Details>",
+        "plainText": "While macroquad attempts to use as few Rust-specific concepts as possible, .await in all examples looks a bit scary. Rust's async/await is used to solve just one problem - cross platform main loop organization. Details The problem: on WASM and android it's not really easy to organize the main loop like this: rust fn main() { // do some initialization // start main loop loop { // handle input // update logic // draw frame } } It is fixable on Android with threads, but on web there is not way to \"pause\" and \"resume\" WASM execution, so no WASM code should block ever. While that loop is blocking for the entire game execution! The C++ solution for that problem: https://kripken.github.io/blog/wasm/2019/07/16/asyncify.html But in Rust we have async/await. Rust's futures are basically continuations - future's stack may be stored into a variable to pause/resume execution of future's code at a later point. async/await support in macroquad comes without any external dependencies - no runtime, no executors and futures-rs is not involved. It's just a way to preserve main's stack on WASM and keep the code cross platform without any WASM-specific main loop."
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "- [Quads Discord server](https://discord.gg/WfEp6ut) - a place to chat with the library's devs and other community members.\n- [Awesome Quads](https://github.com/ozkriff/awesome-quads) - a curated list of links to miniquad/macroquad-related code & resources.",
+        "plainText": "- Quads Discord server - a place to chat with the library's devs and other community members. - Awesome Quads - a curated list of links to miniquad/macroquad-related code & resources."
+      },
+      {
+        "title": "Platinum sponsors",
+        "level": 1,
+        "markdown": "Macroquad is supported by:\n\n[SourceGear](https://www.sourcegear.com/)",
+        "plainText": "Macroquad is supported by: SourceGear"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "# Create empty cargo project\ncargo init --bin",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "toml",
+        "code": "\n[dependencies]\nmacroquad = \"0.4\"",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "rust",
+        "code": "use macroquad::prelude::*;\n\n#[macroquad::main(\"BasicShapes\")]\nasync fn main() {\n    loop {\n        clear_background(RED);\n\n        draw_line(40.0, 40.0, 100.0, 200.0, 15.0, BLUE);\n        draw_rectangle(screen_width() / 2.0 - 60.0, 100.0, 120.0, 60.0, GREEN);\n        draw_circle(screen_width() - 30.0, screen_height() - 30.0, 15.0, YELLOW);\n\n        draw_text(\"IT WORKS!\", 20.0, 20.0, 30.0, DARKGRAY);\n\n        next_frame().await\n    }\n}",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "cargo run",
+        "lineStart": 65,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "sh",
+        "code": "# ubuntu system dependencies\napt install pkg-config libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev\n\n# fedora system dependencies\ndnf install libX11-devel libXi-devel mesa-libGL-devel alsa-lib-devel\n\n# arch linux system dependencies\npacman -S pkg-config libx11 libxi mesa-libgl alsa-lib",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "sh",
+        "code": "rustup target add x86_64-pc-windows-gnu\n\ncargo run --target x86_64-pc-windows-gnu",
+        "lineStart": 90,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "rustup target add wasm32-unknown-unknown\ncargo build --target wasm32-unknown-unknown",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "html",
+        "code": "<html lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>TITLE</title>\n    <style>\n        html,\n        body,\n        canvas {\n            margin: 0px;\n            padding: 0px;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            position: absolute;\n            background: black;\n            z-index: 0;\n        }\n    </style>\n</head>\n\n<body>\n    <canvas id=\"glcanvas\" tabindex='1'></canvas>\n    <!-- Minified and statically hosted version of https://github.com/not-fl3/macroquad/blob/master/js/mq_js_bundle.js -->\n    <script src=\"https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js\"></script>\n    <script>load(\"CRATENAME.wasm\");</script> <!-- Your compiled wasm file -->\n</body>\n\n</html>",
+        "lineStart": 109,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "cargo install basic-http-server\nbasic-http-server .",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "mkdir MyGame.app\ncargo build --target x86_64-apple-ios --release\ncp target/x86_64-apple-ios/release/mygame MyGame.app\n# only if the game have any assets\ncp -r assets MyGame.app\ncat > MyGame.app/Info.plist << EOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleExecutable</key>\n<string>mygame</string>\n<key>CFBundleIdentifier</key>\n<string>com.mygame</string>\n<key>CFBundleName</key>\n<string>mygame</string>\n<key>CFBundleVersion</key>\n<string>1</string>\n<key>CFBundleShortVersionString</key>\n<string>1.0</string>\n</dict>\n</plist>\nEOF\n\nxcrun simctl install booted MyGame.app/\nxcrun simctl launch booted com.mygame",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "toml",
+        "code": "[profile.dev.package.'*']\nopt-level = 3",
+        "lineStart": 188,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "rust",
+        "code": "fn main() {\n    // do some initialization\n\n    // start main loop\n    loop {\n        // handle input\n\n        // update logic\n\n        // draw frame\n    }\n}",
+        "lineStart": 204,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

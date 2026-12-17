@@ -1,0 +1,197 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-kubernetes-kompose",
+    "slug": "kubernetes-kompose",
+    "fullName": "kubernetes/kompose",
+    "repositoryUrl": "https://github.com/kubernetes/kompose",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/kubernetes/kompose/main/README.md",
+      "bytes": 5468,
+      "truncated": false,
+      "content": "# Kompose (Kubernetes + Compose)\n\n[![Build Status Widget]][Build Status] [![Coverage Status Widget]][Coverage Status] [![GoDoc Widget]][GoDoc]  [![GoReportCard Widget]][GoReportCardResult]\n\n![logo](/docs/assets/images/logo.png)\n\n`kompose` is a tool to help users who are familiar with `docker-compose` move to [Kubernetes](http://kubernetes.io). `kompose` takes a [Compose Specification](https://compose-spec.io/) file and translates it into Kubernetes resources.\n\n`kompose` is a convenience tool to go from local Compose environment to managing your application with Kubernetes. Transformation of the [Compose Specification](https://compose-spec.io/) format to Kubernetes resources manifest may not be exact, but it helps tremendously when first deploying an application on Kubernetes.\n\n## Use Case\n\nConvert [`compose.yaml`](https://raw.githubusercontent.com/kubernetes/kompose/main/examples/compose.yaml) into Kubernetes deployments and services with one simple command:\n\n```sh\n$ kompose convert -f compose.yaml\nINFO Kubernetes file \"frontend-service.yaml\" created\nINFO Kubernetes file \"redis-leader-service.yaml\" created\nINFO Kubernetes file \"redis-replica-service.yaml\" created\nINFO Kubernetes file \"frontend-deployment.yaml\" created\nINFO Kubernetes file \"redis-leader-deployment.yaml\" created\nINFO Kubernetes file \"redis-replica-deployment.yaml\" created\n```\n\nOther examples are provided in the _examples_ [directory](./examples).\n\n## Installation\n\nWe have multiple ways to install Kompose. Our preferred method is downloading the binary from the latest GitHub release.\n\nOur entire list of installation methods are located in our [installation.md](/docs/installation.md) document.\n\nInstallation methods:\n\n- [Binary (Preferred method)](/docs/installation.md#github-release)\n- [Go](/docs/installation.md#go)\n- [CentOS](/docs/installation.md#centos)\n- [openSUSE/SLE](/docs/installation.md#opensusesle)\n- [NixOS](/docs/installation.md#nixos)\n- [macOS (Homebrew and MacPorts)](/docs/installation.md#macos)\n- [Windows](/docs/installation.md#windows)\n- [Docker](/docs/installation.md#docker)\n\n#### Binary installation\n\nKompose is released via GitHub on a three-week cycle, you can see all current releases on the [GitHub release page](https://github.com/kubernetes/kompose/releases).\n\n**Linux and macOS:**\n\n```sh\n# Linux\ncurl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-linux-amd64 -o kompose\n\n# macOS\ncurl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-darwin-amd64 -o kompose\n\nchmod +x kompose\nsudo mv ./kompose /usr/local/bin/kompose\n```\n\n**Windows:**\n\nDownload from [GitHub](https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-windows-amd64.exe) and add the binary to your PATH.\n\n## Shell autocompletion\n\nWe support Bash, Zsh and Fish autocompletion.\n\n```sh\n# Bash (add to .bashrc for persistence)\nsource <(kompose completion bash)\n\n# Zsh (add to .zshrc for persistence)\nsource <(kompose completion zsh)\n\n# Fish autocompletion\nkompose completion fish | source\n```\n\n## Development and building of Kompose\n\n### Building with `go`\n\n**Requisites:**\n\n1. [make](https://www.gnu.org/software/make/)\n2. [Golang](https://golang.org/) v1.6 or later\n3. Set `GOPATH` correctly or click [SettingGOPATH](https://github.com/golang/go/wiki/SettingGOPATH) for details\n\n**Steps:**\n\n1. Clone repository\n\n```console\n$ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose\n```\n\n2. Change directory to the cloned repo.\n\n```console\ncd $GOPATH/src/github.com/kubernetes/kompose\n```\n\n3. Build with `make`\n\n```console\n$ make bin\n```\n\n4. Or build with `go`\n\n```console\n$ go build -o kompose main.go\n```\n\n5. Test your changes\n\n```console\n$ make test\n```\n\n## Documentation\n\nDocumentation can be found at our [kompose.io](http://kompose.io) website or our [docs](https://github.com/kubernetes/kompose/tree/main/docs) folder.\n\nHere is a list of all available docs:\n\n- [Quick start](docs/getting-started.md)\n- [Installation](docs/installation.md)\n- [User guide](docs/user-guide.md)\n- [Conversion](docs/conversion.md)\n- [Architecture](docs/architecture.md)\n- [Development](docs/development.md)\n\n## Community, Discussion, Contribution, and Support\n\n**Issues:** If you find any issues, please [file it](https://github.com/kubernetes/kompose/issues).\n\n**Kubernetes Community:** As part of the Kubernetes ecosystem, we follow the Kubernetes community principles. More information can be found on the [community page](http://kubernetes.io/community/).\n\n**Chat (Slack):** We're fairly active on [Slack](http://slack.kubernetes.io#kompose) and you can find us in the #kompose channel.\n\n### Code of Conduct\n\nParticipation in the Kubernetes community is governed by the [Kubernetes Code of Conduct](code-of-conduct.md).\n\n[Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22\n[Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg\n[GoDoc]: https://godoc.org/github.com/kubernetes/kompose\n[GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg\n[Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main\n[Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main\n[GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose\n[GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/kubernetes/kompose/main/CONTRIBUTING.md",
+        "content": "# Contributing guidelines\n\n## How to become a contributor and submit your own code\n\n### Contributor License Agreements\n\nWe'd love to accept your patches! Before we can take them, we have to jump a couple of legal hurdles.\n\nPlease fill out either the individual or corporate Contributor License Agreement (CLA).\n\n- If you are an individual writing original source code and you're sure you own the intellectual property, then you'll need to sign an individual CLA.\n- If you work for a company that wants to allow you to contribute your work, then you'll need to sign a corporate CLA.\n\nContact one of the [OWNERS](OWNERS) on Slack to access the appropriate CLA and instructions for how to sign and return it. Once we receive it, we'll be able to accept your pull requests.\n\n### Contributing A Patch\n\n1. Submit an issue describing your proposed change to the repo in question.\n2. The [repo owners](OWNERS) will respond to your issue promptly.\n3. If your proposed change is accepted, and you haven't already done so, sign a Contributor License Agreement (see details above).\n4. Fork the desired repo, develop and test your code changes.\n5. Submit a pull request.\n\nNote: Code-related PR's require one ACK / LGTM from a maintainer or core contributor. Doc-related PR's require either one or none depending on the content changed (for example, a spec change would require one, but a spelling error would require none).\n\n### Adding dependencies\n\nIf your patch depends on new packages, make sure that both `go.mod` and `go.sum` are updated properly. Also we recommend you to execute `go mod tidy` before sending a pull request.\n",
+        "bytes": 1618,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/kubernetes/kompose/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Security Announcements\n\nJoin the [kubernetes-security-announce] group for security and vulnerability announcements.\n\nYou can also subscribe to an RSS feed of the above using [this link][kubernetes-security-announce-rss].\n\n## Reporting a Vulnerability\n\nInstructions for reporting a vulnerability can be found on the\n[Kubernetes Security and Disclosure Information] page.\n\n## Supported Versions\n\nInformation about supported Kubernetes versions can be found on the\n[Kubernetes version and version skew support policy] page on the Kubernetes website.\n\n[kubernetes-security-announce]: https://groups.google.com/forum/#!forum/kubernetes-security-announce\n[kubernetes-security-announce-rss]: https://groups.google.com/forum/feed/kubernetes-security-announce/msgs/rss_v2_0.xml?num=50\n[Kubernetes version and version skew support policy]: https://kubernetes.io/docs/setup/release/version-skew-policy/#supported-versions\n[Kubernetes Security and Disclosure Information]: https://kubernetes.io/docs/reference/issues-security/security/#report-a-vulnerability\n",
+        "bytes": 1069,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/kubernetes/kompose/main/docs/README.md",
+        "content": "View the site via:\n\n```sh\nbundle exec jekyll serve .\n```\n\nAnd visiting `localhost:4000` on your browser.\n",
+        "bytes": 105,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Kompose (Kubernetes + Compose)",
+        "level": 1,
+        "markdown": "[![Build Status Widget]][Build Status] [![Coverage Status Widget]][Coverage Status] [![GoDoc Widget]][GoDoc]  [![GoReportCard Widget]][GoReportCardResult]\n\n![logo](/docs/assets/images/logo.png)\n\n`kompose` is a tool to help users who are familiar with `docker-compose` move to [Kubernetes](http://kubernetes.io). `kompose` takes a [Compose Specification](https://compose-spec.io/) file and translates it into Kubernetes resources.\n\n`kompose` is a convenience tool to go from local Compose environment to managing your application with Kubernetes. Transformation of the [Compose Specification](https://compose-spec.io/) format to Kubernetes resources manifest may not be exact, but it helps tremendously when first deploying an application on Kubernetes.\n\n## Use Case\n\nConvert [`compose.yaml`](https://raw.githubusercontent.com/kubernetes/kompose/main/examples/compose.yaml) into Kubernetes deployments and services with one simple command:\n\n```sh\n$ kompose convert -f compose.yaml\nINFO Kubernetes file \"frontend-service.yaml\" created\nINFO Kubernetes file \"redis-leader-service.yaml\" created\nINFO Kubernetes file \"redis-replica-service.yaml\" created\nINFO Kubernetes file \"frontend-deployment.yaml\" created\nINFO Kubernetes file \"redis-leader-deployment.yaml\" created\nINFO Kubernetes file \"redis-replica-deployment.yaml\" created\n```\n\nOther examples are provided in the _examples_ [directory](./examples).\n\n## Installation\n\nWe have multiple ways to install Kompose. Our preferred method is downloading the binary from the latest GitHub release.\n\nOur entire list of installation methods are located in our [installation.md](/docs/installation.md) document.\n\nInstallation methods:\n\n- [Binary (Preferred method)](/docs/installation.md#github-release)\n- [Go](/docs/installation.md#go)\n- [CentOS](/docs/installation.md#centos)\n- [openSUSE/SLE](/docs/installation.md#opensusesle)\n- [NixOS](/docs/installation.md#nixos)\n- [macOS (Homebrew and MacPorts)](/docs/installation.md#macos)\n- [Windows](/docs/installation.md#windows)\n- [Docker](/docs/installation.md#docker)\n\n#### Binary installation\n\nKompose is released via GitHub on a three-week cycle, you can see all current releases on the [GitHub release page](https://github.com/kubernetes/kompose/releases).\n\n**Linux and macOS:**\n\n```sh",
+        "plainText": "[![Build Status Widget]][Build Status] [![Coverage Status Widget]][Coverage Status] [![GoDoc Widget]][GoDoc] [![GoReportCard Widget]][GoReportCardResult] kompose is a tool to help users who are familiar with docker-compose move to Kubernetes. kompose takes a Compose Specification file and translates it into Kubernetes resources. kompose is a convenience tool to go from local Compose environment to managing your application with Kubernetes. Transformation of the Compose Specification format to Kubernetes resources manifest may not be exact, but it helps tremendously when first deploying an application on Kubernetes. ## Use Case Convert compose.yaml into Kubernetes deployments and services with one simple command: sh $ kompose convert -f compose.yaml INFO Kubernetes file \"frontend-service.yaml\" created INFO Kubernetes file \"redis-leader-service.yaml\" created INFO Kubernetes file \"redis-replica-service.yaml\" created INFO Kubernetes file \"frontend-deployment.yaml\" created INFO Kubernetes file \"redis-leader-deployment.yaml\" created INFO Kubernetes file \"redis-replica-deployment.yaml\" created Other examples are provided in the _examples_ directory. ## Installation We have multiple ways to install Kompose. Our preferred method is downloading the binary from the latest GitHub release. Our entire list of installation methods are located in our installation.md document. Installation methods: - Binary (Preferred method) - Go - CentOS - openSUSE/SLE - NixOS - macOS (Homebrew and MacPorts) - Windows - Docker #### Binary installation Kompose is released via GitHub on a three-week cycle, you can see all current releases on the GitHub release page. **Linux and macOS:** sh"
+      },
+      {
+        "title": "Use Case",
+        "level": 2,
+        "markdown": "Convert [`compose.yaml`](https://raw.githubusercontent.com/kubernetes/kompose/main/examples/compose.yaml) into Kubernetes deployments and services with one simple command:\n\n```sh\n$ kompose convert -f compose.yaml\nINFO Kubernetes file \"frontend-service.yaml\" created\nINFO Kubernetes file \"redis-leader-service.yaml\" created\nINFO Kubernetes file \"redis-replica-service.yaml\" created\nINFO Kubernetes file \"frontend-deployment.yaml\" created\nINFO Kubernetes file \"redis-leader-deployment.yaml\" created\nINFO Kubernetes file \"redis-replica-deployment.yaml\" created\n```\n\nOther examples are provided in the _examples_ [directory](./examples).",
+        "plainText": "Convert compose.yaml into Kubernetes deployments and services with one simple command: sh $ kompose convert -f compose.yaml INFO Kubernetes file \"frontend-service.yaml\" created INFO Kubernetes file \"redis-leader-service.yaml\" created INFO Kubernetes file \"redis-replica-service.yaml\" created INFO Kubernetes file \"frontend-deployment.yaml\" created INFO Kubernetes file \"redis-leader-deployment.yaml\" created INFO Kubernetes file \"redis-replica-deployment.yaml\" created Other examples are provided in the _examples_ directory."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "We have multiple ways to install Kompose. Our preferred method is downloading the binary from the latest GitHub release.\n\nOur entire list of installation methods are located in our [installation.md](/docs/installation.md) document.\n\nInstallation methods:\n\n- [Binary (Preferred method)](/docs/installation.md#github-release)\n- [Go](/docs/installation.md#go)\n- [CentOS](/docs/installation.md#centos)\n- [openSUSE/SLE](/docs/installation.md#opensusesle)\n- [NixOS](/docs/installation.md#nixos)\n- [macOS (Homebrew and MacPorts)](/docs/installation.md#macos)\n- [Windows](/docs/installation.md#windows)\n- [Docker](/docs/installation.md#docker)\n\n#### Binary installation\n\nKompose is released via GitHub on a three-week cycle, you can see all current releases on the [GitHub release page](https://github.com/kubernetes/kompose/releases).\n\n**Linux and macOS:**\n\n```sh",
+        "plainText": "We have multiple ways to install Kompose. Our preferred method is downloading the binary from the latest GitHub release. Our entire list of installation methods are located in our installation.md document. Installation methods: - Binary (Preferred method) - Go - CentOS - openSUSE/SLE - NixOS - macOS (Homebrew and MacPorts) - Windows - Docker #### Binary installation Kompose is released via GitHub on a three-week cycle, you can see all current releases on the GitHub release page. **Linux and macOS:** sh"
+      },
+      {
+        "title": "Binary installation",
+        "level": 4,
+        "markdown": "Kompose is released via GitHub on a three-week cycle, you can see all current releases on the [GitHub release page](https://github.com/kubernetes/kompose/releases).\n\n**Linux and macOS:**\n\n```sh",
+        "plainText": "Kompose is released via GitHub on a three-week cycle, you can see all current releases on the GitHub release page. **Linux and macOS:** sh"
+      },
+      {
+        "title": "Linux",
+        "level": 1,
+        "markdown": "curl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-linux-amd64 -o kompose",
+        "plainText": "curl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-linux-amd64 -o kompose"
+      },
+      {
+        "title": "macOS",
+        "level": 1,
+        "markdown": "curl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-darwin-amd64 -o kompose\n\nchmod +x kompose\nsudo mv ./kompose /usr/local/bin/kompose\n```\n\n**Windows:**\n\nDownload from [GitHub](https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-windows-amd64.exe) and add the binary to your PATH.\n\n## Shell autocompletion\n\nWe support Bash, Zsh and Fish autocompletion.\n\n```sh",
+        "plainText": "curl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-darwin-amd64 -o kompose chmod +x kompose sudo mv ./kompose /usr/local/bin/kompose **Windows:** Download from GitHub and add the binary to your PATH. ## Shell autocompletion We support Bash, Zsh and Fish autocompletion. sh"
+      },
+      {
+        "title": "Shell autocompletion",
+        "level": 2,
+        "markdown": "We support Bash, Zsh and Fish autocompletion.\n\n```sh",
+        "plainText": "We support Bash, Zsh and Fish autocompletion. sh"
+      },
+      {
+        "title": "Bash (add to .bashrc for persistence)",
+        "level": 1,
+        "markdown": "source <(kompose completion bash)",
+        "plainText": "source <(kompose completion bash)"
+      },
+      {
+        "title": "Zsh (add to .zshrc for persistence)",
+        "level": 1,
+        "markdown": "source <(kompose completion zsh)",
+        "plainText": "source <(kompose completion zsh)"
+      },
+      {
+        "title": "Fish autocompletion",
+        "level": 1,
+        "markdown": "kompose completion fish | source\n```\n\n## Development and building of Kompose\n\n### Building with `go`\n\n**Requisites:**\n\n1. [make](https://www.gnu.org/software/make/)\n2. [Golang](https://golang.org/) v1.6 or later\n3. Set `GOPATH` correctly or click [SettingGOPATH](https://github.com/golang/go/wiki/SettingGOPATH) for details\n\n**Steps:**\n\n1. Clone repository\n\n```console\n$ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose\n```\n\n2. Change directory to the cloned repo.\n\n```console\ncd $GOPATH/src/github.com/kubernetes/kompose\n```\n\n3. Build with `make`\n\n```console\n$ make bin\n```\n\n4. Or build with `go`\n\n```console\n$ go build -o kompose main.go\n```\n\n5. Test your changes\n\n```console\n$ make test\n```\n\n## Documentation\n\nDocumentation can be found at our [kompose.io](http://kompose.io) website or our [docs](https://github.com/kubernetes/kompose/tree/main/docs) folder.\n\nHere is a list of all available docs:\n\n- [Quick start](docs/getting-started.md)\n- [Installation](docs/installation.md)\n- [User guide](docs/user-guide.md)\n- [Conversion](docs/conversion.md)\n- [Architecture](docs/architecture.md)\n- [Development](docs/development.md)\n\n## Community, Discussion, Contribution, and Support\n\n**Issues:** If you find any issues, please [file it](https://github.com/kubernetes/kompose/issues).\n\n**Kubernetes Community:** As part of the Kubernetes ecosystem, we follow the Kubernetes community principles. More information can be found on the [community page](http://kubernetes.io/community/).\n\n**Chat (Slack):** We're fairly active on [Slack](http://slack.kubernetes.io#kompose) and you can find us in the #kompose channel.\n\n### Code of Conduct\n\nParticipation in the Kubernetes community is governed by the [Kubernetes Code of Conduct](code-of-conduct.md).\n\n[Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22\n[Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg\n[GoDoc]: https://godoc.org/github.com/kubernetes/kompose\n[GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg\n[Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main\n[Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main\n[GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose\n[GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose",
+        "plainText": "kompose completion fish | source ## Development and building of Kompose ### Building with go **Requisites:** 1. make 2. Golang v1.6 or later 3. Set GOPATH correctly or click SettingGOPATH for details **Steps:** 1. Clone repository console $ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose 2. Change directory to the cloned repo. console cd $GOPATH/src/github.com/kubernetes/kompose 3. Build with make console $ make bin 4. Or build with go console $ go build -o kompose main.go 5. Test your changes console $ make test ## Documentation Documentation can be found at our kompose.io website or our docs folder. Here is a list of all available docs: - Quick start - Installation - User guide - Conversion - Architecture - Development ## Community, Discussion, Contribution, and Support **Issues:** If you find any issues, please file it. **Kubernetes Community:** As part of the Kubernetes ecosystem, we follow the Kubernetes community principles. More information can be found on the community page. **Chat (Slack):** We're fairly active on Slack and you can find us in the #kompose channel. ### Code of Conduct Participation in the Kubernetes community is governed by the Kubernetes Code of Conduct. [Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22 [Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg [GoDoc]: https://godoc.org/github.com/kubernetes/kompose [GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg [Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main [Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main [GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose [GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose"
+      },
+      {
+        "title": "Development and building of Kompose",
+        "level": 2,
+        "markdown": "### Building with `go`\n\n**Requisites:**\n\n1. [make](https://www.gnu.org/software/make/)\n2. [Golang](https://golang.org/) v1.6 or later\n3. Set `GOPATH` correctly or click [SettingGOPATH](https://github.com/golang/go/wiki/SettingGOPATH) for details\n\n**Steps:**\n\n1. Clone repository\n\n```console\n$ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose\n```\n\n2. Change directory to the cloned repo.\n\n```console\ncd $GOPATH/src/github.com/kubernetes/kompose\n```\n\n3. Build with `make`\n\n```console\n$ make bin\n```\n\n4. Or build with `go`\n\n```console\n$ go build -o kompose main.go\n```\n\n5. Test your changes\n\n```console\n$ make test\n```",
+        "plainText": "### Building with go **Requisites:** 1. make 2. Golang v1.6 or later 3. Set GOPATH correctly or click SettingGOPATH for details **Steps:** 1. Clone repository console $ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose 2. Change directory to the cloned repo. console cd $GOPATH/src/github.com/kubernetes/kompose 3. Build with make console $ make bin 4. Or build with go console $ go build -o kompose main.go 5. Test your changes console $ make test"
+      },
+      {
+        "title": "Building with `go`",
+        "level": 3,
+        "markdown": "**Requisites:**\n\n1. [make](https://www.gnu.org/software/make/)\n2. [Golang](https://golang.org/) v1.6 or later\n3. Set `GOPATH` correctly or click [SettingGOPATH](https://github.com/golang/go/wiki/SettingGOPATH) for details\n\n**Steps:**\n\n1. Clone repository\n\n```console\n$ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose\n```\n\n2. Change directory to the cloned repo.\n\n```console\ncd $GOPATH/src/github.com/kubernetes/kompose\n```\n\n3. Build with `make`\n\n```console\n$ make bin\n```\n\n4. Or build with `go`\n\n```console\n$ go build -o kompose main.go\n```\n\n5. Test your changes\n\n```console\n$ make test\n```",
+        "plainText": "**Requisites:** 1. make 2. Golang v1.6 or later 3. Set GOPATH correctly or click SettingGOPATH for details **Steps:** 1. Clone repository console $ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose 2. Change directory to the cloned repo. console cd $GOPATH/src/github.com/kubernetes/kompose 3. Build with make console $ make bin 4. Or build with go console $ go build -o kompose main.go 5. Test your changes console $ make test"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Documentation can be found at our [kompose.io](http://kompose.io) website or our [docs](https://github.com/kubernetes/kompose/tree/main/docs) folder.\n\nHere is a list of all available docs:\n\n- [Quick start](docs/getting-started.md)\n- [Installation](docs/installation.md)\n- [User guide](docs/user-guide.md)\n- [Conversion](docs/conversion.md)\n- [Architecture](docs/architecture.md)\n- [Development](docs/development.md)",
+        "plainText": "Documentation can be found at our kompose.io website or our docs folder. Here is a list of all available docs: - Quick start - Installation - User guide - Conversion - Architecture - Development"
+      },
+      {
+        "title": "Community, Discussion, Contribution, and Support",
+        "level": 2,
+        "markdown": "**Issues:** If you find any issues, please [file it](https://github.com/kubernetes/kompose/issues).\n\n**Kubernetes Community:** As part of the Kubernetes ecosystem, we follow the Kubernetes community principles. More information can be found on the [community page](http://kubernetes.io/community/).\n\n**Chat (Slack):** We're fairly active on [Slack](http://slack.kubernetes.io#kompose) and you can find us in the #kompose channel.\n\n### Code of Conduct\n\nParticipation in the Kubernetes community is governed by the [Kubernetes Code of Conduct](code-of-conduct.md).\n\n[Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22\n[Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg\n[GoDoc]: https://godoc.org/github.com/kubernetes/kompose\n[GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg\n[Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main\n[Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main\n[GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose\n[GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose",
+        "plainText": "**Issues:** If you find any issues, please file it. **Kubernetes Community:** As part of the Kubernetes ecosystem, we follow the Kubernetes community principles. More information can be found on the community page. **Chat (Slack):** We're fairly active on Slack and you can find us in the #kompose channel. ### Code of Conduct Participation in the Kubernetes community is governed by the Kubernetes Code of Conduct. [Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22 [Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg [GoDoc]: https://godoc.org/github.com/kubernetes/kompose [GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg [Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main [Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main [GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose [GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose"
+      },
+      {
+        "title": "Code of Conduct",
+        "level": 3,
+        "markdown": "Participation in the Kubernetes community is governed by the [Kubernetes Code of Conduct](code-of-conduct.md).\n\n[Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22\n[Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg\n[GoDoc]: https://godoc.org/github.com/kubernetes/kompose\n[GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg\n[Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main\n[Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main\n[GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose\n[GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose",
+        "plainText": "Participation in the Kubernetes community is governed by the Kubernetes Code of Conduct. [Build Status]: https://github.com/kubernetes/kompose/actions?query=workflow%3A%22Kompose+CI%22 [Build Status Widget]: https://github.com/kubernetes/kompose/workflows/Kompose%20CI/badge.svg [GoDoc]: https://godoc.org/github.com/kubernetes/kompose [GoDoc Widget]: https://godoc.org/github.com/kubernetes/kompose?status.svg [Coverage Status Widget]: https://coveralls.io/repos/github/kubernetes/kompose/badge.svg?branch=main [Coverage Status]: https://coveralls.io/github/kubernetes/kompose?branch=main [GoReportCard Widget]: https://goreportcard.com/badge/github.com/kubernetes/kompose [GoReportCardResult]: https://goreportcard.com/report/github.com/kubernetes/kompose"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "$ kompose convert -f compose.yaml\nINFO Kubernetes file \"frontend-service.yaml\" created\nINFO Kubernetes file \"redis-leader-service.yaml\" created\nINFO Kubernetes file \"redis-replica-service.yaml\" created\nINFO Kubernetes file \"frontend-deployment.yaml\" created\nINFO Kubernetes file \"redis-leader-deployment.yaml\" created\nINFO Kubernetes file \"redis-replica-deployment.yaml\" created",
+        "lineStart": 16,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "# Linux\ncurl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-linux-amd64 -o kompose\n\n# macOS\ncurl -L https://github.com/kubernetes/kompose/releases/download/v1.39.0/kompose-darwin-amd64 -o kompose\n\nchmod +x kompose\nsudo mv ./kompose /usr/local/bin/kompose",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "# Bash (add to .bashrc for persistence)\nsource <(kompose completion bash)\n\n# Zsh (add to .zshrc for persistence)\nsource <(kompose completion zsh)\n\n# Fish autocompletion\nkompose completion fish | source",
+        "lineStart": 70,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "console",
+        "code": "$ git clone https://github.com/kubernetes/kompose.git $GOPATH/src/github.com/kubernetes/kompose",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "console",
+        "code": "cd $GOPATH/src/github.com/kubernetes/kompose",
+        "lineStart": 101,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "console",
+        "code": "$ make bin",
+        "lineStart": 107,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "console",
+        "code": "$ go build -o kompose main.go",
+        "lineStart": 113,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "console",
+        "code": "$ make test",
+        "lineStart": 119,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

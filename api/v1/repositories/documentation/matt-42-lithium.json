@@ -1,0 +1,85 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-matt-42-lithium",
+    "slug": "matt-42-lithium",
+    "fullName": "matt-42/lithium",
+    "repositoryUrl": "https://github.com/matt-42/lithium",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/matt-42/lithium/master/README.md",
+      "bytes": 1506,
+      "truncated": false,
+      "content": "\n<p align=\"center\"><img src=\"https://github.com/matt-42/lithium/raw/master/images/lithium_logo.png\" alt=\"Lithium Logo. Designed by Yvan Darmet\" title=\"The Lithium C++ libraries - Logo designed by Yvan Darmet\" width=200 /></p>\n\n<p align=\"center\">Sponsored by: <a href=\"https://github.com/SamuelMarks\">@SamuelMarks</a></a></p>\n\n\n![platform](https://img.shields.io/badge/platform-Linux%20%7C%20MacOS-yellow) ![licence](https://img.shields.io/badge/licence-MIT-blue)\n\n\nDocumentation: [https://matt-42.github.io/lithium](https://matt-42.github.io/lithium)\n\n# Need some help ?\n\nhttps://github.com/matt-42/lithium/discussions\n\n# Supported compilers:\n    - Linux: G++ 9.2, Clang++ 9.0\n    - MacOS: Apple clang version 12.0.0 \n    - Windows: Not supported. Waiting for a bugfix in the MSVC C++ compiler.\n\n# Benchmarks\n\nLithium HTTP server and SQL drivers are ranked #1 on the [TechEmpower](https://tfb-status.techempower.com/) benchmark (composite score).\n\n# Support the project\n\nIf you find this project helpful, give a star to lithium or buy me a coffee!\nhttps://github.com/sponsors/matt-42\n\n## Sponsors\n\n- <a href=\"https://github.com/SamuelMarks\">@SamuelMarks</a>\n- <a href=\"https://github.com/oxcug\">@oxcug</a>\n- <a href=\"https://github.com/Burnett01\">@Burnett01</a>\n- <a href=\"https://github.com/ajcressman\">@ajcressman</a>\n\n# Project using Lithium\n\nIf you are using lithium and would like to name your project here, please submit a PR.\n\n    - ffead-cpp\n \n# Thanks\n\nBig thanks to Yvan Darmet for the logo :) .\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "INSTALL.md",
+        "url": "https://raw.githubusercontent.com/matt-42/lithium/master/INSTALL.md",
+        "content": "# Getting Started\n\nThere is two ways to get started with lithium:\n  - Using the command line interface, which build and run programs inside docker containers.\n  - By instaling lithium locally\n\n## Using the command line interface\n\n*Requirements*: Python 3 and Docker\n\nThe lithium cli allows you to build and run code without installing any dependencies and without writing any Makefile or CMakeFile.\n\nInstall the cli somewhere in your $PATH:\n```\nwget https://raw.githubusercontent.com/matt-42/lithium/master/cli/li \n```\n\nOnce installed, you can compile and run servers in one command:\n```\n$ li run [source files...] [program arguments]\n```\n\nWhen run the first time, `li run` will take 1-2 minutes to build the lithium docker image.\n\nFor more info about the cli:\n```\n$ li -h\n$ li run -h\n```\n\nIf this cli does not suit your workflow, please post a github issue.\n\n## Install Lithium locally\n\n```sh\ngit clone https://github.com/matt-42/lithium.git\ncd lithium;\n\n# Global install:\nmkdir build && cd build && cmake .. && make -j4 install;\n\n# Local install (replace $HOME/local with your prefered location)\nmkdir build && cd build && cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/local && make -j4 install;\n```\n\nThe Lithium paradigm relies on compile time symbols (in the `s::` namespace) to bring introspection\ninto C++. If you use symbols, you can either declare them manually, or use `li_symbol_generator` to generate\nthese definitions automatically.\n\nTo get `li_symbol_generator`, you need to compile and install lithium locally:\n\n\nYou should be able to run `li_symbol_generator` without arguments and get its help message:\n```sh\n$ li_symbol_generator\n=================== Lithium symbol generator ===================\n\nUsage: li_symbol_generator input_cpp_file1, ..., input_cpp_fileN\n   Output on stdout the definitions of all the symbols used in the input files.\n\nUsage: li_symbol_generator project_root\n   For each folder under project root write a symbols.hh file containing the\n   declarations of all symbols used in C++ source and header of this same directory.\n```\n\nIf you use cmake, here is a custom target that will run the generator before each compilation.\n```cmake\n# the symbol generation target\nadd_custom_target(\n    symbols_generation\n    COMMAND li_symbol_generator ${CMAKE_CURRENT_SOURCE_DIR})\n\n# Your executables\nadd_executable(your_executable your_main.cc)\n# Link the symbol generation to your cmake target:\nadd_dependencies(your_executable symbols_generation)\n```\n\nNow that you have setup symbol generation (or choose manual declaration), you are done because \nLithium is header only. You can  `#include` one of the lithium headers and start coding. Check\nhttps://github.com/matt-42/lithium/tree/master/single_headers for the full list of available headers.\n\n### CMake\n\nThe recommended way (without using the cli) is to use cmake to compile project using lithium.\nCheck the cmake+lithium project starter here:\nhttps://github.com/matt-42/lithium/tree/master/cmake_project_template\n\n## Note for projects linking multiple C++ files\n\nThe `sql` libraries use a global variable to store the connections. If you encounter\nmultiple definitions at link time, you need to `#define LI_EXTERN_GLOBALS` before including the lithium\nheader in all your files exept one.\n\nIn one file:\n```\n#include <lithium.hh> // or <lithium_XXXX.hh> \n```\n\nAnd in all the others:\n```\n#define LI_EXTERN_GLOBALS\n#include <lithium.hh> // or <lithium_XXXX.hh> \n```\n",
+        "bytes": 3434,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/matt-42/lithium/master/SECURITY.md",
+        "content": "# Security Policy\n",
+        "bytes": 18,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Need some help ?",
+        "level": 1,
+        "markdown": "https://github.com/matt-42/lithium/discussions",
+        "plainText": "https://github.com/matt-42/lithium/discussions"
+      },
+      {
+        "title": "Supported compilers:",
+        "level": 1,
+        "markdown": "- Linux: G++ 9.2, Clang++ 9.0\n    - MacOS: Apple clang version 12.0.0 \n    - Windows: Not supported. Waiting for a bugfix in the MSVC C++ compiler.",
+        "plainText": "- Linux: G++ 9.2, Clang++ 9.0 - MacOS: Apple clang version 12.0.0 - Windows: Not supported. Waiting for a bugfix in the MSVC C++ compiler."
+      },
+      {
+        "title": "Benchmarks",
+        "level": 1,
+        "markdown": "Lithium HTTP server and SQL drivers are ranked #1 on the [TechEmpower](https://tfb-status.techempower.com/) benchmark (composite score).",
+        "plainText": "Lithium HTTP server and SQL drivers are ranked #1 on the TechEmpower benchmark (composite score)."
+      },
+      {
+        "title": "Support the project",
+        "level": 1,
+        "markdown": "If you find this project helpful, give a star to lithium or buy me a coffee!\nhttps://github.com/sponsors/matt-42\n\n## Sponsors\n\n- <a href=\"https://github.com/SamuelMarks\">@SamuelMarks</a>\n- <a href=\"https://github.com/oxcug\">@oxcug</a>\n- <a href=\"https://github.com/Burnett01\">@Burnett01</a>\n- <a href=\"https://github.com/ajcressman\">@ajcressman</a>",
+        "plainText": "If you find this project helpful, give a star to lithium or buy me a coffee! https://github.com/sponsors/matt-42 ## Sponsors - @SamuelMarks - @oxcug - @Burnett01 - @ajcressman"
+      },
+      {
+        "title": "Sponsors",
+        "level": 2,
+        "markdown": "- <a href=\"https://github.com/SamuelMarks\">@SamuelMarks</a>\n- <a href=\"https://github.com/oxcug\">@oxcug</a>\n- <a href=\"https://github.com/Burnett01\">@Burnett01</a>\n- <a href=\"https://github.com/ajcressman\">@ajcressman</a>",
+        "plainText": "- @SamuelMarks - @oxcug - @Burnett01 - @ajcressman"
+      },
+      {
+        "title": "Project using Lithium",
+        "level": 1,
+        "markdown": "If you are using lithium and would like to name your project here, please submit a PR.\n\n    - ffead-cpp",
+        "plainText": "If you are using lithium and would like to name your project here, please submit a PR. - ffead-cpp"
+      },
+      {
+        "title": "Thanks",
+        "level": 1,
+        "markdown": "Big thanks to Yvan Darmet for the logo :) .",
+        "plainText": "Big thanks to Yvan Darmet for the logo :) ."
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

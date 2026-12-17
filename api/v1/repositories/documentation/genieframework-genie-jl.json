@@ -1,0 +1,184 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-genieframework-genie-jl",
+    "slug": "genieframework-genie-jl",
+    "fullName": "GenieFramework/Genie.jl",
+    "repositoryUrl": "https://github.com/GenieFramework/Genie.jl",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/GenieFramework/Genie.jl/main/README.md",
+      "bytes": 9148,
+      "truncated": false,
+      "content": "<div align=\"center\">\n  <a href=\"https://genieframework.com/\">\n    <img\n      src=\"docs/content/img/genie-lightblue.svg\"\n      alt=\"Genie Logo\"\n      height=\"64\"\n    />\n  </a>\n  <br />\n  <p>\n    <h3>\n      <b>\n        Genie.jl\n      </b>\n    </h3>\n  </p>\n  <p>\n    <b> 🧞 The highly productive Julia web framework\n    </b>\n  </p>\n\n  <p>\n\n[![Docs](https://img.shields.io/badge/genie-docs-greenyellow)](https://www.genieframework.com/docs/) [![current status](https://img.shields.io/badge/julia%20support-v1.6%20and%20up-dark%20green)](https://github.com/GenieFramework/Genie.jl/blob/173d8e3deb47f20b3f8b4e5b12da6bf4c59f3370/Project.toml#L53) [![Website](https://img.shields.io/website?url=https%3A%2F%2Fgenieframework.com&logo=genie)](https://www.genieframework.com/) [![Tests](https://img.shields.io/badge/build-passing-green)](https://github.com/GenieFramework/Genie.jl/actions) [![Genie Downloads](https://shields.io/endpoint?url=https://pkgs.genieframework.com/api/v1/badge/Genie)](https://pkgs.genieframework.com?packages=Genie) [![Tweet](https://img.shields.io/twitter/url?url=https%3A%2F%2Fgithub.com%2FGenieFramework%2FGenie.jl)](https://twitter.com/GenieMVC)\n\n  </p>\n  <p>\n    <sub>\n      Built with ❤︎ by\n      <a href=\"https://github.com/GenieFramework/Genie.jl/graphs/contributors\">\n        contributors\n      </a>\n    </sub>\n  </p>\n</div>\n\n\nGenie.jl is the backbone of the [Genie Framework](https://genieframework.com), which provides a streamlined and efficient workflow for developing modern web applications. It builds on Julia's strengths (high-level, high-performance, dynamic, JIT compiled), exposing a rich API and a powerful toolset for productive web development.\n\nGenie Framework is composed of four main components:\n- **[Genie.jl](https://github.com/GenieFramework/Genie.jl)**: the server backend, providing features for routing, templating, authentication, and much more.\n- **[Stipple.jl](https://github.com/GenieFramework/Stipple.jl)**: a package for building reactive UIs with a simple and powerful low-code API in pure Julia.\n- **[Genie Builder](https://learn.genieframework.com/docs/genie-builder/quick-start)**: a VSCode plugin for building UIs visually in a drag-and-drop editor.\n- **[SearchLight.jl](https://github.com/GenieFramework/SearchLight.jl)**: a complete ORM solution, enabling easy database integration without writing SQL queries.\n\n\nTo learn more about Genie, visit the [documentation](https://learn.genieframework.com/docs/guides), and the [app gallery](https://learn.genieframework.com/app-gallery).\n\n\nIf you need help with anything, you can find us on [Discord](https://discord.com/invite/9zyZbD6J7H).\n\nhttps://github.com/GenieFramework/Genie.jl/assets/5058397/627dcda0-bb13-49f9-8827-2bfb581a9bb7\n<p style=\"font-family:verdana;font-size:60%;margin-bottom:4%\" align=\"center\">\n<u>Julia data dashboard powered by Genie. <a href=\"https://learn.genieframework.com/app-gallery\">App gallery</a></u>\n</p>\n\n---\n\n- [**Contributing**](#contributing)\n- [**Special Credits**](#special-credits)\n- [**License**](#license)\n\n---\n\n### **What's New since Genie 6.0**\n\n- 🔌 **HTTP.jl v2** — Genie's networking core moved to the modern HTTP.jl v2.\n- 📦 **JSON.jl** — switched the JSON backend from JSON3 to JSON.jl.\n- ⚡ **Flexible concurrency** — request handling can now run distributed, threaded, or sequential, your choice.\n- 🍪 **More reliable cookies & CORS** — several rounds of fixes to cookie handling and cross-origin headers, including dropped cookies on cross-origin requests and reading cookies back off a response.\n- 🗄 **Smarter asset caching** — opt in to browser caching for assets and static files with a single environment variables \"GENIE_ASSETS_CACHE_MAXAGE\" and \"GENIE_STATIC_CACHE_MAXAGE\", refreshable at runtime with no restart\n- `add_fileroute()`: support kwargs `chache_control`and `headers`, new method to overwrite cache settings for single routes/files.\n- 🧪 **Faster, more isolated tests** — the test suite moved to `TestItems.jl`.\n\n### **Features of Genie.jl**\n\n🛠**Genie Router:** Genie has a really powerful\n💪 `Router`. Matching web requests to functions, extracting and setting up the request's variables and the execution environment, and invoking the response methods. Features include:\n\n- Static, Dynamic, Named routing\n- Routing parameters\n- Linking routes\n- Route management (Listing, Deleting, Modifying) support\n- Routing methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`)\n- and more ...\n\n```julia\n# Genie Hello World!\n# As simple as Hello\nusing Genie\nroute(\"/hello\") do\n    \"Welcome to Genie!\"\nend\n\n# Powerful high-performance HTML view templates\nusing Genie.Renderer.Html\nroute(\"/html\") do\n    h1(\"Welcome to Genie!\") |> html\nend\n\n# JSON rendering built in\nusing Genie.Renderer.Json\nroute(\"/json\") do\n    (:greeting => \"Welcome to Genie!\") |> json\nend\n\n# Start the app!\nup(8888)\n```\n\n🔌 **WebSocket:** Genie provides a powerful workflow for client-server communication over websockets\n\n```julia-repl\njulia> using Genie, Genie.Router\n\njulia> channel(\"/foo/bar\") do\n         # process request\n       end\n[WS] /foo/bar => #1 | :foo_bar\n```\n\n📃 **Templating:** Built-in templates support for `HTML`, `JSON`, `Markdown`, `JavaScript` views.\n\n🔐 **Authentication:** Easy to add database backed authentication for restricted area of a website.\n\n```julia-repl\njulia> using Pkg\n\njulia> Pkg.add(\"GenieAuthentication\") # adding authentication plugin\n\njulia> using GenieAuthentication\n\njulia> GenieAuthentication.install(@__DIR__)\n```\n\n⏰ **Tasks:** Tasks allow you to perform various operations and hook them with crons jobs for automation\n\n```julia\nmodule S3DBTask\n# ... hidden code\n\n  \"\"\"\n  Downloads S3 files to local disk.\n  Populate the database from CSV file\n  \"\"\"\n  function runtask()\n    mktempdir() do directory\n      @info \"Path of directory\" directory\n      # download record file\n      download(RECORD_URL)\n\n      # unzip file\n      unzip(directory)\n\n      # dump to database\n      dbdump(directory)\n    end\n  end\n\n# ... more hidden code\nend\n```\n\n```shell\n$ bin/runtask S3DBTask\n```\n\n📦 **Plugin Ecosystem:** Explore plugins built by the community such as [GenieAuthentication](https://github.com/GenieFramework/GenieAuthentication.jl), [GenieAutoreload](https://github.com/GenieFramework/GenieAutoreload.jl), [GenieAuthorisation](https://github.com/GenieFramework/GenieAuthorisation.jl), and more\n\n🗃️ **ORM Support:** Explore [SearchLight](https://github.com/GenieFramework/SearchLight.jl) a complete ORM solution for Genie, supporting Postgres, MySQL, SQLite and other adapters\n\n```julia\n\nfunction search(user_names, regions, startdate, enddate)\n# ... hidden code\n\n  where_filters = SQLWhereEntity[\n      SQLWhereExpression(\"lower(user_name) IN ( $(repeat(\"?,\", length(user_names))[1:end-1] ) )\", user_names),\n      SQLWhereExpression(\"date >= ? AND date <= ?\", startdate, enddate)\n  ]\n\n  SearchLight.find(UserRecord, where_filters, order=[\"record.date\"])\n\n# ... more hidden code\nend\n```\n\n- `Database Migrations`\n```julia\nmodule CreateTableRecord\n\nimport SearchLight.Migrations: create_table, column, primary_key, add_index, drop_table\n\nfunction up()\n  create_table(:record) do\n    [\n      primary_key()\n      column(:user_uuid, :string, limit = 100)\n      column(:user_name, :string, limit = 100)\n      column(:status, :integer, limit = 4)\n      column(:region, :string, limit = 20)\n      column(:date_of_birth, :string, limit = 100)\n    ]\n  end\n\n  add_index(:record, :user_uuid)\n  add_index(:record, :user_name)\n  add_index(:record, :region)\n  add_index(:record, :date_of_birth)\nend\n\nfunction down()\n  drop_table(:record)\nend\n\nend\n```\n\n* `Model Validations`\n\n📝 More Genie features like:\n* `Files Uploads`\n\n```julia\nroute(\"/\", method = POST) do\n  if infilespayload(:yourfile)\n    write(filespayload(:yourfile))\n\n    stat(filename(filespayload(:yourfile)))\n  else\n    \"No file uploaded\"\n  end\nend\n```\n\n* `Logging` | `Caching` | `Cookies and Sessions` | `Docker, Heroku, JuliaHub, etc Integrations` | `Genie Deploy`\n* To explore more features check [Genie Documentation](https://www.genieframework.com/docs/genie/tutorials/Overview.html) 🏃‍♂️🏃‍♀️\n\n\n## **Contributing**\n\nPlease contribute using [GitHub Flow](https://guides.github.com/introduction/flow). Create a branch, add commits, and [open a pull request](https://github.com/genieframework/genie.jl/compare).\n\nPlease read [`CONTRIBUTING`](CONTRIBUTING.md) for details on our [`CODE OF CONDUCT`](CODE_OF_CONDUCT.md), and the process for submitting pull requests to us.\n\n## **Special Credits**\n\n* The awesome Genie logo was designed by Alvaro Casanova\n\n* Hoppscoth for readme structure template\n\n* Genie uses a multitude of packages that have been kindly contributed by the Julia community\n\n## **License**\n\nThis project is licensed under the [MIT License](https://opensource.org/licenses/MIT) - see the [`LICENSE`](https://github.com/GenieFramework/Genie.jl/blob/master/LICENSE.md) file for details.\n\n<p>⭐ If you enjoy this project please consider starring the 🧞 <b>Genie.jl</b> GitHub repo. It will help us fund our open source projects.</p>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/GenieFramework/Genie.jl/main/CONTRIBUTING.md",
+        "content": "# Contributing\n\nWhen contributing to this repository, please first discuss the change you wish to make via `Issue`,\n`Discord`, `Github Discussion`, with the owners of this repository before making a change. If it's a new feature the ideal place to discuss is [Genie Discussion](https://github.com/GenieFramework/Genie.jl/discussions)\n\nPlease note we have a code of conduct, please follow it in all your interactions with the project.\n\n## Pull Request Process\n\n1. Ensure any install or build dependencies are removed before the end of the layer when doing a\n   build.\n2. Make sure you remove any OS generated configuration file like macos generates `.DS_Store` that stores custom attributes\n3. Update the README.md with details of changes to the interface, this includes new environment\n   variables, exposed ports, useful file locations and container parameters.\n4. Increase the version numbers in any examples files and the README.md to the new version that this\n   Pull Request would represent. The versioning scheme we use is [SemVer](https://semver.org).\n5. You may merge the Pull Request once you have the sign-off of two other developers, or if you\n   do not have permission to do that, you may request the second reviewer merge it for you.\n",
+        "bytes": 1247,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/GenieFramework/Genie.jl/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at \nreport@stipple.app.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5221,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "**What's New since Genie 6.0**",
+        "level": 3,
+        "markdown": "- 🔌 **HTTP.jl v2** — Genie's networking core moved to the modern HTTP.jl v2.\n- 📦 **JSON.jl** — switched the JSON backend from JSON3 to JSON.jl.\n- ⚡ **Flexible concurrency** — request handling can now run distributed, threaded, or sequential, your choice.\n- 🍪 **More reliable cookies & CORS** — several rounds of fixes to cookie handling and cross-origin headers, including dropped cookies on cross-origin requests and reading cookies back off a response.\n- 🗄 **Smarter asset caching** — opt in to browser caching for assets and static files with a single environment variables \"GENIE_ASSETS_CACHE_MAXAGE\" and \"GENIE_STATIC_CACHE_MAXAGE\", refreshable at runtime with no restart\n- `add_fileroute()`: support kwargs `chache_control`and `headers`, new method to overwrite cache settings for single routes/files.\n- 🧪 **Faster, more isolated tests** — the test suite moved to `TestItems.jl`.",
+        "plainText": "- 🔌 **HTTP.jl v2** — Genie's networking core moved to the modern HTTP.jl v2. - 📦 **JSON.jl** — switched the JSON backend from JSON3 to JSON.jl. - ⚡ **Flexible concurrency** — request handling can now run distributed, threaded, or sequential, your choice. - 🍪 **More reliable cookies & CORS** — several rounds of fixes to cookie handling and cross-origin headers, including dropped cookies on cross-origin requests and reading cookies back off a response. - 🗄 **Smarter asset caching** — opt in to browser caching for assets and static files with a single environment variables \"GENIE_ASSETS_CACHE_MAXAGE\" and \"GENIE_STATIC_CACHE_MAXAGE\", refreshable at runtime with no restart - add_fileroute(): support kwargs chache_controland headers, new method to overwrite cache settings for single routes/files. - 🧪 **Faster, more isolated tests** — the test suite moved to TestItems.jl."
+      },
+      {
+        "title": "**Features of Genie.jl**",
+        "level": 3,
+        "markdown": "🛠**Genie Router:** Genie has a really powerful\n💪 `Router`. Matching web requests to functions, extracting and setting up the request's variables and the execution environment, and invoking the response methods. Features include:\n\n- Static, Dynamic, Named routing\n- Routing parameters\n- Linking routes\n- Route management (Listing, Deleting, Modifying) support\n- Routing methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`)\n- and more ...\n\n```julia",
+        "plainText": "🛠**Genie Router:** Genie has a really powerful 💪 Router. Matching web requests to functions, extracting and setting up the request's variables and the execution environment, and invoking the response methods. Features include: - Static, Dynamic, Named routing - Routing parameters - Linking routes - Route management (Listing, Deleting, Modifying) support - Routing methods (GET, POST, PUT, PATCH, DELETE, OPTIONS) - and more ... julia"
+      },
+      {
+        "title": "Genie Hello World!",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "As simple as Hello",
+        "level": 1,
+        "markdown": "using Genie\nroute(\"/hello\") do\n    \"Welcome to Genie!\"\nend",
+        "plainText": "using Genie route(\"/hello\") do \"Welcome to Genie!\" end"
+      },
+      {
+        "title": "Powerful high-performance HTML view templates",
+        "level": 1,
+        "markdown": "using Genie.Renderer.Html\nroute(\"/html\") do\n    h1(\"Welcome to Genie!\") |> html\nend",
+        "plainText": "using Genie.Renderer.Html route(\"/html\") do h1(\"Welcome to Genie!\") |> html end"
+      },
+      {
+        "title": "JSON rendering built in",
+        "level": 1,
+        "markdown": "using Genie.Renderer.Json\nroute(\"/json\") do\n    (:greeting => \"Welcome to Genie!\") |> json\nend",
+        "plainText": "using Genie.Renderer.Json route(\"/json\") do (:greeting => \"Welcome to Genie!\") |> json end"
+      },
+      {
+        "title": "Start the app!",
+        "level": 1,
+        "markdown": "up(8888)\n```\n\n🔌 **WebSocket:** Genie provides a powerful workflow for client-server communication over websockets\n\n```julia-repl\njulia> using Genie, Genie.Router\n\njulia> channel(\"/foo/bar\") do\n         # process request\n       end\n[WS] /foo/bar => #1 | :foo_bar\n```\n\n📃 **Templating:** Built-in templates support for `HTML`, `JSON`, `Markdown`, `JavaScript` views.\n\n🔐 **Authentication:** Easy to add database backed authentication for restricted area of a website.\n\n```julia-repl\njulia> using Pkg\n\njulia> Pkg.add(\"GenieAuthentication\") # adding authentication plugin\n\njulia> using GenieAuthentication\n\njulia> GenieAuthentication.install(@__DIR__)\n```\n\n⏰ **Tasks:** Tasks allow you to perform various operations and hook them with crons jobs for automation\n\n```julia\nmodule S3DBTask",
+        "plainText": "up(8888) 🔌 **WebSocket:** Genie provides a powerful workflow for client-server communication over websockets julia-repl julia> using Genie, Genie.Router julia> channel(\"/foo/bar\") do # process request end [WS] /foo/bar => #1 | :foo_bar 📃 **Templating:** Built-in templates support for HTML, JSON, Markdown, JavaScript views. 🔐 **Authentication:** Easy to add database backed authentication for restricted area of a website. julia-repl julia> using Pkg julia> Pkg.add(\"GenieAuthentication\") # adding authentication plugin julia> using GenieAuthentication julia> GenieAuthentication.install(@__DIR__) ⏰ **Tasks:** Tasks allow you to perform various operations and hook them with crons jobs for automation julia module S3DBTask"
+      },
+      {
+        "title": "... hidden code",
+        "level": 1,
+        "markdown": "\"\"\"\n  Downloads S3 files to local disk.\n  Populate the database from CSV file\n  \"\"\"\n  function runtask()\n    mktempdir() do directory\n      @info \"Path of directory\" directory\n      # download record file\n      download(RECORD_URL)\n\n      # unzip file\n      unzip(directory)\n\n      # dump to database\n      dbdump(directory)\n    end\n  end",
+        "plainText": "\"\"\" Downloads S3 files to local disk. Populate the database from CSV file \"\"\" function runtask() mktempdir() do directory @info \"Path of directory\" directory # download record file download(RECORD_URL) # unzip file unzip(directory) # dump to database dbdump(directory) end end"
+      },
+      {
+        "title": "... more hidden code",
+        "level": 1,
+        "markdown": "end\n```\n\n```shell\n$ bin/runtask S3DBTask\n```\n\n📦 **Plugin Ecosystem:** Explore plugins built by the community such as [GenieAuthentication](https://github.com/GenieFramework/GenieAuthentication.jl), [GenieAutoreload](https://github.com/GenieFramework/GenieAutoreload.jl), [GenieAuthorisation](https://github.com/GenieFramework/GenieAuthorisation.jl), and more\n\n🗃️ **ORM Support:** Explore [SearchLight](https://github.com/GenieFramework/SearchLight.jl) a complete ORM solution for Genie, supporting Postgres, MySQL, SQLite and other adapters\n\n```julia\n\nfunction search(user_names, regions, startdate, enddate)",
+        "plainText": "end shell $ bin/runtask S3DBTask 📦 **Plugin Ecosystem:** Explore plugins built by the community such as GenieAuthentication, GenieAutoreload, GenieAuthorisation, and more 🗃️ **ORM Support:** Explore SearchLight a complete ORM solution for Genie, supporting Postgres, MySQL, SQLite and other adapters julia function search(user_names, regions, startdate, enddate)"
+      },
+      {
+        "title": "... hidden code",
+        "level": 1,
+        "markdown": "where_filters = SQLWhereEntity[\n      SQLWhereExpression(\"lower(user_name) IN ( $(repeat(\"?,\", length(user_names))[1:end-1] ) )\", user_names),\n      SQLWhereExpression(\"date >= ? AND date <= ?\", startdate, enddate)\n  ]\n\n  SearchLight.find(UserRecord, where_filters, order=[\"record.date\"])",
+        "plainText": "where_filters = SQLWhereEntity[ SQLWhereExpression(\"lower(user_name) IN ( $(repeat(\"?,\", length(user_names))[1:end-1] ) )\", user_names), SQLWhereExpression(\"date >= ? AND date <= ?\", startdate, enddate) ] SearchLight.find(UserRecord, where_filters, order=[\"record.date\"])"
+      },
+      {
+        "title": "... more hidden code",
+        "level": 1,
+        "markdown": "end\n```\n\n- `Database Migrations`\n```julia\nmodule CreateTableRecord\n\nimport SearchLight.Migrations: create_table, column, primary_key, add_index, drop_table\n\nfunction up()\n  create_table(:record) do\n    [\n      primary_key()\n      column(:user_uuid, :string, limit = 100)\n      column(:user_name, :string, limit = 100)\n      column(:status, :integer, limit = 4)\n      column(:region, :string, limit = 20)\n      column(:date_of_birth, :string, limit = 100)\n    ]\n  end\n\n  add_index(:record, :user_uuid)\n  add_index(:record, :user_name)\n  add_index(:record, :region)\n  add_index(:record, :date_of_birth)\nend\n\nfunction down()\n  drop_table(:record)\nend\n\nend\n```\n\n* `Model Validations`\n\n📝 More Genie features like:\n* `Files Uploads`\n\n```julia\nroute(\"/\", method = POST) do\n  if infilespayload(:yourfile)\n    write(filespayload(:yourfile))\n\n    stat(filename(filespayload(:yourfile)))\n  else\n    \"No file uploaded\"\n  end\nend\n```\n\n* `Logging` | `Caching` | `Cookies and Sessions` | `Docker, Heroku, JuliaHub, etc Integrations` | `Genie Deploy`\n* To explore more features check [Genie Documentation](https://www.genieframework.com/docs/genie/tutorials/Overview.html) 🏃‍♂️🏃‍♀️\n\n\n## **Contributing**\n\nPlease contribute using [GitHub Flow](https://guides.github.com/introduction/flow). Create a branch, add commits, and [open a pull request](https://github.com/genieframework/genie.jl/compare).\n\nPlease read [`CONTRIBUTING`](CONTRIBUTING.md) for details on our [`CODE OF CONDUCT`](CODE_OF_CONDUCT.md), and the process for submitting pull requests to us.\n\n## **Special Credits**\n\n* The awesome Genie logo was designed by Alvaro Casanova\n\n* Hoppscoth for readme structure template\n\n* Genie uses a multitude of packages that have been kindly contributed by the Julia community\n\n## **License**\n\nThis project is licensed under the [MIT License](https://opensource.org/licenses/MIT) - see the [`LICENSE`](https://github.com/GenieFramework/Genie.jl/blob/master/LICENSE.md) file for details.\n\n<p>⭐ If you enjoy this project please consider starring the 🧞 <b>Genie.jl</b> GitHub repo. It will help us fund our open source projects.</p>",
+        "plainText": "end - Database Migrations julia module CreateTableRecord import SearchLight.Migrations: create_table, column, primary_key, add_index, drop_table function up() create_table(:record) do [ primary_key() column(:user_uuid, :string, limit = 100) column(:user_name, :string, limit = 100) column(:status, :integer, limit = 4) column(:region, :string, limit = 20) column(:date_of_birth, :string, limit = 100) ] end add_index(:record, :user_uuid) add_index(:record, :user_name) add_index(:record, :region) add_index(:record, :date_of_birth) end function down() drop_table(:record) end end * Model Validations 📝 More Genie features like: * Files Uploads julia route(\"/\", method = POST) do if infilespayload(:yourfile) write(filespayload(:yourfile)) stat(filename(filespayload(:yourfile))) else \"No file uploaded\" end end * Logging | Caching | Cookies and Sessions | Docker, Heroku, JuliaHub, etc Integrations | Genie Deploy * To explore more features check Genie Documentation 🏃‍♂️🏃‍♀️ ## **Contributing** Please contribute using GitHub Flow. Create a branch, add commits, and open a pull request. Please read CONTRIBUTING for details on our CODE OF CONDUCT, and the process for submitting pull requests to us. ## **Special Credits** * The awesome Genie logo was designed by Alvaro Casanova * Hoppscoth for readme structure template * Genie uses a multitude of packages that have been kindly contributed by the Julia community ## **License** This project is licensed under the MIT License - see the LICENSE file for details. ⭐ If you enjoy this project please consider starring the 🧞 Genie.jl GitHub repo. It will help us fund our open source projects."
+      },
+      {
+        "title": "**Contributing**",
+        "level": 2,
+        "markdown": "Please contribute using [GitHub Flow](https://guides.github.com/introduction/flow). Create a branch, add commits, and [open a pull request](https://github.com/genieframework/genie.jl/compare).\n\nPlease read [`CONTRIBUTING`](CONTRIBUTING.md) for details on our [`CODE OF CONDUCT`](CODE_OF_CONDUCT.md), and the process for submitting pull requests to us.",
+        "plainText": "Please contribute using GitHub Flow. Create a branch, add commits, and open a pull request. Please read CONTRIBUTING for details on our CODE OF CONDUCT, and the process for submitting pull requests to us."
+      },
+      {
+        "title": "**Special Credits**",
+        "level": 2,
+        "markdown": "* The awesome Genie logo was designed by Alvaro Casanova\n\n* Hoppscoth for readme structure template\n\n* Genie uses a multitude of packages that have been kindly contributed by the Julia community",
+        "plainText": "* The awesome Genie logo was designed by Alvaro Casanova * Hoppscoth for readme structure template * Genie uses a multitude of packages that have been kindly contributed by the Julia community"
+      },
+      {
+        "title": "**License**",
+        "level": 2,
+        "markdown": "This project is licensed under the [MIT License](https://opensource.org/licenses/MIT) - see the [`LICENSE`](https://github.com/GenieFramework/Genie.jl/blob/master/LICENSE.md) file for details.\n\n<p>⭐ If you enjoy this project please consider starring the 🧞 <b>Genie.jl</b> GitHub repo. It will help us fund our open source projects.</p>",
+        "plainText": "This project is licensed under the MIT License - see the LICENSE file for details. ⭐ If you enjoy this project please consider starring the 🧞 Genie.jl GitHub repo. It will help us fund our open source projects."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "julia",
+        "code": "# Genie Hello World!\n# As simple as Hello\nusing Genie\nroute(\"/hello\") do\n    \"Welcome to Genie!\"\nend\n\n# Powerful high-performance HTML view templates\nusing Genie.Renderer.Html\nroute(\"/html\") do\n    h1(\"Welcome to Genie!\") |> html\nend\n\n# JSON rendering built in\nusing Genie.Renderer.Json\nroute(\"/json\") do\n    (:greeting => \"Welcome to Genie!\") |> json\nend\n\n# Start the app!\nup(8888)",
+        "lineStart": 88,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "julia-repl",
+        "code": "julia> using Genie, Genie.Router\n\njulia> channel(\"/foo/bar\") do\n         # process request\n       end\n[WS] /foo/bar => #1 | :foo_bar",
+        "lineStart": 114,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "julia-repl",
+        "code": "julia> using Pkg\n\njulia> Pkg.add(\"GenieAuthentication\") # adding authentication plugin\n\njulia> using GenieAuthentication\n\njulia> GenieAuthentication.install(@__DIR__)",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "julia",
+        "code": "module S3DBTask\n# ... hidden code\n\n  \"\"\"\n  Downloads S3 files to local disk.\n  Populate the database from CSV file\n  \"\"\"\n  function runtask()\n    mktempdir() do directory\n      @info \"Path of directory\" directory\n      # download record file\n      download(RECORD_URL)\n\n      # unzip file\n      unzip(directory)\n\n      # dump to database\n      dbdump(directory)\n    end\n  end\n\n# ... more hidden code\nend",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "shell",
+        "code": "$ bin/runtask S3DBTask",
+        "lineStart": 165,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "julia",
+        "code": "\nfunction search(user_names, regions, startdate, enddate)\n# ... hidden code\n\n  where_filters = SQLWhereEntity[\n      SQLWhereExpression(\"lower(user_name) IN ( $(repeat(\"?,\", length(user_names))[1:end-1] ) )\", user_names),\n      SQLWhereExpression(\"date >= ? AND date <= ?\", startdate, enddate)\n  ]\n\n  SearchLight.find(UserRecord, where_filters, order=[\"record.date\"])\n\n# ... more hidden code\nend",
+        "lineStart": 173,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "julia",
+        "code": "module CreateTableRecord\n\nimport SearchLight.Migrations: create_table, column, primary_key, add_index, drop_table\n\nfunction up()\n  create_table(:record) do\n    [\n      primary_key()\n      column(:user_uuid, :string, limit = 100)\n      column(:user_name, :string, limit = 100)\n      column(:status, :integer, limit = 4)\n      column(:region, :string, limit = 20)\n      column(:date_of_birth, :string, limit = 100)\n    ]\n  end\n\n  add_index(:record, :user_uuid)\n  add_index(:record, :user_name)\n  add_index(:record, :region)\n  add_index(:record, :date_of_birth)\nend\n\nfunction down()\n  drop_table(:record)\nend\n\nend",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "julia",
+        "code": "route(\"/\", method = POST) do\n  if infilespayload(:yourfile)\n    write(filespayload(:yourfile))\n\n    stat(filename(filespayload(:yourfile)))\n  else\n    \"No file uploaded\"\n  end\nend",
+        "lineStart": 225,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

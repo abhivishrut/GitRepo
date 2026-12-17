@@ -1,0 +1,497 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-sinaptik-ai-pandas-ai",
+    "slug": "sinaptik-ai-pandas-ai",
+    "fullName": "sinaptik-ai/pandas-ai",
+    "repositoryUrl": "https://github.com/sinaptik-ai/pandas-ai",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md",
+      "bytes": 5713,
+      "truncated": false,
+      "content": "# ![PandasAI](assets/logo.png)\n\n[![Release](https://img.shields.io/pypi/v/pandasai?label=Release&style=flat-square)](https://pypi.org/project/pandasai/)\n[![CI](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/ci-core.yml/badge.svg)](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/ci-core.yml/badge.svg)\n[![CD](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/cd.yml/badge.svg)](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/cd.yml/badge.svg)\n[![Coverage](https://codecov.io/gh/sinaptik-ai/pandas-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/sinaptik-ai/pandas-ai)\n[![Discord](https://dcbadge.vercel.app/api/server/kF7FqH2FwS?style=flat&compact=true)](https://discord.gg/KYKj9F2FRH)\n[![Downloads](https://static.pepy.tech/badge/pandasai)](https://pepy.tech/project/pandasai) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)\n[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ZnO-njhL7TBOYPZaqvMvGtsjckZKrv2E?usp=sharing)\n\nPandasAI is a Python library that makes it easy to ask questions to your data in natural language. It helps non-technical users to interact with their data in a more natural way, and it helps technical users to save time, and effort when working with data.\n\n# 🔧 Getting started\n\nYou can find the full documentation for PandasAI [here](https://docs.pandas-ai.com/).\n\n\n## 📚 Using the library\n\n### Python Requirements\n\nPython version `3.8+ <=3.11`\n\n### 📦 Installation\n\nYou can install the PandasAI library using pip or poetry.\n\nWith pip:\n\n```bash\npip install pandasai\npip install pandasai-litellm\n```\n\nWith poetry:\n\n```bash\npoetry add pandasai\npoetry add pandasai-litellm\n```\n\n### 💻 Usage\n\n#### Ask questions\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\n# Load your data\ndf = pai.read_csv(\"data/companies.csv\")\n\nresponse = df.chat(\"What is the average revenue by region?\")\nprint(response)\n```\n\n---\n\nOr you can ask more complex questions:\n\n```python\ndf.chat(\n    \"What is the total sales for the top 3 countries by sales?\"\n)\n```\n\n```\nThe total sales for the top 3 countries by sales is 16500.\n```\n\n#### Visualize charts\n\nYou can also ask PandasAI to generate charts for you:\n\n```python\ndf.chat(\n    \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\",\n)\n```\n\n![Chart](assets/histogram-chart.png?raw=true)\n\n#### Multiple DataFrames\n\nYou can also pass in multiple dataframes to PandasAI and ask questions relating them.\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df)\n```\n\n```\nOlivia gets paid the most.\n```\n\n#### Docker Sandbox\n\nYou can run PandasAI in a Docker sandbox, providing a secure, isolated environment to execute code safely and mitigate the risk of malicious attacks.\n\n##### Python Requirements\n\n```bash\npip install \"pandasai-docker\"\n```\n\n##### Usage\n\n```python\nimport pandasai as pai\nfrom pandasai_docker import DockerSandbox\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\n# Initialize the sandbox\nsandbox = DockerSandbox()\nsandbox.start()\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df, sandbox=sandbox)\n\n# Don't forget to stop the sandbox when done\nsandbox.stop()\n```\n\n```\nOlivia gets paid the most.\n```\n\nYou can find more examples in the [examples](examples) directory.\n\n## 📜 License\n\nPandasAI is available under the MIT expat license, except for the `pandasai/ee` directory of this repository, which has its [license here](https://github.com/sinaptik-ai/pandas-ai/blob/main/ee/LICENSE).\n\nIf you are interested in managed PandasAI Cloud or self-hosted Enterprise Offering, [contact us](https://pandas-ai.com).\n\n## Resources\n\n- [Docs](https://docs.pandas-ai.com/) for comprehensive documentation\n- [Examples](examples) for example notebooks\n- [Discord](https://discord.gg/KYKj9F2FRH) for discussion with the community and PandasAI team\n\n## 🤝 Contributing\n\nContributions are welcome! Please check the outstanding issues and feel free to open a pull request.\nFor more information, please check out the [contributing guidelines](CONTRIBUTING.md).\n\n### Thank you!\n\n[![Contributors](https://contrib.rocks/image?repo=sinaptik-ai/pandas-ai)](https://github.com/sinaptik-ai/pandas-ai/graphs/contributors)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md",
+        "content": "# 🐼 Contributing to PandasAI\n\nHi there! We're thrilled that you'd like to contribute to this project. Your help is essential for keeping it great.\n\n## 🤝 How to submit a contribution\n\nTo make a contribution, follow the following steps:\n\n1. Fork and clone this repository\n2. Do the changes on your fork\n3. If you modified the code (new feature or bug-fix), please add tests for it\n4. Check the linting [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-linting)\n5. Ensure that all tests pass [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-testing)\n6. Submit a pull request\n\nFor more details about pull requests, please read [GitHub's guides](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).\n\n### 📦 Package manager\n\nWe use `poetry` as our package manager. You can install poetry by following the instructions [here](https://python-poetry.org/docs/#installation).\n\nPlease DO NOT use pip or conda to install the dependencies. Instead, use poetry:\n\n```bash\npoetry install --all-extras --with dev\n```\n\n### 📌 Pre-commit\n\nTo ensure our standards, make sure to install pre-commit before starting to contribute.\n\n```bash\npre-commit install\n```\n\n### 🧹 Linting\n\nWe use `ruff` to lint our code. You can run the linter by running the following command:\n\n```bash\nmake format_diff\n```\n\nMake sure that the linter does not report any errors or warnings before submitting a pull request.\n\n### Code Format with `ruff-format`\n\nWe use `ruff` to reformat the code by running the following command:\n\n```bash\nmake format\n```\n\n### Spell check\n\nWe use `codespell` to check the spelling of our code. You can run codespell by running the following command:\n\n```bash\nmake spell_fix\n```\n\n\n### 🧪 Testing\n\nWe use `pytest` to test our code. You can run the tests by running the following command:\n\n```bash\nmake test_all\n```\n\nIf you prefer, you can run only the core tests with the command:\n\n```bash\nmake test_core\n```\n\nor the test of extensions with the command:\n\n```bash\nmake test_extensions\n```\n\nYou can also run the tests with coverage by running the following command:\n\n```bash\nmake test-coverage\n```\n\nMake sure that all tests pass before submitting a pull request.\n\n## 🚀 Release Process\n\nAt the moment, the release process is manual. We try to make frequent releases. Usually, we release a new version when we have a new feature or bugfix. A developer with admin rights to the repository will create a new release on GitHub, and then publish the new version to PyPI.\n",
+        "bytes": 2615,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/LICENSE",
+        "content": "Copyright (c) 2023 Sinaptik GmbH\n\nPortions of this software are licensed as follows:\n\n- All content that resides under any \"pandasai/ee/\" directory of this repository, if such directories exists, are licensed under the license defined in \"pandasai/ee/LICENSE\".\n- All third party components incorporated into the PandasAI Software are licensed under the original license provided by the owner of the applicable component.\n- Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" license as defined below.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "bytes": 1581,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "![PandasAI](assets/logo.png)",
+        "level": 1,
+        "markdown": "[![Release](https://img.shields.io/pypi/v/pandasai?label=Release&style=flat-square)](https://pypi.org/project/pandasai/)\n[![CI](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/ci-core.yml/badge.svg)](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/ci-core.yml/badge.svg)\n[![CD](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/cd.yml/badge.svg)](https://github.com/sinaptik-ai/pandas-ai/actions/workflows/cd.yml/badge.svg)\n[![Coverage](https://codecov.io/gh/sinaptik-ai/pandas-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/sinaptik-ai/pandas-ai)\n[![Discord](https://dcbadge.vercel.app/api/server/kF7FqH2FwS?style=flat&compact=true)](https://discord.gg/KYKj9F2FRH)\n[![Downloads](https://static.pepy.tech/badge/pandasai)](https://pepy.tech/project/pandasai) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)\n[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ZnO-njhL7TBOYPZaqvMvGtsjckZKrv2E?usp=sharing)\n\nPandasAI is a Python library that makes it easy to ask questions to your data in natural language. It helps non-technical users to interact with their data in a more natural way, and it helps technical users to save time, and effort when working with data.",
+        "plainText": "PandasAI is a Python library that makes it easy to ask questions to your data in natural language. It helps non-technical users to interact with their data in a more natural way, and it helps technical users to save time, and effort when working with data.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "🔧 Getting started",
+        "level": 1,
+        "markdown": "You can find the full documentation for PandasAI [here](https://docs.pandas-ai.com/).\n\n\n## 📚 Using the library\n\n### Python Requirements\n\nPython version `3.8+ <=3.11`\n\n### 📦 Installation\n\nYou can install the PandasAI library using pip or poetry.\n\nWith pip:\n\n```bash\npip install pandasai\npip install pandasai-litellm\n```\n\nWith poetry:\n\n```bash\npoetry add pandasai\npoetry add pandasai-litellm\n```\n\n### 💻 Usage\n\n#### Ask questions\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "You can find the full documentation for PandasAI here. ## 📚 Using the library ### Python Requirements Python version 3.8+ <=3.11 ### 📦 Installation You can install the PandasAI library using pip or poetry. With pip: bash pip install pandasai pip install pandasai-litellm With poetry: bash poetry add pandasai poetry add pandasai-litellm ### 💻 Usage #### Ask questions python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "📚 Using the library",
+        "level": 2,
+        "markdown": "### Python Requirements\n\nPython version `3.8+ <=3.11`\n\n### 📦 Installation\n\nYou can install the PandasAI library using pip or poetry.\n\nWith pip:\n\n```bash\npip install pandasai\npip install pandasai-litellm\n```\n\nWith poetry:\n\n```bash\npoetry add pandasai\npoetry add pandasai-litellm\n```\n\n### 💻 Usage\n\n#### Ask questions\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "### Python Requirements Python version 3.8+ <=3.11 ### 📦 Installation You can install the PandasAI library using pip or poetry. With pip: bash pip install pandasai pip install pandasai-litellm With poetry: bash poetry add pandasai poetry add pandasai-litellm ### 💻 Usage #### Ask questions python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Python Requirements",
+        "level": 3,
+        "markdown": "Python version `3.8+ <=3.11`",
+        "plainText": "Python version 3.8+ <=3.11",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "📦 Installation",
+        "level": 3,
+        "markdown": "You can install the PandasAI library using pip or poetry.\n\nWith pip:\n\n```bash\npip install pandasai\npip install pandasai-litellm\n```\n\nWith poetry:\n\n```bash\npoetry add pandasai\npoetry add pandasai-litellm\n```",
+        "plainText": "You can install the PandasAI library using pip or poetry. With pip: bash pip install pandasai pip install pandasai-litellm With poetry: bash poetry add pandasai poetry add pandasai-litellm",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "💻 Usage",
+        "level": 3,
+        "markdown": "#### Ask questions\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "#### Ask questions python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Ask questions",
+        "level": 4,
+        "markdown": "```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Initialize LiteLLM with your OpenAI model",
+        "level": 1,
+        "markdown": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "plainText": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Configure PandasAI to use this LLM",
+        "level": 1,
+        "markdown": "pai.config.set({\n    \"llm\": llm\n})",
+        "plainText": "pai.config.set({ \"llm\": llm })",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Load your data",
+        "level": 1,
+        "markdown": "df = pai.read_csv(\"data/companies.csv\")\n\nresponse = df.chat(\"What is the average revenue by region?\")\nprint(response)\n```\n\n---\n\nOr you can ask more complex questions:\n\n```python\ndf.chat(\n    \"What is the total sales for the top 3 countries by sales?\"\n)\n```\n\n```\nThe total sales for the top 3 countries by sales is 16500.\n```\n\n#### Visualize charts\n\nYou can also ask PandasAI to generate charts for you:\n\n```python\ndf.chat(\n    \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\",\n)\n```\n\n![Chart](assets/histogram-chart.png?raw=true)\n\n#### Multiple DataFrames\n\nYou can also pass in multiple dataframes to PandasAI and ask questions relating them.\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "df = pai.read_csv(\"data/companies.csv\") response = df.chat(\"What is the average revenue by region?\") print(response) --- Or you can ask more complex questions: python df.chat( \"What is the total sales for the top 3 countries by sales?\" ) The total sales for the top 3 countries by sales is 16500. #### Visualize charts You can also ask PandasAI to generate charts for you: python df.chat( \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\", ) #### Multiple DataFrames You can also pass in multiple dataframes to PandasAI and ask questions relating them. python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Visualize charts",
+        "level": 4,
+        "markdown": "You can also ask PandasAI to generate charts for you:\n\n```python\ndf.chat(\n    \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\",\n)\n```\n\n![Chart](assets/histogram-chart.png?raw=true)",
+        "plainText": "You can also ask PandasAI to generate charts for you: python df.chat( \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\", )",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Multiple DataFrames",
+        "level": 4,
+        "markdown": "You can also pass in multiple dataframes to PandasAI and ask questions relating them.\n\n```python\nimport pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "You can also pass in multiple dataframes to PandasAI and ask questions relating them. python import pandasai as pai from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Initialize LiteLLM with your OpenAI model",
+        "level": 1,
+        "markdown": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "plainText": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Configure PandasAI to use this LLM",
+        "level": 1,
+        "markdown": "pai.config.set({\n    \"llm\": llm\n})\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df)\n```\n\n```\nOlivia gets paid the most.\n```\n\n#### Docker Sandbox\n\nYou can run PandasAI in a Docker sandbox, providing a secure, isolated environment to execute code safely and mitigate the risk of malicious attacks.\n\n##### Python Requirements\n\n```bash\npip install \"pandasai-docker\"\n```\n\n##### Usage\n\n```python\nimport pandasai as pai\nfrom pandasai_docker import DockerSandbox\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "pai.config.set({ \"llm\": llm }) employees_data = { 'EmployeeID': [1, 2, 3, 4, 5], 'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'], 'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance'] } salaries_data = { 'EmployeeID': [1, 2, 3, 4, 5], 'Salary': [5000, 6000, 4500, 7000, 5500] } employees_df = pai.DataFrame(employees_data) salaries_df = pai.DataFrame(salaries_data) pai.chat(\"Who gets paid the most?\", employees_df, salaries_df) Olivia gets paid the most. #### Docker Sandbox You can run PandasAI in a Docker sandbox, providing a secure, isolated environment to execute code safely and mitigate the risk of malicious attacks. ##### Python Requirements bash pip install \"pandasai-docker\" ##### Usage python import pandasai as pai from pandasai_docker import DockerSandbox from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Docker Sandbox",
+        "level": 4,
+        "markdown": "You can run PandasAI in a Docker sandbox, providing a secure, isolated environment to execute code safely and mitigate the risk of malicious attacks.\n\n##### Python Requirements\n\n```bash\npip install \"pandasai-docker\"\n```\n\n##### Usage\n\n```python\nimport pandasai as pai\nfrom pandasai_docker import DockerSandbox\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "You can run PandasAI in a Docker sandbox, providing a secure, isolated environment to execute code safely and mitigate the risk of malicious attacks. ##### Python Requirements bash pip install \"pandasai-docker\" ##### Usage python import pandasai as pai from pandasai_docker import DockerSandbox from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Python Requirements",
+        "level": 5,
+        "markdown": "```bash\npip install \"pandasai-docker\"\n```",
+        "plainText": "bash pip install \"pandasai-docker\"",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Usage",
+        "level": 5,
+        "markdown": "```python\nimport pandasai as pai\nfrom pandasai_docker import DockerSandbox\nfrom pandasai_litellm.litellm import LiteLLM",
+        "plainText": "python import pandasai as pai from pandasai_docker import DockerSandbox from pandasai_litellm.litellm import LiteLLM",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Initialize LiteLLM with your OpenAI model",
+        "level": 1,
+        "markdown": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "plainText": "llm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Configure PandasAI to use this LLM",
+        "level": 1,
+        "markdown": "pai.config.set({\n    \"llm\": llm\n})",
+        "plainText": "pai.config.set({ \"llm\": llm })",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Initialize the sandbox",
+        "level": 1,
+        "markdown": "sandbox = DockerSandbox()\nsandbox.start()\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df, sandbox=sandbox)",
+        "plainText": "sandbox = DockerSandbox() sandbox.start() employees_data = { 'EmployeeID': [1, 2, 3, 4, 5], 'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'], 'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance'] } salaries_data = { 'EmployeeID': [1, 2, 3, 4, 5], 'Salary': [5000, 6000, 4500, 7000, 5500] } employees_df = pai.DataFrame(employees_data) salaries_df = pai.DataFrame(salaries_data) pai.chat(\"Who gets paid the most?\", employees_df, salaries_df, sandbox=sandbox)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Don't forget to stop the sandbox when done",
+        "level": 1,
+        "markdown": "sandbox.stop()\n```\n\n```\nOlivia gets paid the most.\n```\n\nYou can find more examples in the [examples](examples) directory.\n\n## 📜 License\n\nPandasAI is available under the MIT expat license, except for the `pandasai/ee` directory of this repository, which has its [license here](https://github.com/sinaptik-ai/pandas-ai/blob/main/ee/LICENSE).\n\nIf you are interested in managed PandasAI Cloud or self-hosted Enterprise Offering, [contact us](https://pandas-ai.com).\n\n## Resources\n\n- [Docs](https://docs.pandas-ai.com/) for comprehensive documentation\n- [Examples](examples) for example notebooks\n- [Discord](https://discord.gg/KYKj9F2FRH) for discussion with the community and PandasAI team\n\n## 🤝 Contributing\n\nContributions are welcome! Please check the outstanding issues and feel free to open a pull request.\nFor more information, please check out the [contributing guidelines](CONTRIBUTING.md).\n\n### Thank you!\n\n[![Contributors](https://contrib.rocks/image?repo=sinaptik-ai/pandas-ai)](https://github.com/sinaptik-ai/pandas-ai/graphs/contributors)",
+        "plainText": "sandbox.stop() Olivia gets paid the most. You can find more examples in the examples directory. ## 📜 License PandasAI is available under the MIT expat license, except for the pandasai/ee directory of this repository, which has its license here. If you are interested in managed PandasAI Cloud or self-hosted Enterprise Offering, contact us. ## Resources - Docs for comprehensive documentation - Examples for example notebooks - Discord for discussion with the community and PandasAI team ## 🤝 Contributing Contributions are welcome! Please check the outstanding issues and feel free to open a pull request. For more information, please check out the contributing guidelines. ### Thank you!",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "📜 License",
+        "level": 2,
+        "markdown": "PandasAI is available under the MIT expat license, except for the `pandasai/ee` directory of this repository, which has its [license here](https://github.com/sinaptik-ai/pandas-ai/blob/main/ee/LICENSE).\n\nIf you are interested in managed PandasAI Cloud or self-hosted Enterprise Offering, [contact us](https://pandas-ai.com).",
+        "plainText": "PandasAI is available under the MIT expat license, except for the pandasai/ee directory of this repository, which has its license here. If you are interested in managed PandasAI Cloud or self-hosted Enterprise Offering, contact us.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Resources",
+        "level": 2,
+        "markdown": "- [Docs](https://docs.pandas-ai.com/) for comprehensive documentation\n- [Examples](examples) for example notebooks\n- [Discord](https://discord.gg/KYKj9F2FRH) for discussion with the community and PandasAI team",
+        "plainText": "- Docs for comprehensive documentation - Examples for example notebooks - Discord for discussion with the community and PandasAI team",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "🤝 Contributing",
+        "level": 2,
+        "markdown": "Contributions are welcome! Please check the outstanding issues and feel free to open a pull request.\nFor more information, please check out the [contributing guidelines](CONTRIBUTING.md).\n\n### Thank you!\n\n[![Contributors](https://contrib.rocks/image?repo=sinaptik-ai/pandas-ai)](https://github.com/sinaptik-ai/pandas-ai/graphs/contributors)",
+        "plainText": "Contributions are welcome! Please check the outstanding issues and feel free to open a pull request. For more information, please check out the contributing guidelines. ### Thank you!",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "Thank you!",
+        "level": 3,
+        "markdown": "[![Contributors](https://contrib.rocks/image?repo=sinaptik-ai/pandas-ai)](https://github.com/sinaptik-ai/pandas-ai/graphs/contributors)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "title": "🐼 Contributing to PandasAI",
+        "level": 1,
+        "markdown": "Hi there! We're thrilled that you'd like to contribute to this project. Your help is essential for keeping it great.\n\n## 🤝 How to submit a contribution\n\nTo make a contribution, follow the following steps:\n\n1. Fork and clone this repository\n2. Do the changes on your fork\n3. If you modified the code (new feature or bug-fix), please add tests for it\n4. Check the linting [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-linting)\n5. Ensure that all tests pass [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-testing)\n6. Submit a pull request\n\nFor more details about pull requests, please read [GitHub's guides](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).\n\n### 📦 Package manager\n\nWe use `poetry` as our package manager. You can install poetry by following the instructions [here](https://python-poetry.org/docs/#installation).\n\nPlease DO NOT use pip or conda to install the dependencies. Instead, use poetry:\n\n```bash\npoetry install --all-extras --with dev\n```\n\n### 📌 Pre-commit\n\nTo ensure our standards, make sure to install pre-commit before starting to contribute.\n\n```bash\npre-commit install\n```\n\n### 🧹 Linting\n\nWe use `ruff` to lint our code. You can run the linter by running the following command:\n\n```bash\nmake format_diff\n```\n\nMake sure that the linter does not report any errors or warnings before submitting a pull request.\n\n### Code Format with `ruff-format`\n\nWe use `ruff` to reformat the code by running the following command:\n\n```bash\nmake format\n```\n\n### Spell check\n\nWe use `codespell` to check the spelling of our code. You can run codespell by running the following command:\n\n```bash\nmake spell_fix\n```\n\n\n### 🧪 Testing\n\nWe use `pytest` to test our code. You can run the tests by running the following command:\n\n```bash\nmake test_all\n```\n\nIf you prefer, you can run only the core tests with the command:\n\n```bash\nmake test_core\n```\n\nor the test of extensions with the command:\n\n```bash\nmake test_extensions\n```\n\nYou can also run the tests with coverage by running the following command:\n\n```bash\nmake test-coverage\n```\n\nMake sure that all tests pass before submitting a pull request.\n\n## 🚀 Release Process\n\nAt the moment, the release process is manual. We try to make frequent releases. Usually, we release a new version when we have a new feature or bugfix. A developer with admin rights to the repository will create a new release on GitHub, and then publish the new version to PyPI.",
+        "plainText": "Hi there! We're thrilled that you'd like to contribute to this project. Your help is essential for keeping it great. ## 🤝 How to submit a contribution To make a contribution, follow the following steps: 1. Fork and clone this repository 2. Do the changes on your fork 3. If you modified the code (new feature or bug-fix), please add tests for it 4. Check the linting see below 5. Ensure that all tests pass see below 6. Submit a pull request For more details about pull requests, please read GitHub's guides. ### 📦 Package manager We use poetry as our package manager. You can install poetry by following the instructions here. Please DO NOT use pip or conda to install the dependencies. Instead, use poetry: bash poetry install --all-extras --with dev ### 📌 Pre-commit To ensure our standards, make sure to install pre-commit before starting to contribute. bash pre-commit install ### 🧹 Linting We use ruff to lint our code. You can run the linter by running the following command: bash make format_diff Make sure that the linter does not report any errors or warnings before submitting a pull request. ### Code Format with ruff-format We use ruff to reformat the code by running the following command: bash make format ### Spell check We use codespell to check the spelling of our code. You can run codespell by running the following command: bash make spell_fix ### 🧪 Testing We use pytest to test our code. You can run the tests by running the following command: bash make test_all If you prefer, you can run only the core tests with the command: bash make test_core or the test of extensions with the command: bash make test_extensions You can also run the tests with coverage by running the following command: bash make test-coverage Make sure that all tests pass before submitting a pull request. ## 🚀 Release Process At the moment, the release process is manual. We try to make frequent releases. Usually, we release a new version when we have a new feature or bugfix. A developer with admin rights to the repository will create a new release on GitHub, and then publish the new version to PyPI.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🤝 How to submit a contribution",
+        "level": 2,
+        "markdown": "To make a contribution, follow the following steps:\n\n1. Fork and clone this repository\n2. Do the changes on your fork\n3. If you modified the code (new feature or bug-fix), please add tests for it\n4. Check the linting [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-linting)\n5. Ensure that all tests pass [see below](https://github.com/gventuri/pandas-ai/blob/main/CONTRIBUTING.md#-testing)\n6. Submit a pull request\n\nFor more details about pull requests, please read [GitHub's guides](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).\n\n### 📦 Package manager\n\nWe use `poetry` as our package manager. You can install poetry by following the instructions [here](https://python-poetry.org/docs/#installation).\n\nPlease DO NOT use pip or conda to install the dependencies. Instead, use poetry:\n\n```bash\npoetry install --all-extras --with dev\n```\n\n### 📌 Pre-commit\n\nTo ensure our standards, make sure to install pre-commit before starting to contribute.\n\n```bash\npre-commit install\n```\n\n### 🧹 Linting\n\nWe use `ruff` to lint our code. You can run the linter by running the following command:\n\n```bash\nmake format_diff\n```\n\nMake sure that the linter does not report any errors or warnings before submitting a pull request.\n\n### Code Format with `ruff-format`\n\nWe use `ruff` to reformat the code by running the following command:\n\n```bash\nmake format\n```\n\n### Spell check\n\nWe use `codespell` to check the spelling of our code. You can run codespell by running the following command:\n\n```bash\nmake spell_fix\n```\n\n\n### 🧪 Testing\n\nWe use `pytest` to test our code. You can run the tests by running the following command:\n\n```bash\nmake test_all\n```\n\nIf you prefer, you can run only the core tests with the command:\n\n```bash\nmake test_core\n```\n\nor the test of extensions with the command:\n\n```bash\nmake test_extensions\n```\n\nYou can also run the tests with coverage by running the following command:\n\n```bash\nmake test-coverage\n```\n\nMake sure that all tests pass before submitting a pull request.",
+        "plainText": "To make a contribution, follow the following steps: 1. Fork and clone this repository 2. Do the changes on your fork 3. If you modified the code (new feature or bug-fix), please add tests for it 4. Check the linting see below 5. Ensure that all tests pass see below 6. Submit a pull request For more details about pull requests, please read GitHub's guides. ### 📦 Package manager We use poetry as our package manager. You can install poetry by following the instructions here. Please DO NOT use pip or conda to install the dependencies. Instead, use poetry: bash poetry install --all-extras --with dev ### 📌 Pre-commit To ensure our standards, make sure to install pre-commit before starting to contribute. bash pre-commit install ### 🧹 Linting We use ruff to lint our code. You can run the linter by running the following command: bash make format_diff Make sure that the linter does not report any errors or warnings before submitting a pull request. ### Code Format with ruff-format We use ruff to reformat the code by running the following command: bash make format ### Spell check We use codespell to check the spelling of our code. You can run codespell by running the following command: bash make spell_fix ### 🧪 Testing We use pytest to test our code. You can run the tests by running the following command: bash make test_all If you prefer, you can run only the core tests with the command: bash make test_core or the test of extensions with the command: bash make test_extensions You can also run the tests with coverage by running the following command: bash make test-coverage Make sure that all tests pass before submitting a pull request.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "📦 Package manager",
+        "level": 3,
+        "markdown": "We use `poetry` as our package manager. You can install poetry by following the instructions [here](https://python-poetry.org/docs/#installation).\n\nPlease DO NOT use pip or conda to install the dependencies. Instead, use poetry:\n\n```bash\npoetry install --all-extras --with dev\n```",
+        "plainText": "We use poetry as our package manager. You can install poetry by following the instructions here. Please DO NOT use pip or conda to install the dependencies. Instead, use poetry: bash poetry install --all-extras --with dev",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "📌 Pre-commit",
+        "level": 3,
+        "markdown": "To ensure our standards, make sure to install pre-commit before starting to contribute.\n\n```bash\npre-commit install\n```",
+        "plainText": "To ensure our standards, make sure to install pre-commit before starting to contribute. bash pre-commit install",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🧹 Linting",
+        "level": 3,
+        "markdown": "We use `ruff` to lint our code. You can run the linter by running the following command:\n\n```bash\nmake format_diff\n```\n\nMake sure that the linter does not report any errors or warnings before submitting a pull request.",
+        "plainText": "We use ruff to lint our code. You can run the linter by running the following command: bash make format_diff Make sure that the linter does not report any errors or warnings before submitting a pull request.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Code Format with `ruff-format`",
+        "level": 3,
+        "markdown": "We use `ruff` to reformat the code by running the following command:\n\n```bash\nmake format\n```",
+        "plainText": "We use ruff to reformat the code by running the following command: bash make format",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Spell check",
+        "level": 3,
+        "markdown": "We use `codespell` to check the spelling of our code. You can run codespell by running the following command:\n\n```bash\nmake spell_fix\n```",
+        "plainText": "We use codespell to check the spelling of our code. You can run codespell by running the following command: bash make spell_fix",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🧪 Testing",
+        "level": 3,
+        "markdown": "We use `pytest` to test our code. You can run the tests by running the following command:\n\n```bash\nmake test_all\n```\n\nIf you prefer, you can run only the core tests with the command:\n\n```bash\nmake test_core\n```\n\nor the test of extensions with the command:\n\n```bash\nmake test_extensions\n```\n\nYou can also run the tests with coverage by running the following command:\n\n```bash\nmake test-coverage\n```\n\nMake sure that all tests pass before submitting a pull request.",
+        "plainText": "We use pytest to test our code. You can run the tests by running the following command: bash make test_all If you prefer, you can run only the core tests with the command: bash make test_core or the test of extensions with the command: bash make test_extensions You can also run the tests with coverage by running the following command: bash make test-coverage Make sure that all tests pass before submitting a pull request.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🚀 Release Process",
+        "level": 2,
+        "markdown": "At the moment, the release process is manual. We try to make frequent releases. Usually, we release a new version when we have a new feature or bugfix. A developer with admin rights to the repository will create a new release on GitHub, and then publish the new version to PyPI.",
+        "plainText": "At the moment, the release process is manual. We try to make frequent releases. Usually, we release a new version when we have a new feature or bugfix. A developer with admin rights to the repository will create a new release on GitHub, and then publish the new version to PyPI.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install pandasai\npip install pandasai-litellm",
+        "lineStart": 31,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "poetry add pandasai\npoetry add pandasai-litellm",
+        "lineStart": 38,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "import pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\n# Load your data\ndf = pai.read_csv(\"data/companies.csv\")\n\nresponse = df.chat(\"What is the average revenue by region?\")\nprint(response)",
+        "lineStart": 47,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "df.chat(\n    \"What is the total sales for the top 3 countries by sales?\"\n)",
+        "lineStart": 70,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "The total sales for the top 3 countries by sales is 16500.",
+        "lineStart": 76,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "df.chat(\n    \"Plot the histogram of countries showing for each one the gdp. Use different colors for each bar\",\n)",
+        "lineStart": 84,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "import pandasai as pai\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df)",
+        "lineStart": 96,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "Olivia gets paid the most.",
+        "lineStart": 126,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "pip install \"pandasai-docker\"",
+        "lineStart": 136,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "import pandasai as pai\nfrom pandasai_docker import DockerSandbox\nfrom pandasai_litellm.litellm import LiteLLM\n\n# Initialize LiteLLM with your OpenAI model\nllm = LiteLLM(model=\"gpt-4.1-mini\", api_key=\"YOUR_OPENAI_API_KEY\")\n\n# Configure PandasAI to use this LLM\npai.config.set({\n    \"llm\": llm\n})\n\n# Initialize the sandbox\nsandbox = DockerSandbox()\nsandbox.start()\n\nemployees_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Name': ['John', 'Emma', 'Liam', 'Olivia', 'William'],\n    'Department': ['HR', 'Sales', 'IT', 'Marketing', 'Finance']\n}\n\nsalaries_data = {\n    'EmployeeID': [1, 2, 3, 4, 5],\n    'Salary': [5000, 6000, 4500, 7000, 5500]\n}\n\nemployees_df = pai.DataFrame(employees_data)\nsalaries_df = pai.DataFrame(salaries_data)\n\npai.chat(\"Who gets paid the most?\", employees_df, salaries_df, sandbox=sandbox)\n\n# Don't forget to stop the sandbox when done\nsandbox.stop()",
+        "lineStart": 142,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "Olivia gets paid the most.",
+        "lineStart": 179,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/README.md"
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "poetry install --all-extras --with dev",
+        "lineStart": 25,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "pre-commit install",
+        "lineStart": 33,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "make format_diff",
+        "lineStart": 41,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "make format",
+        "lineStart": 51,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "make spell_fix",
+        "lineStart": 59,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "make test_all",
+        "lineStart": 68,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "make test_core",
+        "lineStart": 74,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-19",
+        "language": "bash",
+        "code": "make test_extensions",
+        "lineStart": 80,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-20",
+        "language": "bash",
+        "code": "make test-coverage",
+        "lineStart": 86,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/sinaptik-ai/pandas-ai/main/CONTRIBUTING.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

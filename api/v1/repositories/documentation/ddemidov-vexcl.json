@@ -1,0 +1,42 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-ddemidov-vexcl",
+    "slug": "ddemidov-vexcl",
+    "fullName": "ddemidov/vexcl",
+    "repositoryUrl": "https://github.com/ddemidov/vexcl",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/ddemidov/vexcl/master/README.md",
+      "bytes": 1275,
+      "truncated": false,
+      "content": "# VexCL\n\n[![Documentation Status](https://readthedocs.org/projects/vexcl/badge/?version=latest)](http://vexcl.readthedocs.io/en/latest/?badge=latest)\n[![DOI](https://zenodo.org/badge/4479068.svg)](https://zenodo.org/badge/latestdoi/4479068)\n[![Build Status](https://travis-ci.org/ddemidov/vexcl.svg?branch=master)](https://travis-ci.org/ddemidov/vexcl)\n[![Build status](https://ci.appveyor.com/api/projects/status/nmky93cldeywgru7?svg=true)](https://ci.appveyor.com/project/ddemidov/vexcl)\n[![codecov](https://codecov.io/gh/ddemidov/vexcl/branch/master/graph/badge.svg)](https://codecov.io/gh/ddemidov/vexcl)\n[![Coverity Scan Build Status](https://scan.coverity.com/projects/5306/badge.svg)](https://scan.coverity.com/projects/5306)\n\n\nVexCL is a vector expression template library for OpenCL/CUDA. It has been\ncreated for ease of GPGPU development with C++. VexCL strives to reduce amount\nof boilerplate code needed to develop GPGPU applications. The library provides\nconvenient and intuitive notation for vector arithmetic, reduction, sparse\nmatrix-vector products, etc. Multi-device and even multi-platform computations\nare supported. The source code of the library is distributed under very\npermissive MIT license.\n\nSee VexCL documentation at http://vexcl.readthedocs.io/\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "INSTALL.md",
+        "url": "https://raw.githubusercontent.com/ddemidov/vexcl/master/INSTALL.md",
+        "content": "# Installation\n\nSince VexCL is header-only library, installation is straightforward: you just\nneed to copy vexcl folder somewhere and tell your compiler to scan it for\ninclude files.\n\n* [Gentoo Linux ebuild](https://github.com/ddemidov/ebuilds/blob/master/dev-util/vexcl)\n* [Arch Linux PKGBUILD](https://aur.archlinux.org/packages/vexcl-git)\n\n\n## Building boost on OSX\n\n_Here are instructions that worked for at least one of VexCL users on a MacOSX\nsystem (thanks, @d-meiser!):_\n\nBecause VexCL requires c++11 features I had to tweak the boost libraries on my\nsystem a bit. The following instructions worked for me. I build boost version\n1.53. Download boost sources from sourceforge\n(http://sourceforge.net/projects/boost/files/boost/1.53.0/). In the boost\nsource directory do:\n\n    ./bootstrap.sh --with-toolset=clang --prefix=${BOOST_DIR}\n    ./b2 link=shared threading=multi variant=release -s NO_COMPRESSION=1 \\\n        --layout=system --without-mpi --prefix=${BOOST_DIR} \\\n        toolset=clang \\\n        cxxflags=\"-std=c++ -stdlib=libc++\" \\\n        linkflags=\"-stdlib=libc++\" \\\n        install\n\n`${BOOST_DIR}` is the boost installation directory. I install in my home\ndirectory just so it's easier for me to uninstall and so there are no\nunintended interactions with the system boost libraries. The `cxxflags` and\n`linkflags` were necessary to run the tests. Without them the boost unit test\nframework segfaults\n\n\n## Making cmake find boost headers and libraries\n\nIt took me a while to figure out how to make cmake find the right boost\nlibraries instead of the system libraries. The following command line worked\nfor me\n\n     cmake \\\n        -DBoost_NO_BOOST_CMAKE:BOOL=TRUE \\\n        -DBoost_NO_SYSTEM_PATHS:BOOL=TRUE \\\n        -DBOOST_ROOT=${BOOST_DIR} \\\n        -DUSE_LIBCPP:BOOL=TRUE \\\n        ${VEXCL_SOURCE_DIR}\n\n`${BOOST_DIR}` is the location of your boost library, e.g. the one installed\nhere. `${VEXCL_SOURCE_DIR}` is the location of the VexCL sources. Note that\nwithout the `-DBoost_NO_BOOST_CMAKE:BOOL=TRUE` flag the `-DBOOST_ROOT` option\nwas being ignored. Without `-DUSE_LIBCPP:BOOL=TRUE` the `tuple` header was not\nfound.\n",
+        "bytes": 2142,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "VexCL",
+        "level": 1,
+        "markdown": "[![Documentation Status](https://readthedocs.org/projects/vexcl/badge/?version=latest)](http://vexcl.readthedocs.io/en/latest/?badge=latest)\n[![DOI](https://zenodo.org/badge/4479068.svg)](https://zenodo.org/badge/latestdoi/4479068)\n[![Build Status](https://travis-ci.org/ddemidov/vexcl.svg?branch=master)](https://travis-ci.org/ddemidov/vexcl)\n[![Build status](https://ci.appveyor.com/api/projects/status/nmky93cldeywgru7?svg=true)](https://ci.appveyor.com/project/ddemidov/vexcl)\n[![codecov](https://codecov.io/gh/ddemidov/vexcl/branch/master/graph/badge.svg)](https://codecov.io/gh/ddemidov/vexcl)\n[![Coverity Scan Build Status](https://scan.coverity.com/projects/5306/badge.svg)](https://scan.coverity.com/projects/5306)\n\n\nVexCL is a vector expression template library for OpenCL/CUDA. It has been\ncreated for ease of GPGPU development with C++. VexCL strives to reduce amount\nof boilerplate code needed to develop GPGPU applications. The library provides\nconvenient and intuitive notation for vector arithmetic, reduction, sparse\nmatrix-vector products, etc. Multi-device and even multi-platform computations\nare supported. The source code of the library is distributed under very\npermissive MIT license.\n\nSee VexCL documentation at http://vexcl.readthedocs.io/",
+        "plainText": "VexCL is a vector expression template library for OpenCL/CUDA. It has been created for ease of GPGPU development with C++. VexCL strives to reduce amount of boilerplate code needed to develop GPGPU applications. The library provides convenient and intuitive notation for vector arithmetic, reduction, sparse matrix-vector products, etc. Multi-device and even multi-platform computations are supported. The source code of the library is distributed under very permissive MIT license. See VexCL documentation at http://vexcl.readthedocs.io/"
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

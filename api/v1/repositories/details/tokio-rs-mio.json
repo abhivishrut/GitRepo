@@ -1,0 +1,427 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-tokio-rs-mio",
+    "slug": "tokio-rs-mio",
+    "name": "mio",
+    "owner": {
+      "name": "tokio-rs",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/20248544?v=4"
+    },
+    "fullName": "tokio-rs/mio",
+    "repositoryUrl": "https://github.com/tokio-rs/mio",
+    "officialWebsite": null,
+    "shortDescription": "Metal I/O library for Rust.",
+    "fullDescription": "Metal I/O library for Rust.",
+    "repositoryType": "library",
+    "categoryId": "cat-networking-infrastructure",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "asynchronous",
+      "networking",
+      "non-blocking",
+      "rust",
+      "library-catalogue",
+      "networking-infrastructure"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/20248544?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/tokio-rs/mio",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Metal I/O library for Rust.",
+      "whatItDoes": "Metal I/O library for Rust.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/tokio-rs/mio#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Mio is a fast, low-level I/O library for Rust focusing on non-blocking APIs and event notification for building high performance I/O apps with as little overhead as possible over the OS abstractions. [crates-badge]: https://img.shields.io/crates/v/mio.svg [crates-url]: https://crates.io/crates/mio [mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg [mit-url]: LICENSE [actions-badge]: https://github.com/tokio-rs/mio/workflows/CI/badge.svg [actions-url]: https://github.com/tokio-rs/mio/actions?query=workflow%3ACI+branch%3Amaster **API documentation** * v1 * v0.8 This is a low level library, if you are looking for something easier to get started with, see Tokio. To use mio, first add this to your Cargo.toml: [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // cl",
+        "sourceUrl": "https://raw.githubusercontent.com/tokio-rs/mio/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Rust",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "asynchronous",
+        "networking",
+        "non-blocking",
+        "rust",
+        "library-catalogue",
+        "networking-infrastructure"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/tokio-rs/mio/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 7161,
+      "forks": 914,
+      "watchers": 7161,
+      "openIssuesAndPullRequests": 36,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-11T17:14:56Z",
+      "createdAt": "2014-08-20T06:52:12Z",
+      "updatedAt": "2026-12-14T21:35:01Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/tokio-rs/mio",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/tokio-rs-mio.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/tokio-rs/mio",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/tokio-rs/mio#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/tokio-rs/mio/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/tokio-rs/mio/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/tokio-rs/mio/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-11T17:14:56Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 36,
+      "securityAdvisoriesUrl": "https://github.com/tokio-rs/mio/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/tokio-rs/mio/contribute",
+      "issueReportingUrl": "https://github.com/tokio-rs/mio/issues",
+      "pullRequestUrl": "https://github.com/tokio-rs/mio/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Metal I/O library for Rust.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/tokio-rs/mio",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/tokio-rs/mio/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/tokio-rs/mio/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-networking-infrastructure",
+      "githubTopic": "networking",
+      "query": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "networking",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/tokio-rs-mio.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/tokio-rs/mio/master/README.md",
+      "readmeBytes": 7077,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 9,
+      "codeExampleCount": 2,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Mio – Metal I/O",
+      "readmeIntroduction": "Mio is a fast, low-level I/O library for Rust focusing on non-blocking APIs and event notification for building high performance I/O apps with as little overhead as possible over the OS abstractions. [crates-badge]: https://img.shields.io/crates/v/mio.svg [crates-url]: https://crates.io/crates/mio [mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg [mit-url]: LICENSE [actions-badge]: https://github.com/tokio-rs/mio/workflows/CI/badge.svg [actions-url]: https://github.com/tokio-rs/mio/actions?query=workflow%3ACI+branch%3Amaster **API documentation** * v1 * v0.8 This is a low level library, if you are looking for something easier to get started with, see Tokio. To use mio, first add this to your Cargo.toml: [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // cl",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/tokio-rs/mio/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/tokio-rs-mio.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/tokio-rs/mio/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/tokio-rs-mio.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "Mio – Metal I/O",
+          "level": 1,
+          "markdown": "Mio is a fast, low-level I/O library for Rust focusing on non-blocking APIs and\nevent notification for building high performance I/O apps with as little\noverhead as possible over the OS abstractions.\n\n[![Crates.io][crates-badge]][crates-url]\n[![MIT licensed][mit-badge]][mit-url]\n[![Build Status][actions-badge]][actions-url]\n\n[crates-badge]: https://img.shields.io/crates/v/mio.svg\n[crates-url]: https://crates.io/crates/mio\n[mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg\n[mit-url]: LICENSE\n[actions-badge]: https://github.com/tokio-rs/mio/workflows/CI/badge.svg\n[actions-url]: https://github.com/tokio-rs/mio/actions?query=workflow%3ACI+branch%3Amaster\n\n**API documentation**\n\n* [v1](https://docs.rs/mio/^1)\n* [v0.8](https://docs.rs/mio/^0.8)\n\nThis is a low level library, if you are looking for something easier to get\nstarted with, see [Tokio](https://tokio.rs).\n\n## Usage\n\nTo use `mio`, first add this to your `Cargo.toml`:\n\n```toml\n[dependencies]\nmio = \"1\"\n```\n\nNext we can start using Mio. The following is a quick introduction using\n`TcpListener` and `TcpStream`. Note that `features = [\"os-poll\", \"net\"]` must be\nspecified for this example.\n\n```rust\nuse std::error::Error;\n\nuse mio::net::{TcpListener, TcpStream};\nuse mio::{Events, Interest, Poll, Token};\n\n// Some tokens to allow us to identify which event is for which socket.\nconst SERVER: Token = Token(0);\nconst CLIENT: Token = Token(1);\n\nfn main() -> Result<(), Box<dyn Error>> {\n    // Create a poll instance.\n    let mut poll = Poll::new()?;\n    // Create storage for events.\n    let mut events = Events::with_capacity(128);\n\n    // Setup the server socket.\n    let addr = \"127.0.0.1:13265\".parse()?;\n    let mut server = TcpListener::bind(addr)?;\n    // Start listening for incoming connections.\n    poll.registry()\n        .register(&mut server, SERVER, Interest::READABLE)?;\n\n    // Setup the client socket.\n    let mut client = TcpStream::connect(addr)?;\n    // Register the socket.\n    poll.registry()\n        .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?;\n\n    // Start an event loop.\n    loop {\n        // Poll Mio for events, blocking until we get an event.\n        poll.poll(&mut events, None)?;\n\n        // Process each event.\n        for event in events.iter() {\n            // We can use the token we previously provided to `register` to\n            // determine for which socket the event is.\n            match event.token() {\n                SERVER => {\n                    // If this is an event for the server, it means a connection\n                    // is ready to be accepted.\n                    //\n                    // Accept the connection and drop it immediately. This will\n                    // close the socket and notify the client of the EOF.\n                    let connection = server.accept();\n                    drop(connection);\n                }\n                CLIENT => {\n                    if event.is_writable() {\n                        // We can (likely) write to the socket without blocking.\n                    }\n\n                    if event.is_readable() {\n                        // We can (likely) read from the socket without blocking.\n                    }\n\n                    // Since the server just shuts down the connection, let's\n                    // just exit from our event loop.\n                    return Ok(());\n                }\n                // We don't expect any events with tokens other than those we provided.\n                _ => unreachable!(),\n            }\n        }\n    }\n}\n```\n\n## Features\n\n* Non-blocking TCP, UDP, UDS\n* I/O event queue backed by epoll, kqueue, and IOCP\n* Zero allocations at runtime\n* Platform specific extensions\n\n## Non-goals\n\nThe following are specifically omitted from Mio and are left to the user\nor higher-level libraries.\n\n* File operations\n* Thread pools / multi-threaded event loop\n* Timers\n\n## Platforms\n\nCurrently supported platforms:\n\n* Android (API level 21)\n* DragonFly BSD\n* FreeBSD\n* Linux\n* NetBSD\n* OpenBSD\n* WASI\n* Windows\n* Wine\n* iOS\n* macOS\n* Solaris\n\nMio can handle interfacing with each of the event systems of the aforementioned\nplatforms. The details of their implementation are further discussed in the\n`Poll` type of the API documentation (see above).\n\nMio generally supports the same versions of the above mentioned platforms as\nRust the language (rustc) does, unless otherwise noted.\n\nThe Windows implementation for polling sockets is using the [wepoll] strategy.\nThis uses the Windows AFD system to access socket readiness events.\n\n[wepoll]: https://github.com/piscisaureus/wepoll\n\n## MSRV Policy\n\nThe MSRV (Minimum Supported Rust Version) is fixed for a given minor (1.x)\nversion. However it can be increased when bumping minor versions, i.e. going\nfrom 1.0 to 1.1 allows us to increase the MSRV. Users unable to increase their\nRust version can use an older minor version instead. Below is a list of Mio versions\nand their MSRV:\n\n * v0.8: Rust 1.46.\n * v1.0: Rust 1.70.\n * v1.1: Rust 1.71.\n * v1.2: Rust 1.71.\n\nNote however that Mio also has dependencies, which might have different MSRV\npolicies. We try to stick to the above policy when updating dependencies, but\nthis is not always possible.\n\n## Unsupported flags\n\nMio uses different implementations to support the same functionality depending\non the platform. Mio generally uses the \"best\" implementation possible, where\n\"best\" usually means most efficient for Mio's use case. However this means that\nthe implementation is often specific to a limited number of platforms, meaning\nwe often have multiple implementations for the same functionality. In some cases\nit might be required to not use the \"best\" implementation, but another\nimplementation Mio supports (on other platforms). **Mio does not officially\nsupport secondary implementations on platforms**, however we do have various cfg\nflags to force another implementation for these situations.\n\nCurrent flags:\n * `mio_unsupported_force_poll_poll`, uses an implementation based on `poll(2)`\n   for `mio::Poll`.\n * `mio_unsupported_force_waker_pipe`, uses an implementation based on `pipe(2)`\n   for `mio::Waker`.\n\n**Again, Mio does not officially supports this**. Furthermore these flags may\ndisappear in the future.\n\n## Community\n\nA group of Mio users hang out on [Discord], this can be a good place to go for\nquestions. It's also possible to open a [new issue on GitHub] to ask questions,\nreport bugs or suggest new features.\n\n[Discord]: https://discord.gg/tokio\n[new issue on GitHub]: https://github.com/tokio-rs/mio/issues/new\n\n## Contributing\n\nInterested in getting involved? We would love to help you! For simple\nbug fixes, just submit a PR with the fix and we can discuss the fix\ndirectly in the PR. If the fix is more complex, start with an issue.\n\nIf you want to propose an API change, create an issue to start a\ndiscussion with the community. Also, feel free to talk with us in Discord.\n\nFinally, be kind. We support the [Rust Code of Conduct](https://www.rust-lang.org/policies/code-of-conduct).",
+          "plainText": "Mio is a fast, low-level I/O library for Rust focusing on non-blocking APIs and event notification for building high performance I/O apps with as little overhead as possible over the OS abstractions. [![Crates.io][crates-badge]][crates-url] [![MIT licensed][mit-badge]][mit-url] [![Build Status][actions-badge]][actions-url] [crates-badge]: https://img.shields.io/crates/v/mio.svg [crates-url]: https://crates.io/crates/mio [mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg [mit-url]: LICENSE [actions-badge]: https://github.com/tokio-rs/mio/workflows/CI/badge.svg [actions-url]: https://github.com/tokio-rs/mio/actions?query=workflow%3ACI+branch%3Amaster **API documentation** * v1 * v0.8 This is a low level library, if you are looking for something easier to get started with, see Tokio. ## Usage To use mio, first add this to your Cargo.toml: toml [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. rust use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // close the socket and notify the client of the EOF. let connection = server.accept(); drop(connection); } CLIENT => { if event.is_writable() { // We can (likely) write to the socket without blocking. } if event.is_readable() { // We can (likely) read from the socket without blocking. } // Since the server just shuts down the connection, let's // just exit from our event loop. return Ok(()); } // We don't expect any events with tokens other than those we provided. _ => unreachable!(), } } } } ## Features * Non-blocking TCP, UDP, UDS * I/O event queue backed by epoll, kqueue, and IOCP * Zero allocations at runtime * Platform specific extensions ## Non-goals The following are specifically omitted from Mio and are left to the user or higher-level libraries. * File operations * Thread pools / multi-threaded event loop * Timers ## Platforms Currently supported platforms: * Android (API level 21) * DragonFly BSD * FreeBSD * Linux * NetBSD * OpenBSD * WASI * Windows * Wine * iOS * macOS * Solaris Mio can handle interfacing with each of the event systems of the aforementioned platforms. The details of their implementation are further discussed in the Poll type of the API documentation (see above). Mio generally supports the same versions of the above mentioned platforms as Rust the language (rustc) does, unless otherwise noted. The Windows implementation for polling sockets is using the [wepoll] strategy. This uses the Windows AFD system to access socket readiness events. [wepoll]: https://github.com/piscisaureus/wepoll ## MSRV Policy The MSRV (Minimum Supported Rust Version) is fixed for a given minor (1.x) version. However it can be increased when bumping minor versions, i.e. going from 1.0 to 1.1 allows us to increase the MSRV. Users unable to increase their Rust version can use an older minor version instead. Below is a list of Mio versions and their MSRV: * v0.8: Rust 1.46. * v1.0: Rust 1.70. * v1.1: Rust 1.71. * v1.2: Rust 1.71. Note however that Mio also has dependencies, which might have different MSRV policies. We try to stick to the above policy when updating dependencies, but this is not always possible. ## Unsupported flags Mio uses different implementations to support the same functionality depending on the platform. Mio generally uses the \"best\" implementation possible, where \"best\" usually means most efficient for Mio's use case. However this means that the implementation is often specific to a limited number of platforms, meaning we often have multiple implementations for the same functionality. In some cases it might be required to not use the \"best\" implementation, but another implementation Mio supports (on other platforms). **Mio does not officially support secondary implementations on platforms**, however we do have various cfg flags to force another implementation for these situations. Current flags: * mio_unsupported_force_poll_poll, uses an implementation based on poll(2) for mio::Poll. * mio_unsupported_force_waker_pipe, uses an implementation based on pipe(2) for mio::Waker. **Again, Mio does not officially supports this**. Furthermore these flags may disappear in the future. ## Community A group of Mio users hang out on [Discord], this can be a good place to go for questions. It's also possible to open a [new issue on GitHub] to ask questions, report bugs or suggest new features. [Discord]: https://discord.gg/tokio [new issue on GitHub]: https://github.com/tokio-rs/mio/issues/new ## Contributing Interested in getting involved? We would love to help you! For simple bug fixes, just submit a PR with the fix and we can discuss the fix directly in the PR. If the fix is more complex, start with an issue. If you want to propose an API change, create an issue to start a discussion with the community. Also, feel free to talk with us in Discord. Finally, be kind. We support the Rust Code of Conduct."
+        },
+        {
+          "title": "Usage",
+          "level": 2,
+          "markdown": "To use `mio`, first add this to your `Cargo.toml`:\n\n```toml\n[dependencies]\nmio = \"1\"\n```\n\nNext we can start using Mio. The following is a quick introduction using\n`TcpListener` and `TcpStream`. Note that `features = [\"os-poll\", \"net\"]` must be\nspecified for this example.\n\n```rust\nuse std::error::Error;\n\nuse mio::net::{TcpListener, TcpStream};\nuse mio::{Events, Interest, Poll, Token};\n\n// Some tokens to allow us to identify which event is for which socket.\nconst SERVER: Token = Token(0);\nconst CLIENT: Token = Token(1);\n\nfn main() -> Result<(), Box<dyn Error>> {\n    // Create a poll instance.\n    let mut poll = Poll::new()?;\n    // Create storage for events.\n    let mut events = Events::with_capacity(128);\n\n    // Setup the server socket.\n    let addr = \"127.0.0.1:13265\".parse()?;\n    let mut server = TcpListener::bind(addr)?;\n    // Start listening for incoming connections.\n    poll.registry()\n        .register(&mut server, SERVER, Interest::READABLE)?;\n\n    // Setup the client socket.\n    let mut client = TcpStream::connect(addr)?;\n    // Register the socket.\n    poll.registry()\n        .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?;\n\n    // Start an event loop.\n    loop {\n        // Poll Mio for events, blocking until we get an event.\n        poll.poll(&mut events, None)?;\n\n        // Process each event.\n        for event in events.iter() {\n            // We can use the token we previously provided to `register` to\n            // determine for which socket the event is.\n            match event.token() {\n                SERVER => {\n                    // If this is an event for the server, it means a connection\n                    // is ready to be accepted.\n                    //\n                    // Accept the connection and drop it immediately. This will\n                    // close the socket and notify the client of the EOF.\n                    let connection = server.accept();\n                    drop(connection);\n                }\n                CLIENT => {\n                    if event.is_writable() {\n                        // We can (likely) write to the socket without blocking.\n                    }\n\n                    if event.is_readable() {\n                        // We can (likely) read from the socket without blocking.\n                    }\n\n                    // Since the server just shuts down the connection, let's\n                    // just exit from our event loop.\n                    return Ok(());\n                }\n                // We don't expect any events with tokens other than those we provided.\n                _ => unreachable!(),\n            }\n        }\n    }\n}\n```",
+          "plainText": "To use mio, first add this to your Cargo.toml: toml [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. rust use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // close the socket and notify the client of the EOF. let connection = server.accept(); drop(connection); } CLIENT => { if event.is_writable() { // We can (likely) write to the socket without blocking. } if event.is_readable() { // We can (likely) read from the socket without blocking. } // Since the server just shuts down the connection, let's // just exit from our event loop. return Ok(()); } // We don't expect any events with tokens other than those we provided. _ => unreachable!(), } } } }"
+        },
+        {
+          "title": "Features",
+          "level": 2,
+          "markdown": "* Non-blocking TCP, UDP, UDS\n* I/O event queue backed by epoll, kqueue, and IOCP\n* Zero allocations at runtime\n* Platform specific extensions",
+          "plainText": "* Non-blocking TCP, UDP, UDS * I/O event queue backed by epoll, kqueue, and IOCP * Zero allocations at runtime * Platform specific extensions"
+        },
+        {
+          "title": "Non-goals",
+          "level": 2,
+          "markdown": "The following are specifically omitted from Mio and are left to the user\nor higher-level libraries.\n\n* File operations\n* Thread pools / multi-threaded event loop\n* Timers",
+          "plainText": "The following are specifically omitted from Mio and are left to the user or higher-level libraries. * File operations * Thread pools / multi-threaded event loop * Timers"
+        },
+        {
+          "title": "Platforms",
+          "level": 2,
+          "markdown": "Currently supported platforms:\n\n* Android (API level 21)\n* DragonFly BSD\n* FreeBSD\n* Linux\n* NetBSD\n* OpenBSD\n* WASI\n* Windows\n* Wine\n* iOS\n* macOS\n* Solaris\n\nMio can handle interfacing with each of the event systems of the aforementioned\nplatforms. The details of their implementation are further discussed in the\n`Poll` type of the API documentation (see above).\n\nMio generally supports the same versions of the above mentioned platforms as\nRust the language (rustc) does, unless otherwise noted.\n\nThe Windows implementation for polling sockets is using the [wepoll] strategy.\nThis uses the Windows AFD system to access socket readiness events.\n\n[wepoll]: https://github.com/piscisaureus/wepoll",
+          "plainText": "Currently supported platforms: * Android (API level 21) * DragonFly BSD * FreeBSD * Linux * NetBSD * OpenBSD * WASI * Windows * Wine * iOS * macOS * Solaris Mio can handle interfacing with each of the event systems of the aforementioned platforms. The details of their implementation are further discussed in the Poll type of the API documentation (see above). Mio generally supports the same versions of the above mentioned platforms as Rust the language (rustc) does, unless otherwise noted. The Windows implementation for polling sockets is using the [wepoll] strategy. This uses the Windows AFD system to access socket readiness events. [wepoll]: https://github.com/piscisaureus/wepoll"
+        },
+        {
+          "title": "MSRV Policy",
+          "level": 2,
+          "markdown": "The MSRV (Minimum Supported Rust Version) is fixed for a given minor (1.x)\nversion. However it can be increased when bumping minor versions, i.e. going\nfrom 1.0 to 1.1 allows us to increase the MSRV. Users unable to increase their\nRust version can use an older minor version instead. Below is a list of Mio versions\nand their MSRV:\n\n * v0.8: Rust 1.46.\n * v1.0: Rust 1.70.\n * v1.1: Rust 1.71.\n * v1.2: Rust 1.71.\n\nNote however that Mio also has dependencies, which might have different MSRV\npolicies. We try to stick to the above policy when updating dependencies, but\nthis is not always possible.",
+          "plainText": "The MSRV (Minimum Supported Rust Version) is fixed for a given minor (1.x) version. However it can be increased when bumping minor versions, i.e. going from 1.0 to 1.1 allows us to increase the MSRV. Users unable to increase their Rust version can use an older minor version instead. Below is a list of Mio versions and their MSRV: * v0.8: Rust 1.46. * v1.0: Rust 1.70. * v1.1: Rust 1.71. * v1.2: Rust 1.71. Note however that Mio also has dependencies, which might have different MSRV policies. We try to stick to the above policy when updating dependencies, but this is not always possible."
+        },
+        {
+          "title": "Unsupported flags",
+          "level": 2,
+          "markdown": "Mio uses different implementations to support the same functionality depending\non the platform. Mio generally uses the \"best\" implementation possible, where\n\"best\" usually means most efficient for Mio's use case. However this means that\nthe implementation is often specific to a limited number of platforms, meaning\nwe often have multiple implementations for the same functionality. In some cases\nit might be required to not use the \"best\" implementation, but another\nimplementation Mio supports (on other platforms). **Mio does not officially\nsupport secondary implementations on platforms**, however we do have various cfg\nflags to force another implementation for these situations.\n\nCurrent flags:\n * `mio_unsupported_force_poll_poll`, uses an implementation based on `poll(2)`\n   for `mio::Poll`.\n * `mio_unsupported_force_waker_pipe`, uses an implementation based on `pipe(2)`\n   for `mio::Waker`.\n\n**Again, Mio does not officially supports this**. Furthermore these flags may\ndisappear in the future.",
+          "plainText": "Mio uses different implementations to support the same functionality depending on the platform. Mio generally uses the \"best\" implementation possible, where \"best\" usually means most efficient for Mio's use case. However this means that the implementation is often specific to a limited number of platforms, meaning we often have multiple implementations for the same functionality. In some cases it might be required to not use the \"best\" implementation, but another implementation Mio supports (on other platforms). **Mio does not officially support secondary implementations on platforms**, however we do have various cfg flags to force another implementation for these situations. Current flags: * mio_unsupported_force_poll_poll, uses an implementation based on poll(2) for mio::Poll. * mio_unsupported_force_waker_pipe, uses an implementation based on pipe(2) for mio::Waker. **Again, Mio does not officially supports this**. Furthermore these flags may disappear in the future."
+        },
+        {
+          "title": "Community",
+          "level": 2,
+          "markdown": "A group of Mio users hang out on [Discord], this can be a good place to go for\nquestions. It's also possible to open a [new issue on GitHub] to ask questions,\nreport bugs or suggest new features.\n\n[Discord]: https://discord.gg/tokio\n[new issue on GitHub]: https://github.com/tokio-rs/mio/issues/new",
+          "plainText": "A group of Mio users hang out on [Discord], this can be a good place to go for questions. It's also possible to open a [new issue on GitHub] to ask questions, report bugs or suggest new features. [Discord]: https://discord.gg/tokio [new issue on GitHub]: https://github.com/tokio-rs/mio/issues/new"
+        },
+        {
+          "title": "Contributing",
+          "level": 2,
+          "markdown": "Interested in getting involved? We would love to help you! For simple\nbug fixes, just submit a PR with the fix and we can discuss the fix\ndirectly in the PR. If the fix is more complex, start with an issue.\n\nIf you want to propose an API change, create an issue to start a\ndiscussion with the community. Also, feel free to talk with us in Discord.\n\nFinally, be kind. We support the [Rust Code of Conduct](https://www.rust-lang.org/policies/code-of-conduct).",
+          "plainText": "Interested in getting involved? We would love to help you! For simple bug fixes, just submit a PR with the fix and we can discuss the fix directly in the PR. If the fix is more complex, start with an issue. If you want to propose an API change, create an issue to start a discussion with the community. Also, feel free to talk with us in Discord. Finally, be kind. We support the Rust Code of Conduct."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Metal I/O library for Rust.",
+      "upstreamIntroduction": "Mio is a fast, low-level I/O library for Rust focusing on non-blocking APIs and event notification for building high performance I/O apps with as little overhead as possible over the OS abstractions. [crates-badge]: https://img.shields.io/crates/v/mio.svg [crates-url]: https://crates.io/crates/mio [mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg [mit-url]: LICENSE [actions-badge]: https://github.com/tokio-rs/mio/workflows/CI/badge.svg [actions-url]: https://github.com/tokio-rs/mio/actions?query=workflow%3ACI+branch%3Amaster **API documentation** * v1 * v0.8 This is a low level library, if you are looking for something easier to get started with, see Tokio. To use mio, first add this to your Cargo.toml: [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // cl",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/tokio-rs/mio/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Usage",
+        "description": "To use mio, first add this to your Cargo.toml: toml [dependencies] mio = \"1\" Next we can start using Mio. The following is a quick introduction using TcpListener and TcpStream. Note that features = [\"os-poll\", \"net\"] must be specified for this example. rust use std::error::Error; use mio::net::{TcpListener, TcpStream}; use mio::{Events, Interest, Poll, Token}; // Some tokens to allow us to identify which event is for which socket. const SERVER: Token = Token(0); const CLIENT: Token = Token(1); fn main() -> Result > { // Create a poll instance. let mut poll = Poll::new()?; // Create storage for events. let mut events = Events::with_capacity(128); // Setup the server socket. let addr = \"127.0.0.1:13265\".parse()?; let mut server = TcpListener::bind(addr)?; // Start listening for incoming connections. poll.registry() .register(&mut server, SERVER, Interest::READABLE)?; // Setup the client socket. let mut client = TcpStream::connect(addr)?; // Register the socket. poll.registry() .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?; // Start an event loop. loop { // Poll Mio for events, blocking until we get an event. poll.poll(&mut events, None)?; // Process each event. for event in events.iter() { // We can use the token we previously provided to register to // determine for which socket the event is. match event.token() { SERVER => { // If this is an event for the server, it means a connection // is ready to be accepted. // // Accept the connection and drop it immediately. This will // close the socket and notify the client of the EOF. let connection = server.accept(); drop(connection); } CLIENT => { if event.is_writable() { // We can (likely) write to the socket without blocking. } if event.is_readable() { // We can (likely) read from the socket without blocking. } // Since the server just shuts down the connection, let's // just exit from our event loop. return Ok(()); } // We don't expect any events with tokens other than those we provided. _ => unreachable!(), } } } }",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Features",
+          "level": 2,
+          "markdown": "* Non-blocking TCP, UDP, UDS\n* I/O event queue backed by epoll, kqueue, and IOCP\n* Zero allocations at runtime\n* Platform specific extensions",
+          "plainText": "* Non-blocking TCP, UDP, UDS * I/O event queue backed by epoll, kqueue, and IOCP * Zero allocations at runtime * Platform specific extensions"
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "found",
+      "readmeSections": [
+        {
+          "title": "Contributing",
+          "level": 2,
+          "markdown": "Interested in getting involved? We would love to help you! For simple\nbug fixes, just submit a PR with the fix and we can discuss the fix\ndirectly in the PR. If the fix is more complex, start with an issue.\n\nIf you want to propose an API change, create an issue to start a\ndiscussion with the community. Also, feel free to talk with us in Discord.\n\nFinally, be kind. We support the [Rust Code of Conduct](https://www.rust-lang.org/policies/code-of-conduct).",
+          "plainText": "Interested in getting involved? We would love to help you! For simple bug fixes, just submit a PR with the fix and we can discuss the fix directly in the PR. If the fix is more complex, start with an issue. If you want to propose an API change, create an issue to start a discussion with the community. Also, feel free to talk with us in Discord. Finally, be kind. We support the Rust Code of Conduct."
+        }
+      ],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "toml",
+        "code": "[dependencies]\nmio = \"1\"",
+        "source": "README",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "rust",
+        "code": "use std::error::Error;\n\nuse mio::net::{TcpListener, TcpStream};\nuse mio::{Events, Interest, Poll, Token};\n\n// Some tokens to allow us to identify which event is for which socket.\nconst SERVER: Token = Token(0);\nconst CLIENT: Token = Token(1);\n\nfn main() -> Result<(), Box<dyn Error>> {\n    // Create a poll instance.\n    let mut poll = Poll::new()?;\n    // Create storage for events.\n    let mut events = Events::with_capacity(128);\n\n    // Setup the server socket.\n    let addr = \"127.0.0.1:13265\".parse()?;\n    let mut server = TcpListener::bind(addr)?;\n    // Start listening for incoming connections.\n    poll.registry()\n        .register(&mut server, SERVER, Interest::READABLE)?;\n\n    // Setup the client socket.\n    let mut client = TcpStream::connect(addr)?;\n    // Register the socket.\n    poll.registry()\n        .register(&mut client, CLIENT, Interest::READABLE | Interest::WRITABLE)?;\n\n    // Start an event loop.\n    loop {\n        // Poll Mio for events, blocking until we get an event.\n        poll.poll(&mut events, None)?;\n\n        // Process each event.\n        for event in events.iter() {\n            // We can use the token we previously provided to `register` to\n            // determine for which socket the event is.\n            match event.token() {\n                SERVER => {\n                    // If this is an event for the server, it means a connection\n                    // is ready to be accepted.\n                    //\n                    // Accept the connection and drop it immediately. This will\n                    // close the socket and notify the client of the EOF.\n                    let connection = server.accept();\n                    drop(connection);\n                }\n                CLIENT => {\n                    if event.is_writable() {\n                        // We can (likely) write to the socket without blocking.\n                    }\n\n                    if event.is_readable() {\n                        // We can (likely) read from the socket without blocking.\n                    }\n\n                    // Since the server just shuts down the connection, let's\n                    // just exit from our event loop.\n                    return Ok(());\n                }\n                // We don't expect any events with tokens other than those we provided.\n                _ => unreachable!(),\n            }\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 40,
+        "truncated": false
+      }
+    ]
+  }
+}

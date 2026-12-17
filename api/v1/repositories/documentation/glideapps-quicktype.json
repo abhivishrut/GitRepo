@@ -1,0 +1,382 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-glideapps-quicktype",
+    "slug": "glideapps-quicktype",
+    "fullName": "glideapps/quicktype",
+    "repositoryUrl": "https://github.com/glideapps/quicktype",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/glideapps/quicktype/master/README.md",
+      "bytes": 12410,
+      "truncated": false,
+      "content": "![](https://raw.githubusercontent.com/quicktype/quicktype/master/media/quicktype-logo.svg?sanitize=true)\n\n[![npm version](https://badge.fury.io/js/quicktype.svg)](https://badge.fury.io/js/quicktype)\n[![Build status](https://github.com/glideapps/quicktype/actions/workflows/test-pr.yaml/badge.svg?branch=master)](https://github.com/glideapps/quicktype/actions/workflows/test-pr.yaml)\n\n`quicktype` generates strongly-typed models and serializers from JSON, JSON Schema, TypeScript, and [GraphQL queries](https://blog.quicktype.io/graphql-with-quicktype/), making it a breeze to work with JSON type-safely in many programming languages.\n\n-   [Try `quicktype` in your browser](https://app.quicktype.io).\n-   Read ['A first look at quicktype'](http://blog.quicktype.io/first-look/) for more introduction.\n-   If you have any questions, check out the [FAQ](FAQ.md) first.\n\n### Supported Inputs\n\n| JSON | JSON API URLs | [JSON Schema](https://app.quicktype.io/#s=coordinate) |\n| ---- | ------------- | ----------------------------------------------------- |\n\n| TypeScript | GraphQL queries |\n| ---------- | --------------- |\n\n### Target Languages\n\n| [Ruby](https://app.quicktype.io/#l=ruby) | [JavaScript](https://app.quicktype.io/#l=js) | [Flow](https://app.quicktype.io/#l=flow) | [Rust](https://app.quicktype.io/#l=rust) | [Kotlin](https://app.quicktype.io/#l=kotlin) |\n| ---------------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------- | -------------------------------------------- |\n\n| [Dart](https://app.quicktype.io/#l=dart) | [Python](https://app.quicktype.io/#l=python) | [C#](https://app.quicktype.io/#l=cs) | [Go](https://app.quicktype.io/#l=go) | [C++](https://app.quicktype.io/#l=cpp) |\n| ---------------------------------------- | -------------------------------------------- | ------------------------------------ | ------------------------------------ | -------------------------------------- |\n\n| [Java](https://app.quicktype.io/#l=java) | [Scala](https://app.quicktype.io/#l=scala3) | [TypeScript](https://app.quicktype.io/#l=ts) | [Swift](https://app.quicktype.io/#l=swift) | [Objective-C](https://app.quicktype.io/#l=objc) | [Elm](https://app.quicktype.io/#l=elm) |\n| ---------------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | -------------------------------------- |\n\n| [JSON Schema](https://app.quicktype.io/#l=schema) | [Pike](https://app.quicktype.io/#l=pike) | [Prop-Types](https://app.quicktype.io/#l=javascript-prop-types) | [Haskell](https://app.quicktype.io/#l=haskell) | [PHP](https://app.quicktype.io/#l=php) |\n| ------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------- |\n\n_Missing your favorite language? Please implement it!_\n\n## Installation\n\nThere are many ways to use `quicktype`. [app.quicktype.io](https://app.quicktype.io) is the most powerful and complete UI. The web app also works offline and doesn't send your sample data over the Internet, so paste away!\n\nThe quicktype CLI and Node.js packages require Node.js 20 or newer. See\n[Migrating to quicktype 24](MIGRATING.md) for upgrade details.\n\nFor the best CLI, we recommend installing `quicktype` globally via `npm`:\n\n```bash\nnpm install -g quicktype\n```\n\n## Using `quicktype`\n\n```bash\n# Run quicktype without arguments for help and options\nquicktype\n\n# quicktype a simple JSON object in C#\necho '{ \"name\": \"David\" }' | quicktype -l csharp\n\n# quicktype a top-level array and save as Go source\necho '[1, 2, 3]' | quicktype -o ints.go\n\n# quicktype a sample JSON file in Swift\nquicktype person.json -o Person.swift\n\n# A verbose way to do the same thing\nquicktype \\\n  --src person.json \\\n  --src-lang json \\\n  --lang swift \\\n  --top-level Person \\\n  --out Person.swift\n\n# quicktype a directory of samples as a C++ program\n# Suppose ./blockchain is a directory with files:\n#   latest-block.json transactions.json marketcap.json\nquicktype ./blockchain -o blockchain-api.cpp\n\n# quicktype a live JSON API as a Java program\nquicktype https://api.somewhere.com/data -o Data.java\n```\n\n### Generating code from JSON schema\n\nThe recommended way to use `quicktype` is to generate a JSON schema from sample data, review and edit the schema, commit the schema to your project repo, then generate code from the schema as part of your build process:\n\n```bash\n# First, infer a JSON schema from a sample.\nquicktype pokedex.json -l schema -o schema.json\n\n# Review the schema, make changes,\n# and commit it to your project repo.\n\n# Finally, generate model code from schema in your\n# build process for whatever languages you need:\nquicktype -s schema schema.json -o src/ios/models.swift\nquicktype -s schema schema.json -o src/android/Models.java\nquicktype -s schema schema.json -o src/nodejs/Models.ts\n\n# All of these models will serialize to and from the same\n# JSON, so different programs in your stack can communicate\n# seamlessly.\n```\n\n### Generating code from TypeScript (Experimental)\n\nYou can achieve a similar result by writing or generating a [TypeScript](http://www.typescriptlang.org/) file, then quicktyping it. TypeScript is a typed superset of JavaScript with simple, succinct syntax for defining types:\n\n```typescript\ninterface Person {\n    name: string;\n    nickname?: string; // an optional property\n    luckyNumber: number;\n}\n```\n\nYou can use TypeScript just like JSON schema was used in the last example:\n\n```bash\n# First, infer a TypeScript file from a sample (or just write one!)\nquicktype pokedex.json -o pokedex.ts --just-types\n# Review the TypeScript, make changes, etc.\nquicktype pokedex.ts -o src/ios/models.swift\n```\n\n### Calling `quicktype` from JavaScript\n\nYou can use `quicktype` as a JavaScript function within `node` or browsers. First add the `quicktype-core` package:\n\n```bash\n$ npm install quicktype-core\n```\n\nIn general, first you create an `InputData` value with one or more JSON samples, JSON schemas, TypeScript sources, or other supported input types. Then you call `quicktype`, passing that `InputData` value and any options you want.\n\n```javascript\nimport {\n    quicktype,\n    InputData,\n    jsonInputForTargetLanguage,\n    JSONSchemaInput,\n    FetchingJSONSchemaStore\n} from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage, typeName, jsonString) {\n    const jsonInput = jsonInputForTargetLanguage(targetLanguage);\n\n    // We could add multiple samples for the same desired\n    // type, or many sources for other types. Here we're\n    // just making one type from one piece of sample JSON.\n    await jsonInput.addSource({\n        name: typeName,\n        samples: [jsonString]\n    });\n\n    const inputData = new InputData();\n    inputData.addInput(jsonInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) {\n    const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());\n\n    // We could add multiple schemas for multiple types,\n    // but here we're just making one type from JSON schema.\n    await schemaInput.addSource({ name: typeName, schema: jsonSchemaString });\n\n    const inputData = new InputData();\n    inputData.addInput(schemaInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function main() {\n    const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString);\n    console.log(swiftPerson.join(\"\\n\"));\n\n    const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString);\n    console.log(pythonPerson.join(\"\\n\"));\n}\n\nmain();\n```\n\nThe argument to `quicktype` is a complex object with many optional properties. [Explore its definition](https://github.com/quicktype/quicktype/blob/master/packages/quicktype-core/src/Run.ts#L126) to understand what options are allowed.\n\n#### TypeScript: the `lang` option is a `LanguageName`, not a `string`\n\nIn TypeScript, the `lang` option of `quicktype` and the argument of `jsonInputForTargetLanguage` are typed as `LanguageName`, a union of all supported language names — passing a plain `string` is a compile-time error. If the language name is known statically, just pass the literal (`lang: \"swift\"`). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the `isLanguageName` type guard instead of casting:\n\n```typescript\nimport { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) {\n    // same body as above\n}\n\nconst lang = process.argv[2]; // untrusted string\nif (!isLanguageName(lang)) {\n    throw new Error(`Unknown language: ${lang}`);\n}\n// lang now has type LanguageName\nconst { lines } = await quicktypeJSON(lang, \"Person\", jsonString);\n```\n\n#### Bundling `quicktype-core` as ESM\n\n`quicktype-core` ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (`--format=esm --platform=node`), the bundle may throw at runtime:\n\n```\nError: Dynamic require of \"process\" is not supported\n```\n\nThis is not specific to quicktype: some of its dependencies (e.g. `yaml`) expose an ESM entry that wraps a CommonJS core, and esbuild replaces `require` calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a `createRequire` banner:\n\n```bash\nesbuild main.js --bundle --format=esm --platform=node \\\n    --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"\n```\n\nBundling to CommonJS output (`--format=cjs`) works without any workaround.\n\n### Adding Custom logic or Rendering:\n\nQuicktype supports creating your own custom languages and rendering output, you can extend existing classes or create your own to be using by the `quicktype function`.<br/>\nCheck out [this guide](./doc/CustomRenderer.md) for more info.\n\n## Contributing\n\n`quicktype` is [Open Source](LICENSE) and we love contributors! In fact, we have a [list of issues](https://github.com/quicktype/quicktype/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Ahelp-wanted) that are low-priority for us, but for which we'd happily accept contributions. Support for new target languages is also strongly desired. If you'd like to contribute, need help with anything at all, or would just like to talk things over, come [join us on Slack](http://slack.quicktype.io/).\n\n### Setup, Build, Run\n\n`quicktype` is implemented in TypeScript and requires `nodejs` and `npm` to build and run.\n\nFirst, install `typescript` globally via `npm`:\n\nClone this repo and do:\n\n#### macOS / Linux\n\n```bash\nnvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)\n```\n\n#### Windows\n\n```bash\nnpm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run\n```\n\n### Edit\n\nInstall [Visual Studio Code](https://code.visualstudio.com/), open this\nworkspace, and install the recommended extensions:\n\n```bash\ncode . # opens in VS Code\n```\n\n### Live-reloading for quick feedback\n\nWhen working on an output language, you'll want to view generated\noutput as you edit. Use `npm start` to watch for changes and\nrecompile and rerun `quicktype` for live feedback. For example, if you're\ndeveloping a new renderer for `fortran`, you could use the following command to\nrebuild and reinvoke `quicktype` as you implement your renderer:\n\n```bash\nnpm start -- \"--lang fortran pokedex.json\"\n```\n\nThe command in quotes is passed to `quicktype`, so you can render local `.json`\nfiles, URLs, or add other options.\n\n### Test\n\n```bash\n# Run full test suite (unit tests plus all fixtures)\nnpm test\n\n# Run only the Vitest unit tests\nnpm run test:unit\n\n# Test a specific language (see test/languages.ts)\nFIXTURE=golang npm run test:fixtures\n\n# Test a single sample or directory\nFIXTURE=swift npm run test:fixtures -- pokedex.json\nFIXTURE=swift npm run test:fixtures -- test/inputs/json/samples\n```\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/glideapps/quicktype/master/CONTRIBUTING.md",
+        "content": "# Contributing\n\nWe do not accept feature requests as GitHub issues. If you want to add or change functionality, please submit a pull request instead.\n\nUse the provided issue templates for bug reports and questions.\n\nThe use of coding agents is encouraged, but please use an Opus-class model or stronger rather than a lower-capability model. Review and test all generated changes before submitting them.\n",
+        "bytes": 403,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Supported Inputs",
+        "level": 3,
+        "markdown": "| JSON | JSON API URLs | [JSON Schema](https://app.quicktype.io/#s=coordinate) |\n| ---- | ------------- | ----------------------------------------------------- |\n\n| TypeScript | GraphQL queries |\n| ---------- | --------------- |",
+        "plainText": "| JSON | JSON API URLs | JSON Schema | | ---- | ------------- | ----------------------------------------------------- | | TypeScript | GraphQL queries | | ---------- | --------------- |"
+      },
+      {
+        "title": "Target Languages",
+        "level": 3,
+        "markdown": "| [Ruby](https://app.quicktype.io/#l=ruby) | [JavaScript](https://app.quicktype.io/#l=js) | [Flow](https://app.quicktype.io/#l=flow) | [Rust](https://app.quicktype.io/#l=rust) | [Kotlin](https://app.quicktype.io/#l=kotlin) |\n| ---------------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------- | -------------------------------------------- |\n\n| [Dart](https://app.quicktype.io/#l=dart) | [Python](https://app.quicktype.io/#l=python) | [C#](https://app.quicktype.io/#l=cs) | [Go](https://app.quicktype.io/#l=go) | [C++](https://app.quicktype.io/#l=cpp) |\n| ---------------------------------------- | -------------------------------------------- | ------------------------------------ | ------------------------------------ | -------------------------------------- |\n\n| [Java](https://app.quicktype.io/#l=java) | [Scala](https://app.quicktype.io/#l=scala3) | [TypeScript](https://app.quicktype.io/#l=ts) | [Swift](https://app.quicktype.io/#l=swift) | [Objective-C](https://app.quicktype.io/#l=objc) | [Elm](https://app.quicktype.io/#l=elm) |\n| ---------------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | -------------------------------------- |\n\n| [JSON Schema](https://app.quicktype.io/#l=schema) | [Pike](https://app.quicktype.io/#l=pike) | [Prop-Types](https://app.quicktype.io/#l=javascript-prop-types) | [Haskell](https://app.quicktype.io/#l=haskell) | [PHP](https://app.quicktype.io/#l=php) |\n| ------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------- |\n\n_Missing your favorite language? Please implement it!_",
+        "plainText": "| Ruby | JavaScript | Flow | Rust | Kotlin | | ---------------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------- | -------------------------------------------- | | Dart | Python | C# | Go | C++ | | ---------------------------------------- | -------------------------------------------- | ------------------------------------ | ------------------------------------ | -------------------------------------- | | Java | Scala | TypeScript | Swift | Objective-C | Elm | | ---------------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | -------------------------------------- | | JSON Schema | Pike | Prop-Types | Haskell | PHP | | ------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------- | _Missing your favorite language? Please implement it!_"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "There are many ways to use `quicktype`. [app.quicktype.io](https://app.quicktype.io) is the most powerful and complete UI. The web app also works offline and doesn't send your sample data over the Internet, so paste away!\n\nThe quicktype CLI and Node.js packages require Node.js 20 or newer. See\n[Migrating to quicktype 24](MIGRATING.md) for upgrade details.\n\nFor the best CLI, we recommend installing `quicktype` globally via `npm`:\n\n```bash\nnpm install -g quicktype\n```",
+        "plainText": "There are many ways to use quicktype. app.quicktype.io is the most powerful and complete UI. The web app also works offline and doesn't send your sample data over the Internet, so paste away! The quicktype CLI and Node.js packages require Node.js 20 or newer. See Migrating to quicktype 24 for upgrade details. For the best CLI, we recommend installing quicktype globally via npm: bash npm install -g quicktype"
+      },
+      {
+        "title": "Using `quicktype`",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Run quicktype without arguments for help and options",
+        "level": 1,
+        "markdown": "quicktype",
+        "plainText": "quicktype"
+      },
+      {
+        "title": "quicktype a simple JSON object in C",
+        "level": 1,
+        "markdown": "echo '{ \"name\": \"David\" }' | quicktype -l csharp",
+        "plainText": "echo '{ \"name\": \"David\" }' | quicktype -l csharp"
+      },
+      {
+        "title": "quicktype a top-level array and save as Go source",
+        "level": 1,
+        "markdown": "echo '[1, 2, 3]' | quicktype -o ints.go",
+        "plainText": "echo '[1, 2, 3]' | quicktype -o ints.go"
+      },
+      {
+        "title": "quicktype a sample JSON file in Swift",
+        "level": 1,
+        "markdown": "quicktype person.json -o Person.swift",
+        "plainText": "quicktype person.json -o Person.swift"
+      },
+      {
+        "title": "A verbose way to do the same thing",
+        "level": 1,
+        "markdown": "quicktype \\\n  --src person.json \\\n  --src-lang json \\\n  --lang swift \\\n  --top-level Person \\\n  --out Person.swift",
+        "plainText": "quicktype \\ --src person.json \\ --src-lang json \\ --lang swift \\ --top-level Person \\ --out Person.swift"
+      },
+      {
+        "title": "quicktype a directory of samples as a C++ program",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Suppose ./blockchain is a directory with files:",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "latest-block.json transactions.json marketcap.json",
+        "level": 1,
+        "markdown": "quicktype ./blockchain -o blockchain-api.cpp",
+        "plainText": "quicktype ./blockchain -o blockchain-api.cpp"
+      },
+      {
+        "title": "quicktype a live JSON API as a Java program",
+        "level": 1,
+        "markdown": "quicktype https://api.somewhere.com/data -o Data.java\n```\n\n### Generating code from JSON schema\n\nThe recommended way to use `quicktype` is to generate a JSON schema from sample data, review and edit the schema, commit the schema to your project repo, then generate code from the schema as part of your build process:\n\n```bash",
+        "plainText": "quicktype https://api.somewhere.com/data -o Data.java ### Generating code from JSON schema The recommended way to use quicktype is to generate a JSON schema from sample data, review and edit the schema, commit the schema to your project repo, then generate code from the schema as part of your build process: bash"
+      },
+      {
+        "title": "Generating code from JSON schema",
+        "level": 3,
+        "markdown": "The recommended way to use `quicktype` is to generate a JSON schema from sample data, review and edit the schema, commit the schema to your project repo, then generate code from the schema as part of your build process:\n\n```bash",
+        "plainText": "The recommended way to use quicktype is to generate a JSON schema from sample data, review and edit the schema, commit the schema to your project repo, then generate code from the schema as part of your build process: bash"
+      },
+      {
+        "title": "First, infer a JSON schema from a sample.",
+        "level": 1,
+        "markdown": "quicktype pokedex.json -l schema -o schema.json",
+        "plainText": "quicktype pokedex.json -l schema -o schema.json"
+      },
+      {
+        "title": "Review the schema, make changes,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "and commit it to your project repo.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Finally, generate model code from schema in your",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "build process for whatever languages you need:",
+        "level": 1,
+        "markdown": "quicktype -s schema schema.json -o src/ios/models.swift\nquicktype -s schema schema.json -o src/android/Models.java\nquicktype -s schema schema.json -o src/nodejs/Models.ts",
+        "plainText": "quicktype -s schema schema.json -o src/ios/models.swift quicktype -s schema schema.json -o src/android/Models.java quicktype -s schema schema.json -o src/nodejs/Models.ts"
+      },
+      {
+        "title": "All of these models will serialize to and from the same",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "JSON, so different programs in your stack can communicate",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "seamlessly.",
+        "level": 1,
+        "markdown": "```\n\n### Generating code from TypeScript (Experimental)\n\nYou can achieve a similar result by writing or generating a [TypeScript](http://www.typescriptlang.org/) file, then quicktyping it. TypeScript is a typed superset of JavaScript with simple, succinct syntax for defining types:\n\n```typescript\ninterface Person {\n    name: string;\n    nickname?: string; // an optional property\n    luckyNumber: number;\n}\n```\n\nYou can use TypeScript just like JSON schema was used in the last example:\n\n```bash",
+        "plainText": "### Generating code from TypeScript (Experimental) You can achieve a similar result by writing or generating a TypeScript file, then quicktyping it. TypeScript is a typed superset of JavaScript with simple, succinct syntax for defining types: typescript interface Person { name: string; nickname?: string; // an optional property luckyNumber: number; } You can use TypeScript just like JSON schema was used in the last example: bash"
+      },
+      {
+        "title": "Generating code from TypeScript (Experimental)",
+        "level": 3,
+        "markdown": "You can achieve a similar result by writing or generating a [TypeScript](http://www.typescriptlang.org/) file, then quicktyping it. TypeScript is a typed superset of JavaScript with simple, succinct syntax for defining types:\n\n```typescript\ninterface Person {\n    name: string;\n    nickname?: string; // an optional property\n    luckyNumber: number;\n}\n```\n\nYou can use TypeScript just like JSON schema was used in the last example:\n\n```bash",
+        "plainText": "You can achieve a similar result by writing or generating a TypeScript file, then quicktyping it. TypeScript is a typed superset of JavaScript with simple, succinct syntax for defining types: typescript interface Person { name: string; nickname?: string; // an optional property luckyNumber: number; } You can use TypeScript just like JSON schema was used in the last example: bash"
+      },
+      {
+        "title": "First, infer a TypeScript file from a sample (or just write one!)",
+        "level": 1,
+        "markdown": "quicktype pokedex.json -o pokedex.ts --just-types",
+        "plainText": "quicktype pokedex.json -o pokedex.ts --just-types"
+      },
+      {
+        "title": "Review the TypeScript, make changes, etc.",
+        "level": 1,
+        "markdown": "quicktype pokedex.ts -o src/ios/models.swift\n```\n\n### Calling `quicktype` from JavaScript\n\nYou can use `quicktype` as a JavaScript function within `node` or browsers. First add the `quicktype-core` package:\n\n```bash\n$ npm install quicktype-core\n```\n\nIn general, first you create an `InputData` value with one or more JSON samples, JSON schemas, TypeScript sources, or other supported input types. Then you call `quicktype`, passing that `InputData` value and any options you want.\n\n```javascript\nimport {\n    quicktype,\n    InputData,\n    jsonInputForTargetLanguage,\n    JSONSchemaInput,\n    FetchingJSONSchemaStore\n} from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage, typeName, jsonString) {\n    const jsonInput = jsonInputForTargetLanguage(targetLanguage);\n\n    // We could add multiple samples for the same desired\n    // type, or many sources for other types. Here we're\n    // just making one type from one piece of sample JSON.\n    await jsonInput.addSource({\n        name: typeName,\n        samples: [jsonString]\n    });\n\n    const inputData = new InputData();\n    inputData.addInput(jsonInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) {\n    const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());\n\n    // We could add multiple schemas for multiple types,\n    // but here we're just making one type from JSON schema.\n    await schemaInput.addSource({ name: typeName, schema: jsonSchemaString });\n\n    const inputData = new InputData();\n    inputData.addInput(schemaInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function main() {\n    const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString);\n    console.log(swiftPerson.join(\"\\n\"));\n\n    const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString);\n    console.log(pythonPerson.join(\"\\n\"));\n}\n\nmain();\n```\n\nThe argument to `quicktype` is a complex object with many optional properties. [Explore its definition](https://github.com/quicktype/quicktype/blob/master/packages/quicktype-core/src/Run.ts#L126) to understand what options are allowed.\n\n#### TypeScript: the `lang` option is a `LanguageName`, not a `string`\n\nIn TypeScript, the `lang` option of `quicktype` and the argument of `jsonInputForTargetLanguage` are typed as `LanguageName`, a union of all supported language names — passing a plain `string` is a compile-time error. If the language name is known statically, just pass the literal (`lang: \"swift\"`). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the `isLanguageName` type guard instead of casting:\n\n```typescript\nimport { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) {\n    // same body as above\n}\n\nconst lang = process.argv[2]; // untrusted string\nif (!isLanguageName(lang)) {\n    throw new Error(`Unknown language: ${lang}`);\n}\n// lang now has type LanguageName\nconst { lines } = await quicktypeJSON(lang, \"Person\", jsonString);\n```\n\n#### Bundling `quicktype-core` as ESM\n\n`quicktype-core` ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (`--format=esm --platform=node`), the bundle may throw at runtime:\n\n```\nError: Dynamic require of \"process\" is not supported\n```\n\nThis is not specific to quicktype: some of its dependencies (e.g. `yaml`) expose an ESM entry that wraps a CommonJS core, and esbuild replaces `require` calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a `createRequire` banner:\n\n```bash\nesbuild main.js --bundle --format=esm --platform=node \\\n    --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"\n```\n\nBundling to CommonJS output (`--format=cjs`) works without any workaround.\n\n### Adding Custom logic or Rendering:\n\nQuicktype supports creating your own custom languages and rendering output, you can extend existing classes or create your own to be using by the `quicktype function`.<br/>\nCheck out [this guide](./doc/CustomRenderer.md) for more info.\n\n## Contributing\n\n`quicktype` is [Open Source](LICENSE) and we love contributors! In fact, we have a [list of issues](https://github.com/quicktype/quicktype/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Ahelp-wanted) that are low-priority for us, but for which we'd happily accept contributions. Support for new target languages is also strongly desired. If you'd like to contribute, need help with anything at all, or would just like to talk things over, come [join us on Slack](http://slack.quicktype.io/).\n\n### Setup, Build, Run\n\n`quicktype` is implemented in TypeScript and requires `nodejs` and `npm` to build and run.\n\nFirst, install `typescript` globally via `npm`:\n\nClone this repo and do:\n\n#### macOS / Linux\n\n```bash\nnvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)\n```\n\n#### Windows\n\n```bash\nnpm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run\n```\n\n### Edit\n\nInstall [Visual Studio Code](https://code.visualstudio.com/), open this\nworkspace, and install the recommended extensions:\n\n```bash\ncode . # opens in VS Code\n```\n\n### Live-reloading for quick feedback\n\nWhen working on an output language, you'll want to view generated\noutput as you edit. Use `npm start` to watch for changes and\nrecompile and rerun `quicktype` for live feedback. For example, if you're\ndeveloping a new renderer for `fortran`, you could use the following command to\nrebuild and reinvoke `quicktype` as you implement your renderer:\n\n```bash\nnpm start -- \"--lang fortran pokedex.json\"\n```\n\nThe command in quotes is passed to `quicktype`, so you can render local `.json`\nfiles, URLs, or add other options.\n\n### Test\n\n```bash",
+        "plainText": "quicktype pokedex.ts -o src/ios/models.swift ### Calling quicktype from JavaScript You can use quicktype as a JavaScript function within node or browsers. First add the quicktype-core package: bash $ npm install quicktype-core In general, first you create an InputData value with one or more JSON samples, JSON schemas, TypeScript sources, or other supported input types. Then you call quicktype, passing that InputData value and any options you want. javascript import { quicktype, InputData, jsonInputForTargetLanguage, JSONSchemaInput, FetchingJSONSchemaStore } from \"quicktype-core\"; async function quicktypeJSON(targetLanguage, typeName, jsonString) { const jsonInput = jsonInputForTargetLanguage(targetLanguage); // We could add multiple samples for the same desired // type, or many sources for other types. Here we're // just making one type from one piece of sample JSON. await jsonInput.addSource({ name: typeName, samples: [jsonString] }); const inputData = new InputData(); inputData.addInput(jsonInput); return await quicktype({ inputData, lang: targetLanguage }); } async function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) { const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore()); // We could add multiple schemas for multiple types, // but here we're just making one type from JSON schema. await schemaInput.addSource({ name: typeName, schema: jsonSchemaString }); const inputData = new InputData(); inputData.addInput(schemaInput); return await quicktype({ inputData, lang: targetLanguage }); } async function main() { const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString); console.log(swiftPerson.join(\"\\n\")); const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString); console.log(pythonPerson.join(\"\\n\")); } main(); The argument to quicktype is a complex object with many optional properties. Explore its definition to understand what options are allowed. #### TypeScript: the lang option is a LanguageName, not a string In TypeScript, the lang option of quicktype and the argument of jsonInputForTargetLanguage are typed as LanguageName, a union of all supported language names — passing a plain string is a compile-time error. If the language name is known statically, just pass the literal (lang: \"swift\"). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the isLanguageName type guard instead of casting: typescript import { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\"; async function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) { // same body as above } const lang = process.argv[2]; // untrusted string if (!isLanguageName(lang)) { throw new Error(Unknown language: ${lang}); } // lang now has type LanguageName const { lines } = await quicktypeJSON(lang, \"Person\", jsonString); #### Bundling quicktype-core as ESM quicktype-core ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (--format=esm --platform=node), the bundle may throw at runtime: Error: Dynamic require of \"process\" is not supported This is not specific to quicktype: some of its dependencies (e.g. yaml) expose an ESM entry that wraps a CommonJS core, and esbuild replaces require calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a createRequire banner: bash esbuild main.js --bundle --format=esm --platform=node \\ --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" Bundling to CommonJS output (--format=cjs) works without any workaround. ### Adding Custom logic or Rendering: Quicktype supports creating your own custom languages and rendering output, you can extend existing classes or create your own to be using by the quicktype function. Check out this guide for more info. ## Contributing quicktype is Open Source and we love contributors! In fact, we have a list of issues that are low-priority for us, but for which we'd happily accept contributions. Support for new target languages is also strongly desired. If you'd like to contribute, need help with anything at all, or would just like to talk things over, come join us on Slack. ### Setup, Build, Run quicktype is implemented in TypeScript and requires nodejs and npm to build and run. First, install typescript globally via npm: Clone this repo and do: #### macOS / Linux bash nvm use npm install script/quicktype # rebuild (slow) and run (fast) #### Windows bash npm install --ignore-scripts # Install dependencies npm install -g typescript # Install typescript globally tsc --project src/cli # Rebuild node dist\\cli\\index.js # Run ### Edit Install Visual Studio Code, open this workspace, and install the recommended extensions: bash code . # opens in VS Code ### Live-reloading for quick feedback When working on an output language, you'll want to view generated output as you edit. Use npm start to watch for changes and recompile and rerun quicktype for live feedback. For example, if you're developing a new renderer for fortran, you could use the following command to rebuild and reinvoke quicktype as you implement your renderer: bash npm start -- \"--lang fortran pokedex.json\" The command in quotes is passed to quicktype, so you can render local .json files, URLs, or add other options. ### Test bash"
+      },
+      {
+        "title": "Calling `quicktype` from JavaScript",
+        "level": 3,
+        "markdown": "You can use `quicktype` as a JavaScript function within `node` or browsers. First add the `quicktype-core` package:\n\n```bash\n$ npm install quicktype-core\n```\n\nIn general, first you create an `InputData` value with one or more JSON samples, JSON schemas, TypeScript sources, or other supported input types. Then you call `quicktype`, passing that `InputData` value and any options you want.\n\n```javascript\nimport {\n    quicktype,\n    InputData,\n    jsonInputForTargetLanguage,\n    JSONSchemaInput,\n    FetchingJSONSchemaStore\n} from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage, typeName, jsonString) {\n    const jsonInput = jsonInputForTargetLanguage(targetLanguage);\n\n    // We could add multiple samples for the same desired\n    // type, or many sources for other types. Here we're\n    // just making one type from one piece of sample JSON.\n    await jsonInput.addSource({\n        name: typeName,\n        samples: [jsonString]\n    });\n\n    const inputData = new InputData();\n    inputData.addInput(jsonInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) {\n    const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());\n\n    // We could add multiple schemas for multiple types,\n    // but here we're just making one type from JSON schema.\n    await schemaInput.addSource({ name: typeName, schema: jsonSchemaString });\n\n    const inputData = new InputData();\n    inputData.addInput(schemaInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function main() {\n    const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString);\n    console.log(swiftPerson.join(\"\\n\"));\n\n    const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString);\n    console.log(pythonPerson.join(\"\\n\"));\n}\n\nmain();\n```\n\nThe argument to `quicktype` is a complex object with many optional properties. [Explore its definition](https://github.com/quicktype/quicktype/blob/master/packages/quicktype-core/src/Run.ts#L126) to understand what options are allowed.\n\n#### TypeScript: the `lang` option is a `LanguageName`, not a `string`\n\nIn TypeScript, the `lang` option of `quicktype` and the argument of `jsonInputForTargetLanguage` are typed as `LanguageName`, a union of all supported language names — passing a plain `string` is a compile-time error. If the language name is known statically, just pass the literal (`lang: \"swift\"`). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the `isLanguageName` type guard instead of casting:\n\n```typescript\nimport { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) {\n    // same body as above\n}\n\nconst lang = process.argv[2]; // untrusted string\nif (!isLanguageName(lang)) {\n    throw new Error(`Unknown language: ${lang}`);\n}\n// lang now has type LanguageName\nconst { lines } = await quicktypeJSON(lang, \"Person\", jsonString);\n```\n\n#### Bundling `quicktype-core` as ESM\n\n`quicktype-core` ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (`--format=esm --platform=node`), the bundle may throw at runtime:\n\n```\nError: Dynamic require of \"process\" is not supported\n```\n\nThis is not specific to quicktype: some of its dependencies (e.g. `yaml`) expose an ESM entry that wraps a CommonJS core, and esbuild replaces `require` calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a `createRequire` banner:\n\n```bash\nesbuild main.js --bundle --format=esm --platform=node \\\n    --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"\n```\n\nBundling to CommonJS output (`--format=cjs`) works without any workaround.",
+        "plainText": "You can use quicktype as a JavaScript function within node or browsers. First add the quicktype-core package: bash $ npm install quicktype-core In general, first you create an InputData value with one or more JSON samples, JSON schemas, TypeScript sources, or other supported input types. Then you call quicktype, passing that InputData value and any options you want. javascript import { quicktype, InputData, jsonInputForTargetLanguage, JSONSchemaInput, FetchingJSONSchemaStore } from \"quicktype-core\"; async function quicktypeJSON(targetLanguage, typeName, jsonString) { const jsonInput = jsonInputForTargetLanguage(targetLanguage); // We could add multiple samples for the same desired // type, or many sources for other types. Here we're // just making one type from one piece of sample JSON. await jsonInput.addSource({ name: typeName, samples: [jsonString] }); const inputData = new InputData(); inputData.addInput(jsonInput); return await quicktype({ inputData, lang: targetLanguage }); } async function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) { const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore()); // We could add multiple schemas for multiple types, // but here we're just making one type from JSON schema. await schemaInput.addSource({ name: typeName, schema: jsonSchemaString }); const inputData = new InputData(); inputData.addInput(schemaInput); return await quicktype({ inputData, lang: targetLanguage }); } async function main() { const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString); console.log(swiftPerson.join(\"\\n\")); const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString); console.log(pythonPerson.join(\"\\n\")); } main(); The argument to quicktype is a complex object with many optional properties. Explore its definition to understand what options are allowed. #### TypeScript: the lang option is a LanguageName, not a string In TypeScript, the lang option of quicktype and the argument of jsonInputForTargetLanguage are typed as LanguageName, a union of all supported language names — passing a plain string is a compile-time error. If the language name is known statically, just pass the literal (lang: \"swift\"). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the isLanguageName type guard instead of casting: typescript import { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\"; async function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) { // same body as above } const lang = process.argv[2]; // untrusted string if (!isLanguageName(lang)) { throw new Error(Unknown language: ${lang}); } // lang now has type LanguageName const { lines } = await quicktypeJSON(lang, \"Person\", jsonString); #### Bundling quicktype-core as ESM quicktype-core ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (--format=esm --platform=node), the bundle may throw at runtime: Error: Dynamic require of \"process\" is not supported This is not specific to quicktype: some of its dependencies (e.g. yaml) expose an ESM entry that wraps a CommonJS core, and esbuild replaces require calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a createRequire banner: bash esbuild main.js --bundle --format=esm --platform=node \\ --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" Bundling to CommonJS output (--format=cjs) works without any workaround."
+      },
+      {
+        "title": "TypeScript: the `lang` option is a `LanguageName`, not a `string`",
+        "level": 4,
+        "markdown": "In TypeScript, the `lang` option of `quicktype` and the argument of `jsonInputForTargetLanguage` are typed as `LanguageName`, a union of all supported language names — passing a plain `string` is a compile-time error. If the language name is known statically, just pass the literal (`lang: \"swift\"`). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the `isLanguageName` type guard instead of casting:\n\n```typescript\nimport { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) {\n    // same body as above\n}\n\nconst lang = process.argv[2]; // untrusted string\nif (!isLanguageName(lang)) {\n    throw new Error(`Unknown language: ${lang}`);\n}\n// lang now has type LanguageName\nconst { lines } = await quicktypeJSON(lang, \"Person\", jsonString);\n```",
+        "plainText": "In TypeScript, the lang option of quicktype and the argument of jsonInputForTargetLanguage are typed as LanguageName, a union of all supported language names — passing a plain string is a compile-time error. If the language name is known statically, just pass the literal (lang: \"swift\"). For wrappers that take the language name at runtime — from CLI arguments or configuration — validate it with the isLanguageName type guard instead of casting: typescript import { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\"; async function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) { // same body as above } const lang = process.argv[2]; // untrusted string if (!isLanguageName(lang)) { throw new Error(Unknown language: ${lang}); } // lang now has type LanguageName const { lines } = await quicktypeJSON(lang, \"Person\", jsonString);"
+      },
+      {
+        "title": "Bundling `quicktype-core` as ESM",
+        "level": 4,
+        "markdown": "`quicktype-core` ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (`--format=esm --platform=node`), the bundle may throw at runtime:\n\n```\nError: Dynamic require of \"process\" is not supported\n```\n\nThis is not specific to quicktype: some of its dependencies (e.g. `yaml`) expose an ESM entry that wraps a CommonJS core, and esbuild replaces `require` calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a `createRequire` banner:\n\n```bash\nesbuild main.js --bundle --format=esm --platform=node \\\n    --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"\n```\n\nBundling to CommonJS output (`--format=cjs`) works without any workaround.",
+        "plainText": "quicktype-core ships both CommonJS and ESM builds. If you bundle it into an ESM output for Node with esbuild (--format=esm --platform=node), the bundle may throw at runtime: Error: Dynamic require of \"process\" is not supported This is not specific to quicktype: some of its dependencies (e.g. yaml) expose an ESM entry that wraps a CommonJS core, and esbuild replaces require calls inside inlined CommonJS with a shim that throws in ESM output. The standard workaround is to inject a createRequire banner: bash esbuild main.js --bundle --format=esm --platform=node \\ --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" Bundling to CommonJS output (--format=cjs) works without any workaround."
+      },
+      {
+        "title": "Adding Custom logic or Rendering:",
+        "level": 3,
+        "markdown": "Quicktype supports creating your own custom languages and rendering output, you can extend existing classes or create your own to be using by the `quicktype function`.<br/>\nCheck out [this guide](./doc/CustomRenderer.md) for more info.",
+        "plainText": "Quicktype supports creating your own custom languages and rendering output, you can extend existing classes or create your own to be using by the quicktype function. Check out this guide for more info."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "`quicktype` is [Open Source](LICENSE) and we love contributors! In fact, we have a [list of issues](https://github.com/quicktype/quicktype/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Ahelp-wanted) that are low-priority for us, but for which we'd happily accept contributions. Support for new target languages is also strongly desired. If you'd like to contribute, need help with anything at all, or would just like to talk things over, come [join us on Slack](http://slack.quicktype.io/).\n\n### Setup, Build, Run\n\n`quicktype` is implemented in TypeScript and requires `nodejs` and `npm` to build and run.\n\nFirst, install `typescript` globally via `npm`:\n\nClone this repo and do:\n\n#### macOS / Linux\n\n```bash\nnvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)\n```\n\n#### Windows\n\n```bash\nnpm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run\n```\n\n### Edit\n\nInstall [Visual Studio Code](https://code.visualstudio.com/), open this\nworkspace, and install the recommended extensions:\n\n```bash\ncode . # opens in VS Code\n```\n\n### Live-reloading for quick feedback\n\nWhen working on an output language, you'll want to view generated\noutput as you edit. Use `npm start` to watch for changes and\nrecompile and rerun `quicktype` for live feedback. For example, if you're\ndeveloping a new renderer for `fortran`, you could use the following command to\nrebuild and reinvoke `quicktype` as you implement your renderer:\n\n```bash\nnpm start -- \"--lang fortran pokedex.json\"\n```\n\nThe command in quotes is passed to `quicktype`, so you can render local `.json`\nfiles, URLs, or add other options.\n\n### Test\n\n```bash",
+        "plainText": "quicktype is Open Source and we love contributors! In fact, we have a list of issues that are low-priority for us, but for which we'd happily accept contributions. Support for new target languages is also strongly desired. If you'd like to contribute, need help with anything at all, or would just like to talk things over, come join us on Slack. ### Setup, Build, Run quicktype is implemented in TypeScript and requires nodejs and npm to build and run. First, install typescript globally via npm: Clone this repo and do: #### macOS / Linux bash nvm use npm install script/quicktype # rebuild (slow) and run (fast) #### Windows bash npm install --ignore-scripts # Install dependencies npm install -g typescript # Install typescript globally tsc --project src/cli # Rebuild node dist\\cli\\index.js # Run ### Edit Install Visual Studio Code, open this workspace, and install the recommended extensions: bash code . # opens in VS Code ### Live-reloading for quick feedback When working on an output language, you'll want to view generated output as you edit. Use npm start to watch for changes and recompile and rerun quicktype for live feedback. For example, if you're developing a new renderer for fortran, you could use the following command to rebuild and reinvoke quicktype as you implement your renderer: bash npm start -- \"--lang fortran pokedex.json\" The command in quotes is passed to quicktype, so you can render local .json files, URLs, or add other options. ### Test bash"
+      },
+      {
+        "title": "Setup, Build, Run",
+        "level": 3,
+        "markdown": "`quicktype` is implemented in TypeScript and requires `nodejs` and `npm` to build and run.\n\nFirst, install `typescript` globally via `npm`:\n\nClone this repo and do:\n\n#### macOS / Linux\n\n```bash\nnvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)\n```\n\n#### Windows\n\n```bash\nnpm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run\n```",
+        "plainText": "quicktype is implemented in TypeScript and requires nodejs and npm to build and run. First, install typescript globally via npm: Clone this repo and do: #### macOS / Linux bash nvm use npm install script/quicktype # rebuild (slow) and run (fast) #### Windows bash npm install --ignore-scripts # Install dependencies npm install -g typescript # Install typescript globally tsc --project src/cli # Rebuild node dist\\cli\\index.js # Run"
+      },
+      {
+        "title": "macOS / Linux",
+        "level": 4,
+        "markdown": "```bash\nnvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)\n```",
+        "plainText": "bash nvm use npm install script/quicktype # rebuild (slow) and run (fast)"
+      },
+      {
+        "title": "Windows",
+        "level": 4,
+        "markdown": "```bash\nnpm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run\n```",
+        "plainText": "bash npm install --ignore-scripts # Install dependencies npm install -g typescript # Install typescript globally tsc --project src/cli # Rebuild node dist\\cli\\index.js # Run"
+      },
+      {
+        "title": "Edit",
+        "level": 3,
+        "markdown": "Install [Visual Studio Code](https://code.visualstudio.com/), open this\nworkspace, and install the recommended extensions:\n\n```bash\ncode . # opens in VS Code\n```",
+        "plainText": "Install Visual Studio Code, open this workspace, and install the recommended extensions: bash code . # opens in VS Code"
+      },
+      {
+        "title": "Live-reloading for quick feedback",
+        "level": 3,
+        "markdown": "When working on an output language, you'll want to view generated\noutput as you edit. Use `npm start` to watch for changes and\nrecompile and rerun `quicktype` for live feedback. For example, if you're\ndeveloping a new renderer for `fortran`, you could use the following command to\nrebuild and reinvoke `quicktype` as you implement your renderer:\n\n```bash\nnpm start -- \"--lang fortran pokedex.json\"\n```\n\nThe command in quotes is passed to `quicktype`, so you can render local `.json`\nfiles, URLs, or add other options.",
+        "plainText": "When working on an output language, you'll want to view generated output as you edit. Use npm start to watch for changes and recompile and rerun quicktype for live feedback. For example, if you're developing a new renderer for fortran, you could use the following command to rebuild and reinvoke quicktype as you implement your renderer: bash npm start -- \"--lang fortran pokedex.json\" The command in quotes is passed to quicktype, so you can render local .json files, URLs, or add other options."
+      },
+      {
+        "title": "Test",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Run full test suite (unit tests plus all fixtures)",
+        "level": 1,
+        "markdown": "npm test",
+        "plainText": "npm test"
+      },
+      {
+        "title": "Run only the Vitest unit tests",
+        "level": 1,
+        "markdown": "npm run test:unit",
+        "plainText": "npm run test:unit"
+      },
+      {
+        "title": "Test a specific language (see test/languages.ts)",
+        "level": 1,
+        "markdown": "FIXTURE=golang npm run test:fixtures",
+        "plainText": "FIXTURE=golang npm run test:fixtures"
+      },
+      {
+        "title": "Test a single sample or directory",
+        "level": 1,
+        "markdown": "FIXTURE=swift npm run test:fixtures -- pokedex.json\nFIXTURE=swift npm run test:fixtures -- test/inputs/json/samples\n```",
+        "plainText": "FIXTURE=swift npm run test:fixtures -- pokedex.json FIXTURE=swift npm run test:fixtures -- test/inputs/json/samples"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "npm install -g quicktype",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# Run quicktype without arguments for help and options\nquicktype\n\n# quicktype a simple JSON object in C#\necho '{ \"name\": \"David\" }' | quicktype -l csharp\n\n# quicktype a top-level array and save as Go source\necho '[1, 2, 3]' | quicktype -o ints.go\n\n# quicktype a sample JSON file in Swift\nquicktype person.json -o Person.swift\n\n# A verbose way to do the same thing\nquicktype \\\n  --src person.json \\\n  --src-lang json \\\n  --lang swift \\\n  --top-level Person \\\n  --out Person.swift\n\n# quicktype a directory of samples as a C++ program\n# Suppose ./blockchain is a directory with files:\n#   latest-block.json transactions.json marketcap.json\nquicktype ./blockchain -o blockchain-api.cpp\n\n# quicktype a live JSON API as a Java program\nquicktype https://api.somewhere.com/data -o Data.java",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# First, infer a JSON schema from a sample.\nquicktype pokedex.json -l schema -o schema.json\n\n# Review the schema, make changes,\n# and commit it to your project repo.\n\n# Finally, generate model code from schema in your\n# build process for whatever languages you need:\nquicktype -s schema schema.json -o src/ios/models.swift\nquicktype -s schema schema.json -o src/android/Models.java\nquicktype -s schema schema.json -o src/nodejs/Models.ts\n\n# All of these models will serialize to and from the same\n# JSON, so different programs in your stack can communicate\n# seamlessly.",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "typescript",
+        "code": "interface Person {\n    name: string;\n    nickname?: string; // an optional property\n    luckyNumber: number;\n}",
+        "lineStart": 108,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "# First, infer a TypeScript file from a sample (or just write one!)\nquicktype pokedex.json -o pokedex.ts --just-types\n# Review the TypeScript, make changes, etc.\nquicktype pokedex.ts -o src/ios/models.swift",
+        "lineStart": 118,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "$ npm install quicktype-core",
+        "lineStart": 129,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "javascript",
+        "code": "import {\n    quicktype,\n    InputData,\n    jsonInputForTargetLanguage,\n    JSONSchemaInput,\n    FetchingJSONSchemaStore\n} from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage, typeName, jsonString) {\n    const jsonInput = jsonInputForTargetLanguage(targetLanguage);\n\n    // We could add multiple samples for the same desired\n    // type, or many sources for other types. Here we're\n    // just making one type from one piece of sample JSON.\n    await jsonInput.addSource({\n        name: typeName,\n        samples: [jsonString]\n    });\n\n    const inputData = new InputData();\n    inputData.addInput(jsonInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function quicktypeJSONSchema(targetLanguage, typeName, jsonSchemaString) {\n    const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());\n\n    // We could add multiple schemas for multiple types,\n    // but here we're just making one type from JSON schema.\n    await schemaInput.addSource({ name: typeName, schema: jsonSchemaString });\n\n    const inputData = new InputData();\n    inputData.addInput(schemaInput);\n\n    return await quicktype({\n        inputData,\n        lang: targetLanguage\n    });\n}\n\nasync function main() {\n    const { lines: swiftPerson } = await quicktypeJSON(\"swift\", \"Person\", jsonString);\n    console.log(swiftPerson.join(\"\\n\"));\n\n    const { lines: pythonPerson } = await quicktypeJSONSchema(\"python\", \"Person\", jsonSchemaString);\n    console.log(pythonPerson.join(\"\\n\"));\n}\n\nmain();",
+        "lineStart": 135,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "typescript",
+        "code": "import { type LanguageName, isLanguageName, quicktype } from \"quicktype-core\";\n\nasync function quicktypeJSON(targetLanguage: LanguageName, typeName: string, jsonString: string) {\n    // same body as above\n}\n\nconst lang = process.argv[2]; // untrusted string\nif (!isLanguageName(lang)) {\n    throw new Error(`Unknown language: ${lang}`);\n}\n// lang now has type LanguageName\nconst { lines } = await quicktypeJSON(lang, \"Person\", jsonString);",
+        "lineStart": 197,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "Error: Dynamic require of \"process\" is not supported",
+        "lineStart": 216,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "esbuild main.js --bundle --format=esm --platform=node \\\n    --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+        "lineStart": 222,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "nvm use\nnpm install\nscript/quicktype # rebuild (slow) and run (fast)",
+        "lineStart": 248,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "npm install --ignore-scripts # Install dependencies\nnpm install -g typescript # Install typescript globally\ntsc --project src/cli # Rebuild\nnode dist\\cli\\index.js # Run",
+        "lineStart": 256,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "code . # opens in VS Code",
+        "lineStart": 268,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "npm start -- \"--lang fortran pokedex.json\"",
+        "lineStart": 280,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "# Run full test suite (unit tests plus all fixtures)\nnpm test\n\n# Run only the Vitest unit tests\nnpm run test:unit\n\n# Test a specific language (see test/languages.ts)\nFIXTURE=golang npm run test:fixtures\n\n# Test a single sample or directory\nFIXTURE=swift npm run test:fixtures -- pokedex.json\nFIXTURE=swift npm run test:fixtures -- test/inputs/json/samples",
+        "lineStart": 289,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

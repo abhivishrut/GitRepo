@@ -1,0 +1,161 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-dicedb-dicedb",
+    "slug": "dicedb-dicedb",
+    "fullName": "dicedb/dicedb",
+    "repositoryUrl": "https://github.com/dicedb/dicedb",
+    "defaultBranch": "downstream/8.0",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/dicedb/dicedb/downstream%2F8.0/README.md",
+      "bytes": 3344,
+      "truncated": false,
+      "content": "# DiceDB\n\nDiceDB is a fork of [Valkey](https://valkey.io/) (a fork of Redis). DiceDB extends Valkey with additional capabilities while staying fully compatible with Valkey and Redis tooling and SDK ecosystem.\n\nThis is a quick start guide. For full documentation, visit [dicedb.io](https://dicedb.io).\n\nDiceDB builds on Valkey, so you may still see Valkey references in logs, metrics, and parts of the codebase.\n\n> [!NOTE]\n> DiceDB originally started as a Golang-based storage engine and offered reactivity and higher throughput as its core offering. That implementation is now archived: [dice-legacy](https://github.com/dicedb/dice-legacy). Selected features from the legacy engine will be gradually ported into the current codebase.\n\n## Get Started\n\nThe quickest and easiest way to start using DiceDB is with the official Docker image. It comes with everything pre-configured, so you can get up and running in seconds without worrying about setup details.\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb\n```\n\nThis command starts a DiceDB container with the `spill` module already enabled. By default, the spill module uses RocksDB and is configured with a maximum memory limit of 250MB.\n\n### Custom Configuration\n\nIf you prefer not to use the defaults and want to explicitly [configure DiceDB](https://dicedb.io/docs/conf), you can run DiceDB with explicit configuration\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb \\\n    dicedb-server \\\n      --port 6379 \\\n      --maxmemory 500mb \\\n      --protected-mode no\n```\n\nThis configuration sets:\n\n- DiceDB max memory limit to 500MB\n- Spill memory limit to 250MB\n\n## Running First Command\n\nOnce the container is running, connect to it, run the DiceDB CLI, and execute the commands.\n\n```bash\n$ docker exec -it dicedb-001 dicedb-cli\n> ping\n> set foo bar\n> get foo\n> incr counter\n```\n\n## What's Different\n\nDiceDB extends Valkey with the following key capabilities:\n\n- [dicedb-spill](https://github.com/dicedb/dicedb-spill) - transparently persists evicted keys to disk and restores them on cache misses, enabling larger working sets within fixed memory budgets.\n\n## Building DiceDB from Source\n\nDiceDB supports Linux, macOS, OpenBSD, NetBSD, and FreeBSD. Both little-endian and big-endian systems are supported, including 32-bit and 64-bit architectures.\n\nBasic build:\n\n```\nmake\nmake test\n```\n\nFor additional build and configuration options, refer to [DiceDB documentation](https://dicedb.io).\n\n## Running DiceDB\n\nStart server with default configuration:\n\n```\n./src/dicedb-server\n```\n\nStart with a configuration file:\n\n```\n./src/dicedb-server /path/to/valkey.conf\n```\n\nYou can also pass configuration options directly:\n\n```\n./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379\n./src/dicedb-server --loglevel debug\n```\n\nFor advanced configuration, refer to [DiceDB](https://dicedb.io) or [Valkey](https://valkey.io) documentation.\n\n## Using DiceDB\n\nUse `dicedb-cli` or any compatible client.\n\nExample:\n\n```\n./src/dicedb-cli\n\n> ping\n> set foo bar\n> get foo\n> incr counter\n```\n\n## Support\n\nDiceDB has a strong vision and roadmap. If you find DiceDB useful, please consider supporting us by starring this repo and [sponsoring us on GitHub](https://github.com/sponsors/arpitbbhayani).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/dicedb/dicedb/downstream%2F8.0/CONTRIBUTING.md",
+        "content": "Contributing to Valkey\n======================\n\nWelcome and thank you for wanting to contribute!\n\n# Project governance\n\nThe Valkey project is led by a Technical Steering Committee, whose responsibilities are laid out in [GOVERNANCE.md](GOVERNANCE.md).\n\n## Get started\n\n* Have a question? Ask it on\n  [GitHub Discussions](https://github.com/valkey-io/valkey/discussions)\n  or [Valkey's Discord](https://discord.gg/zbcPa5umUB)\n  or [Valkey's Matrix](https://matrix.to/#/#valkey:matrix.org)\n* Found a bug? [Report it here](https://github.com/valkey-io/valkey/issues/new?template=bug_report.md&title=%5BBUG%5D)\n* Valkey crashed? [Submit a crash report here](https://github.com/valkey-io/valkey/issues/new?template=crash_report.md&title=%5BCRASH%5D+%3Cshort+description%3E)\n* Suggest a new feature? [Post your detailed feature request here](https://github.com/valkey-io/valkey/issues/new?template=feature_request.md&title=%5BNEW%5D)\n* Want to help with documentation? [Move on to valkey-doc](https://github.com/valkey-io/valkey-doc)\n* Report a vulnerability? See [SECURITY.md](SECURITY.md)\n\n## Developer Certificate of Origin\n\nWe respect the intellectual property rights of others and we want to make sure\nall incoming contributions are correctly attributed and licensed. A Developer\nCertificate of Origin (DCO) is a lightweight mechanism to do that. The DCO is\na declaration attached to every commit. In the commit message of the contribution,\nthe developer simply adds a `Signed-off-by` statement and thereby agrees to the DCO,\nwhich you can find below or at [DeveloperCertificate.org](http://developercertificate.org/).\n\n```text\nDeveloper's Certificate of Origin 1.1\n\nBy making a contribution to this project, I certify that:\n\n(a) The contribution was created in whole or in part by me and I\n    have the right to submit it under the open source license\n    indicated in the file; or\n\n(b) The contribution is based upon previous work that, to the\n    best of my knowledge, is covered under an appropriate open\n    source license and I have the right under that license to\n    submit that work with modifications, whether created in whole\n    or in part by me, under the same open source license (unless\n    I am permitted to submit under a different license), as\n    Indicated in the file; or\n\n(c) The contribution was provided directly to me by some other\n    person who certified (a), (b) or (c) and I have not modified\n    it.\n\n(d) I understand and agree that this project and the contribution\n    are public and that a record of the contribution (including\n    all personal information I submit with it, including my\n    sign-off) is maintained indefinitely and may be redistributed\n    consistent with this project or the open source license(s)\n    involved.\n```\n\nWe require that every contribution to Valkey to be signed with a DCO. We require the\nusage of known identity (such as a real or preferred name). We do not accept anonymous\ncontributors nor those utilizing pseudonyms. A DCO signed commit will contain a line like:\n\n\n```text\nSigned-off-by: Jane Smith <jane.smith@email.com>\n```\n\nYou may type this line on your own when writing your commit messages. However, if your\nuser.name and user.email are set in your git configs, you can use `git commit` with `-s`\nor `--signoff` to add the `Signed-off-by` line to the end of the commit message. We also\nrequire revert commits to include a DCO.\n\nIf you're contributing code to the Valkey project in any other form, including\nsending a code fragment or patch via private email or public discussion groups,\nyou need to ensure that the contribution is in accordance with the DCO.\n\n# How to provide a patch or a new feature\n\n1. If it is a major feature or a semantical change, please don't start coding\nstraight away: if your feature is not a conceptual fit you'll lose a lot of\ntime writing the code without any reason. Start by posting in the mailing list\nand creating an issue at Github with the description of, exactly, what you want\nto accomplish and why. Use cases are important for features to be accepted.\nHere you can see if there is consensus about your idea.\n\n2. If in step 1 you get an acknowledgment from the project leaders, use the following\nprocedure to submit a patch:\n    1. Fork Valkey on GitHub ([HOWTO](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo))\n    1. Create a topic branch (`git checkout -b my_branch`)\n    1. Make the needed changes and commit with a DCO. (`git commit -s`)\n    1. Push to your branch (`git push origin my_branch`)\n    1. Initiate a pull request on GitHub ([HOWTO](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request))\n    1. Done :)\n\n3. Keep in mind that we are very overloaded, so issues and PRs sometimes wait\nfor a *very* long time. However this is not a lack of interest, as the project\ngets more and more users, we find ourselves in a constant need to prioritize\ncertain issues/PRs over others. If you think your issue/PR is very important\ntry to popularize it, have other users commenting and sharing their point of\nview, and so forth. This helps.\n\n4. For minor fixes, open a pull request on GitHub.\n\nTo link a pull request to an existing issue, please write \"Fixes #xyz\" somewhere\nin the pull request description, where xyz is the issue number.\n\nThanks!\n",
+        "bytes": 5335,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/dicedb/dicedb/downstream%2F8.0/SECURITY.md",
+        "content": "## Reporting a Vulnerability\n\nIf you believe you've discovered a security vulnerability, please contact the Valkey team at security@lists.valkey.io.\nPlease *DO NOT* create an issue.\nWe follow a responsible disclosure procedure, so depending on the severity of the issue we may notify Valkey vendors about the issue before releasing it publicly.\nIf you would like to be added to our list of vendors, please reach out to the Valkey team at maintainers@lists.valkey.io.\n",
+        "bytes": 467,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/dicedb/dicedb/downstream%2F8.0/CODE_OF_CONDUCT.md",
+        "content": "Contributor Covenant Code of Conduct\nOur Pledge\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\nOur Standards\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\nand learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\noverall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\nadvances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\naddress, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\nprofessional setting\n\nEnforcement Responsibilities\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\nScope\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\nEnforcement\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\nthis email address: placeholderkv@gmail.com.\nAll complaints will be reviewed and investigated promptly and fairly.\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\nEnforcement Guidelines\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n1. Correction\nCommunity Impact: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\nConsequence: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n2. Warning\nCommunity Impact: A violation through a single incident or series\nof actions.\nConsequence: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n3. Temporary Ban\nCommunity Impact: A serious violation of community standards, including\nsustained inappropriate behavior.\nConsequence: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n4. Permanent Ban\nCommunity Impact: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\nConsequence: A permanent ban from any sort of public interaction within\nthe community.\nAttribution\nThis Code of Conduct is adapted from the Contributor Covenant,\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\nCommunity Impact Guidelines were inspired by Mozilla's code of conduct\nenforcement ladder.\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5032,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "DiceDB",
+        "level": 1,
+        "markdown": "DiceDB is a fork of [Valkey](https://valkey.io/) (a fork of Redis). DiceDB extends Valkey with additional capabilities while staying fully compatible with Valkey and Redis tooling and SDK ecosystem.\n\nThis is a quick start guide. For full documentation, visit [dicedb.io](https://dicedb.io).\n\nDiceDB builds on Valkey, so you may still see Valkey references in logs, metrics, and parts of the codebase.\n\n> [!NOTE]\n> DiceDB originally started as a Golang-based storage engine and offered reactivity and higher throughput as its core offering. That implementation is now archived: [dice-legacy](https://github.com/dicedb/dice-legacy). Selected features from the legacy engine will be gradually ported into the current codebase.\n\n## Get Started\n\nThe quickest and easiest way to start using DiceDB is with the official Docker image. It comes with everything pre-configured, so you can get up and running in seconds without worrying about setup details.\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb\n```\n\nThis command starts a DiceDB container with the `spill` module already enabled. By default, the spill module uses RocksDB and is configured with a maximum memory limit of 250MB.\n\n### Custom Configuration\n\nIf you prefer not to use the defaults and want to explicitly [configure DiceDB](https://dicedb.io/docs/conf), you can run DiceDB with explicit configuration\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb \\\n    dicedb-server \\\n      --port 6379 \\\n      --maxmemory 500mb \\\n      --protected-mode no\n```\n\nThis configuration sets:\n\n- DiceDB max memory limit to 500MB\n- Spill memory limit to 250MB\n\n## Running First Command\n\nOnce the container is running, connect to it, run the DiceDB CLI, and execute the commands.\n\n```bash\n$ docker exec -it dicedb-001 dicedb-cli\n> ping\n> set foo bar\n> get foo\n> incr counter\n```\n\n## What's Different\n\nDiceDB extends Valkey with the following key capabilities:\n\n- [dicedb-spill](https://github.com/dicedb/dicedb-spill) - transparently persists evicted keys to disk and restores them on cache misses, enabling larger working sets within fixed memory budgets.\n\n## Building DiceDB from Source\n\nDiceDB supports Linux, macOS, OpenBSD, NetBSD, and FreeBSD. Both little-endian and big-endian systems are supported, including 32-bit and 64-bit architectures.\n\nBasic build:\n\n```\nmake\nmake test\n```\n\nFor additional build and configuration options, refer to [DiceDB documentation](https://dicedb.io).\n\n## Running DiceDB\n\nStart server with default configuration:\n\n```\n./src/dicedb-server\n```\n\nStart with a configuration file:\n\n```\n./src/dicedb-server /path/to/valkey.conf\n```\n\nYou can also pass configuration options directly:\n\n```\n./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379\n./src/dicedb-server --loglevel debug\n```\n\nFor advanced configuration, refer to [DiceDB](https://dicedb.io) or [Valkey](https://valkey.io) documentation.\n\n## Using DiceDB\n\nUse `dicedb-cli` or any compatible client.\n\nExample:\n\n```\n./src/dicedb-cli\n\n> ping\n> set foo bar\n> get foo\n> incr counter\n```\n\n## Support\n\nDiceDB has a strong vision and roadmap. If you find DiceDB useful, please consider supporting us by starring this repo and [sponsoring us on GitHub](https://github.com/sponsors/arpitbbhayani).",
+        "plainText": "DiceDB is a fork of Valkey (a fork of Redis). DiceDB extends Valkey with additional capabilities while staying fully compatible with Valkey and Redis tooling and SDK ecosystem. This is a quick start guide. For full documentation, visit dicedb.io. DiceDB builds on Valkey, so you may still see Valkey references in logs, metrics, and parts of the codebase. > [!NOTE] > DiceDB originally started as a Golang-based storage engine and offered reactivity and higher throughput as its core offering. That implementation is now archived: dice-legacy. Selected features from the legacy engine will be gradually ported into the current codebase. ## Get Started The quickest and easiest way to start using DiceDB is with the official Docker image. It comes with everything pre-configured, so you can get up and running in seconds without worrying about setup details. bash docker run \\ --name dicedb-001 \\ -p 6379:6379 -v $(pwd)/data:/data/ \\ dicedb/dicedb This command starts a DiceDB container with the spill module already enabled. By default, the spill module uses RocksDB and is configured with a maximum memory limit of 250MB. ### Custom Configuration If you prefer not to use the defaults and want to explicitly configure DiceDB, you can run DiceDB with explicit configuration bash docker run \\ --name dicedb-001 \\ -p 6379:6379 -v $(pwd)/data:/data/ \\ dicedb/dicedb \\ dicedb-server \\ --port 6379 \\ --maxmemory 500mb \\ --protected-mode no This configuration sets: - DiceDB max memory limit to 500MB - Spill memory limit to 250MB ## Running First Command Once the container is running, connect to it, run the DiceDB CLI, and execute the commands. bash $ docker exec -it dicedb-001 dicedb-cli > ping > set foo bar > get foo > incr counter ## What's Different DiceDB extends Valkey with the following key capabilities: - dicedb-spill - transparently persists evicted keys to disk and restores them on cache misses, enabling larger working sets within fixed memory budgets. ## Building DiceDB from Source DiceDB supports Linux, macOS, OpenBSD, NetBSD, and FreeBSD. Both little-endian and big-endian systems are supported, including 32-bit and 64-bit architectures. Basic build: make make test For additional build and configuration options, refer to DiceDB documentation. ## Running DiceDB Start server with default configuration: ./src/dicedb-server Start with a configuration file: ./src/dicedb-server /path/to/valkey.conf You can also pass configuration options directly: ./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379 ./src/dicedb-server --loglevel debug For advanced configuration, refer to DiceDB or Valkey documentation. ## Using DiceDB Use dicedb-cli or any compatible client. Example: ./src/dicedb-cli > ping > set foo bar > get foo > incr counter ## Support DiceDB has a strong vision and roadmap. If you find DiceDB useful, please consider supporting us by starring this repo and sponsoring us on GitHub."
+      },
+      {
+        "title": "Get Started",
+        "level": 2,
+        "markdown": "The quickest and easiest way to start using DiceDB is with the official Docker image. It comes with everything pre-configured, so you can get up and running in seconds without worrying about setup details.\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb\n```\n\nThis command starts a DiceDB container with the `spill` module already enabled. By default, the spill module uses RocksDB and is configured with a maximum memory limit of 250MB.\n\n### Custom Configuration\n\nIf you prefer not to use the defaults and want to explicitly [configure DiceDB](https://dicedb.io/docs/conf), you can run DiceDB with explicit configuration\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb \\\n    dicedb-server \\\n      --port 6379 \\\n      --maxmemory 500mb \\\n      --protected-mode no\n```\n\nThis configuration sets:\n\n- DiceDB max memory limit to 500MB\n- Spill memory limit to 250MB",
+        "plainText": "The quickest and easiest way to start using DiceDB is with the official Docker image. It comes with everything pre-configured, so you can get up and running in seconds without worrying about setup details. bash docker run \\ --name dicedb-001 \\ -p 6379:6379 -v $(pwd)/data:/data/ \\ dicedb/dicedb This command starts a DiceDB container with the spill module already enabled. By default, the spill module uses RocksDB and is configured with a maximum memory limit of 250MB. ### Custom Configuration If you prefer not to use the defaults and want to explicitly configure DiceDB, you can run DiceDB with explicit configuration bash docker run \\ --name dicedb-001 \\ -p 6379:6379 -v $(pwd)/data:/data/ \\ dicedb/dicedb \\ dicedb-server \\ --port 6379 \\ --maxmemory 500mb \\ --protected-mode no This configuration sets: - DiceDB max memory limit to 500MB - Spill memory limit to 250MB"
+      },
+      {
+        "title": "Custom Configuration",
+        "level": 3,
+        "markdown": "If you prefer not to use the defaults and want to explicitly [configure DiceDB](https://dicedb.io/docs/conf), you can run DiceDB with explicit configuration\n\n```bash\ndocker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb \\\n    dicedb-server \\\n      --port 6379 \\\n      --maxmemory 500mb \\\n      --protected-mode no\n```\n\nThis configuration sets:\n\n- DiceDB max memory limit to 500MB\n- Spill memory limit to 250MB",
+        "plainText": "If you prefer not to use the defaults and want to explicitly configure DiceDB, you can run DiceDB with explicit configuration bash docker run \\ --name dicedb-001 \\ -p 6379:6379 -v $(pwd)/data:/data/ \\ dicedb/dicedb \\ dicedb-server \\ --port 6379 \\ --maxmemory 500mb \\ --protected-mode no This configuration sets: - DiceDB max memory limit to 500MB - Spill memory limit to 250MB"
+      },
+      {
+        "title": "Running First Command",
+        "level": 2,
+        "markdown": "Once the container is running, connect to it, run the DiceDB CLI, and execute the commands.\n\n```bash\n$ docker exec -it dicedb-001 dicedb-cli\n> ping\n> set foo bar\n> get foo\n> incr counter\n```",
+        "plainText": "Once the container is running, connect to it, run the DiceDB CLI, and execute the commands. bash $ docker exec -it dicedb-001 dicedb-cli > ping > set foo bar > get foo > incr counter"
+      },
+      {
+        "title": "What's Different",
+        "level": 2,
+        "markdown": "DiceDB extends Valkey with the following key capabilities:\n\n- [dicedb-spill](https://github.com/dicedb/dicedb-spill) - transparently persists evicted keys to disk and restores them on cache misses, enabling larger working sets within fixed memory budgets.",
+        "plainText": "DiceDB extends Valkey with the following key capabilities: - dicedb-spill - transparently persists evicted keys to disk and restores them on cache misses, enabling larger working sets within fixed memory budgets."
+      },
+      {
+        "title": "Building DiceDB from Source",
+        "level": 2,
+        "markdown": "DiceDB supports Linux, macOS, OpenBSD, NetBSD, and FreeBSD. Both little-endian and big-endian systems are supported, including 32-bit and 64-bit architectures.\n\nBasic build:\n\n```\nmake\nmake test\n```\n\nFor additional build and configuration options, refer to [DiceDB documentation](https://dicedb.io).",
+        "plainText": "DiceDB supports Linux, macOS, OpenBSD, NetBSD, and FreeBSD. Both little-endian and big-endian systems are supported, including 32-bit and 64-bit architectures. Basic build: make make test For additional build and configuration options, refer to DiceDB documentation."
+      },
+      {
+        "title": "Running DiceDB",
+        "level": 2,
+        "markdown": "Start server with default configuration:\n\n```\n./src/dicedb-server\n```\n\nStart with a configuration file:\n\n```\n./src/dicedb-server /path/to/valkey.conf\n```\n\nYou can also pass configuration options directly:\n\n```\n./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379\n./src/dicedb-server --loglevel debug\n```\n\nFor advanced configuration, refer to [DiceDB](https://dicedb.io) or [Valkey](https://valkey.io) documentation.",
+        "plainText": "Start server with default configuration: ./src/dicedb-server Start with a configuration file: ./src/dicedb-server /path/to/valkey.conf You can also pass configuration options directly: ./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379 ./src/dicedb-server --loglevel debug For advanced configuration, refer to DiceDB or Valkey documentation."
+      },
+      {
+        "title": "Using DiceDB",
+        "level": 2,
+        "markdown": "Use `dicedb-cli` or any compatible client.\n\nExample:\n\n```\n./src/dicedb-cli\n\n> ping\n> set foo bar\n> get foo\n> incr counter\n```",
+        "plainText": "Use dicedb-cli or any compatible client. Example: ./src/dicedb-cli > ping > set foo bar > get foo > incr counter"
+      },
+      {
+        "title": "Support",
+        "level": 2,
+        "markdown": "DiceDB has a strong vision and roadmap. If you find DiceDB useful, please consider supporting us by starring this repo and [sponsoring us on GitHub](https://github.com/sponsors/arpitbbhayani).",
+        "plainText": "DiceDB has a strong vision and roadmap. If you find DiceDB useful, please consider supporting us by starring this repo and sponsoring us on GitHub."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "docker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb",
+        "lineStart": 17,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "docker run \\\n    --name dicedb-001 \\\n    -p 6379:6379 -v $(pwd)/data:/data/ \\\n    dicedb/dicedb \\\n    dicedb-server \\\n      --port 6379 \\\n      --maxmemory 500mb \\\n      --protected-mode no",
+        "lineStart": 30,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "$ docker exec -it dicedb-001 dicedb-cli\n> ping\n> set foo bar\n> get foo\n> incr counter",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "make\nmake test",
+        "lineStart": 70,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "./src/dicedb-server",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "./src/dicedb-server /path/to/valkey.conf",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "./src/dicedb-server --port 9999 --replicaof 127.0.0.1 6379\n./src/dicedb-server --loglevel debug",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "./src/dicedb-cli\n\n> ping\n> set foo bar\n> get foo\n> incr counter",
+        "lineStart": 106,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

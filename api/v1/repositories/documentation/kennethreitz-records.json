@@ -1,0 +1,142 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-kennethreitz-records",
+    "slug": "kennethreitz-records",
+    "fullName": "kennethreitz/records",
+    "repositoryUrl": "https://github.com/kennethreitz/records",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/kennethreitz/records/master/README.md",
+      "bytes": 4763,
+      "truncated": false,
+      "content": "# Records: SQL for Humans™\n\n[![image](https://img.shields.io/pypi/v/records.svg)](https://pypi.python.org/pypi/records)\n\n**Records is a very simple, but powerful, library for making raw SQL\nqueries to most relational databases.**\n\n![image](https://farm1.staticflickr.com/569/33085227621_7e8da49b90_k_d.jpg)\n\nJust write SQL. No bells, no whistles. This common task can be\nsurprisingly difficult with the standard tools available. This library\nstrives to make this workflow as simple as possible, while providing an\nelegant interface to work with your query results.\n\n*Database support includes RedShift, Postgres, MySQL, SQLite, Oracle,\nand MS-SQL (drivers not included).*\n\n## ☤ The Basics\n\nWe know how to write SQL, so let's send some to our database:\n\n``` python\nimport records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')\n```\n\nGrab one row at a time:\n\n``` python\n>>> rows[0]\n<Record {\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}>\n```\n\nOr iterate over them:\n\n``` python\nfor r in rows:\n    print(r.name, r.user_email)\n```\n\nValues can be accessed many ways: `row.user_email`, `row['user_email']`,\nor `row[3]`.\n\nFields with non-alphanumeric characters (like spaces) are also fully\nsupported.\n\nOr store a copy of your record collection for later reference:\n\n``` python\n>>> rows.all()\n[<Record {\"username\": ...}>, <Record {\"username\": ...}>, <Record {\"username\": ...}>, ...]\n```\n\nIf you're only expecting one result:\n\n``` python\n>>> rows.first()\n<Record {\"username\": ...}>\n```\n\nOther options include `rows.as_dict()` and `rows.as_dict(ordered=True)`.\n\n## ☤ Features\n\n-   Iterated rows are cached for future reference.\n-   `$DATABASE_URL` environment variable support.\n-   Convenience `Database.get_table_names` method.\n-   Command-line <span class=\"title-ref\">records</span> tool for\n    exporting queries.\n-   Safe parameterization:\n    `Database.query('life=:everything', everything=42)`.\n-   Queries can be passed as strings or filenames, parameters supported.\n-   Transactions: `t = Database.transaction(); t.commit()`.\n-   Bulk actions: `Database.bulk_query()` &\n    `Database.bulk_query_file()`.\n\nRecords is proudly powered by [SQLAlchemy](http://www.sqlalchemy.org)\nand [Tablib](https://tablib.readthedocs.io/en/latest/).\n\n## ☤ Data Export Functionality\n\nRecords also features full Tablib integration, and allows you to export\nyour results to CSV, XLS, JSON, HTML Tables, YAML, or Pandas DataFrames\nwith a single line of code. Excellent for sharing data with friends, or\ngenerating reports.\n\n``` pycon\n>>> print(rows.dataset)\nusername|active|name      |user_email       |timezone\n--------|------|----------|-----------------|--------------------------\nmodel-t |True  |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202\n...\n```\n\n**Comma Separated Values (CSV)**\n\n``` pycon\n>>> print(rows.export('csv'))\nusername,active,name,user_email,timezone\nmodel-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202\n...\n```\n\n**YAML Ain't Markup Language (YAML)**\n\n``` python\n>>> print(rows.export('yaml'))\n- {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t}\n...\n```\n\n**JavaScript Object Notation (JSON)**\n\n``` python\n>>> print(rows.export('json'))\n[{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...]\n```\n\n**Microsoft Excel (xls, xlsx)**\n\n``` python\nwith open('report.xls', 'wb') as f:\n    f.write(rows.export('xls'))\n```\n\n**Pandas DataFrame**\n\n``` python\n>>> rows.export('df')\n    username  active       name        user_email                   timezone\n0    model-t    True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202\n```\n\nYou get the point. All other features of Tablib are also available, so\nyou can sort results, add/remove columns/rows, remove duplicates,\ntranspose the table, add separators, slice data by column, and more.\n\nSee the [Tablib Documentation](https://tablib.readthedocs.io/) for more\ndetails.\n\n## ☤ Installation\n\nOf course, the recommended installation method is\n[pipenv](http://pipenv.org):\n\n    $ pipenv install records[pandas]\n    ✨🍰✨\n\n## ☤ Thank You\n\nThanks for checking this library out! I hope you find it useful.\n\nOf course, there's always room for improvement. Feel free to [open an\nissue](https://github.com/kennethreitz/records/issues) so we can make\nRecords better, stronger, faster.\n\n--------------\n\n[![Star History Chart](https://api.star-history.com/svg?repos=kennethreitz/records&type=Date)](https://star-history.com/#kennethreitz/records&Date)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Records: SQL for Humans™",
+        "level": 1,
+        "markdown": "[![image](https://img.shields.io/pypi/v/records.svg)](https://pypi.python.org/pypi/records)\n\n**Records is a very simple, but powerful, library for making raw SQL\nqueries to most relational databases.**\n\n![image](https://farm1.staticflickr.com/569/33085227621_7e8da49b90_k_d.jpg)\n\nJust write SQL. No bells, no whistles. This common task can be\nsurprisingly difficult with the standard tools available. This library\nstrives to make this workflow as simple as possible, while providing an\nelegant interface to work with your query results.\n\n*Database support includes RedShift, Postgres, MySQL, SQLite, Oracle,\nand MS-SQL (drivers not included).*\n\n## ☤ The Basics\n\nWe know how to write SQL, so let's send some to our database:\n\n``` python\nimport records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')\n```\n\nGrab one row at a time:\n\n``` python\n>>> rows[0]\n<Record {\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}>\n```\n\nOr iterate over them:\n\n``` python\nfor r in rows:\n    print(r.name, r.user_email)\n```\n\nValues can be accessed many ways: `row.user_email`, `row['user_email']`,\nor `row[3]`.\n\nFields with non-alphanumeric characters (like spaces) are also fully\nsupported.\n\nOr store a copy of your record collection for later reference:\n\n``` python\n>>> rows.all()\n[<Record {\"username\": ...}>, <Record {\"username\": ...}>, <Record {\"username\": ...}>, ...]\n```\n\nIf you're only expecting one result:\n\n``` python\n>>> rows.first()\n<Record {\"username\": ...}>\n```\n\nOther options include `rows.as_dict()` and `rows.as_dict(ordered=True)`.\n\n## ☤ Features\n\n-   Iterated rows are cached for future reference.\n-   `$DATABASE_URL` environment variable support.\n-   Convenience `Database.get_table_names` method.\n-   Command-line <span class=\"title-ref\">records</span> tool for\n    exporting queries.\n-   Safe parameterization:\n    `Database.query('life=:everything', everything=42)`.\n-   Queries can be passed as strings or filenames, parameters supported.\n-   Transactions: `t = Database.transaction(); t.commit()`.\n-   Bulk actions: `Database.bulk_query()` &\n    `Database.bulk_query_file()`.\n\nRecords is proudly powered by [SQLAlchemy](http://www.sqlalchemy.org)\nand [Tablib](https://tablib.readthedocs.io/en/latest/).\n\n## ☤ Data Export Functionality\n\nRecords also features full Tablib integration, and allows you to export\nyour results to CSV, XLS, JSON, HTML Tables, YAML, or Pandas DataFrames\nwith a single line of code. Excellent for sharing data with friends, or\ngenerating reports.\n\n``` pycon\n>>> print(rows.dataset)\nusername|active|name      |user_email       |timezone\n--------|------|----------|-----------------|--------------------------\nmodel-t |True  |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202\n...\n```\n\n**Comma Separated Values (CSV)**\n\n``` pycon\n>>> print(rows.export('csv'))\nusername,active,name,user_email,timezone\nmodel-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202\n...\n```\n\n**YAML Ain't Markup Language (YAML)**\n\n``` python\n>>> print(rows.export('yaml'))\n- {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t}\n...\n```\n\n**JavaScript Object Notation (JSON)**\n\n``` python\n>>> print(rows.export('json'))\n[{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...]\n```\n\n**Microsoft Excel (xls, xlsx)**\n\n``` python\nwith open('report.xls', 'wb') as f:\n    f.write(rows.export('xls'))\n```\n\n**Pandas DataFrame**\n\n``` python\n>>> rows.export('df')\n    username  active       name        user_email                   timezone\n0    model-t    True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202\n```\n\nYou get the point. All other features of Tablib are also available, so\nyou can sort results, add/remove columns/rows, remove duplicates,\ntranspose the table, add separators, slice data by column, and more.\n\nSee the [Tablib Documentation](https://tablib.readthedocs.io/) for more\ndetails.\n\n## ☤ Installation\n\nOf course, the recommended installation method is\n[pipenv](http://pipenv.org):\n\n    $ pipenv install records[pandas]\n    ✨🍰✨\n\n## ☤ Thank You\n\nThanks for checking this library out! I hope you find it useful.\n\nOf course, there's always room for improvement. Feel free to [open an\nissue](https://github.com/kennethreitz/records/issues) so we can make\nRecords better, stronger, faster.\n\n--------------\n\n[![Star History Chart](https://api.star-history.com/svg?repos=kennethreitz/records&type=Date)](https://star-history.com/#kennethreitz/records&Date)",
+        "plainText": "**Records is a very simple, but powerful, library for making raw SQL queries to most relational databases.** Just write SQL. No bells, no whistles. This common task can be surprisingly difficult with the standard tools available. This library strives to make this workflow as simple as possible, while providing an elegant interface to work with your query results. *Database support includes RedShift, Postgres, MySQL, SQLite, Oracle, and MS-SQL (drivers not included).* ## ☤ The Basics We know how to write SQL, so let's send some to our database: python import records db = records.Database('postgres://...') rows = db.query('select * from active_users') # or db.query_file('sqls/active-users.sql') Grab one row at a time: python >>> rows[0] Or iterate over them: python for r in rows: print(r.name, r.user_email) Values can be accessed many ways: row.user_email, row['user_email'], or row[3]. Fields with non-alphanumeric characters (like spaces) are also fully supported. Or store a copy of your record collection for later reference: python >>> rows.all() [ , , , ...] If you're only expecting one result: python >>> rows.first() Other options include rows.as_dict() and rows.as_dict(ordered=True). ## ☤ Features - Iterated rows are cached for future reference. - $DATABASE_URL environment variable support. - Convenience Database.get_table_names method. - Command-line records tool for exporting queries. - Safe parameterization: Database.query('life=:everything', everything=42). - Queries can be passed as strings or filenames, parameters supported. - Transactions: t = Database.transaction(); t.commit(). - Bulk actions: Database.bulk_query() & Database.bulk_query_file(). Records is proudly powered by SQLAlchemy and Tablib. ## ☤ Data Export Functionality Records also features full Tablib integration, and allows you to export your results to CSV, XLS, JSON, HTML Tables, YAML, or Pandas DataFrames with a single line of code. Excellent for sharing data with friends, or generating reports. pycon >>> print(rows.dataset) username|active|name |user_email |timezone --------|------|----------|-----------------|-------------------------- model-t |True |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202 ... **Comma Separated Values (CSV)** pycon >>> print(rows.export('csv')) username,active,name,user_email,timezone model-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202 ... **YAML Ain't Markup Language (YAML)** python >>> print(rows.export('yaml')) - {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t} ... **JavaScript Object Notation (JSON)** python >>> print(rows.export('json')) [{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...] **Microsoft Excel (xls, xlsx)** python with open('report.xls', 'wb') as f: f.write(rows.export('xls')) **Pandas DataFrame** python >>> rows.export('df') username active name user_email timezone 0 model-t True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202 You get the point. All other features of Tablib are also available, so you can sort results, add/remove columns/rows, remove duplicates, transpose the table, add separators, slice data by column, and more. See the Tablib Documentation for more details. ## ☤ Installation Of course, the recommended installation method is pipenv: $ pipenv install records[pandas] ✨🍰✨ ## ☤ Thank You Thanks for checking this library out! I hope you find it useful. Of course, there's always room for improvement. Feel free to open an issue so we can make Records better, stronger, faster. --------------"
+      },
+      {
+        "title": "☤ The Basics",
+        "level": 2,
+        "markdown": "We know how to write SQL, so let's send some to our database:\n\n``` python\nimport records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')\n```\n\nGrab one row at a time:\n\n``` python\n>>> rows[0]\n<Record {\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}>\n```\n\nOr iterate over them:\n\n``` python\nfor r in rows:\n    print(r.name, r.user_email)\n```\n\nValues can be accessed many ways: `row.user_email`, `row['user_email']`,\nor `row[3]`.\n\nFields with non-alphanumeric characters (like spaces) are also fully\nsupported.\n\nOr store a copy of your record collection for later reference:\n\n``` python\n>>> rows.all()\n[<Record {\"username\": ...}>, <Record {\"username\": ...}>, <Record {\"username\": ...}>, ...]\n```\n\nIf you're only expecting one result:\n\n``` python\n>>> rows.first()\n<Record {\"username\": ...}>\n```\n\nOther options include `rows.as_dict()` and `rows.as_dict(ordered=True)`.",
+        "plainText": "We know how to write SQL, so let's send some to our database: python import records db = records.Database('postgres://...') rows = db.query('select * from active_users') # or db.query_file('sqls/active-users.sql') Grab one row at a time: python >>> rows[0] Or iterate over them: python for r in rows: print(r.name, r.user_email) Values can be accessed many ways: row.user_email, row['user_email'], or row[3]. Fields with non-alphanumeric characters (like spaces) are also fully supported. Or store a copy of your record collection for later reference: python >>> rows.all() [ , , , ...] If you're only expecting one result: python >>> rows.first() Other options include rows.as_dict() and rows.as_dict(ordered=True)."
+      },
+      {
+        "title": "☤ Features",
+        "level": 2,
+        "markdown": "-   Iterated rows are cached for future reference.\n-   `$DATABASE_URL` environment variable support.\n-   Convenience `Database.get_table_names` method.\n-   Command-line <span class=\"title-ref\">records</span> tool for\n    exporting queries.\n-   Safe parameterization:\n    `Database.query('life=:everything', everything=42)`.\n-   Queries can be passed as strings or filenames, parameters supported.\n-   Transactions: `t = Database.transaction(); t.commit()`.\n-   Bulk actions: `Database.bulk_query()` &\n    `Database.bulk_query_file()`.\n\nRecords is proudly powered by [SQLAlchemy](http://www.sqlalchemy.org)\nand [Tablib](https://tablib.readthedocs.io/en/latest/).",
+        "plainText": "- Iterated rows are cached for future reference. - $DATABASE_URL environment variable support. - Convenience Database.get_table_names method. - Command-line records tool for exporting queries. - Safe parameterization: Database.query('life=:everything', everything=42). - Queries can be passed as strings or filenames, parameters supported. - Transactions: t = Database.transaction(); t.commit(). - Bulk actions: Database.bulk_query() & Database.bulk_query_file(). Records is proudly powered by SQLAlchemy and Tablib."
+      },
+      {
+        "title": "☤ Data Export Functionality",
+        "level": 2,
+        "markdown": "Records also features full Tablib integration, and allows you to export\nyour results to CSV, XLS, JSON, HTML Tables, YAML, or Pandas DataFrames\nwith a single line of code. Excellent for sharing data with friends, or\ngenerating reports.\n\n``` pycon\n>>> print(rows.dataset)\nusername|active|name      |user_email       |timezone\n--------|------|----------|-----------------|--------------------------\nmodel-t |True  |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202\n...\n```\n\n**Comma Separated Values (CSV)**\n\n``` pycon\n>>> print(rows.export('csv'))\nusername,active,name,user_email,timezone\nmodel-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202\n...\n```\n\n**YAML Ain't Markup Language (YAML)**\n\n``` python\n>>> print(rows.export('yaml'))\n- {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t}\n...\n```\n\n**JavaScript Object Notation (JSON)**\n\n``` python\n>>> print(rows.export('json'))\n[{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...]\n```\n\n**Microsoft Excel (xls, xlsx)**\n\n``` python\nwith open('report.xls', 'wb') as f:\n    f.write(rows.export('xls'))\n```\n\n**Pandas DataFrame**\n\n``` python\n>>> rows.export('df')\n    username  active       name        user_email                   timezone\n0    model-t    True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202\n```\n\nYou get the point. All other features of Tablib are also available, so\nyou can sort results, add/remove columns/rows, remove duplicates,\ntranspose the table, add separators, slice data by column, and more.\n\nSee the [Tablib Documentation](https://tablib.readthedocs.io/) for more\ndetails.",
+        "plainText": "Records also features full Tablib integration, and allows you to export your results to CSV, XLS, JSON, HTML Tables, YAML, or Pandas DataFrames with a single line of code. Excellent for sharing data with friends, or generating reports. pycon >>> print(rows.dataset) username|active|name |user_email |timezone --------|------|----------|-----------------|-------------------------- model-t |True |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202 ... **Comma Separated Values (CSV)** pycon >>> print(rows.export('csv')) username,active,name,user_email,timezone model-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202 ... **YAML Ain't Markup Language (YAML)** python >>> print(rows.export('yaml')) - {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t} ... **JavaScript Object Notation (JSON)** python >>> print(rows.export('json')) [{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...] **Microsoft Excel (xls, xlsx)** python with open('report.xls', 'wb') as f: f.write(rows.export('xls')) **Pandas DataFrame** python >>> rows.export('df') username active name user_email timezone 0 model-t True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202 You get the point. All other features of Tablib are also available, so you can sort results, add/remove columns/rows, remove duplicates, transpose the table, add separators, slice data by column, and more. See the Tablib Documentation for more details."
+      },
+      {
+        "title": "☤ Installation",
+        "level": 2,
+        "markdown": "Of course, the recommended installation method is\n[pipenv](http://pipenv.org):\n\n    $ pipenv install records[pandas]\n    ✨🍰✨",
+        "plainText": "Of course, the recommended installation method is pipenv: $ pipenv install records[pandas] ✨🍰✨"
+      },
+      {
+        "title": "☤ Thank You",
+        "level": 2,
+        "markdown": "Thanks for checking this library out! I hope you find it useful.\n\nOf course, there's always room for improvement. Feel free to [open an\nissue](https://github.com/kennethreitz/records/issues) so we can make\nRecords better, stronger, faster.\n\n--------------\n\n[![Star History Chart](https://api.star-history.com/svg?repos=kennethreitz/records&type=Date)](https://star-history.com/#kennethreitz/records&Date)",
+        "plainText": "Thanks for checking this library out! I hope you find it useful. Of course, there's always room for improvement. Feel free to open an issue so we can make Records better, stronger, faster. --------------"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "import records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')",
+        "lineStart": 23,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "python",
+        "code": ">>> rows[0]\n<Record {\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}>",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "for r in rows:\n    print(r.name, r.user_email)",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": ">>> rows.all()\n[<Record {\"username\": ...}>, <Record {\"username\": ...}>, <Record {\"username\": ...}>, ...]",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": ">>> rows.first()\n<Record {\"username\": ...}>",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "pycon",
+        "code": ">>> print(rows.dataset)\nusername|active|name      |user_email       |timezone\n--------|------|----------|-----------------|--------------------------\nmodel-t |True  |Henry Ford|model-t@gmail.com|2016-02-06 22:28:23.894202\n...",
+        "lineStart": 90,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "pycon",
+        "code": ">>> print(rows.export('csv'))\nusername,active,name,user_email,timezone\nmodel-t,True,Henry Ford,model-t@gmail.com,2016-02-06 22:28:23.894202\n...",
+        "lineStart": 100,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": ">>> print(rows.export('yaml'))\n- {active: true, name: Henry Ford, timezone: '2016-02-06 22:28:23.894202', user_email: model-t@gmail.com, username: model-t}\n...",
+        "lineStart": 109,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": ">>> print(rows.export('json'))\n[{\"username\": \"model-t\", \"active\": true, \"name\": \"Henry Ford\", \"user_email\": \"model-t@gmail.com\", \"timezone\": \"2016-02-06 22:28:23.894202\"}, ...]",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "with open('report.xls', 'wb') as f:\n    f.write(rows.export('xls'))",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "python",
+        "code": ">>> rows.export('df')\n    username  active       name        user_email                   timezone\n0    model-t    True Henry Ford model-t@gmail.com 2016-02-06 22:28:23.894202",
+        "lineStart": 131,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

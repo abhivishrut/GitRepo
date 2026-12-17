@@ -1,0 +1,119 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-yshrsmz-keyboardvisibilityevent",
+    "slug": "yshrsmz-keyboardvisibilityevent",
+    "fullName": "yshrsmz/KeyboardVisibilityEvent",
+    "repositoryUrl": "https://github.com/yshrsmz/KeyboardVisibilityEvent",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/yshrsmz/KeyboardVisibilityEvent/master/README.md",
+      "bytes": 3792,
+      "truncated": false,
+      "content": "KeyboardVisibilityEvent\n===\n\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-KeyboardVisibilityEvent-green.svg?style=flat)](https://android-arsenal.com/details/1/2519)\n[![Android Gems](http://www.android-gems.com/badge/yshrsmz/KeyboardVisibilityEvent.svg?branch=master)](http://www.android-gems.com/lib/yshrsmz/KeyboardVisibilityEvent)\n[![Maven Central](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent/badge.svg)](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent)\n\nAndroid Library to handle soft keyboard visibility change event.\nshow/hide keyboard method is also included.\n\n## Library's status\n\nCurrently I don't have enough time to maintain this library, so I leave this as it is.  \nI'm going to merge PRs when they arrive though ;)\n\n## Features\n- handle keyboard visibility change\n- check if keyboard is currently visible\n- show/hide keyboard(check UIUtil.java)\n\n_Please note that as described in this [issue](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/1), currently the library cannot detect visibility change when the activity's `windowSoftInputMode` do not change Activity's height(such as `adjustNothing`)._\n\n## Installation\n\nAAR is distributed via Maven Central. The latest version is [![Maven Central](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent/badge.svg)](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent)\n\n```groovy\ndependencies {\n    compile 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:LATEST_VERSION'\n}\n```\n\n## Usage\n\ncheck out sample project!\n\n### Add event listener for keyboard change event\n\n#### Automatically unregistering the event on the Activity's onDestroy\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Automatically unregistering the event on the LifecycleOwner's `ON_DESTROY`\n\nThis is convenient when you want to KeyboardVisibilityEvent from a Fragment.\n\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        getLifecycleOwner(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Manually unregistering the event\n```java\n// get Unregistrar\nUnregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n\n// call this method when you don't need the event listener anymore\nunregistrar.unregister();\n```\n\n## License\n\n    Copyright 2015-2021 Shimizu Yasuhiro (yshrsmz)\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/yshrsmz/KeyboardVisibilityEvent/master/CHANGELOG.md",
+        "content": "Change Log\n==========\n\nVersion 3.0.0-RC3 *(2021-02-12)*\n--------------------------------\n\n- Update library to no longer pull dependencies from JCenter in preparation for its shutdown on May 1, 2021. Thanks [@barnhill](https://github.com/barnhill)!\n- Moved to Maven Central\n- Kotlin 1.4.30\n- targetSdkVersion is now 30\n- Android Gradle Plugin 4.1.2\n- androidx.lifecycle 2.3.0\n- Disable BuildConfig generation\n- Mark interface with fun for SAM conversion. Thanks [@starsep](https://github.com/starsep)!\n- Use rootView instead of first child to fix [#61]. Thanks [@kuno](https://github.com/kuno)!\n\n\nVersion 3.0.0-RC2 *(2020-02-28)*\n--------------------------------\n\n- Add missing javadoc.jar and sources.jar\n- Improve status bar height calculation logic [#57](https://github.com/yshrsmz/KeyboardVisibilityEvent/pull/57). Thanks [@anoop44](https://github.com/anoop44)!\n- Fix an wrong method signature [#58](https://github.com/yshrsmz/KeyboardVisibilityEvent/pull/58). Thanks [@bensmiley](https://github.com/bensmiley)!\n\n\nVersion 3.0.0-RC1 *(2020-02-14)*\n----------------------------\n\n- Library converted to Kotlin(v1.3.61)\n- Update targetSdkVersion to 29\n- Android Gradle Plugin 3.5.3\n- Added support for Architecture Components Lifecycle [#48](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/48). Thanks [@kletzander](https://github.com/kletzander)!\n- Exclude the height of status bar and ActionBar from the height diff calculation to fix [#41](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/41). Thanks [@anoop44](https://github.com/anoop44)!\n\n\nVersion 2.3.0 *(2019-04-09)*\n----------------------------\n\n- Check `SOFT_INPUT_ADJUST_NOTHING` explicitly to fix [#37](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/37) and [#38](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/38). Thanks to [@alzhuravlev](https://github.com/alzhuravlev) for the fix!\n\n\nVersion 2.2.1 *(2019-01-22)*\n----------------------------\n\n- Added logic to handle softInputMode with keyboard state flags. (windowSoftInputMode=\"adjustResize|stateHidden\" or similar values will not crash anymore and keyboard visibility changes will be detected properly)\n\n\nVersion 2.2.0 *(2018-12-11)*\n----------------------------\n\n- Update targetSdkVersion to 28\n- Use ratio rather than constant value to detect keyboard visibility change [#25](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/25)\n\n\nVersion 2.1.0 *(2017-03-06)*\n----------------------------\n\n- Add `Unregistrar registerEventListener(Activity, KeyboardVisibilityEventListener)` to manually unregister event([#18](https://github.com/yshrsmz/KeyboardVisibilityEvent/pull/18)). Thanks to [@anoop44](https://github.com/anoop44) for the awesome PR!\n\n\nVersion 2.0.1 *(2017-01-06)*\n----------------------------\n\n- Fix keyboard not properly detected in some situation([#7](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/7) and [#8](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/8)). Thanks to [@UsherBaby](https://github.com/UsherBaby) for the fix!\n\nVersion 2.0.0 *(2016-08-20)*\n----------------------------\n\n- Moved to jCenter\n- Min SDK 14\n- Auto unregister event upon target Activity's onDestroy\n- Updated tools\n\n\nVersion 1.0.1 *(2015-10-26)*\n----------------------------\n\n- Min SDK 9\n\n\n\nVersion 1.0.0 *(2015-03-20)*\n----------------------------\n\n- Initial Release\n\n",
+        "bytes": 3350,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Library's status",
+        "level": 2,
+        "markdown": "Currently I don't have enough time to maintain this library, so I leave this as it is.  \nI'm going to merge PRs when they arrive though ;)",
+        "plainText": "Currently I don't have enough time to maintain this library, so I leave this as it is. I'm going to merge PRs when they arrive though ;)"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- handle keyboard visibility change\n- check if keyboard is currently visible\n- show/hide keyboard(check UIUtil.java)\n\n_Please note that as described in this [issue](https://github.com/yshrsmz/KeyboardVisibilityEvent/issues/1), currently the library cannot detect visibility change when the activity's `windowSoftInputMode` do not change Activity's height(such as `adjustNothing`)._",
+        "plainText": "- handle keyboard visibility change - check if keyboard is currently visible - show/hide keyboard(check UIUtil.java) _Please note that as described in this issue, currently the library cannot detect visibility change when the activity's windowSoftInputMode do not change Activity's height(such as adjustNothing)._"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "AAR is distributed via Maven Central. The latest version is [![Maven Central](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent/badge.svg)](https://maven-badges.herokuapp.com/maven-central/net.yslibrary.keyboardvisibilityevent/keyboardvisibilityevent)\n\n```groovy\ndependencies {\n    compile 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:LATEST_VERSION'\n}\n```",
+        "plainText": "AAR is distributed via Maven Central. The latest version is groovy dependencies { compile 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:LATEST_VERSION' }"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "check out sample project!\n\n### Add event listener for keyboard change event\n\n#### Automatically unregistering the event on the Activity's onDestroy\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Automatically unregistering the event on the LifecycleOwner's `ON_DESTROY`\n\nThis is convenient when you want to KeyboardVisibilityEvent from a Fragment.\n\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        getLifecycleOwner(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Manually unregistering the event\n```java\n// get Unregistrar\nUnregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n\n// call this method when you don't need the event listener anymore\nunregistrar.unregister();\n```",
+        "plainText": "check out sample project! ### Add event listener for keyboard change event #### Automatically unregistering the event on the Activity's onDestroy java KeyboardVisibilityEvent.setEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); #### Automatically unregistering the event on the LifecycleOwner's ON_DESTROY This is convenient when you want to KeyboardVisibilityEvent from a Fragment. java KeyboardVisibilityEvent.setEventListener( getActivity(), getLifecycleOwner(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); #### Manually unregistering the event java // get Unregistrar Unregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); // call this method when you don't need the event listener anymore unregistrar.unregister();"
+      },
+      {
+        "title": "Add event listener for keyboard change event",
+        "level": 3,
+        "markdown": "#### Automatically unregistering the event on the Activity's onDestroy\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Automatically unregistering the event on the LifecycleOwner's `ON_DESTROY`\n\nThis is convenient when you want to KeyboardVisibilityEvent from a Fragment.\n\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        getLifecycleOwner(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```\n\n#### Manually unregistering the event\n```java\n// get Unregistrar\nUnregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n\n// call this method when you don't need the event listener anymore\nunregistrar.unregister();\n```",
+        "plainText": "#### Automatically unregistering the event on the Activity's onDestroy java KeyboardVisibilityEvent.setEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); #### Automatically unregistering the event on the LifecycleOwner's ON_DESTROY This is convenient when you want to KeyboardVisibilityEvent from a Fragment. java KeyboardVisibilityEvent.setEventListener( getActivity(), getLifecycleOwner(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); #### Manually unregistering the event java // get Unregistrar Unregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); // call this method when you don't need the event listener anymore unregistrar.unregister();"
+      },
+      {
+        "title": "Automatically unregistering the event on the Activity's onDestroy",
+        "level": 4,
+        "markdown": "```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```",
+        "plainText": "java KeyboardVisibilityEvent.setEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } });"
+      },
+      {
+        "title": "Automatically unregistering the event on the LifecycleOwner's `ON_DESTROY`",
+        "level": 4,
+        "markdown": "This is convenient when you want to KeyboardVisibilityEvent from a Fragment.\n\n```java\nKeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        getLifecycleOwner(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n```",
+        "plainText": "This is convenient when you want to KeyboardVisibilityEvent from a Fragment. java KeyboardVisibilityEvent.setEventListener( getActivity(), getLifecycleOwner(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } });"
+      },
+      {
+        "title": "Manually unregistering the event",
+        "level": 4,
+        "markdown": "```java\n// get Unregistrar\nUnregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n\n// call this method when you don't need the event listener anymore\nunregistrar.unregister();\n```",
+        "plainText": "java // get Unregistrar Unregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener( getActivity(), new KeyboardVisibilityEventListener() { @Override public void onVisibilityChanged(boolean isOpen) { // some code depending on keyboard visiblity status } }); // call this method when you don't need the event listener anymore unregistrar.unregister();"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Copyright 2015-2021 Shimizu Yasuhiro (yshrsmz)\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "Copyright 2015-2021 Shimizu Yasuhiro (yshrsmz) Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "groovy",
+        "code": "dependencies {\n    compile 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:LATEST_VERSION'\n}",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "java",
+        "code": "KeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });",
+        "lineStart": 41,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "KeyboardVisibilityEvent.setEventListener(\n        getActivity(),\n        getLifecycleOwner(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "// get Unregistrar\nUnregistrar unregistrar = KeyboardVisibilityEvent.registerEventListener(\n        getActivity(),\n        new KeyboardVisibilityEventListener() {\n            @Override\n            public void onVisibilityChanged(boolean isOpen) {\n                // some code depending on keyboard visiblity status\n            }\n        });\n\n// call this method when you don't need the event listener anymore\nunregistrar.unregister();",
+        "lineStart": 69,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

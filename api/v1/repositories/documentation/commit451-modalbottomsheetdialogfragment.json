@@ -1,0 +1,90 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-commit451-modalbottomsheetdialogfragment",
+    "slug": "commit451-modalbottomsheetdialogfragment",
+    "fullName": "Commit451/ModalBottomSheetDialogFragment",
+    "repositoryUrl": "https://github.com/Commit451/ModalBottomSheetDialogFragment",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Commit451/ModalBottomSheetDialogFragment/main/README.md",
+      "bytes": 3367,
+      "truncated": false,
+      "content": "# ModalBottomSheetDialogFragment\nModal bottom sheet dialog based on the [Material Guidelines](https://material.io/components/sheets-bottom)\n\n[![Build](https://github.com/Commit451/ModalBottomSheetDialogFragment/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/ModalBottomSheetDialogFragment/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/com.commit451/modalbottomsheetdialogfragment.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/modalbottomsheetdialogfragment)\n\n<img src=\"/art/simple.png?raw=true\" width=\"200px\"> <img src=\"/art/header.png?raw=true\" width=\"200px\"> <img src=\"/art/custom.png?raw=true\" width=\"200px\">\n\n## Dependency\n\nAdd the library to your project `build.gradle`:\n\n```gradle\ndependencies {\n    implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\")\n}\n```\n\n## Usage\n`ModalBottomSheetDialogFragment`s are typically inflated via a menu item resource. The menu item resource defines the title, icon, and ID is of each `Option`. The menu item resource might looks something like this:\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n\n    <item\n        android:id=\"@+id/action_favorite\"\n        android:icon=\"@drawable/ic_favorite_black_24dp\"\n        android:title=\"Favorite\" />\n\n    <item\n        android:id=\"@+id/action_share\"\n        android:icon=\"@drawable/ic_share_black_24dp\"\n        android:title=\"Share\" />\n\n    <item\n        android:id=\"@+id/action_edit\"\n        android:icon=\"@drawable/ic_edit_black_24dp\"\n        android:title=\"Edit\" />\n\n</menu>\n```\nUse the builder to create and show the bottom sheet dialog:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.options)\n    .show(supportFragmentManager, \"options\")\n```\nMake sure that your `Activity` or `Fragment` implements `ModalBottomSheetDialogFragment.Listener`. For example:\n```kotlin\noverride fun onModalOptionSelected(tag: String?, option: Option) {\n    when (option.id) {\n        R.id.action_edit -> {\n            // edit something\n        }\n        R.id.action_delete -> {\n            // delete something\n        }\n    }\n    Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT)\n            .show()\n}\n```\nYou can also customize things to your liking:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.option_lots)\n    //custom option, without needing menu XML\n    .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp))\n    .layout(R.layout.item_custom)\n    .theme(R.style.CustomTheme)\n    .header(\"Neat\")\n    .columns(3)\n    .show(supportFragmentManager, \"custom\")\n```\nSee the sample app for more.\n\nLicense\n--------\n\n    Copyright 2022 Commit 451\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/Commit451/ModalBottomSheetDialogFragment/main/CHANGELOG.md",
+        "content": "# Changelog\n## [1.3.0] - June 27, 2022\n- Support .theme argument in builder\n",
+        "bytes": 76,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "ModalBottomSheetDialogFragment",
+        "level": 1,
+        "markdown": "Modal bottom sheet dialog based on the [Material Guidelines](https://material.io/components/sheets-bottom)\n\n[![Build](https://github.com/Commit451/ModalBottomSheetDialogFragment/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/ModalBottomSheetDialogFragment/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/com.commit451/modalbottomsheetdialogfragment.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/modalbottomsheetdialogfragment)\n\n<img src=\"/art/simple.png?raw=true\" width=\"200px\"> <img src=\"/art/header.png?raw=true\" width=\"200px\"> <img src=\"/art/custom.png?raw=true\" width=\"200px\">\n\n## Dependency\n\nAdd the library to your project `build.gradle`:\n\n```gradle\ndependencies {\n    implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\")\n}\n```\n\n## Usage\n`ModalBottomSheetDialogFragment`s are typically inflated via a menu item resource. The menu item resource defines the title, icon, and ID is of each `Option`. The menu item resource might looks something like this:\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n\n    <item\n        android:id=\"@+id/action_favorite\"\n        android:icon=\"@drawable/ic_favorite_black_24dp\"\n        android:title=\"Favorite\" />\n\n    <item\n        android:id=\"@+id/action_share\"\n        android:icon=\"@drawable/ic_share_black_24dp\"\n        android:title=\"Share\" />\n\n    <item\n        android:id=\"@+id/action_edit\"\n        android:icon=\"@drawable/ic_edit_black_24dp\"\n        android:title=\"Edit\" />\n\n</menu>\n```\nUse the builder to create and show the bottom sheet dialog:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.options)\n    .show(supportFragmentManager, \"options\")\n```\nMake sure that your `Activity` or `Fragment` implements `ModalBottomSheetDialogFragment.Listener`. For example:\n```kotlin\noverride fun onModalOptionSelected(tag: String?, option: Option) {\n    when (option.id) {\n        R.id.action_edit -> {\n            // edit something\n        }\n        R.id.action_delete -> {\n            // delete something\n        }\n    }\n    Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT)\n            .show()\n}\n```\nYou can also customize things to your liking:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.option_lots)\n    //custom option, without needing menu XML\n    .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp))\n    .layout(R.layout.item_custom)\n    .theme(R.style.CustomTheme)\n    .header(\"Neat\")\n    .columns(3)\n    .show(supportFragmentManager, \"custom\")\n```\nSee the sample app for more.\n\nLicense\n--------\n\n    Copyright 2022 Commit 451\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "Modal bottom sheet dialog based on the Material Guidelines ## Dependency Add the library to your project build.gradle: gradle dependencies { implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\") } ## Usage ModalBottomSheetDialogFragments are typically inflated via a menu item resource. The menu item resource defines the title, icon, and ID is of each Option. The menu item resource might looks something like this: xml Use the builder to create and show the bottom sheet dialog: kotlin ModalBottomSheetDialogFragment.Builder() .add(R.menu.options) .show(supportFragmentManager, \"options\") Make sure that your Activity or Fragment implements ModalBottomSheetDialogFragment.Listener. For example: kotlin override fun onModalOptionSelected(tag: String?, option: Option) { when (option.id) { R.id.action_edit -> { // edit something } R.id.action_delete -> { // delete something } } Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT) .show() } You can also customize things to your liking: kotlin ModalBottomSheetDialogFragment.Builder() .add(R.menu.option_lots) //custom option, without needing menu XML .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp)) .layout(R.layout.item_custom) .theme(R.style.CustomTheme) .header(\"Neat\") .columns(3) .show(supportFragmentManager, \"custom\") See the sample app for more. License -------- Copyright 2022 Commit 451 Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      },
+      {
+        "title": "Dependency",
+        "level": 2,
+        "markdown": "Add the library to your project `build.gradle`:\n\n```gradle\ndependencies {\n    implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\")\n}\n```",
+        "plainText": "Add the library to your project build.gradle: gradle dependencies { implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\") }"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "`ModalBottomSheetDialogFragment`s are typically inflated via a menu item resource. The menu item resource defines the title, icon, and ID is of each `Option`. The menu item resource might looks something like this:\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n\n    <item\n        android:id=\"@+id/action_favorite\"\n        android:icon=\"@drawable/ic_favorite_black_24dp\"\n        android:title=\"Favorite\" />\n\n    <item\n        android:id=\"@+id/action_share\"\n        android:icon=\"@drawable/ic_share_black_24dp\"\n        android:title=\"Share\" />\n\n    <item\n        android:id=\"@+id/action_edit\"\n        android:icon=\"@drawable/ic_edit_black_24dp\"\n        android:title=\"Edit\" />\n\n</menu>\n```\nUse the builder to create and show the bottom sheet dialog:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.options)\n    .show(supportFragmentManager, \"options\")\n```\nMake sure that your `Activity` or `Fragment` implements `ModalBottomSheetDialogFragment.Listener`. For example:\n```kotlin\noverride fun onModalOptionSelected(tag: String?, option: Option) {\n    when (option.id) {\n        R.id.action_edit -> {\n            // edit something\n        }\n        R.id.action_delete -> {\n            // delete something\n        }\n    }\n    Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT)\n            .show()\n}\n```\nYou can also customize things to your liking:\n```kotlin\nModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.option_lots)\n    //custom option, without needing menu XML\n    .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp))\n    .layout(R.layout.item_custom)\n    .theme(R.style.CustomTheme)\n    .header(\"Neat\")\n    .columns(3)\n    .show(supportFragmentManager, \"custom\")\n```\nSee the sample app for more.\n\nLicense\n--------\n\n    Copyright 2022 Commit 451\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "ModalBottomSheetDialogFragments are typically inflated via a menu item resource. The menu item resource defines the title, icon, and ID is of each Option. The menu item resource might looks something like this: xml Use the builder to create and show the bottom sheet dialog: kotlin ModalBottomSheetDialogFragment.Builder() .add(R.menu.options) .show(supportFragmentManager, \"options\") Make sure that your Activity or Fragment implements ModalBottomSheetDialogFragment.Listener. For example: kotlin override fun onModalOptionSelected(tag: String?, option: Option) { when (option.id) { R.id.action_edit -> { // edit something } R.id.action_delete -> { // delete something } } Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT) .show() } You can also customize things to your liking: kotlin ModalBottomSheetDialogFragment.Builder() .add(R.menu.option_lots) //custom option, without needing menu XML .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp)) .layout(R.layout.item_custom) .theme(R.style.CustomTheme) .header(\"Neat\") .columns(3) .show(supportFragmentManager, \"custom\") See the sample app for more. License -------- Copyright 2022 Commit 451 Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "gradle",
+        "code": "dependencies {\n    implementation(\"com.commit451:modalbottomsheetdialogfragment:latest.version.here\")\n}",
+        "lineStart": 13,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "xml",
+        "code": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n\n    <item\n        android:id=\"@+id/action_favorite\"\n        android:icon=\"@drawable/ic_favorite_black_24dp\"\n        android:title=\"Favorite\" />\n\n    <item\n        android:id=\"@+id/action_share\"\n        android:icon=\"@drawable/ic_share_black_24dp\"\n        android:title=\"Share\" />\n\n    <item\n        android:id=\"@+id/action_edit\"\n        android:icon=\"@drawable/ic_edit_black_24dp\"\n        android:title=\"Edit\" />\n\n</menu>",
+        "lineStart": 21,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "ModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.options)\n    .show(supportFragmentManager, \"options\")",
+        "lineStart": 43,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "override fun onModalOptionSelected(tag: String?, option: Option) {\n    when (option.id) {\n        R.id.action_edit -> {\n            // edit something\n        }\n        R.id.action_delete -> {\n            // delete something\n        }\n    }\n    Snackbar.make(root, \"Selected option ${option.title} from fragment with tag $tag\", Snackbar.LENGTH_SHORT)\n            .show()\n}",
+        "lineStart": 49,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "kotlin",
+        "code": "ModalBottomSheetDialogFragment.Builder()\n    .add(R.menu.option_lots)\n    //custom option, without needing menu XML\n    .add(OptionRequest(123, \"Custom\", R.drawable.ic_bluetooth_black_24dp))\n    .layout(R.layout.item_custom)\n    .theme(R.style.CustomTheme)\n    .header(\"Neat\")\n    .columns(3)\n    .show(supportFragmentManager, \"custom\")",
+        "lineStart": 64,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

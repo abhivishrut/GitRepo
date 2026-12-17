@@ -1,0 +1,402 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-tidwall-redcon",
+    "slug": "tidwall-redcon",
+    "name": "redcon",
+    "owner": {
+      "name": "tidwall",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1156077?v=4"
+    },
+    "fullName": "tidwall/redcon",
+    "repositoryUrl": "https://github.com/tidwall/redcon",
+    "officialWebsite": null,
+    "shortDescription": "Redis compatible server framework for Go",
+    "fullDescription": "Redis compatible server framework for Go",
+    "repositoryType": "framework",
+    "categoryId": "cat-networking-infrastructure",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "golang",
+      "networking",
+      "protocol",
+      "redis",
+      "library-catalogue",
+      "networking-infrastructure"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1156077?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/tidwall/redcon",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Redis compatible server framework for Go",
+      "whatItDoes": "Redis compatible server framework for Go",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/tidwall/redcon#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "src=\"logo.png\" width=\"336\" border=\"0\" alt=\"REDCON\"> Features -------- - Create a Fast custom Redis compatible server in Go - Simple interface. One function ListenAndServe and two types Conn & Command - Support for pipelining and telnet commands - Works with Redis clients such as redigo, redis-py, node_redis, and jedis - TLS Support - Compatible pub/sub support - Multithreaded *This library is also available for Rust and C.* Installing ---------- go get -u github.com/tidwall/redcon Example ------- Here's a full example of a Redis clone that accepts: - SET key value - GET key - SETNX key value - DEL key - PING - QUIT - PUBLISH channel message - SUBSCRIBE channel You can run this example from a terminal: go run example/clone.go package main import ( \"log\" \"strings\" \"sync\" \"github.com/tidwall/redcon\" ) var addr = \":6380\" func main() { var mu sync.RWMutex var items = make(map[string][]byte) var ps redcon.PubSub go log.Printf(\"started server at %s\", addr) err := redcon.ListenAndServe(addr, func(conn redcon.Conn, cmd redcon.Command) { switch strings.ToLower(string(cmd.Args[0])) { default: conn.WriteError(\"ERR unknown command '\" + string(cmd.Args[0]) + \"'\") case \"ping\": conn.WriteString(\"PONG\") case \"quit\": conn.WriteString(\"OK\") conn.Close() case \"set\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteString(\"OK\") case \"get\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() val, ok := items[string(cmd.Args[1])] mu.RUnlock() if !ok { conn.WriteNull() } else { conn.WriteBulk(val) } case \"setnx\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() _, ok := items[string(cmd.Args[1])] mu.RUnlock() if ok { conn.WriteInt(0) return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteInt(1) case \"del\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() _, ok := i",
+        "sourceUrl": "https://raw.githubusercontent.com/tidwall/redcon/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Go",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "golang",
+        "networking",
+        "protocol",
+        "redis",
+        "library-catalogue",
+        "networking-infrastructure"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/tidwall/redcon/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 2313,
+      "forks": 177,
+      "watchers": 2313,
+      "openIssuesAndPullRequests": 14,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-07-22T14:00:33Z",
+      "createdAt": "2016-07-28T14:52:34Z",
+      "updatedAt": "2026-12-08T21:34:42Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/tidwall/redcon",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/tidwall-redcon.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/tidwall/redcon",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/tidwall/redcon#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/tidwall/redcon/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/tidwall/redcon/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/tidwall/redcon/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-07-22T14:00:33Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 14,
+      "securityAdvisoriesUrl": "https://github.com/tidwall/redcon/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/tidwall/redcon/contribute",
+      "issueReportingUrl": "https://github.com/tidwall/redcon/issues",
+      "pullRequestUrl": "https://github.com/tidwall/redcon/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Redis compatible server framework for Go",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/tidwall/redcon",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/tidwall/redcon/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-networking-infrastructure",
+      "githubTopic": "networking",
+      "query": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "networking",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Anetworking+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/tidwall-redcon.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/tidwall/redcon/master/README.md",
+      "readmeBytes": 5393,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 0,
+      "codeExampleCount": 10,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "",
+      "readmeIntroduction": "src=\"logo.png\" width=\"336\" border=\"0\" alt=\"REDCON\"> Features -------- - Create a Fast custom Redis compatible server in Go - Simple interface. One function ListenAndServe and two types Conn & Command - Support for pipelining and telnet commands - Works with Redis clients such as redigo, redis-py, node_redis, and jedis - TLS Support - Compatible pub/sub support - Multithreaded *This library is also available for Rust and C.* Installing ---------- go get -u github.com/tidwall/redcon Example ------- Here's a full example of a Redis clone that accepts: - SET key value - GET key - SETNX key value - DEL key - PING - QUIT - PUBLISH channel message - SUBSCRIBE channel You can run this example from a terminal: go run example/clone.go package main import ( \"log\" \"strings\" \"sync\" \"github.com/tidwall/redcon\" ) var addr = \":6380\" func main() { var mu sync.RWMutex var items = make(map[string][]byte) var ps redcon.PubSub go log.Printf(\"started server at %s\", addr) err := redcon.ListenAndServe(addr, func(conn redcon.Conn, cmd redcon.Command) { switch strings.ToLower(string(cmd.Args[0])) { default: conn.WriteError(\"ERR unknown command '\" + string(cmd.Args[0]) + \"'\") case \"ping\": conn.WriteString(\"PONG\") case \"quit\": conn.WriteString(\"OK\") conn.Close() case \"set\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteString(\"OK\") case \"get\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() val, ok := items[string(cmd.Args[1])] mu.RUnlock() if !ok { conn.WriteNull() } else { conn.WriteBulk(val) } case \"setnx\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() _, ok := items[string(cmd.Args[1])] mu.RUnlock() if ok { conn.WriteInt(0) return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteInt(1) case \"del\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() _, ok := i",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/tidwall/redcon/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/tidwall-redcon.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": []
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Redis compatible server framework for Go",
+      "upstreamIntroduction": "src=\"logo.png\" width=\"336\" border=\"0\" alt=\"REDCON\"> Features -------- - Create a Fast custom Redis compatible server in Go - Simple interface. One function ListenAndServe and two types Conn & Command - Support for pipelining and telnet commands - Works with Redis clients such as redigo, redis-py, node_redis, and jedis - TLS Support - Compatible pub/sub support - Multithreaded *This library is also available for Rust and C.* Installing ---------- go get -u github.com/tidwall/redcon Example ------- Here's a full example of a Redis clone that accepts: - SET key value - GET key - SETNX key value - DEL key - PING - QUIT - PUBLISH channel message - SUBSCRIBE channel You can run this example from a terminal: go run example/clone.go package main import ( \"log\" \"strings\" \"sync\" \"github.com/tidwall/redcon\" ) var addr = \":6380\" func main() { var mu sync.RWMutex var items = make(map[string][]byte) var ps redcon.PubSub go log.Printf(\"started server at %s\", addr) err := redcon.ListenAndServe(addr, func(conn redcon.Conn, cmd redcon.Command) { switch strings.ToLower(string(cmd.Args[0])) { default: conn.WriteError(\"ERR unknown command '\" + string(cmd.Args[0]) + \"'\") case \"ping\": conn.WriteString(\"PONG\") case \"quit\": conn.WriteString(\"OK\") conn.Close() case \"set\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteString(\"OK\") case \"get\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() val, ok := items[string(cmd.Args[1])] mu.RUnlock() if !ok { conn.WriteNull() } else { conn.WriteBulk(val) } case \"setnx\": if len(cmd.Args) != 3 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.RLock() _, ok := items[string(cmd.Args[1])] mu.RUnlock() if ok { conn.WriteInt(0) return } mu.Lock() items[string(cmd.Args[1])] = cmd.Args[2] mu.Unlock() conn.WriteInt(1) case \"del\": if len(cmd.Args) != 2 { conn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\") return } mu.Lock() _, ok := i",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/tidwall/redcon/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "go get -u github.com/tidwall/redcon",
+        "source": "README",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "go run example/clone.go",
+        "source": "README",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"log\"\n\t\"strings\"\n\t\"sync\"\n\n\t\"github.com/tidwall/redcon\"\n)\n\nvar addr = \":6380\"\n\nfunc main() {\n\tvar mu sync.RWMutex\n\tvar items = make(map[string][]byte)\n\tvar ps redcon.PubSub\n\tgo log.Printf(\"started server at %s\", addr)\n\terr := redcon.ListenAndServe(addr,\n\t\tfunc(conn redcon.Conn, cmd redcon.Command) {\n\t\t\tswitch strings.ToLower(string(cmd.Args[0])) {\n\t\t\tdefault:\n\t\t\t\tconn.WriteError(\"ERR unknown command '\" + string(cmd.Args[0]) + \"'\")\n\t\t\tcase \"ping\":\n\t\t\t\tconn.WriteString(\"PONG\")\n\t\t\tcase \"quit\":\n\t\t\t\tconn.WriteString(\"OK\")\n\t\t\t\tconn.Close()\n\t\t\tcase \"set\":\n\t\t\t\tif len(cmd.Args) != 3 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tmu.Lock()\n\t\t\t\titems[string(cmd.Args[1])] = cmd.Args[2]\n\t\t\t\tmu.Unlock()\n\t\t\t\tconn.WriteString(\"OK\")\n\t\t\tcase \"get\":\n\t\t\t\tif len(cmd.Args) != 2 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tmu.RLock()\n\t\t\t\tval, ok := items[string(cmd.Args[1])]\n\t\t\t\tmu.RUnlock()\n\t\t\t\tif !ok {\n\t\t\t\t\tconn.WriteNull()\n\t\t\t\t} else {\n\t\t\t\t\tconn.WriteBulk(val)\n\t\t\t\t}\n\t\t\tcase \"setnx\":\n\t\t\t\tif len(cmd.Args) != 3 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tmu.RLock()\n\t\t\t\t_, ok := items[string(cmd.Args[1])]\n\t\t\t\tmu.RUnlock()\n\t\t\t\tif ok {\n\t\t\t\t\tconn.WriteInt(0)\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tmu.Lock()\n\t\t\t\titems[string(cmd.Args[1])] = cmd.Args[2]\n\t\t\t\tmu.Unlock()\n\t\t\t\tconn.WriteInt(1)\n\t\t\tcase \"del\":\n\t\t\t\tif len(cmd.Args) != 2 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tmu.Lock()\n\t\t\t\t_, ok := items[string(cmd.Args[1])]\n\t\t\t\tdelete(items, string(cmd.Args[1]))\n\t\t\t\tmu.Unlock()\n\t\t\t\tif !ok {\n\t\t\t\t\tconn.WriteInt(0)\n\t\t\t\t} else {\n\t\t\t\t\tconn.WriteInt(1)\n\t\t\t\t}\n\t\t\tcase \"publish\":\n\t\t\t\tif len(cmd.Args) != 3 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tconn.WriteInt(ps.Publish(string(cmd.Args[1]), string(cmd.Args[2])))\n\t\t\tcase \"subscribe\", \"psubscribe\":\n\t\t\t\tif len(cmd.Args) < 2 {\n\t\t\t\t\tconn.WriteError(\"ERR wrong number of arguments for '\" + string(cmd.Args[0]) + \"' command\")\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tcommand := strings.ToLower(string(cmd.Args[0]))\n\t\t\t\tfor i := 1; i < len(cmd.Args); i++ {\n\t\t\t\t\tif command == \"psubscribe\" {\n\t\t\t\t\t\tps.Psubscribe(conn, string(cmd.Args[i]))\n\t\t\t\t\t} else {\n\t\t\t\t\t\tps.Subscribe(conn, string(cmd.Args[i]))\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tfunc(conn redcon.Conn) bool {\n\t\t\t// Use this function to accept or deny the connection.\n\t\t\t// log.Printf(\"accept: %s\", conn.RemoteAddr())\n\t\t\treturn true\n\t\t},\n\t\tfunc(conn redcon.Conn, err error) {\n\t\t\t// This is called when the connection has been closed\n\t\t\t// log.Printf(\"closed: %s, err: %v\", conn.RemoteAddr(), err)\n\t\t},\n\t)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n}",
+        "source": "README",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "go run example/tls/clone.go",
+        "source": "README",
+        "lineStart": 175,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "$ redis-server --port 6379 --appendonly no",
+        "source": "README",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "redis-benchmark -p 6379 -t set,get -n 10000000 -q -P 512 -c 512\nSET: 941265.12 requests per second\nGET: 1189909.50 requests per second",
+        "source": "README",
+        "lineStart": 187,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "$ GOMAXPROCS=1 go run example/clone.go",
+        "source": "README",
+        "lineStart": 195,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "redis-benchmark -p 6380 -t set,get -n 10000000 -q -P 512 -c 512\nSET: 2018570.88 requests per second\nGET: 2403846.25 requests per second",
+        "source": "README",
+        "lineStart": 198,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "$ GOMAXPROCS=0 go run example/clone.go",
+        "source": "README",
+        "lineStart": 206,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "$ redis-benchmark -p 6380 -t set,get -n 10000000 -q -P 512 -c 512\nSET: 1944390.38 requests per second\nGET: 3993610.25 requests per second",
+        "source": "README",
+        "lineStart": 209,
+        "truncated": false
+      }
+    ]
+  }
+}

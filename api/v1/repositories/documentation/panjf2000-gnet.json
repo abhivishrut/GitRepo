@@ -1,0 +1,417 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-panjf2000-gnet",
+    "slug": "panjf2000-gnet",
+    "fullName": "panjf2000/gnet",
+    "repositoryUrl": "https://github.com/panjf2000/gnet",
+    "defaultBranch": "dev",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md",
+      "bytes": 14093,
+      "truncated": false,
+      "content": "<p align=\"center\">\n<img src=\"https://raw.githubusercontent.com/panjf2000/logos/master/gnet/logo.png\" alt=\"gnet\" />\n<br />\n<a title=\"Build Status\" target=\"_blank\" href=\"https://github.com/panjf2000/gnet/actions?query=workflow%3ATests\"><img src=\"https://img.shields.io/github/actions/workflow/status/panjf2000/gnet/test.yml?branch=dev&style=flat-square&logo=github-actions\" /></a>\n<a title=\"Codecov\" target=\"_blank\" href=\"https://codecov.io/gh/panjf2000/gnet\"><img src=\"https://img.shields.io/codecov/c/github/panjf2000/gnet?style=flat-square&logo=codecov\" /></a>\n<a title=\"Supported Platforms\" target=\"_blank\" href=\"https://github.com/panjf2000/gnet\"><img src=\"https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20*BSD%20%7C%20Windows-549688?style=flat-square&logo=launchpad\" /></a>\n<a title=\"Minimum Go Version\" target=\"_blank\" href=\"https://github.com/panjf2000/gnet\"><img src=\"https://img.shields.io/badge/go-%3E%3D1.20-30dff3?style=flat-square&logo=go\" /></a>\n<br />\n<a title=\"Go Report Card\" target=\"_blank\" href=\"https://goreportcard.com/report/github.com/panjf2000/gnet\"><img src=\"https://goreportcard.com/badge/github.com/panjf2000/gnet?style=flat-square\" /></a>\n<a title=\"Doc for gnet\" target=\"_blank\" href=\"https://pkg.go.dev/github.com/panjf2000/gnet/v2#section-documentation\"><img src=\"https://img.shields.io/badge/go.dev-doc-007d9c?style=flat-square&logo=read-the-docs\" /></a>\n<a title=\"Mentioned in Awesome Go\" target=\"_blank\" href=\"https://github.com/avelino/awesome-go#networking\"><img src=\"https://awesome.re/mentioned-badge-flat.svg\" /></a>\n<a title=\"Release\" target=\"_blank\" href=\"https://github.com/panjf2000/gnet/releases\"><img src=\"https://img.shields.io/github/v/release/panjf2000/gnet.svg?color=161823&style=flat-square&logo=smartthings\" /></a>\n<a title=\"Tag\" target=\"_blank\" href=\"https://github.com/panjf2000/gnet/tags\"><img src=\"https://img.shields.io/github/v/tag/panjf2000/gnet?color=%23ff8936&logo=fitbit&style=flat-square\" /></a>\n</p>\n\n<p align=\"center\">\n<a href=\"https://trendshift.io/repositories/9602\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/9602\" alt=\"panjf2000%2Fgnet | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</p>\n\nEnglish | [中文](README_ZH.md)\n\n### 🎉🎉🎉 Feel free to join [the channels about `gnet` on the Discord Server](https://discord.gg/UyKD7NZcfH).\n\n# 📖 Introduction\n\n`gnet` is an event-driven networking framework that is ultra-fast and lightweight. It is built from scratch by exploiting [epoll](https://man7.org/linux/man-pages/man7/epoll.7.html) and [kqueue](https://en.wikipedia.org/wiki/Kqueue) and it can achieve much higher performance with lower memory consumption than Go [net](https://golang.org/pkg/net/) in many specific scenarios.\n\n`gnet` and [net](https://golang.org/pkg/net/) don't share the same philosophy in network programming. Thus, building network applications with `gnet` can be significantly different from building them with [net](https://golang.org/pkg/net/), and the philosophies can't be reconciled. There are other similar products written in other programming languages in the community, such as [libuv](https://github.com/libuv/libuv), [netty](https://github.com/netty/netty), [twisted](https://github.com/twisted/twisted), [tornado](https://github.com/tornadoweb/tornado), etc. which work in a similar pattern as `gnet` under the hood.\n\n`gnet` is not designed to displace the Go [net](https://golang.org/pkg/net/), but to create an alternative in the Go ecosystem for building performance-critical network services. As a result of which, `gnet` is not as comprehensive as Go [net](https://golang.org/pkg/net/), it provides only the core functionality (via a concise set of APIs) required by a network application and it doesn't plan on becoming a coverall networking framework, as I think Go [net](https://golang.org/pkg/net/) has done a good enough job in that area.\n\n`gnet` sells itself as a high-performance, lightweight, non-blocking, event-driven networking framework written in pure Go which works on the transport layer with TCP/UDP protocols and Unix Domain Socket. It enables developers to implement their own protocols(HTTP, RPC, WebSocket, Redis, etc.) of application layer upon `gnet` for building diversified network services. For instance, you get an HTTP Server if you implement HTTP protocol upon `gnet` while you have a Redis Server done with the implementation of Redis protocol upon `gnet` and so on.\n\n**`gnet` derives from the project: `evio` with much higher performance and more features.**\n\n# 🚀 Features\n\n## 🦖 Milestones\n\n- [x] [High-performance](#-performance) event-driven looping based on a networking model of multiple threads/goroutines\n- [x] Built-in goroutine pool powered by the library [ants](https://github.com/panjf2000/ants)\n- [x] Lock-free during the entire runtime\n- [x] Concise and easy-to-use APIs\n- [x] Efficient, reusable, and elastic memory buffer: (Elastic-)Ring-Buffer, Linked-List-Buffer and Elastic-Mixed-Buffer\n- [x] Multiple protocols/IPC mechanisms: `TCP`, `UDP`, and `Unix Domain Socket`\n- [x] Multiple load-balancing algorithms: `Round-Robin`, `Source-Addr-Hash`, and `Least-Connections`\n- [x] Flexible ticker event\n- [x] `gnet` client\n- [x] Running on `Linux`, `macOS`, `Windows`, and *BSD: `Darwin`/`DragonFlyBSD`/`FreeBSD`/`NetBSD`/`OpenBSD`\n- [x] **Edge-triggered** I/O support\n- [x] Multiple network addresses binding\n- [x] Support registering new connections to event-loops\n\n## 🕊 Roadmap\n\n- [ ] **TLS** support\n- [ ] [io_uring](https://github.com/axboe/liburing/wiki/io_uring-and-networking-in-2023) support\n- [ ] **KCP** support\n\n***Windows version of `gnet` should only be used in development for developing and testing, it shouldn't be used in production.***\n\n# 🎬 Getting started\n\n`gnet` is available as a Go module and we highly recommend that you use `gnet` via [Go Modules](https://go.dev/blog/using-go-modules), with Go 1.11 Modules enabled (Go 1.11+), you can just simply add `import \"github.com/panjf2000/gnet/v2\"` to the codebase and run `go mod download/go mod tidy` or `go [build|run|test]` to download the necessary dependencies automatically.\n\n## With v2\n\n```bash\ngo get -u github.com/panjf2000/gnet/v2\n```\n\n## With v1\n\n```bash\ngo get -u github.com/panjf2000/gnet\n```\n\n# 🎡 Use cases\n\nThe following corporations/organizations use `gnet` as the underlying network service in production.\n\n<table>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.tencent.com/\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/tencent_logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.tencentgames.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/tencent-games-logo.jpeg\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.iqiyi.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/iqiyi-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.mi.com/global/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/mi-logo.png\" width=\"200\" />\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.360.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/360-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://tieba.baidu.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/baidu-tieba-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.jd.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/jd-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.zuoyebang.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/zuoyebang-logo.jpeg\" width=\"200\" />\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.bytedance.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/ByteDance_Logo.png\" width=\"250\" />\n        </a>\n      </td>\n    </tr>\n  </tbody>\n</table>\n\nIf you're also using `gnet` in production, please help us enrich this list by opening a pull request.\n\n# 📊 Performance\n\n## Benchmarks on TechEmpower\n\n```bash\n# Hardware Environment\n* 28 HT Cores Intel(R) Xeon(R) Gold 5120 CPU @ 3.20GHz\n* 32GB RAM\n* Dedicated Cisco 10-gigabit Ethernet switch\n* Debian 12 \"bookworm\"\n* Go1.19.x linux/amd64\n```\n\n![](https://raw.githubusercontent.com/panjf2000/illustrations/master/benchmark/techempower-plaintext-top50-light.jpg)\n\nThis is a leaderboard of the top ***50*** out of ***486*** frameworks that encompass various programming languages worldwide, in which `gnet` is ranked ***first***.\n\n![](https://raw.githubusercontent.com/panjf2000/illustrations/master/benchmark/techempower-plaintext-topN-go-light.png)\n\nThis is the full framework ranking of Go and `gnet` tops all the other frameworks, which makes `gnet` the ***fastest*** networking framework in Go.\n\nTo see the full ranking list, visit [TechEmpower Benchmark **Round 22**](https://www.techempower.com/benchmarks/#hw=ph&test=plaintext&section=data-r22).\n\n***Note that the HTTP implementation of gnet on TechEmpower is half-baked and fine-tuned for benchmark purposes only and far from production-ready.***\n\n## Contrasts to the similar networking libraries\n\n### On Linux (epoll)\n\n#### Environment\n\n```bash\n# Machine information\n        OS : Ubuntu 20.04/x86_64\n       CPU : 8 CPU cores, AMD EPYC 7K62 48-Core Processor\n    Memory : 16.0 GiB\n\n# Go version and settings\nGo Version : go1.17.2 linux/amd64\nGOMAXPROCS : 8\n\n# Benchmark parameters\nTCP connections : 1000/2000/5000/10000\nPacket size     : 512/1024/2048/4096/8192/16384/32768/65536 bytes\nTest duration   : 15s\n```\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_conn_linux.png)](https://github.com/gnet-io/gnet-benchmarks)\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_packet_linux.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n### On MacOS (kqueue)\n\n#### Environment\n\n```bash\n# Machine information\n        OS : MacOS Big Sur/x86_64\n       CPU : 6 CPU cores, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz\n    Memory : 16.0 GiB\n\n# Go version and settings\nGo Version : go1.16.5 darwin/amd64\nGOMAXPROCS : 12\n\n# Benchmark parameters\nTCP connections : 300/400/500/600/700\nPacket size     : 512/1024/2048/4096/8192 bytes\nTest duration   : 15s\n```\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_conn_macos.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_packet_macos.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n### Combat with Rust\n\n[![](https://res.strikefreedom.top/static_res/blog/figures/Gjfx2GoXAAA5haW.jpeg)](https://www.youtube.com/watch?v=31R8Ef9A0iw)\n\n# ⚠️ License\n\nThe source code of `gnet` should be distributed under the Apache-2.0 license.\n\n# 👏 Contributors\n\nPlease read the [Contributing Guidelines](CONTRIBUTING.md) before opening a PR and thank you to all the developers who already made contributions to `gnet`!\n\n<a href=\"https://github.com/panjf2000/gnet/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=panjf2000/gnet\" />\n</a>\n\n# ⚓ Relevant Articles\n\n- [A Million WebSockets and Go](https://www.freecodecamp.org/news/million-websockets-and-go-cc58418460bb/)\n- [Going Infinite, handling 1M websockets connections in Go](https://speakerdeck.com/eranyanay/going-infinite-handling-1m-websockets-connections-in-go)\n- [Go netpoller 原生网络模型之源码全面揭秘](https://strikefreedom.top/go-netpoll-io-multiplexing-reactor)\n- [gnet: 一个轻量级且高性能的 Golang 网络库](https://strikefreedom.top/go-event-loop-networking-library-gnet)\n- [最快的 Go 网络框架 gnet 来啦！](https://strikefreedom.top/releasing-gnet-v1-with-techempower)\n\n# ☕️ Buy me a coffee\n\n> Please be sure to leave your name, GitHub account, or other social media accounts when you donate by the following means so that I can add it to the list of donors as a token of my appreciation.\n\n<table>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://buymeacoffee.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/bmc_qr.png\" width=\"250\" alt=\"By me coffee\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://www.patreon.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/patreon_logo.png\" width=\"250\" alt=\"Patreon\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://opencollective.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/open-collective-logo.png\" width=\"250\" alt=\"OpenCollective\" />\n        </a>\n      </td>\n    </tr>\n  </tbody>\n</table>\n\n# 🔑 JetBrains OS licenses\n\n`gnet` has been being developed with `GoLand` IDE under the ***free JetBrains Open Source license(s)*** granted by JetBrains s.r.o., hence I would like to express my thanks here.\n\n<a href=\"https://www.jetbrains.com/?from=gnet\" target=\"_blank\"><img src=\"https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg\" alt=\"JetBrains logo.\"></a>\n\n# 🔋 Sponsorship\n\n[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%203.svg)](https://www.digitalocean.com/?refcode=5d8774f42124&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CONTRIBUTING.md",
+        "content": "# Contributing \n\n## With issues:\n  - Use the search tool before opening a new issue.\n  - Please provide source code and commit sha if you found a bug.\n  - Review existing issues and provide feedback or react to them.\n\n## With pull requests:\n  - Open your pull request against `dev`.\n  - Open one pull request for only one feature/proposal, if you have several those, please put them into different PRs, whereas you are allowed to open one pull request with several bug-fixes.\n  - Your pull request should have no more than two commits, if not, you should squash them.\n  - It should pass all tests in the available continuous integrations systems such as TravisCI.\n  - You should add/modify tests to cover your proposed code changes.\n  - If your pull request contains a new feature, please document it on the README.\n",
+        "bytes": 816,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at panjf2000@gmail.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq\n",
+        "bytes": 3351,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/panjf2000/gnet/dev/LICENSE",
+        "content": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright (c) 2019-present Andy Pan\n   Copyright (c) 2017 Joshua J Baker\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n",
+        "bytes": 11387,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "🎉🎉🎉 Feel free to join [the channels about `gnet` on the Discord Server](https://discord.gg/UyKD7NZcfH).",
+        "level": 3,
+        "markdown": "",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "📖 Introduction",
+        "level": 1,
+        "markdown": "`gnet` is an event-driven networking framework that is ultra-fast and lightweight. It is built from scratch by exploiting [epoll](https://man7.org/linux/man-pages/man7/epoll.7.html) and [kqueue](https://en.wikipedia.org/wiki/Kqueue) and it can achieve much higher performance with lower memory consumption than Go [net](https://golang.org/pkg/net/) in many specific scenarios.\n\n`gnet` and [net](https://golang.org/pkg/net/) don't share the same philosophy in network programming. Thus, building network applications with `gnet` can be significantly different from building them with [net](https://golang.org/pkg/net/), and the philosophies can't be reconciled. There are other similar products written in other programming languages in the community, such as [libuv](https://github.com/libuv/libuv), [netty](https://github.com/netty/netty), [twisted](https://github.com/twisted/twisted), [tornado](https://github.com/tornadoweb/tornado), etc. which work in a similar pattern as `gnet` under the hood.\n\n`gnet` is not designed to displace the Go [net](https://golang.org/pkg/net/), but to create an alternative in the Go ecosystem for building performance-critical network services. As a result of which, `gnet` is not as comprehensive as Go [net](https://golang.org/pkg/net/), it provides only the core functionality (via a concise set of APIs) required by a network application and it doesn't plan on becoming a coverall networking framework, as I think Go [net](https://golang.org/pkg/net/) has done a good enough job in that area.\n\n`gnet` sells itself as a high-performance, lightweight, non-blocking, event-driven networking framework written in pure Go which works on the transport layer with TCP/UDP protocols and Unix Domain Socket. It enables developers to implement their own protocols(HTTP, RPC, WebSocket, Redis, etc.) of application layer upon `gnet` for building diversified network services. For instance, you get an HTTP Server if you implement HTTP protocol upon `gnet` while you have a Redis Server done with the implementation of Redis protocol upon `gnet` and so on.\n\n**`gnet` derives from the project: `evio` with much higher performance and more features.**",
+        "plainText": "gnet is an event-driven networking framework that is ultra-fast and lightweight. It is built from scratch by exploiting epoll and kqueue and it can achieve much higher performance with lower memory consumption than Go net in many specific scenarios. gnet and net don't share the same philosophy in network programming. Thus, building network applications with gnet can be significantly different from building them with net, and the philosophies can't be reconciled. There are other similar products written in other programming languages in the community, such as libuv, netty, twisted, tornado, etc. which work in a similar pattern as gnet under the hood. gnet is not designed to displace the Go net, but to create an alternative in the Go ecosystem for building performance-critical network services. As a result of which, gnet is not as comprehensive as Go net, it provides only the core functionality (via a concise set of APIs) required by a network application and it doesn't plan on becoming a coverall networking framework, as I think Go net has done a good enough job in that area. gnet sells itself as a high-performance, lightweight, non-blocking, event-driven networking framework written in pure Go which works on the transport layer with TCP/UDP protocols and Unix Domain Socket. It enables developers to implement their own protocols(HTTP, RPC, WebSocket, Redis, etc.) of application layer upon gnet for building diversified network services. For instance, you get an HTTP Server if you implement HTTP protocol upon gnet while you have a Redis Server done with the implementation of Redis protocol upon gnet and so on. **gnet derives from the project: evio with much higher performance and more features.**",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🚀 Features",
+        "level": 1,
+        "markdown": "## 🦖 Milestones\n\n- [x] [High-performance](#-performance) event-driven looping based on a networking model of multiple threads/goroutines\n- [x] Built-in goroutine pool powered by the library [ants](https://github.com/panjf2000/ants)\n- [x] Lock-free during the entire runtime\n- [x] Concise and easy-to-use APIs\n- [x] Efficient, reusable, and elastic memory buffer: (Elastic-)Ring-Buffer, Linked-List-Buffer and Elastic-Mixed-Buffer\n- [x] Multiple protocols/IPC mechanisms: `TCP`, `UDP`, and `Unix Domain Socket`\n- [x] Multiple load-balancing algorithms: `Round-Robin`, `Source-Addr-Hash`, and `Least-Connections`\n- [x] Flexible ticker event\n- [x] `gnet` client\n- [x] Running on `Linux`, `macOS`, `Windows`, and *BSD: `Darwin`/`DragonFlyBSD`/`FreeBSD`/`NetBSD`/`OpenBSD`\n- [x] **Edge-triggered** I/O support\n- [x] Multiple network addresses binding\n- [x] Support registering new connections to event-loops\n\n## 🕊 Roadmap\n\n- [ ] **TLS** support\n- [ ] [io_uring](https://github.com/axboe/liburing/wiki/io_uring-and-networking-in-2023) support\n- [ ] **KCP** support\n\n***Windows version of `gnet` should only be used in development for developing and testing, it shouldn't be used in production.***",
+        "plainText": "## 🦖 Milestones - [x] High-performance event-driven looping based on a networking model of multiple threads/goroutines - [x] Built-in goroutine pool powered by the library ants - [x] Lock-free during the entire runtime - [x] Concise and easy-to-use APIs - [x] Efficient, reusable, and elastic memory buffer: (Elastic-)Ring-Buffer, Linked-List-Buffer and Elastic-Mixed-Buffer - [x] Multiple protocols/IPC mechanisms: TCP, UDP, and Unix Domain Socket - [x] Multiple load-balancing algorithms: Round-Robin, Source-Addr-Hash, and Least-Connections - [x] Flexible ticker event - [x] gnet client - [x] Running on Linux, macOS, Windows, and *BSD: Darwin/DragonFlyBSD/FreeBSD/NetBSD/OpenBSD - [x] **Edge-triggered** I/O support - [x] Multiple network addresses binding - [x] Support registering new connections to event-loops ## 🕊 Roadmap - [ ] **TLS** support - [ ] io_uring support - [ ] **KCP** support ***Windows version of gnet should only be used in development for developing and testing, it shouldn't be used in production.***",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🦖 Milestones",
+        "level": 2,
+        "markdown": "- [x] [High-performance](#-performance) event-driven looping based on a networking model of multiple threads/goroutines\n- [x] Built-in goroutine pool powered by the library [ants](https://github.com/panjf2000/ants)\n- [x] Lock-free during the entire runtime\n- [x] Concise and easy-to-use APIs\n- [x] Efficient, reusable, and elastic memory buffer: (Elastic-)Ring-Buffer, Linked-List-Buffer and Elastic-Mixed-Buffer\n- [x] Multiple protocols/IPC mechanisms: `TCP`, `UDP`, and `Unix Domain Socket`\n- [x] Multiple load-balancing algorithms: `Round-Robin`, `Source-Addr-Hash`, and `Least-Connections`\n- [x] Flexible ticker event\n- [x] `gnet` client\n- [x] Running on `Linux`, `macOS`, `Windows`, and *BSD: `Darwin`/`DragonFlyBSD`/`FreeBSD`/`NetBSD`/`OpenBSD`\n- [x] **Edge-triggered** I/O support\n- [x] Multiple network addresses binding\n- [x] Support registering new connections to event-loops",
+        "plainText": "- [x] High-performance event-driven looping based on a networking model of multiple threads/goroutines - [x] Built-in goroutine pool powered by the library ants - [x] Lock-free during the entire runtime - [x] Concise and easy-to-use APIs - [x] Efficient, reusable, and elastic memory buffer: (Elastic-)Ring-Buffer, Linked-List-Buffer and Elastic-Mixed-Buffer - [x] Multiple protocols/IPC mechanisms: TCP, UDP, and Unix Domain Socket - [x] Multiple load-balancing algorithms: Round-Robin, Source-Addr-Hash, and Least-Connections - [x] Flexible ticker event - [x] gnet client - [x] Running on Linux, macOS, Windows, and *BSD: Darwin/DragonFlyBSD/FreeBSD/NetBSD/OpenBSD - [x] **Edge-triggered** I/O support - [x] Multiple network addresses binding - [x] Support registering new connections to event-loops",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🕊 Roadmap",
+        "level": 2,
+        "markdown": "- [ ] **TLS** support\n- [ ] [io_uring](https://github.com/axboe/liburing/wiki/io_uring-and-networking-in-2023) support\n- [ ] **KCP** support\n\n***Windows version of `gnet` should only be used in development for developing and testing, it shouldn't be used in production.***",
+        "plainText": "- [ ] **TLS** support - [ ] io_uring support - [ ] **KCP** support ***Windows version of gnet should only be used in development for developing and testing, it shouldn't be used in production.***",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🎬 Getting started",
+        "level": 1,
+        "markdown": "`gnet` is available as a Go module and we highly recommend that you use `gnet` via [Go Modules](https://go.dev/blog/using-go-modules), with Go 1.11 Modules enabled (Go 1.11+), you can just simply add `import \"github.com/panjf2000/gnet/v2\"` to the codebase and run `go mod download/go mod tidy` or `go [build|run|test]` to download the necessary dependencies automatically.\n\n## With v2\n\n```bash\ngo get -u github.com/panjf2000/gnet/v2\n```\n\n## With v1\n\n```bash\ngo get -u github.com/panjf2000/gnet\n```",
+        "plainText": "gnet is available as a Go module and we highly recommend that you use gnet via Go Modules, with Go 1.11 Modules enabled (Go 1.11+), you can just simply add import \"github.com/panjf2000/gnet/v2\" to the codebase and run go mod download/go mod tidy or go [build|run|test] to download the necessary dependencies automatically. ## With v2 bash go get -u github.com/panjf2000/gnet/v2 ## With v1 bash go get -u github.com/panjf2000/gnet",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "With v2",
+        "level": 2,
+        "markdown": "```bash\ngo get -u github.com/panjf2000/gnet/v2\n```",
+        "plainText": "bash go get -u github.com/panjf2000/gnet/v2",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "With v1",
+        "level": 2,
+        "markdown": "```bash\ngo get -u github.com/panjf2000/gnet\n```",
+        "plainText": "bash go get -u github.com/panjf2000/gnet",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🎡 Use cases",
+        "level": 1,
+        "markdown": "The following corporations/organizations use `gnet` as the underlying network service in production.\n\n<table>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.tencent.com/\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/tencent_logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.tencentgames.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/tencent-games-logo.jpeg\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.iqiyi.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/iqiyi-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.mi.com/global/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/mi-logo.png\" width=\"200\" />\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.360.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/360-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://tieba.baidu.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/baidu-tieba-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.jd.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/jd-logo.png\" width=\"200\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.zuoyebang.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/zuoyebang-logo.jpeg\" width=\"200\" />\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"https://www.bytedance.com/\" target=\"_blank\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/ByteDance_Logo.png\" width=\"250\" />\n        </a>\n      </td>\n    </tr>\n  </tbody>\n</table>\n\nIf you're also using `gnet` in production, please help us enrich this list by opening a pull request.",
+        "plainText": "The following corporations/organizations use gnet as the underlying network service in production. If you're also using gnet in production, please help us enrich this list by opening a pull request.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "📊 Performance",
+        "level": 1,
+        "markdown": "## Benchmarks on TechEmpower\n\n```bash",
+        "plainText": "## Benchmarks on TechEmpower bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Benchmarks on TechEmpower",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Hardware Environment",
+        "level": 1,
+        "markdown": "* 28 HT Cores Intel(R) Xeon(R) Gold 5120 CPU @ 3.20GHz\n* 32GB RAM\n* Dedicated Cisco 10-gigabit Ethernet switch\n* Debian 12 \"bookworm\"\n* Go1.19.x linux/amd64\n```\n\n![](https://raw.githubusercontent.com/panjf2000/illustrations/master/benchmark/techempower-plaintext-top50-light.jpg)\n\nThis is a leaderboard of the top ***50*** out of ***486*** frameworks that encompass various programming languages worldwide, in which `gnet` is ranked ***first***.\n\n![](https://raw.githubusercontent.com/panjf2000/illustrations/master/benchmark/techempower-plaintext-topN-go-light.png)\n\nThis is the full framework ranking of Go and `gnet` tops all the other frameworks, which makes `gnet` the ***fastest*** networking framework in Go.\n\nTo see the full ranking list, visit [TechEmpower Benchmark **Round 22**](https://www.techempower.com/benchmarks/#hw=ph&test=plaintext&section=data-r22).\n\n***Note that the HTTP implementation of gnet on TechEmpower is half-baked and fine-tuned for benchmark purposes only and far from production-ready.***\n\n## Contrasts to the similar networking libraries\n\n### On Linux (epoll)\n\n#### Environment\n\n```bash",
+        "plainText": "* 28 HT Cores Intel(R) Xeon(R) Gold 5120 CPU @ 3.20GHz * 32GB RAM * Dedicated Cisco 10-gigabit Ethernet switch * Debian 12 \"bookworm\" * Go1.19.x linux/amd64 This is a leaderboard of the top ***50*** out of ***486*** frameworks that encompass various programming languages worldwide, in which gnet is ranked ***first***. This is the full framework ranking of Go and gnet tops all the other frameworks, which makes gnet the ***fastest*** networking framework in Go. To see the full ranking list, visit TechEmpower Benchmark **Round 22**. ***Note that the HTTP implementation of gnet on TechEmpower is half-baked and fine-tuned for benchmark purposes only and far from production-ready.*** ## Contrasts to the similar networking libraries ### On Linux (epoll) #### Environment bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Contrasts to the similar networking libraries",
+        "level": 2,
+        "markdown": "### On Linux (epoll)\n\n#### Environment\n\n```bash",
+        "plainText": "### On Linux (epoll) #### Environment bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "On Linux (epoll)",
+        "level": 3,
+        "markdown": "#### Environment\n\n```bash",
+        "plainText": "#### Environment bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Environment",
+        "level": 4,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Machine information",
+        "level": 1,
+        "markdown": "OS : Ubuntu 20.04/x86_64\n       CPU : 8 CPU cores, AMD EPYC 7K62 48-Core Processor\n    Memory : 16.0 GiB",
+        "plainText": "OS : Ubuntu 20.04/x86_64 CPU : 8 CPU cores, AMD EPYC 7K62 48-Core Processor Memory : 16.0 GiB",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Go version and settings",
+        "level": 1,
+        "markdown": "Go Version : go1.17.2 linux/amd64\nGOMAXPROCS : 8",
+        "plainText": "Go Version : go1.17.2 linux/amd64 GOMAXPROCS : 8",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Benchmark parameters",
+        "level": 1,
+        "markdown": "TCP connections : 1000/2000/5000/10000\nPacket size     : 512/1024/2048/4096/8192/16384/32768/65536 bytes\nTest duration   : 15s\n```\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_conn_linux.png)](https://github.com/gnet-io/gnet-benchmarks)\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_packet_linux.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n### On MacOS (kqueue)\n\n#### Environment\n\n```bash",
+        "plainText": "TCP connections : 1000/2000/5000/10000 Packet size : 512/1024/2048/4096/8192/16384/32768/65536 bytes Test duration : 15s ) ### On MacOS (kqueue) #### Environment bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "On MacOS (kqueue)",
+        "level": 3,
+        "markdown": "#### Environment\n\n```bash",
+        "plainText": "#### Environment bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Environment",
+        "level": 4,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Machine information",
+        "level": 1,
+        "markdown": "OS : MacOS Big Sur/x86_64\n       CPU : 6 CPU cores, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz\n    Memory : 16.0 GiB",
+        "plainText": "OS : MacOS Big Sur/x86_64 CPU : 6 CPU cores, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz Memory : 16.0 GiB",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Go version and settings",
+        "level": 1,
+        "markdown": "Go Version : go1.16.5 darwin/amd64\nGOMAXPROCS : 12",
+        "plainText": "Go Version : go1.16.5 darwin/amd64 GOMAXPROCS : 12",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Benchmark parameters",
+        "level": 1,
+        "markdown": "TCP connections : 300/400/500/600/700\nPacket size     : 512/1024/2048/4096/8192 bytes\nTest duration   : 15s\n```\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_conn_macos.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n[![](https://github.com/panjf2000/gnet_benchmarks/raw/master/results/echo_packet_macos.png)]((https://github.com/gnet-io/gnet-benchmarks))\n\n### Combat with Rust\n\n[![](https://res.strikefreedom.top/static_res/blog/figures/Gjfx2GoXAAA5haW.jpeg)](https://www.youtube.com/watch?v=31R8Ef9A0iw)",
+        "plainText": "TCP connections : 300/400/500/600/700 Packet size : 512/1024/2048/4096/8192 bytes Test duration : 15s ) ) ### Combat with Rust",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Combat with Rust",
+        "level": 3,
+        "markdown": "[![](https://res.strikefreedom.top/static_res/blog/figures/Gjfx2GoXAAA5haW.jpeg)](https://www.youtube.com/watch?v=31R8Ef9A0iw)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "⚠️ License",
+        "level": 1,
+        "markdown": "The source code of `gnet` should be distributed under the Apache-2.0 license.",
+        "plainText": "The source code of gnet should be distributed under the Apache-2.0 license.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "👏 Contributors",
+        "level": 1,
+        "markdown": "Please read the [Contributing Guidelines](CONTRIBUTING.md) before opening a PR and thank you to all the developers who already made contributions to `gnet`!\n\n<a href=\"https://github.com/panjf2000/gnet/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=panjf2000/gnet\" />\n</a>",
+        "plainText": "Please read the Contributing Guidelines before opening a PR and thank you to all the developers who already made contributions to gnet!",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "⚓ Relevant Articles",
+        "level": 1,
+        "markdown": "- [A Million WebSockets and Go](https://www.freecodecamp.org/news/million-websockets-and-go-cc58418460bb/)\n- [Going Infinite, handling 1M websockets connections in Go](https://speakerdeck.com/eranyanay/going-infinite-handling-1m-websockets-connections-in-go)\n- [Go netpoller 原生网络模型之源码全面揭秘](https://strikefreedom.top/go-netpoll-io-multiplexing-reactor)\n- [gnet: 一个轻量级且高性能的 Golang 网络库](https://strikefreedom.top/go-event-loop-networking-library-gnet)\n- [最快的 Go 网络框架 gnet 来啦！](https://strikefreedom.top/releasing-gnet-v1-with-techempower)",
+        "plainText": "- A Million WebSockets and Go - Going Infinite, handling 1M websockets connections in Go - Go netpoller 原生网络模型之源码全面揭秘 - gnet: 一个轻量级且高性能的 Golang 网络库 - 最快的 Go 网络框架 gnet 来啦！",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "☕️ Buy me a coffee",
+        "level": 1,
+        "markdown": "> Please be sure to leave your name, GitHub account, or other social media accounts when you donate by the following means so that I can add it to the list of donors as a token of my appreciation.\n\n<table>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://buymeacoffee.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/bmc_qr.png\" width=\"250\" alt=\"By me coffee\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://www.patreon.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/patreon_logo.png\" width=\"250\" alt=\"Patreon\" />\n        </a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a target=\"_blank\" href=\"https://opencollective.com/panjf2000\">\n          <img src=\"https://res.strikefreedom.top/static_res/logos/open-collective-logo.png\" width=\"250\" alt=\"OpenCollective\" />\n        </a>\n      </td>\n    </tr>\n  </tbody>\n</table>",
+        "plainText": "> Please be sure to leave your name, GitHub account, or other social media accounts when you donate by the following means so that I can add it to the list of donors as a token of my appreciation.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🔑 JetBrains OS licenses",
+        "level": 1,
+        "markdown": "`gnet` has been being developed with `GoLand` IDE under the ***free JetBrains Open Source license(s)*** granted by JetBrains s.r.o., hence I would like to express my thanks here.\n\n<a href=\"https://www.jetbrains.com/?from=gnet\" target=\"_blank\"><img src=\"https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg\" alt=\"JetBrains logo.\"></a>",
+        "plainText": "gnet has been being developed with GoLand IDE under the ***free JetBrains Open Source license(s)*** granted by JetBrains s.r.o., hence I would like to express my thanks here.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "🔋 Sponsorship",
+        "level": 1,
+        "markdown": "[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%203.svg)](https://www.digitalocean.com/?refcode=5d8774f42124&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "title": "Contributing",
+        "level": 1,
+        "markdown": "## With issues:\n  - Use the search tool before opening a new issue.\n  - Please provide source code and commit sha if you found a bug.\n  - Review existing issues and provide feedback or react to them.\n\n## With pull requests:\n  - Open your pull request against `dev`.\n  - Open one pull request for only one feature/proposal, if you have several those, please put them into different PRs, whereas you are allowed to open one pull request with several bug-fixes.\n  - Your pull request should have no more than two commits, if not, you should squash them.\n  - It should pass all tests in the available continuous integrations systems such as TravisCI.\n  - You should add/modify tests to cover your proposed code changes.\n  - If your pull request contains a new feature, please document it on the README.",
+        "plainText": "## With issues: - Use the search tool before opening a new issue. - Please provide source code and commit sha if you found a bug. - Review existing issues and provide feedback or react to them. ## With pull requests: - Open your pull request against dev. - Open one pull request for only one feature/proposal, if you have several those, please put them into different PRs, whereas you are allowed to open one pull request with several bug-fixes. - Your pull request should have no more than two commits, if not, you should squash them. - It should pass all tests in the available continuous integrations systems such as TravisCI. - You should add/modify tests to cover your proposed code changes. - If your pull request contains a new feature, please document it on the README.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "With issues:",
+        "level": 2,
+        "markdown": "- Use the search tool before opening a new issue.\n  - Please provide source code and commit sha if you found a bug.\n  - Review existing issues and provide feedback or react to them.",
+        "plainText": "- Use the search tool before opening a new issue. - Please provide source code and commit sha if you found a bug. - Review existing issues and provide feedback or react to them.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "With pull requests:",
+        "level": 2,
+        "markdown": "- Open your pull request against `dev`.\n  - Open one pull request for only one feature/proposal, if you have several those, please put them into different PRs, whereas you are allowed to open one pull request with several bug-fixes.\n  - Your pull request should have no more than two commits, if not, you should squash them.\n  - It should pass all tests in the available continuous integrations systems such as TravisCI.\n  - You should add/modify tests to cover your proposed code changes.\n  - If your pull request contains a new feature, please document it on the README.",
+        "plainText": "- Open your pull request against dev. - Open one pull request for only one feature/proposal, if you have several those, please put them into different PRs, whereas you are allowed to open one pull request with several bug-fixes. - Your pull request should have no more than two commits, if not, you should squash them. - It should pass all tests in the available continuous integrations systems such as TravisCI. - You should add/modify tests to cover your proposed code changes. - If your pull request contains a new feature, please document it on the README.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CONTRIBUTING.md"
+      },
+      {
+        "title": "Contributor Covenant Code of Conduct",
+        "level": 1,
+        "markdown": "## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at panjf2000@gmail.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq",
+        "plainText": "## Our Pledge In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation. ## Our Standards Examples of behavior that contributes to creating a positive environment include: * Using welcoming and inclusive language * Being respectful of differing viewpoints and experiences * Gracefully accepting constructive criticism * Focusing on what is best for the community * Showing empathy towards other community members Examples of unacceptable behavior by participants include: * The use of sexualized language or imagery and unwelcome sexual attention or advances * Trolling, insulting/derogatory comments, and personal or political attacks * Public or private harassment * Publishing others' private information, such as a physical or electronic address, without explicit permission * Other conduct which could reasonably be considered inappropriate in a professional setting ## Our Responsibilities Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior. Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful. ## Scope This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers. ## Enforcement Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at panjf2000@gmail.com. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately. Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership. ## Attribution This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html [homepage]: https://www.contributor-covenant.org For answers to common questions about this code of conduct, see https://www.contributor-covenant.org/faq",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Pledge",
+        "level": 2,
+        "markdown": "In the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.",
+        "plainText": "In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Standards",
+        "level": 2,
+        "markdown": "Examples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting",
+        "plainText": "Examples of behavior that contributes to creating a positive environment include: * Using welcoming and inclusive language * Being respectful of differing viewpoints and experiences * Gracefully accepting constructive criticism * Focusing on what is best for the community * Showing empathy towards other community members Examples of unacceptable behavior by participants include: * The use of sexualized language or imagery and unwelcome sexual attention or advances * Trolling, insulting/derogatory comments, and personal or political attacks * Public or private harassment * Publishing others' private information, such as a physical or electronic address, without explicit permission * Other conduct which could reasonably be considered inappropriate in a professional setting",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Our Responsibilities",
+        "level": 2,
+        "markdown": "Project maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.",
+        "plainText": "Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior. Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Scope",
+        "level": 2,
+        "markdown": "This Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.",
+        "plainText": "This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Enforcement",
+        "level": 2,
+        "markdown": "Instances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at panjf2000@gmail.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.",
+        "plainText": "Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at panjf2000@gmail.com. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately. Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      },
+      {
+        "title": "Attribution",
+        "level": 2,
+        "markdown": "This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq",
+        "plainText": "This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html [homepage]: https://www.contributor-covenant.org For answers to common questions about this code of conduct, see https://www.contributor-covenant.org/faq",
+        "sourceFile": "CODE_OF_CONDUCT.md",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/CODE_OF_CONDUCT.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "go get -u github.com/panjf2000/gnet/v2",
+        "lineStart": 69,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "go get -u github.com/panjf2000/gnet",
+        "lineStart": 75,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# Hardware Environment\n* 28 HT Cores Intel(R) Xeon(R) Gold 5120 CPU @ 3.20GHz\n* 32GB RAM\n* Dedicated Cisco 10-gigabit Ethernet switch\n* Debian 12 \"bookworm\"\n* Go1.19.x linux/amd64",
+        "lineStart": 145,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# Machine information\n        OS : Ubuntu 20.04/x86_64\n       CPU : 8 CPU cores, AMD EPYC 7K62 48-Core Processor\n    Memory : 16.0 GiB\n\n# Go version and settings\nGo Version : go1.17.2 linux/amd64\nGOMAXPROCS : 8\n\n# Benchmark parameters\nTCP connections : 1000/2000/5000/10000\nPacket size     : 512/1024/2048/4096/8192/16384/32768/65536 bytes\nTest duration   : 15s",
+        "lineStart": 172,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "# Machine information\n        OS : MacOS Big Sur/x86_64\n       CPU : 6 CPU cores, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz\n    Memory : 16.0 GiB\n\n# Go version and settings\nGo Version : go1.16.5 darwin/amd64\nGOMAXPROCS : 12\n\n# Benchmark parameters\nTCP connections : 300/400/500/600/700\nPacket size     : 512/1024/2048/4096/8192 bytes\nTest duration   : 15s",
+        "lineStart": 196,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/panjf2000/gnet/dev/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

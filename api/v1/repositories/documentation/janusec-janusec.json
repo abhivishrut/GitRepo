@@ -1,0 +1,214 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-janusec-janusec",
+    "slug": "janusec-janusec",
+    "fullName": "Janusec/janusec",
+    "repositoryUrl": "https://github.com/Janusec/janusec",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Janusec/janusec/master/README.md",
+      "bytes": 7807,
+      "truncated": false,
+      "content": "# Janusec Application Gateway / JANUSEC应用网关  \n\n[![Build Status](https://travis-ci.org/Janusec/janusec.svg?branch=master)](https://travis-ci.org/Janusec/janusec)\n\n\n[English Readme](#provide-fast-and-secure-application-delivery)  \n\n## 提供快速、安全的应用交付   \n\n![Janusec Application Gateway](gateway1.png)  \n\n介绍PPT： https://www.janusec.com/download/Janusec-Application-Gateway-CN.pdf   \n\n### 主要功能  \n\nJANUSEC应用网关的主要功能有：  \n\n* 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。  \n\n* 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods）  \n\n* 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期   \n\n### 主要特性  \n\n* 快速: Web化配置  \n\n* 安全  \n\n  + 安全接入: 一键启用HTTPS   \n\n  + 安全认证:  \n      - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书)  \n      - LDAP+认证码双因子   \n      - CAS 2.0  \n\n  + 安全防御  \n      - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等)    \n      - 拦截CC攻击  \n      - 支持CAPTCHA (验证码)  \n\n\n* 可扩展   \n\n  + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供   \n  + 静态文件缓存加速   \n  + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供  \n\n\n\n## 截图   \n\n### SQL注入截图  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### 敏感信息泄露截图  \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)  \n\n## 产品网站   \n\nhttps://janusec.github.io/cn/   \n\n\n## 需求   \n\n* SQLite3，或PostgreSQL 10/11/12/13/14+ (开发环境，及生产环境主节点需要)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, 首选Debian 10/11+    \n* systemd  \n* nftables  \n* Golang 1.19+ (仅开发环境需要)  \n\n## 部署快速指引    \n\n详细文档可在这里获取： [Janusec应用网关快速入门](https://janusec.github.io/cn/quick-start/)  \n\n## 开发快速指引   \n\n> git clone https://github.com/Janusec/janusec.git   \n\n\n编辑`config.json`  \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec将自动加密数据库口令    \n然后:  \n\n> go build  \n> su (切换到root)  \n> ./janusec  \n\n## Web管理入口 \n\n当config.json中listen=false时 ，使用如下地址:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (首次使用)  \n> https://`your_application_domain_name`/janusec-admin/   (配置证书后)  \n\n当config.json中listen=true时，使用如下地址:  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (首次使用)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (配置证书和应用后)  \n\n只使用主节点时，任意应用域名均可用于访问管理入口。   \n如果使用了副本节点，应为主节点申请一个单独的域名。   \n\n[Janusec应用网关配置](https://janusec.github.io/cn/quick-start/)   \n\n## 发布 \n\n目前仅支持Linux  \n\n> go build  \n> su  \n> `./release.sh`    \n\n生成的发布包位于`./dist`目录。    \n\n## Web管理发布\n\nWeb化管理所需的文件在 `./static/janusec-admin/` 目录, 源码在 [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) ，前端源码使用Angular 9.  \n\n## 多许可证  \n\nJANUSEC应用网关开源版本的源文件使用GNU [AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)授权.     \n\n\n## 支持  \n\n* 产品网站 [https://janusec.github.io/cn/](https://janusec.github.io/cn/)   \n* Email: `support`**@**`janusec.com`  \n* QQ群: 776900157  \n\n\n---  \n\n## Provide Fast and Secure Application Delivery  \n\n![Janusec Application Gateway](gateway1.png)  \n\nIntroduction Slides: https://www.janusec.com/download/Janusec-Application-Gateway.pdf   \n\n### Main functions  \n\nThe main functions of JANUSEC Application Gateway include:  \n\n* Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications.  \n\n* Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods  \n\n* Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires   \n\n### Key Features   \n\n* Fast Delivery : Web-based Configuration    \n\n* Security    \n\n  + Secure Access: Enable HTTPS by One Click   \n\n  + Secure Authentication:  \n      - OAuth2: WxWork, DingTalk, Feishu, Lark    \n      - LDAP + Authenticator 2FA    \n      - CAS 2.0  \n\n  + Secure Defense   \n      - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc.    \n      - Block CC Attacks  \n      - CAPTCHA   \n\n* Scalable      \n\n  + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2       \n  + Static Content Cache and Acceleration    \n  + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4.\n\n\n## Screenshots     \n\n### SQL Injection Screenshot  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### Sensitive Data Leakage Screenshot   \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)  \n\n## Product Web Site   \n\nEnglish:   \nhttps://janusec.github.io/  \n\n\n## Requirements    \n\n* SQLite3 or PostgreSQL 10/11/12/13/14+ (Required by Development and Primary Node of Deployment)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, Debian 10/11+ is preferred       \n* systemd  \n* nftables  \n* Golang 1.19+ (Required by Development Only)  \n\n## Quick Start for Deployment     \n\nDetailed documentation is available at： [Janusec Application Gateway Quick Start](https://janusec.github.io/documentation/quick-start/).   \n\n## Quick Start for Developer   \n\n> git clone https://github.com/Janusec/janusec.git   \n\n\nEdit `config.json`     \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec will encrypt the password automatically, then:  \n\n> go build  \n> su (switch to root)  \n> ./janusec  \n\n## Web Administration   \n\nWhen listen=false in config.json:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (first use)  \n> https://`your_application_domain_name`/janusec-admin/   (after certificate configured)  \n\nWhen listen=true in config.json :  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (first use)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (after certificate configured)  \n\nWhen using primary node only, any application domain name can be used for admin.   \nBut if you have one or more replica nodes, you should apply for a separate domain name for primary node.   \n\n[Janusec Application Gateway Configuration](https://janusec.github.io/documentation/quick-start/)   \n\n## Release   \n\nOnly support Linux Now    \n\n> go build  \n> su  \n> `./release.sh`    \n\nThe release package is under `./dist` .  \n\n## Web Administration Release  \n\nRelease directory is `./static/janusec-admin/` , and source code is available at [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) with Angular 9.  \n\n## Multiple LICENSES   \n\nThe open source files are made available under the terms of the GNU Affero General Public License ([GNU AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)).   \n\n\n## Support   \n\n* Product: [https://janusec.github.io/](https://janusec.github.io/)    \n* Email: `support`**@**`janusec.com`  \n* QQ Group: 776900157 \n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Janusec Application Gateway / JANUSEC应用网关",
+        "level": 1,
+        "markdown": "[![Build Status](https://travis-ci.org/Janusec/janusec.svg?branch=master)](https://travis-ci.org/Janusec/janusec)\n\n\n[English Readme](#provide-fast-and-secure-application-delivery)  \n\n## 提供快速、安全的应用交付   \n\n![Janusec Application Gateway](gateway1.png)  \n\n介绍PPT： https://www.janusec.com/download/Janusec-Application-Gateway-CN.pdf   \n\n### 主要功能  \n\nJANUSEC应用网关的主要功能有：  \n\n* 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。  \n\n* 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods）  \n\n* 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期   \n\n### 主要特性  \n\n* 快速: Web化配置  \n\n* 安全  \n\n  + 安全接入: 一键启用HTTPS   \n\n  + 安全认证:  \n      - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书)  \n      - LDAP+认证码双因子   \n      - CAS 2.0  \n\n  + 安全防御  \n      - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等)    \n      - 拦截CC攻击  \n      - 支持CAPTCHA (验证码)  \n\n\n* 可扩展   \n\n  + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供   \n  + 静态文件缓存加速   \n  + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供  \n\n\n\n## 截图   \n\n### SQL注入截图  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### 敏感信息泄露截图  \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)  \n\n## 产品网站   \n\nhttps://janusec.github.io/cn/   \n\n\n## 需求   \n\n* SQLite3，或PostgreSQL 10/11/12/13/14+ (开发环境，及生产环境主节点需要)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, 首选Debian 10/11+    \n* systemd  \n* nftables  \n* Golang 1.19+ (仅开发环境需要)  \n\n## 部署快速指引    \n\n详细文档可在这里获取： [Janusec应用网关快速入门](https://janusec.github.io/cn/quick-start/)  \n\n## 开发快速指引   \n\n> git clone https://github.com/Janusec/janusec.git   \n\n\n编辑`config.json`  \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec将自动加密数据库口令    \n然后:  \n\n> go build  \n> su (切换到root)  \n> ./janusec  \n\n## Web管理入口 \n\n当config.json中listen=false时 ，使用如下地址:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (首次使用)  \n> https://`your_application_domain_name`/janusec-admin/   (配置证书后)  \n\n当config.json中listen=true时，使用如下地址:  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (首次使用)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (配置证书和应用后)  \n\n只使用主节点时，任意应用域名均可用于访问管理入口。   \n如果使用了副本节点，应为主节点申请一个单独的域名。   \n\n[Janusec应用网关配置](https://janusec.github.io/cn/quick-start/)   \n\n## 发布 \n\n目前仅支持Linux  \n\n> go build  \n> su  \n> `./release.sh`    \n\n生成的发布包位于`./dist`目录。    \n\n## Web管理发布\n\nWeb化管理所需的文件在 `./static/janusec-admin/` 目录, 源码在 [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) ，前端源码使用Angular 9.  \n\n## 多许可证  \n\nJANUSEC应用网关开源版本的源文件使用GNU [AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)授权.     \n\n\n## 支持  \n\n* 产品网站 [https://janusec.github.io/cn/](https://janusec.github.io/cn/)   \n* Email: `support`**@**`janusec.com`  \n* QQ群: 776900157  \n\n\n---  \n\n## Provide Fast and Secure Application Delivery  \n\n![Janusec Application Gateway](gateway1.png)  \n\nIntroduction Slides: https://www.janusec.com/download/Janusec-Application-Gateway.pdf   \n\n### Main functions  \n\nThe main functions of JANUSEC Application Gateway include:  \n\n* Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications.  \n\n* Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods  \n\n* Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires   \n\n### Key Features   \n\n* Fast Delivery : Web-based Configuration    \n\n* Security    \n\n  + Secure Access: Enable HTTPS by One Click   \n\n  + Secure Authentication:  \n      - OAuth2: WxWork, DingTalk, Feishu, Lark    \n      - LDAP + Authenticator 2FA    \n      - CAS 2.0  \n\n  + Secure Defense   \n      - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc.    \n      - Block CC Attacks  \n      - CAPTCHA   \n\n* Scalable      \n\n  + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2       \n  + Static Content Cache and Acceleration    \n  + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4.\n\n\n## Screenshots     \n\n### SQL Injection Screenshot  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### Sensitive Data Leakage Screenshot   \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)  \n\n## Product Web Site   \n\nEnglish:   \nhttps://janusec.github.io/  \n\n\n## Requirements    \n\n* SQLite3 or PostgreSQL 10/11/12/13/14+ (Required by Development and Primary Node of Deployment)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, Debian 10/11+ is preferred       \n* systemd  \n* nftables  \n* Golang 1.19+ (Required by Development Only)  \n\n## Quick Start for Deployment     \n\nDetailed documentation is available at： [Janusec Application Gateway Quick Start](https://janusec.github.io/documentation/quick-start/).   \n\n## Quick Start for Developer   \n\n> git clone https://github.com/Janusec/janusec.git   \n\n\nEdit `config.json`     \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec will encrypt the password automatically, then:  \n\n> go build  \n> su (switch to root)  \n> ./janusec  \n\n## Web Administration   \n\nWhen listen=false in config.json:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (first use)  \n> https://`your_application_domain_name`/janusec-admin/   (after certificate configured)  \n\nWhen listen=true in config.json :  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (first use)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (after certificate configured)  \n\nWhen using primary node only, any application domain name can be used for admin.   \nBut if you have one or more replica nodes, you should apply for a separate domain name for primary node.   \n\n[Janusec Application Gateway Configuration](https://janusec.github.io/documentation/quick-start/)   \n\n## Release   \n\nOnly support Linux Now    \n\n> go build  \n> su  \n> `./release.sh`    \n\nThe release package is under `./dist` .  \n\n## Web Administration Release  \n\nRelease directory is `./static/janusec-admin/` , and source code is available at [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) with Angular 9.  \n\n## Multiple LICENSES   \n\nThe open source files are made available under the terms of the GNU Affero General Public License ([GNU AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)).   \n\n\n## Support   \n\n* Product: [https://janusec.github.io/](https://janusec.github.io/)    \n* Email: `support`**@**`janusec.com`  \n* QQ Group: 776900157",
+        "plainText": "English Readme ## 提供快速、安全的应用交付 介绍PPT： https://www.janusec.com/download/Janusec-Application-Gateway-CN.pdf ### 主要功能 JANUSEC应用网关的主要功能有： * 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。 * 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods） * 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期 ### 主要特性 * 快速: Web化配置 * 安全 + 安全接入: 一键启用HTTPS + 安全认证: - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书) - LDAP+认证码双因子 - CAS 2.0 + 安全防御 - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等) - 拦截CC攻击 - 支持CAPTCHA (验证码) * 可扩展 + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供 + 静态文件缓存加速 + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供 ## 截图 ### SQL注入截图 ### 敏感信息泄露截图 ## 产品网站 https://janusec.github.io/cn/ ## 需求 * SQLite3，或PostgreSQL 10/11/12/13/14+ (开发环境，及生产环境主节点需要) * Debian 9/10/11+, CentOS/RHEL 7/8+, 首选Debian 10/11+ * systemd * nftables * Golang 1.19+ (仅开发环境需要) ## 部署快速指引 详细文档可在这里获取： Janusec应用网关快速入门 ## 开发快速指引 > git clone https://github.com/Janusec/janusec.git 编辑config.json > \"host\": \"127.0.0.1\", > \"port\": \"5432\", > \"user\": \"janusec\", > \"password\": \"123456\", > \"dbname\": \"janusec\" Janusec将自动加密数据库口令 然后: > go build > su (切换到root) > ./janusec ## Web管理入口 当config.json中listen=false时 ，使用如下地址: > http://your_primary_node_ip_address/janusec-admin/ (首次使用) > https://your_application_domain_name/janusec-admin/ (配置证书后) 当config.json中listen=true时，使用如下地址: > http://your_primary_node_ip_address:9080/janusec-admin/ (首次使用) > https://your_primary_node_domain_name:9443/janusec-admin/ (配置证书和应用后) 只使用主节点时，任意应用域名均可用于访问管理入口。 如果使用了副本节点，应为主节点申请一个单独的域名。 Janusec应用网关配置 ## 发布 目前仅支持Linux > go build > su > ./release.sh 生成的发布包位于./dist目录。 ## Web管理发布 Web化管理所需的文件在 ./static/janusec-admin/ 目录, 源码在 Janusec-Admin Github ，前端源码使用Angular 9. ## 多许可证 JANUSEC应用网关开源版本的源文件使用GNU AGPLv3授权. ## 支持 * 产品网站 https://janusec.github.io/cn/ * Email: support**@**janusec.com * QQ群: 776900157 --- ## Provide Fast and Secure Application Delivery Introduction Slides: https://www.janusec.com/download/Janusec-Application-Gateway.pdf ### Main functions The main functions of JANUSEC Application Gateway include: * Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications. * Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods * Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires ### Key Features * Fast Delivery : Web-based Configuration * Security + Secure Access: Enable HTTPS by One Click + Secure Authentication: - OAuth2: WxWork, DingTalk, Feishu, Lark - LDAP + Authenticator 2FA - CAS 2.0 + Secure Defense - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc. - Block CC Attacks - CAPTCHA * Scalable + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2 + Static Content Cache and Acceleration + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4. ## Screenshots ### SQL Injection Screenshot ### Sensitive Data Leakage Screenshot ## Product Web Site English: https://janusec.github.io/ ## Requirements * SQLite3 or PostgreSQL 10/11/12/13/14+ (Required by Development and Primary Node of Deployment) * Debian 9/10/11+, CentOS/RHEL 7/8+, Debian 10/11+ is preferred * systemd * nftables * Golang 1.19+ (Required by Development Only) ## Quick Start for Deployment Detailed documentation is available at： Janusec Application Gateway Quick Start. ## Quick Start for Developer > git clone https://github.com/Janusec/janusec.git Edit config.json > \"host\": \"127.0.0.1\", > \"port\": \"5432\", > \"user\": \"janusec\", > \"password\": \"123456\", > \"dbname\": \"janusec\" Janusec will encrypt the password automatically, then: > go build > su (switch to root) > ./janusec ## Web Administration When listen=false in config.json: > http://your_primary_node_ip_address/janusec-admin/ (first use) > https://your_application_domain_name/janusec-admin/ (after certificate configured) When listen=true in config.json : > http://your_primary_node_ip_address:9080/janusec-admin/ (first use) > https://your_primary_node_domain_name:9443/janusec-admin/ (after certificate configured) When using primary node only, any application domain name can be used for admin. But if you have one or more replica nodes, you should apply for a separate domain name for primary node. Janusec Application Gateway Configuration ## Release Only support Linux Now > go build > su > ./release.sh The release package is under ./dist . ## Web Administration Release Release directory is ./static/janusec-admin/ , and source code is available at Janusec-Admin Github with Angular 9. ## Multiple LICENSES The open source files are made available under the terms of the GNU Affero General Public License (GNU AGPLv3). ## Support * Product: https://janusec.github.io/ * Email: support**@**janusec.com * QQ Group: 776900157"
+      },
+      {
+        "title": "提供快速、安全的应用交付",
+        "level": 2,
+        "markdown": "![Janusec Application Gateway](gateway1.png)  \n\n介绍PPT： https://www.janusec.com/download/Janusec-Application-Gateway-CN.pdf   \n\n### 主要功能  \n\nJANUSEC应用网关的主要功能有：  \n\n* 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。  \n\n* 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods）  \n\n* 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期   \n\n### 主要特性  \n\n* 快速: Web化配置  \n\n* 安全  \n\n  + 安全接入: 一键启用HTTPS   \n\n  + 安全认证:  \n      - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书)  \n      - LDAP+认证码双因子   \n      - CAS 2.0  \n\n  + 安全防御  \n      - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等)    \n      - 拦截CC攻击  \n      - 支持CAPTCHA (验证码)  \n\n\n* 可扩展   \n\n  + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供   \n  + 静态文件缓存加速   \n  + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供",
+        "plainText": "介绍PPT： https://www.janusec.com/download/Janusec-Application-Gateway-CN.pdf ### 主要功能 JANUSEC应用网关的主要功能有： * 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。 * 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods） * 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期 ### 主要特性 * 快速: Web化配置 * 安全 + 安全接入: 一键启用HTTPS + 安全认证: - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书) - LDAP+认证码双因子 - CAS 2.0 + 安全防御 - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等) - 拦截CC攻击 - 支持CAPTCHA (验证码) * 可扩展 + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供 + 静态文件缓存加速 + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供"
+      },
+      {
+        "title": "主要功能",
+        "level": 3,
+        "markdown": "JANUSEC应用网关的主要功能有：  \n\n* 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。  \n\n* 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods）  \n\n* 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期",
+        "plainText": "JANUSEC应用网关的主要功能有： * 向Web应用提供统一的安全接入，包括HTTPS、身份认证、安全防御（WAF/CC）等。如Web应用是通过K8S Pods部署的，该网关也可以作为K8S Ingress Controller使用，向Pods提供跟普通Web应用同样的接入和安全特性。 * 向非Web应用提供四层TCP/UDP路由转发（含K8S Pods） * 提供ACME自动化证书（免费），用于支持用户HTTPS访问，证书到期时自动续期"
+      },
+      {
+        "title": "主要特性",
+        "level": 3,
+        "markdown": "* 快速: Web化配置  \n\n* 安全  \n\n  + 安全接入: 一键启用HTTPS   \n\n  + 安全认证:  \n      - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书)  \n      - LDAP+认证码双因子   \n      - CAS 2.0  \n\n  + 安全防御  \n      - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等)    \n      - 拦截CC攻击  \n      - 支持CAPTCHA (验证码)  \n\n\n* 可扩展   \n\n  + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供   \n  + 静态文件缓存加速   \n  + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供",
+        "plainText": "* 快速: Web化配置 * 安全 + 安全接入: 一键启用HTTPS + 安全认证: - OAuth2: WxWork(企业微信), DingTalk(钉钉), Feishu(飞书) - LDAP+认证码双因子 - CAS 2.0 + 安全防御 - WAF (Web应用防火墙，拦截SQL注入/XSS/敏感数据泄露等) - 拦截CC攻击 - 支持CAPTCHA (验证码) * 可扩展 + GSLB (全局负载均衡，自带DNS服务器) ， v1.4.2版本开始提供 + 静态文件缓存加速 + Cookie合规管理(提供Cookie Banner与用户同意管理) ， v1.4.2版本开始提供"
+      },
+      {
+        "title": "截图",
+        "level": 2,
+        "markdown": "### SQL注入截图  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### 敏感信息泄露截图  \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)",
+        "plainText": "### SQL注入截图 ### 敏感信息泄露截图"
+      },
+      {
+        "title": "SQL注入截图",
+        "level": 3,
+        "markdown": "![Janusec Application Gateway Screenshot](waf-demo1.png)",
+        "plainText": ""
+      },
+      {
+        "title": "敏感信息泄露截图",
+        "level": 3,
+        "markdown": "![Janusec Application Gateway Screenshot](waf-demo2.png)",
+        "plainText": ""
+      },
+      {
+        "title": "产品网站",
+        "level": 2,
+        "markdown": "https://janusec.github.io/cn/",
+        "plainText": "https://janusec.github.io/cn/"
+      },
+      {
+        "title": "需求",
+        "level": 2,
+        "markdown": "* SQLite3，或PostgreSQL 10/11/12/13/14+ (开发环境，及生产环境主节点需要)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, 首选Debian 10/11+    \n* systemd  \n* nftables  \n* Golang 1.19+ (仅开发环境需要)",
+        "plainText": "* SQLite3，或PostgreSQL 10/11/12/13/14+ (开发环境，及生产环境主节点需要) * Debian 9/10/11+, CentOS/RHEL 7/8+, 首选Debian 10/11+ * systemd * nftables * Golang 1.19+ (仅开发环境需要)"
+      },
+      {
+        "title": "部署快速指引",
+        "level": 2,
+        "markdown": "详细文档可在这里获取： [Janusec应用网关快速入门](https://janusec.github.io/cn/quick-start/)",
+        "plainText": "详细文档可在这里获取： Janusec应用网关快速入门"
+      },
+      {
+        "title": "开发快速指引",
+        "level": 2,
+        "markdown": "> git clone https://github.com/Janusec/janusec.git   \n\n\n编辑`config.json`  \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec将自动加密数据库口令    \n然后:  \n\n> go build  \n> su (切换到root)  \n> ./janusec",
+        "plainText": "> git clone https://github.com/Janusec/janusec.git 编辑config.json > \"host\": \"127.0.0.1\", > \"port\": \"5432\", > \"user\": \"janusec\", > \"password\": \"123456\", > \"dbname\": \"janusec\" Janusec将自动加密数据库口令 然后: > go build > su (切换到root) > ./janusec"
+      },
+      {
+        "title": "Web管理入口",
+        "level": 2,
+        "markdown": "当config.json中listen=false时 ，使用如下地址:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (首次使用)  \n> https://`your_application_domain_name`/janusec-admin/   (配置证书后)  \n\n当config.json中listen=true时，使用如下地址:  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (首次使用)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (配置证书和应用后)  \n\n只使用主节点时，任意应用域名均可用于访问管理入口。   \n如果使用了副本节点，应为主节点申请一个单独的域名。   \n\n[Janusec应用网关配置](https://janusec.github.io/cn/quick-start/)",
+        "plainText": "当config.json中listen=false时 ，使用如下地址: > http://your_primary_node_ip_address/janusec-admin/ (首次使用) > https://your_application_domain_name/janusec-admin/ (配置证书后) 当config.json中listen=true时，使用如下地址: > http://your_primary_node_ip_address:9080/janusec-admin/ (首次使用) > https://your_primary_node_domain_name:9443/janusec-admin/ (配置证书和应用后) 只使用主节点时，任意应用域名均可用于访问管理入口。 如果使用了副本节点，应为主节点申请一个单独的域名。 Janusec应用网关配置"
+      },
+      {
+        "title": "发布",
+        "level": 2,
+        "markdown": "目前仅支持Linux  \n\n> go build  \n> su  \n> `./release.sh`    \n\n生成的发布包位于`./dist`目录。",
+        "plainText": "目前仅支持Linux > go build > su > ./release.sh 生成的发布包位于./dist目录。"
+      },
+      {
+        "title": "Web管理发布",
+        "level": 2,
+        "markdown": "Web化管理所需的文件在 `./static/janusec-admin/` 目录, 源码在 [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) ，前端源码使用Angular 9.",
+        "plainText": "Web化管理所需的文件在 ./static/janusec-admin/ 目录, 源码在 Janusec-Admin Github ，前端源码使用Angular 9."
+      },
+      {
+        "title": "多许可证",
+        "level": 2,
+        "markdown": "JANUSEC应用网关开源版本的源文件使用GNU [AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)授权.",
+        "plainText": "JANUSEC应用网关开源版本的源文件使用GNU AGPLv3授权."
+      },
+      {
+        "title": "支持",
+        "level": 2,
+        "markdown": "* 产品网站 [https://janusec.github.io/cn/](https://janusec.github.io/cn/)   \n* Email: `support`**@**`janusec.com`  \n* QQ群: 776900157  \n\n\n---",
+        "plainText": "* 产品网站 https://janusec.github.io/cn/ * Email: support**@**janusec.com * QQ群: 776900157 ---"
+      },
+      {
+        "title": "Provide Fast and Secure Application Delivery",
+        "level": 2,
+        "markdown": "![Janusec Application Gateway](gateway1.png)  \n\nIntroduction Slides: https://www.janusec.com/download/Janusec-Application-Gateway.pdf   \n\n### Main functions  \n\nThe main functions of JANUSEC Application Gateway include:  \n\n* Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications.  \n\n* Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods  \n\n* Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires   \n\n### Key Features   \n\n* Fast Delivery : Web-based Configuration    \n\n* Security    \n\n  + Secure Access: Enable HTTPS by One Click   \n\n  + Secure Authentication:  \n      - OAuth2: WxWork, DingTalk, Feishu, Lark    \n      - LDAP + Authenticator 2FA    \n      - CAS 2.0  \n\n  + Secure Defense   \n      - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc.    \n      - Block CC Attacks  \n      - CAPTCHA   \n\n* Scalable      \n\n  + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2       \n  + Static Content Cache and Acceleration    \n  + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4.",
+        "plainText": "Introduction Slides: https://www.janusec.com/download/Janusec-Application-Gateway.pdf ### Main functions The main functions of JANUSEC Application Gateway include: * Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications. * Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods * Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires ### Key Features * Fast Delivery : Web-based Configuration * Security + Secure Access: Enable HTTPS by One Click + Secure Authentication: - OAuth2: WxWork, DingTalk, Feishu, Lark - LDAP + Authenticator 2FA - CAS 2.0 + Secure Defense - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc. - Block CC Attacks - CAPTCHA * Scalable + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2 + Static Content Cache and Acceleration + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4."
+      },
+      {
+        "title": "Main functions",
+        "level": 3,
+        "markdown": "The main functions of JANUSEC Application Gateway include:  \n\n* Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications.  \n\n* Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods  \n\n* Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires",
+        "plainText": "The main functions of JANUSEC Application Gateway include: * Provide unified security access to web applications, including HTTPS, OAuth Authentication, security defense (WAF/CC), etc. If the web application is deployed through K8S Pods, the gateway can also be used as K8S Ingress Controller to provide Pods with the same access and security features as ordinary web applications. * Provide four-tier TCP/UDP forwarding to non-Web applications, including K8S Pods * Provide ACME automation certificate (free) for HTTPS access, and automatically renew the certificate when it expires"
+      },
+      {
+        "title": "Key Features",
+        "level": 3,
+        "markdown": "* Fast Delivery : Web-based Configuration    \n\n* Security    \n\n  + Secure Access: Enable HTTPS by One Click   \n\n  + Secure Authentication:  \n      - OAuth2: WxWork, DingTalk, Feishu, Lark    \n      - LDAP + Authenticator 2FA    \n      - CAS 2.0  \n\n  + Secure Defense   \n      - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc.    \n      - Block CC Attacks  \n      - CAPTCHA   \n\n* Scalable      \n\n  + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2       \n  + Static Content Cache and Acceleration    \n  + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4.",
+        "plainText": "* Fast Delivery : Web-based Configuration * Security + Secure Access: Enable HTTPS by One Click + Secure Authentication: - OAuth2: WxWork, DingTalk, Feishu, Lark - LDAP + Authenticator 2FA - CAS 2.0 + Secure Defense - WAF (Web Application Firewall), Block SQL Injection, XSS, Sensitive Data leakage etc. - Block CC Attacks - CAPTCHA * Scalable + GSLB (Global Server Load Balance, with DNS Server) , provided from v1.4.2 + Static Content Cache and Acceleration + Cookie Compliance Management, include Cookie Banner, Consent Management and Cookie Discovery etc., provided from v1.4."
+      },
+      {
+        "title": "Screenshots",
+        "level": 2,
+        "markdown": "### SQL Injection Screenshot  \n\n![Janusec Application Gateway Screenshot](waf-demo1.png)  \n\n### Sensitive Data Leakage Screenshot   \n\n![Janusec Application Gateway Screenshot](waf-demo2.png)",
+        "plainText": "### SQL Injection Screenshot ### Sensitive Data Leakage Screenshot"
+      },
+      {
+        "title": "SQL Injection Screenshot",
+        "level": 3,
+        "markdown": "![Janusec Application Gateway Screenshot](waf-demo1.png)",
+        "plainText": ""
+      },
+      {
+        "title": "Sensitive Data Leakage Screenshot",
+        "level": 3,
+        "markdown": "![Janusec Application Gateway Screenshot](waf-demo2.png)",
+        "plainText": ""
+      },
+      {
+        "title": "Product Web Site",
+        "level": 2,
+        "markdown": "English:   \nhttps://janusec.github.io/",
+        "plainText": "English: https://janusec.github.io/"
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "* SQLite3 or PostgreSQL 10/11/12/13/14+ (Required by Development and Primary Node of Deployment)  \n* Debian 9/10/11+, CentOS/RHEL 7/8+, Debian 10/11+ is preferred       \n* systemd  \n* nftables  \n* Golang 1.19+ (Required by Development Only)",
+        "plainText": "* SQLite3 or PostgreSQL 10/11/12/13/14+ (Required by Development and Primary Node of Deployment) * Debian 9/10/11+, CentOS/RHEL 7/8+, Debian 10/11+ is preferred * systemd * nftables * Golang 1.19+ (Required by Development Only)"
+      },
+      {
+        "title": "Quick Start for Deployment",
+        "level": 2,
+        "markdown": "Detailed documentation is available at： [Janusec Application Gateway Quick Start](https://janusec.github.io/documentation/quick-start/).",
+        "plainText": "Detailed documentation is available at： Janusec Application Gateway Quick Start."
+      },
+      {
+        "title": "Quick Start for Developer",
+        "level": 2,
+        "markdown": "> git clone https://github.com/Janusec/janusec.git   \n\n\nEdit `config.json`     \n\n> \"host\": \"127.0.0.1\",  \n> \"port\": \"5432\",  \n> \"user\": \"janusec\",  \n> \"password\": \"123456\",  \n> \"dbname\": \"janusec\"  \n\nJanusec will encrypt the password automatically, then:  \n\n> go build  \n> su (switch to root)  \n> ./janusec",
+        "plainText": "> git clone https://github.com/Janusec/janusec.git Edit config.json > \"host\": \"127.0.0.1\", > \"port\": \"5432\", > \"user\": \"janusec\", > \"password\": \"123456\", > \"dbname\": \"janusec\" Janusec will encrypt the password automatically, then: > go build > su (switch to root) > ./janusec"
+      },
+      {
+        "title": "Web Administration",
+        "level": 2,
+        "markdown": "When listen=false in config.json:  \n\n> http://`your_primary_node_ip_address`/janusec-admin/    (first use)  \n> https://`your_application_domain_name`/janusec-admin/   (after certificate configured)  \n\nWhen listen=true in config.json :  \n\n> http://`your_primary_node_ip_address:9080`/janusec-admin/    (first use)  \n> https://`your_primary_node_domain_name:9443`/janusec-admin/  (after certificate configured)  \n\nWhen using primary node only, any application domain name can be used for admin.   \nBut if you have one or more replica nodes, you should apply for a separate domain name for primary node.   \n\n[Janusec Application Gateway Configuration](https://janusec.github.io/documentation/quick-start/)",
+        "plainText": "When listen=false in config.json: > http://your_primary_node_ip_address/janusec-admin/ (first use) > https://your_application_domain_name/janusec-admin/ (after certificate configured) When listen=true in config.json : > http://your_primary_node_ip_address:9080/janusec-admin/ (first use) > https://your_primary_node_domain_name:9443/janusec-admin/ (after certificate configured) When using primary node only, any application domain name can be used for admin. But if you have one or more replica nodes, you should apply for a separate domain name for primary node. Janusec Application Gateway Configuration"
+      },
+      {
+        "title": "Release",
+        "level": 2,
+        "markdown": "Only support Linux Now    \n\n> go build  \n> su  \n> `./release.sh`    \n\nThe release package is under `./dist` .",
+        "plainText": "Only support Linux Now > go build > su > ./release.sh The release package is under ./dist ."
+      },
+      {
+        "title": "Web Administration Release",
+        "level": 2,
+        "markdown": "Release directory is `./static/janusec-admin/` , and source code is available at [Janusec-Admin Github](https://github.com/Janusec/janusec-admin) with Angular 9.",
+        "plainText": "Release directory is ./static/janusec-admin/ , and source code is available at Janusec-Admin Github with Angular 9."
+      },
+      {
+        "title": "Multiple LICENSES",
+        "level": 2,
+        "markdown": "The open source files are made available under the terms of the GNU Affero General Public License ([GNU AGPLv3](http://www.gnu.org/licenses/agpl-3.0.html)).",
+        "plainText": "The open source files are made available under the terms of the GNU Affero General Public License (GNU AGPLv3)."
+      },
+      {
+        "title": "Support",
+        "level": 2,
+        "markdown": "* Product: [https://janusec.github.io/](https://janusec.github.io/)    \n* Email: `support`**@**`janusec.com`  \n* QQ Group: 776900157",
+        "plainText": "* Product: https://janusec.github.io/ * Email: support**@**janusec.com * QQ Group: 776900157"
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

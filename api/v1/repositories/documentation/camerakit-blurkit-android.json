@@ -1,0 +1,133 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-camerakit-blurkit-android",
+    "slug": "camerakit-blurkit-android",
+    "fullName": "CameraKit/blurkit-android",
+    "repositoryUrl": "https://github.com/CameraKit/blurkit-android",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/CameraKit/blurkit-android/master/README.md",
+      "bytes": 4506,
+      "truncated": false,
+      "content": "<p align=\"center\">\n    <img alt='BlurKit Header' src='.repo/bk-gh-readme-header.svg' />\n</p>\n\n<p align=\"center\">\n    <a href=\"https://spectrum.chat/camerakit/blurkit/\">\n        <img alt=\"Join Spectrum\" height=\"42px\" src=\".repo/bk-gh-readme-spectrum-button.svg\" >\n    </a>\n    <a href=\"https://buddy.works/\" target=\"_blank\">\n        <img alt='Buddy.Works' height=\"41px\" src='https://assets.buddy.works/automated-dark.svg'/>\n    </a>\n</p>\n\n## What Is BlurKit?\nBlurKit is an extraordinarily easy to use and performant utility to render real time blur effects in Android.\n\n<p align=\"center\">\n    <img alt='BlurKit Demo' src='.repo/bk-demo.gif' />\n</p>\n\n## Perfomance\n\nBlurKit is faster than other blurring libraries due to a number of bitmap retrieval and drawing optimizations. We've been logging benchmarks for the basic high-intensity tasks for a 300dp x 100dp BlurView:\n\n| Task                      | BlurKit time       | Avg. time without BlurKit |\n| --------------------------| -------------------| -----------------------   |\n| Retrieve source bitmap    | 1-2 ms             | 8-25 ms                   |\n| Blur and draw to BlurView | 1-2 ms             | 10-50ms                   |\n\nThis results in an average work/frame time of 2-4ms, which will be a seamless experience for most users and apps.\n\n## Setup\nAdd __BlurKit__ to the dependencies block of the app level `build.gradle`:\n```groovy\ndependencies {\n    implementation 'io.alterac.blurkit:blurkit:1.1.0'\n}\n```\n\n## Usage\n### BlurLayout\nAdd a `BlurLayout` to your XML layout just like any other view.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"/>\n```\nIn the `Main_Activity.java` you need to override the `onStart()` and `onStop()` methods to include the `BlurLayout` functionality.\n```java\nBlurLayout blurLayout;\n\n@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    setContentView(R.layout.activity_main);\n    blurLayout = findViewById(R.id.blurLayout);\n}\n\n@Override\nprotected void onStart() {\n    super.onStart();\n    blurLayout.startBlur();\n}\n\n@Override\nprotected void onStop() {\n    blurLayout.pauseBlur();\n    super.onStop();\n}\n```\n\nThe layout background will continuously blur the content behind it. If you know your background content will be somewhat static, you can set the layout `fps` to `0`. At any time you can re-blur the background content by calling `invalidate()` on the `BlurLayout`. \n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_fps=\"0\" />\n```\n\nOther attributes you can configure are the blur radius and the downscale factor. Getting these to work together well can take some experimentation. The downscale factor is a performance optimization; the bitmap for the background content will be downsized by this factor before being drawn and blurred.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_blurRadius=\"12\"\n    blurkit:blk_downscaleFactor=\"0.12\"\n    blurkit:blk_fps=\"60\" />\n```\n\n### Creating BlurKit Outside Of A Layout\nYou can use the `BlurKit` class which has a few useful blurring utilities. Before using this class outside of a `BlurLayout`, you need to initialize `BlurKit`.\n\n```java\npublic class MyApplication extends Application {\n    @Override\n    public void onCreate() {\n        BlurKit.init(this);\n    }\n}\n```\n\nYou can blur a `View`, or a `Bitmap` directly.\n\n```java\n// View\nBlurKit.getInstance().blur(View src, int radius);\n\n// Bitmap\nBlurKit.getInstance().blur(Bitmap src, int radius);\n```\n\nYou can also __fastBlur__ a `View`. This optimizes the view blurring process by allocating a downsized bitmap and using a `Matrix` with the bitmaps `Canvas` to prescale the drawing of the view to the bitmap.\n\n```java\nBlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);\n```\n\n\n\n## Upcoming Features\n- [ ] `SurfaceView` support\n- [ ] Support for use outside of an `Activity` (dialogs, etc.)\n- [ ] Enhance retrieval of background content to only include views drawn behind the `BlurLayout`.\n\n## License\nBlurKit is [MIT licensed](https://github.com/CameraKit/blurkit-android/blob/master/LICENSE).\n\n---\n Blurkit is a sister project of [CameraKit](https://github.com/CameraKit/camerakit-android) and maintained by the CameraKit team.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "What Is BlurKit?",
+        "level": 2,
+        "markdown": "BlurKit is an extraordinarily easy to use and performant utility to render real time blur effects in Android.\n\n<p align=\"center\">\n    <img alt='BlurKit Demo' src='.repo/bk-demo.gif' />\n</p>",
+        "plainText": "BlurKit is an extraordinarily easy to use and performant utility to render real time blur effects in Android."
+      },
+      {
+        "title": "Perfomance",
+        "level": 2,
+        "markdown": "BlurKit is faster than other blurring libraries due to a number of bitmap retrieval and drawing optimizations. We've been logging benchmarks for the basic high-intensity tasks for a 300dp x 100dp BlurView:\n\n| Task                      | BlurKit time       | Avg. time without BlurKit |\n| --------------------------| -------------------| -----------------------   |\n| Retrieve source bitmap    | 1-2 ms             | 8-25 ms                   |\n| Blur and draw to BlurView | 1-2 ms             | 10-50ms                   |\n\nThis results in an average work/frame time of 2-4ms, which will be a seamless experience for most users and apps.",
+        "plainText": "BlurKit is faster than other blurring libraries due to a number of bitmap retrieval and drawing optimizations. We've been logging benchmarks for the basic high-intensity tasks for a 300dp x 100dp BlurView: | Task | BlurKit time | Avg. time without BlurKit | | --------------------------| -------------------| ----------------------- | | Retrieve source bitmap | 1-2 ms | 8-25 ms | | Blur and draw to BlurView | 1-2 ms | 10-50ms | This results in an average work/frame time of 2-4ms, which will be a seamless experience for most users and apps."
+      },
+      {
+        "title": "Setup",
+        "level": 2,
+        "markdown": "Add __BlurKit__ to the dependencies block of the app level `build.gradle`:\n```groovy\ndependencies {\n    implementation 'io.alterac.blurkit:blurkit:1.1.0'\n}\n```",
+        "plainText": "Add __BlurKit__ to the dependencies block of the app level build.gradle: groovy dependencies { implementation 'io.alterac.blurkit:blurkit:1.1.0' }"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "### BlurLayout\nAdd a `BlurLayout` to your XML layout just like any other view.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"/>\n```\nIn the `Main_Activity.java` you need to override the `onStart()` and `onStop()` methods to include the `BlurLayout` functionality.\n```java\nBlurLayout blurLayout;\n\n@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    setContentView(R.layout.activity_main);\n    blurLayout = findViewById(R.id.blurLayout);\n}\n\n@Override\nprotected void onStart() {\n    super.onStart();\n    blurLayout.startBlur();\n}\n\n@Override\nprotected void onStop() {\n    blurLayout.pauseBlur();\n    super.onStop();\n}\n```\n\nThe layout background will continuously blur the content behind it. If you know your background content will be somewhat static, you can set the layout `fps` to `0`. At any time you can re-blur the background content by calling `invalidate()` on the `BlurLayout`. \n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_fps=\"0\" />\n```\n\nOther attributes you can configure are the blur radius and the downscale factor. Getting these to work together well can take some experimentation. The downscale factor is a performance optimization; the bitmap for the background content will be downsized by this factor before being drawn and blurred.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_blurRadius=\"12\"\n    blurkit:blk_downscaleFactor=\"0.12\"\n    blurkit:blk_fps=\"60\" />\n```\n\n### Creating BlurKit Outside Of A Layout\nYou can use the `BlurKit` class which has a few useful blurring utilities. Before using this class outside of a `BlurLayout`, you need to initialize `BlurKit`.\n\n```java\npublic class MyApplication extends Application {\n    @Override\n    public void onCreate() {\n        BlurKit.init(this);\n    }\n}\n```\n\nYou can blur a `View`, or a `Bitmap` directly.\n\n```java\n// View\nBlurKit.getInstance().blur(View src, int radius);\n\n// Bitmap\nBlurKit.getInstance().blur(Bitmap src, int radius);\n```\n\nYou can also __fastBlur__ a `View`. This optimizes the view blurring process by allocating a downsized bitmap and using a `Matrix` with the bitmaps `Canvas` to prescale the drawing of the view to the bitmap.\n\n```java\nBlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);\n```",
+        "plainText": "### BlurLayout Add a BlurLayout to your XML layout just like any other view. xml In the Main_Activity.java you need to override the onStart() and onStop() methods to include the BlurLayout functionality. java BlurLayout blurLayout; @Override protected void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); setContentView(R.layout.activity_main); blurLayout = findViewById(R.id.blurLayout); } @Override protected void onStart() { super.onStart(); blurLayout.startBlur(); } @Override protected void onStop() { blurLayout.pauseBlur(); super.onStop(); } The layout background will continuously blur the content behind it. If you know your background content will be somewhat static, you can set the layout fps to 0. At any time you can re-blur the background content by calling invalidate() on the BlurLayout. xml Other attributes you can configure are the blur radius and the downscale factor. Getting these to work together well can take some experimentation. The downscale factor is a performance optimization; the bitmap for the background content will be downsized by this factor before being drawn and blurred. xml ### Creating BlurKit Outside Of A Layout You can use the BlurKit class which has a few useful blurring utilities. Before using this class outside of a BlurLayout, you need to initialize BlurKit. java public class MyApplication extends Application { @Override public void onCreate() { BlurKit.init(this); } } You can blur a View, or a Bitmap directly. java // View BlurKit.getInstance().blur(View src, int radius); // Bitmap BlurKit.getInstance().blur(Bitmap src, int radius); You can also __fastBlur__ a View. This optimizes the view blurring process by allocating a downsized bitmap and using a Matrix with the bitmaps Canvas to prescale the drawing of the view to the bitmap. java BlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);"
+      },
+      {
+        "title": "BlurLayout",
+        "level": 3,
+        "markdown": "Add a `BlurLayout` to your XML layout just like any other view.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"/>\n```\nIn the `Main_Activity.java` you need to override the `onStart()` and `onStop()` methods to include the `BlurLayout` functionality.\n```java\nBlurLayout blurLayout;\n\n@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    setContentView(R.layout.activity_main);\n    blurLayout = findViewById(R.id.blurLayout);\n}\n\n@Override\nprotected void onStart() {\n    super.onStart();\n    blurLayout.startBlur();\n}\n\n@Override\nprotected void onStop() {\n    blurLayout.pauseBlur();\n    super.onStop();\n}\n```\n\nThe layout background will continuously blur the content behind it. If you know your background content will be somewhat static, you can set the layout `fps` to `0`. At any time you can re-blur the background content by calling `invalidate()` on the `BlurLayout`. \n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_fps=\"0\" />\n```\n\nOther attributes you can configure are the blur radius and the downscale factor. Getting these to work together well can take some experimentation. The downscale factor is a performance optimization; the bitmap for the background content will be downsized by this factor before being drawn and blurred.\n\n```xml\n<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_blurRadius=\"12\"\n    blurkit:blk_downscaleFactor=\"0.12\"\n    blurkit:blk_fps=\"60\" />\n```",
+        "plainText": "Add a BlurLayout to your XML layout just like any other view. xml In the Main_Activity.java you need to override the onStart() and onStop() methods to include the BlurLayout functionality. java BlurLayout blurLayout; @Override protected void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); setContentView(R.layout.activity_main); blurLayout = findViewById(R.id.blurLayout); } @Override protected void onStart() { super.onStart(); blurLayout.startBlur(); } @Override protected void onStop() { blurLayout.pauseBlur(); super.onStop(); } The layout background will continuously blur the content behind it. If you know your background content will be somewhat static, you can set the layout fps to 0. At any time you can re-blur the background content by calling invalidate() on the BlurLayout. xml Other attributes you can configure are the blur radius and the downscale factor. Getting these to work together well can take some experimentation. The downscale factor is a performance optimization; the bitmap for the background content will be downsized by this factor before being drawn and blurred. xml"
+      },
+      {
+        "title": "Creating BlurKit Outside Of A Layout",
+        "level": 3,
+        "markdown": "You can use the `BlurKit` class which has a few useful blurring utilities. Before using this class outside of a `BlurLayout`, you need to initialize `BlurKit`.\n\n```java\npublic class MyApplication extends Application {\n    @Override\n    public void onCreate() {\n        BlurKit.init(this);\n    }\n}\n```\n\nYou can blur a `View`, or a `Bitmap` directly.\n\n```java\n// View\nBlurKit.getInstance().blur(View src, int radius);\n\n// Bitmap\nBlurKit.getInstance().blur(Bitmap src, int radius);\n```\n\nYou can also __fastBlur__ a `View`. This optimizes the view blurring process by allocating a downsized bitmap and using a `Matrix` with the bitmaps `Canvas` to prescale the drawing of the view to the bitmap.\n\n```java\nBlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);\n```",
+        "plainText": "You can use the BlurKit class which has a few useful blurring utilities. Before using this class outside of a BlurLayout, you need to initialize BlurKit. java public class MyApplication extends Application { @Override public void onCreate() { BlurKit.init(this); } } You can blur a View, or a Bitmap directly. java // View BlurKit.getInstance().blur(View src, int radius); // Bitmap BlurKit.getInstance().blur(Bitmap src, int radius); You can also __fastBlur__ a View. This optimizes the view blurring process by allocating a downsized bitmap and using a Matrix with the bitmaps Canvas to prescale the drawing of the view to the bitmap. java BlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);"
+      },
+      {
+        "title": "Upcoming Features",
+        "level": 2,
+        "markdown": "- [ ] `SurfaceView` support\n- [ ] Support for use outside of an `Activity` (dialogs, etc.)\n- [ ] Enhance retrieval of background content to only include views drawn behind the `BlurLayout`.",
+        "plainText": "- [ ] SurfaceView support - [ ] Support for use outside of an Activity (dialogs, etc.) - [ ] Enhance retrieval of background content to only include views drawn behind the BlurLayout."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "BlurKit is [MIT licensed](https://github.com/CameraKit/blurkit-android/blob/master/LICENSE).\n\n---\n Blurkit is a sister project of [CameraKit](https://github.com/CameraKit/camerakit-android) and maintained by the CameraKit team.",
+        "plainText": "BlurKit is MIT licensed. --- Blurkit is a sister project of CameraKit and maintained by the CameraKit team."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "groovy",
+        "code": "dependencies {\n    implementation 'io.alterac.blurkit:blurkit:1.1.0'\n}",
+        "lineStart": 35,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "xml",
+        "code": "<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"/>",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "BlurLayout blurLayout;\n\n@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n    setContentView(R.layout.activity_main);\n    blurLayout = findViewById(R.id.blurLayout);\n}\n\n@Override\nprotected void onStart() {\n    super.onStart();\n    blurLayout.startBlur();\n}\n\n@Override\nprotected void onStop() {\n    blurLayout.pauseBlur();\n    super.onStop();\n}",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "xml",
+        "code": "<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_fps=\"0\" />",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "xml",
+        "code": "<io.alterac.blurkit.BlurLayout\n    android:id=\"@+id/blurLayout\"\n    android:layout_width=\"150dp\"\n    android:layout_height=\"150dp\"\n    blurkit:blk_blurRadius=\"12\"\n    blurkit:blk_downscaleFactor=\"0.12\"\n    blurkit:blk_fps=\"60\" />",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "public class MyApplication extends Application {\n    @Override\n    public void onCreate() {\n        BlurKit.init(this);\n    }\n}",
+        "lineStart": 100,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "java",
+        "code": "// View\nBlurKit.getInstance().blur(View src, int radius);\n\n// Bitmap\nBlurKit.getInstance().blur(Bitmap src, int radius);",
+        "lineStart": 111,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "java",
+        "code": "BlurKit.getInstance().fastBlur(View src, int radius, float downscaleFactor);",
+        "lineStart": 121,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

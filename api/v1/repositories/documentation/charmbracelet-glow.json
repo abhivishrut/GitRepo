@@ -1,0 +1,428 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-charmbracelet-glow",
+    "slug": "charmbracelet-glow",
+    "fullName": "charmbracelet/glow",
+    "repositoryUrl": "https://github.com/charmbracelet/glow",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/charmbracelet/glow/main/README.md",
+      "bytes": 7539,
+      "truncated": false,
+      "content": "# Glow\n\nRender markdown on the CLI, with _pizzazz_!\n\n<p align=\"center\">\n    <img src=\"https://stuff.charm.sh/glow/glow-banner-github.gif\" alt=\"Glow Logo\">\n    <a href=\"https://github.com/charmbracelet/glow/releases\"><img src=\"https://img.shields.io/github/release/charmbracelet/glow.svg\" alt=\"Latest Release\"></a>\n    <a href=\"https://pkg.go.dev/github.com/charmbracelet/glow?tab=doc\"><img src=\"https://godoc.org/github.com/golang/gddo?status.svg\" alt=\"GoDoc\"></a>\n    <a href=\"https://github.com/charmbracelet/glow/actions\"><img src=\"https://github.com/charmbracelet/glow/workflows/build/badge.svg\" alt=\"Build Status\"></a>\n    <a href=\"https://goreportcard.com/report/github.com/charmbracelet/glow\"><img src=\"https://goreportcard.com/badge/charmbracelet/glow\" alt=\"Go ReportCard\"></a>\n</p>\n\n<p align=\"center\">\n    <img src=\"https://github.com/user-attachments/assets/c2246366-f84b-4847-b431-32a61ca07b74\" width=\"800\" alt=\"Glow UI Demo\">\n</p>\n\n## What is it?\n\nGlow is a terminal based markdown reader designed from the ground up to bring\nout the beauty—and power—of the CLI.\n\nUse it to discover markdown files, read documentation directly on the command\nline. Glow will find local markdown files in subdirectories or a local\nGit repository.\n\n## Installation\n\n### Package Manager\n\n```bash\n# macOS or Linux\nbrew install glow\n```\n\n```bash\n# macOS (with MacPorts)\nsudo port install glow\n```\n\n```bash\n# Arch Linux (btw)\npacman -S glow\n```\n\n```bash\n# Void Linux\nxbps-install -S glow\n```\n\n```bash\n# Nix shell\nnix-shell -p glow --command glow\n```\n\n```bash\n# FreeBSD\npkg install glow\n```\n\n```bash\n# Solus\neopkg install glow\n```\n\n```bash\n# Windows (with Chocolatey, Scoop, or Winget)\nchoco install glow\nscoop install glow\nwinget install charmbracelet.glow\n```\n\n```bash\n# Android (with termux)\npkg install glow\n```\n\n```bash\n# Ubuntu (Snapcraft)\nsudo snap install glow\n```\n\n```bash\n# Debian/Ubuntu\nsudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install glow\n```\n\n```bash\n# Fedora/RHEL\necho '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install glow\n```\n\nOr download a binary from the [releases][releases] page. MacOS, Linux, Windows,\nFreeBSD and OpenBSD binaries are available, as well as Debian, RPM, and Alpine\npackages. ARM builds are also available for macOS, Linux, FreeBSD and OpenBSD.\n\n### Go\n\nOr just install it with `go`:\n\n```bash\ngo install charm.land/glow/v3@latest\n```\n\n### Build (requires Go 1.21+)\n\n```bash\ngit clone https://github.com/charmbracelet/glow.git\ncd glow\ngo build\n```\n\n[releases]: https://github.com/charmbracelet/glow/releases\n\n## The TUI\n\nSimply run `glow` without arguments to start the textual user interface and\nbrowse local. Glow will find local markdown files in the\ncurrent directory and below or, if you’re in a Git repository, Glow will search\nthe repo.\n\nMarkdown files can be read with Glow's high-performance pager. Most of the\nkeystrokes you know from `less` are the same, but you can press `?` to list\nthe hotkeys.\n\n## The CLI\n\nIn addition to a TUI, Glow has a CLI for working with Markdown. To format a\ndocument use a markdown source as the primary argument:\n\n```bash\n# Read from file\nglow README.md\n\n# Read from stdin\necho \"[Glow](https://github.com/charmbracelet/glow)\" | glow -\n\n# Fetch README from GitHub / GitLab\nglow github.com/charmbracelet/glow\n\n# Fetch markdown from HTTP\nglow https://host.tld/file.md\n```\n\n### Word Wrapping\n\nThe `-w` flag lets you set a maximum width at which the output will be wrapped:\n\n```bash\nglow -w 60\n```\n\n### Paging\n\nCLI output can be displayed in your preferred pager with the `-p` flag. This defaults\nto the ANSI-aware `less -r` if `$PAGER` is not explicitly set.\n\n### Images\n\nIf your terminal supports the kitty graphics protocol (e.g. kitty, Ghostty,\nWezTerm) or sixel, images in the document are rendered right in the terminal:\n\n```bash\nglow README.md\n```\n\nSupport is detected automatically, both in the CLI and in the TUI pager, where\nimages scroll with the text. Images can be turned off with the `--images=false`\nflag, or forced with the `GLOW_IMAGE_PROTOCOL` environment variable (`auto`,\n`kitty`, `sixel`, or `none`).\n\nLarge images are automatically downscaled to what the terminal can actually\ndisplay before being transmitted, so even huge photos render quickly. Their\nsize can also be limited with `--image-max-rows` (default 20 terminal rows, 0\nfor no limit), or the `imageMaxRows` config key.\n\nImages referenced by an `http(s)` URL are not loaded by default: fetching them\nwould reveal your IP address to the image's host, much like a tracking pixel\nwould. Instead, the URL is rendered as a link followed by a note saying the\nimage wasn't loaded. Set `loadRemoteImages: true` in your config (or\n`GLOW_LOAD_REMOTE_IMAGES=true`) to fetch and render them. In the TUI the\ndocument's text appears right away, and a spinner in the status bar spins while\nthe remote images are being fetched.\n\n### Styles\n\nYou can choose a style with the `-s` flag. When no flag is provided `glow` tries\nto detect your terminal's current background color and automatically picks\neither the `dark` or the `light` style for you.\n\n```bash\nglow -s [dark|light]\n```\n\nAlternatively you can also supply a custom JSON stylesheet:\n\n```bash\nglow -s mystyle.json\n```\n\nFor additional usage details see:\n\n```bash\nglow --help\n```\n\nCheck out the [Glamour Style Section](https://github.com/charmbracelet/glamour/blob/master/styles/gallery/README.md)\nto find more styles. Or [make your own](https://github.com/charmbracelet/glamour/tree/master/styles)!\n\n## The Config File\n\nIf you find yourself supplying the same flags to `glow` all the time, it's\nprobably a good idea to create a config file. Run `glow config`, which will open\nit in your favorite $EDITOR. Alternatively you can manually put a file named\n`glow.yml` in the default config path of you platform. If you're not sure where\nthat is, please refer to `glow --help`.\n\nHere's an example config:\n\n```yaml\n# style name or JSON path (default \"auto\")\nstyle: \"light\"\n# mouse wheel support (TUI-mode only)\nmouse: true\n# use pager to display markdown\npager: true\n# at which column should we word wrap?\nwidth: 80\n# show all files, including hidden and ignored.\nall: false\n# show line numbers (TUI-mode only)\nshowLineNumbers: false\n# preserve newlines in the output\npreserveNewLines: false\n# render images when the terminal supports it (kitty or sixel graphics)\nimages: true\n# maximum number of terminal rows an image may occupy (0 for no limit)\nimageMaxRows: 20\n# load images referenced by http(s) URLs, disabled to avoid leaking your IP\nloadRemoteImages: false\n```\n\n## Contributing\n\nSee [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/glow/contribute\n\n## Feedback\n\nWe’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)\n\n## License\n\n[MIT](https://github.com/charmbracelet/glow/raw/master/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-badge.jpg\" width=\"400\"></a>\n\nCharm热爱开源 • Charm loves open source\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Glow",
+        "level": 1,
+        "markdown": "Render markdown on the CLI, with _pizzazz_!\n\n<p align=\"center\">\n    <img src=\"https://stuff.charm.sh/glow/glow-banner-github.gif\" alt=\"Glow Logo\">\n    <a href=\"https://github.com/charmbracelet/glow/releases\"><img src=\"https://img.shields.io/github/release/charmbracelet/glow.svg\" alt=\"Latest Release\"></a>\n    <a href=\"https://pkg.go.dev/github.com/charmbracelet/glow?tab=doc\"><img src=\"https://godoc.org/github.com/golang/gddo?status.svg\" alt=\"GoDoc\"></a>\n    <a href=\"https://github.com/charmbracelet/glow/actions\"><img src=\"https://github.com/charmbracelet/glow/workflows/build/badge.svg\" alt=\"Build Status\"></a>\n    <a href=\"https://goreportcard.com/report/github.com/charmbracelet/glow\"><img src=\"https://goreportcard.com/badge/charmbracelet/glow\" alt=\"Go ReportCard\"></a>\n</p>\n\n<p align=\"center\">\n    <img src=\"https://github.com/user-attachments/assets/c2246366-f84b-4847-b431-32a61ca07b74\" width=\"800\" alt=\"Glow UI Demo\">\n</p>\n\n## What is it?\n\nGlow is a terminal based markdown reader designed from the ground up to bring\nout the beauty—and power—of the CLI.\n\nUse it to discover markdown files, read documentation directly on the command\nline. Glow will find local markdown files in subdirectories or a local\nGit repository.\n\n## Installation\n\n### Package Manager\n\n```bash",
+        "plainText": "Render markdown on the CLI, with _pizzazz_! ## What is it? Glow is a terminal based markdown reader designed from the ground up to bring out the beauty—and power—of the CLI. Use it to discover markdown files, read documentation directly on the command line. Glow will find local markdown files in subdirectories or a local Git repository. ## Installation ### Package Manager bash"
+      },
+      {
+        "title": "What is it?",
+        "level": 2,
+        "markdown": "Glow is a terminal based markdown reader designed from the ground up to bring\nout the beauty—and power—of the CLI.\n\nUse it to discover markdown files, read documentation directly on the command\nline. Glow will find local markdown files in subdirectories or a local\nGit repository.",
+        "plainText": "Glow is a terminal based markdown reader designed from the ground up to bring out the beauty—and power—of the CLI. Use it to discover markdown files, read documentation directly on the command line. Glow will find local markdown files in subdirectories or a local Git repository."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### Package Manager\n\n```bash",
+        "plainText": "### Package Manager bash"
+      },
+      {
+        "title": "Package Manager",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "macOS or Linux",
+        "level": 1,
+        "markdown": "brew install glow\n```\n\n```bash",
+        "plainText": "brew install glow bash"
+      },
+      {
+        "title": "macOS (with MacPorts)",
+        "level": 1,
+        "markdown": "sudo port install glow\n```\n\n```bash",
+        "plainText": "sudo port install glow bash"
+      },
+      {
+        "title": "Arch Linux (btw)",
+        "level": 1,
+        "markdown": "pacman -S glow\n```\n\n```bash",
+        "plainText": "pacman -S glow bash"
+      },
+      {
+        "title": "Void Linux",
+        "level": 1,
+        "markdown": "xbps-install -S glow\n```\n\n```bash",
+        "plainText": "xbps-install -S glow bash"
+      },
+      {
+        "title": "Nix shell",
+        "level": 1,
+        "markdown": "nix-shell -p glow --command glow\n```\n\n```bash",
+        "plainText": "nix-shell -p glow --command glow bash"
+      },
+      {
+        "title": "FreeBSD",
+        "level": 1,
+        "markdown": "pkg install glow\n```\n\n```bash",
+        "plainText": "pkg install glow bash"
+      },
+      {
+        "title": "Solus",
+        "level": 1,
+        "markdown": "eopkg install glow\n```\n\n```bash",
+        "plainText": "eopkg install glow bash"
+      },
+      {
+        "title": "Windows (with Chocolatey, Scoop, or Winget)",
+        "level": 1,
+        "markdown": "choco install glow\nscoop install glow\nwinget install charmbracelet.glow\n```\n\n```bash",
+        "plainText": "choco install glow scoop install glow winget install charmbracelet.glow bash"
+      },
+      {
+        "title": "Android (with termux)",
+        "level": 1,
+        "markdown": "pkg install glow\n```\n\n```bash",
+        "plainText": "pkg install glow bash"
+      },
+      {
+        "title": "Ubuntu (Snapcraft)",
+        "level": 1,
+        "markdown": "sudo snap install glow\n```\n\n```bash",
+        "plainText": "sudo snap install glow bash"
+      },
+      {
+        "title": "Debian/Ubuntu",
+        "level": 1,
+        "markdown": "sudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install glow\n```\n\n```bash",
+        "plainText": "sudo mkdir -p /etc/apt/keyrings curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg echo \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list sudo apt update && sudo apt install glow bash"
+      },
+      {
+        "title": "Fedora/RHEL",
+        "level": 1,
+        "markdown": "echo '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install glow\n```\n\nOr download a binary from the [releases][releases] page. MacOS, Linux, Windows,\nFreeBSD and OpenBSD binaries are available, as well as Debian, RPM, and Alpine\npackages. ARM builds are also available for macOS, Linux, FreeBSD and OpenBSD.\n\n### Go\n\nOr just install it with `go`:\n\n```bash\ngo install charm.land/glow/v3@latest\n```\n\n### Build (requires Go 1.21+)\n\n```bash\ngit clone https://github.com/charmbracelet/glow.git\ncd glow\ngo build\n```\n\n[releases]: https://github.com/charmbracelet/glow/releases\n\n## The TUI\n\nSimply run `glow` without arguments to start the textual user interface and\nbrowse local. Glow will find local markdown files in the\ncurrent directory and below or, if you’re in a Git repository, Glow will search\nthe repo.\n\nMarkdown files can be read with Glow's high-performance pager. Most of the\nkeystrokes you know from `less` are the same, but you can press `?` to list\nthe hotkeys.\n\n## The CLI\n\nIn addition to a TUI, Glow has a CLI for working with Markdown. To format a\ndocument use a markdown source as the primary argument:\n\n```bash",
+        "plainText": "echo '[charm] name=Charm baseurl=https://repo.charm.sh/yum/ enabled=1 gpgcheck=1 gpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo sudo yum install glow Or download a binary from the [releases][releases] page. MacOS, Linux, Windows, FreeBSD and OpenBSD binaries are available, as well as Debian, RPM, and Alpine packages. ARM builds are also available for macOS, Linux, FreeBSD and OpenBSD. ### Go Or just install it with go: bash go install charm.land/glow/v3@latest ### Build (requires Go 1.21+) bash git clone https://github.com/charmbracelet/glow.git cd glow go build [releases]: https://github.com/charmbracelet/glow/releases ## The TUI Simply run glow without arguments to start the textual user interface and browse local. Glow will find local markdown files in the current directory and below or, if you’re in a Git repository, Glow will search the repo. Markdown files can be read with Glow's high-performance pager. Most of the keystrokes you know from less are the same, but you can press ? to list the hotkeys. ## The CLI In addition to a TUI, Glow has a CLI for working with Markdown. To format a document use a markdown source as the primary argument: bash"
+      },
+      {
+        "title": "Go",
+        "level": 3,
+        "markdown": "Or just install it with `go`:\n\n```bash\ngo install charm.land/glow/v3@latest\n```",
+        "plainText": "Or just install it with go: bash go install charm.land/glow/v3@latest"
+      },
+      {
+        "title": "Build (requires Go 1.21+)",
+        "level": 3,
+        "markdown": "```bash\ngit clone https://github.com/charmbracelet/glow.git\ncd glow\ngo build\n```\n\n[releases]: https://github.com/charmbracelet/glow/releases",
+        "plainText": "bash git clone https://github.com/charmbracelet/glow.git cd glow go build [releases]: https://github.com/charmbracelet/glow/releases"
+      },
+      {
+        "title": "The TUI",
+        "level": 2,
+        "markdown": "Simply run `glow` without arguments to start the textual user interface and\nbrowse local. Glow will find local markdown files in the\ncurrent directory and below or, if you’re in a Git repository, Glow will search\nthe repo.\n\nMarkdown files can be read with Glow's high-performance pager. Most of the\nkeystrokes you know from `less` are the same, but you can press `?` to list\nthe hotkeys.",
+        "plainText": "Simply run glow without arguments to start the textual user interface and browse local. Glow will find local markdown files in the current directory and below or, if you’re in a Git repository, Glow will search the repo. Markdown files can be read with Glow's high-performance pager. Most of the keystrokes you know from less are the same, but you can press ? to list the hotkeys."
+      },
+      {
+        "title": "The CLI",
+        "level": 2,
+        "markdown": "In addition to a TUI, Glow has a CLI for working with Markdown. To format a\ndocument use a markdown source as the primary argument:\n\n```bash",
+        "plainText": "In addition to a TUI, Glow has a CLI for working with Markdown. To format a document use a markdown source as the primary argument: bash"
+      },
+      {
+        "title": "Read from file",
+        "level": 1,
+        "markdown": "glow README.md",
+        "plainText": "glow README.md"
+      },
+      {
+        "title": "Read from stdin",
+        "level": 1,
+        "markdown": "echo \"[Glow](https://github.com/charmbracelet/glow)\" | glow -",
+        "plainText": "echo \"Glow\" | glow -"
+      },
+      {
+        "title": "Fetch README from GitHub / GitLab",
+        "level": 1,
+        "markdown": "glow github.com/charmbracelet/glow",
+        "plainText": "glow github.com/charmbracelet/glow"
+      },
+      {
+        "title": "Fetch markdown from HTTP",
+        "level": 1,
+        "markdown": "glow https://host.tld/file.md\n```\n\n### Word Wrapping\n\nThe `-w` flag lets you set a maximum width at which the output will be wrapped:\n\n```bash\nglow -w 60\n```\n\n### Paging\n\nCLI output can be displayed in your preferred pager with the `-p` flag. This defaults\nto the ANSI-aware `less -r` if `$PAGER` is not explicitly set.\n\n### Images\n\nIf your terminal supports the kitty graphics protocol (e.g. kitty, Ghostty,\nWezTerm) or sixel, images in the document are rendered right in the terminal:\n\n```bash\nglow README.md\n```\n\nSupport is detected automatically, both in the CLI and in the TUI pager, where\nimages scroll with the text. Images can be turned off with the `--images=false`\nflag, or forced with the `GLOW_IMAGE_PROTOCOL` environment variable (`auto`,\n`kitty`, `sixel`, or `none`).\n\nLarge images are automatically downscaled to what the terminal can actually\ndisplay before being transmitted, so even huge photos render quickly. Their\nsize can also be limited with `--image-max-rows` (default 20 terminal rows, 0\nfor no limit), or the `imageMaxRows` config key.\n\nImages referenced by an `http(s)` URL are not loaded by default: fetching them\nwould reveal your IP address to the image's host, much like a tracking pixel\nwould. Instead, the URL is rendered as a link followed by a note saying the\nimage wasn't loaded. Set `loadRemoteImages: true` in your config (or\n`GLOW_LOAD_REMOTE_IMAGES=true`) to fetch and render them. In the TUI the\ndocument's text appears right away, and a spinner in the status bar spins while\nthe remote images are being fetched.\n\n### Styles\n\nYou can choose a style with the `-s` flag. When no flag is provided `glow` tries\nto detect your terminal's current background color and automatically picks\neither the `dark` or the `light` style for you.\n\n```bash\nglow -s [dark|light]\n```\n\nAlternatively you can also supply a custom JSON stylesheet:\n\n```bash\nglow -s mystyle.json\n```\n\nFor additional usage details see:\n\n```bash\nglow --help\n```\n\nCheck out the [Glamour Style Section](https://github.com/charmbracelet/glamour/blob/master/styles/gallery/README.md)\nto find more styles. Or [make your own](https://github.com/charmbracelet/glamour/tree/master/styles)!\n\n## The Config File\n\nIf you find yourself supplying the same flags to `glow` all the time, it's\nprobably a good idea to create a config file. Run `glow config`, which will open\nit in your favorite $EDITOR. Alternatively you can manually put a file named\n`glow.yml` in the default config path of you platform. If you're not sure where\nthat is, please refer to `glow --help`.\n\nHere's an example config:\n\n```yaml",
+        "plainText": "glow https://host.tld/file.md ### Word Wrapping The -w flag lets you set a maximum width at which the output will be wrapped: bash glow -w 60 ### Paging CLI output can be displayed in your preferred pager with the -p flag. This defaults to the ANSI-aware less -r if $PAGER is not explicitly set. ### Images If your terminal supports the kitty graphics protocol (e.g. kitty, Ghostty, WezTerm) or sixel, images in the document are rendered right in the terminal: bash glow README.md Support is detected automatically, both in the CLI and in the TUI pager, where images scroll with the text. Images can be turned off with the --images=false flag, or forced with the GLOW_IMAGE_PROTOCOL environment variable (auto, kitty, sixel, or none). Large images are automatically downscaled to what the terminal can actually display before being transmitted, so even huge photos render quickly. Their size can also be limited with --image-max-rows (default 20 terminal rows, 0 for no limit), or the imageMaxRows config key. Images referenced by an http(s) URL are not loaded by default: fetching them would reveal your IP address to the image's host, much like a tracking pixel would. Instead, the URL is rendered as a link followed by a note saying the image wasn't loaded. Set loadRemoteImages: true in your config (or GLOW_LOAD_REMOTE_IMAGES=true) to fetch and render them. In the TUI the document's text appears right away, and a spinner in the status bar spins while the remote images are being fetched. ### Styles You can choose a style with the -s flag. When no flag is provided glow tries to detect your terminal's current background color and automatically picks either the dark or the light style for you. bash glow -s [dark|light] Alternatively you can also supply a custom JSON stylesheet: bash glow -s mystyle.json For additional usage details see: bash glow --help Check out the Glamour Style Section to find more styles. Or make your own! ## The Config File If you find yourself supplying the same flags to glow all the time, it's probably a good idea to create a config file. Run glow config, which will open it in your favorite $EDITOR. Alternatively you can manually put a file named glow.yml in the default config path of you platform. If you're not sure where that is, please refer to glow --help. Here's an example config: yaml"
+      },
+      {
+        "title": "Word Wrapping",
+        "level": 3,
+        "markdown": "The `-w` flag lets you set a maximum width at which the output will be wrapped:\n\n```bash\nglow -w 60\n```",
+        "plainText": "The -w flag lets you set a maximum width at which the output will be wrapped: bash glow -w 60"
+      },
+      {
+        "title": "Paging",
+        "level": 3,
+        "markdown": "CLI output can be displayed in your preferred pager with the `-p` flag. This defaults\nto the ANSI-aware `less -r` if `$PAGER` is not explicitly set.",
+        "plainText": "CLI output can be displayed in your preferred pager with the -p flag. This defaults to the ANSI-aware less -r if $PAGER is not explicitly set."
+      },
+      {
+        "title": "Images",
+        "level": 3,
+        "markdown": "If your terminal supports the kitty graphics protocol (e.g. kitty, Ghostty,\nWezTerm) or sixel, images in the document are rendered right in the terminal:\n\n```bash\nglow README.md\n```\n\nSupport is detected automatically, both in the CLI and in the TUI pager, where\nimages scroll with the text. Images can be turned off with the `--images=false`\nflag, or forced with the `GLOW_IMAGE_PROTOCOL` environment variable (`auto`,\n`kitty`, `sixel`, or `none`).\n\nLarge images are automatically downscaled to what the terminal can actually\ndisplay before being transmitted, so even huge photos render quickly. Their\nsize can also be limited with `--image-max-rows` (default 20 terminal rows, 0\nfor no limit), or the `imageMaxRows` config key.\n\nImages referenced by an `http(s)` URL are not loaded by default: fetching them\nwould reveal your IP address to the image's host, much like a tracking pixel\nwould. Instead, the URL is rendered as a link followed by a note saying the\nimage wasn't loaded. Set `loadRemoteImages: true` in your config (or\n`GLOW_LOAD_REMOTE_IMAGES=true`) to fetch and render them. In the TUI the\ndocument's text appears right away, and a spinner in the status bar spins while\nthe remote images are being fetched.",
+        "plainText": "If your terminal supports the kitty graphics protocol (e.g. kitty, Ghostty, WezTerm) or sixel, images in the document are rendered right in the terminal: bash glow README.md Support is detected automatically, both in the CLI and in the TUI pager, where images scroll with the text. Images can be turned off with the --images=false flag, or forced with the GLOW_IMAGE_PROTOCOL environment variable (auto, kitty, sixel, or none). Large images are automatically downscaled to what the terminal can actually display before being transmitted, so even huge photos render quickly. Their size can also be limited with --image-max-rows (default 20 terminal rows, 0 for no limit), or the imageMaxRows config key. Images referenced by an http(s) URL are not loaded by default: fetching them would reveal your IP address to the image's host, much like a tracking pixel would. Instead, the URL is rendered as a link followed by a note saying the image wasn't loaded. Set loadRemoteImages: true in your config (or GLOW_LOAD_REMOTE_IMAGES=true) to fetch and render them. In the TUI the document's text appears right away, and a spinner in the status bar spins while the remote images are being fetched."
+      },
+      {
+        "title": "Styles",
+        "level": 3,
+        "markdown": "You can choose a style with the `-s` flag. When no flag is provided `glow` tries\nto detect your terminal's current background color and automatically picks\neither the `dark` or the `light` style for you.\n\n```bash\nglow -s [dark|light]\n```\n\nAlternatively you can also supply a custom JSON stylesheet:\n\n```bash\nglow -s mystyle.json\n```\n\nFor additional usage details see:\n\n```bash\nglow --help\n```\n\nCheck out the [Glamour Style Section](https://github.com/charmbracelet/glamour/blob/master/styles/gallery/README.md)\nto find more styles. Or [make your own](https://github.com/charmbracelet/glamour/tree/master/styles)!",
+        "plainText": "You can choose a style with the -s flag. When no flag is provided glow tries to detect your terminal's current background color and automatically picks either the dark or the light style for you. bash glow -s [dark|light] Alternatively you can also supply a custom JSON stylesheet: bash glow -s mystyle.json For additional usage details see: bash glow --help Check out the Glamour Style Section to find more styles. Or make your own!"
+      },
+      {
+        "title": "The Config File",
+        "level": 2,
+        "markdown": "If you find yourself supplying the same flags to `glow` all the time, it's\nprobably a good idea to create a config file. Run `glow config`, which will open\nit in your favorite $EDITOR. Alternatively you can manually put a file named\n`glow.yml` in the default config path of you platform. If you're not sure where\nthat is, please refer to `glow --help`.\n\nHere's an example config:\n\n```yaml",
+        "plainText": "If you find yourself supplying the same flags to glow all the time, it's probably a good idea to create a config file. Run glow config, which will open it in your favorite $EDITOR. Alternatively you can manually put a file named glow.yml in the default config path of you platform. If you're not sure where that is, please refer to glow --help. Here's an example config: yaml"
+      },
+      {
+        "title": "style name or JSON path (default \"auto\")",
+        "level": 1,
+        "markdown": "style: \"light\"",
+        "plainText": "style: \"light\""
+      },
+      {
+        "title": "mouse wheel support (TUI-mode only)",
+        "level": 1,
+        "markdown": "mouse: true",
+        "plainText": "mouse: true"
+      },
+      {
+        "title": "use pager to display markdown",
+        "level": 1,
+        "markdown": "pager: true",
+        "plainText": "pager: true"
+      },
+      {
+        "title": "at which column should we word wrap?",
+        "level": 1,
+        "markdown": "width: 80",
+        "plainText": "width: 80"
+      },
+      {
+        "title": "show all files, including hidden and ignored.",
+        "level": 1,
+        "markdown": "all: false",
+        "plainText": "all: false"
+      },
+      {
+        "title": "show line numbers (TUI-mode only)",
+        "level": 1,
+        "markdown": "showLineNumbers: false",
+        "plainText": "showLineNumbers: false"
+      },
+      {
+        "title": "preserve newlines in the output",
+        "level": 1,
+        "markdown": "preserveNewLines: false",
+        "plainText": "preserveNewLines: false"
+      },
+      {
+        "title": "render images when the terminal supports it (kitty or sixel graphics)",
+        "level": 1,
+        "markdown": "images: true",
+        "plainText": "images: true"
+      },
+      {
+        "title": "maximum number of terminal rows an image may occupy (0 for no limit)",
+        "level": 1,
+        "markdown": "imageMaxRows: 20",
+        "plainText": "imageMaxRows: 20"
+      },
+      {
+        "title": "load images referenced by http(s) URLs, disabled to avoid leaking your IP",
+        "level": 1,
+        "markdown": "loadRemoteImages: false\n```\n\n## Contributing\n\nSee [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/glow/contribute\n\n## Feedback\n\nWe’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)\n\n## License\n\n[MIT](https://github.com/charmbracelet/glow/raw/master/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-badge.jpg\" width=\"400\"></a>\n\nCharm热爱开源 • Charm loves open source",
+        "plainText": "loadRemoteImages: false ## Contributing See [contributing][contribute]. [contribute]: https://github.com/charmbracelet/glow/contribute ## Feedback We’d love to hear your thoughts on this project. Feel free to drop us a note! - Twitter - The Fediverse - Discord ## License MIT --- Part of Charm. Charm热爱开源 • Charm loves open source"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "See [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/glow/contribute",
+        "plainText": "See [contributing][contribute]. [contribute]: https://github.com/charmbracelet/glow/contribute"
+      },
+      {
+        "title": "Feedback",
+        "level": 2,
+        "markdown": "We’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)",
+        "plainText": "We’d love to hear your thoughts on this project. Feel free to drop us a note! - Twitter - The Fediverse - Discord"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT](https://github.com/charmbracelet/glow/raw/master/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-badge.jpg\" width=\"400\"></a>\n\nCharm热爱开源 • Charm loves open source",
+        "plainText": "MIT --- Part of Charm. Charm热爱开源 • Charm loves open source"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# macOS or Linux\nbrew install glow",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# macOS (with MacPorts)\nsudo port install glow",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# Arch Linux (btw)\npacman -S glow",
+        "lineStart": 41,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# Void Linux\nxbps-install -S glow",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "# Nix shell\nnix-shell -p glow --command glow",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# FreeBSD\npkg install glow",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "# Solus\neopkg install glow",
+        "lineStart": 61,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "# Windows (with Chocolatey, Scoop, or Winget)\nchoco install glow\nscoop install glow\nwinget install charmbracelet.glow",
+        "lineStart": 66,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "# Android (with termux)\npkg install glow",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "# Ubuntu (Snapcraft)\nsudo snap install glow",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "# Debian/Ubuntu\nsudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install glow",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "# Fedora/RHEL\necho '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install glow",
+        "lineStart": 91,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "go install charm.land/glow/v3@latest",
+        "lineStart": 110,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "git clone https://github.com/charmbracelet/glow.git\ncd glow\ngo build",
+        "lineStart": 116,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "# Read from file\nglow README.md\n\n# Read from stdin\necho \"[Glow](https://github.com/charmbracelet/glow)\" | glow -\n\n# Fetch README from GitHub / GitLab\nglow github.com/charmbracelet/glow\n\n# Fetch markdown from HTTP\nglow https://host.tld/file.md",
+        "lineStart": 140,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "glow -w 60",
+        "lineStart": 158,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "glow README.md",
+        "lineStart": 172,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "glow -s [dark|light]",
+        "lineStart": 200,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "bash",
+        "code": "glow -s mystyle.json",
+        "lineStart": 206,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "bash",
+        "code": "glow --help",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "yaml",
+        "code": "# style name or JSON path (default \"auto\")\nstyle: \"light\"\n# mouse wheel support (TUI-mode only)\nmouse: true\n# use pager to display markdown\npager: true\n# at which column should we word wrap?\nwidth: 80\n# show all files, including hidden and ignored.\nall: false\n# show line numbers (TUI-mode only)\nshowLineNumbers: false\n# preserve newlines in the output\npreserveNewLines: false\n# render images when the terminal supports it (kitty or sixel graphics)\nimages: true\n# maximum number of terminal rows an image may occupy (0 for no limit)\nimageMaxRows: 20\n# load images referenced by http(s) URLs, disabled to avoid leaking your IP\nloadRemoteImages: false",
+        "lineStart": 229,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

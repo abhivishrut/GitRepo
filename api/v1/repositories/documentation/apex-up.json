@@ -1,0 +1,96 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-apex-up",
+    "slug": "apex-up",
+    "fullName": "apex/up",
+    "repositoryUrl": "https://github.com/apex/up",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "Readme.md",
+      "url": "https://raw.githubusercontent.com/apex/up/master/Readme.md",
+      "bytes": 2621,
+      "truncated": false,
+      "content": "![](assets/title.png)\n\nUp deploys infinitely scalable serverless apps, APIs, and static websites in seconds, so you can get back to working on what makes your product unique.\n\nWith Up there's no need to worry about managing or scaling machines, paying for idle servers, worrying about logging infrastructure or alerting. Just deploy your app with `$ up` and you're done!\n\nUse the free OSS version, or subscribe to [Up Pro](#pro-features) for a small monthly fee for unlimited use within your company, there is no additional cost per team-member or application. Deploy dozens or even hundreds of applications for pennies thanks to AWS Lambda's cost effective nature.\n\n## About\n\nUp focuses on deploying \"vanilla\" HTTP servers so there's nothing new to learn, just develop with your favorite existing frameworks such as Express, Koa, Django, Golang net/http or others.\n\nUp currently supports Node.js, Golang, Python, Java, Crystal, Clojure and static sites out of the box. Up is platform-agnostic, supporting AWS Lambda and API Gateway as the first targets. You can think of Up as self-hosted Heroku style user experience for a fraction of the price, with the security, isolation, flexibility, and scalability of AWS.\n\nCheck out the [documentation](https://up.docs.apex.sh/) for more instructions and links, or try one of the [examples](https://github.com/apex/up-examples), or chat with us in [Slack](https://chat.apex.sh/).\n\n![](assets/screen2.png)\n\n## OSS Features\n\nFeatures of the free open-source edition.\n\n![Open source edition features](assets/features-community.png)\n\n## Pro Features\n\nUp Pro provides additional features for production-ready applications such as encrypted environment variables, error alerting, unlimited team members, unlimited applications, priority [email support](mailto:support@apex.sh), and global deployments for **$19.99/mo USD**. Visit [Subscribing to Up Pro](https://apex.sh/docs/up/guides/#subscribing_to_up_pro) to get started.\n\n![Pro edition features](assets/features-pro.png)\n\n[![](https://gui.apex.sh/component?name=ShadowButton&config=%7B%22text%22%3A%22SUBSCRIBE%22%2C%22color%22%3A%227956EF%22%7D)](https://apex.sh/docs/up/guides/#subscribing_to_up_pro)\n\n## Quick Start\n\nInstall Up:\n\n```\n$ curl -sf https://up.apex.sh/install | sh\n```\n\nCreate an `app.js` file:\n\n```js\nrequire('http').createServer((req, res) => {\n  res.end('Hello World\\n')\n}).listen(process.env.PORT)\n```\n\nDeploy the app:\n\n```\n$ up\n```\n\nOpen it in the browser, or copy the url to your clipboard:\n\n```\n$ up url -o\n$ up url -c\n```\n\n<a href=\"https://apex.sh\"><img src=\"http://tjholowaychuk.com:6000/svg/sponsor\"></a>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/apex/up/master/CONTRIBUTING.md",
+        "content": "# Contributing\n\nBefore contributing to Up you'll need a few things:\n\n- Install [Golang 1.11](https://golang.org/dl/) for that Go thing if you don't have it\n\nThe following are optional:\n\n- Install [pointlander/peg](https://github.com/pointlander/peg) if you're working on the log grammar\n- Install [shuLhan/go-bindata](https://github.com/shuLhan/go-bindata) if you need to bake `up-proxy` into `up`\n\n## Setup\n\nGrab Up:\n\n```\n$ go get github.com/apex/up\n```\n\nChange into the project:\n\n```\n$ cd $GOPATH/src/github.com/apex/up\n```\n\n## Testing\n\n```\n$ make test\n```\n\n## Layout\n\nAlthough Up is not provided as a library it is structured as if it was, for organizational purposes. The project layout is loosely:\n\n- *.go – Primary API\n- [reporter](reporter) – Event based CLI reporting\n- [platform](platform) – Platform specifics (AWS Lambda, Azure, Google, etc)\n- [internal](internal) – Internal utilities and lower level tooling\n- [http](http) – HTTP middleware for up-proxy\n- [handler](handler) – HTTP middleware aggregate, effectively the entire proxy\n- [docs](docs) – Documentation used to generate the static site\n- [config](config) – Configuration structures and validation for `up.json`\n- [cmd](cmd) – Commands, where `up` is the CLI and `up-proxy` is serving requests in production\n\nNote that this is just a first pass, and the code / layout will be refactored. View [Godoc](http://godoc.org/github.com/apex/up) for more details of the internals.\n\n## Proxy\n\nOne oddity is that the `up-proxy` is baked into `up`. Yes there's a binary within the binary :) – this is so `up` can inject the proxy before deploying your function to Lambda.\n\nThe proxy accepts AWS Lambda events from API Gateway, translates them to HTTP, and sends a request to your application, then translates it back to an event that API Gateway understands.\n\nReverse proxy features such as URL rewriting, gzip compression, script injection, error pages and others are also provided in `up-proxy`.\n\n## Roadmap\n\nUp uses GitHub issue tracking and milestones for its loose roadmap. I highly recommend installing Zenhub (https://www.zenhub.com/) as well, however I primarily organize by milestones and labels for now.\n\n## Releases\n\nNotes for myself:\n\n- Run `make clean build` if necessary to re-build the proxy\n- Run `git changelog`\n- Run `git release`\n- Run `make release`\n- Re-build documentation\n- Notes about any backwards compat issues, migration, IAM policy changes\n- Adjust schemastore JSON schema if necessary\n",
+        "bytes": 2497,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/apex/up/master/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment include:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at tj@apex.sh. The project team will review and investigate all complaints, and will respond in a way that it deems appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]\n\n[homepage]: http://contributor-covenant.org\n[version]: http://contributor-covenant.org/version/1/4/\n",
+        "bytes": 3207,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "About",
+        "level": 2,
+        "markdown": "Up focuses on deploying \"vanilla\" HTTP servers so there's nothing new to learn, just develop with your favorite existing frameworks such as Express, Koa, Django, Golang net/http or others.\n\nUp currently supports Node.js, Golang, Python, Java, Crystal, Clojure and static sites out of the box. Up is platform-agnostic, supporting AWS Lambda and API Gateway as the first targets. You can think of Up as self-hosted Heroku style user experience for a fraction of the price, with the security, isolation, flexibility, and scalability of AWS.\n\nCheck out the [documentation](https://up.docs.apex.sh/) for more instructions and links, or try one of the [examples](https://github.com/apex/up-examples), or chat with us in [Slack](https://chat.apex.sh/).\n\n![](assets/screen2.png)",
+        "plainText": "Up focuses on deploying \"vanilla\" HTTP servers so there's nothing new to learn, just develop with your favorite existing frameworks such as Express, Koa, Django, Golang net/http or others. Up currently supports Node.js, Golang, Python, Java, Crystal, Clojure and static sites out of the box. Up is platform-agnostic, supporting AWS Lambda and API Gateway as the first targets. You can think of Up as self-hosted Heroku style user experience for a fraction of the price, with the security, isolation, flexibility, and scalability of AWS. Check out the documentation for more instructions and links, or try one of the examples, or chat with us in Slack."
+      },
+      {
+        "title": "OSS Features",
+        "level": 2,
+        "markdown": "Features of the free open-source edition.\n\n![Open source edition features](assets/features-community.png)",
+        "plainText": "Features of the free open-source edition."
+      },
+      {
+        "title": "Pro Features",
+        "level": 2,
+        "markdown": "Up Pro provides additional features for production-ready applications such as encrypted environment variables, error alerting, unlimited team members, unlimited applications, priority [email support](mailto:support@apex.sh), and global deployments for **$19.99/mo USD**. Visit [Subscribing to Up Pro](https://apex.sh/docs/up/guides/#subscribing_to_up_pro) to get started.\n\n![Pro edition features](assets/features-pro.png)\n\n[![](https://gui.apex.sh/component?name=ShadowButton&config=%7B%22text%22%3A%22SUBSCRIBE%22%2C%22color%22%3A%227956EF%22%7D)](https://apex.sh/docs/up/guides/#subscribing_to_up_pro)",
+        "plainText": "Up Pro provides additional features for production-ready applications such as encrypted environment variables, error alerting, unlimited team members, unlimited applications, priority email support, and global deployments for **$19.99/mo USD**. Visit Subscribing to Up Pro to get started."
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "Install Up:\n\n```\n$ curl -sf https://up.apex.sh/install | sh\n```\n\nCreate an `app.js` file:\n\n```js\nrequire('http').createServer((req, res) => {\n  res.end('Hello World\\n')\n}).listen(process.env.PORT)\n```\n\nDeploy the app:\n\n```\n$ up\n```\n\nOpen it in the browser, or copy the url to your clipboard:\n\n```\n$ up url -o\n$ up url -c\n```\n\n<a href=\"https://apex.sh\"><img src=\"http://tjholowaychuk.com:6000/svg/sponsor\"></a>",
+        "plainText": "Install Up: $ curl -sf https://up.apex.sh/install | sh Create an app.js file: js require('http').createServer((req, res) => { res.end('Hello World\\n') }).listen(process.env.PORT) Deploy the app: $ up Open it in the browser, or copy the url to your clipboard: $ up url -o $ up url -c"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "$ curl -sf https://up.apex.sh/install | sh",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "js",
+        "code": "require('http').createServer((req, res) => {\n  res.end('Hello World\\n')\n}).listen(process.env.PORT)",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "$ up",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "$ up url -o\n$ up url -c",
+        "lineStart": 58,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

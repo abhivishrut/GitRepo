@@ -1,0 +1,451 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-jessyancoding-lifecyclemodel",
+    "slug": "jessyancoding-lifecyclemodel",
+    "name": "LifecycleModel",
+    "owner": {
+      "name": "JessYanCoding",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/15711968?v=4"
+    },
+    "fullName": "JessYanCoding/LifecycleModel",
+    "repositoryUrl": "https://github.com/JessYanCoding/LifecycleModel",
+    "officialWebsite": null,
+    "shortDescription": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+    "fullDescription": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+    "repositoryType": "application",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "android",
+      "android-architecture",
+      "android-library",
+      "arms",
+      "mvparms",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/15711968?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/JessYanCoding/LifecycleModel",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+      "whatItDoes": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/JessYanCoding/LifecycleModel#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the android-development category after a public GitHub topic search (topic:android-architecture), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "       **LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路** implementation 'me.jessyan:lifecyclemodel:1.0.1' public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } } * **Email**: * **Home**: * **掘金**: * **简书**: Copyright 2017, jessyan Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software ",
+        "sourceUrl": "https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Java",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "android",
+        "android-architecture",
+        "android-library",
+        "arms",
+        "mvparms",
+        "library-catalogue",
+        "android-development"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/JessYanCoding/LifecycleModel/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 223,
+      "forks": 27,
+      "watchers": 223,
+      "openIssuesAndPullRequests": 0,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2018-11-14T07:42:41Z",
+      "createdAt": "2017-12-07T03:39:36Z",
+      "updatedAt": "2026-11-06T12:02:07Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/JessYanCoding/LifecycleModel",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/jessyancoding-lifecyclemodel.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/JessYanCoding/LifecycleModel",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/JessYanCoding/LifecycleModel#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/JessYanCoding/LifecycleModel/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/JessYanCoding/LifecycleModel/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/JessYanCoding/LifecycleModel/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2018-11-14T07:42:41Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 0,
+      "securityAdvisoriesUrl": "https://github.com/JessYanCoding/LifecycleModel/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/JessYanCoding/LifecycleModel/contribute",
+      "issueReportingUrl": "https://github.com/JessYanCoding/LifecycleModel/issues",
+      "pullRequestUrl": "https://github.com/JessYanCoding/LifecycleModel/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/JessYanCoding/LifecycleModel",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "android-architecture",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "application",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "android-architecture",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/jessyancoding-lifecyclemodel.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/README.md",
+      "readmeBytes": 5251,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 11,
+      "codeExampleCount": 5,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "LifecycleModel",
+      "readmeIntroduction": "       **LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路** implementation 'me.jessyan:lifecyclemodel:1.0.1' public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } } * **Email**: * **Home**: * **掘金**: * **简书**: Copyright 2017, jessyan Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software ",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/jessyancoding-lifecyclemodel.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "LifecycleModel",
+          "level": 1,
+          "markdown": "[ ![Jcenter](https://img.shields.io/badge/Jcenter-v1.0.1-brightgreen.svg?style=flat-square) ](https://bintray.com/jessyancoding/maven/lifecyclemodel/1.0.1/link)\n[ ![Build Status](https://travis-ci.org/JessYanCoding/LifecycleModel.svg?branch=master) ](https://travis-ci.org/JessYanCoding/LifecycleModel)\n[ ![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-LifecycleModel-brightgreen.svg?style=flat-square) ](https://android-arsenal.com/details/1/6545)\n[ ![API](https://img.shields.io/badge/API-14%2B-blue.svg?style=flat-square) ](https://developer.android.com/about/versions/android-4.0.html)\n[ ![License](http://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square) ](http://www.apache.org/licenses/LICENSE-2.0)\n[ ![Author](https://img.shields.io/badge/Author-JessYan-orange.svg?style=flat-square) ](https://www.jianshu.com/u/1d0c0bc634db)\n[ ![QQ-Group](https://img.shields.io/badge/QQ%E7%BE%A4-455850365%20%7C%20301733278-orange.svg?style=flat-square) ](https://shang.qq.com/wpa/qunwpa?idkey=7e59e59145e6c7c68932ace10f52790636451f01d1ecadb6a652b1df234df753)\n\n## The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on [ViewModel](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html)\n\n## Introduction\n**LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 [**ViewModel**](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html), 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 \n\n> [**框架的分析和思路**](https://juejin.im/post/5a31f6b951882503eb4b4b21)\n\n## Lifecycle\n![lifecycle](https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/art/Lifecyclemodel-lifecycle.jpg)\n\n## Download\n``` gradle\n implementation 'me.jessyan:lifecyclemodel:1.0.1'\n```\n\n## Usage\n### Step 1\n```java\n public class UserLifecycleModel implements LifecycleModel {\n         private int id;\n \n         public UserLifecycleModel(int id) {\n             this.id = id;\n         }\n         \n         void doAction() {\n         \n         }\n \n         @Override\n         public void onCleared() {\n             //release resources\n         }\n     }\n```\n\n### Step 2\n```java\n //Put data\n LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1));  \n\n //Get data\n LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName());  \n \n //Remove data\n LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName());\n```\n\n### Communication of the Activity / Fragment\n```java\n public class UserLifecycleModel implements LifecycleModel {\n     private Subject<String, String> mSubject = PublishSubject.create();\n\n     public void doAction(String s) {\n         mSubject.onNext(s);\n     }\n\n     public void addAction(Action1<String> action) {\n         mSubject.subscribe(action);\n     }\n }\n \n public class AFragment extends Fragment {\n     @Override\n     public void onCreate(@Nullable Bundle savedInstanceState) {\n         super.onCreate(savedInstanceState);\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.addAction(new Action1<String>() {\n             @Override\n             public void call(String s) {\n                 // Update the UI.\n             }\n         });\n     }\n }\n \n public class BFragment extends Fragment {\n     @Override\n     public void onStart() {\n         super.onStart();\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.doAction(\"JessYan\");\n     }\n }\n```\n\n\n## About Me\n* **Email**: <jess.yan.effort@gmail.com>\n* **Home**: <http://jessyan.me>\n* **掘金**: <https://gold.xitu.io/user/57a9dbd9165abd0061714613>\n* **简书**: <http://www.jianshu.com/u/1d0c0bc634db>\n\n## License\n```\n Copyright 2017, jessyan\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```",
+          "plainText": "## The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations, it also handles the communication of the Activity / Fragment with the rest of the application, base on ViewModel ## Introduction **LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路** ## Lifecycle ## Download gradle implementation 'me.jessyan:lifecyclemodel:1.0.1' ## Usage ### Step 1 java public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } ### Step 2 java //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); ### Communication of the Activity / Fragment java public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } } ## About Me * **Email**: * **Home**: * **掘金**: * **简书**: ## License Copyright 2017, jessyan Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+        },
+        {
+          "title": "The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on [ViewModel](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html)",
+          "level": 2,
+          "markdown": "",
+          "plainText": ""
+        },
+        {
+          "title": "Introduction",
+          "level": 2,
+          "markdown": "**LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 [**ViewModel**](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html), 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 \n\n> [**框架的分析和思路**](https://juejin.im/post/5a31f6b951882503eb4b4b21)",
+          "plainText": "**LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路**"
+        },
+        {
+          "title": "Lifecycle",
+          "level": 2,
+          "markdown": "![lifecycle](https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/art/Lifecyclemodel-lifecycle.jpg)",
+          "plainText": ""
+        },
+        {
+          "title": "Download",
+          "level": 2,
+          "markdown": "``` gradle\n implementation 'me.jessyan:lifecyclemodel:1.0.1'\n```",
+          "plainText": "gradle implementation 'me.jessyan:lifecyclemodel:1.0.1'"
+        },
+        {
+          "title": "Usage",
+          "level": 2,
+          "markdown": "### Step 1\n```java\n public class UserLifecycleModel implements LifecycleModel {\n         private int id;\n \n         public UserLifecycleModel(int id) {\n             this.id = id;\n         }\n         \n         void doAction() {\n         \n         }\n \n         @Override\n         public void onCleared() {\n             //release resources\n         }\n     }\n```\n\n### Step 2\n```java\n //Put data\n LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1));  \n\n //Get data\n LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName());  \n \n //Remove data\n LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName());\n```\n\n### Communication of the Activity / Fragment\n```java\n public class UserLifecycleModel implements LifecycleModel {\n     private Subject<String, String> mSubject = PublishSubject.create();\n\n     public void doAction(String s) {\n         mSubject.onNext(s);\n     }\n\n     public void addAction(Action1<String> action) {\n         mSubject.subscribe(action);\n     }\n }\n \n public class AFragment extends Fragment {\n     @Override\n     public void onCreate(@Nullable Bundle savedInstanceState) {\n         super.onCreate(savedInstanceState);\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.addAction(new Action1<String>() {\n             @Override\n             public void call(String s) {\n                 // Update the UI.\n             }\n         });\n     }\n }\n \n public class BFragment extends Fragment {\n     @Override\n     public void onStart() {\n         super.onStart();\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.doAction(\"JessYan\");\n     }\n }\n```",
+          "plainText": "### Step 1 java public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } ### Step 2 java //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); ### Communication of the Activity / Fragment java public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } }"
+        },
+        {
+          "title": "Step 1",
+          "level": 3,
+          "markdown": "```java\n public class UserLifecycleModel implements LifecycleModel {\n         private int id;\n \n         public UserLifecycleModel(int id) {\n             this.id = id;\n         }\n         \n         void doAction() {\n         \n         }\n \n         @Override\n         public void onCleared() {\n             //release resources\n         }\n     }\n```",
+          "plainText": "java public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } }"
+        },
+        {
+          "title": "Step 2",
+          "level": 3,
+          "markdown": "```java\n //Put data\n LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1));  \n\n //Get data\n LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName());  \n \n //Remove data\n LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName());\n```",
+          "plainText": "java //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName());"
+        },
+        {
+          "title": "Communication of the Activity / Fragment",
+          "level": 3,
+          "markdown": "```java\n public class UserLifecycleModel implements LifecycleModel {\n     private Subject<String, String> mSubject = PublishSubject.create();\n\n     public void doAction(String s) {\n         mSubject.onNext(s);\n     }\n\n     public void addAction(Action1<String> action) {\n         mSubject.subscribe(action);\n     }\n }\n \n public class AFragment extends Fragment {\n     @Override\n     public void onCreate(@Nullable Bundle savedInstanceState) {\n         super.onCreate(savedInstanceState);\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.addAction(new Action1<String>() {\n             @Override\n             public void call(String s) {\n                 // Update the UI.\n             }\n         });\n     }\n }\n \n public class BFragment extends Fragment {\n     @Override\n     public void onStart() {\n         super.onStart();\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.doAction(\"JessYan\");\n     }\n }\n```",
+          "plainText": "java public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } }"
+        },
+        {
+          "title": "About Me",
+          "level": 2,
+          "markdown": "* **Email**: <jess.yan.effort@gmail.com>\n* **Home**: <http://jessyan.me>\n* **掘金**: <https://gold.xitu.io/user/57a9dbd9165abd0061714613>\n* **简书**: <http://www.jianshu.com/u/1d0c0bc634db>",
+          "plainText": "* **Email**: * **Home**: * **掘金**: * **简书**:"
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "```\n Copyright 2017, jessyan\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```",
+          "plainText": "Copyright 2017, jessyan Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "📬 The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html",
+      "upstreamIntroduction": "       **LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路** implementation 'me.jessyan:lifecyclemodel:1.0.1' public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } } * **Email**: * **Home**: * **掘金**: * **简书**: Copyright 2017, jessyan Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software ",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/JessYanCoding/LifecycleModel/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Usage",
+        "description": "### Step 1 java public class UserLifecycleModel implements LifecycleModel { private int id; public UserLifecycleModel(int id) { this.id = id; } void doAction() { } @Override public void onCleared() { //release resources } } ### Step 2 java //Put data LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1)); //Get data LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName()); //Remove data LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName()); ### Communication of the Activity / Fragment java public class UserLifecycleModel implements LifecycleModel { private Subject mSubject = PublishSubject.create(); public void doAction(String s) { mSubject.onNext(s); } public void addAction(Action1 action) { mSubject.subscribe(action); } } public class AFragment extends Fragment { @Override public void onCreate(@Nullable Bundle savedInstanceState) { super.onCreate(savedInstanceState); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.addAction(new Action1 () { @Override public void call(String s) { // Update the UI. } }); } } public class BFragment extends Fragment { @Override public void onStart() { super.onStart(); UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName()); lifecycleModel.doAction(\"JessYan\"); } }",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "The LifecycleModel class is designed to store and manage UI-related data in a lifecycle conscious way, the LifecycleModel class allows data to survive configuration changes such as screen rotations,  it also handles the communication of the Activity / Fragment with the rest of the application, base on [ViewModel](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html)",
+          "level": 2,
+          "markdown": "",
+          "plainText": ""
+        }
+      ]
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Introduction",
+          "level": 2,
+          "markdown": "**LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 [**ViewModel**](https://developer.android.google.cn/topic/libraries/architecture/viewmodel.html), 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 \n\n> [**框架的分析和思路**](https://juejin.im/post/5a31f6b951882503eb4b4b21)",
+          "plainText": "**LifecycleModel** 基于 Google 在 2017 年 I/O 大会上发布的 Android 架构组件中的 **ViewModel**, 可以帮助 **Activity** 和 **Fragment** 储存和管理一些与 UI 相关以及他们必需的数据, 避免数据在屏幕旋转或配置更改时发生的数据丢失, 还可以帮助开发者轻易实现 **Fragment** 与 **Fragment** 之间, **Activity** 与 **Fragment** 之间的通讯以及共享数据, 因为我看到 Google 让 **MVVM** 框架中的 **ViewModel** 具有了这些功能, 所以我也想让 **MVP** 框架中的 **Presenter**, 乃至其他更多的模块都具有这些功能, 所以 **LifecycleModel** 诞生了 > **框架的分析和思路**"
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "gradle",
+        "code": " implementation 'me.jessyan:lifecyclemodel:1.0.1'",
+        "source": "README",
+        "lineStart": 22,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "java",
+        "code": " public class UserLifecycleModel implements LifecycleModel {\n         private int id;\n \n         public UserLifecycleModel(int id) {\n             this.id = id;\n         }\n         \n         void doAction() {\n         \n         }\n \n         @Override\n         public void onCleared() {\n             //release resources\n         }\n     }",
+        "source": "README",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": " //Put data\n LifecycleModelProviders.of(activity/fragment).put(UserLifecycleModel.class.getName(), new UserLifecycleModel(1));  \n\n //Get data\n LifecycleModelProviders.of(activity/fragment).get(UserLifecycleModel.class.getName());  \n \n //Remove data\n LifecycleModelProviders.of(activity/fragment).remove(UserLifecycleModel.class.getName());",
+        "source": "README",
+        "lineStart": 48,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": " public class UserLifecycleModel implements LifecycleModel {\n     private Subject<String, String> mSubject = PublishSubject.create();\n\n     public void doAction(String s) {\n         mSubject.onNext(s);\n     }\n\n     public void addAction(Action1<String> action) {\n         mSubject.subscribe(action);\n     }\n }\n \n public class AFragment extends Fragment {\n     @Override\n     public void onCreate(@Nullable Bundle savedInstanceState) {\n         super.onCreate(savedInstanceState);\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.addAction(new Action1<String>() {\n             @Override\n             public void call(String s) {\n                 // Update the UI.\n             }\n         });\n     }\n }\n \n public class BFragment extends Fragment {\n     @Override\n     public void onStart() {\n         super.onStart();\n         UserLifecycleModel lifecycleModel = LifecycleModelProviders.of(getActivity()).get(UserLifecycleModel.class.getName());\n         lifecycleModel.doAction(\"JessYan\");\n     }\n }",
+        "source": "README",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": " Copyright 2017, jessyan\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
+        "source": "README",
+        "lineStart": 105,
+        "truncated": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-unionai-oss-pandera",
+    "slug": "unionai-oss-pandera",
+    "fullName": "unionai-oss/pandera",
+    "repositoryUrl": "https://github.com/unionai-oss/pandera",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/unionai-oss/pandera/main/README.md",
+      "bytes": 6084,
+      "truncated": false,
+      "content": "<br>\n<div align=\"center\"><a href=\"https://www.union.ai/pandera\"><img src=\"docs/source/_static/pandera-banner.png\" width=\"400\"></a></div>\n\n<h1 align=\"center\">\n  The Open-source Framework for Dataset Validation\n</h1>\n\n<p align=\"center\">\n  📊 🔎 ✅\n</p>\n\n<p align=\"center\">\n  <i>Data validation for scientists, engineers, and analysts seeking correctness.</i>\n</p>\n\n<br>\n\n\n[![CI Build](https://img.shields.io/github/actions/workflow/status/unionai-oss/pandera/ci-tests.yml?branch=main&label=tests&style=for-the-badge)](https://github.com/unionai-oss/pandera/actions/workflows/ci-tests.yml?query=branch%3Amain)\n[![Documentation Status](https://readthedocs.org/projects/pandera/badge/?version=stable&style=for-the-badge)](https://pandera.readthedocs.io/en/stable/?badge=stable)\n[![PyPI version shields.io](https://img.shields.io/pypi/v/pandera.svg?style=for-the-badge)](https://pypi.org/project/pandera/)\n[![PyPI license](https://img.shields.io/pypi/l/pandera.svg?style=for-the-badge)](https://pypi.python.org/pypi/)\n[![pyOpenSci](https://go.union.ai/pandera-pyopensci-badge)](https://github.com/pyOpenSci/software-review/issues/12)\n[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://img.shields.io/badge/repo%20status-Active-Green?style=for-the-badge)](https://www.repostatus.org/#active)\n[![Documentation Status](https://readthedocs.org/projects/pandera/badge/?version=latest&style=for-the-badge)](https://pandera.readthedocs.io/en/latest/?badge=latest)\n[![codecov](https://img.shields.io/codecov/c/github/unionai-oss/pandera?style=for-the-badge)](https://codecov.io/gh/unionai-oss/pandera)\n[![PyPI pyversions](https://img.shields.io/pypi/pyversions/pandera.svg?style=for-the-badge)](https://pypi.python.org/pypi/pandera/)\n[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.3385265-blue?style=for-the-badge)](https://doi.org/10.5281/zenodo.3385265)\n[![asv](http://img.shields.io/badge/benchmarked%20by-asv-green.svg?style=for-the-badge)](https://pandera-dev.github.io/pandera-asv-logs/)\n[![Total Downloads](https://img.shields.io/pepy/dt/pandera?style=for-the-badge&color=blue)](https://pepy.tech/project/pandera)\n[![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/pandera?style=for-the-badge)](https://anaconda.org/conda-forge/pandera)\n[![Slack](https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff&style=for-the-badge)](https://flyte-org.slack.com/archives/C08FDTY2X3L)\n\nPandera is a [Union.ai](https://union.ai/blog-post/pandera-joins-union-ai) open\nsource project that provides a flexible and expressive API for performing data\nvalidation on dataframe-like objects. The goal of Pandera is to make data\nprocessing pipelines more readable and robust with statistically typed\ndataframes.\n\n## Install\n\nPandera supports [multiple dataframe libraries](https://pandera.readthedocs.io/en/stable/supported_libraries.html), including [pandas](http://pandas.pydata.org), [polars](https://docs.pola.rs/), [pyspark](https://spark.apache.org/docs/latest/api/python/index.html), and more. To validate `pandas` DataFrames, install Pandera with the `pandas` extra:\n\n**With `pip`:**\n\n```\npip install 'pandera[pandas]'\n```\n\n**With `uv`:**\n\n```\nuv pip install 'pandera[pandas]'\n```\n\n**With `conda`:**\n\n```\nconda install -c conda-forge pandera-pandas\n```\n\n## Get started\n\nFirst, create a dataframe:\n\n```python\nimport pandas as pd\nimport pandera.pandas as pa\n\n# data to validate\ndf = pd.DataFrame({\n    \"column1\": [1, 2, 3],\n    \"column2\": [1.1, 1.2, 1.3],\n    \"column3\": [\"a\", \"b\", \"c\"],\n})\n```\n\nValidate the data using the object-based API:\n\n```python\n# define a schema\nschema = pa.DataFrameSchema({\n    \"column1\": pa.Column(int, pa.Check.ge(0)),\n    \"column2\": pa.Column(float, pa.Check.lt(10)),\n    \"column3\": pa.Column(\n        str,\n        [\n            pa.Check.isin([*\"abc\"]),\n            pa.Check(lambda series: series.str.len() == 1),\n        ]\n    ),\n})\n\nprint(schema.validate(df))\n#    column1  column2 column3\n# 0        1      1.1       a\n# 1        2      1.2       b\n# 2        3      1.3       c\n```\n\nOr validate the data using the class-based API:\n\n```python\n# define a schema\nclass Schema(pa.DataFrameModel):\n    column1: int = pa.Field(ge=0)\n    column2: float = pa.Field(lt=10)\n    column3: str = pa.Field(isin=[*\"abc\"])\n\n    @pa.check(\"column3\")\n    def custom_check(cls, series: pd.Series) -> pd.Series:\n        return series.str.len() == 1\n\nprint(Schema.validate(df))\n#    column1  column2 column3\n# 0        1      1.1       a\n# 1        2      1.2       b\n# 2        3      1.3       c\n```\n\n## Parse and validate unstructured data\n\nPandera can derive a column from the rest of the dataframe, so a schema both\nparses and validates your data. Declare the derivation on the column itself\nwith [`ParsedField`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.dataframe.model_components.ParsedField.html)\n/ [`ParsedColumn`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.pandas.components.ParsedColumn.html),\nand the [`decisions` API](https://pandera.readthedocs.io/en/stable/decisions.html)\nto fill typed columns from unstructured text by asking a decision model:\n\n```python\nimport pandera.decisions as decisions\n\nclass Tickets(pa.DataFrameModel):\n    body: str\n    n_words: int = pa.ParsedField(\n        parser=lambda s: s.str.split().str.len(),\n        source=\"body\",\n    )\n    department: Department = pa.ParsedField(\n        description=\"Which team should handle this ticket\",\n        parser=decisions.Choice(),\n    )\n\n    class Config:\n        parser_source = \"body\"\n\n# configure a provider (MockProvider is deterministic and free; swap in a\n# real model like TypeSafe Jev or an Ollaya model as a runtime setting)\nwith decisions.provider(decisions.MockProvider(seed=7)):\n    Tickets.validate(df)\n```\n\nSee the [decision parsing tutorial](https://pandera.readthedocs.io/en/stable/decision_parsing_tutorial.html)\nto get started.\n\n\n## Next steps\n\nSee the [official documentation](https://pandera.readthedocs.io) to learn more.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/unionai-oss/pandera/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at niels.bantilan@gmail.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq\n",
+        "bytes": 3356,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "Pandera supports [multiple dataframe libraries](https://pandera.readthedocs.io/en/stable/supported_libraries.html), including [pandas](http://pandas.pydata.org), [polars](https://docs.pola.rs/), [pyspark](https://spark.apache.org/docs/latest/api/python/index.html), and more. To validate `pandas` DataFrames, install Pandera with the `pandas` extra:\n\n**With `pip`:**\n\n```\npip install 'pandera[pandas]'\n```\n\n**With `uv`:**\n\n```\nuv pip install 'pandera[pandas]'\n```\n\n**With `conda`:**\n\n```\nconda install -c conda-forge pandera-pandas\n```",
+        "plainText": "Pandera supports multiple dataframe libraries, including pandas, polars, pyspark, and more. To validate pandas DataFrames, install Pandera with the pandas extra: **With pip:** pip install 'pandera[pandas]' **With uv:** uv pip install 'pandera[pandas]' **With conda:** conda install -c conda-forge pandera-pandas"
+      },
+      {
+        "title": "Get started",
+        "level": 2,
+        "markdown": "First, create a dataframe:\n\n```python\nimport pandas as pd\nimport pandera.pandas as pa",
+        "plainText": "First, create a dataframe: python import pandas as pd import pandera.pandas as pa"
+      },
+      {
+        "title": "data to validate",
+        "level": 1,
+        "markdown": "df = pd.DataFrame({\n    \"column1\": [1, 2, 3],\n    \"column2\": [1.1, 1.2, 1.3],\n    \"column3\": [\"a\", \"b\", \"c\"],\n})\n```\n\nValidate the data using the object-based API:\n\n```python",
+        "plainText": "df = pd.DataFrame({ \"column1\": [1, 2, 3], \"column2\": [1.1, 1.2, 1.3], \"column3\": [\"a\", \"b\", \"c\"], }) Validate the data using the object-based API: python"
+      },
+      {
+        "title": "define a schema",
+        "level": 1,
+        "markdown": "schema = pa.DataFrameSchema({\n    \"column1\": pa.Column(int, pa.Check.ge(0)),\n    \"column2\": pa.Column(float, pa.Check.lt(10)),\n    \"column3\": pa.Column(\n        str,\n        [\n            pa.Check.isin([*\"abc\"]),\n            pa.Check(lambda series: series.str.len() == 1),\n        ]\n    ),\n})\n\nprint(schema.validate(df))",
+        "plainText": "schema = pa.DataFrameSchema({ \"column1\": pa.Column(int, pa.Check.ge(0)), \"column2\": pa.Column(float, pa.Check.lt(10)), \"column3\": pa.Column( str, [ pa.Check.isin([*\"abc\"]), pa.Check(lambda series: series.str.len() == 1), ] ), }) print(schema.validate(df))"
+      },
+      {
+        "title": "column1  column2 column3",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "0        1      1.1       a",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "1        2      1.2       b",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "2        3      1.3       c",
+        "level": 1,
+        "markdown": "```\n\nOr validate the data using the class-based API:\n\n```python",
+        "plainText": "Or validate the data using the class-based API: python"
+      },
+      {
+        "title": "define a schema",
+        "level": 1,
+        "markdown": "class Schema(pa.DataFrameModel):\n    column1: int = pa.Field(ge=0)\n    column2: float = pa.Field(lt=10)\n    column3: str = pa.Field(isin=[*\"abc\"])\n\n    @pa.check(\"column3\")\n    def custom_check(cls, series: pd.Series) -> pd.Series:\n        return series.str.len() == 1\n\nprint(Schema.validate(df))",
+        "plainText": "class Schema(pa.DataFrameModel): column1: int = pa.Field(ge=0) column2: float = pa.Field(lt=10) column3: str = pa.Field(isin=[*\"abc\"]) @pa.check(\"column3\") def custom_check(cls, series: pd.Series) -> pd.Series: return series.str.len() == 1 print(Schema.validate(df))"
+      },
+      {
+        "title": "column1  column2 column3",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "0        1      1.1       a",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "1        2      1.2       b",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "2        3      1.3       c",
+        "level": 1,
+        "markdown": "```\n\n## Parse and validate unstructured data\n\nPandera can derive a column from the rest of the dataframe, so a schema both\nparses and validates your data. Declare the derivation on the column itself\nwith [`ParsedField`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.dataframe.model_components.ParsedField.html)\n/ [`ParsedColumn`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.pandas.components.ParsedColumn.html),\nand the [`decisions` API](https://pandera.readthedocs.io/en/stable/decisions.html)\nto fill typed columns from unstructured text by asking a decision model:\n\n```python\nimport pandera.decisions as decisions\n\nclass Tickets(pa.DataFrameModel):\n    body: str\n    n_words: int = pa.ParsedField(\n        parser=lambda s: s.str.split().str.len(),\n        source=\"body\",\n    )\n    department: Department = pa.ParsedField(\n        description=\"Which team should handle this ticket\",\n        parser=decisions.Choice(),\n    )\n\n    class Config:\n        parser_source = \"body\"",
+        "plainText": "## Parse and validate unstructured data Pandera can derive a column from the rest of the dataframe, so a schema both parses and validates your data. Declare the derivation on the column itself with ParsedField / ParsedColumn, and the decisions API to fill typed columns from unstructured text by asking a decision model: python import pandera.decisions as decisions class Tickets(pa.DataFrameModel): body: str n_words: int = pa.ParsedField( parser=lambda s: s.str.split().str.len(), source=\"body\", ) department: Department = pa.ParsedField( description=\"Which team should handle this ticket\", parser=decisions.Choice(), ) class Config: parser_source = \"body\""
+      },
+      {
+        "title": "Parse and validate unstructured data",
+        "level": 2,
+        "markdown": "Pandera can derive a column from the rest of the dataframe, so a schema both\nparses and validates your data. Declare the derivation on the column itself\nwith [`ParsedField`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.dataframe.model_components.ParsedField.html)\n/ [`ParsedColumn`](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.pandas.components.ParsedColumn.html),\nand the [`decisions` API](https://pandera.readthedocs.io/en/stable/decisions.html)\nto fill typed columns from unstructured text by asking a decision model:\n\n```python\nimport pandera.decisions as decisions\n\nclass Tickets(pa.DataFrameModel):\n    body: str\n    n_words: int = pa.ParsedField(\n        parser=lambda s: s.str.split().str.len(),\n        source=\"body\",\n    )\n    department: Department = pa.ParsedField(\n        description=\"Which team should handle this ticket\",\n        parser=decisions.Choice(),\n    )\n\n    class Config:\n        parser_source = \"body\"",
+        "plainText": "Pandera can derive a column from the rest of the dataframe, so a schema both parses and validates your data. Declare the derivation on the column itself with ParsedField / ParsedColumn, and the decisions API to fill typed columns from unstructured text by asking a decision model: python import pandera.decisions as decisions class Tickets(pa.DataFrameModel): body: str n_words: int = pa.ParsedField( parser=lambda s: s.str.split().str.len(), source=\"body\", ) department: Department = pa.ParsedField( description=\"Which team should handle this ticket\", parser=decisions.Choice(), ) class Config: parser_source = \"body\""
+      },
+      {
+        "title": "configure a provider (MockProvider is deterministic and free; swap in a",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "real model like TypeSafe Jev or an Ollaya model as a runtime setting)",
+        "level": 1,
+        "markdown": "with decisions.provider(decisions.MockProvider(seed=7)):\n    Tickets.validate(df)\n```\n\nSee the [decision parsing tutorial](https://pandera.readthedocs.io/en/stable/decision_parsing_tutorial.html)\nto get started.\n\n\n## Next steps\n\nSee the [official documentation](https://pandera.readthedocs.io) to learn more.",
+        "plainText": "with decisions.provider(decisions.MockProvider(seed=7)): Tickets.validate(df) See the decision parsing tutorial to get started. ## Next steps See the official documentation to learn more."
+      },
+      {
+        "title": "Next steps",
+        "level": 2,
+        "markdown": "See the [official documentation](https://pandera.readthedocs.io) to learn more.",
+        "plainText": "See the official documentation to learn more."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "pip install 'pandera[pandas]'",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "uv pip install 'pandera[pandas]'",
+        "lineStart": 53,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "conda install -c conda-forge pandera-pandas",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "import pandas as pd\nimport pandera.pandas as pa\n\n# data to validate\ndf = pd.DataFrame({\n    \"column1\": [1, 2, 3],\n    \"column2\": [1.1, 1.2, 1.3],\n    \"column3\": [\"a\", \"b\", \"c\"],\n})",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "# define a schema\nschema = pa.DataFrameSchema({\n    \"column1\": pa.Column(int, pa.Check.ge(0)),\n    \"column2\": pa.Column(float, pa.Check.lt(10)),\n    \"column3\": pa.Column(\n        str,\n        [\n            pa.Check.isin([*\"abc\"]),\n            pa.Check(lambda series: series.str.len() == 1),\n        ]\n    ),\n})\n\nprint(schema.validate(df))\n#    column1  column2 column3\n# 0        1      1.1       a\n# 1        2      1.2       b\n# 2        3      1.3       c",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "# define a schema\nclass Schema(pa.DataFrameModel):\n    column1: int = pa.Field(ge=0)\n    column2: float = pa.Field(lt=10)\n    column3: str = pa.Field(isin=[*\"abc\"])\n\n    @pa.check(\"column3\")\n    def custom_check(cls, series: pd.Series) -> pd.Series:\n        return series.str.len() == 1\n\nprint(Schema.validate(df))\n#    column1  column2 column3\n# 0        1      1.1       a\n# 1        2      1.2       b\n# 2        3      1.3       c",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "import pandera.decisions as decisions\n\nclass Tickets(pa.DataFrameModel):\n    body: str\n    n_words: int = pa.ParsedField(\n        parser=lambda s: s.str.split().str.len(),\n        source=\"body\",\n    )\n    department: Department = pa.ParsedField(\n        description=\"Which team should handle this ticket\",\n        parser=decisions.Choice(),\n    )\n\n    class Config:\n        parser_source = \"body\"\n\n# configure a provider (MockProvider is deterministic and free; swap in a\n# real model like TypeSafe Jev or an Ollaya model as a runtime setting)\nwith decisions.provider(decisions.MockProvider(seed=7)):\n    Tickets.validate(df)",
+        "lineStart": 131,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

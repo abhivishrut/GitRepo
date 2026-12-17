@@ -1,0 +1,736 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-pymupdf-pymupdf",
+    "slug": "pymupdf-pymupdf",
+    "fullName": "pymupdf/PyMuPDF",
+    "repositoryUrl": "https://github.com/pymupdf/PyMuPDF",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/pymupdf/PyMuPDF/main/README.md",
+      "bytes": 25315,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <a href=\"https://pymupdf.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=logo&utm_term=website\">\n    <img loading=\"lazy\" alt=\"PyMuPDF\" src=\"https://pymupdf.pro/images/py-mupdf-github-icon.png\" width=\"96px\" alt=\"PyMuPDF logo\"/>\n  </a>\n</p>\n\n# PyMuPDF\n\n<p align=\"center\">\n <a href=\"https://trendshift.io/repositories/11536\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/11536\" alt=\"pymupdf%2FPyMuPDF | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</p>\n\n[![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://pymupdf.readthedocs.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=docs)\n[![PyPI Version](https://img.shields.io/pypi/v/pymupdf?color=blue&label=PyPI)](https://pypi.org/project/PyMuPDF/)\n[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pymupdf)](https://pypi.org/project/pymupdf/)\n[![License AGPL](https://img.shields.io/github/license/pymupdf/pymupdf)](https://github.com/pymupdf/PyMuPDF/blob/master/COPYING)\n[![PyPI Downloads](https://static.pepy.tech/badge/pymupdf/month)](https://pepy.tech/projects/pymupdf)\n[![Github Stars](https://img.shields.io/github/stars/pymupdf/PyMuPDF?style=social)](https://github.com/pymupdf/PyMuPDF/stargazers)\n[![Discord](https://img.shields.io/discord/770681584617652264?color=6A7EC2&logo=discord&logoColor=ffffff)](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=discord)\n[![Forum](https://img.shields.io/badge/Forum-ff6600?logo=python&logoColor=ffffff)](https://forum.mupdf.com/c/general/4?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=forum)\n[![Twitter](https://img.shields.io/twitter/follow/pymupdf)](https://x.com/pymupdf)\n[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-007ec6)](https://huggingface.co/artifex-software)\n\n\n**The PDF engine behind over 50 million monthly downloads, powering AI pipelines worldwide.**\n\n**PyMuPDF is a layout-aware document engine for AI and a feature-rich Python toolkit for extracting, rendering and editing PDFs and other documents**. Since version 2.0, its ML-based layout analysis turns PDFs and Office files into high-quality Markdown for RAG and agents, running fast on CPU and grounding every result to its source page.\n\n[![Star on GitHub](https://img.shields.io/github/stars/pymupdf/PyMuPDF.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/PyMuPDF/)\n\n---\n\n## Why PyMuPDF?\n\n- **Fast** — powered by [MuPDF](https://mupdf.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=body&utm_term=mupdf), a best-in-class C rendering engine\n- **Accurate** — pixel-perfect text extraction with font, color, and position metadata\n- **Versatile** — read, write, annotate, redact, merge, split, and convert documents\n- **LLM-ready** — structured data with JSON & native Markdown output for RAG and AI pipelines\n- **Grounded results** — improved, verifiable results, see: [PyMuPDF & Grounding](https://pymupdf.io/grounding/?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_grounding)\n\n---\n\n## Installation\n\n```bash\npip install --upgrade pymupdf\n```\n\nIf you have a broken installation due to upgrading PyMuPDF from earlier versions, or from running separate installation commands for `pymupdf-layout` or `pymupdf4llm`, then please use:\n\n```bash\npip install --force-reinstall --no-cache-dir pymupdf\n```\n\nThis will ensure a clean installation of PyMuPDF.\n\n### Wheels\n\nWheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain).\n\n> PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see [PyMuPDF Layout & ONNX Runtime](https://pymupdf.readthedocs.io/en/latest/rag.html#pymupdf-layout-and-onnx-runtime?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)\n\n\n## PyMuPDF Config\n\nAfter installation, run the `pymupdf-config` command,\nThis will review what is installed and show information about what other packages\n(Python and otherwise) may be available for your system and could improve accuracy and speed.\n\n\n\n### Optional extras\n\n| Package | Purpose |\n|---|---|\n| `pymupdf-office` | Adds Office document support |\n| `pymupdf-fonts` | Extended font collection for text output |\n| `rapidocr` | OCR engine ([recommended](#ocr-support)) |\n| `tesseract-ocr` | OCR engine|\n\n```bash\n# Office support\npip install pymupdf-office\n\n# More fonts\npip install pymupdf-fonts\n\n# OCR\npip install rapidocr\n\n# OCR (Tesseract must be installed separately)\n# macOS\nbrew install tesseract\n\n# Ubuntu / Debian\nsudo apt install tesseract-ocr\n```\n\n---\n\n## OCR Support\n\nWe compared both OCR engines on the [ExtractBench](https://www.extractbench.ai/) document corpus:\n\n| Document length | PDFs  |   PyMuPDF + Tesseract | PyMuPDF + RapidOCR |\n|---|---|---|---|\n|Short, 1–10 pages  |  252 | 80.39% |  **88.94%** |  \n|Medium, 11–50 pages | 98 |  82.72% | **87.00%**  | \n|Long, over 50 pages | 20 |  **30.49%** | 29.22%  | \n|Overall |  370 | 78.31% |  **85.20%** | \n\n\nOverall, for the best OCR accuracy, it is recommended to use **RapidOCR**.\n\n\n## Supported File Formats\n\n### Input\n\n| Category | Formats |\n|---|---|\n| PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD |\n| Images | PNG, JPEG, BMP, TIFF, GIF, and more |\n| PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX |\n\n### Output\n\n| Format | Notes |\n|---|---|\n| PDF | Full fidelity conversion from Office formats |\n| SVG | Vector page rendering |\n| Image (PNG, JPEG, …) | Page rasterisation at any DPI |\n| Markdown | Structure-aware, LLM-ready |\n| JSON | Bounding boxes, layout data, per-element detail |\n| Plain text | Fast, lightweight extraction |\n\n---\n\n\n## Quick start\n\n### Extract text\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    print(page.get_text())\n```\n\n### Extract text with layout metadata\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\nblocks = page.get_text(\"dict\")[\"blocks\"]\nfor block in blocks:\n    if block[\"type\"] == 0:  # text block\n        for line in block[\"lines\"]:\n            for span in line[\"spans\"]:\n                print(f\"{span['text']!r}  font={span['font']}  size={span['size']:.1f}\")\n```\n\n### Extract tables\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"spreadsheet.pdf\")\npage = doc[0]\n\ntables = page.find_tables()\nfor table in tables:\n    print(table.to_markdown())\n\n    # or get as Pandas DataFrame\n    df = table.to_pandas()\n```\n\n### Render a page to an image\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\npixmap = page.get_pixmap(dpi=150)\npixmap.save(\"page_0.png\")\n```\n\n### OCR a scanned document\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]\n\n# Requires Tesseract installed and on PATH\ntext = page.get_textpage_ocr(language=\"eng\").extractText()\nprint(text)\n```\n\n### Convert Markdown to PDF\n\n```python\nimport pymupdf\n\nmd_doc = pymupdf.open(\"example.md\")\nmd_doc.save(\"example.pdf\")\n```\n\n### Convert to Markdown for LLMs\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\n# Pass directly to your LLM or vector store\nprint(md)\n```\n\n### Annotate and redact\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"contract.pdf\")\npage = doc[0]\n\n# Add a highlight annotation\nrect = pymupdf.Rect(72, 100, 400, 120)\npage.add_highlight_annot(rect)\n\n# Add a redaction and apply it\npage.add_redact_annot(rect)\npage.apply_redactions()\n\ndoc.save(\"contract_redacted.pdf\")\n```\n\n### Merge PDFs\n\n```python\nimport pymupdf\n\nmerger = pymupdf.open()\nfor path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]:\n    merger.insert_pdf(pymupdf.open(path))\n\nmerger.save(\"merged.pdf\")\n```\n\n### Convert an Office document to PDF\n\n```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\ndoc = pymupdf.open(\"presentation.pptx\")\npdf_bytes = doc.convert_to_pdf()\n\nwith open(\"output.pdf\", \"wb\") as f:\n    f.write(pdf_bytes)\n```\n\n### Extract LLM-ready Markdown from a Word document\n\n```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\npymupdf.office.to_markdown(\"input.docx\", \"output.md\")\n```\n\n---\n\n## Features\n\n### Core capabilities\n\n| Feature | Description |\n|---|---|\n| **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks |\n| **Table detection** | `find_tables()` — locate, extract, and export tables as Markdown or structured data |\n| **Image extraction** | Extract embedded images and render any page to a high-resolution `Pixmap` |\n| **Rendering** | Render PDF pages to images or `Pixmap` data for use in UI or other workflows |\n| **OCR** | Tesseract integration — full-page or partial OCR, configurable language |\n| **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps |\n| **Redaction** | Add and permanently apply redaction annotations |\n| **Forms** | Read and fill PDF AcroForm fields |\n| **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files |\n| **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents |\n| **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes |\n| **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption |\n| **Links** | Extract hyperlinks, internal cross-references, and URI targets |\n| **Bookmarks** | Read and write the outline / table of contents tree |\n| **Metadata** | Title, author, creation date, producer, subject, and custom entries |\n| **Color spaces** | RGB, CMYK, greyscale; color space conversion |\n\n### LLM & AI output\n\n`doc = pymupdf.open(\"document.pdf\")` , then:\n\n| Output | API |\n|---|---|\n| Markdown | `doc.to_markdown(path)` |\n| JSON | `doc.to_json(path)` |\n| Plain text | `doc.to_text(path)` |\n\nSupports multi-column layouts, natural reading order and page chunking.\n\n---\n\n## Supported Python versions\n\nPython **3.11 – 3.15** (as of v2.0). Wheels ship for:\n\n- `manylinux` x86\\_64 and aarch64\n- `musllinux` x86\\_64\n- macOS x86\\_64 and arm64\n- Windows x86 and x86\\_64\n\n---\n\n## Performance\n\nPyMuPDF is built on MuPDF — one of the fastest PDF rendering engines available. Typical benchmarks against pure-Python PDF libraries show **10–50× speed improvements** for text extraction and **100× or more** for page rendering, with a minimal memory footprint.\n\nPyMuPDF processes documents **without a GPU**, cutting infrastructure costs significantly compared to vision-based LLM approaches.\n\n---\n\n## Recipes\n\n<details>\n<summary>Extract all images from a PDF</summary>\n\n```python\nimport pymupdf\nfrom pathlib import Path\n\ndoc = pymupdf.open(\"document.pdf\")\nout = Path(\"images\")\nout.mkdir(exist_ok=True)\n\nfor page_index, page in enumerate(doc):\n    for img_index, img in enumerate(page.get_images()):\n        xref = img[0]\n        pix = pymupdf.Pixmap(doc, xref)\n        if pix.n > 4:  # convert CMYK\n            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)\n        pix.save(out / f\"page{page_index}_img{img_index}.png\")\n```\n</details>\n\n<details>\n<summary>Search for text across a document</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nneedle = \"confidential\"\n\nfor page in doc:\n    hits = page.search_for(needle)\n    if hits:\n        print(f\"Page {page.number}: {len(hits)} occurrence(s)\")\n        for rect in hits:\n            page.add_highlight_annot(rect)\n\ndoc.save(\"highlighted.pdf\")\n```\n</details>\n\n<details>\n<summary>Split a PDF into individual pages</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor i, page in enumerate(doc):\n    out = pymupdf.open()\n    out.insert_pdf(doc, from_page=i, to_page=i)\n    out.save(f\"page_{i + 1}.pdf\")\n```\n</details>\n\n<details>\n<summary>Insert a watermark on every page</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    page.insert_text(\n        point=pymupdf.Point(72, page.rect.height / 2),\n        text=\"DRAFT\",\n        fontsize=72,\n        color=(0.8, 0.8, 0.8),\n        rotate=45,\n    )\n\ndoc.save(\"watermarked.pdf\")\n```\n</details>\n\n---\n\n## Office Document Processing\n\nPyMuPDF can be extended with PyMuPDF Office. This adds a conversion layer that handles Microsoft and Korean Office formats natively — no Office installation, no COM interop, no LibreOffice subprocess.\n\nOnce unlocked, `pymupdf.open()` accepts Office files exactly like PDFs:\n\n```python\nimport pymupdf.office\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\n# Works identically regardless of format\nfor fmt in [\"contract.docx\", \"data.xlsx\", \"deck.pptx\", \"report.hwpx\"]:\n    doc = pymupdf.open(fmt)\n    for page in doc:\n        print(page.get_text())\n```\n\n[Get a trial license key for PyMuPDF Office](https://pymupdf.io/office/try?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=body&utm_term=pymupdf_office) \n\n**What you can do with Office documents:**\n\n- Extract text and images page-by-page\n- Convert to PDF with `doc.convert_to_pdf()`\n- Rasterise pages to PNG/JPEG for visual inspection\n\n\n\n### Restrictions Without a License Key\n\nWhen `pymupdf.office.unlock()` is called **without** a key, the following restrictions apply:\n\n| Restriction | Detail |\n|---|---|\n| Page limit | Only the **first 3 pages** of any document are accessible |\n| Time limit | Evaluation period — functionality expires after a set duration |\n\nAll other features work normally within these constraints, making it straightforward to prototype before purchasing a license.\n\n\n---\n\n\n\n## Frequently Asked Questions\n\n### Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud?\n\nYes, absolutely — and this is one of PyMuPDF's most significant advantages.\n\nPyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call `pymupdf.open()`, `page.get_text()`, `page.find_tables()`, or any other method, everything executes in-process on your own machine. No data is transmitted anywhere.\n\n\nThere are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped.\n\nThis makes PyMuPDF well-suited for:\n\n- Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment\n- On-premise deployments — servers with no outbound internet access\n- Air-gapped systems — classified or sensitive environments\n- Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM\n- Saving on token costs for document pre-processing before sending data to your LLM\n\nThe only thing you need an internet connection for is the initial `pip install`. After that, the package and all its capabilities are entirely self-contained.\n\n\n### Should I `import pymupdf` or `import fitz`?\n\nUse `import pymupdf`. The `fitz` name is a legacy alias that still works as of v1.24.0+, but `import pymupdf` is the recommended and future-proof approach. The two are interchangeable in existing code:\n\n```python\nimport pymupdf          # recommended\n# import fitz           # legacy alias — still works but avoid for new code\n```\n\n### Does PyMuPDF work with Korean, Japanese, or Chinese documents?\n\nYes — PyMuPDF has solid CJK support\n\n### How do I extract Markdown from PDF for LLM?\n\n\nThis is the best starting point for feeding an LLM or building a RAG pipeline.\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\nprint(md)\n# Tables appear as Markdown | col1 | col2 | ... inline with the text\n```\n\n\n### Text extraction returns garbled characters or empty output. Why?\n\nThis usually means the PDF uses custom font encodings without a proper character map (CMAP). The font's glyphs are present but cannot be mapped back to Unicode. In these cases:\n\n- Use OCR as a fallback (`page.get_textpage_ocr()`)\n- Consider that scanned PDFs will always need OCR — text extraction on scans returns nothing\n\n\n\n### How do I extract text from a specific area of a page?\n\nPass a `clip` rectangle to `get_text()`:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Define the area you want (x0, y0, x1, y1) in points\nclip = pymupdf.Rect(50, 100, 400, 300)\ntext = page.get_text(\"text\", clip=clip)\n```\n\n\n\n### How do I search for text and find its location on the page?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Returns a list of Rect objects surrounding each match\nlocations = page.search_for(\"invoice number\")\nfor rect in locations:\n    print(rect)  # e.g. Rect(72.0, 120.5, 210.0, 134.0)\n```\n\n\n\n### `get_images` shows no images but I can clearly see charts in the PDF. Why?\n\nCharts and diagrams created by tools like matplotlib, Excel, or R are typically rendered as vector graphics (PDF drawing commands), not raster images. `get_images` only lists embedded raster image objects and will not detect vector graphics. To capture these, rasterise the entire page with `page.get_pixmap()`.\n\n\n\n### How does OCR work in PyMuPDF? Does it require a separate Tesseract installation?\n\nPyMuPDF uses MuPDF's built-in Tesseract-based OCR support, so there is no Python-level `pytesseract` dependency. However, PyMuPDF still needs access to the **Tesseract language data files** (`tessdata`), and automatic tessdata discovery may invoke the `tesseract` executable (for example, to list available languages) if you do not explicitly provide a tessdata path. In practice, the recommended setup is to either install Tesseract so discovery works automatically, or configure the tessdata location yourself via the `tessdata` parameter or the `TESSDATA_PREFIX` environment variable. Over 100 languages are supported.\n\nPyMuPDF also supports RapidOCR - which is the recommended OCR engine - RapidOCR is a pip-installable Python package that runs ONNX models, so it doesn't need a separate Tesseract install or `TESSDATA_PREFIX`.\n\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]\n\n# Get a text page using OCR\ntp = page.get_textpage_ocr(language=\"eng\")\ntext = page.get_text(textpage=tp)\nprint(text)\n```\n\n\n### How do I run OCR on a standalone image file (not a PDF)?\n\n```python\nimport pymupdf\n\npix = pymupdf.Pixmap(\"image.png\")\nif pix.alpha:\n    pix = pymupdf.Pixmap(pix, 0)  # remove alpha channel — required for OCR\n\n# Wrap in a 1-page PDF and OCR it\ndoc = pymupdf.open()\npage = doc.new_page(width=pix.width, height=pix.height)\npage.insert_image(page.rect, pixmap=pix)\ntp = page.get_textpage_ocr()\ntext = page.get_text(textpage=tp)\n```\n\n\n### How do I highlight text in a PDF?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Use quads=True for accurate highlights on non-horizontal text\nquads = page.search_for(\"important term\", quads=True)\npage.add_highlight_annot(quads)\n\ndoc.save(\"highlighted.pdf\")\n```\n\nPyMuPDF supports all standard PDF text markers: highlight, underline, strikeout, and squiggly.\n\n\n\n### How do I permanently redact (remove) content from a PDF?\n\nRedaction is a deliberate two-step process so you can review before committing:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Step 1: Mark the area(s) to redact\nrect = page.search_for(\"confidential\")[0]\npage.add_redact_annot(rect, fill=(1, 1, 1))  # white fill\n\n# Step 2: Apply — permanently removes the underlying content\npage.apply_redactions()\n\ndoc.save(\"redacted.pdf\")\n```\n\nAfter `apply_redactions()`, the original content is gone. It cannot be recovered from the saved file.\n\n\n\n\n\n### How do I read form field values from a PDF?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    print(f\"{field.field_name}: {field.field_value}\")\n```\n\n\n\n### How do I fill in a PDF form programmatically?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    if field.field_name == \"First Name\":\n        field.field_value = \"Ada\"\n        field.update()\n\ndoc.save(\"filled_form.pdf\")\n```\n\n\n\n### Can I use multithreading with PyMuPDF?\n\nNo. PyMuPDF does not support multithreaded use, even with Python's newer free-threading mode. The underlying MuPDF library only provides partial thread safety, and a fully thread-safe PyMuPDF implementation would still impose a single-threaded overhead — negating the benefit.\n\n**Use multiprocessing instead.** Each process opens the file independently and works on its own page range:\n\n```python\nfrom multiprocessing import Pool\nimport pymupdf\n\ndef process_pages(args):\n    path, start, end = args\n    doc = pymupdf.open(path)  # each process opens its own handle\n    results = []\n    for i in range(start, end):\n        results.append(doc[i].get_text())\n    return results\n\nwith Pool(4) as pool:\n    chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...]\n    all_results = pool.map(process_pages, chunks)\n```\n\n\n\n### How can I speed up repeated text extraction on the same page?\n\nReuse a `TextPage` object. Creating a `TextPage` is the expensive part — once created, switching between extraction formats is cheap:\n\n```python\nimport pymupdf\n\npage = doc[0]\ntp = page.get_textpage()  # create once\n\ntext  = page.get_text(\"text\",    textpage=tp)\nwords = page.get_text(\"words\",   textpage=tp)\ndata  = page.get_text(\"dict\",    textpage=tp)\n```\n\nThis can reduce execution time by 50–95% for repeated extractions on the same page.\n\n\n\n\n### How do I read and write PDF metadata?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\n\n# Read\nprint(doc.metadata)\n# {'title': '...', 'author': '...', 'subject': '...', 'keywords': '...', ...}\n\n# Write\ndoc.set_metadata({\n    \"title\": \"Annual Report 2025\",\n    \"author\": \"Finance Team\",\n    \"keywords\": \"annual, finance, 2025\"\n})\ndoc.save(\"output.pdf\")\n```\n\n\n### How do I read or set the table of contents / bookmarks?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\n\n# Read — returns a list of [level, title, page_number] entries\ntoc = doc.get_toc()\nfor level, title, page in toc:\n    print(\" \" * level, title, \"→ page\", page)\n\n# Write\nnew_toc = [\n    [1, \"Introduction\",  1],\n    [1, \"Methods\",       5],\n    [2, \"Data sources\",  6],\n]\ndoc.set_toc(new_toc)\ndoc.save(\"output.pdf\")\n```\n\n\n\n---\n\n## Documentation\n\nFull installation guide, API reference, cookbook, and tutorial at **[pymupdf.readthedocs.io](https://pymupdf.readthedocs.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=docs)**.\n\n- [Installation guide](https://pymupdf.readthedocs.io/en/latest/installation.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)\n- [API reference](https://pymupdf.readthedocs.io/en/latest/classes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=classes)\n- [Cookbook](https://pymupdf.readthedocs.io/en/latest/the-basics.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=the_basics)\n- [Tutorial](https://pymupdf.readthedocs.io/en/latest/tutorial.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=tutorial)\n- [Changelog](https://pymupdf.readthedocs.io/en/latest/changes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=changelog)\n- [PyMuPDF Office docs](https://pymupdf.readthedocs.io/en/latest/pymupdf-office?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_office)\n\n\n\n---\n\n## Licensing\n\nPyMuPDF and MuPDF are maintained by [Artifex Software, Inc.](https://artifex.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website)\n\n- **Open source** — [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html). Free for open-source projects.\n- **Commercial** — separate commercial licences available from [Artifex](https://artifex.com/licensing?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=licensing) for proprietary applications.\n\n---\n\n## Contributing\n\nContributions are welcome. Please open an issue before submitting large pull requests.\n\n- [Issue tracker](https://github.com/pymupdf/PyMuPDF/issues)\n- [Discord community](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=discord)\n\n## ⭐ Support this project\n\nIf you find this useful, please consider giving it a star — it helps others discover it!\n\n[![Star on GitHub](https://img.shields.io/github/stars/pymupdf/PyMuPDF.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/PyMuPDF/)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/pymupdf/PyMuPDF/main/docs/README.md",
+        "content": "# PyMuPDF documentation\n\nWelcome to the PyMuPDF documentation. This documentation relies on [Sphinx](https://www.sphinx-doc.org/en/master/) to publish HTML docs from markdown files written with [restructured text](https://en.wikipedia.org/wiki/ReStructuredText) (RST).\n\n\n## Sphinx version\n\nThis README assumes you have [Sphinx v5.0.2 installed](https://www.sphinx-doc.org/en/master/usage/installation.html) on your system.\n\n\n## Dependencies\n\npip install sphinxcontrib-googleanalytics\npip install sphinx-notfound-page\npip install sphinx-copybutton\npip install sphinx-autobuild\npip install furo\n\n## Updating the documentation\n\nWithin `docs` update the associated restructured text (`.rst`) files. These files represent the corresponding document pages.\n\n### Conventions\n\n- Code parameters and referenced code objects should be referenced within backticks, not italics, double backtick is better for safety\n- When referencing names of some of our products surround with | , e.g. |PyMuPDF| , not PyMuPDF, see `header.rst` for products names listing\n- When hyperlinking, avoid inline hyperlinks and try to references link from common location at page bottom, also avoid the use of \"here\" or \"click here\" as this provides little information about the link content. e.g.\n\n\"`Click here <link>` for our Story class\". Should be re-written to something more like \"Find out more `on our Story class <link>`\"\n\n## Building HTML documentation\n\n- Ensure you have the `furo` theme installed:\n\n`pip install furo`\n\nFuro theme, Copyright (c) 2020 Pradyun Gedam <mail@pradyunsg.me>, thank you to:\n\nhttps://github.com/pradyunsg/furo/blob/main/LICENSE\n\n\n- From the \"docs\" location run:\n\n`sphinx-build -b html . build/html`\n\nThis then creates the HTML documentation within `build/html`. \n\n> Use: `sphinx-build -a -b html . build/html` to build all, including the assets in `_static` (important if you have updated CSS).\n\n\n### Using Sphinx Autobuild\n\nA better way of building the documentation if you are actively working on updates is to run:\n\n`sphinx-autobuild . _build/html`\n\nThis will serve the docs on a localhost and auto-update the pages live as you make edits.\n\n\n\n## Internationalization\n\nPyMuPDF docs can be delivered in multiple languages - English, Japanese & Korean.\n\nTo add a new language, e.g. Korean, use:\n\n`sphinx-build -b gettext . _build/gettext`\n`sphinx-intl update -p _build/gettext -l ko`\n\n\n### Building the Localiized documentation\n\n- From the \"docs\" location run:\n\n#### Japanese:\n`sphinx-build -a -b html -D language=ja . _build/html/ja`\n\n\nOnce built HTML docs HTML pages are in `_build/html/ja`.\n\n#### Korean:\n`sphinx-build -a -b html -D language=ko . _build/html/ko`\n\n\nOnce built HTML docs HTML pages are in `_build/html/ko`.\n\nNote: subsequent runs can omit the `-a` parameter to speed up builds (it will just build what has changed).\n\n\nNote: When build the corresponding `.mo` binary files will also be generated - these updated binaries should also be committed to Git.\n\n### Deploying\n\nDocs will be automatically deployed to RTD once pushes are made to relevant branches.\n\n\n### Updating\n\n- Updating, after changes on the `main` branch and a sync with the main `en` .rst files, from the \"docs\" location, do:\n\n`sphinx-build -b gettext . _build/gettext`\n\nthen:\n\n`sphinx-intl update -p _build/gettext -l ja`\n`sphinx-intl update -p _build/gettext -l ko`\n\nThis will update the corresponding `po` files for further edits. Then check these files for \"#, fuzzy\" entries as the new stuff might exist there and requires editing.\n\n\n\n\n\n\n\n## Building PDF documentation\n\n- First ensure you have [rst2pdf](https://pypi.org/project/rst2pdf/) installed:\n\n`python -m pip install rst2pdf`\n\n- Then run:\n\n`sphinx-build -b pdf . build/pdf`\n\nThis will then generate a single PDF for all of the documentation within `build/pdf`.\n\n\n---\n\n\nFor full details see: [Using Sphinx](https://www.sphinx-doc.org/en/master/usage/index.html) \n\n\n\n",
+        "bytes": 3910,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "PyMuPDF",
+        "level": 1,
+        "markdown": "<p align=\"center\">\n <a href=\"https://trendshift.io/repositories/11536\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/11536\" alt=\"pymupdf%2FPyMuPDF | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</p>\n\n[![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://pymupdf.readthedocs.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=docs)\n[![PyPI Version](https://img.shields.io/pypi/v/pymupdf?color=blue&label=PyPI)](https://pypi.org/project/PyMuPDF/)\n[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pymupdf)](https://pypi.org/project/pymupdf/)\n[![License AGPL](https://img.shields.io/github/license/pymupdf/pymupdf)](https://github.com/pymupdf/PyMuPDF/blob/master/COPYING)\n[![PyPI Downloads](https://static.pepy.tech/badge/pymupdf/month)](https://pepy.tech/projects/pymupdf)\n[![Github Stars](https://img.shields.io/github/stars/pymupdf/PyMuPDF?style=social)](https://github.com/pymupdf/PyMuPDF/stargazers)\n[![Discord](https://img.shields.io/discord/770681584617652264?color=6A7EC2&logo=discord&logoColor=ffffff)](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=discord)\n[![Forum](https://img.shields.io/badge/Forum-ff6600?logo=python&logoColor=ffffff)](https://forum.mupdf.com/c/general/4?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=forum)\n[![Twitter](https://img.shields.io/twitter/follow/pymupdf)](https://x.com/pymupdf)\n[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-007ec6)](https://huggingface.co/artifex-software)\n\n\n**The PDF engine behind over 50 million monthly downloads, powering AI pipelines worldwide.**\n\n**PyMuPDF is a layout-aware document engine for AI and a feature-rich Python toolkit for extracting, rendering and editing PDFs and other documents**. Since version 2.0, its ML-based layout analysis turns PDFs and Office files into high-quality Markdown for RAG and agents, running fast on CPU and grounding every result to its source page.\n\n[![Star on GitHub](https://img.shields.io/github/stars/pymupdf/PyMuPDF.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/PyMuPDF/)\n\n---\n\n## Why PyMuPDF?\n\n- **Fast** — powered by [MuPDF](https://mupdf.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=body&utm_term=mupdf), a best-in-class C rendering engine\n- **Accurate** — pixel-perfect text extraction with font, color, and position metadata\n- **Versatile** — read, write, annotate, redact, merge, split, and convert documents\n- **LLM-ready** — structured data with JSON & native Markdown output for RAG and AI pipelines\n- **Grounded results** — improved, verifiable results, see: [PyMuPDF & Grounding](https://pymupdf.io/grounding/?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_grounding)\n\n---\n\n## Installation\n\n```bash\npip install --upgrade pymupdf\n```\n\nIf you have a broken installation due to upgrading PyMuPDF from earlier versions, or from running separate installation commands for `pymupdf-layout` or `pymupdf4llm`, then please use:\n\n```bash\npip install --force-reinstall --no-cache-dir pymupdf\n```\n\nThis will ensure a clean installation of PyMuPDF.\n\n### Wheels\n\nWheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain).\n\n> PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see [PyMuPDF Layout & ONNX Runtime](https://pymupdf.readthedocs.io/en/latest/rag.html#pymupdf-layout-and-onnx-runtime?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)\n\n\n## PyMuPDF Config\n\nAfter installation, run the `pymupdf-config` command,\nThis will review what is installed and show information about what other packages\n(Python and otherwise) may be available for your system and could improve accuracy and speed.\n\n\n\n### Optional extras\n\n| Package | Purpose |\n|---|---|\n| `pymupdf-office` | Adds Office document support |\n| `pymupdf-fonts` | Extended font collection for text output |\n| `rapidocr` | OCR engine ([recommended](#ocr-support)) |\n| `tesseract-ocr` | OCR engine|\n\n```bash",
+        "plainText": "**The PDF engine behind over 50 million monthly downloads, powering AI pipelines worldwide.** **PyMuPDF is a layout-aware document engine for AI and a feature-rich Python toolkit for extracting, rendering and editing PDFs and other documents**. Since version 2.0, its ML-based layout analysis turns PDFs and Office files into high-quality Markdown for RAG and agents, running fast on CPU and grounding every result to its source page. --- ## Why PyMuPDF? - **Fast** — powered by MuPDF, a best-in-class C rendering engine - **Accurate** — pixel-perfect text extraction with font, color, and position metadata - **Versatile** — read, write, annotate, redact, merge, split, and convert documents - **LLM-ready** — structured data with JSON & native Markdown output for RAG and AI pipelines - **Grounded results** — improved, verifiable results, see: PyMuPDF & Grounding --- ## Installation bash pip install --upgrade pymupdf If you have a broken installation due to upgrading PyMuPDF from earlier versions, or from running separate installation commands for pymupdf-layout or pymupdf4llm, then please use: bash pip install --force-reinstall --no-cache-dir pymupdf This will ensure a clean installation of PyMuPDF. ### Wheels Wheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain). > PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see PyMuPDF Layout & ONNX Runtime ## PyMuPDF Config After installation, run the pymupdf-config command, This will review what is installed and show information about what other packages (Python and otherwise) may be available for your system and could improve accuracy and speed. ### Optional extras | Package | Purpose | |---|---| | pymupdf-office | Adds Office document support | | pymupdf-fonts | Extended font collection for text output | | rapidocr | OCR engine (recommended) | | tesseract-ocr | OCR engine| bash"
+      },
+      {
+        "title": "Why PyMuPDF?",
+        "level": 2,
+        "markdown": "- **Fast** — powered by [MuPDF](https://mupdf.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=body&utm_term=mupdf), a best-in-class C rendering engine\n- **Accurate** — pixel-perfect text extraction with font, color, and position metadata\n- **Versatile** — read, write, annotate, redact, merge, split, and convert documents\n- **LLM-ready** — structured data with JSON & native Markdown output for RAG and AI pipelines\n- **Grounded results** — improved, verifiable results, see: [PyMuPDF & Grounding](https://pymupdf.io/grounding/?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_grounding)\n\n---",
+        "plainText": "- **Fast** — powered by MuPDF, a best-in-class C rendering engine - **Accurate** — pixel-perfect text extraction with font, color, and position metadata - **Versatile** — read, write, annotate, redact, merge, split, and convert documents - **LLM-ready** — structured data with JSON & native Markdown output for RAG and AI pipelines - **Grounded results** — improved, verifiable results, see: PyMuPDF & Grounding ---"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "```bash\npip install --upgrade pymupdf\n```\n\nIf you have a broken installation due to upgrading PyMuPDF from earlier versions, or from running separate installation commands for `pymupdf-layout` or `pymupdf4llm`, then please use:\n\n```bash\npip install --force-reinstall --no-cache-dir pymupdf\n```\n\nThis will ensure a clean installation of PyMuPDF.\n\n### Wheels\n\nWheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain).\n\n> PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see [PyMuPDF Layout & ONNX Runtime](https://pymupdf.readthedocs.io/en/latest/rag.html#pymupdf-layout-and-onnx-runtime?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)",
+        "plainText": "bash pip install --upgrade pymupdf If you have a broken installation due to upgrading PyMuPDF from earlier versions, or from running separate installation commands for pymupdf-layout or pymupdf4llm, then please use: bash pip install --force-reinstall --no-cache-dir pymupdf This will ensure a clean installation of PyMuPDF. ### Wheels Wheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain). > PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see PyMuPDF Layout & ONNX Runtime"
+      },
+      {
+        "title": "Wheels",
+        "level": 3,
+        "markdown": "Wheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain).\n\n> PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see [PyMuPDF Layout & ONNX Runtime](https://pymupdf.readthedocs.io/en/latest/rag.html#pymupdf-layout-and-onnx-runtime?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)",
+        "plainText": "Wheels are available for **Windows**, **macOS**, and **Linux** on Python 3.11–3.15. If no pre-built wheel exists for your platform, pip will compile from source (requires a C/C++ toolchain). > PyMuPDF uses the ONNX Runtime for certain layout analysis features - ensure your Python environment can support it. For more details see PyMuPDF Layout & ONNX Runtime"
+      },
+      {
+        "title": "PyMuPDF Config",
+        "level": 2,
+        "markdown": "After installation, run the `pymupdf-config` command,\nThis will review what is installed and show information about what other packages\n(Python and otherwise) may be available for your system and could improve accuracy and speed.\n\n\n\n### Optional extras\n\n| Package | Purpose |\n|---|---|\n| `pymupdf-office` | Adds Office document support |\n| `pymupdf-fonts` | Extended font collection for text output |\n| `rapidocr` | OCR engine ([recommended](#ocr-support)) |\n| `tesseract-ocr` | OCR engine|\n\n```bash",
+        "plainText": "After installation, run the pymupdf-config command, This will review what is installed and show information about what other packages (Python and otherwise) may be available for your system and could improve accuracy and speed. ### Optional extras | Package | Purpose | |---|---| | pymupdf-office | Adds Office document support | | pymupdf-fonts | Extended font collection for text output | | rapidocr | OCR engine (recommended) | | tesseract-ocr | OCR engine| bash"
+      },
+      {
+        "title": "Optional extras",
+        "level": 3,
+        "markdown": "| Package | Purpose |\n|---|---|\n| `pymupdf-office` | Adds Office document support |\n| `pymupdf-fonts` | Extended font collection for text output |\n| `rapidocr` | OCR engine ([recommended](#ocr-support)) |\n| `tesseract-ocr` | OCR engine|\n\n```bash",
+        "plainText": "| Package | Purpose | |---|---| | pymupdf-office | Adds Office document support | | pymupdf-fonts | Extended font collection for text output | | rapidocr | OCR engine (recommended) | | tesseract-ocr | OCR engine| bash"
+      },
+      {
+        "title": "Office support",
+        "level": 1,
+        "markdown": "pip install pymupdf-office",
+        "plainText": "pip install pymupdf-office"
+      },
+      {
+        "title": "More fonts",
+        "level": 1,
+        "markdown": "pip install pymupdf-fonts",
+        "plainText": "pip install pymupdf-fonts"
+      },
+      {
+        "title": "OCR",
+        "level": 1,
+        "markdown": "pip install rapidocr",
+        "plainText": "pip install rapidocr"
+      },
+      {
+        "title": "OCR (Tesseract must be installed separately)",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "macOS",
+        "level": 1,
+        "markdown": "brew install tesseract",
+        "plainText": "brew install tesseract"
+      },
+      {
+        "title": "Ubuntu / Debian",
+        "level": 1,
+        "markdown": "sudo apt install tesseract-ocr\n```\n\n---\n\n## OCR Support\n\nWe compared both OCR engines on the [ExtractBench](https://www.extractbench.ai/) document corpus:\n\n| Document length | PDFs  |   PyMuPDF + Tesseract | PyMuPDF + RapidOCR |\n|---|---|---|---|\n|Short, 1–10 pages  |  252 | 80.39% |  **88.94%** |  \n|Medium, 11–50 pages | 98 |  82.72% | **87.00%**  | \n|Long, over 50 pages | 20 |  **30.49%** | 29.22%  | \n|Overall |  370 | 78.31% |  **85.20%** | \n\n\nOverall, for the best OCR accuracy, it is recommended to use **RapidOCR**.\n\n\n## Supported File Formats\n\n### Input\n\n| Category | Formats |\n|---|---|\n| PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD |\n| Images | PNG, JPEG, BMP, TIFF, GIF, and more |\n| PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX |\n\n### Output\n\n| Format | Notes |\n|---|---|\n| PDF | Full fidelity conversion from Office formats |\n| SVG | Vector page rendering |\n| Image (PNG, JPEG, …) | Page rasterisation at any DPI |\n| Markdown | Structure-aware, LLM-ready |\n| JSON | Bounding boxes, layout data, per-element detail |\n| Plain text | Fast, lightweight extraction |\n\n---\n\n\n## Quick start\n\n### Extract text\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    print(page.get_text())\n```\n\n### Extract text with layout metadata\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\nblocks = page.get_text(\"dict\")[\"blocks\"]\nfor block in blocks:\n    if block[\"type\"] == 0:  # text block\n        for line in block[\"lines\"]:\n            for span in line[\"spans\"]:\n                print(f\"{span['text']!r}  font={span['font']}  size={span['size']:.1f}\")\n```\n\n### Extract tables\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"spreadsheet.pdf\")\npage = doc[0]\n\ntables = page.find_tables()\nfor table in tables:\n    print(table.to_markdown())\n\n    # or get as Pandas DataFrame\n    df = table.to_pandas()\n```\n\n### Render a page to an image\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\npixmap = page.get_pixmap(dpi=150)\npixmap.save(\"page_0.png\")\n```\n\n### OCR a scanned document\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]",
+        "plainText": "sudo apt install tesseract-ocr --- ## OCR Support We compared both OCR engines on the ExtractBench document corpus: | Document length | PDFs | PyMuPDF + Tesseract | PyMuPDF + RapidOCR | |---|---|---|---| |Short, 1–10 pages | 252 | 80.39% | **88.94%** | |Medium, 11–50 pages | 98 | 82.72% | **87.00%** | |Long, over 50 pages | 20 | **30.49%** | 29.22% | |Overall | 370 | 78.31% | **85.20%** | Overall, for the best OCR accuracy, it is recommended to use **RapidOCR**. ## Supported File Formats ### Input | Category | Formats | |---|---| | PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD | | Images | PNG, JPEG, BMP, TIFF, GIF, and more | | PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX | ### Output | Format | Notes | |---|---| | PDF | Full fidelity conversion from Office formats | | SVG | Vector page rendering | | Image (PNG, JPEG, …) | Page rasterisation at any DPI | | Markdown | Structure-aware, LLM-ready | | JSON | Bounding boxes, layout data, per-element detail | | Plain text | Fast, lightweight extraction | --- ## Quick start ### Extract text python import pymupdf doc = pymupdf.open(\"document.pdf\") for page in doc: print(page.get_text()) ### Extract text with layout metadata python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] blocks = page.get_text(\"dict\")[\"blocks\"] for block in blocks: if block[\"type\"] == 0: # text block for line in block[\"lines\"]: for span in line[\"spans\"]: print(f\"{span['text']!r} font={span['font']} size={span['size']:.1f}\") ### Extract tables python import pymupdf doc = pymupdf.open(\"spreadsheet.pdf\") page = doc[0] tables = page.find_tables() for table in tables: print(table.to_markdown()) # or get as Pandas DataFrame df = table.to_pandas() ### Render a page to an image python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] pixmap = page.get_pixmap(dpi=150) pixmap.save(\"page_0.png\") ### OCR a scanned document python import pymupdf doc = pymupdf.open(\"scanned.pdf\") page = doc[0]"
+      },
+      {
+        "title": "OCR Support",
+        "level": 2,
+        "markdown": "We compared both OCR engines on the [ExtractBench](https://www.extractbench.ai/) document corpus:\n\n| Document length | PDFs  |   PyMuPDF + Tesseract | PyMuPDF + RapidOCR |\n|---|---|---|---|\n|Short, 1–10 pages  |  252 | 80.39% |  **88.94%** |  \n|Medium, 11–50 pages | 98 |  82.72% | **87.00%**  | \n|Long, over 50 pages | 20 |  **30.49%** | 29.22%  | \n|Overall |  370 | 78.31% |  **85.20%** | \n\n\nOverall, for the best OCR accuracy, it is recommended to use **RapidOCR**.",
+        "plainText": "We compared both OCR engines on the ExtractBench document corpus: | Document length | PDFs | PyMuPDF + Tesseract | PyMuPDF + RapidOCR | |---|---|---|---| |Short, 1–10 pages | 252 | 80.39% | **88.94%** | |Medium, 11–50 pages | 98 | 82.72% | **87.00%** | |Long, over 50 pages | 20 | **30.49%** | 29.22% | |Overall | 370 | 78.31% | **85.20%** | Overall, for the best OCR accuracy, it is recommended to use **RapidOCR**."
+      },
+      {
+        "title": "Supported File Formats",
+        "level": 2,
+        "markdown": "### Input\n\n| Category | Formats |\n|---|---|\n| PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD |\n| Images | PNG, JPEG, BMP, TIFF, GIF, and more |\n| PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX |\n\n### Output\n\n| Format | Notes |\n|---|---|\n| PDF | Full fidelity conversion from Office formats |\n| SVG | Vector page rendering |\n| Image (PNG, JPEG, …) | Page rasterisation at any DPI |\n| Markdown | Structure-aware, LLM-ready |\n| JSON | Bounding boxes, layout data, per-element detail |\n| Plain text | Fast, lightweight extraction |\n\n---",
+        "plainText": "### Input | Category | Formats | |---|---| | PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD | | Images | PNG, JPEG, BMP, TIFF, GIF, and more | | PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX | ### Output | Format | Notes | |---|---| | PDF | Full fidelity conversion from Office formats | | SVG | Vector page rendering | | Image (PNG, JPEG, …) | Page rasterisation at any DPI | | Markdown | Structure-aware, LLM-ready | | JSON | Bounding boxes, layout data, per-element detail | | Plain text | Fast, lightweight extraction | ---"
+      },
+      {
+        "title": "Input",
+        "level": 3,
+        "markdown": "| Category | Formats |\n|---|---|\n| PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD |\n| Images | PNG, JPEG, BMP, TIFF, GIF, and more |\n| PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX |",
+        "plainText": "| Category | Formats | |---|---| | PDF & derivatives | PDF, XPS, EPUB, CBZ, MOBI, FB2, SVG, TXT, MD | | Images | PNG, JPEG, BMP, TIFF, GIF, and more | | PyMuPDF Office | DOC, DOCX, XLS, XLSX, PPT, PPTX, HWP, HWPX |"
+      },
+      {
+        "title": "Output",
+        "level": 3,
+        "markdown": "| Format | Notes |\n|---|---|\n| PDF | Full fidelity conversion from Office formats |\n| SVG | Vector page rendering |\n| Image (PNG, JPEG, …) | Page rasterisation at any DPI |\n| Markdown | Structure-aware, LLM-ready |\n| JSON | Bounding boxes, layout data, per-element detail |\n| Plain text | Fast, lightweight extraction |\n\n---",
+        "plainText": "| Format | Notes | |---|---| | PDF | Full fidelity conversion from Office formats | | SVG | Vector page rendering | | Image (PNG, JPEG, …) | Page rasterisation at any DPI | | Markdown | Structure-aware, LLM-ready | | JSON | Bounding boxes, layout data, per-element detail | | Plain text | Fast, lightweight extraction | ---"
+      },
+      {
+        "title": "Quick start",
+        "level": 2,
+        "markdown": "### Extract text\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    print(page.get_text())\n```\n\n### Extract text with layout metadata\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\nblocks = page.get_text(\"dict\")[\"blocks\"]\nfor block in blocks:\n    if block[\"type\"] == 0:  # text block\n        for line in block[\"lines\"]:\n            for span in line[\"spans\"]:\n                print(f\"{span['text']!r}  font={span['font']}  size={span['size']:.1f}\")\n```\n\n### Extract tables\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"spreadsheet.pdf\")\npage = doc[0]\n\ntables = page.find_tables()\nfor table in tables:\n    print(table.to_markdown())\n\n    # or get as Pandas DataFrame\n    df = table.to_pandas()\n```\n\n### Render a page to an image\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\npixmap = page.get_pixmap(dpi=150)\npixmap.save(\"page_0.png\")\n```\n\n### OCR a scanned document\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]",
+        "plainText": "### Extract text python import pymupdf doc = pymupdf.open(\"document.pdf\") for page in doc: print(page.get_text()) ### Extract text with layout metadata python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] blocks = page.get_text(\"dict\")[\"blocks\"] for block in blocks: if block[\"type\"] == 0: # text block for line in block[\"lines\"]: for span in line[\"spans\"]: print(f\"{span['text']!r} font={span['font']} size={span['size']:.1f}\") ### Extract tables python import pymupdf doc = pymupdf.open(\"spreadsheet.pdf\") page = doc[0] tables = page.find_tables() for table in tables: print(table.to_markdown()) # or get as Pandas DataFrame df = table.to_pandas() ### Render a page to an image python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] pixmap = page.get_pixmap(dpi=150) pixmap.save(\"page_0.png\") ### OCR a scanned document python import pymupdf doc = pymupdf.open(\"scanned.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Extract text",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    print(page.get_text())\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"document.pdf\") for page in doc: print(page.get_text())"
+      },
+      {
+        "title": "Extract text with layout metadata",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\nblocks = page.get_text(\"dict\")[\"blocks\"]\nfor block in blocks:\n    if block[\"type\"] == 0:  # text block\n        for line in block[\"lines\"]:\n            for span in line[\"spans\"]:\n                print(f\"{span['text']!r}  font={span['font']}  size={span['size']:.1f}\")\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] blocks = page.get_text(\"dict\")[\"blocks\"] for block in blocks: if block[\"type\"] == 0: # text block for line in block[\"lines\"]: for span in line[\"spans\"]: print(f\"{span['text']!r} font={span['font']} size={span['size']:.1f}\")"
+      },
+      {
+        "title": "Extract tables",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"spreadsheet.pdf\")\npage = doc[0]\n\ntables = page.find_tables()\nfor table in tables:\n    print(table.to_markdown())\n\n    # or get as Pandas DataFrame\n    df = table.to_pandas()\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"spreadsheet.pdf\") page = doc[0] tables = page.find_tables() for table in tables: print(table.to_markdown()) # or get as Pandas DataFrame df = table.to_pandas()"
+      },
+      {
+        "title": "Render a page to an image",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\npixmap = page.get_pixmap(dpi=150)\npixmap.save(\"page_0.png\")\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"document.pdf\") page = doc[0] pixmap = page.get_pixmap(dpi=150) pixmap.save(\"page_0.png\")"
+      },
+      {
+        "title": "OCR a scanned document",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"scanned.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Requires Tesseract installed and on PATH",
+        "level": 1,
+        "markdown": "text = page.get_textpage_ocr(language=\"eng\").extractText()\nprint(text)\n```\n\n### Convert Markdown to PDF\n\n```python\nimport pymupdf\n\nmd_doc = pymupdf.open(\"example.md\")\nmd_doc.save(\"example.pdf\")\n```\n\n### Convert to Markdown for LLMs\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()",
+        "plainText": "text = page.get_textpage_ocr(language=\"eng\").extractText() print(text) ### Convert Markdown to PDF python import pymupdf md_doc = pymupdf.open(\"example.md\") md_doc.save(\"example.pdf\") ### Convert to Markdown for LLMs python import pymupdf doc = pymupdf.open(\"report.pdf\") md = doc.to_markdown()"
+      },
+      {
+        "title": "Convert Markdown to PDF",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\nmd_doc = pymupdf.open(\"example.md\")\nmd_doc.save(\"example.pdf\")\n```",
+        "plainText": "python import pymupdf md_doc = pymupdf.open(\"example.md\") md_doc.save(\"example.pdf\")"
+      },
+      {
+        "title": "Convert to Markdown for LLMs",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"report.pdf\") md = doc.to_markdown()"
+      },
+      {
+        "title": "Pass directly to your LLM or vector store",
+        "level": 1,
+        "markdown": "print(md)\n```\n\n### Annotate and redact\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"contract.pdf\")\npage = doc[0]",
+        "plainText": "print(md) ### Annotate and redact python import pymupdf doc = pymupdf.open(\"contract.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Annotate and redact",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"contract.pdf\")\npage = doc[0]",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"contract.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Add a highlight annotation",
+        "level": 1,
+        "markdown": "rect = pymupdf.Rect(72, 100, 400, 120)\npage.add_highlight_annot(rect)",
+        "plainText": "rect = pymupdf.Rect(72, 100, 400, 120) page.add_highlight_annot(rect)"
+      },
+      {
+        "title": "Add a redaction and apply it",
+        "level": 1,
+        "markdown": "page.add_redact_annot(rect)\npage.apply_redactions()\n\ndoc.save(\"contract_redacted.pdf\")\n```\n\n### Merge PDFs\n\n```python\nimport pymupdf\n\nmerger = pymupdf.open()\nfor path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]:\n    merger.insert_pdf(pymupdf.open(path))\n\nmerger.save(\"merged.pdf\")\n```\n\n### Convert an Office document to PDF\n\n```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\ndoc = pymupdf.open(\"presentation.pptx\")\npdf_bytes = doc.convert_to_pdf()\n\nwith open(\"output.pdf\", \"wb\") as f:\n    f.write(pdf_bytes)\n```\n\n### Extract LLM-ready Markdown from a Word document\n\n```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\npymupdf.office.to_markdown(\"input.docx\", \"output.md\")\n```\n\n---\n\n## Features\n\n### Core capabilities\n\n| Feature | Description |\n|---|---|\n| **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks |\n| **Table detection** | `find_tables()` — locate, extract, and export tables as Markdown or structured data |\n| **Image extraction** | Extract embedded images and render any page to a high-resolution `Pixmap` |\n| **Rendering** | Render PDF pages to images or `Pixmap` data for use in UI or other workflows |\n| **OCR** | Tesseract integration — full-page or partial OCR, configurable language |\n| **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps |\n| **Redaction** | Add and permanently apply redaction annotations |\n| **Forms** | Read and fill PDF AcroForm fields |\n| **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files |\n| **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents |\n| **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes |\n| **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption |\n| **Links** | Extract hyperlinks, internal cross-references, and URI targets |\n| **Bookmarks** | Read and write the outline / table of contents tree |\n| **Metadata** | Title, author, creation date, producer, subject, and custom entries |\n| **Color spaces** | RGB, CMYK, greyscale; color space conversion |\n\n### LLM & AI output\n\n`doc = pymupdf.open(\"document.pdf\")` , then:\n\n| Output | API |\n|---|---|\n| Markdown | `doc.to_markdown(path)` |\n| JSON | `doc.to_json(path)` |\n| Plain text | `doc.to_text(path)` |\n\nSupports multi-column layouts, natural reading order and page chunking.\n\n---\n\n## Supported Python versions\n\nPython **3.11 – 3.15** (as of v2.0). Wheels ship for:\n\n- `manylinux` x86\\_64 and aarch64\n- `musllinux` x86\\_64\n- macOS x86\\_64 and arm64\n- Windows x86 and x86\\_64\n\n---\n\n## Performance\n\nPyMuPDF is built on MuPDF — one of the fastest PDF rendering engines available. Typical benchmarks against pure-Python PDF libraries show **10–50× speed improvements** for text extraction and **100× or more** for page rendering, with a minimal memory footprint.\n\nPyMuPDF processes documents **without a GPU**, cutting infrastructure costs significantly compared to vision-based LLM approaches.\n\n---\n\n## Recipes\n\n<details>\n<summary>Extract all images from a PDF</summary>\n\n```python\nimport pymupdf\nfrom pathlib import Path\n\ndoc = pymupdf.open(\"document.pdf\")\nout = Path(\"images\")\nout.mkdir(exist_ok=True)\n\nfor page_index, page in enumerate(doc):\n    for img_index, img in enumerate(page.get_images()):\n        xref = img[0]\n        pix = pymupdf.Pixmap(doc, xref)\n        if pix.n > 4:  # convert CMYK\n            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)\n        pix.save(out / f\"page{page_index}_img{img_index}.png\")\n```\n</details>\n\n<details>\n<summary>Search for text across a document</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nneedle = \"confidential\"\n\nfor page in doc:\n    hits = page.search_for(needle)\n    if hits:\n        print(f\"Page {page.number}: {len(hits)} occurrence(s)\")\n        for rect in hits:\n            page.add_highlight_annot(rect)\n\ndoc.save(\"highlighted.pdf\")\n```\n</details>\n\n<details>\n<summary>Split a PDF into individual pages</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor i, page in enumerate(doc):\n    out = pymupdf.open()\n    out.insert_pdf(doc, from_page=i, to_page=i)\n    out.save(f\"page_{i + 1}.pdf\")\n```\n</details>\n\n<details>\n<summary>Insert a watermark on every page</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    page.insert_text(\n        point=pymupdf.Point(72, page.rect.height / 2),\n        text=\"DRAFT\",\n        fontsize=72,\n        color=(0.8, 0.8, 0.8),\n        rotate=45,\n    )\n\ndoc.save(\"watermarked.pdf\")\n```\n</details>\n\n---\n\n## Office Document Processing\n\nPyMuPDF can be extended with PyMuPDF Office. This adds a conversion layer that handles Microsoft and Korean Office formats natively — no Office installation, no COM interop, no LibreOffice subprocess.\n\nOnce unlocked, `pymupdf.open()` accepts Office files exactly like PDFs:\n\n```python\nimport pymupdf.office\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")",
+        "plainText": "page.add_redact_annot(rect) page.apply_redactions() doc.save(\"contract_redacted.pdf\") ### Merge PDFs python import pymupdf merger = pymupdf.open() for path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]: merger.insert_pdf(pymupdf.open(path)) merger.save(\"merged.pdf\") ### Convert an Office document to PDF python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\") doc = pymupdf.open(\"presentation.pptx\") pdf_bytes = doc.convert_to_pdf() with open(\"output.pdf\", \"wb\") as f: f.write(pdf_bytes) ### Extract LLM-ready Markdown from a Word document python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\") pymupdf.office.to_markdown(\"input.docx\", \"output.md\") --- ## Features ### Core capabilities | Feature | Description | |---|---| | **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks | | **Table detection** | find_tables() — locate, extract, and export tables as Markdown or structured data | | **Image extraction** | Extract embedded images and render any page to a high-resolution Pixmap | | **Rendering** | Render PDF pages to images or Pixmap data for use in UI or other workflows | | **OCR** | Tesseract integration — full-page or partial OCR, configurable language | | **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps | | **Redaction** | Add and permanently apply redaction annotations | | **Forms** | Read and fill PDF AcroForm fields | | **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files | | **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents | | **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes | | **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption | | **Links** | Extract hyperlinks, internal cross-references, and URI targets | | **Bookmarks** | Read and write the outline / table of contents tree | | **Metadata** | Title, author, creation date, producer, subject, and custom entries | | **Color spaces** | RGB, CMYK, greyscale; color space conversion | ### LLM & AI output doc = pymupdf.open(\"document.pdf\") , then: | Output | API | |---|---| | Markdown | doc.to_markdown(path) | | JSON | doc.to_json(path) | | Plain text | doc.to_text(path) | Supports multi-column layouts, natural reading order and page chunking. --- ## Supported Python versions Python **3.11 – 3.15** (as of v2.0). Wheels ship for: - manylinux x86\\_64 and aarch64 - musllinux x86\\_64 - macOS x86\\_64 and arm64 - Windows x86 and x86\\_64 --- ## Performance PyMuPDF is built on MuPDF — one of the fastest PDF rendering engines available. Typical benchmarks against pure-Python PDF libraries show **10–50× speed improvements** for text extraction and **100× or more** for page rendering, with a minimal memory footprint. PyMuPDF processes documents **without a GPU**, cutting infrastructure costs significantly compared to vision-based LLM approaches. --- ## Recipes Extract all images from a PDF python import pymupdf from pathlib import Path doc = pymupdf.open(\"document.pdf\") out = Path(\"images\") out.mkdir(exist_ok=True) for page_index, page in enumerate(doc): for img_index, img in enumerate(page.get_images()): xref = img[0] pix = pymupdf.Pixmap(doc, xref) if pix.n > 4: # convert CMYK pix = pymupdf.Pixmap(pymupdf.csRGB, pix) pix.save(out / f\"page{page_index}_img{img_index}.png\") Search for text across a document python import pymupdf doc = pymupdf.open(\"document.pdf\") needle = \"confidential\" for page in doc: hits = page.search_for(needle) if hits: print(f\"Page {page.number}: {len(hits)} occurrence(s)\") for rect in hits: page.add_highlight_annot(rect) doc.save(\"highlighted.pdf\") Split a PDF into individual pages python import pymupdf doc = pymupdf.open(\"document.pdf\") for i, page in enumerate(doc): out = pymupdf.open() out.insert_pdf(doc, from_page=i, to_page=i) out.save(f\"page_{i + 1}.pdf\") Insert a watermark on every page python import pymupdf doc = pymupdf.open(\"document.pdf\") for page in doc: page.insert_text( point=pymupdf.Point(72, page.rect.height / 2), text=\"DRAFT\", fontsize=72, color=(0.8, 0.8, 0.8), rotate=45, ) doc.save(\"watermarked.pdf\") --- ## Office Document Processing PyMuPDF can be extended with PyMuPDF Office. This adds a conversion layer that handles Microsoft and Korean Office formats natively — no Office installation, no COM interop, no LibreOffice subprocess. Once unlocked, pymupdf.open() accepts Office files exactly like PDFs: python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\")"
+      },
+      {
+        "title": "Merge PDFs",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\nmerger = pymupdf.open()\nfor path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]:\n    merger.insert_pdf(pymupdf.open(path))\n\nmerger.save(\"merged.pdf\")\n```",
+        "plainText": "python import pymupdf merger = pymupdf.open() for path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]: merger.insert_pdf(pymupdf.open(path)) merger.save(\"merged.pdf\")"
+      },
+      {
+        "title": "Convert an Office document to PDF",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\ndoc = pymupdf.open(\"presentation.pptx\")\npdf_bytes = doc.convert_to_pdf()\n\nwith open(\"output.pdf\", \"wb\") as f:\n    f.write(pdf_bytes)\n```",
+        "plainText": "python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\") doc = pymupdf.open(\"presentation.pptx\") pdf_bytes = doc.convert_to_pdf() with open(\"output.pdf\", \"wb\") as f: f.write(pdf_bytes)"
+      },
+      {
+        "title": "Extract LLM-ready Markdown from a Word document",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\npymupdf.office.to_markdown(\"input.docx\", \"output.md\")\n```\n\n---",
+        "plainText": "python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\") pymupdf.office.to_markdown(\"input.docx\", \"output.md\") ---"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "### Core capabilities\n\n| Feature | Description |\n|---|---|\n| **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks |\n| **Table detection** | `find_tables()` — locate, extract, and export tables as Markdown or structured data |\n| **Image extraction** | Extract embedded images and render any page to a high-resolution `Pixmap` |\n| **Rendering** | Render PDF pages to images or `Pixmap` data for use in UI or other workflows |\n| **OCR** | Tesseract integration — full-page or partial OCR, configurable language |\n| **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps |\n| **Redaction** | Add and permanently apply redaction annotations |\n| **Forms** | Read and fill PDF AcroForm fields |\n| **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files |\n| **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents |\n| **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes |\n| **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption |\n| **Links** | Extract hyperlinks, internal cross-references, and URI targets |\n| **Bookmarks** | Read and write the outline / table of contents tree |\n| **Metadata** | Title, author, creation date, producer, subject, and custom entries |\n| **Color spaces** | RGB, CMYK, greyscale; color space conversion |\n\n### LLM & AI output\n\n`doc = pymupdf.open(\"document.pdf\")` , then:\n\n| Output | API |\n|---|---|\n| Markdown | `doc.to_markdown(path)` |\n| JSON | `doc.to_json(path)` |\n| Plain text | `doc.to_text(path)` |\n\nSupports multi-column layouts, natural reading order and page chunking.\n\n---",
+        "plainText": "### Core capabilities | Feature | Description | |---|---| | **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks | | **Table detection** | find_tables() — locate, extract, and export tables as Markdown or structured data | | **Image extraction** | Extract embedded images and render any page to a high-resolution Pixmap | | **Rendering** | Render PDF pages to images or Pixmap data for use in UI or other workflows | | **OCR** | Tesseract integration — full-page or partial OCR, configurable language | | **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps | | **Redaction** | Add and permanently apply redaction annotations | | **Forms** | Read and fill PDF AcroForm fields | | **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files | | **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents | | **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes | | **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption | | **Links** | Extract hyperlinks, internal cross-references, and URI targets | | **Bookmarks** | Read and write the outline / table of contents tree | | **Metadata** | Title, author, creation date, producer, subject, and custom entries | | **Color spaces** | RGB, CMYK, greyscale; color space conversion | ### LLM & AI output doc = pymupdf.open(\"document.pdf\") , then: | Output | API | |---|---| | Markdown | doc.to_markdown(path) | | JSON | doc.to_json(path) | | Plain text | doc.to_text(path) | Supports multi-column layouts, natural reading order and page chunking. ---"
+      },
+      {
+        "title": "Core capabilities",
+        "level": 3,
+        "markdown": "| Feature | Description |\n|---|---|\n| **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks |\n| **Table detection** | `find_tables()` — locate, extract, and export tables as Markdown or structured data |\n| **Image extraction** | Extract embedded images and render any page to a high-resolution `Pixmap` |\n| **Rendering** | Render PDF pages to images or `Pixmap` data for use in UI or other workflows |\n| **OCR** | Tesseract integration — full-page or partial OCR, configurable language |\n| **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps |\n| **Redaction** | Add and permanently apply redaction annotations |\n| **Forms** | Read and fill PDF AcroForm fields |\n| **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files |\n| **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents |\n| **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes |\n| **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption |\n| **Links** | Extract hyperlinks, internal cross-references, and URI targets |\n| **Bookmarks** | Read and write the outline / table of contents tree |\n| **Metadata** | Title, author, creation date, producer, subject, and custom entries |\n| **Color spaces** | RGB, CMYK, greyscale; color space conversion |",
+        "plainText": "| Feature | Description | |---|---| | **Text extraction** | Plain text, rich dict (font, size, color, bbox), HTML, XML, raw blocks | | **Table detection** | find_tables() — locate, extract, and export tables as Markdown or structured data | | **Image extraction** | Extract embedded images and render any page to a high-resolution Pixmap | | **Rendering** | Render PDF pages to images or Pixmap data for use in UI or other workflows | | **OCR** | Tesseract integration — full-page or partial OCR, configurable language | | **Annotations** | Read and write highlights, underlines, squiggly lines, sticky notes, free text, ink, stamps | | **Redaction** | Add and permanently apply redaction annotations | | **Forms** | Read and fill PDF AcroForm fields | | **PDF creation** | Create PDFs directly with the API or quickly convert from Markdown files | | **PDF editing** | Insert, delete, and reorder pages; set metadata; merge and split documents | | **Drawing** | Draw lines, curves, rectangles, and circles; insert HTML boxes | | **Encryption** | Open password-protected PDFs; save with RC4 or AES encryption | | **Links** | Extract hyperlinks, internal cross-references, and URI targets | | **Bookmarks** | Read and write the outline / table of contents tree | | **Metadata** | Title, author, creation date, producer, subject, and custom entries | | **Color spaces** | RGB, CMYK, greyscale; color space conversion |"
+      },
+      {
+        "title": "LLM & AI output",
+        "level": 3,
+        "markdown": "`doc = pymupdf.open(\"document.pdf\")` , then:\n\n| Output | API |\n|---|---|\n| Markdown | `doc.to_markdown(path)` |\n| JSON | `doc.to_json(path)` |\n| Plain text | `doc.to_text(path)` |\n\nSupports multi-column layouts, natural reading order and page chunking.\n\n---",
+        "plainText": "doc = pymupdf.open(\"document.pdf\") , then: | Output | API | |---|---| | Markdown | doc.to_markdown(path) | | JSON | doc.to_json(path) | | Plain text | doc.to_text(path) | Supports multi-column layouts, natural reading order and page chunking. ---"
+      },
+      {
+        "title": "Supported Python versions",
+        "level": 2,
+        "markdown": "Python **3.11 – 3.15** (as of v2.0). Wheels ship for:\n\n- `manylinux` x86\\_64 and aarch64\n- `musllinux` x86\\_64\n- macOS x86\\_64 and arm64\n- Windows x86 and x86\\_64\n\n---",
+        "plainText": "Python **3.11 – 3.15** (as of v2.0). Wheels ship for: - manylinux x86\\_64 and aarch64 - musllinux x86\\_64 - macOS x86\\_64 and arm64 - Windows x86 and x86\\_64 ---"
+      },
+      {
+        "title": "Performance",
+        "level": 2,
+        "markdown": "PyMuPDF is built on MuPDF — one of the fastest PDF rendering engines available. Typical benchmarks against pure-Python PDF libraries show **10–50× speed improvements** for text extraction and **100× or more** for page rendering, with a minimal memory footprint.\n\nPyMuPDF processes documents **without a GPU**, cutting infrastructure costs significantly compared to vision-based LLM approaches.\n\n---",
+        "plainText": "PyMuPDF is built on MuPDF — one of the fastest PDF rendering engines available. Typical benchmarks against pure-Python PDF libraries show **10–50× speed improvements** for text extraction and **100× or more** for page rendering, with a minimal memory footprint. PyMuPDF processes documents **without a GPU**, cutting infrastructure costs significantly compared to vision-based LLM approaches. ---"
+      },
+      {
+        "title": "Recipes",
+        "level": 2,
+        "markdown": "<details>\n<summary>Extract all images from a PDF</summary>\n\n```python\nimport pymupdf\nfrom pathlib import Path\n\ndoc = pymupdf.open(\"document.pdf\")\nout = Path(\"images\")\nout.mkdir(exist_ok=True)\n\nfor page_index, page in enumerate(doc):\n    for img_index, img in enumerate(page.get_images()):\n        xref = img[0]\n        pix = pymupdf.Pixmap(doc, xref)\n        if pix.n > 4:  # convert CMYK\n            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)\n        pix.save(out / f\"page{page_index}_img{img_index}.png\")\n```\n</details>\n\n<details>\n<summary>Search for text across a document</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nneedle = \"confidential\"\n\nfor page in doc:\n    hits = page.search_for(needle)\n    if hits:\n        print(f\"Page {page.number}: {len(hits)} occurrence(s)\")\n        for rect in hits:\n            page.add_highlight_annot(rect)\n\ndoc.save(\"highlighted.pdf\")\n```\n</details>\n\n<details>\n<summary>Split a PDF into individual pages</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor i, page in enumerate(doc):\n    out = pymupdf.open()\n    out.insert_pdf(doc, from_page=i, to_page=i)\n    out.save(f\"page_{i + 1}.pdf\")\n```\n</details>\n\n<details>\n<summary>Insert a watermark on every page</summary>\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    page.insert_text(\n        point=pymupdf.Point(72, page.rect.height / 2),\n        text=\"DRAFT\",\n        fontsize=72,\n        color=(0.8, 0.8, 0.8),\n        rotate=45,\n    )\n\ndoc.save(\"watermarked.pdf\")\n```\n</details>\n\n---",
+        "plainText": "Extract all images from a PDF python import pymupdf from pathlib import Path doc = pymupdf.open(\"document.pdf\") out = Path(\"images\") out.mkdir(exist_ok=True) for page_index, page in enumerate(doc): for img_index, img in enumerate(page.get_images()): xref = img[0] pix = pymupdf.Pixmap(doc, xref) if pix.n > 4: # convert CMYK pix = pymupdf.Pixmap(pymupdf.csRGB, pix) pix.save(out / f\"page{page_index}_img{img_index}.png\") Search for text across a document python import pymupdf doc = pymupdf.open(\"document.pdf\") needle = \"confidential\" for page in doc: hits = page.search_for(needle) if hits: print(f\"Page {page.number}: {len(hits)} occurrence(s)\") for rect in hits: page.add_highlight_annot(rect) doc.save(\"highlighted.pdf\") Split a PDF into individual pages python import pymupdf doc = pymupdf.open(\"document.pdf\") for i, page in enumerate(doc): out = pymupdf.open() out.insert_pdf(doc, from_page=i, to_page=i) out.save(f\"page_{i + 1}.pdf\") Insert a watermark on every page python import pymupdf doc = pymupdf.open(\"document.pdf\") for page in doc: page.insert_text( point=pymupdf.Point(72, page.rect.height / 2), text=\"DRAFT\", fontsize=72, color=(0.8, 0.8, 0.8), rotate=45, ) doc.save(\"watermarked.pdf\") ---"
+      },
+      {
+        "title": "Office Document Processing",
+        "level": 2,
+        "markdown": "PyMuPDF can be extended with PyMuPDF Office. This adds a conversion layer that handles Microsoft and Korean Office formats natively — no Office installation, no COM interop, no LibreOffice subprocess.\n\nOnce unlocked, `pymupdf.open()` accepts Office files exactly like PDFs:\n\n```python\nimport pymupdf.office\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")",
+        "plainText": "PyMuPDF can be extended with PyMuPDF Office. This adds a conversion layer that handles Microsoft and Korean Office formats natively — no Office installation, no COM interop, no LibreOffice subprocess. Once unlocked, pymupdf.open() accepts Office files exactly like PDFs: python import pymupdf.office pymupdf.office.unlock(\"YOUR-LICENSE-KEY\")"
+      },
+      {
+        "title": "Works identically regardless of format",
+        "level": 1,
+        "markdown": "for fmt in [\"contract.docx\", \"data.xlsx\", \"deck.pptx\", \"report.hwpx\"]:\n    doc = pymupdf.open(fmt)\n    for page in doc:\n        print(page.get_text())\n```\n\n[Get a trial license key for PyMuPDF Office](https://pymupdf.io/office/try?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=body&utm_term=pymupdf_office) \n\n**What you can do with Office documents:**\n\n- Extract text and images page-by-page\n- Convert to PDF with `doc.convert_to_pdf()`\n- Rasterise pages to PNG/JPEG for visual inspection\n\n\n\n### Restrictions Without a License Key\n\nWhen `pymupdf.office.unlock()` is called **without** a key, the following restrictions apply:\n\n| Restriction | Detail |\n|---|---|\n| Page limit | Only the **first 3 pages** of any document are accessible |\n| Time limit | Evaluation period — functionality expires after a set duration |\n\nAll other features work normally within these constraints, making it straightforward to prototype before purchasing a license.\n\n\n---\n\n\n\n## Frequently Asked Questions\n\n### Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud?\n\nYes, absolutely — and this is one of PyMuPDF's most significant advantages.\n\nPyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call `pymupdf.open()`, `page.get_text()`, `page.find_tables()`, or any other method, everything executes in-process on your own machine. No data is transmitted anywhere.\n\n\nThere are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped.\n\nThis makes PyMuPDF well-suited for:\n\n- Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment\n- On-premise deployments — servers with no outbound internet access\n- Air-gapped systems — classified or sensitive environments\n- Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM\n- Saving on token costs for document pre-processing before sending data to your LLM\n\nThe only thing you need an internet connection for is the initial `pip install`. After that, the package and all its capabilities are entirely self-contained.\n\n\n### Should I `import pymupdf` or `import fitz`?\n\nUse `import pymupdf`. The `fitz` name is a legacy alias that still works as of v1.24.0+, but `import pymupdf` is the recommended and future-proof approach. The two are interchangeable in existing code:\n\n```python\nimport pymupdf          # recommended",
+        "plainText": "for fmt in [\"contract.docx\", \"data.xlsx\", \"deck.pptx\", \"report.hwpx\"]: doc = pymupdf.open(fmt) for page in doc: print(page.get_text()) Get a trial license key for PyMuPDF Office **What you can do with Office documents:** - Extract text and images page-by-page - Convert to PDF with doc.convert_to_pdf() - Rasterise pages to PNG/JPEG for visual inspection ### Restrictions Without a License Key When pymupdf.office.unlock() is called **without** a key, the following restrictions apply: | Restriction | Detail | |---|---| | Page limit | Only the **first 3 pages** of any document are accessible | | Time limit | Evaluation period — functionality expires after a set duration | All other features work normally within these constraints, making it straightforward to prototype before purchasing a license. --- ## Frequently Asked Questions ### Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud? Yes, absolutely — and this is one of PyMuPDF's most significant advantages. PyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call pymupdf.open(), page.get_text(), page.find_tables(), or any other method, everything executes in-process on your own machine. No data is transmitted anywhere. There are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped. This makes PyMuPDF well-suited for: - Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment - On-premise deployments — servers with no outbound internet access - Air-gapped systems — classified or sensitive environments - Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM - Saving on token costs for document pre-processing before sending data to your LLM The only thing you need an internet connection for is the initial pip install. After that, the package and all its capabilities are entirely self-contained. ### Should I import pymupdf or import fitz? Use import pymupdf. The fitz name is a legacy alias that still works as of v1.24.0+, but import pymupdf is the recommended and future-proof approach. The two are interchangeable in existing code: python import pymupdf # recommended"
+      },
+      {
+        "title": "Restrictions Without a License Key",
+        "level": 3,
+        "markdown": "When `pymupdf.office.unlock()` is called **without** a key, the following restrictions apply:\n\n| Restriction | Detail |\n|---|---|\n| Page limit | Only the **first 3 pages** of any document are accessible |\n| Time limit | Evaluation period — functionality expires after a set duration |\n\nAll other features work normally within these constraints, making it straightforward to prototype before purchasing a license.\n\n\n---",
+        "plainText": "When pymupdf.office.unlock() is called **without** a key, the following restrictions apply: | Restriction | Detail | |---|---| | Page limit | Only the **first 3 pages** of any document are accessible | | Time limit | Evaluation period — functionality expires after a set duration | All other features work normally within these constraints, making it straightforward to prototype before purchasing a license. ---"
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "level": 2,
+        "markdown": "### Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud?\n\nYes, absolutely — and this is one of PyMuPDF's most significant advantages.\n\nPyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call `pymupdf.open()`, `page.get_text()`, `page.find_tables()`, or any other method, everything executes in-process on your own machine. No data is transmitted anywhere.\n\n\nThere are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped.\n\nThis makes PyMuPDF well-suited for:\n\n- Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment\n- On-premise deployments — servers with no outbound internet access\n- Air-gapped systems — classified or sensitive environments\n- Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM\n- Saving on token costs for document pre-processing before sending data to your LLM\n\nThe only thing you need an internet connection for is the initial `pip install`. After that, the package and all its capabilities are entirely self-contained.\n\n\n### Should I `import pymupdf` or `import fitz`?\n\nUse `import pymupdf`. The `fitz` name is a legacy alias that still works as of v1.24.0+, but `import pymupdf` is the recommended and future-proof approach. The two are interchangeable in existing code:\n\n```python\nimport pymupdf          # recommended",
+        "plainText": "### Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud? Yes, absolutely — and this is one of PyMuPDF's most significant advantages. PyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call pymupdf.open(), page.get_text(), page.find_tables(), or any other method, everything executes in-process on your own machine. No data is transmitted anywhere. There are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped. This makes PyMuPDF well-suited for: - Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment - On-premise deployments — servers with no outbound internet access - Air-gapped systems — classified or sensitive environments - Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM - Saving on token costs for document pre-processing before sending data to your LLM The only thing you need an internet connection for is the initial pip install. After that, the package and all its capabilities are entirely self-contained. ### Should I import pymupdf or import fitz? Use import pymupdf. The fitz name is a legacy alias that still works as of v1.24.0+, but import pymupdf is the recommended and future-proof approach. The two are interchangeable in existing code: python import pymupdf # recommended"
+      },
+      {
+        "title": "Can I use PyMuPDF and PyMuPDF Office without sending data to the cloud?",
+        "level": 3,
+        "markdown": "Yes, absolutely — and this is one of PyMuPDF's most significant advantages.\n\nPyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call `pymupdf.open()`, `page.get_text()`, `page.find_tables()`, or any other method, everything executes in-process on your own machine. No data is transmitted anywhere.\n\n\nThere are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped.\n\nThis makes PyMuPDF well-suited for:\n\n- Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment\n- On-premise deployments — servers with no outbound internet access\n- Air-gapped systems — classified or sensitive environments\n- Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM\n- Saving on token costs for document pre-processing before sending data to your LLM\n\nThe only thing you need an internet connection for is the initial `pip install`. After that, the package and all its capabilities are entirely self-contained.",
+        "plainText": "Yes, absolutely — and this is one of PyMuPDF's most significant advantages. PyMuPDF runs entirely locally. It is a native Python library built on top of the MuPDF C engine. When you call pymupdf.open(), page.get_text(), page.find_tables(), or any other method, everything executes in-process on your own machine. No data is transmitted anywhere. There are no telemetry calls, no licence validation callbacks, no cloud dependencies of any kind in the open-source AGPL build or the commercial build. Once the package is installed, it works fully air-gapped. This makes PyMuPDF well-suited for: - Regulated industries — healthcare (HIPAA), finance, legal, government, where documents cannot leave a controlled environment - On-premise deployments — servers with no outbound internet access - Air-gapped systems — classified or sensitive environments - Self-hosted RAG pipelines — processing confidential documents locally before feeding an on-premise LLM - Saving on token costs for document pre-processing before sending data to your LLM The only thing you need an internet connection for is the initial pip install. After that, the package and all its capabilities are entirely self-contained."
+      },
+      {
+        "title": "Should I `import pymupdf` or `import fitz`?",
+        "level": 3,
+        "markdown": "Use `import pymupdf`. The `fitz` name is a legacy alias that still works as of v1.24.0+, but `import pymupdf` is the recommended and future-proof approach. The two are interchangeable in existing code:\n\n```python\nimport pymupdf          # recommended",
+        "plainText": "Use import pymupdf. The fitz name is a legacy alias that still works as of v1.24.0+, but import pymupdf is the recommended and future-proof approach. The two are interchangeable in existing code: python import pymupdf # recommended"
+      },
+      {
+        "title": "import fitz           # legacy alias — still works but avoid for new code",
+        "level": 1,
+        "markdown": "```\n\n### Does PyMuPDF work with Korean, Japanese, or Chinese documents?\n\nYes — PyMuPDF has solid CJK support\n\n### How do I extract Markdown from PDF for LLM?\n\n\nThis is the best starting point for feeding an LLM or building a RAG pipeline.\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\nprint(md)",
+        "plainText": "### Does PyMuPDF work with Korean, Japanese, or Chinese documents? Yes — PyMuPDF has solid CJK support ### How do I extract Markdown from PDF for LLM? This is the best starting point for feeding an LLM or building a RAG pipeline. python import pymupdf doc = pymupdf.open(\"report.pdf\") md = doc.to_markdown() print(md)"
+      },
+      {
+        "title": "Does PyMuPDF work with Korean, Japanese, or Chinese documents?",
+        "level": 3,
+        "markdown": "Yes — PyMuPDF has solid CJK support",
+        "plainText": "Yes — PyMuPDF has solid CJK support"
+      },
+      {
+        "title": "How do I extract Markdown from PDF for LLM?",
+        "level": 3,
+        "markdown": "This is the best starting point for feeding an LLM or building a RAG pipeline.\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\nprint(md)",
+        "plainText": "This is the best starting point for feeding an LLM or building a RAG pipeline. python import pymupdf doc = pymupdf.open(\"report.pdf\") md = doc.to_markdown() print(md)"
+      },
+      {
+        "title": "Tables appear as Markdown | col1 | col2 | ... inline with the text",
+        "level": 1,
+        "markdown": "```\n\n\n### Text extraction returns garbled characters or empty output. Why?\n\nThis usually means the PDF uses custom font encodings without a proper character map (CMAP). The font's glyphs are present but cannot be mapped back to Unicode. In these cases:\n\n- Use OCR as a fallback (`page.get_textpage_ocr()`)\n- Consider that scanned PDFs will always need OCR — text extraction on scans returns nothing\n\n\n\n### How do I extract text from a specific area of a page?\n\nPass a `clip` rectangle to `get_text()`:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "### Text extraction returns garbled characters or empty output. Why? This usually means the PDF uses custom font encodings without a proper character map (CMAP). The font's glyphs are present but cannot be mapped back to Unicode. In these cases: - Use OCR as a fallback (page.get_textpage_ocr()) - Consider that scanned PDFs will always need OCR — text extraction on scans returns nothing ### How do I extract text from a specific area of a page? Pass a clip rectangle to get_text(): python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Text extraction returns garbled characters or empty output. Why?",
+        "level": 3,
+        "markdown": "This usually means the PDF uses custom font encodings without a proper character map (CMAP). The font's glyphs are present but cannot be mapped back to Unicode. In these cases:\n\n- Use OCR as a fallback (`page.get_textpage_ocr()`)\n- Consider that scanned PDFs will always need OCR — text extraction on scans returns nothing",
+        "plainText": "This usually means the PDF uses custom font encodings without a proper character map (CMAP). The font's glyphs are present but cannot be mapped back to Unicode. In these cases: - Use OCR as a fallback (page.get_textpage_ocr()) - Consider that scanned PDFs will always need OCR — text extraction on scans returns nothing"
+      },
+      {
+        "title": "How do I extract text from a specific area of a page?",
+        "level": 3,
+        "markdown": "Pass a `clip` rectangle to `get_text()`:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "Pass a clip rectangle to get_text(): python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Define the area you want (x0, y0, x1, y1) in points",
+        "level": 1,
+        "markdown": "clip = pymupdf.Rect(50, 100, 400, 300)\ntext = page.get_text(\"text\", clip=clip)\n```\n\n\n\n### How do I search for text and find its location on the page?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "clip = pymupdf.Rect(50, 100, 400, 300) text = page.get_text(\"text\", clip=clip) ### How do I search for text and find its location on the page? python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "How do I search for text and find its location on the page?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Returns a list of Rect objects surrounding each match",
+        "level": 1,
+        "markdown": "locations = page.search_for(\"invoice number\")\nfor rect in locations:\n    print(rect)  # e.g. Rect(72.0, 120.5, 210.0, 134.0)\n```\n\n\n\n### `get_images` shows no images but I can clearly see charts in the PDF. Why?\n\nCharts and diagrams created by tools like matplotlib, Excel, or R are typically rendered as vector graphics (PDF drawing commands), not raster images. `get_images` only lists embedded raster image objects and will not detect vector graphics. To capture these, rasterise the entire page with `page.get_pixmap()`.\n\n\n\n### How does OCR work in PyMuPDF? Does it require a separate Tesseract installation?\n\nPyMuPDF uses MuPDF's built-in Tesseract-based OCR support, so there is no Python-level `pytesseract` dependency. However, PyMuPDF still needs access to the **Tesseract language data files** (`tessdata`), and automatic tessdata discovery may invoke the `tesseract` executable (for example, to list available languages) if you do not explicitly provide a tessdata path. In practice, the recommended setup is to either install Tesseract so discovery works automatically, or configure the tessdata location yourself via the `tessdata` parameter or the `TESSDATA_PREFIX` environment variable. Over 100 languages are supported.\n\nPyMuPDF also supports RapidOCR - which is the recommended OCR engine - RapidOCR is a pip-installable Python package that runs ONNX models, so it doesn't need a separate Tesseract install or `TESSDATA_PREFIX`.\n\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]",
+        "plainText": "locations = page.search_for(\"invoice number\") for rect in locations: print(rect) # e.g. Rect(72.0, 120.5, 210.0, 134.0) ### get_images shows no images but I can clearly see charts in the PDF. Why? Charts and diagrams created by tools like matplotlib, Excel, or R are typically rendered as vector graphics (PDF drawing commands), not raster images. get_images only lists embedded raster image objects and will not detect vector graphics. To capture these, rasterise the entire page with page.get_pixmap(). ### How does OCR work in PyMuPDF? Does it require a separate Tesseract installation? PyMuPDF uses MuPDF's built-in Tesseract-based OCR support, so there is no Python-level pytesseract dependency. However, PyMuPDF still needs access to the **Tesseract language data files** (tessdata), and automatic tessdata discovery may invoke the tesseract executable (for example, to list available languages) if you do not explicitly provide a tessdata path. In practice, the recommended setup is to either install Tesseract so discovery works automatically, or configure the tessdata location yourself via the tessdata parameter or the TESSDATA_PREFIX environment variable. Over 100 languages are supported. PyMuPDF also supports RapidOCR - which is the recommended OCR engine - RapidOCR is a pip-installable Python package that runs ONNX models, so it doesn't need a separate Tesseract install or TESSDATA_PREFIX. python import pymupdf doc = pymupdf.open(\"scanned.pdf\") page = doc[0]"
+      },
+      {
+        "title": "`get_images` shows no images but I can clearly see charts in the PDF. Why?",
+        "level": 3,
+        "markdown": "Charts and diagrams created by tools like matplotlib, Excel, or R are typically rendered as vector graphics (PDF drawing commands), not raster images. `get_images` only lists embedded raster image objects and will not detect vector graphics. To capture these, rasterise the entire page with `page.get_pixmap()`.",
+        "plainText": "Charts and diagrams created by tools like matplotlib, Excel, or R are typically rendered as vector graphics (PDF drawing commands), not raster images. get_images only lists embedded raster image objects and will not detect vector graphics. To capture these, rasterise the entire page with page.get_pixmap()."
+      },
+      {
+        "title": "How does OCR work in PyMuPDF? Does it require a separate Tesseract installation?",
+        "level": 3,
+        "markdown": "PyMuPDF uses MuPDF's built-in Tesseract-based OCR support, so there is no Python-level `pytesseract` dependency. However, PyMuPDF still needs access to the **Tesseract language data files** (`tessdata`), and automatic tessdata discovery may invoke the `tesseract` executable (for example, to list available languages) if you do not explicitly provide a tessdata path. In practice, the recommended setup is to either install Tesseract so discovery works automatically, or configure the tessdata location yourself via the `tessdata` parameter or the `TESSDATA_PREFIX` environment variable. Over 100 languages are supported.\n\nPyMuPDF also supports RapidOCR - which is the recommended OCR engine - RapidOCR is a pip-installable Python package that runs ONNX models, so it doesn't need a separate Tesseract install or `TESSDATA_PREFIX`.\n\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]",
+        "plainText": "PyMuPDF uses MuPDF's built-in Tesseract-based OCR support, so there is no Python-level pytesseract dependency. However, PyMuPDF still needs access to the **Tesseract language data files** (tessdata), and automatic tessdata discovery may invoke the tesseract executable (for example, to list available languages) if you do not explicitly provide a tessdata path. In practice, the recommended setup is to either install Tesseract so discovery works automatically, or configure the tessdata location yourself via the tessdata parameter or the TESSDATA_PREFIX environment variable. Over 100 languages are supported. PyMuPDF also supports RapidOCR - which is the recommended OCR engine - RapidOCR is a pip-installable Python package that runs ONNX models, so it doesn't need a separate Tesseract install or TESSDATA_PREFIX. python import pymupdf doc = pymupdf.open(\"scanned.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Get a text page using OCR",
+        "level": 1,
+        "markdown": "tp = page.get_textpage_ocr(language=\"eng\")\ntext = page.get_text(textpage=tp)\nprint(text)\n```\n\n\n### How do I run OCR on a standalone image file (not a PDF)?\n\n```python\nimport pymupdf\n\npix = pymupdf.Pixmap(\"image.png\")\nif pix.alpha:\n    pix = pymupdf.Pixmap(pix, 0)  # remove alpha channel — required for OCR",
+        "plainText": "tp = page.get_textpage_ocr(language=\"eng\") text = page.get_text(textpage=tp) print(text) ### How do I run OCR on a standalone image file (not a PDF)? python import pymupdf pix = pymupdf.Pixmap(\"image.png\") if pix.alpha: pix = pymupdf.Pixmap(pix, 0) # remove alpha channel — required for OCR"
+      },
+      {
+        "title": "How do I run OCR on a standalone image file (not a PDF)?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\npix = pymupdf.Pixmap(\"image.png\")\nif pix.alpha:\n    pix = pymupdf.Pixmap(pix, 0)  # remove alpha channel — required for OCR",
+        "plainText": "python import pymupdf pix = pymupdf.Pixmap(\"image.png\") if pix.alpha: pix = pymupdf.Pixmap(pix, 0) # remove alpha channel — required for OCR"
+      },
+      {
+        "title": "Wrap in a 1-page PDF and OCR it",
+        "level": 1,
+        "markdown": "doc = pymupdf.open()\npage = doc.new_page(width=pix.width, height=pix.height)\npage.insert_image(page.rect, pixmap=pix)\ntp = page.get_textpage_ocr()\ntext = page.get_text(textpage=tp)\n```\n\n\n### How do I highlight text in a PDF?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "doc = pymupdf.open() page = doc.new_page(width=pix.width, height=pix.height) page.insert_image(page.rect, pixmap=pix) tp = page.get_textpage_ocr() text = page.get_text(textpage=tp) ### How do I highlight text in a PDF? python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "How do I highlight text in a PDF?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Use quads=True for accurate highlights on non-horizontal text",
+        "level": 1,
+        "markdown": "quads = page.search_for(\"important term\", quads=True)\npage.add_highlight_annot(quads)\n\ndoc.save(\"highlighted.pdf\")\n```\n\nPyMuPDF supports all standard PDF text markers: highlight, underline, strikeout, and squiggly.\n\n\n\n### How do I permanently redact (remove) content from a PDF?\n\nRedaction is a deliberate two-step process so you can review before committing:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "quads = page.search_for(\"important term\", quads=True) page.add_highlight_annot(quads) doc.save(\"highlighted.pdf\") PyMuPDF supports all standard PDF text markers: highlight, underline, strikeout, and squiggly. ### How do I permanently redact (remove) content from a PDF? Redaction is a deliberate two-step process so you can review before committing: python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "How do I permanently redact (remove) content from a PDF?",
+        "level": 3,
+        "markdown": "Redaction is a deliberate two-step process so you can review before committing:\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]",
+        "plainText": "Redaction is a deliberate two-step process so you can review before committing: python import pymupdf doc = pymupdf.open(\"input.pdf\") page = doc[0]"
+      },
+      {
+        "title": "Step 1: Mark the area(s) to redact",
+        "level": 1,
+        "markdown": "rect = page.search_for(\"confidential\")[0]\npage.add_redact_annot(rect, fill=(1, 1, 1))  # white fill",
+        "plainText": "rect = page.search_for(\"confidential\")[0] page.add_redact_annot(rect, fill=(1, 1, 1)) # white fill"
+      },
+      {
+        "title": "Step 2: Apply — permanently removes the underlying content",
+        "level": 1,
+        "markdown": "page.apply_redactions()\n\ndoc.save(\"redacted.pdf\")\n```\n\nAfter `apply_redactions()`, the original content is gone. It cannot be recovered from the saved file.\n\n\n\n\n\n### How do I read form field values from a PDF?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    print(f\"{field.field_name}: {field.field_value}\")\n```\n\n\n\n### How do I fill in a PDF form programmatically?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    if field.field_name == \"First Name\":\n        field.field_value = \"Ada\"\n        field.update()\n\ndoc.save(\"filled_form.pdf\")\n```\n\n\n\n### Can I use multithreading with PyMuPDF?\n\nNo. PyMuPDF does not support multithreaded use, even with Python's newer free-threading mode. The underlying MuPDF library only provides partial thread safety, and a fully thread-safe PyMuPDF implementation would still impose a single-threaded overhead — negating the benefit.\n\n**Use multiprocessing instead.** Each process opens the file independently and works on its own page range:\n\n```python\nfrom multiprocessing import Pool\nimport pymupdf\n\ndef process_pages(args):\n    path, start, end = args\n    doc = pymupdf.open(path)  # each process opens its own handle\n    results = []\n    for i in range(start, end):\n        results.append(doc[i].get_text())\n    return results\n\nwith Pool(4) as pool:\n    chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...]\n    all_results = pool.map(process_pages, chunks)\n```\n\n\n\n### How can I speed up repeated text extraction on the same page?\n\nReuse a `TextPage` object. Creating a `TextPage` is the expensive part — once created, switching between extraction formats is cheap:\n\n```python\nimport pymupdf\n\npage = doc[0]\ntp = page.get_textpage()  # create once\n\ntext  = page.get_text(\"text\",    textpage=tp)\nwords = page.get_text(\"words\",   textpage=tp)\ndata  = page.get_text(\"dict\",    textpage=tp)\n```\n\nThis can reduce execution time by 50–95% for repeated extractions on the same page.\n\n\n\n\n### How do I read and write PDF metadata?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")",
+        "plainText": "page.apply_redactions() doc.save(\"redacted.pdf\") After apply_redactions(), the original content is gone. It cannot be recovered from the saved file. ### How do I read form field values from a PDF? python import pymupdf doc = pymupdf.open(\"form.pdf\") page = doc[0] for field in page.widgets(): print(f\"{field.field_name}: {field.field_value}\") ### How do I fill in a PDF form programmatically? python import pymupdf doc = pymupdf.open(\"form.pdf\") page = doc[0] for field in page.widgets(): if field.field_name == \"First Name\": field.field_value = \"Ada\" field.update() doc.save(\"filled_form.pdf\") ### Can I use multithreading with PyMuPDF? No. PyMuPDF does not support multithreaded use, even with Python's newer free-threading mode. The underlying MuPDF library only provides partial thread safety, and a fully thread-safe PyMuPDF implementation would still impose a single-threaded overhead — negating the benefit. **Use multiprocessing instead.** Each process opens the file independently and works on its own page range: python from multiprocessing import Pool import pymupdf def process_pages(args): path, start, end = args doc = pymupdf.open(path) # each process opens its own handle results = [] for i in range(start, end): results.append(doc[i].get_text()) return results with Pool(4) as pool: chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...] all_results = pool.map(process_pages, chunks) ### How can I speed up repeated text extraction on the same page? Reuse a TextPage object. Creating a TextPage is the expensive part — once created, switching between extraction formats is cheap: python import pymupdf page = doc[0] tp = page.get_textpage() # create once text = page.get_text(\"text\", textpage=tp) words = page.get_text(\"words\", textpage=tp) data = page.get_text(\"dict\", textpage=tp) This can reduce execution time by 50–95% for repeated extractions on the same page. ### How do I read and write PDF metadata? python import pymupdf doc = pymupdf.open(\"input.pdf\")"
+      },
+      {
+        "title": "How do I read form field values from a PDF?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    print(f\"{field.field_name}: {field.field_value}\")\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"form.pdf\") page = doc[0] for field in page.widgets(): print(f\"{field.field_name}: {field.field_value}\")"
+      },
+      {
+        "title": "How do I fill in a PDF form programmatically?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    if field.field_name == \"First Name\":\n        field.field_value = \"Ada\"\n        field.update()\n\ndoc.save(\"filled_form.pdf\")\n```",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"form.pdf\") page = doc[0] for field in page.widgets(): if field.field_name == \"First Name\": field.field_value = \"Ada\" field.update() doc.save(\"filled_form.pdf\")"
+      },
+      {
+        "title": "Can I use multithreading with PyMuPDF?",
+        "level": 3,
+        "markdown": "No. PyMuPDF does not support multithreaded use, even with Python's newer free-threading mode. The underlying MuPDF library only provides partial thread safety, and a fully thread-safe PyMuPDF implementation would still impose a single-threaded overhead — negating the benefit.\n\n**Use multiprocessing instead.** Each process opens the file independently and works on its own page range:\n\n```python\nfrom multiprocessing import Pool\nimport pymupdf\n\ndef process_pages(args):\n    path, start, end = args\n    doc = pymupdf.open(path)  # each process opens its own handle\n    results = []\n    for i in range(start, end):\n        results.append(doc[i].get_text())\n    return results\n\nwith Pool(4) as pool:\n    chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...]\n    all_results = pool.map(process_pages, chunks)\n```",
+        "plainText": "No. PyMuPDF does not support multithreaded use, even with Python's newer free-threading mode. The underlying MuPDF library only provides partial thread safety, and a fully thread-safe PyMuPDF implementation would still impose a single-threaded overhead — negating the benefit. **Use multiprocessing instead.** Each process opens the file independently and works on its own page range: python from multiprocessing import Pool import pymupdf def process_pages(args): path, start, end = args doc = pymupdf.open(path) # each process opens its own handle results = [] for i in range(start, end): results.append(doc[i].get_text()) return results with Pool(4) as pool: chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...] all_results = pool.map(process_pages, chunks)"
+      },
+      {
+        "title": "How can I speed up repeated text extraction on the same page?",
+        "level": 3,
+        "markdown": "Reuse a `TextPage` object. Creating a `TextPage` is the expensive part — once created, switching between extraction formats is cheap:\n\n```python\nimport pymupdf\n\npage = doc[0]\ntp = page.get_textpage()  # create once\n\ntext  = page.get_text(\"text\",    textpage=tp)\nwords = page.get_text(\"words\",   textpage=tp)\ndata  = page.get_text(\"dict\",    textpage=tp)\n```\n\nThis can reduce execution time by 50–95% for repeated extractions on the same page.",
+        "plainText": "Reuse a TextPage object. Creating a TextPage is the expensive part — once created, switching between extraction formats is cheap: python import pymupdf page = doc[0] tp = page.get_textpage() # create once text = page.get_text(\"text\", textpage=tp) words = page.get_text(\"words\", textpage=tp) data = page.get_text(\"dict\", textpage=tp) This can reduce execution time by 50–95% for repeated extractions on the same page."
+      },
+      {
+        "title": "How do I read and write PDF metadata?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"input.pdf\")"
+      },
+      {
+        "title": "Read",
+        "level": 1,
+        "markdown": "print(doc.metadata)",
+        "plainText": "print(doc.metadata)"
+      },
+      {
+        "title": "{'title': '...', 'author': '...', 'subject': '...', 'keywords': '...', ...}",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Write",
+        "level": 1,
+        "markdown": "doc.set_metadata({\n    \"title\": \"Annual Report 2025\",\n    \"author\": \"Finance Team\",\n    \"keywords\": \"annual, finance, 2025\"\n})\ndoc.save(\"output.pdf\")\n```\n\n\n### How do I read or set the table of contents / bookmarks?\n\n```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")",
+        "plainText": "doc.set_metadata({ \"title\": \"Annual Report 2025\", \"author\": \"Finance Team\", \"keywords\": \"annual, finance, 2025\" }) doc.save(\"output.pdf\") ### How do I read or set the table of contents / bookmarks? python import pymupdf doc = pymupdf.open(\"input.pdf\")"
+      },
+      {
+        "title": "How do I read or set the table of contents / bookmarks?",
+        "level": 3,
+        "markdown": "```python\nimport pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")",
+        "plainText": "python import pymupdf doc = pymupdf.open(\"input.pdf\")"
+      },
+      {
+        "title": "Read — returns a list of [level, title, page_number] entries",
+        "level": 1,
+        "markdown": "toc = doc.get_toc()\nfor level, title, page in toc:\n    print(\" \" * level, title, \"→ page\", page)",
+        "plainText": "toc = doc.get_toc() for level, title, page in toc: print(\" \" * level, title, \"→ page\", page)"
+      },
+      {
+        "title": "Write",
+        "level": 1,
+        "markdown": "new_toc = [\n    [1, \"Introduction\",  1],\n    [1, \"Methods\",       5],\n    [2, \"Data sources\",  6],\n]\ndoc.set_toc(new_toc)\ndoc.save(\"output.pdf\")\n```\n\n\n\n---\n\n## Documentation\n\nFull installation guide, API reference, cookbook, and tutorial at **[pymupdf.readthedocs.io](https://pymupdf.readthedocs.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=docs)**.\n\n- [Installation guide](https://pymupdf.readthedocs.io/en/latest/installation.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)\n- [API reference](https://pymupdf.readthedocs.io/en/latest/classes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=classes)\n- [Cookbook](https://pymupdf.readthedocs.io/en/latest/the-basics.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=the_basics)\n- [Tutorial](https://pymupdf.readthedocs.io/en/latest/tutorial.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=tutorial)\n- [Changelog](https://pymupdf.readthedocs.io/en/latest/changes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=changelog)\n- [PyMuPDF Office docs](https://pymupdf.readthedocs.io/en/latest/pymupdf-office?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_office)\n\n\n\n---\n\n## Licensing\n\nPyMuPDF and MuPDF are maintained by [Artifex Software, Inc.](https://artifex.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website)\n\n- **Open source** — [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html). Free for open-source projects.\n- **Commercial** — separate commercial licences available from [Artifex](https://artifex.com/licensing?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=licensing) for proprietary applications.\n\n---\n\n## Contributing\n\nContributions are welcome. Please open an issue before submitting large pull requests.\n\n- [Issue tracker](https://github.com/pymupdf/PyMuPDF/issues)\n- [Discord community](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=discord)\n\n## ⭐ Support this project\n\nIf you find this useful, please consider giving it a star — it helps others discover it!\n\n[![Star on GitHub](https://img.shields.io/github/stars/pymupdf/PyMuPDF.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/PyMuPDF/)",
+        "plainText": "new_toc = [ [1, \"Introduction\", 1], [1, \"Methods\", 5], [2, \"Data sources\", 6], ] doc.set_toc(new_toc) doc.save(\"output.pdf\") --- ## Documentation Full installation guide, API reference, cookbook, and tutorial at **pymupdf.readthedocs.io**. - Installation guide - API reference - Cookbook - Tutorial - Changelog - PyMuPDF Office docs --- ## Licensing PyMuPDF and MuPDF are maintained by Artifex Software, Inc. - **Open source** — GNU AGPL v3. Free for open-source projects. - **Commercial** — separate commercial licences available from Artifex for proprietary applications. --- ## Contributing Contributions are welcome. Please open an issue before submitting large pull requests. - Issue tracker - Discord community ## ⭐ Support this project If you find this useful, please consider giving it a star — it helps others discover it!"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Full installation guide, API reference, cookbook, and tutorial at **[pymupdf.readthedocs.io](https://pymupdf.readthedocs.io?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=docs)**.\n\n- [Installation guide](https://pymupdf.readthedocs.io/en/latest/installation.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=installation)\n- [API reference](https://pymupdf.readthedocs.io/en/latest/classes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=classes)\n- [Cookbook](https://pymupdf.readthedocs.io/en/latest/the-basics.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=the_basics)\n- [Tutorial](https://pymupdf.readthedocs.io/en/latest/tutorial.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=tutorial)\n- [Changelog](https://pymupdf.readthedocs.io/en/latest/changes.html?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=changelog)\n- [PyMuPDF Office docs](https://pymupdf.readthedocs.io/en/latest/pymupdf-office?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=documentation_community&utm_term=pymupdf_office)\n\n\n\n---",
+        "plainText": "Full installation guide, API reference, cookbook, and tutorial at **pymupdf.readthedocs.io**. - Installation guide - API reference - Cookbook - Tutorial - Changelog - PyMuPDF Office docs ---"
+      },
+      {
+        "title": "Licensing",
+        "level": 2,
+        "markdown": "PyMuPDF and MuPDF are maintained by [Artifex Software, Inc.](https://artifex.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website)\n\n- **Open source** — [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html). Free for open-source projects.\n- **Commercial** — separate commercial licences available from [Artifex](https://artifex.com/licensing?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=licensing) for proprietary applications.\n\n---",
+        "plainText": "PyMuPDF and MuPDF are maintained by Artifex Software, Inc. - **Open source** — GNU AGPL v3. Free for open-source projects. - **Commercial** — separate commercial licences available from Artifex for proprietary applications. ---"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Contributions are welcome. Please open an issue before submitting large pull requests.\n\n- [Issue tracker](https://github.com/pymupdf/PyMuPDF/issues)\n- [Discord community](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=discord)",
+        "plainText": "Contributions are welcome. Please open an issue before submitting large pull requests. - Issue tracker - Discord community"
+      },
+      {
+        "title": "⭐ Support this project",
+        "level": 2,
+        "markdown": "If you find this useful, please consider giving it a star — it helps others discover it!\n\n[![Star on GitHub](https://img.shields.io/github/stars/pymupdf/PyMuPDF.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/PyMuPDF/)",
+        "plainText": "If you find this useful, please consider giving it a star — it helps others discover it!"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install --upgrade pymupdf",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "pip install --force-reinstall --no-cache-dir pymupdf",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# Office support\npip install pymupdf-office\n\n# More fonts\npip install pymupdf-fonts\n\n# OCR\npip install rapidocr\n\n# OCR (Tesseract must be installed separately)\n# macOS\nbrew install tesseract\n\n# Ubuntu / Debian\nsudo apt install tesseract-ocr",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    print(page.get_text())",
+        "lineStart": 145,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\nblocks = page.get_text(\"dict\")[\"blocks\"]\nfor block in blocks:\n    if block[\"type\"] == 0:  # text block\n        for line in block[\"lines\"]:\n            for span in line[\"spans\"]:\n                print(f\"{span['text']!r}  font={span['font']}  size={span['size']:.1f}\")",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"spreadsheet.pdf\")\npage = doc[0]\n\ntables = page.find_tables()\nfor table in tables:\n    print(table.to_markdown())\n\n    # or get as Pandas DataFrame\n    df = table.to_pandas()",
+        "lineStart": 171,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\npage = doc[0]\n\npixmap = page.get_pixmap(dpi=150)\npixmap.save(\"page_0.png\")",
+        "lineStart": 187,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]\n\n# Requires Tesseract installed and on PATH\ntext = page.get_textpage_ocr(language=\"eng\").extractText()\nprint(text)",
+        "lineStart": 199,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": "import pymupdf\n\nmd_doc = pymupdf.open(\"example.md\")\nmd_doc.save(\"example.pdf\")",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\n# Pass directly to your LLM or vector store\nprint(md)",
+        "lineStart": 221,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"contract.pdf\")\npage = doc[0]\n\n# Add a highlight annotation\nrect = pymupdf.Rect(72, 100, 400, 120)\npage.add_highlight_annot(rect)\n\n# Add a redaction and apply it\npage.add_redact_annot(rect)\npage.apply_redactions()\n\ndoc.save(\"contract_redacted.pdf\")",
+        "lineStart": 232,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "python",
+        "code": "import pymupdf\n\nmerger = pymupdf.open()\nfor path in [\"part1.pdf\", \"part2.pdf\", \"part3.pdf\"]:\n    merger.insert_pdf(pymupdf.open(path))\n\nmerger.save(\"merged.pdf\")",
+        "lineStart": 251,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "python",
+        "code": "import pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\ndoc = pymupdf.open(\"presentation.pptx\")\npdf_bytes = doc.convert_to_pdf()\n\nwith open(\"output.pdf\", \"wb\") as f:\n    f.write(pdf_bytes)",
+        "lineStart": 263,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "python",
+        "code": "import pymupdf.office\n\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\npymupdf.office.to_markdown(\"input.docx\", \"output.md\")",
+        "lineStart": 277,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "python",
+        "code": "import pymupdf\nfrom pathlib import Path\n\ndoc = pymupdf.open(\"document.pdf\")\nout = Path(\"images\")\nout.mkdir(exist_ok=True)\n\nfor page_index, page in enumerate(doc):\n    for img_index, img in enumerate(page.get_images()):\n        xref = img[0]\n        pix = pymupdf.Pixmap(doc, xref)\n        if pix.n > 4:  # convert CMYK\n            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)\n        pix.save(out / f\"page{page_index}_img{img_index}.png\")",
+        "lineStart": 348,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nneedle = \"confidential\"\n\nfor page in doc:\n    hits = page.search_for(needle)\n    if hits:\n        print(f\"Page {page.number}: {len(hits)} occurrence(s)\")\n        for rect in hits:\n            page.add_highlight_annot(rect)\n\ndoc.save(\"highlighted.pdf\")",
+        "lineStart": 369,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor i, page in enumerate(doc):\n    out = pymupdf.open()\n    out.insert_pdf(doc, from_page=i, to_page=i)\n    out.save(f\"page_{i + 1}.pdf\")",
+        "lineStart": 389,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"document.pdf\")\nfor page in doc:\n    page.insert_text(\n        point=pymupdf.Point(72, page.rect.height / 2),\n        text=\"DRAFT\",\n        fontsize=72,\n        color=(0.8, 0.8, 0.8),\n        rotate=45,\n    )\n\ndoc.save(\"watermarked.pdf\")",
+        "lineStart": 403,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "python",
+        "code": "import pymupdf.office\npymupdf.office.unlock(\"YOUR-LICENSE-KEY\")\n\n# Works identically regardless of format\nfor fmt in [\"contract.docx\", \"data.xlsx\", \"deck.pptx\", \"report.hwpx\"]:\n    doc = pymupdf.open(fmt)\n    for page in doc:\n        print(page.get_text())",
+        "lineStart": 428,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "python",
+        "code": "import pymupdf          # recommended\n# import fitz           # legacy alias — still works but avoid for new code",
+        "lineStart": 491,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"report.pdf\")\nmd = doc.to_markdown()\nprint(md)\n# Tables appear as Markdown | col1 | col2 | ... inline with the text",
+        "lineStart": 505,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Define the area you want (x0, y0, x1, y1) in points\nclip = pymupdf.Rect(50, 100, 400, 300)\ntext = page.get_text(\"text\", clip=clip)",
+        "lineStart": 528,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Returns a list of Rect objects surrounding each match\nlocations = page.search_for(\"invoice number\")\nfor rect in locations:\n    print(rect)  # e.g. Rect(72.0, 120.5, 210.0, 134.0)",
+        "lineStart": 543,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"scanned.pdf\")\npage = doc[0]\n\n# Get a text page using OCR\ntp = page.get_textpage_ocr(language=\"eng\")\ntext = page.get_text(textpage=tp)\nprint(text)",
+        "lineStart": 570,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "python",
+        "code": "import pymupdf\n\npix = pymupdf.Pixmap(\"image.png\")\nif pix.alpha:\n    pix = pymupdf.Pixmap(pix, 0)  # remove alpha channel — required for OCR\n\n# Wrap in a 1-page PDF and OCR it\ndoc = pymupdf.open()\npage = doc.new_page(width=pix.width, height=pix.height)\npage.insert_image(page.rect, pixmap=pix)\ntp = page.get_textpage_ocr()\ntext = page.get_text(textpage=tp)",
+        "lineStart": 585,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Use quads=True for accurate highlights on non-horizontal text\nquads = page.search_for(\"important term\", quads=True)\npage.add_highlight_annot(quads)\n\ndoc.save(\"highlighted.pdf\")",
+        "lineStart": 603,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\npage = doc[0]\n\n# Step 1: Mark the area(s) to redact\nrect = page.search_for(\"confidential\")[0]\npage.add_redact_annot(rect, fill=(1, 1, 1))  # white fill\n\n# Step 2: Apply — permanently removes the underlying content\npage.apply_redactions()\n\ndoc.save(\"redacted.pdf\")",
+        "lineStart": 624,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    print(f\"{field.field_name}: {field.field_value}\")",
+        "lineStart": 648,
+        "truncated": false
+      },
+      {
+        "id": "code-29",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"form.pdf\")\npage = doc[0]\n\nfor field in page.widgets():\n    if field.field_name == \"First Name\":\n        field.field_value = \"Ada\"\n        field.update()\n\ndoc.save(\"filled_form.pdf\")",
+        "lineStart": 662,
+        "truncated": false
+      },
+      {
+        "id": "code-30",
+        "language": "python",
+        "code": "from multiprocessing import Pool\nimport pymupdf\n\ndef process_pages(args):\n    path, start, end = args\n    doc = pymupdf.open(path)  # each process opens its own handle\n    results = []\n    for i in range(start, end):\n        results.append(doc[i].get_text())\n    return results\n\nwith Pool(4) as pool:\n    chunks = [(\"input.pdf\", 0, 25), (\"input.pdf\", 25, 50), ...]\n    all_results = pool.map(process_pages, chunks)",
+        "lineStart": 684,
+        "truncated": false
+      },
+      {
+        "id": "code-31",
+        "language": "python",
+        "code": "import pymupdf\n\npage = doc[0]\ntp = page.get_textpage()  # create once\n\ntext  = page.get_text(\"text\",    textpage=tp)\nwords = page.get_text(\"words\",   textpage=tp)\ndata  = page.get_text(\"dict\",    textpage=tp)",
+        "lineStart": 707,
+        "truncated": false
+      },
+      {
+        "id": "code-32",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\n\n# Read\nprint(doc.metadata)\n# {'title': '...', 'author': '...', 'subject': '...', 'keywords': '...', ...}\n\n# Write\ndoc.set_metadata({\n    \"title\": \"Annual Report 2025\",\n    \"author\": \"Finance Team\",\n    \"keywords\": \"annual, finance, 2025\"\n})\ndoc.save(\"output.pdf\")",
+        "lineStart": 725,
+        "truncated": false
+      },
+      {
+        "id": "code-33",
+        "language": "python",
+        "code": "import pymupdf\n\ndoc = pymupdf.open(\"input.pdf\")\n\n# Read — returns a list of [level, title, page_number] entries\ntoc = doc.get_toc()\nfor level, title, page in toc:\n    print(\" \" * level, title, \"→ page\", page)\n\n# Write\nnew_toc = [\n    [1, \"Introduction\",  1],\n    [1, \"Methods\",       5],\n    [2, \"Data sources\",  6],\n]\ndoc.set_toc(new_toc)\ndoc.save(\"output.pdf\")",
+        "lineStart": 746,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

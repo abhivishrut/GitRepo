@@ -1,0 +1,421 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-a-h-templ",
+    "slug": "a-h-templ",
+    "fullName": "a-h/templ",
+    "repositoryUrl": "https://github.com/a-h/templ",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/a-h/templ/main/README.md",
+      "bytes": 4926,
+      "truncated": false,
+      "content": "![templ](https://github.com/a-h/templ/raw/main/templ.png)\n\n## An HTML templating language for Go that has great developer tooling.\n\n![templ](ide-demo.gif)\n\n\n## Documentation\n\nSee user documentation at https://templ.guide\n\n<p align=\"center\">\n<a href=\"https://pkg.go.dev/github.com/a-h/templ\"><img src=\"https://pkg.go.dev/badge/github.com/a-h/templ.svg\" alt=\"Go Reference\" /></a>\n<a href=\"https://xcfile.dev\"><img src=\"https://xcfile.dev/badge.svg\" alt=\"xc compatible\" /></a>\n<a href=\"https://raw.githack.com/wiki/a-h/templ/coverage.html\"><img src=\"https://github.com/a-h/templ/wiki/coverage.svg\" alt=\"Go Coverage\" /></a>\n</p>\n\n## Tasks\n\n### version-set\n\nSet the version of templ to the current version.\n\n```sh\nversion set\n```\n\n### build\n\nBuild a local version.\n\n```sh\nversion set\ncd cmd/templ\ngo build\n```\n\n### install-snapshot\n\nBuild and install current version.\n\n```sh\n# Remove templ from the non-standard ~/bin/templ path\n# that this command previously used.\nrm -f ~/bin/templ\n# Clear LSP logs.\nrm -f cmd/templ/lspcmd/*.txt\n# Update version.\nversion set\n# Install to $GOPATH/bin or $HOME/go/bin\ncd cmd/templ && go install\n```\n\n### build-snapshot\n\nUse goreleaser to build the command line binary using goreleaser.\n\n```sh\ngoreleaser build --snapshot --clean\n```\n\n### generate\n\nRun templ generate using local version.\n\n```sh\ngo run ./cmd/templ generate -include-version=false\n```\n\n### test\n\nRun Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./...\n```\n\n### test-short\n\nRun Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./... -short\n```\n\n### test-cover\n\nRun Go tests.\n\n```sh\n# Create test profile directories.\nmkdir -p coverage/fmt\nmkdir -p coverage/generate\nmkdir -p coverage/version\nmkdir -p coverage/unit\n# Build the test binary.\ngo build -cover -o ./coverage/templ-cover ./cmd/templ\n# Run the covered generate command.\nGOCOVERDIR=coverage/fmt ./coverage/templ-cover fmt .\nGOCOVERDIR=coverage/generate ./coverage/templ-cover generate -include-version=false\nGOCOVERDIR=coverage/version ./coverage/templ-cover version\n# Run the unit tests.\ngo test -cover ./... -coverpkg ./... -args -test.gocoverdir=\"$PWD/coverage/unit\"\n# Display the combined percentage.\ngo tool covdata percent -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit\n# Generate a text coverage profile for tooling to use.\ngo tool covdata textfmt -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit -o coverage.out\n# Print total\ngo tool cover -func coverage.out | grep total\n```\n\n### test-cover-watch\n\n```sh\ngotestsum --watch -- -coverprofile=coverage.out\n```\n\n### test-fuzz\n\nRun each fuzz test for FUZZTIME (default 120s).\n\n```sh\n./parser/v2/fuzz.sh\n./parser/v2/goexpression/fuzz.sh\n./runtime/fuzzing/fuzz.sh\n./internal/jstokenizer/fuzzing/fuzz.sh\n```\n\n### test-fuzz-corpus\n\nRun the runtime and JavaScript tokenizer fuzz tests against their seed and committed corpora, without fuzzing. These fuzz tests are in separate modules, so that their JavaScript engine and parser dependencies are not dependencies of templ, and `go test ./...` in the root module doesn't run them. The parser fuzz tests are in the root module, so `test` and `test-cover` run their corpora.\n\n```sh\n(cd runtime/fuzzing && go test ./...) &&\n\t(cd internal/jstokenizer/fuzzing && go test ./...)\n```\n\n### benchmark\n\nRun benchmarks.\n\n```sh\ngo run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem\n```\n\n### benchmark-fmt\n\nRun the templ fmt benchmarks, which include the time taken by prettier.\n\n```sh\ngo test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x\n```\n\n### fmt\n\nFormat all Go and templ code.\n\n```sh\ngofmt -s -w .\ngo run ./cmd/templ fmt .\n```\n\n### lint\n\nRun the lint operations that are run as part of the CI.\n\n```sh\ngolangci-lint run --verbose\n```\n\n### vulncheck\n\nCheck for known vulnerabilities in dependencies that templ calls.\n\n```sh\ngovulncheck ./...\n```\n\n### bump-deps\n\nUpdate Go dependencies in the root module and the fuzzing modules, then update the vendor hash in flake.nix. The fuzzing modules replace templ with the root module, so they must be tidied whenever the root module's dependencies change.\n\n```sh\ngo get -u ./...\ngo mod tidy\n(cd runtime/fuzzing && go get -u ./... && go mod tidy)\n(cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy)\nnix-update --flake --version=skip templ\n```\n\n### ensure-generated\n\nEnsure that templ files have been generated with the local version of templ, and that those files have been added to git.\n\nRequires: generate\n\n```sh\ngit diff --exit-code\n```\n\n### push-release-tag\n\nPush a semantic version number to GitHub to trigger the release process.\n\n```sh\nversion push --prefix=\"v\"\n```\n\n### docs-run\n\nRun the development server.\n\nDirectory: docs\n\n```sh\nnpm run start\n```\n\n### docs-build\n\nBuild production docs site.\n\nDirectory: docs\n\n```sh\nnpm run build\n```\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/a-h/templ/main/CONTRIBUTING.md",
+        "content": "# Contributing to templ\n\n## Vision\n\nEnable Go developers to build strongly typed, component-based HTML user interfaces with first-class developer tooling, and a short learning curve.\n\n## Come up with a design and share it\n\nBefore starting work on any major pull requests or code changes, start a discussion at https://github.com/a-h/templ/discussions or raise an issue.\n\nWe don't want you to spend time on a PR or feature that ultimately doesn't get merged because it doesn't fit with the project goals, or the design doesn't work for some reason.\n\nFor issues, it really helps if you provide a reproduction repo, or can create a failing unit test to describe the behaviour.\n\nIn designs, we need to consider:\n\n* Backwards compatibility - Not changing the public API between releases, introducing gradual deprecation - don't break people's code.\n* Correctness over time - How can we reduce the risk of defects both now, and in future releases?\n* Threat model - How could each change be used to inject vulnerabilities into web pages?\n* Go version - We target the oldest supported version of Go as per https://go.dev/doc/devel/release\n* Automatic migration - If we need to force through a change.\n* Compile time vs runtime errors - Prefer compile time.\n* Documentation - New features are only useful if people can understand the new feature, what would the documentation look like?\n* Examples - How will we demonstrate the feature?\n\n## Project structure\n\ntempl is structured into a few areas:\n\n### Parser `./parser`\n\nThe parser directory currently contains both v1 and v2 parsers.\n\nThe v1 parser is not maintained, it's only used to migrate v1 code over to the v2 syntax.\n\nThe parser is responsible for parsing templ files into an object model. The types that make up the object model are in `types.go`. Automatic formatting of the types is tested in `types_test.go`.\n\nA templ file is parsed into the `TemplateFile` struct object model.\n\n```go\ntype TemplateFile struct {\n\t// Header contains comments or whitespace at the top of the file.\n\tHeader []GoExpression\n\t// Package expression.\n\tPackage Package\n\t// Nodes in the file.\n\tNodes []TemplateFileNode\n}\n```\n\nParsers are individually tested using two types of unit test.\n\nOne test covers the successful parsing of text into an object. For example, the `HTMLCommentParser` test checks for successful patterns.\n\n```go\nfunc TestHTMLCommentParser(t *testing.T) {\n\tvar tests = []struct {\n\t\tname     string\n\t\tinput    string\n\t\texpected HTMLComment\n\t}{\n\t\t{\n\t\t\tname:  \"comment - single line\",\n\t\t\tinput: `<!-- single line comment -->`,\n\t\t\texpected: HTMLComment{\n\t\t\t\tContents: \" single line comment \",\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname:  \"comment - no whitespace\",\n\t\t\tinput: `<!--no whitespace between sequence open and close-->`,\n\t\t\texpected: HTMLComment{\n\t\t\t\tContents: \"no whitespace between sequence open and close\",\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname: \"comment - multiline\",\n\t\t\tinput: `<!-- multiline\n\t\t\t\t\t\t\t\tcomment\n\t\t\t\t\t-->`,\n\t\t\texpected: HTMLComment{\n\t\t\t\tContents: ` multiline\n\t\t\t\t\t\t\t\tcomment\n\t\t\t\t\t`,\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname:  \"comment - with tag\",\n\t\t\tinput: `<!-- <p class=\"test\">tag</p> -->`,\n\t\t\texpected: HTMLComment{\n\t\t\t\tContents: ` <p class=\"test\">tag</p> `,\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tname:  \"comments can contain tags\",\n\t\t\tinput: `<!-- <div> hello world </div> -->`,\n\t\t\texpected: HTMLComment{\n\t\t\t\tContents: ` <div> hello world </div> `,\n\t\t\t},\n\t\t},\n\t}\n\tfor _, tt := range tests {\n\t\ttt := tt\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tinput := parse.NewInput(tt.input)\n\t\t\tresult, ok, err := htmlComment.Parse(input)\n\t\t\tif err != nil {\n\t\t\t\tt.Fatalf(\"parser error: %v\", err)\n\t\t\t}\n\t\t\tif !ok {\n\t\t\t\tt.Fatalf(\"failed to parse at %d\", input.Index())\n\t\t\t}\n\t\t\tif diff := cmp.Diff(tt.expected, result); diff != \"\" {\n\t\t\t\tt.Errorf(diff)\n\t\t\t}\n\t\t})\n\t}\n}\n```\n\nAlongside each success test, is a similar test to check that invalid syntax is detected.\n\n```go\nfunc TestHTMLCommentParserErrors(t *testing.T) {\n\tvar tests = []struct {\n\t\tname     string\n\t\tinput    string\n\t\texpected error\n\t}{\n\t\t{\n\t\t\tname:  \"unclosed HTML comment\",\n\t\t\tinput: `<!-- unclosed HTML comment`,\n\t\t\texpected: parse.Error(\"expected end comment literal '-->' not found\",\n\t\t\t\tparse.Position{\n\t\t\t\t\tIndex: 26,\n\t\t\t\t\tLine:  0,\n\t\t\t\t\tCol:   26,\n\t\t\t\t}),\n\t\t},\n\t\t{\n\t\t\tname:  \"comment in comment\",\n\t\t\tinput: `<!-- <-- other --> -->`,\n\t\t\texpected: parse.Error(\"comment contains invalid sequence '--'\", parse.Position{\n\t\t\t\tIndex: 8,\n\t\t\t\tLine:  0,\n\t\t\t\tCol:   8,\n\t\t\t}),\n\t\t},\n\t}\n\tfor _, tt := range tests {\n\t\ttt := tt\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tinput := parse.NewInput(tt.input)\n\t\t\t_, _, err := htmlComment.Parse(input)\n\t\t\tif diff := cmp.Diff(tt.expected, err); diff != \"\" {\n\t\t\t\tt.Error(diff)\n\t\t\t}\n\t\t})\n\t}\n}\n```\n\n### Generator\n\nThe generator takes the object model and writes out Go code that produces the expected output. Any changes to Go code output by templ are made in this area.\n\nTesting of the generator is carried out by creating a templ file, and a matching expected output file.\n\nFor example, `./generator/test-a-href` contains a templ file of:\n\n```templ\npackage testahref\n\ntempl render() {\n\t<a href=\"javascript:alert(&#39;unaffected&#39;);\">Ignored</a>\n\t<a href={ templ.URL(\"javascript:alert('should be sanitized')\") }>Sanitized</a>\n\t<a href={ templ.SafeURL(\"javascript:alert('should not be sanitized')\") }>Unsanitized</a>\n}\n```\n\nIt also contains an expected output file.\n\n```html\n<a href=\"javascript:alert(&#39;unaffected&#39;);\">Ignored</a>\n<a href=\"about:invalid#TemplFailedSanitizationURL\">Sanitized</a>\n<a href=\"javascript:alert(&#39;should not be sanitized&#39;)\">Unsanitized</a>\n```\n\nThese tests contribute towards the code coverage metrics by building an instrumented test CLI program. See the `test-cover` task in the `README.md` file.\n\n### CLI\n\nThe command line interface for templ is used to generate Go code from templ files, format templ files, and run the LSP.\n\nThe code for this is at `./cmd/templ`.\n\nTesting of the templ command line is done with unit tests to check the argument parsing.\n\nThe `templ generate` command is tested by generating templ files in the project, and testing that the expected output HTML is present.\n\n### Runtime\n\nThe runtime is used by generated code, and by template authors, to serve template content over HTTP, and to carry out various operations.\n\nIt is in the root directory of the project at `./runtime.go`. The runtime is unit tested, as well as being tested as part of the `generate` tests.\n\n### LSP\n\nThe LSP is structured within the command line interface, and proxies commands through to the `gopls` LSP.\n\n### Docs\n\nThe docs are a Docusaurus project at `./docs`.\n\n## Coding\n\n### Build tasks\n\ntempl uses the `xc` task runner - https://github.com/joerdav/xc\n\nIf you run `xc` you can get see a list of the development tasks that can be run, or you can read the `README.md` file and see the `Tasks` section.\n\nThe most useful tasks for local development are:\n\n* `install-snapshot` - this builds the templ CLI and installs it into `~/bin`. Ensure that this is in your path.\n* `test` - this regenerates all templates, and runs the unit tests.\n* `fmt` - run the `gofmt` tool to format all Go code.\n* `lint` - run the same linting as run in the CI process.\n* `docs-run` - run the Docusaurus documentation site.\n\n### Commit messages\n\nThe project using https://www.conventionalcommits.org/en/v1.0.0/\n\nExamples:\n\n* `feat: support Go comments in templates, fixes #234\"`\n\n### Coding style\n\n* Reduce nesting - i.e. prefer early returns over an `else` block, as per https://danp.net/posts/reducing-go-nesting/ or https://go.dev/doc/effective_go#if\n* Use line breaks to separate \"paragraphs\" of code - don't use line breaks in between lines, or at the start/end of functions etc.\n* Use the `fmt` and `lint` build tasks to format and lint your code before submitting a PR.\n\n### LLM instructions\n\nSee additional coding standards at `.github/copilot-instructions.md`\n",
+        "bytes": 7872,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/a-h/templ/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nThe latest version of templ is supported.\n\n## Reporting a Vulnerability\n\nUse the \"Security\" tab in GitHub and fill out the \"Report a vulnerability\" form.\n",
+        "bytes": 196,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/a-h/templ/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\nadrianhesketh@hushail.com.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5227,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/a-h/templ/main/docs/README.md",
+        "content": "# Website\n\nThis website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.\n\n### Installation\n\n```\n$ yarn\n```\n\n### Local Development\n\n```\n$ yarn start\n```\n\nThis command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.\n\n### Build\n\n```\n$ yarn build\n```\n\nThis command generates static content into the `build` directory and can be served using any static contents hosting service.\n\n### Deployment\n\nUsing SSH:\n\n```\n$ USE_SSH=true yarn deploy\n```\n\nNot using SSH:\n\n```\n$ GIT_USER=<Your GitHub username> yarn deploy\n```\n\nIf you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.\n",
+        "bytes": 770,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "An HTML templating language for Go that has great developer tooling.",
+        "level": 2,
+        "markdown": "![templ](ide-demo.gif)",
+        "plainText": ""
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "See user documentation at https://templ.guide\n\n<p align=\"center\">\n<a href=\"https://pkg.go.dev/github.com/a-h/templ\"><img src=\"https://pkg.go.dev/badge/github.com/a-h/templ.svg\" alt=\"Go Reference\" /></a>\n<a href=\"https://xcfile.dev\"><img src=\"https://xcfile.dev/badge.svg\" alt=\"xc compatible\" /></a>\n<a href=\"https://raw.githack.com/wiki/a-h/templ/coverage.html\"><img src=\"https://github.com/a-h/templ/wiki/coverage.svg\" alt=\"Go Coverage\" /></a>\n</p>",
+        "plainText": "See user documentation at https://templ.guide"
+      },
+      {
+        "title": "Tasks",
+        "level": 2,
+        "markdown": "### version-set\n\nSet the version of templ to the current version.\n\n```sh\nversion set\n```\n\n### build\n\nBuild a local version.\n\n```sh\nversion set\ncd cmd/templ\ngo build\n```\n\n### install-snapshot\n\nBuild and install current version.\n\n```sh",
+        "plainText": "### version-set Set the version of templ to the current version. sh version set ### build Build a local version. sh version set cd cmd/templ go build ### install-snapshot Build and install current version. sh"
+      },
+      {
+        "title": "version-set",
+        "level": 3,
+        "markdown": "Set the version of templ to the current version.\n\n```sh\nversion set\n```",
+        "plainText": "Set the version of templ to the current version. sh version set"
+      },
+      {
+        "title": "build",
+        "level": 3,
+        "markdown": "Build a local version.\n\n```sh\nversion set\ncd cmd/templ\ngo build\n```",
+        "plainText": "Build a local version. sh version set cd cmd/templ go build"
+      },
+      {
+        "title": "install-snapshot",
+        "level": 3,
+        "markdown": "Build and install current version.\n\n```sh",
+        "plainText": "Build and install current version. sh"
+      },
+      {
+        "title": "Remove templ from the non-standard ~/bin/templ path",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "that this command previously used.",
+        "level": 1,
+        "markdown": "rm -f ~/bin/templ",
+        "plainText": "rm -f ~/bin/templ"
+      },
+      {
+        "title": "Clear LSP logs.",
+        "level": 1,
+        "markdown": "rm -f cmd/templ/lspcmd/*.txt",
+        "plainText": "rm -f cmd/templ/lspcmd/*.txt"
+      },
+      {
+        "title": "Update version.",
+        "level": 1,
+        "markdown": "version set",
+        "plainText": "version set"
+      },
+      {
+        "title": "Install to $GOPATH/bin or $HOME/go/bin",
+        "level": 1,
+        "markdown": "cd cmd/templ && go install\n```\n\n### build-snapshot\n\nUse goreleaser to build the command line binary using goreleaser.\n\n```sh\ngoreleaser build --snapshot --clean\n```\n\n### generate\n\nRun templ generate using local version.\n\n```sh\ngo run ./cmd/templ generate -include-version=false\n```\n\n### test\n\nRun Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./...\n```\n\n### test-short\n\nRun Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./... -short\n```\n\n### test-cover\n\nRun Go tests.\n\n```sh",
+        "plainText": "cd cmd/templ && go install ### build-snapshot Use goreleaser to build the command line binary using goreleaser. sh goreleaser build --snapshot --clean ### generate Run templ generate using local version. sh go run ./cmd/templ generate -include-version=false ### test Run Go tests. sh version set go run ./cmd/templ generate -include-version=false go test ./... ### test-short Run Go tests. sh version set go run ./cmd/templ generate -include-version=false go test ./... -short ### test-cover Run Go tests. sh"
+      },
+      {
+        "title": "build-snapshot",
+        "level": 3,
+        "markdown": "Use goreleaser to build the command line binary using goreleaser.\n\n```sh\ngoreleaser build --snapshot --clean\n```",
+        "plainText": "Use goreleaser to build the command line binary using goreleaser. sh goreleaser build --snapshot --clean"
+      },
+      {
+        "title": "generate",
+        "level": 3,
+        "markdown": "Run templ generate using local version.\n\n```sh\ngo run ./cmd/templ generate -include-version=false\n```",
+        "plainText": "Run templ generate using local version. sh go run ./cmd/templ generate -include-version=false"
+      },
+      {
+        "title": "test",
+        "level": 3,
+        "markdown": "Run Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./...\n```",
+        "plainText": "Run Go tests. sh version set go run ./cmd/templ generate -include-version=false go test ./..."
+      },
+      {
+        "title": "test-short",
+        "level": 3,
+        "markdown": "Run Go tests.\n\n```sh\nversion set\ngo run ./cmd/templ generate -include-version=false\ngo test ./... -short\n```",
+        "plainText": "Run Go tests. sh version set go run ./cmd/templ generate -include-version=false go test ./... -short"
+      },
+      {
+        "title": "test-cover",
+        "level": 3,
+        "markdown": "Run Go tests.\n\n```sh",
+        "plainText": "Run Go tests. sh"
+      },
+      {
+        "title": "Create test profile directories.",
+        "level": 1,
+        "markdown": "mkdir -p coverage/fmt\nmkdir -p coverage/generate\nmkdir -p coverage/version\nmkdir -p coverage/unit",
+        "plainText": "mkdir -p coverage/fmt mkdir -p coverage/generate mkdir -p coverage/version mkdir -p coverage/unit"
+      },
+      {
+        "title": "Build the test binary.",
+        "level": 1,
+        "markdown": "go build -cover -o ./coverage/templ-cover ./cmd/templ",
+        "plainText": "go build -cover -o ./coverage/templ-cover ./cmd/templ"
+      },
+      {
+        "title": "Run the covered generate command.",
+        "level": 1,
+        "markdown": "GOCOVERDIR=coverage/fmt ./coverage/templ-cover fmt .\nGOCOVERDIR=coverage/generate ./coverage/templ-cover generate -include-version=false\nGOCOVERDIR=coverage/version ./coverage/templ-cover version",
+        "plainText": "GOCOVERDIR=coverage/fmt ./coverage/templ-cover fmt . GOCOVERDIR=coverage/generate ./coverage/templ-cover generate -include-version=false GOCOVERDIR=coverage/version ./coverage/templ-cover version"
+      },
+      {
+        "title": "Run the unit tests.",
+        "level": 1,
+        "markdown": "go test -cover ./... -coverpkg ./... -args -test.gocoverdir=\"$PWD/coverage/unit\"",
+        "plainText": "go test -cover ./... -coverpkg ./... -args -test.gocoverdir=\"$PWD/coverage/unit\""
+      },
+      {
+        "title": "Display the combined percentage.",
+        "level": 1,
+        "markdown": "go tool covdata percent -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit",
+        "plainText": "go tool covdata percent -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit"
+      },
+      {
+        "title": "Generate a text coverage profile for tooling to use.",
+        "level": 1,
+        "markdown": "go tool covdata textfmt -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit -o coverage.out",
+        "plainText": "go tool covdata textfmt -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit -o coverage.out"
+      },
+      {
+        "title": "Print total",
+        "level": 1,
+        "markdown": "go tool cover -func coverage.out | grep total\n```\n\n### test-cover-watch\n\n```sh\ngotestsum --watch -- -coverprofile=coverage.out\n```\n\n### test-fuzz\n\nRun each fuzz test for FUZZTIME (default 120s).\n\n```sh\n./parser/v2/fuzz.sh\n./parser/v2/goexpression/fuzz.sh\n./runtime/fuzzing/fuzz.sh\n./internal/jstokenizer/fuzzing/fuzz.sh\n```\n\n### test-fuzz-corpus\n\nRun the runtime and JavaScript tokenizer fuzz tests against their seed and committed corpora, without fuzzing. These fuzz tests are in separate modules, so that their JavaScript engine and parser dependencies are not dependencies of templ, and `go test ./...` in the root module doesn't run them. The parser fuzz tests are in the root module, so `test` and `test-cover` run their corpora.\n\n```sh\n(cd runtime/fuzzing && go test ./...) &&\n\t(cd internal/jstokenizer/fuzzing && go test ./...)\n```\n\n### benchmark\n\nRun benchmarks.\n\n```sh\ngo run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem\n```\n\n### benchmark-fmt\n\nRun the templ fmt benchmarks, which include the time taken by prettier.\n\n```sh\ngo test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x\n```\n\n### fmt\n\nFormat all Go and templ code.\n\n```sh\ngofmt -s -w .\ngo run ./cmd/templ fmt .\n```\n\n### lint\n\nRun the lint operations that are run as part of the CI.\n\n```sh\ngolangci-lint run --verbose\n```\n\n### vulncheck\n\nCheck for known vulnerabilities in dependencies that templ calls.\n\n```sh\ngovulncheck ./...\n```\n\n### bump-deps\n\nUpdate Go dependencies in the root module and the fuzzing modules, then update the vendor hash in flake.nix. The fuzzing modules replace templ with the root module, so they must be tidied whenever the root module's dependencies change.\n\n```sh\ngo get -u ./...\ngo mod tidy\n(cd runtime/fuzzing && go get -u ./... && go mod tidy)\n(cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy)\nnix-update --flake --version=skip templ\n```\n\n### ensure-generated\n\nEnsure that templ files have been generated with the local version of templ, and that those files have been added to git.\n\nRequires: generate\n\n```sh\ngit diff --exit-code\n```\n\n### push-release-tag\n\nPush a semantic version number to GitHub to trigger the release process.\n\n```sh\nversion push --prefix=\"v\"\n```\n\n### docs-run\n\nRun the development server.\n\nDirectory: docs\n\n```sh\nnpm run start\n```\n\n### docs-build\n\nBuild production docs site.\n\nDirectory: docs\n\n```sh\nnpm run build\n```",
+        "plainText": "go tool cover -func coverage.out | grep total ### test-cover-watch sh gotestsum --watch -- -coverprofile=coverage.out ### test-fuzz Run each fuzz test for FUZZTIME (default 120s). sh ./parser/v2/fuzz.sh ./parser/v2/goexpression/fuzz.sh ./runtime/fuzzing/fuzz.sh ./internal/jstokenizer/fuzzing/fuzz.sh ### test-fuzz-corpus Run the runtime and JavaScript tokenizer fuzz tests against their seed and committed corpora, without fuzzing. These fuzz tests are in separate modules, so that their JavaScript engine and parser dependencies are not dependencies of templ, and go test ./... in the root module doesn't run them. The parser fuzz tests are in the root module, so test and test-cover run their corpora. sh (cd runtime/fuzzing && go test ./...) && (cd internal/jstokenizer/fuzzing && go test ./...) ### benchmark Run benchmarks. sh go run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem ### benchmark-fmt Run the templ fmt benchmarks, which include the time taken by prettier. sh go test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x ### fmt Format all Go and templ code. sh gofmt -s -w . go run ./cmd/templ fmt . ### lint Run the lint operations that are run as part of the CI. sh golangci-lint run --verbose ### vulncheck Check for known vulnerabilities in dependencies that templ calls. sh govulncheck ./... ### bump-deps Update Go dependencies in the root module and the fuzzing modules, then update the vendor hash in flake.nix. The fuzzing modules replace templ with the root module, so they must be tidied whenever the root module's dependencies change. sh go get -u ./... go mod tidy (cd runtime/fuzzing && go get -u ./... && go mod tidy) (cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy) nix-update --flake --version=skip templ ### ensure-generated Ensure that templ files have been generated with the local version of templ, and that those files have been added to git. Requires: generate sh git diff --exit-code ### push-release-tag Push a semantic version number to GitHub to trigger the release process. sh version push --prefix=\"v\" ### docs-run Run the development server. Directory: docs sh npm run start ### docs-build Build production docs site. Directory: docs sh npm run build"
+      },
+      {
+        "title": "test-cover-watch",
+        "level": 3,
+        "markdown": "```sh\ngotestsum --watch -- -coverprofile=coverage.out\n```",
+        "plainText": "sh gotestsum --watch -- -coverprofile=coverage.out"
+      },
+      {
+        "title": "test-fuzz",
+        "level": 3,
+        "markdown": "Run each fuzz test for FUZZTIME (default 120s).\n\n```sh\n./parser/v2/fuzz.sh\n./parser/v2/goexpression/fuzz.sh\n./runtime/fuzzing/fuzz.sh\n./internal/jstokenizer/fuzzing/fuzz.sh\n```",
+        "plainText": "Run each fuzz test for FUZZTIME (default 120s). sh ./parser/v2/fuzz.sh ./parser/v2/goexpression/fuzz.sh ./runtime/fuzzing/fuzz.sh ./internal/jstokenizer/fuzzing/fuzz.sh"
+      },
+      {
+        "title": "test-fuzz-corpus",
+        "level": 3,
+        "markdown": "Run the runtime and JavaScript tokenizer fuzz tests against their seed and committed corpora, without fuzzing. These fuzz tests are in separate modules, so that their JavaScript engine and parser dependencies are not dependencies of templ, and `go test ./...` in the root module doesn't run them. The parser fuzz tests are in the root module, so `test` and `test-cover` run their corpora.\n\n```sh\n(cd runtime/fuzzing && go test ./...) &&\n\t(cd internal/jstokenizer/fuzzing && go test ./...)\n```",
+        "plainText": "Run the runtime and JavaScript tokenizer fuzz tests against their seed and committed corpora, without fuzzing. These fuzz tests are in separate modules, so that their JavaScript engine and parser dependencies are not dependencies of templ, and go test ./... in the root module doesn't run them. The parser fuzz tests are in the root module, so test and test-cover run their corpora. sh (cd runtime/fuzzing && go test ./...) && (cd internal/jstokenizer/fuzzing && go test ./...)"
+      },
+      {
+        "title": "benchmark",
+        "level": 3,
+        "markdown": "Run benchmarks.\n\n```sh\ngo run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem\n```",
+        "plainText": "Run benchmarks. sh go run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem"
+      },
+      {
+        "title": "benchmark-fmt",
+        "level": 3,
+        "markdown": "Run the templ fmt benchmarks, which include the time taken by prettier.\n\n```sh\ngo test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x\n```",
+        "plainText": "Run the templ fmt benchmarks, which include the time taken by prettier. sh go test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x"
+      },
+      {
+        "title": "fmt",
+        "level": 3,
+        "markdown": "Format all Go and templ code.\n\n```sh\ngofmt -s -w .\ngo run ./cmd/templ fmt .\n```",
+        "plainText": "Format all Go and templ code. sh gofmt -s -w . go run ./cmd/templ fmt ."
+      },
+      {
+        "title": "lint",
+        "level": 3,
+        "markdown": "Run the lint operations that are run as part of the CI.\n\n```sh\ngolangci-lint run --verbose\n```",
+        "plainText": "Run the lint operations that are run as part of the CI. sh golangci-lint run --verbose"
+      },
+      {
+        "title": "vulncheck",
+        "level": 3,
+        "markdown": "Check for known vulnerabilities in dependencies that templ calls.\n\n```sh\ngovulncheck ./...\n```",
+        "plainText": "Check for known vulnerabilities in dependencies that templ calls. sh govulncheck ./..."
+      },
+      {
+        "title": "bump-deps",
+        "level": 3,
+        "markdown": "Update Go dependencies in the root module and the fuzzing modules, then update the vendor hash in flake.nix. The fuzzing modules replace templ with the root module, so they must be tidied whenever the root module's dependencies change.\n\n```sh\ngo get -u ./...\ngo mod tidy\n(cd runtime/fuzzing && go get -u ./... && go mod tidy)\n(cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy)\nnix-update --flake --version=skip templ\n```",
+        "plainText": "Update Go dependencies in the root module and the fuzzing modules, then update the vendor hash in flake.nix. The fuzzing modules replace templ with the root module, so they must be tidied whenever the root module's dependencies change. sh go get -u ./... go mod tidy (cd runtime/fuzzing && go get -u ./... && go mod tidy) (cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy) nix-update --flake --version=skip templ"
+      },
+      {
+        "title": "ensure-generated",
+        "level": 3,
+        "markdown": "Ensure that templ files have been generated with the local version of templ, and that those files have been added to git.\n\nRequires: generate\n\n```sh\ngit diff --exit-code\n```",
+        "plainText": "Ensure that templ files have been generated with the local version of templ, and that those files have been added to git. Requires: generate sh git diff --exit-code"
+      },
+      {
+        "title": "push-release-tag",
+        "level": 3,
+        "markdown": "Push a semantic version number to GitHub to trigger the release process.\n\n```sh\nversion push --prefix=\"v\"\n```",
+        "plainText": "Push a semantic version number to GitHub to trigger the release process. sh version push --prefix=\"v\""
+      },
+      {
+        "title": "docs-run",
+        "level": 3,
+        "markdown": "Run the development server.\n\nDirectory: docs\n\n```sh\nnpm run start\n```",
+        "plainText": "Run the development server. Directory: docs sh npm run start"
+      },
+      {
+        "title": "docs-build",
+        "level": 3,
+        "markdown": "Build production docs site.\n\nDirectory: docs\n\n```sh\nnpm run build\n```",
+        "plainText": "Build production docs site. Directory: docs sh npm run build"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "version set",
+        "lineStart": 25,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "version set\ncd cmd/templ\ngo build",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "# Remove templ from the non-standard ~/bin/templ path\n# that this command previously used.\nrm -f ~/bin/templ\n# Clear LSP logs.\nrm -f cmd/templ/lspcmd/*.txt\n# Update version.\nversion set\n# Install to $GOPATH/bin or $HOME/go/bin\ncd cmd/templ && go install",
+        "lineStart": 43,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "goreleaser build --snapshot --clean",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "sh",
+        "code": "go run ./cmd/templ generate -include-version=false",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "sh",
+        "code": "version set\ngo run ./cmd/templ generate -include-version=false\ngo test ./...",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "version set\ngo run ./cmd/templ generate -include-version=false\ngo test ./... -short",
+        "lineStart": 85,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "sh",
+        "code": "# Create test profile directories.\nmkdir -p coverage/fmt\nmkdir -p coverage/generate\nmkdir -p coverage/version\nmkdir -p coverage/unit\n# Build the test binary.\ngo build -cover -o ./coverage/templ-cover ./cmd/templ\n# Run the covered generate command.\nGOCOVERDIR=coverage/fmt ./coverage/templ-cover fmt .\nGOCOVERDIR=coverage/generate ./coverage/templ-cover generate -include-version=false\nGOCOVERDIR=coverage/version ./coverage/templ-cover version\n# Run the unit tests.\ngo test -cover ./... -coverpkg ./... -args -test.gocoverdir=\"$PWD/coverage/unit\"\n# Display the combined percentage.\ngo tool covdata percent -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit\n# Generate a text coverage profile for tooling to use.\ngo tool covdata textfmt -i=./coverage/fmt,./coverage/generate,./coverage/version,./coverage/unit -o coverage.out\n# Print total\ngo tool cover -func coverage.out | grep total",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "gotestsum --watch -- -coverprofile=coverage.out",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "./parser/v2/fuzz.sh\n./parser/v2/goexpression/fuzz.sh\n./runtime/fuzzing/fuzz.sh\n./internal/jstokenizer/fuzzing/fuzz.sh",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "(cd runtime/fuzzing && go test ./...) &&\n\t(cd internal/jstokenizer/fuzzing && go test ./...)",
+        "lineStart": 138,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "sh",
+        "code": "go run ./cmd/templ generate -include-version=false && go test ./... -bench=. -benchmem",
+        "lineStart": 147,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "sh",
+        "code": "go test ./internal/format -run '^$' -bench BenchmarkTempl -benchtime 3x",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "sh",
+        "code": "gofmt -s -w .\ngo run ./cmd/templ fmt .",
+        "lineStart": 163,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "sh",
+        "code": "golangci-lint run --verbose",
+        "lineStart": 172,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "sh",
+        "code": "govulncheck ./...",
+        "lineStart": 180,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "sh",
+        "code": "go get -u ./...\ngo mod tidy\n(cd runtime/fuzzing && go get -u ./... && go mod tidy)\n(cd internal/jstokenizer/fuzzing && go get -u ./... && go mod tidy)\nnix-update --flake --version=skip templ",
+        "lineStart": 188,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "sh",
+        "code": "git diff --exit-code",
+        "lineStart": 202,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "sh",
+        "code": "version push --prefix=\"v\"",
+        "lineStart": 210,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "sh",
+        "code": "npm run start",
+        "lineStart": 220,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "sh",
+        "code": "npm run build",
+        "lineStart": 230,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

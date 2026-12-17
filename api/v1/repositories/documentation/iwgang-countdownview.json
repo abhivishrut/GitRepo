@@ -1,0 +1,119 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-iwgang-countdownview",
+    "slug": "iwgang-countdownview",
+    "fullName": "iwgang/CountdownView",
+    "repositoryUrl": "https://github.com/iwgang/CountdownView",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/iwgang/CountdownView/master/README.md",
+      "bytes": 4543,
+      "truncated": false,
+      "content": "[![Android Gems](http://www.android-gems.com/badge/iwgang/CountdownView.svg?branch=master)](http://www.android-gems.com/lib/iwgang/CountdownView)\r\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-CountdownView-brightgreen.svg?style=flat)](http://android-arsenal.com/details/1/2641) \r\n[![@iwgang](https://img.shields.io/badge/weibo-%40iwgang-blue.svg)](http://weibo.com/iwgang)\r\n\r\n#### [中文](https://github.com/iwgang/CountdownView/blob/master/README_CN.md)\r\n\r\n\r\n# CountdownView\r\nAndroid countdown view，use canvas draw，supports multiple styles\r\n\r\n[Download demo apk](https://raw.githubusercontent.com/iwgang/CountdownView/master/demoapk/Demo_2.1.apk)\r\n\r\n### Screenshot\r\n<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_main.png\" width=\"400px\" height=\"650px\"/>\r\n\r\n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config.gif) \r\n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config2.gif)  \r\n\r\n<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_list.jpg\" width=\"400px\" height=\"650px\"/>\r\n\r\n### Gradle\r\n    compile 'com.github.iwgang:countdownview:2.1.6'\r\n\r\n### Code\r\n```\r\nCountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1);\r\nmCvCountdownView.start(995550000); // Millisecond\r\n\r\n// or\r\nfor (int time=0; time<1000; time++) {\r\n    mCvCountdownView.updateShow(time);\r\n}\r\n```\r\n\r\n### Layout\r\n``` xml\r\n<cn.iwgang.countdownview.CountdownView\r\n    android:layout_width=\"wrap_content\"\r\n    android:layout_height=\"wrap_content\"\r\n    app:isHideTimeBackground=\"true\"\r\n    app:isShowDay=\"true\"\r\n    app:isShowHour=\"true\"\r\n    app:isShowMinute=\"true\"\r\n    app:isShowSecond=\"true\"\r\n    app:isShowMillisecond=\"true\"\r\n    app:timeTextColor=\"#000000\"\r\n    app:timeTextSize=\"22sp\"\r\n    app:isTimeTextBold=\"true\"\r\n    app:suffixGravity=\"bottom\"\r\n    app:suffixTextColor=\"#000000\"\r\n    app:suffixTextSize=\"12sp\"\r\n    app:suffixHour=\"时\"\r\n    app:suffixMinute=\"分\"\r\n    app:suffixSecond=\"秒\"\r\n    app:suffixMillisecond=\"毫秒\" />\r\n```\r\n\r\n### Customization\r\n| attr | type | default|\r\n| --------   | :-----:  | :----: |\r\n|isHideTimeBackground | boolean | true|\r\n|timeBgColor  | color      | #444444|\r\n|timeBgSize   | dimension  | timeSize + 2dp * 4|\r\n|timeBgRadius | dimension  | 0|\r\n|isShowTimeBgDivisionLine | boolean  | true|\r\n|timeBgDivisionLineColor | color | #30FFFFFF|\r\n|timeBgDivisionLineSize  | dimension | 0.5dp|\r\n|timeTextSize   | dimension | 12sp | \r\n|timeTextColor  | color | #000000|\r\n|isTimeTextBold | boolean | false|\r\n|isShowDay  | boolean | auto show (has value show if not hide)|\r\n|isShowHour  | boolean | auto show (has value show if not hide)|\r\n|isShowMinute  | boolean | true|\r\n|isShowSecond  | boolean | true|\r\n|isShowMillisecond  | boolean | false|\r\n|isConvertDaysToHours | boolean | false|\r\n|suffixTextSize | dimension | 12sp|\r\n|suffixTextColor  | color | #000000|\r\n|isSuffixTextBold  | boolean | false|\r\n|suffixGravity | 'top' or 'center' or 'bottom' | 'center'|\r\n|suffix | string | ':'|\r\n|suffixDay  | string | null|\r\n|suffixHour  | string | null|\r\n|suffixMinute  | string | null|\r\n|suffixSecond  | string | null|\r\n|suffixMillisecond  | string | null|\r\n|suffixLRMargin  | dimension | left 3dp right 3dp|\r\n|suffixDayLeftMargin | dimension | 0|\r\n|suffixDayRightMargin  | dimension | 0|\r\n|suffixHourLeftMargin  | dimension | 0|\r\n|suffixHourRightMargin  | dimension | 0|\r\n|suffixMinuteLeftMargin | dimension | 0|\r\n|suffixMinuteRightMargin  | dimension | 0|\r\n|suffixSecondLeftMargin  | dimension | 0|\r\n|suffixSecondRightMargin  | dimension | 0|\r\n|suffixMillisecondLeftMargin | dimension | 0|\r\n|isShowTimeBgBorder | boolean | false|\r\n|timeBgBorderColor  | color | #000000|\r\n|timeBgBorderSize  | dimension | 1dp|\r\n|timeBgBorderRadius  | dimension | 0|\r\n\r\n### Other\r\n* **Multiple countdownView specified value**\r\n```\r\n    // step 1\r\n    mCvCountdownView.setTag(R.id.name, uid);\r\n    // step 2\r\n    @Override\r\n    public void onEnd(CountdownView cv) {\r\n        Object nameTag = cv.getTag(R.id.uid);\r\n        if (null != nameTag) {\r\n            Log.i(TAG, \"name = \" + nameTag.toString());\r\n        }\r\n    }\r\n```\r\n* **Dynamic show**\r\n```\r\n    dynamicShow(DynamicConfig dynamicConfig)\r\n```\r\n* **Countdown complete callback**\r\n```\r\n    setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener);\r\n```\r\n* **Interval callback**\r\n```\r\n    setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);\r\n```\r\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "[中文](https://github.com/iwgang/CountdownView/blob/master/README_CN.md)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "CountdownView",
+        "level": 1,
+        "markdown": "Android countdown view，use canvas draw，supports multiple styles\n\n[Download demo apk](https://raw.githubusercontent.com/iwgang/CountdownView/master/demoapk/Demo_2.1.apk)\n\n### Screenshot\n<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_main.png\" width=\"400px\" height=\"650px\"/>\n\n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config.gif) \n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config2.gif)  \n\n<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_list.jpg\" width=\"400px\" height=\"650px\"/>\n\n### Gradle\n    compile 'com.github.iwgang:countdownview:2.1.6'\n\n### Code\n```\nCountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1);\nmCvCountdownView.start(995550000); // Millisecond\n\n// or\nfor (int time=0; time<1000; time++) {\n    mCvCountdownView.updateShow(time);\n}\n```\n\n### Layout\n``` xml\n<cn.iwgang.countdownview.CountdownView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    app:isHideTimeBackground=\"true\"\n    app:isShowDay=\"true\"\n    app:isShowHour=\"true\"\n    app:isShowMinute=\"true\"\n    app:isShowSecond=\"true\"\n    app:isShowMillisecond=\"true\"\n    app:timeTextColor=\"#000000\"\n    app:timeTextSize=\"22sp\"\n    app:isTimeTextBold=\"true\"\n    app:suffixGravity=\"bottom\"\n    app:suffixTextColor=\"#000000\"\n    app:suffixTextSize=\"12sp\"\n    app:suffixHour=\"时\"\n    app:suffixMinute=\"分\"\n    app:suffixSecond=\"秒\"\n    app:suffixMillisecond=\"毫秒\" />\n```\n\n### Customization\n| attr | type | default|\n| --------   | :-----:  | :----: |\n|isHideTimeBackground | boolean | true|\n|timeBgColor  | color      | #444444|\n|timeBgSize   | dimension  | timeSize + 2dp * 4|\n|timeBgRadius | dimension  | 0|\n|isShowTimeBgDivisionLine | boolean  | true|\n|timeBgDivisionLineColor | color | #30FFFFFF|\n|timeBgDivisionLineSize  | dimension | 0.5dp|\n|timeTextSize   | dimension | 12sp | \n|timeTextColor  | color | #000000|\n|isTimeTextBold | boolean | false|\n|isShowDay  | boolean | auto show (has value show if not hide)|\n|isShowHour  | boolean | auto show (has value show if not hide)|\n|isShowMinute  | boolean | true|\n|isShowSecond  | boolean | true|\n|isShowMillisecond  | boolean | false|\n|isConvertDaysToHours | boolean | false|\n|suffixTextSize | dimension | 12sp|\n|suffixTextColor  | color | #000000|\n|isSuffixTextBold  | boolean | false|\n|suffixGravity | 'top' or 'center' or 'bottom' | 'center'|\n|suffix | string | ':'|\n|suffixDay  | string | null|\n|suffixHour  | string | null|\n|suffixMinute  | string | null|\n|suffixSecond  | string | null|\n|suffixMillisecond  | string | null|\n|suffixLRMargin  | dimension | left 3dp right 3dp|\n|suffixDayLeftMargin | dimension | 0|\n|suffixDayRightMargin  | dimension | 0|\n|suffixHourLeftMargin  | dimension | 0|\n|suffixHourRightMargin  | dimension | 0|\n|suffixMinuteLeftMargin | dimension | 0|\n|suffixMinuteRightMargin  | dimension | 0|\n|suffixSecondLeftMargin  | dimension | 0|\n|suffixSecondRightMargin  | dimension | 0|\n|suffixMillisecondLeftMargin | dimension | 0|\n|isShowTimeBgBorder | boolean | false|\n|timeBgBorderColor  | color | #000000|\n|timeBgBorderSize  | dimension | 1dp|\n|timeBgBorderRadius  | dimension | 0|\n\n### Other\n* **Multiple countdownView specified value**\n```\n    // step 1\n    mCvCountdownView.setTag(R.id.name, uid);\n    // step 2\n    @Override\n    public void onEnd(CountdownView cv) {\n        Object nameTag = cv.getTag(R.id.uid);\n        if (null != nameTag) {\n            Log.i(TAG, \"name = \" + nameTag.toString());\n        }\n    }\n```\n* **Dynamic show**\n```\n    dynamicShow(DynamicConfig dynamicConfig)\n```\n* **Countdown complete callback**\n```\n    setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener);\n```\n* **Interval callback**\n```\n    setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);\n```",
+        "plainText": "Android countdown view，use canvas draw，supports multiple styles Download demo apk ### Screenshot ### Gradle compile 'com.github.iwgang:countdownview:2.1.6' ### Code CountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1); mCvCountdownView.start(995550000); // Millisecond // or for (int time=0; time ### Customization | attr | type | default| | -------- | :-----: | :----: | |isHideTimeBackground | boolean | true| |timeBgColor | color | #444444| |timeBgSize | dimension | timeSize + 2dp * 4| |timeBgRadius | dimension | 0| |isShowTimeBgDivisionLine | boolean | true| |timeBgDivisionLineColor | color | #30FFFFFF| |timeBgDivisionLineSize | dimension | 0.5dp| |timeTextSize | dimension | 12sp | |timeTextColor | color | #000000| |isTimeTextBold | boolean | false| |isShowDay | boolean | auto show (has value show if not hide)| |isShowHour | boolean | auto show (has value show if not hide)| |isShowMinute | boolean | true| |isShowSecond | boolean | true| |isShowMillisecond | boolean | false| |isConvertDaysToHours | boolean | false| |suffixTextSize | dimension | 12sp| |suffixTextColor | color | #000000| |isSuffixTextBold | boolean | false| |suffixGravity | 'top' or 'center' or 'bottom' | 'center'| |suffix | string | ':'| |suffixDay | string | null| |suffixHour | string | null| |suffixMinute | string | null| |suffixSecond | string | null| |suffixMillisecond | string | null| |suffixLRMargin | dimension | left 3dp right 3dp| |suffixDayLeftMargin | dimension | 0| |suffixDayRightMargin | dimension | 0| |suffixHourLeftMargin | dimension | 0| |suffixHourRightMargin | dimension | 0| |suffixMinuteLeftMargin | dimension | 0| |suffixMinuteRightMargin | dimension | 0| |suffixSecondLeftMargin | dimension | 0| |suffixSecondRightMargin | dimension | 0| |suffixMillisecondLeftMargin | dimension | 0| |isShowTimeBgBorder | boolean | false| |timeBgBorderColor | color | #000000| |timeBgBorderSize | dimension | 1dp| |timeBgBorderRadius | dimension | 0| ### Other * **Multiple countdownView specified value** // step 1 mCvCountdownView.setTag(R.id.name, uid); // step 2 @Override public void onEnd(CountdownView cv) { Object nameTag = cv.getTag(R.id.uid); if (null != nameTag) { Log.i(TAG, \"name = \" + nameTag.toString()); } } * **Dynamic show** dynamicShow(DynamicConfig dynamicConfig) * **Countdown complete callback** setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener); * **Interval callback** setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);"
+      },
+      {
+        "title": "Screenshot",
+        "level": 3,
+        "markdown": "<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_main.png\" width=\"400px\" height=\"650px\"/>\n\n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config.gif) \n![](https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/g_config2.gif)  \n\n<img src=\"https://raw.githubusercontent.com/iwgang/CountdownView/master/screenshot/s_list.jpg\" width=\"400px\" height=\"650px\"/>",
+        "plainText": ""
+      },
+      {
+        "title": "Gradle",
+        "level": 3,
+        "markdown": "compile 'com.github.iwgang:countdownview:2.1.6'",
+        "plainText": "compile 'com.github.iwgang:countdownview:2.1.6'"
+      },
+      {
+        "title": "Code",
+        "level": 3,
+        "markdown": "```\nCountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1);\nmCvCountdownView.start(995550000); // Millisecond\n\n// or\nfor (int time=0; time<1000; time++) {\n    mCvCountdownView.updateShow(time);\n}\n```",
+        "plainText": "CountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1); mCvCountdownView.start(995550000); // Millisecond // or for (int time=0; time<1000; time++) { mCvCountdownView.updateShow(time); }"
+      },
+      {
+        "title": "Layout",
+        "level": 3,
+        "markdown": "``` xml\n<cn.iwgang.countdownview.CountdownView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    app:isHideTimeBackground=\"true\"\n    app:isShowDay=\"true\"\n    app:isShowHour=\"true\"\n    app:isShowMinute=\"true\"\n    app:isShowSecond=\"true\"\n    app:isShowMillisecond=\"true\"\n    app:timeTextColor=\"#000000\"\n    app:timeTextSize=\"22sp\"\n    app:isTimeTextBold=\"true\"\n    app:suffixGravity=\"bottom\"\n    app:suffixTextColor=\"#000000\"\n    app:suffixTextSize=\"12sp\"\n    app:suffixHour=\"时\"\n    app:suffixMinute=\"分\"\n    app:suffixSecond=\"秒\"\n    app:suffixMillisecond=\"毫秒\" />\n```",
+        "plainText": "xml"
+      },
+      {
+        "title": "Customization",
+        "level": 3,
+        "markdown": "| attr | type | default|\n| --------   | :-----:  | :----: |\n|isHideTimeBackground | boolean | true|\n|timeBgColor  | color      | #444444|\n|timeBgSize   | dimension  | timeSize + 2dp * 4|\n|timeBgRadius | dimension  | 0|\n|isShowTimeBgDivisionLine | boolean  | true|\n|timeBgDivisionLineColor | color | #30FFFFFF|\n|timeBgDivisionLineSize  | dimension | 0.5dp|\n|timeTextSize   | dimension | 12sp | \n|timeTextColor  | color | #000000|\n|isTimeTextBold | boolean | false|\n|isShowDay  | boolean | auto show (has value show if not hide)|\n|isShowHour  | boolean | auto show (has value show if not hide)|\n|isShowMinute  | boolean | true|\n|isShowSecond  | boolean | true|\n|isShowMillisecond  | boolean | false|\n|isConvertDaysToHours | boolean | false|\n|suffixTextSize | dimension | 12sp|\n|suffixTextColor  | color | #000000|\n|isSuffixTextBold  | boolean | false|\n|suffixGravity | 'top' or 'center' or 'bottom' | 'center'|\n|suffix | string | ':'|\n|suffixDay  | string | null|\n|suffixHour  | string | null|\n|suffixMinute  | string | null|\n|suffixSecond  | string | null|\n|suffixMillisecond  | string | null|\n|suffixLRMargin  | dimension | left 3dp right 3dp|\n|suffixDayLeftMargin | dimension | 0|\n|suffixDayRightMargin  | dimension | 0|\n|suffixHourLeftMargin  | dimension | 0|\n|suffixHourRightMargin  | dimension | 0|\n|suffixMinuteLeftMargin | dimension | 0|\n|suffixMinuteRightMargin  | dimension | 0|\n|suffixSecondLeftMargin  | dimension | 0|\n|suffixSecondRightMargin  | dimension | 0|\n|suffixMillisecondLeftMargin | dimension | 0|\n|isShowTimeBgBorder | boolean | false|\n|timeBgBorderColor  | color | #000000|\n|timeBgBorderSize  | dimension | 1dp|\n|timeBgBorderRadius  | dimension | 0|",
+        "plainText": "| attr | type | default| | -------- | :-----: | :----: | |isHideTimeBackground | boolean | true| |timeBgColor | color | #444444| |timeBgSize | dimension | timeSize + 2dp * 4| |timeBgRadius | dimension | 0| |isShowTimeBgDivisionLine | boolean | true| |timeBgDivisionLineColor | color | #30FFFFFF| |timeBgDivisionLineSize | dimension | 0.5dp| |timeTextSize | dimension | 12sp | |timeTextColor | color | #000000| |isTimeTextBold | boolean | false| |isShowDay | boolean | auto show (has value show if not hide)| |isShowHour | boolean | auto show (has value show if not hide)| |isShowMinute | boolean | true| |isShowSecond | boolean | true| |isShowMillisecond | boolean | false| |isConvertDaysToHours | boolean | false| |suffixTextSize | dimension | 12sp| |suffixTextColor | color | #000000| |isSuffixTextBold | boolean | false| |suffixGravity | 'top' or 'center' or 'bottom' | 'center'| |suffix | string | ':'| |suffixDay | string | null| |suffixHour | string | null| |suffixMinute | string | null| |suffixSecond | string | null| |suffixMillisecond | string | null| |suffixLRMargin | dimension | left 3dp right 3dp| |suffixDayLeftMargin | dimension | 0| |suffixDayRightMargin | dimension | 0| |suffixHourLeftMargin | dimension | 0| |suffixHourRightMargin | dimension | 0| |suffixMinuteLeftMargin | dimension | 0| |suffixMinuteRightMargin | dimension | 0| |suffixSecondLeftMargin | dimension | 0| |suffixSecondRightMargin | dimension | 0| |suffixMillisecondLeftMargin | dimension | 0| |isShowTimeBgBorder | boolean | false| |timeBgBorderColor | color | #000000| |timeBgBorderSize | dimension | 1dp| |timeBgBorderRadius | dimension | 0|"
+      },
+      {
+        "title": "Other",
+        "level": 3,
+        "markdown": "* **Multiple countdownView specified value**\n```\n    // step 1\n    mCvCountdownView.setTag(R.id.name, uid);\n    // step 2\n    @Override\n    public void onEnd(CountdownView cv) {\n        Object nameTag = cv.getTag(R.id.uid);\n        if (null != nameTag) {\n            Log.i(TAG, \"name = \" + nameTag.toString());\n        }\n    }\n```\n* **Dynamic show**\n```\n    dynamicShow(DynamicConfig dynamicConfig)\n```\n* **Countdown complete callback**\n```\n    setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener);\n```\n* **Interval callback**\n```\n    setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);\n```",
+        "plainText": "* **Multiple countdownView specified value** // step 1 mCvCountdownView.setTag(R.id.name, uid); // step 2 @Override public void onEnd(CountdownView cv) { Object nameTag = cv.getTag(R.id.uid); if (null != nameTag) { Log.i(TAG, \"name = \" + nameTag.toString()); } } * **Dynamic show** dynamicShow(DynamicConfig dynamicConfig) * **Countdown complete callback** setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener); * **Interval callback** setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "CountdownView mCvCountdownView = (CountdownView)findViewById(R.id.cv_countdownViewTest1);\nmCvCountdownView.start(995550000); // Millisecond\n\n// or\nfor (int time=0; time<1000; time++) {\n    mCvCountdownView.updateShow(time);\n}",
+        "lineStart": 26,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "xml",
+        "code": "<cn.iwgang.countdownview.CountdownView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    app:isHideTimeBackground=\"true\"\n    app:isShowDay=\"true\"\n    app:isShowHour=\"true\"\n    app:isShowMinute=\"true\"\n    app:isShowSecond=\"true\"\n    app:isShowMillisecond=\"true\"\n    app:timeTextColor=\"#000000\"\n    app:timeTextSize=\"22sp\"\n    app:isTimeTextBold=\"true\"\n    app:suffixGravity=\"bottom\"\n    app:suffixTextColor=\"#000000\"\n    app:suffixTextSize=\"12sp\"\n    app:suffixHour=\"时\"\n    app:suffixMinute=\"分\"\n    app:suffixSecond=\"秒\"\n    app:suffixMillisecond=\"毫秒\" />",
+        "lineStart": 37,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "    // step 1\n    mCvCountdownView.setTag(R.id.name, uid);\n    // step 2\n    @Override\n    public void onEnd(CountdownView cv) {\n        Object nameTag = cv.getTag(R.id.uid);\n        if (null != nameTag) {\n            Log.i(TAG, \"name = \" + nameTag.toString());\n        }\n    }",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "    dynamicShow(DynamicConfig dynamicConfig)",
+        "lineStart": 118,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "    setOnCountdownEndListener(OnCountdownEndListener onCountdownEndListener);",
+        "lineStart": 122,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "    setOnCountdownIntervalListener(long interval, OnCountdownIntervalListener onCountdownIntervalListener);",
+        "lineStart": 126,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

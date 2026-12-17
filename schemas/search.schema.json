@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://git1.invalid/schemas/search.schema.json",
+  "title": "Git1 search index",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "success",
+    "generatedAt",
+    "data"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "success": {
+      "const": true
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "items",
+        "totalRecords",
+        "searchMode"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "repositoryId",
+              "searchText",
+              "detailPath"
+            ]
+          }
+        },
+        "totalRecords": {
+          "type": "integer"
+        },
+        "searchMode": {
+          "const": "client-side-index"
+        }
+      }
+    }
+  }
+}

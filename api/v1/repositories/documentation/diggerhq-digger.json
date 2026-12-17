@@ -1,0 +1,124 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-diggerhq-digger",
+    "slug": "diggerhq-digger",
+    "fullName": "diggerhq/digger",
+    "repositoryUrl": "https://github.com/diggerhq/digger",
+    "defaultBranch": "develop",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/diggerhq/digger/develop/README.md",
+      "bytes": 5905,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img width=\"748\" height=\"245\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/13b22a04-4b3b-44fd-b6fe-292afc15ad14\" />\n  <br/>\n<h2 align=\"center\">\n  <a href=\"https://bit.ly/diggercommunity\">Community Slack</a> |\n  <a href=\"https://calendly.com/diggerdev/diggerdemo\">Schedule a call</a> |\n  <a href=\"https://www.loom.com/share/0f303822db4147b1a0f89eeaa8df18ae\">Demo Video</a> |\n  <a href=\"https://docs.digger.dev/\">Docs</a>\n</h2>\n\n---\n\n> Heads-up: We’ve rebranded!\n> Starting from 7th November 2025, the Digger project is now OpenTaco.  \n> The company’s still Digger, same battle-tested engine — just a more apt name and a bigger vision.\n>\n> TL;DR\n> - Before: Best-in-class Terraform PR automation (a solid improvement upon Atlantis)\n> - After: The only piece of software you need to run Terraform or OpenTofu in production. <br/> <br/>\n> We'll gradually update all our marketing material to reflect the same!\n\n---\n\nCI/CD for Terraform is [tricky](https://itnext.io/pains-in-terraform-collaboration-249a56b4534e). To make life easier, specialized CI systems aka [TACOS](https://itnext.io/spice-up-your-infrastructure-as-code-with-tacos-1a9c179e0783) exist - Terraform Cloud, Spacelift, Atlantis, etc.\n\nBut why have 2 CI systems? Why not reuse the async jobs infrastructure (compute, orchestration, logs, etc.) of your existing CI?\n\nDigger runs Terraform natively in your CI. This is:\n\n- Secure, because cloud access secrets aren't shared with a third-party\n- Cost-effective, because you are not paying for additional compute just to run your Terraform\n\n## Features\n\n- Terraform plan and apply in pull request comments\n- Private runners - thanks to the fact that there are no separate runners! Your existing CI's compute environment is used\n- Open Policy Agent (OPA) support for RBAC\n- PR-level locks (on top of Terraform native state locks, similar to Atlantis) to avoid race conditions across multiple PRs\n- Terragrunt, Workspaces, multiple Terraform versions, static analysis via Checkov, plan persistence, ...\n- Drift detection\n\n## Getting Started\n\n- [GitHub Actions + AWS](https://docs.digger.dev/getting-started/github-actions-+-aws)\n- [GitHub Actions + GCP](https://docs.opentaco.dev/ce/gcp/setting-up-gcp-+-gh-actions)\n\n## How it works\n\nDigger has 2 main components:\n\n- CLI that runs inside your CI and calls Terraform with the right arguments\n- Orchestrator - a minimal backend (that can also be self-hosted) that triggers CI jobs in response to events such as PR comments\n\nDigger also stores PR-level locks and plan cache in your cloud account (DynamoDB + S3 on AWS, equivalents in other cloud providers)\n\n## Compared to Atlantis\n\n- No need to host and maintain a server (although you [can](https://docs.digger.dev/self-host/deploy-helm))\n- Secure by design: jobs run in your CI, so sensitive data stays there\n- Scalable compute: jobs can run in parallel\n- RBAC and policies via OPA\n- Drift detection\n- Apply-after-merge workflows\n- Web UI (cloud-based)\n- Read more about differences with Atlantis in our [blog post](https://medium.com/@DiggerHQ/digger-and-atlantis-key-differences-c08029ffe112)\n\n## Compared to Terraform Cloud and other TACOs\n\n- Open source; the orchestrator can be self-hosted\n- Unlimited runs and unlimited resources-under-management on all tiers\n- Jobs run in your CI, not on a third-party server\n- Supports PR automation (apply before merge)\n- No duplication of the CI/CD stack\n- Secrets not shared with a third-party\n\n## How Digger is Used\n\n- [Production-ready Terraform setup powered by Digger CI/CD](https://medium.com/converge-bio/production-ready-terraform-setup-powered-by-digger-ci-cd-47f18803cdd9) - authored by Amit Lavi from [Converge Bio](https://converge-bio.com/)\n\n- [\"I like Digger more than Terraform Cloud and Atlantis\"](https://zenn.dev/kiwamizamurai/articles/48594bcad234fb) (Translated from Japanese), includes an [example repo](https://github.com/kiwamizamurai/digger_tutorial)\n\n- How the data ops team at [Brevo](https://www.brevo.com/) uses Digger (a part of this [podcast](https://youtu.be/511RilKsQCY?si=FTPlehy3hVd7zXAM), French)\n\n- [\"Use Digger to run Terraform in a different GCP project for each environment\"](https://qiita.com/Takayoshi_Makabe/items/d0206cc5c356023c0561) (Japanese)\n\n- [\"Automatically merging pull requests after terraform apply with Digger\"](https://kakakakakku.hatenablog.com/entry/2025/03/10/143453) (Japanese)\n  \n## Contributing\n\nWe love contributions. Check out our [contributing guide](CONTRIBUTING.md) to get started.\n\nPlease pick an existing issue if you’re interested in contributing; otherwise, feel free to create an issue and triage it with the maintainers before creating a PR.\n\nNot sure where to get started? You can:\n\n- Join our [Slack](https://join.slack.com/t/diggertalk/shared_invite/zt-1tocl4w0x-E3RkpPiK7zQkehl8O78g8Q), and ask us any questions there.\n\n## Telemetry\n\nDigger collects anonymized telemetry. See [usage.go](https://github.com/diggerhq/digger/blob/develop/cli/pkg/usage/usage.go) for details. You can disable telemetry collection either by setting `telemetry: false` in digger.yml, or by setting the `TELEMETRY` env variable to `false`.\n\n## Running migrations\n\n```\natlas migrate apply --url $DATABASE_URL --allow-dirty\n```\n\n## Local postgres\n\nYou might need to disable SSL if running the default docker image.\n\n```\nexport DATABASE_URL=postgres://postgres:root@localhost:5432/postgres?sslmode=disable\n```\n\n## Resources\n\n- [Docs](https://docs.digger.dev/) for comprehensive documentation and guides\n- [Slack](https://join.slack.com/t/diggertalk/shared_invite/zt-1tocl4w0x-E3RkpPiK7zQkehl8O78g8Q) for discussion with the community and Digger team.\n- [GitHub](https://github.com/diggerhq/digger) for code, issues, and pull requests\n- [Medium](https://medium.com/@DiggerHQ) for terraform automation and collaboration insights, articles, tutorials, and updates.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/diggerhq/digger/develop/CONTRIBUTING.md",
+        "content": "# Contributing to Digger\n\nWelcome to the contributing guide for Digger! We appreciate your interest in contributing to our open source project.\n\n**FEEDBACK:** The best way to contribute to Digger today is by using\nit within your organisation and providing feedback. If you are considering\nusing Digger please [drop us a line](https://diggertalk.slack.com/join/shared_invite/zt-2p8l9npwx-VABojXOtSCeM7EWkgKB1Mw#/shared-invite/email),\nand we would be happy to set you up.\n\n## Table of Contents\n\n- [Introduction](#introduction)\n- [How to contribute](#how-to-contribute)\n- [Coding conventions](#coding-conventions)\n- [Folder structure](#folder-structure)\n- [Submitting a pull request](#submitting-a-pull-request)\n- [Release Process](#release-process)\n- [Code of Conduct](#code-of-conduct)\n- [License](#license)\n\n## Introduction\n\nDigger is an open source terraform cloud alternative. We believe that open source software is important, and we welcome contributions from anyone who is interested in making our platform better.\nThis document is intended to be a guide for people who want to contribute to Digger. We appreciate all contributions, no matter how big or small.\n\n## AI Assistance Notice\n\n> [!IMPORTANT]\n>\n> We have an AI assistance policy inspired by \n> [ghostty](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md#ai-assistance-notice).\n> We copied the same policy with a few modifications below\n> If you are using **any kind of AI assistance** to contribute to Digger,\n> it must be disclosed in the pull request.\n\nIf you are using any kind of AI assistance while contributing to Digger,\n**this must be disclosed in the pull request**, along with the extent to\nwhich AI assistance was used (e.g. docs only vs. code generation).\nIf PR responses are being generated by an AI, disclose that as well.\nAs a small exception, trivial tab-completion doesn't need to be disclosed,\nso long as it is limited to single keywords or short phrases.\n\nAn example disclosure:\n\n> This PR was written primarily by Claude Code.\n\nOr a more detailed disclosure:\n\n> I consulted ChatGPT to understand the codebase but the solution\n> was fully authored manually by myself.\n\nFailure to disclose this is first and foremost rude to the human operators\non the other end of the pull request, but it also makes it difficult to\ndetermine how much scrutiny to apply to the contribution.\n\nIn a perfect world, AI assistance would produce equal or higher quality\nwork than any human. That isn't the world we live in today, and in most cases\nit's generating slop. I say this despite being a fan of and using them\nsuccessfully myself (with heavy supervision)!\n\nWhen using AI assistance, we expect contributors to understand the code\nthat is produced and be able to answer critical questions about it. It\nisn't a maintainers job to review a PR so broken that it requires\nsignificant rework to be acceptable.\n\nPlease be respectful to maintainers and disclose AI assistance.\n\n## How to contribute\n\n**If you are considering using digger within your organisation\nplease [reach out to us](https://diggertalk.slack.com/join/shared_invite/zt-2p8l9npwx-VABojXOtSCeM7EWkgKB1Mw#/shared-invite/email)\nwe would be happy to help onboard you to use it**.\nThere are many ways to contribute to Digger, including:\n\n- Providing feedback\n- Reporting bugs and issues\n- Improving documentation\n- Adding new features\n- Fixing bugs\n- Writing tests\n- And more!\n\nBefore you start contributing, please read our [Code of Conduct](#code-of-conduct) to understand what is expected of contributors.\n\n## Coding conventions\n\nWe strive to maintain a consistent coding style throughout the project. Please follow our [coding conventions](/coding-conventions.md) when making changes to the codebase.\n\n## Folder structure\n\n```\nlibs/ # contains libraries that are common between digger cli and digger cloud backend (should NOT import anything from cli/pkg/ which is cli specific)\ncli/cmd/ # contains the main cli files\ncli/pkg/ # contains packages that are used by the cli code, can import from libs/\nbackend/ # contains the backend code, can import from libs/\nee/ # contains the ee code, can import from libs/ and the other ce packages (but ce must not import from ee)\ndocs/ # contains documentation pages\n```\n\n## Submitting a pull request\n\nWhen you have made changes to the codebase that you would like to contribute back, please follow these steps:\n\n1. Fork the repository and create a new branch from `develop`.\n2. Make your changes and ensure that the code passes all tests.\n3. Write tests for your changes, if applicable.\n4. Test out your changes in a demo GitHub repository using Github Actions.\n\n   - You can test out the changes from your fork by referencing the Action within a Github workflow file: `uses: <github-username>/digger@your-branch`.\n   - Fork [this demo repository](https://github.com/diggerhq/demo-opentofu) to setup and assert your tests.\n   - If you're adding new app level inputs that implies new environment variables, make sure to reference them **both within the `build digger` and `run digger` steps** in [`action.yml`](./action.yml).\n\n5. Update the documentation to reflect your changes, if applicable.\n6. Submit a pull request to the `develop` branch.\n   We will review your pull request as soon as possible. Please be patient and open to feedback. We appreciate your contributions!\n\n## Release Process\n\n**NOTE: The default branch `@develop` is not guaranteed to be stable and you should always use published release versions in your testing and production environments.**\n\n- All pull requests are merged to the default develop branch after initial unit tests and integration tests are passing and required code review requirements are met.\n- We checkout a pre-release branch to prepare for an upcoming release with the pattern `prerelease-0.1.xx`.\n- We perform additional manual and automated tests in this branch to make sure there are no regressions.\n- Once we are ready we tag the head of our release branch and perform a release on it.\n- Tagged releases are published as actions and they are the most suitable to be used in production.\n\n\n## How to test locally\n\nThe easiest way to test locally is to follow our [Testing locally](https://docs.digger.dev/ce/contributing/setup-dev-environment) instructions.\n\n## Code of Conduct\n\nWe expect all contributors to follow our [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) when participating in our community. Please read it carefully before contributing.\n\n## License\n\nDigger is released under the [MIT](LICENSE). By contributing to this project, you agree to license your contributions under the same license.\n\n## Attributions\n\nIf you include code from other projects, you must retain the original copyright and license notices in those files.  \nPlease also add a clear comment noting the source of the code (project name, license, and link).\n\n",
+        "bytes": 6905,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/diggerhq/digger/develop/docs/README.md",
+        "content": "# Digger Docs\n\nThese docs are built using a tool called [mintlify](https://www.mintlify.com/).\n\nTo run the docs site locally:\n\n1. Install mintlify according to the instructions here: https://www.mintlify.com/docs/installation\n2. Run `mint dev`\n",
+        "bytes": 244,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- Terraform plan and apply in pull request comments\n- Private runners - thanks to the fact that there are no separate runners! Your existing CI's compute environment is used\n- Open Policy Agent (OPA) support for RBAC\n- PR-level locks (on top of Terraform native state locks, similar to Atlantis) to avoid race conditions across multiple PRs\n- Terragrunt, Workspaces, multiple Terraform versions, static analysis via Checkov, plan persistence, ...\n- Drift detection",
+        "plainText": "- Terraform plan and apply in pull request comments - Private runners - thanks to the fact that there are no separate runners! Your existing CI's compute environment is used - Open Policy Agent (OPA) support for RBAC - PR-level locks (on top of Terraform native state locks, similar to Atlantis) to avoid race conditions across multiple PRs - Terragrunt, Workspaces, multiple Terraform versions, static analysis via Checkov, plan persistence, ... - Drift detection"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "- [GitHub Actions + AWS](https://docs.digger.dev/getting-started/github-actions-+-aws)\n- [GitHub Actions + GCP](https://docs.opentaco.dev/ce/gcp/setting-up-gcp-+-gh-actions)",
+        "plainText": "- GitHub Actions + AWS - GitHub Actions + GCP"
+      },
+      {
+        "title": "How it works",
+        "level": 2,
+        "markdown": "Digger has 2 main components:\n\n- CLI that runs inside your CI and calls Terraform with the right arguments\n- Orchestrator - a minimal backend (that can also be self-hosted) that triggers CI jobs in response to events such as PR comments\n\nDigger also stores PR-level locks and plan cache in your cloud account (DynamoDB + S3 on AWS, equivalents in other cloud providers)",
+        "plainText": "Digger has 2 main components: - CLI that runs inside your CI and calls Terraform with the right arguments - Orchestrator - a minimal backend (that can also be self-hosted) that triggers CI jobs in response to events such as PR comments Digger also stores PR-level locks and plan cache in your cloud account (DynamoDB + S3 on AWS, equivalents in other cloud providers)"
+      },
+      {
+        "title": "Compared to Atlantis",
+        "level": 2,
+        "markdown": "- No need to host and maintain a server (although you [can](https://docs.digger.dev/self-host/deploy-helm))\n- Secure by design: jobs run in your CI, so sensitive data stays there\n- Scalable compute: jobs can run in parallel\n- RBAC and policies via OPA\n- Drift detection\n- Apply-after-merge workflows\n- Web UI (cloud-based)\n- Read more about differences with Atlantis in our [blog post](https://medium.com/@DiggerHQ/digger-and-atlantis-key-differences-c08029ffe112)",
+        "plainText": "- No need to host and maintain a server (although you can) - Secure by design: jobs run in your CI, so sensitive data stays there - Scalable compute: jobs can run in parallel - RBAC and policies via OPA - Drift detection - Apply-after-merge workflows - Web UI (cloud-based) - Read more about differences with Atlantis in our blog post"
+      },
+      {
+        "title": "Compared to Terraform Cloud and other TACOs",
+        "level": 2,
+        "markdown": "- Open source; the orchestrator can be self-hosted\n- Unlimited runs and unlimited resources-under-management on all tiers\n- Jobs run in your CI, not on a third-party server\n- Supports PR automation (apply before merge)\n- No duplication of the CI/CD stack\n- Secrets not shared with a third-party",
+        "plainText": "- Open source; the orchestrator can be self-hosted - Unlimited runs and unlimited resources-under-management on all tiers - Jobs run in your CI, not on a third-party server - Supports PR automation (apply before merge) - No duplication of the CI/CD stack - Secrets not shared with a third-party"
+      },
+      {
+        "title": "How Digger is Used",
+        "level": 2,
+        "markdown": "- [Production-ready Terraform setup powered by Digger CI/CD](https://medium.com/converge-bio/production-ready-terraform-setup-powered-by-digger-ci-cd-47f18803cdd9) - authored by Amit Lavi from [Converge Bio](https://converge-bio.com/)\n\n- [\"I like Digger more than Terraform Cloud and Atlantis\"](https://zenn.dev/kiwamizamurai/articles/48594bcad234fb) (Translated from Japanese), includes an [example repo](https://github.com/kiwamizamurai/digger_tutorial)\n\n- How the data ops team at [Brevo](https://www.brevo.com/) uses Digger (a part of this [podcast](https://youtu.be/511RilKsQCY?si=FTPlehy3hVd7zXAM), French)\n\n- [\"Use Digger to run Terraform in a different GCP project for each environment\"](https://qiita.com/Takayoshi_Makabe/items/d0206cc5c356023c0561) (Japanese)\n\n- [\"Automatically merging pull requests after terraform apply with Digger\"](https://kakakakakku.hatenablog.com/entry/2025/03/10/143453) (Japanese)",
+        "plainText": "- Production-ready Terraform setup powered by Digger CI/CD - authored by Amit Lavi from Converge Bio - \"I like Digger more than Terraform Cloud and Atlantis\" (Translated from Japanese), includes an example repo - How the data ops team at Brevo uses Digger (a part of this podcast, French) - \"Use Digger to run Terraform in a different GCP project for each environment\" (Japanese) - \"Automatically merging pull requests after terraform apply with Digger\" (Japanese)"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "We love contributions. Check out our [contributing guide](CONTRIBUTING.md) to get started.\n\nPlease pick an existing issue if you’re interested in contributing; otherwise, feel free to create an issue and triage it with the maintainers before creating a PR.\n\nNot sure where to get started? You can:\n\n- Join our [Slack](https://join.slack.com/t/diggertalk/shared_invite/zt-1tocl4w0x-E3RkpPiK7zQkehl8O78g8Q), and ask us any questions there.",
+        "plainText": "We love contributions. Check out our contributing guide to get started. Please pick an existing issue if you’re interested in contributing; otherwise, feel free to create an issue and triage it with the maintainers before creating a PR. Not sure where to get started? You can: - Join our Slack, and ask us any questions there."
+      },
+      {
+        "title": "Telemetry",
+        "level": 2,
+        "markdown": "Digger collects anonymized telemetry. See [usage.go](https://github.com/diggerhq/digger/blob/develop/cli/pkg/usage/usage.go) for details. You can disable telemetry collection either by setting `telemetry: false` in digger.yml, or by setting the `TELEMETRY` env variable to `false`.",
+        "plainText": "Digger collects anonymized telemetry. See usage.go for details. You can disable telemetry collection either by setting telemetry: false in digger.yml, or by setting the TELEMETRY env variable to false."
+      },
+      {
+        "title": "Running migrations",
+        "level": 2,
+        "markdown": "```\natlas migrate apply --url $DATABASE_URL --allow-dirty\n```",
+        "plainText": "atlas migrate apply --url $DATABASE_URL --allow-dirty"
+      },
+      {
+        "title": "Local postgres",
+        "level": 2,
+        "markdown": "You might need to disable SSL if running the default docker image.\n\n```\nexport DATABASE_URL=postgres://postgres:root@localhost:5432/postgres?sslmode=disable\n```",
+        "plainText": "You might need to disable SSL if running the default docker image. export DATABASE_URL=postgres://postgres:root@localhost:5432/postgres?sslmode=disable"
+      },
+      {
+        "title": "Resources",
+        "level": 2,
+        "markdown": "- [Docs](https://docs.digger.dev/) for comprehensive documentation and guides\n- [Slack](https://join.slack.com/t/diggertalk/shared_invite/zt-1tocl4w0x-E3RkpPiK7zQkehl8O78g8Q) for discussion with the community and Digger team.\n- [GitHub](https://github.com/diggerhq/digger) for code, issues, and pull requests\n- [Medium](https://medium.com/@DiggerHQ) for terraform automation and collaboration insights, articles, tutorials, and updates.",
+        "plainText": "- Docs for comprehensive documentation and guides - Slack for discussion with the community and Digger team. - GitHub for code, issues, and pull requests - Medium for terraform automation and collaboration insights, articles, tutorials, and updates."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "atlas migrate apply --url $DATABASE_URL --allow-dirty",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "export DATABASE_URL=postgres://postgres:root@localhost:5432/postgres?sslmode=disable",
+        "lineStart": 113,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

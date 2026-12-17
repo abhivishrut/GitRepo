@@ -1,0 +1,122 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-corentinj-real-time-voice-cloning",
+    "slug": "corentinj-real-time-voice-cloning",
+    "fullName": "CorentinJ/Real-Time-Voice-Cloning",
+    "repositoryUrl": "https://github.com/CorentinJ/Real-Time-Voice-Cloning",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/CorentinJ/Real-Time-Voice-Cloning/master/README.md",
+      "bytes": 4545,
+      "truncated": false,
+      "content": "# Real-Time Voice Cloning\n\nThis repository is an implementation of [Transfer Learning from Speaker Verification to\nMultispeaker Text-To-Speech Synthesis](https://arxiv.org/pdf/1806.04558.pdf) (SV2TTS) with a vocoder that works in real-time. This was my [master's thesis](https://matheo.uliege.be/handle/2268.2/6801).\n\nSV2TTS is a deep learning framework in three stages. In the first stage, one creates a digital representation of a voice from a few seconds of audio. In the second and third stages, this representation is used as reference to generate speech given arbitrary text.\n\n**Video demonstration** (click the picture):\n\n[![Toolbox demo](https://i.imgur.com/8lFUlgz.png)](https://www.youtube.com/watch?v=-O_hYhToKoA)\n\n### Papers implemented\n\n| URL                                                    | Designation            | Title                                                                                    | Implementation source                                   |\n| ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |\n| [**1806.04558**](https://arxiv.org/pdf/1806.04558.pdf) | **SV2TTS**             | **Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis** | This repo                                               |\n| [1802.08435](https://arxiv.org/pdf/1802.08435.pdf)     | WaveRNN (vocoder)      | Efficient Neural Audio Synthesis                                                         | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1703.10135](https://arxiv.org/pdf/1703.10135.pdf)     | Tacotron (synthesizer) | Tacotron: Towards End-to-End Speech Synthesis                                            | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1710.10467](https://arxiv.org/pdf/1710.10467.pdf)     | GE2E (encoder)         | Generalized End-To-End Loss for Speaker Verification                                     | This repo                                               |\n\n## Heads up\n\nLike everything else in Deep Learning, this repo has quickly gotten old. Many SaaS apps (often paying) will give you a better audio quality than this repository will. If you wish for an open-source solution with a high voice quality:\n\n- Check out [paperswithcode](https://paperswithcode.com/task/speech-synthesis/) for other repositories and recent research in the field of speech synthesis.\n- Check out [Chatterbox](https://github.com/resemble-ai/chatterbox) for a similar project up to date with the 2025 SOTA in voice cloning\n\n## Running the toolbox\n\nBoth Windows and Linux are supported.\n1. Install [ffmpeg](https://ffmpeg.org/download.html#get-packages). This is necessary for reading audio files. Check if it's installed by running in a command line\n```\nffmpeg\n```\n2. Install uv for python package management\n```\n# On Windows:\npowershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"\n# On Linux\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n\n# Alternatively, on any platform if you have pip installed you can do\npip install -U uv\n```\n3. Run one of the following commands\n```\n# Run the toolbox if you have an NVIDIA GPU\nuv run --extra cuda demo_toolbox.py\n# Use this if you don't\nuv run --extra cpu demo_toolbox.py\n\n# Run in command line if you don't want the GUI\nuv run --extra cuda demo_cli.py\nuv run --extra cpu demo_cli.py\n```\nUv will automatically create a .venv directory for you with an appropriate python environment. [Open an issue](https://github.com/CorentinJ/Real-Time-Voice-Cloning/issues) if this fails for you\n\n### (Optional) Download Pretrained Models\n\nPretrained models are now downloaded automatically. If this doesn't work for you, you can manually download them from [Hugging Face](https://huggingface.co/CorentinJ/SV2TTS/tree/main).\n\n### (Optional) Download Datasets\n\nFor playing with the toolbox alone, I only recommend downloading [`LibriSpeech/train-clean-100`](https://www.openslr.org/resources/12/train-clean-100.tar.gz). Extract the contents as `<datasets_root>/LibriSpeech/train-clean-100` where `<datasets_root>` is a directory of your choosing. Other datasets are supported in the toolbox, see [here](https://github.com/CorentinJ/Real-Time-Voice-Cloning/wiki/Training#datasets). You're free not to download any dataset, but then you will need your own data as audio files or you will have to record it with the toolbox.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Real-Time Voice Cloning",
+        "level": 1,
+        "markdown": "This repository is an implementation of [Transfer Learning from Speaker Verification to\nMultispeaker Text-To-Speech Synthesis](https://arxiv.org/pdf/1806.04558.pdf) (SV2TTS) with a vocoder that works in real-time. This was my [master's thesis](https://matheo.uliege.be/handle/2268.2/6801).\n\nSV2TTS is a deep learning framework in three stages. In the first stage, one creates a digital representation of a voice from a few seconds of audio. In the second and third stages, this representation is used as reference to generate speech given arbitrary text.\n\n**Video demonstration** (click the picture):\n\n[![Toolbox demo](https://i.imgur.com/8lFUlgz.png)](https://www.youtube.com/watch?v=-O_hYhToKoA)\n\n### Papers implemented\n\n| URL                                                    | Designation            | Title                                                                                    | Implementation source                                   |\n| ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |\n| [**1806.04558**](https://arxiv.org/pdf/1806.04558.pdf) | **SV2TTS**             | **Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis** | This repo                                               |\n| [1802.08435](https://arxiv.org/pdf/1802.08435.pdf)     | WaveRNN (vocoder)      | Efficient Neural Audio Synthesis                                                         | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1703.10135](https://arxiv.org/pdf/1703.10135.pdf)     | Tacotron (synthesizer) | Tacotron: Towards End-to-End Speech Synthesis                                            | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1710.10467](https://arxiv.org/pdf/1710.10467.pdf)     | GE2E (encoder)         | Generalized End-To-End Loss for Speaker Verification                                     | This repo                                               |\n\n## Heads up\n\nLike everything else in Deep Learning, this repo has quickly gotten old. Many SaaS apps (often paying) will give you a better audio quality than this repository will. If you wish for an open-source solution with a high voice quality:\n\n- Check out [paperswithcode](https://paperswithcode.com/task/speech-synthesis/) for other repositories and recent research in the field of speech synthesis.\n- Check out [Chatterbox](https://github.com/resemble-ai/chatterbox) for a similar project up to date with the 2025 SOTA in voice cloning\n\n## Running the toolbox\n\nBoth Windows and Linux are supported.\n1. Install [ffmpeg](https://ffmpeg.org/download.html#get-packages). This is necessary for reading audio files. Check if it's installed by running in a command line\n```\nffmpeg\n```\n2. Install uv for python package management\n```",
+        "plainText": "This repository is an implementation of Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis (SV2TTS) with a vocoder that works in real-time. This was my master's thesis. SV2TTS is a deep learning framework in three stages. In the first stage, one creates a digital representation of a voice from a few seconds of audio. In the second and third stages, this representation is used as reference to generate speech given arbitrary text. **Video demonstration** (click the picture): ### Papers implemented | URL | Designation | Title | Implementation source | | ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | | **1806.04558** | **SV2TTS** | **Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis** | This repo | | 1802.08435 | WaveRNN (vocoder) | Efficient Neural Audio Synthesis | fatchord/WaveRNN | | 1703.10135 | Tacotron (synthesizer) | Tacotron: Towards End-to-End Speech Synthesis | fatchord/WaveRNN | | 1710.10467 | GE2E (encoder) | Generalized End-To-End Loss for Speaker Verification | This repo | ## Heads up Like everything else in Deep Learning, this repo has quickly gotten old. Many SaaS apps (often paying) will give you a better audio quality than this repository will. If you wish for an open-source solution with a high voice quality: - Check out paperswithcode for other repositories and recent research in the field of speech synthesis. - Check out Chatterbox for a similar project up to date with the 2025 SOTA in voice cloning ## Running the toolbox Both Windows and Linux are supported. 1. Install ffmpeg. This is necessary for reading audio files. Check if it's installed by running in a command line ffmpeg 2. Install uv for python package management"
+      },
+      {
+        "title": "Papers implemented",
+        "level": 3,
+        "markdown": "| URL                                                    | Designation            | Title                                                                                    | Implementation source                                   |\n| ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |\n| [**1806.04558**](https://arxiv.org/pdf/1806.04558.pdf) | **SV2TTS**             | **Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis** | This repo                                               |\n| [1802.08435](https://arxiv.org/pdf/1802.08435.pdf)     | WaveRNN (vocoder)      | Efficient Neural Audio Synthesis                                                         | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1703.10135](https://arxiv.org/pdf/1703.10135.pdf)     | Tacotron (synthesizer) | Tacotron: Towards End-to-End Speech Synthesis                                            | [fatchord/WaveRNN](https://github.com/fatchord/WaveRNN) |\n| [1710.10467](https://arxiv.org/pdf/1710.10467.pdf)     | GE2E (encoder)         | Generalized End-To-End Loss for Speaker Verification                                     | This repo                                               |",
+        "plainText": "| URL | Designation | Title | Implementation source | | ------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | | **1806.04558** | **SV2TTS** | **Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis** | This repo | | 1802.08435 | WaveRNN (vocoder) | Efficient Neural Audio Synthesis | fatchord/WaveRNN | | 1703.10135 | Tacotron (synthesizer) | Tacotron: Towards End-to-End Speech Synthesis | fatchord/WaveRNN | | 1710.10467 | GE2E (encoder) | Generalized End-To-End Loss for Speaker Verification | This repo |"
+      },
+      {
+        "title": "Heads up",
+        "level": 2,
+        "markdown": "Like everything else in Deep Learning, this repo has quickly gotten old. Many SaaS apps (often paying) will give you a better audio quality than this repository will. If you wish for an open-source solution with a high voice quality:\n\n- Check out [paperswithcode](https://paperswithcode.com/task/speech-synthesis/) for other repositories and recent research in the field of speech synthesis.\n- Check out [Chatterbox](https://github.com/resemble-ai/chatterbox) for a similar project up to date with the 2025 SOTA in voice cloning",
+        "plainText": "Like everything else in Deep Learning, this repo has quickly gotten old. Many SaaS apps (often paying) will give you a better audio quality than this repository will. If you wish for an open-source solution with a high voice quality: - Check out paperswithcode for other repositories and recent research in the field of speech synthesis. - Check out Chatterbox for a similar project up to date with the 2025 SOTA in voice cloning"
+      },
+      {
+        "title": "Running the toolbox",
+        "level": 2,
+        "markdown": "Both Windows and Linux are supported.\n1. Install [ffmpeg](https://ffmpeg.org/download.html#get-packages). This is necessary for reading audio files. Check if it's installed by running in a command line\n```\nffmpeg\n```\n2. Install uv for python package management\n```",
+        "plainText": "Both Windows and Linux are supported. 1. Install ffmpeg. This is necessary for reading audio files. Check if it's installed by running in a command line ffmpeg 2. Install uv for python package management"
+      },
+      {
+        "title": "On Windows:",
+        "level": 1,
+        "markdown": "powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"",
+        "plainText": "powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\""
+      },
+      {
+        "title": "On Linux",
+        "level": 1,
+        "markdown": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "plainText": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+      },
+      {
+        "title": "Alternatively, on any platform if you have pip installed you can do",
+        "level": 1,
+        "markdown": "pip install -U uv\n```\n3. Run one of the following commands\n```",
+        "plainText": "pip install -U uv 3. Run one of the following commands"
+      },
+      {
+        "title": "Run the toolbox if you have an NVIDIA GPU",
+        "level": 1,
+        "markdown": "uv run --extra cuda demo_toolbox.py",
+        "plainText": "uv run --extra cuda demo_toolbox.py"
+      },
+      {
+        "title": "Use this if you don't",
+        "level": 1,
+        "markdown": "uv run --extra cpu demo_toolbox.py",
+        "plainText": "uv run --extra cpu demo_toolbox.py"
+      },
+      {
+        "title": "Run in command line if you don't want the GUI",
+        "level": 1,
+        "markdown": "uv run --extra cuda demo_cli.py\nuv run --extra cpu demo_cli.py\n```\nUv will automatically create a .venv directory for you with an appropriate python environment. [Open an issue](https://github.com/CorentinJ/Real-Time-Voice-Cloning/issues) if this fails for you\n\n### (Optional) Download Pretrained Models\n\nPretrained models are now downloaded automatically. If this doesn't work for you, you can manually download them from [Hugging Face](https://huggingface.co/CorentinJ/SV2TTS/tree/main).\n\n### (Optional) Download Datasets\n\nFor playing with the toolbox alone, I only recommend downloading [`LibriSpeech/train-clean-100`](https://www.openslr.org/resources/12/train-clean-100.tar.gz). Extract the contents as `<datasets_root>/LibriSpeech/train-clean-100` where `<datasets_root>` is a directory of your choosing. Other datasets are supported in the toolbox, see [here](https://github.com/CorentinJ/Real-Time-Voice-Cloning/wiki/Training#datasets). You're free not to download any dataset, but then you will need your own data as audio files or you will have to record it with the toolbox.",
+        "plainText": "uv run --extra cuda demo_cli.py uv run --extra cpu demo_cli.py Uv will automatically create a .venv directory for you with an appropriate python environment. Open an issue if this fails for you ### (Optional) Download Pretrained Models Pretrained models are now downloaded automatically. If this doesn't work for you, you can manually download them from Hugging Face. ### (Optional) Download Datasets For playing with the toolbox alone, I only recommend downloading LibriSpeech/train-clean-100. Extract the contents as /LibriSpeech/train-clean-100 where is a directory of your choosing. Other datasets are supported in the toolbox, see here. You're free not to download any dataset, but then you will need your own data as audio files or you will have to record it with the toolbox."
+      },
+      {
+        "title": "(Optional) Download Pretrained Models",
+        "level": 3,
+        "markdown": "Pretrained models are now downloaded automatically. If this doesn't work for you, you can manually download them from [Hugging Face](https://huggingface.co/CorentinJ/SV2TTS/tree/main).",
+        "plainText": "Pretrained models are now downloaded automatically. If this doesn't work for you, you can manually download them from Hugging Face."
+      },
+      {
+        "title": "(Optional) Download Datasets",
+        "level": 3,
+        "markdown": "For playing with the toolbox alone, I only recommend downloading [`LibriSpeech/train-clean-100`](https://www.openslr.org/resources/12/train-clean-100.tar.gz). Extract the contents as `<datasets_root>/LibriSpeech/train-clean-100` where `<datasets_root>` is a directory of your choosing. Other datasets are supported in the toolbox, see [here](https://github.com/CorentinJ/Real-Time-Voice-Cloning/wiki/Training#datasets). You're free not to download any dataset, but then you will need your own data as audio files or you will have to record it with the toolbox.",
+        "plainText": "For playing with the toolbox alone, I only recommend downloading LibriSpeech/train-clean-100. Extract the contents as /LibriSpeech/train-clean-100 where is a directory of your choosing. Other datasets are supported in the toolbox, see here. You're free not to download any dataset, but then you will need your own data as audio files or you will have to record it with the toolbox."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "ffmpeg",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "# On Windows:\npowershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"\n# On Linux\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n\n# Alternatively, on any platform if you have pip installed you can do\npip install -U uv",
+        "lineStart": 37,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "# Run the toolbox if you have an NVIDIA GPU\nuv run --extra cuda demo_toolbox.py\n# Use this if you don't\nuv run --extra cpu demo_toolbox.py\n\n# Run in command line if you don't want the GUI\nuv run --extra cuda demo_cli.py\nuv run --extra cpu demo_cli.py",
+        "lineStart": 47,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

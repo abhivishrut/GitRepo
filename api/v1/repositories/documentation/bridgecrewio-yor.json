@@ -1,0 +1,442 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-bridgecrewio-yor",
+    "slug": "bridgecrewio-yor",
+    "fullName": "bridgecrewio/yor",
+    "repositoryUrl": "https://github.com/bridgecrewio/yor",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/bridgecrewio/yor/main/README.md",
+      "bytes": 10017,
+      "truncated": false,
+      "content": "<img src=\"https://raw.githubusercontent.com/bridgecrewio/yor/master/docs/yor-logo.png?\" width=\"350\">\n\n![Coverage](https://img.shields.io/badge/Coverage-81.2%25-brightgreen)\n![golangci-lint](https://github.com/bridgecrewio/yor/workflows/tests/badge.svg)\n[![security](https://github.com/bridgecrewio/yor/actions/workflows/security.yml/badge.svg)](https://github.com/bridgecrewio/yor/actions/workflows/security.yml)\n[![slack-community](https://img.shields.io/badge/Slack-4A154B?style=plastic&logo=slack&logoColor=white)](https://codifiedsecurity.slack.com/)\n[![Go Report Card](https://goreportcard.com/badge/github.com/bridgecrewio/yor)](https://goreportcard.com/report/github.com/bridgecrewio/yor)\n[![Go Reference](https://pkg.go.dev/badge/github.com/bridgecrewio/yor.svg)](https://pkg.go.dev/github.com/bridgecrewio/yor)\n[![Docker pulls](https://img.shields.io/docker/pulls/bridgecrew/yor.svg)](https://hub.docker.com/r/bridgecrew/yor)\n[![Chocolatey downloads](https://img.shields.io/chocolatey/dt/yor?label=chocolatey_downloads)](https://community.chocolatey.org/packages/yor)\n[![GitHub All Releases](https://img.shields.io/github/downloads/bridgecrewio/yor/total)](https://github.com/bridgecrewio/yor/releases)\n\nYor is an open-source tool that helps add informative and consistent tags across infrastructure as code (IaC) frameworks. Today, Yor can automatically add tags to Terraform, CloudFormation, and Serverless Frameworks.\n\nYor is built to run as a [GitHub Action](https://github.com/bridgecrewio/yor-action) automatically adding consistent tagging logics to your IaC. Yor can also run as a pre-commit hook and a standalone CLI.\n\n## Features\n* Apply tags and labels on infrastructure as code directory\n* Tracing: ```yor_trace``` tag enables simple attribution between an IaC resource block and a running cloud resource.\n* Change management: git-based tags automatically add org, repo, commit and modifier details on every resource block.\n* Custom taggers: user-defined tagging logics can be added to run using Yor.\n* Skips: inline annotations enable developers to exclude paths that should not be tagged.\n* Dry-Run: get a preview of what tags will be added without applying any.\n\n## Demo\n[![](docs/yor_tag_and_trace_recording.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_tag_and_trace_recording.gif)\n\n<!-- ### Attributing a directory with tags by user input\n[![](docs/yor_terragoat_simple.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_terragoat_simple.gif)\n\n### Attributing a resource to an owner\n[![](docs/yor_owner.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_owner.gif)\n\n### Change management tags\n[![](docs/yor_git_tags.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_git_tags.gif)\n\n### Trace IaC code to cloud resource\n[![](docs/yor_trace.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_trace.gif)\n\n### Trace cloud resource to IaC code\n[![](docs/yor_file.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_file.gif) -->\n\n## **Table of contents**\n\n- [Getting Started](#getting-started)\n  - [Installation](#installation)\n  - [Usage](#usage)\n- [Support](#support)\n- [Customizing Yor](CUSTOMIZE.md)\n\n## Getting Started\n\n### Installation\nMacOS / Linux\n```sh\nbrew tap bridgecrewio/tap\nbrew install bridgecrewio/tap/yor\n```\nIf not using Brew:\n\n```\npip3 install lastversion\nlastversion bridgecrewio/yor -d --assets\ntar -xzf $(find . -name *.tar.gz)\nchmod +x yor\nsudo mv yor /usr/local/bin\n```\n\n__OR__\n\nWindows\n```sh\nchoco install yor\n```\n\n__OR__\n\nDocker\n```sh\ndocker pull bridgecrew/yor\n\ndocker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf\n```\n\n\nGitHub Action\n```yaml\nname: IaC trace\n\non:\n  # Triggers the workflow on push or pull request events but only for the main branch\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\n  # Allows you to run this workflow manually from the Actions tab\n  workflow_dispatch:\n\njobs:\n  yor:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n        name: Checkout repo\n        with:\n          fetch-depth: 0\n          ref: ${{ github.head_ref }}\n      - name: Run yor action and commit\n        uses: bridgecrewio/yor-action@main\n```\n\nAzure DevOps Pipeline\n\nInstall Yor with:\n\n```yaml\ntrigger:\n- main\n\npool:\n  vmImage: ubuntu-latest\n\nsteps:\n- script: |\n    curl -s -k https://api.github.com/repos/bridgecrewio/yor/releases/latest | jq '.assets[] | select(.name | contains(\"linux_386\")) | select(.content_type | contains(\"gzip\")) | .browser_download_url' -r | awk '{print \"curl -L -k \" $0 \" -o yor.tar.gz\"}' | sh\n    sudo tar -xf yor.tar.gz -C /usr/bin/ \n    rm yor.tar.gz \n    sudo chmod +x /usr/bin/yor \n    echo 'alias yor=\"/usr/bin/yor\"' >> ~/.bashrc\n    yor --version\n```\n\nPre-commit\n```yaml\n  - repo: https://github.com/bridgecrewio/yor\n    rev: 0.1.143\n    hooks:\n      - id: yor\n        name: yor\n        entry: yor tag -d\n        args: [\".\"]\n        language: golang\n        types: [terraform]\n        pass_filenames: false\n```\n\n### Usage\n\n`tag` : Apply tagging on a given directory.\n\n```sh\n# Apply all the tags in yor on the directory tree terraform.\nyor tag --directory terraform/\n\n# Apply all the tags in yor on the directory terraform, without tagging subdirectories.\nyor tag --directory terraform/ --non-recursive\n\n# Apply only the specified tags git_file and git_org\nyor tag --directory terraform/ --tags git_file,git_org\n\n# Apply all the tags in yor except the tags starting with git and yor_trace\nyor tag --directory terraform/ --skip-tags git*,yor_trace\n\n# Apply only the tags under the git tag group\nyor tag --tag-groups git --directory terraform/\n\n# Apply key-value tags on a specific directory\nexport YOR_SIMPLE_TAGS='{ \"Environment\" : \"Dev\" }'\nyor tag --tag-groups simple --directory terraform/dev/\n\n# Perform a dry run to get a preview in the CLI output of all of the tags that will be added using Yor without applying any changes to your IaC files.\nyor tag -d . --dry-run\n\n# Use an external tag group configuration file path.\n# SECURITY: do not point --config-file at a path inside the directory passed\n# to -d when the run will auto-commit (e.g. via the bridgecrewio/yor-action\n# GitHub Action). The config file supports ${env:NAME} expansion, so an\n# attacker who can edit a repo-resident config can exfiltrate CI secrets\n# into your IaC files. See docs/3.Custom Taggers/Custom_tagger_YAML.md\n# (\"Security considerations for --config-file\") for the full guidance.\nyor tag -d . --config-file /path/to/conf/file/\n\n# Apply tags to all resources except of a specified type\nyor tag -d . --skip-resource-types aws_s3_bucket\n\n# Apply tags with a specifix prefix\nyor tag -d . --tag-prefix \"module_\"\n\n# Apply tags to all resources except with the specified name\nyor tag -d . --skip-resources aws_s3_bucket.operations\n\n# Apply tags to only the specified frameworks\nyor tag -d . --parsers Terraform,CloudFormation\n\n# Run yor with custom tags located in tests/yor_plugins/example and custom taggers located in tests/yor_plugins/tag_group_example\nyor tag -d . --custom-tagging tests/yor_plugins/example,tests/yor_plugins/tag_group_example\n```\n\n`-o` : Modify output formats.\n\n```sh\n# Default cli output\nyor tag -d . -o cli\n\n# json output\nyor tag -d . -o json\n\n# Print CLI output and additional output to a JSON file -- enables programmatic analysis alongside printing human readable results\nyor tag -d . --output cli --output-json-file result.json\n```\n\n`--skip-dirs` : Skip directory paths you can define paths that will not be tagged.\n\n```sh\n## Run on the directory path/to/files\nyor tag -d path/to/files\n\n## Run yor on the directory path/to/files, skipping path/to/files/skip/ and path/to/files/another/skip2/\nyor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2\n```\n\n`list-tag`\n\n```sh\n# List tag classes that are built into yor.\nyor list-tag-groups\n\n# List all the tags built into yor\nyor list-tags\n\n# List all the tags built into yor under the tag group git\nyor list-tags --tag-groups git\n```\n\n## Supporting comment format\nTo prevent resource from being tagged, apply the following comment pattern above the resource, currently supported only in Terraform and CloudFormation files.\n\n## Example\n\n# skip specific resource - #yor:skip\n```sh\n## for terraform files\n#yor:Skip \nresource \"aws_instance\" \"example_instance\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  subnet_id     = aws_subnet.example_subnet.id }\n\n## for cloudformation files\n#yor:skip\n  ExampleInt:\n    Type: AWS::Lambda::Function\n    Properties:\n      Description: An example template\n```\n\n# skip all rsources in the page - #yor:skipAll\n```sh\n## for terraform files\n#yor:skipAll\nresource \"aws_vpc\" \"example_vpc\" {\n  cidr_block = \"10.0.0.0/16\" }\n\nresource \"aws_subnet\" \"example_subnet\" {\n  vpc_id            = aws_vpc.example_vpc.id\n  cidr_block        = \"10.0.1.0/24\"\n  availability_zone = \"us-west-1a\" }\n\n## for cloudformation files\n#yor:skipAll\nResources:\n  NewVolume:\n    Type: AWS::EC2::Volume\n    Properties:\n      Size: 100\n\n  NewVolume2:\n    Type: AWS::EC2::Volume\n      Tags:\n        - Key: MyTag\n          Value: TagValue\n        - Key: Name\n```    \n### What is Yor trace?\nyor_trace is a magical tag creating a unique identifier for an IaC resource code block.\n\nHaving a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files.\n\nSee demo [here](https://yor.io/4.Use%20Cases/useCases.html)\n## Contributing\n\nContribution is welcomed!\n\nWe are working on extending Yor and adding more parsers (to support additional IaC frameworks) and more taggers (to tag using other contextual data).\n\nTo maintain our conventions, please run lint on your branch before opening a PR. To run lint:\n```sh\ngolangci-lint run --fix --skip-dirs tests/yor_plugins\n```\n\n## Support\n\nFor more support contact us at https://codifiedsecurity.slack.com/.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/bridgecrewio/yor/main/SECURITY.md",
+        "content": "# Security\n\n## Reporting a Vulnerability\n\nIf you think you have found a potential security vulnerability in `yor`,\nplease email psirt@paloaltonetworks.com directly. Do not file a public issue. If\nEnglish is not your first language, please try to describe the problem\nand its impact to the best of your ability. For greater detail, please\nuse your native language and we will try our best to translate it using\nonline services.\n\nPlease also include the code you used to find the problem and the\nshortest amount of code necessary to reproduce it.\n\nPlease do not disclose this to anyone else. We will retrieve a CVE\nidentifier if necessary and give you full credit under whatever name or\nalias you provide. We will only request an identifier when we have a fix\nand can publish it in a release.\n\nWe will respect your privacy and will only publicize your involvement if\nyou grant us permission.\n\n## Process\n\nThe following information discusses the process the `yor` project\nfollows in response to vulnerability disclosures. If you are disclosing\na vulnerability, this section of the documentation lets you know how we\nwill respond to your disclosure.\n\n### Timeline\n\nWhen you report an issue, one of the project members will respond to you\nwithin a few days. This initial response will at the very least confirm\nreceipt of the report.\n\nIf we were able to rapidly reproduce the issue, the initial response\nwill also contain confirmation of the issue. If we are not, we will\noften ask for more information about the reproduction scenario.\n\nOur goal is to have a fix for any vulnerability released within two\nweeks of the initial disclosure. This may potentially involve shipping\nan interim release that simply disables function while a more mature fix\ncan be prepared, but will in the vast majority of cases mean shipping a\ncomplete release as soon as possible.\n\nThroughout the fix process, we will keep you up to speed with how the fix\nis progressing. Once the fix is prepared, we will notify you that we\nbelieve we have a fix. Often we will ask you to confirm the fix resolves\nthe problem in your environment, especially if we are not confident of\nour reproduction scenario.\n\nAt this point, we will prepare for the release. We will obtain a CVE\nnumber if one is required, providing you with full credit for the\ndiscovery. We will also decide on a planned release date, and let you\nknow when it is.\n\nOn the release day, we will push the patch to our public repository, along\nwith an updated changelog that describes the issue.\n\nAt this point, we will publicize the release. This will involve\nannouncement on our Slack channel (https://codifiedsecurity.slack.com/)\nand all other communication mechanisms available to the core team.\n\nWe will also explicitly mention which commits contain the fix to make it\neasier for other distributors and users to easily patch their own\nversions of `yor` if upgrading is not an option.\n",
+        "bytes": 2913,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/bridgecrewio/yor/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5198,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "* Apply tags and labels on infrastructure as code directory\n* Tracing: ```yor_trace``` tag enables simple attribution between an IaC resource block and a running cloud resource.\n* Change management: git-based tags automatically add org, repo, commit and modifier details on every resource block.\n* Custom taggers: user-defined tagging logics can be added to run using Yor.\n* Skips: inline annotations enable developers to exclude paths that should not be tagged.\n* Dry-Run: get a preview of what tags will be added without applying any.",
+        "plainText": "* Apply tags and labels on infrastructure as code directory * Tracing: yor_trace tag enables simple attribution between an IaC resource block and a running cloud resource. * Change management: git-based tags automatically add org, repo, commit and modifier details on every resource block. * Custom taggers: user-defined tagging logics can be added to run using Yor. * Skips: inline annotations enable developers to exclude paths that should not be tagged. * Dry-Run: get a preview of what tags will be added without applying any."
+      },
+      {
+        "title": "Demo",
+        "level": 2,
+        "markdown": "[![](docs/yor_tag_and_trace_recording.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_tag_and_trace_recording.gif)\n\n<!-- ### Attributing a directory with tags by user input\n[![](docs/yor_terragoat_simple.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_terragoat_simple.gif)\n\n### Attributing a resource to an owner\n[![](docs/yor_owner.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_owner.gif)\n\n### Change management tags\n[![](docs/yor_git_tags.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_git_tags.gif)\n\n### Trace IaC code to cloud resource\n[![](docs/yor_trace.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_trace.gif)\n\n### Trace cloud resource to IaC code\n[![](docs/yor_file.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_file.gif) -->",
+        "plainText": ""
+      },
+      {
+        "title": "Attributing a resource to an owner",
+        "level": 3,
+        "markdown": "[![](docs/yor_owner.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_owner.gif)",
+        "plainText": ""
+      },
+      {
+        "title": "Change management tags",
+        "level": 3,
+        "markdown": "[![](docs/yor_git_tags.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_git_tags.gif)",
+        "plainText": ""
+      },
+      {
+        "title": "Trace IaC code to cloud resource",
+        "level": 3,
+        "markdown": "[![](docs/yor_trace.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_trace.gif)",
+        "plainText": ""
+      },
+      {
+        "title": "Trace cloud resource to IaC code",
+        "level": 3,
+        "markdown": "[![](docs/yor_file.gif)](https://raw.githubusercontent.com/bridgecrewio/yor/main/docs/yor_file.gif) -->",
+        "plainText": "-->"
+      },
+      {
+        "title": "**Table of contents**",
+        "level": 2,
+        "markdown": "- [Getting Started](#getting-started)\n  - [Installation](#installation)\n  - [Usage](#usage)\n- [Support](#support)\n- [Customizing Yor](CUSTOMIZE.md)",
+        "plainText": "- Getting Started - Installation - Usage - Support - Customizing Yor"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "### Installation\nMacOS / Linux\n```sh\nbrew tap bridgecrewio/tap\nbrew install bridgecrewio/tap/yor\n```\nIf not using Brew:\n\n```\npip3 install lastversion\nlastversion bridgecrewio/yor -d --assets\ntar -xzf $(find . -name *.tar.gz)\nchmod +x yor\nsudo mv yor /usr/local/bin\n```\n\n__OR__\n\nWindows\n```sh\nchoco install yor\n```\n\n__OR__\n\nDocker\n```sh\ndocker pull bridgecrew/yor\n\ndocker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf\n```\n\n\nGitHub Action\n```yaml\nname: IaC trace\n\non:",
+        "plainText": "### Installation MacOS / Linux sh brew tap bridgecrewio/tap brew install bridgecrewio/tap/yor If not using Brew: pip3 install lastversion lastversion bridgecrewio/yor -d --assets tar -xzf $(find . -name *.tar.gz) chmod +x yor sudo mv yor /usr/local/bin __OR__ Windows sh choco install yor __OR__ Docker sh docker pull bridgecrew/yor docker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf GitHub Action yaml name: IaC trace on:"
+      },
+      {
+        "title": "Installation",
+        "level": 3,
+        "markdown": "MacOS / Linux\n```sh\nbrew tap bridgecrewio/tap\nbrew install bridgecrewio/tap/yor\n```\nIf not using Brew:\n\n```\npip3 install lastversion\nlastversion bridgecrewio/yor -d --assets\ntar -xzf $(find . -name *.tar.gz)\nchmod +x yor\nsudo mv yor /usr/local/bin\n```\n\n__OR__\n\nWindows\n```sh\nchoco install yor\n```\n\n__OR__\n\nDocker\n```sh\ndocker pull bridgecrew/yor\n\ndocker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf\n```\n\n\nGitHub Action\n```yaml\nname: IaC trace\n\non:",
+        "plainText": "MacOS / Linux sh brew tap bridgecrewio/tap brew install bridgecrewio/tap/yor If not using Brew: pip3 install lastversion lastversion bridgecrewio/yor -d --assets tar -xzf $(find . -name *.tar.gz) chmod +x yor sudo mv yor /usr/local/bin __OR__ Windows sh choco install yor __OR__ Docker sh docker pull bridgecrew/yor docker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf GitHub Action yaml name: IaC trace on:"
+      },
+      {
+        "title": "Triggers the workflow on push or pull request events but only for the main branch",
+        "level": 1,
+        "markdown": "push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]",
+        "plainText": "push: branches: [ main ] pull_request: branches: [ main ]"
+      },
+      {
+        "title": "Allows you to run this workflow manually from the Actions tab",
+        "level": 1,
+        "markdown": "workflow_dispatch:\n\njobs:\n  yor:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n        name: Checkout repo\n        with:\n          fetch-depth: 0\n          ref: ${{ github.head_ref }}\n      - name: Run yor action and commit\n        uses: bridgecrewio/yor-action@main\n```\n\nAzure DevOps Pipeline\n\nInstall Yor with:\n\n```yaml\ntrigger:\n- main\n\npool:\n  vmImage: ubuntu-latest\n\nsteps:\n- script: |\n    curl -s -k https://api.github.com/repos/bridgecrewio/yor/releases/latest | jq '.assets[] | select(.name | contains(\"linux_386\")) | select(.content_type | contains(\"gzip\")) | .browser_download_url' -r | awk '{print \"curl -L -k \" $0 \" -o yor.tar.gz\"}' | sh\n    sudo tar -xf yor.tar.gz -C /usr/bin/ \n    rm yor.tar.gz \n    sudo chmod +x /usr/bin/yor \n    echo 'alias yor=\"/usr/bin/yor\"' >> ~/.bashrc\n    yor --version\n```\n\nPre-commit\n```yaml\n  - repo: https://github.com/bridgecrewio/yor\n    rev: 0.1.143\n    hooks:\n      - id: yor\n        name: yor\n        entry: yor tag -d\n        args: [\".\"]\n        language: golang\n        types: [terraform]\n        pass_filenames: false\n```\n\n### Usage\n\n`tag` : Apply tagging on a given directory.\n\n```sh",
+        "plainText": "workflow_dispatch: jobs: yor: runs-on: ubuntu-latest steps: - uses: actions/checkout@v2 name: Checkout repo with: fetch-depth: 0 ref: ${{ github.head_ref }} - name: Run yor action and commit uses: bridgecrewio/yor-action@main Azure DevOps Pipeline Install Yor with: yaml trigger: - main pool: vmImage: ubuntu-latest steps: - script: | curl -s -k https://api.github.com/repos/bridgecrewio/yor/releases/latest | jq '.assets[] | select(.name | contains(\"linux_386\")) | select(.content_type | contains(\"gzip\")) | .browser_download_url' -r | awk '{print \"curl -L -k \" $0 \" -o yor.tar.gz\"}' | sh sudo tar -xf yor.tar.gz -C /usr/bin/ rm yor.tar.gz sudo chmod +x /usr/bin/yor echo 'alias yor=\"/usr/bin/yor\"' >> ~/.bashrc yor --version Pre-commit yaml - repo: https://github.com/bridgecrewio/yor rev: 0.1.143 hooks: - id: yor name: yor entry: yor tag -d args: [\".\"] language: golang types: [terraform] pass_filenames: false ### Usage tag : Apply tagging on a given directory. sh"
+      },
+      {
+        "title": "Usage",
+        "level": 3,
+        "markdown": "`tag` : Apply tagging on a given directory.\n\n```sh",
+        "plainText": "tag : Apply tagging on a given directory. sh"
+      },
+      {
+        "title": "Apply all the tags in yor on the directory tree terraform.",
+        "level": 1,
+        "markdown": "yor tag --directory terraform/",
+        "plainText": "yor tag --directory terraform/"
+      },
+      {
+        "title": "Apply all the tags in yor on the directory terraform, without tagging subdirectories.",
+        "level": 1,
+        "markdown": "yor tag --directory terraform/ --non-recursive",
+        "plainText": "yor tag --directory terraform/ --non-recursive"
+      },
+      {
+        "title": "Apply only the specified tags git_file and git_org",
+        "level": 1,
+        "markdown": "yor tag --directory terraform/ --tags git_file,git_org",
+        "plainText": "yor tag --directory terraform/ --tags git_file,git_org"
+      },
+      {
+        "title": "Apply all the tags in yor except the tags starting with git and yor_trace",
+        "level": 1,
+        "markdown": "yor tag --directory terraform/ --skip-tags git*,yor_trace",
+        "plainText": "yor tag --directory terraform/ --skip-tags git*,yor_trace"
+      },
+      {
+        "title": "Apply only the tags under the git tag group",
+        "level": 1,
+        "markdown": "yor tag --tag-groups git --directory terraform/",
+        "plainText": "yor tag --tag-groups git --directory terraform/"
+      },
+      {
+        "title": "Apply key-value tags on a specific directory",
+        "level": 1,
+        "markdown": "export YOR_SIMPLE_TAGS='{ \"Environment\" : \"Dev\" }'\nyor tag --tag-groups simple --directory terraform/dev/",
+        "plainText": "export YOR_SIMPLE_TAGS='{ \"Environment\" : \"Dev\" }' yor tag --tag-groups simple --directory terraform/dev/"
+      },
+      {
+        "title": "Perform a dry run to get a preview in the CLI output of all of the tags that will be added using Yor without applying any changes to your IaC files.",
+        "level": 1,
+        "markdown": "yor tag -d . --dry-run",
+        "plainText": "yor tag -d . --dry-run"
+      },
+      {
+        "title": "Use an external tag group configuration file path.",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "SECURITY: do not point --config-file at a path inside the directory passed",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "to -d when the run will auto-commit (e.g. via the bridgecrewio/yor-action",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "GitHub Action). The config file supports ${env:NAME} expansion, so an",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "attacker who can edit a repo-resident config can exfiltrate CI secrets",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "into your IaC files. See docs/3.Custom Taggers/Custom_tagger_YAML.md",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "(\"Security considerations for --config-file\") for the full guidance.",
+        "level": 1,
+        "markdown": "yor tag -d . --config-file /path/to/conf/file/",
+        "plainText": "yor tag -d . --config-file /path/to/conf/file/"
+      },
+      {
+        "title": "Apply tags to all resources except of a specified type",
+        "level": 1,
+        "markdown": "yor tag -d . --skip-resource-types aws_s3_bucket",
+        "plainText": "yor tag -d . --skip-resource-types aws_s3_bucket"
+      },
+      {
+        "title": "Apply tags with a specifix prefix",
+        "level": 1,
+        "markdown": "yor tag -d . --tag-prefix \"module_\"",
+        "plainText": "yor tag -d . --tag-prefix \"module_\""
+      },
+      {
+        "title": "Apply tags to all resources except with the specified name",
+        "level": 1,
+        "markdown": "yor tag -d . --skip-resources aws_s3_bucket.operations",
+        "plainText": "yor tag -d . --skip-resources aws_s3_bucket.operations"
+      },
+      {
+        "title": "Apply tags to only the specified frameworks",
+        "level": 1,
+        "markdown": "yor tag -d . --parsers Terraform,CloudFormation",
+        "plainText": "yor tag -d . --parsers Terraform,CloudFormation"
+      },
+      {
+        "title": "Run yor with custom tags located in tests/yor_plugins/example and custom taggers located in tests/yor_plugins/tag_group_example",
+        "level": 1,
+        "markdown": "yor tag -d . --custom-tagging tests/yor_plugins/example,tests/yor_plugins/tag_group_example\n```\n\n`-o` : Modify output formats.\n\n```sh",
+        "plainText": "yor tag -d . --custom-tagging tests/yor_plugins/example,tests/yor_plugins/tag_group_example -o : Modify output formats. sh"
+      },
+      {
+        "title": "Default cli output",
+        "level": 1,
+        "markdown": "yor tag -d . -o cli",
+        "plainText": "yor tag -d . -o cli"
+      },
+      {
+        "title": "json output",
+        "level": 1,
+        "markdown": "yor tag -d . -o json",
+        "plainText": "yor tag -d . -o json"
+      },
+      {
+        "title": "Print CLI output and additional output to a JSON file -- enables programmatic analysis alongside printing human readable results",
+        "level": 1,
+        "markdown": "yor tag -d . --output cli --output-json-file result.json\n```\n\n`--skip-dirs` : Skip directory paths you can define paths that will not be tagged.\n\n```sh\n## Run on the directory path/to/files\nyor tag -d path/to/files\n\n## Run yor on the directory path/to/files, skipping path/to/files/skip/ and path/to/files/another/skip2/\nyor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2\n```\n\n`list-tag`\n\n```sh",
+        "plainText": "yor tag -d . --output cli --output-json-file result.json --skip-dirs : Skip directory paths you can define paths that will not be tagged. sh ## Run on the directory path/to/files yor tag -d path/to/files ## Run yor on the directory path/to/files, skipping path/to/files/skip/ and path/to/files/another/skip2/ yor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2 list-tag sh"
+      },
+      {
+        "title": "Run on the directory path/to/files",
+        "level": 2,
+        "markdown": "yor tag -d path/to/files",
+        "plainText": "yor tag -d path/to/files"
+      },
+      {
+        "title": "Run yor on the directory path/to/files, skipping path/to/files/skip/ and path/to/files/another/skip2/",
+        "level": 2,
+        "markdown": "yor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2\n```\n\n`list-tag`\n\n```sh",
+        "plainText": "yor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2 list-tag sh"
+      },
+      {
+        "title": "List tag classes that are built into yor.",
+        "level": 1,
+        "markdown": "yor list-tag-groups",
+        "plainText": "yor list-tag-groups"
+      },
+      {
+        "title": "List all the tags built into yor",
+        "level": 1,
+        "markdown": "yor list-tags",
+        "plainText": "yor list-tags"
+      },
+      {
+        "title": "List all the tags built into yor under the tag group git",
+        "level": 1,
+        "markdown": "yor list-tags --tag-groups git\n```\n\n## Supporting comment format\nTo prevent resource from being tagged, apply the following comment pattern above the resource, currently supported only in Terraform and CloudFormation files.\n\n## Example",
+        "plainText": "yor list-tags --tag-groups git ## Supporting comment format To prevent resource from being tagged, apply the following comment pattern above the resource, currently supported only in Terraform and CloudFormation files. ## Example"
+      },
+      {
+        "title": "Supporting comment format",
+        "level": 2,
+        "markdown": "To prevent resource from being tagged, apply the following comment pattern above the resource, currently supported only in Terraform and CloudFormation files.",
+        "plainText": "To prevent resource from being tagged, apply the following comment pattern above the resource, currently supported only in Terraform and CloudFormation files."
+      },
+      {
+        "title": "Example",
+        "level": 2,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "skip specific resource - #yor:skip",
+        "level": 1,
+        "markdown": "```sh\n## for terraform files\n#yor:Skip \nresource \"aws_instance\" \"example_instance\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  subnet_id     = aws_subnet.example_subnet.id }\n\n## for cloudformation files\n#yor:skip\n  ExampleInt:\n    Type: AWS::Lambda::Function\n    Properties:\n      Description: An example template\n```",
+        "plainText": "sh ## for terraform files #yor:Skip resource \"aws_instance\" \"example_instance\" { ami = \"ami-0c55b159cbfafe1f0\" instance_type = \"t2.micro\" subnet_id = aws_subnet.example_subnet.id } ## for cloudformation files #yor:skip ExampleInt: Type: AWS::Lambda::Function Properties: Description: An example template"
+      },
+      {
+        "title": "for terraform files",
+        "level": 2,
+        "markdown": "#yor:Skip \nresource \"aws_instance\" \"example_instance\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  subnet_id     = aws_subnet.example_subnet.id }",
+        "plainText": "#yor:Skip resource \"aws_instance\" \"example_instance\" { ami = \"ami-0c55b159cbfafe1f0\" instance_type = \"t2.micro\" subnet_id = aws_subnet.example_subnet.id }"
+      },
+      {
+        "title": "for cloudformation files",
+        "level": 2,
+        "markdown": "#yor:skip\n  ExampleInt:\n    Type: AWS::Lambda::Function\n    Properties:\n      Description: An example template\n```",
+        "plainText": "#yor:skip ExampleInt: Type: AWS::Lambda::Function Properties: Description: An example template"
+      },
+      {
+        "title": "skip all rsources in the page - #yor:skipAll",
+        "level": 1,
+        "markdown": "```sh\n## for terraform files\n#yor:skipAll\nresource \"aws_vpc\" \"example_vpc\" {\n  cidr_block = \"10.0.0.0/16\" }\n\nresource \"aws_subnet\" \"example_subnet\" {\n  vpc_id            = aws_vpc.example_vpc.id\n  cidr_block        = \"10.0.1.0/24\"\n  availability_zone = \"us-west-1a\" }\n\n## for cloudformation files\n#yor:skipAll\nResources:\n  NewVolume:\n    Type: AWS::EC2::Volume\n    Properties:\n      Size: 100\n\n  NewVolume2:\n    Type: AWS::EC2::Volume\n      Tags:\n        - Key: MyTag\n          Value: TagValue\n        - Key: Name\n```    \n### What is Yor trace?\nyor_trace is a magical tag creating a unique identifier for an IaC resource code block.\n\nHaving a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files.\n\nSee demo [here](https://yor.io/4.Use%20Cases/useCases.html)\n## Contributing\n\nContribution is welcomed!\n\nWe are working on extending Yor and adding more parsers (to support additional IaC frameworks) and more taggers (to tag using other contextual data).\n\nTo maintain our conventions, please run lint on your branch before opening a PR. To run lint:\n```sh\ngolangci-lint run --fix --skip-dirs tests/yor_plugins\n```\n\n## Support\n\nFor more support contact us at https://codifiedsecurity.slack.com/.",
+        "plainText": "sh ## for terraform files #yor:skipAll resource \"aws_vpc\" \"example_vpc\" { cidr_block = \"10.0.0.0/16\" } resource \"aws_subnet\" \"example_subnet\" { vpc_id = aws_vpc.example_vpc.id cidr_block = \"10.0.1.0/24\" availability_zone = \"us-west-1a\" } ## for cloudformation files #yor:skipAll Resources: NewVolume: Type: AWS::EC2::Volume Properties: Size: 100 NewVolume2: Type: AWS::EC2::Volume Tags: - Key: MyTag Value: TagValue - Key: Name ### What is Yor trace? yor_trace is a magical tag creating a unique identifier for an IaC resource code block. Having a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files. See demo here ## Contributing Contribution is welcomed! We are working on extending Yor and adding more parsers (to support additional IaC frameworks) and more taggers (to tag using other contextual data). To maintain our conventions, please run lint on your branch before opening a PR. To run lint: sh golangci-lint run --fix --skip-dirs tests/yor_plugins ## Support For more support contact us at https://codifiedsecurity.slack.com/."
+      },
+      {
+        "title": "for terraform files",
+        "level": 2,
+        "markdown": "#yor:skipAll\nresource \"aws_vpc\" \"example_vpc\" {\n  cidr_block = \"10.0.0.0/16\" }\n\nresource \"aws_subnet\" \"example_subnet\" {\n  vpc_id            = aws_vpc.example_vpc.id\n  cidr_block        = \"10.0.1.0/24\"\n  availability_zone = \"us-west-1a\" }",
+        "plainText": "#yor:skipAll resource \"aws_vpc\" \"example_vpc\" { cidr_block = \"10.0.0.0/16\" } resource \"aws_subnet\" \"example_subnet\" { vpc_id = aws_vpc.example_vpc.id cidr_block = \"10.0.1.0/24\" availability_zone = \"us-west-1a\" }"
+      },
+      {
+        "title": "for cloudformation files",
+        "level": 2,
+        "markdown": "#yor:skipAll\nResources:\n  NewVolume:\n    Type: AWS::EC2::Volume\n    Properties:\n      Size: 100\n\n  NewVolume2:\n    Type: AWS::EC2::Volume\n      Tags:\n        - Key: MyTag\n          Value: TagValue\n        - Key: Name\n```    \n### What is Yor trace?\nyor_trace is a magical tag creating a unique identifier for an IaC resource code block.\n\nHaving a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files.\n\nSee demo [here](https://yor.io/4.Use%20Cases/useCases.html)",
+        "plainText": "#yor:skipAll Resources: NewVolume: Type: AWS::EC2::Volume Properties: Size: 100 NewVolume2: Type: AWS::EC2::Volume Tags: - Key: MyTag Value: TagValue - Key: Name ### What is Yor trace? yor_trace is a magical tag creating a unique identifier for an IaC resource code block. Having a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files. See demo here"
+      },
+      {
+        "title": "What is Yor trace?",
+        "level": 3,
+        "markdown": "yor_trace is a magical tag creating a unique identifier for an IaC resource code block.\n\nHaving a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files.\n\nSee demo [here](https://yor.io/4.Use%20Cases/useCases.html)",
+        "plainText": "yor_trace is a magical tag creating a unique identifier for an IaC resource code block. Having a yor_trace in place can help with tracing code block to its cloud provisioned resources without access to sensitive data such as plan or state files. See demo here"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Contribution is welcomed!\n\nWe are working on extending Yor and adding more parsers (to support additional IaC frameworks) and more taggers (to tag using other contextual data).\n\nTo maintain our conventions, please run lint on your branch before opening a PR. To run lint:\n```sh\ngolangci-lint run --fix --skip-dirs tests/yor_plugins\n```",
+        "plainText": "Contribution is welcomed! We are working on extending Yor and adding more parsers (to support additional IaC frameworks) and more taggers (to tag using other contextual data). To maintain our conventions, please run lint on your branch before opening a PR. To run lint: sh golangci-lint run --fix --skip-dirs tests/yor_plugins"
+      },
+      {
+        "title": "Support",
+        "level": 2,
+        "markdown": "For more support contact us at https://codifiedsecurity.slack.com/.",
+        "plainText": "For more support contact us at https://codifiedsecurity.slack.com/."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "brew tap bridgecrewio/tap\nbrew install bridgecrewio/tap/yor",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "pip3 install lastversion\nlastversion bridgecrewio/yor -d --assets\ntar -xzf $(find . -name *.tar.gz)\nchmod +x yor\nsudo mv yor /usr/local/bin",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "choco install yor",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "docker pull bridgecrew/yor\n\ndocker run --tty --volume /local/path/to/tf:/tf bridgecrew/yor tag --directory /tf",
+        "lineStart": 80,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "yaml",
+        "code": "name: IaC trace\n\non:\n  # Triggers the workflow on push or pull request events but only for the main branch\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\n  # Allows you to run this workflow manually from the Actions tab\n  workflow_dispatch:\n\njobs:\n  yor:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n        name: Checkout repo\n        with:\n          fetch-depth: 0\n          ref: ${{ github.head_ref }}\n      - name: Run yor action and commit\n        uses: bridgecrewio/yor-action@main",
+        "lineStart": 88,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "yaml",
+        "code": "trigger:\n- main\n\npool:\n  vmImage: ubuntu-latest\n\nsteps:\n- script: |\n    curl -s -k https://api.github.com/repos/bridgecrewio/yor/releases/latest | jq '.assets[] | select(.name | contains(\"linux_386\")) | select(.content_type | contains(\"gzip\")) | .browser_download_url' -r | awk '{print \"curl -L -k \" $0 \" -o yor.tar.gz\"}' | sh\n    sudo tar -xf yor.tar.gz -C /usr/bin/ \n    rm yor.tar.gz \n    sudo chmod +x /usr/bin/yor \n    echo 'alias yor=\"/usr/bin/yor\"' >> ~/.bashrc\n    yor --version",
+        "lineStart": 118,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "yaml",
+        "code": "  - repo: https://github.com/bridgecrewio/yor\n    rev: 0.1.143\n    hooks:\n      - id: yor\n        name: yor\n        entry: yor tag -d\n        args: [\".\"]\n        language: golang\n        types: [terraform]\n        pass_filenames: false",
+        "lineStart": 136,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "sh",
+        "code": "# Apply all the tags in yor on the directory tree terraform.\nyor tag --directory terraform/\n\n# Apply all the tags in yor on the directory terraform, without tagging subdirectories.\nyor tag --directory terraform/ --non-recursive\n\n# Apply only the specified tags git_file and git_org\nyor tag --directory terraform/ --tags git_file,git_org\n\n# Apply all the tags in yor except the tags starting with git and yor_trace\nyor tag --directory terraform/ --skip-tags git*,yor_trace\n\n# Apply only the tags under the git tag group\nyor tag --tag-groups git --directory terraform/\n\n# Apply key-value tags on a specific directory\nexport YOR_SIMPLE_TAGS='{ \"Environment\" : \"Dev\" }'\nyor tag --tag-groups simple --directory terraform/dev/\n\n# Perform a dry run to get a preview in the CLI output of all of the tags that will be added using Yor without applying any changes to your IaC files.\nyor tag -d . --dry-run\n\n# Use an external tag group configuration file path.\n# SECURITY: do not point --config-file at a path inside the directory passed\n# to -d when the run will auto-commit (e.g. via the bridgecrewio/yor-action\n# GitHub Action). The config file supports ${env:NAME} expansion, so an\n# attacker who can edit a repo-resident config can exfiltrate CI secrets\n# into your IaC files. See docs/3.Custom Taggers/Custom_tagger_YAML.md\n# (\"Security considerations for --config-file\") for the full guidance.\nyor tag -d . --config-file /path/to/conf/file/\n\n# Apply tags to all resources except of a specified type\nyor tag -d . --skip-resource-types aws_s3_bucket\n\n# Apply tags with a specifix prefix\nyor tag -d . --tag-prefix \"module_\"\n\n# Apply tags to all resources except with the specified name\nyor tag -d . --skip-resources aws_s3_bucket.operations\n\n# Apply tags to only the specified frameworks\nyor tag -d . --parsers Terraform,CloudFormation\n\n# Run yor with custom tags located in tests/yor_plugins/example and custom taggers located in tests/yor_plugins/tag_group_example\nyor tag -d . --custom-tagging tests/yor_plugins/example,tests/yor_plugins/tag_group_example",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "# Default cli output\nyor tag -d . -o cli\n\n# json output\nyor tag -d . -o json\n\n# Print CLI output and additional output to a JSON file -- enables programmatic analysis alongside printing human readable results\nyor tag -d . --output cli --output-json-file result.json",
+        "lineStart": 203,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "## Run on the directory path/to/files\nyor tag -d path/to/files\n\n## Run yor on the directory path/to/files, skipping path/to/files/skip/ and path/to/files/another/skip2/\nyor tag -d path/to/files --skip-dirs path/to/files/skip,path/to/files/another/skip2",
+        "lineStart": 216,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "# List tag classes that are built into yor.\nyor list-tag-groups\n\n# List all the tags built into yor\nyor list-tags\n\n# List all the tags built into yor under the tag group git\nyor list-tags --tag-groups git",
+        "lineStart": 226,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "sh",
+        "code": "## for terraform files\n#yor:Skip \nresource \"aws_instance\" \"example_instance\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  subnet_id     = aws_subnet.example_subnet.id }\n\n## for cloudformation files\n#yor:skip\n  ExampleInt:\n    Type: AWS::Lambda::Function\n    Properties:\n      Description: An example template",
+        "lineStart": 243,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "sh",
+        "code": "## for terraform files\n#yor:skipAll\nresource \"aws_vpc\" \"example_vpc\" {\n  cidr_block = \"10.0.0.0/16\" }\n\nresource \"aws_subnet\" \"example_subnet\" {\n  vpc_id            = aws_vpc.example_vpc.id\n  cidr_block        = \"10.0.1.0/24\"\n  availability_zone = \"us-west-1a\" }\n\n## for cloudformation files\n#yor:skipAll\nResources:\n  NewVolume:\n    Type: AWS::EC2::Volume\n    Properties:\n      Size: 100\n\n  NewVolume2:\n    Type: AWS::EC2::Volume\n      Tags:\n        - Key: MyTag\n          Value: TagValue\n        - Key: Name",
+        "lineStart": 260,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "sh",
+        "code": "golangci-lint run --fix --skip-dirs tests/yor_plugins",
+        "lineStart": 299,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

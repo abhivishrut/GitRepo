@@ -1,0 +1,257 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-xxjwxc-gormt",
+    "slug": "xxjwxc-gormt",
+    "fullName": "xxjwxc/gormt",
+    "repositoryUrl": "https://github.com/xxjwxc/gormt",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/xxjwxc/gormt/master/README.md",
+      "bytes": 8043,
+      "truncated": false,
+      "content": "[![Build Status](https://travis-ci.org/xxjwxc/gormt.svg?branch=master)](https://travis-ci.org/xxjwxc/gormt)\n[![Go Report Card](https://goreportcard.com/badge/github.com/xxjwxc/gormt)](https://goreportcard.com/report/github.com/xxjwxc/gormt)\n[![GoDoc](https://godoc.org/github.com/xxjwxc/gormt?status.svg)](https://godoc.org/github.com/xxjwxc/gormt)\n[![Mentioned in Awesome Go](https://awesome.re/mentioned-badge.svg)](https://github.com/avelino/awesome-go) \n<a href=\"https://hellogithub.com/repository/1d5e3365a5084198aa1c79fb7953f6e7\" target=\"_blank\"><img src=\"https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=1d5e3365a5084198aa1c79fb7953f6e7&claim_uid=6IkmGoxiuN4LWFn&theme=small\" alt=\"Featured｜HelloGitHub\" /></a>\n \n## [中文文档](README_zh_cn.md)\n\n###  mysql database to golang struct conversion tools base on [gorm(v1/v2)](https://github.com/go-gorm/gorm)，You can automatically generate golang sturct from mysql database. big Camel-Case Name Rule, JSON tag. \n\n\n\n## gui support\n\n![show](/image/gormt/ui_en.gif)\n\n```\n./gormt -g=true\n```\n\n## cmd support\n\n![show](/image/gormt/out.gif)\n```\n./gormt -g=false\n```\n\n## install\n\n```\ngo get -u -v github.com/xxjwxc/gormt@latest\n```\n\nor: [Dowloading](https://github.com/xxjwxc/gormt/releases)\n\n--------\n\n## 1. Configure default configuration items through the current directory config.yml file\nnote: for latest version of config format, please check /data/config/MyIni.go\n```yml\nout_dir : \"./model\"  # out dir\nurl_tag : json # web url tag(json,db(https://github.com/google/go-querystring))\nlanguage :  # language(English,中 文)\ndb_tag : gorm # DB tag(gorm,db)\nsimple : false #simple output\nis_out_sql : false # Whether to output sql\nis_out_func : true # Whether to output function\nis_foreign_key : true # Whether to mark foreign key or not\nis_gui : false # Whether to operate on gui\nis_table_name : false # Whether to out GetTableName/column function\nis_null_to_point : false # database is 'DEFAULT NULL' then set element type as point\nis_web_tag: false\nis_web_tag_pk_hidden: false\ntable_prefix: \"\" #table prefix\ntable_names: \"\" # Specified table generation, multiple tables with , separated\nis_column_name: true # Whether to generate column names\nis_out_file_by_table_name: false # Whether to generate multiple models based on table names\ndb_info :\n    host : \"127.0.0.1\"\n    port : 3306\n    username : \"root\"\n    password : \"qwer\"\n    database : \"oauth_db\"\n    type: 0 # database type (0:mysql , 1:sqlite , 2:mssql)\nself_type_define: # Custom data type mapping\n    datetime: time.Time\n    date: time.Time\nout_file_name: \"\" # Custom build file name\nweb_tag_type: 0 # json tag 0: Small Camel-Case 1: _\n\n```\n## 2. get help\n```\n./gormt --help\nor\n./gormt -h\n\n-------------------------------------------------------\nbase on gorm tools for mysql database to golang struct\n\nUsage:\n  main [flags]\n\nFlags:\n  -d, --database string   数据库名\n  -f, --foreign           是否导出外键关联\n  -F, --fun               是否导出函数\n  -g, --gui               是否ui显示模式\n  -h, --help              help for main\n  -H, --host string       数据库地址.(注意-H为大写)\n  -o, --outdir string     输出目录\n  -p, --password string   密码.\n      --port int          端口号 (default 3306)\n  -s, --singular          是否禁用表名复数\n  -b, --table_names string 表名称  \n  -l, --url string        url标签(json,url)\n  -u, --user string       用户名.\n  \n```\n## 3. Can be updated configuration items using command line tools\n```\n./gormt -H=127.0.0.1 -d=oauth_db -p=qwer -u=root --port=3306 -F=true\n```\n\n## 4. Support for gorm attributes\n   \n- Database tables, column field annotation support\n- json tag json tag output\n- gorm.Model [Support export gorm.model>>>](doc/export.md)\n- PRIMARY_KEY\tSpecifies column as primary key\n- UNIQUE\tSpecifies column as unique\n- NOT NULL\tSpecifies column as NOT NULL\n- INDEX\tCreate index with or without name, same name creates composite indexes\n- UNIQUE_INDEX\tLike INDEX, create unique index\n- Support foreign key related properties [Support export gorm.model>>>](doc/export.md)\n- Support function export (foreign key, association, index , unique and more)[Support export function >>>](https://github.com/xxjwxc/gormt/blob/master/data/view/genfunc/genfunc_test.go)\n- model.Condition{} sql link\n\n### You can enrich data types in [def](data/view/cnf/def.go) \n\n## 5. Demonstration\n\n- sql:\n```\nCREATE TABLE `user_account_tbl` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `account` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `account_type` int(11) NOT NULL DEFAULT '0' COMMENT '帐号类型:0手机号，1邮件',\n  `app_key` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT 'authbucket_oauth2_client表的id',\n  `user_info_tbl_id` int(11) NOT NULL,\n  `reg_time` datetime DEFAULT NULL,\n  `reg_ip` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `bundle_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `describ` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,\n  PRIMARY KEY (`id`) USING BTREE,\n  UNIQUE KEY `account` (`account`) USING BTREE,\n  KEY `user_info_id` (`user_info_tbl_id`) USING BTREE,\n  CONSTRAINT `user_account_tbl_ibfk_1` FOREIGN KEY (`user_info_tbl_id`) REFERENCES `user_info_tbl` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT\n) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='用户账号'\n```\n\n###### --->Derived results\n\n```\n// UserAccountTbl 用户账号\ntype UserAccountTbl struct {\n\tID            int    `gorm:\"primary_key\"`\n\tAccount       string `gorm:\"unique\"`\n\tPassword      string\n\tAccountType   int         // 帐号类型:0手机号，1邮件\n\tAppKey        string      // authbucket_oauth2_client表的id\n\tUserInfoTblID int         `gorm:\"index\"`\n\tUserInfoTbl   UserInfoTbl `gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\"` // 用户信息\n\tRegTime       time.Time\n\tRegIP         string\n\tBundleID      string\n\tDescrib       string\n}\n```\n\n### [more>>>](doc/export.md)\n\n## 6. support func export\n### The exported function is only the auxiliary class function of Gorm, and calls Gorm completely\n```\n// FetchByPrimaryKey primary or index 获取唯一内容\nfunc (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) {\n\terr = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error\n\tif err == nil && obj.isRelated {\n\t\t{\n\t\t\tvar info UserInfoTbl // 用户信息\n\t\t\terr = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tresult.UserInfoTbl = info\n\t\t}\n\t}\n\n\treturn\n}\n\n```\n\n### [more>>>](https://github.com/xxjwxc/gormt/tree/master/doc/func.md)\n### [how to use call style>>>](https://github.com/xxjwxc/gormt/blob/master/data/view/genfunc/genfunc_test.go)\n\n## 7. page \n### [Use of paging query in gormt](https://xiaojujiang.blog.csdn.net/article/details/122315454?spm=1001.2014.3001.5502)\n\n## 8. build\n```\nmake windows\nmake linux\nmake mac\n```\nor\n\n```\ngo generate\n```\n\n### note : in windows not support utf-8 style . ASCALL model\n- Switch encoding mode\n```\nCHCP 65001 \n```\n\n### column notes default\n\n- Add a comment to the column starting with `[@gorm default:'test']`\n- example `[@gorm default:'test';->;<-:create]this is my notes` Indicates that the default value is 'test',can read/creat/write\n- Use of foreign key notes`[@fk tableName.columnName]this is my notes` Represents the 'columnName' column associated with the 'tableName'\n  \n## 9. one windows gui tools\n\n![1](/image/gormt/1.png)\n\n![2](/image/gormt/2.jpg)\n\n![3](/image/gormt/3.jpg)\n\n![4](/image/gormt/4.jpg)\n\n[Download](https://github.com/xxjwxc/gormt/releases/download/v0.3.8/v1.0.zip)\n\n\n\n- ###### [link](https://xxjwxc.github.io/post/gormtools/)\n\n## Stargazers over time\n\n[![Stargazers over time](https://starchart.cc/xxjwxc/gormt.svg)](https://starchart.cc/xxjwxc/gormt)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "[中文文档](README_zh_cn.md)",
+        "level": 2,
+        "markdown": "###  mysql database to golang struct conversion tools base on [gorm(v1/v2)](https://github.com/go-gorm/gorm)，You can automatically generate golang sturct from mysql database. big Camel-Case Name Rule, JSON tag.",
+        "plainText": "### mysql database to golang struct conversion tools base on gorm(v1/v2)，You can automatically generate golang sturct from mysql database. big Camel-Case Name Rule, JSON tag."
+      },
+      {
+        "title": "mysql database to golang struct conversion tools base on [gorm(v1/v2)](https://github.com/go-gorm/gorm)，You can automatically generate golang sturct from mysql database. big Camel-Case Name Rule, JSON tag.",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "gui support",
+        "level": 2,
+        "markdown": "![show](/image/gormt/ui_en.gif)\n\n```\n./gormt -g=true\n```",
+        "plainText": "./gormt -g=true"
+      },
+      {
+        "title": "cmd support",
+        "level": 2,
+        "markdown": "![show](/image/gormt/out.gif)\n```\n./gormt -g=false\n```",
+        "plainText": "./gormt -g=false"
+      },
+      {
+        "title": "install",
+        "level": 2,
+        "markdown": "```\ngo get -u -v github.com/xxjwxc/gormt@latest\n```\n\nor: [Dowloading](https://github.com/xxjwxc/gormt/releases)\n\n--------",
+        "plainText": "go get -u -v github.com/xxjwxc/gormt@latest or: Dowloading --------"
+      },
+      {
+        "title": "1. Configure default configuration items through the current directory config.yml file",
+        "level": 2,
+        "markdown": "note: for latest version of config format, please check /data/config/MyIni.go\n```yml\nout_dir : \"./model\"  # out dir\nurl_tag : json # web url tag(json,db(https://github.com/google/go-querystring))\nlanguage :  # language(English,中 文)\ndb_tag : gorm # DB tag(gorm,db)\nsimple : false #simple output\nis_out_sql : false # Whether to output sql\nis_out_func : true # Whether to output function\nis_foreign_key : true # Whether to mark foreign key or not\nis_gui : false # Whether to operate on gui\nis_table_name : false # Whether to out GetTableName/column function\nis_null_to_point : false # database is 'DEFAULT NULL' then set element type as point\nis_web_tag: false\nis_web_tag_pk_hidden: false\ntable_prefix: \"\" #table prefix\ntable_names: \"\" # Specified table generation, multiple tables with , separated\nis_column_name: true # Whether to generate column names\nis_out_file_by_table_name: false # Whether to generate multiple models based on table names\ndb_info :\n    host : \"127.0.0.1\"\n    port : 3306\n    username : \"root\"\n    password : \"qwer\"\n    database : \"oauth_db\"\n    type: 0 # database type (0:mysql , 1:sqlite , 2:mssql)\nself_type_define: # Custom data type mapping\n    datetime: time.Time\n    date: time.Time\nout_file_name: \"\" # Custom build file name\nweb_tag_type: 0 # json tag 0: Small Camel-Case 1: _\n\n```",
+        "plainText": "note: for latest version of config format, please check /data/config/MyIni.go yml out_dir : \"./model\" # out dir url_tag : json # web url tag(json,db(https://github.com/google/go-querystring)) language : # language(English,中 文) db_tag : gorm # DB tag(gorm,db) simple : false #simple output is_out_sql : false # Whether to output sql is_out_func : true # Whether to output function is_foreign_key : true # Whether to mark foreign key or not is_gui : false # Whether to operate on gui is_table_name : false # Whether to out GetTableName/column function is_null_to_point : false # database is 'DEFAULT NULL' then set element type as point is_web_tag: false is_web_tag_pk_hidden: false table_prefix: \"\" #table prefix table_names: \"\" # Specified table generation, multiple tables with , separated is_column_name: true # Whether to generate column names is_out_file_by_table_name: false # Whether to generate multiple models based on table names db_info : host : \"127.0.0.1\" port : 3306 username : \"root\" password : \"qwer\" database : \"oauth_db\" type: 0 # database type (0:mysql , 1:sqlite , 2:mssql) self_type_define: # Custom data type mapping datetime: time.Time date: time.Time out_file_name: \"\" # Custom build file name web_tag_type: 0 # json tag 0: Small Camel-Case 1: _"
+      },
+      {
+        "title": "2. get help",
+        "level": 2,
+        "markdown": "```\n./gormt --help\nor\n./gormt -h\n\n-------------------------------------------------------\nbase on gorm tools for mysql database to golang struct\n\nUsage:\n  main [flags]\n\nFlags:\n  -d, --database string   数据库名\n  -f, --foreign           是否导出外键关联\n  -F, --fun               是否导出函数\n  -g, --gui               是否ui显示模式\n  -h, --help              help for main\n  -H, --host string       数据库地址.(注意-H为大写)\n  -o, --outdir string     输出目录\n  -p, --password string   密码.\n      --port int          端口号 (default 3306)\n  -s, --singular          是否禁用表名复数\n  -b, --table_names string 表名称  \n  -l, --url string        url标签(json,url)\n  -u, --user string       用户名.\n  \n```",
+        "plainText": "./gormt --help or ./gormt -h ------------------------------------------------------- base on gorm tools for mysql database to golang struct Usage: main [flags] Flags: -d, --database string 数据库名 -f, --foreign 是否导出外键关联 -F, --fun 是否导出函数 -g, --gui 是否ui显示模式 -h, --help help for main -H, --host string 数据库地址.(注意-H为大写) -o, --outdir string 输出目录 -p, --password string 密码. --port int 端口号 (default 3306) -s, --singular 是否禁用表名复数 -b, --table_names string 表名称 -l, --url string url标签(json,url) -u, --user string 用户名."
+      },
+      {
+        "title": "3. Can be updated configuration items using command line tools",
+        "level": 2,
+        "markdown": "```\n./gormt -H=127.0.0.1 -d=oauth_db -p=qwer -u=root --port=3306 -F=true\n```",
+        "plainText": "./gormt -H=127.0.0.1 -d=oauth_db -p=qwer -u=root --port=3306 -F=true"
+      },
+      {
+        "title": "4. Support for gorm attributes",
+        "level": 2,
+        "markdown": "- Database tables, column field annotation support\n- json tag json tag output\n- gorm.Model [Support export gorm.model>>>](doc/export.md)\n- PRIMARY_KEY\tSpecifies column as primary key\n- UNIQUE\tSpecifies column as unique\n- NOT NULL\tSpecifies column as NOT NULL\n- INDEX\tCreate index with or without name, same name creates composite indexes\n- UNIQUE_INDEX\tLike INDEX, create unique index\n- Support foreign key related properties [Support export gorm.model>>>](doc/export.md)\n- Support function export (foreign key, association, index , unique and more)[Support export function >>>](https://github.com/xxjwxc/gormt/blob/master/data/view/genfunc/genfunc_test.go)\n- model.Condition{} sql link\n\n### You can enrich data types in [def](data/view/cnf/def.go)",
+        "plainText": "- Database tables, column field annotation support - json tag json tag output - gorm.Model Support export gorm.model>>> - PRIMARY_KEY Specifies column as primary key - UNIQUE Specifies column as unique - NOT NULL Specifies column as NOT NULL - INDEX Create index with or without name, same name creates composite indexes - UNIQUE_INDEX Like INDEX, create unique index - Support foreign key related properties Support export gorm.model>>> - Support function export (foreign key, association, index , unique and more)Support export function >>> - model.Condition{} sql link ### You can enrich data types in def"
+      },
+      {
+        "title": "You can enrich data types in [def](data/view/cnf/def.go)",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "5. Demonstration",
+        "level": 2,
+        "markdown": "- sql:\n```\nCREATE TABLE `user_account_tbl` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `account` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `account_type` int(11) NOT NULL DEFAULT '0' COMMENT '帐号类型:0手机号，1邮件',\n  `app_key` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT 'authbucket_oauth2_client表的id',\n  `user_info_tbl_id` int(11) NOT NULL,\n  `reg_time` datetime DEFAULT NULL,\n  `reg_ip` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `bundle_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `describ` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,\n  PRIMARY KEY (`id`) USING BTREE,\n  UNIQUE KEY `account` (`account`) USING BTREE,\n  KEY `user_info_id` (`user_info_tbl_id`) USING BTREE,\n  CONSTRAINT `user_account_tbl_ibfk_1` FOREIGN KEY (`user_info_tbl_id`) REFERENCES `user_info_tbl` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT\n) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='用户账号'\n```\n\n###### --->Derived results\n\n```\n// UserAccountTbl 用户账号\ntype UserAccountTbl struct {\n\tID            int    `gorm:\"primary_key\"`\n\tAccount       string `gorm:\"unique\"`\n\tPassword      string\n\tAccountType   int         // 帐号类型:0手机号，1邮件\n\tAppKey        string      // authbucket_oauth2_client表的id\n\tUserInfoTblID int         `gorm:\"index\"`\n\tUserInfoTbl   UserInfoTbl `gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\"` // 用户信息\n\tRegTime       time.Time\n\tRegIP         string\n\tBundleID      string\n\tDescrib       string\n}\n```\n\n### [more>>>](doc/export.md)",
+        "plainText": "- sql: CREATE TABLE user_account_tbl ( id int(11) NOT NULL AUTO_INCREMENT, account varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL, password varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL, account_type int(11) NOT NULL DEFAULT '0' COMMENT '帐号类型:0手机号，1邮件', app_key varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT 'authbucket_oauth2_client表的id', user_info_tbl_id int(11) NOT NULL, reg_time datetime DEFAULT NULL, reg_ip varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL, bundle_id varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL, describ varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL, PRIMARY KEY (id) USING BTREE, UNIQUE KEY account (account) USING BTREE, KEY user_info_id (user_info_tbl_id) USING BTREE, CONSTRAINT user_account_tbl_ibfk_1 FOREIGN KEY (user_info_tbl_id) REFERENCES user_info_tbl (id) ON DELETE RESTRICT ON UPDATE RESTRICT ) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='用户账号' ###### --->Derived results // UserAccountTbl 用户账号 type UserAccountTbl struct { ID int gorm:\"primary_key\" Account string gorm:\"unique\" Password string AccountType int // 帐号类型:0手机号，1邮件 AppKey string // authbucket_oauth2_client表的id UserInfoTblID int gorm:\"index\" UserInfoTbl UserInfoTbl gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\" // 用户信息 RegTime time.Time RegIP string BundleID string Describ string } ### more>>>"
+      },
+      {
+        "title": "--->Derived results",
+        "level": 6,
+        "markdown": "```\n// UserAccountTbl 用户账号\ntype UserAccountTbl struct {\n\tID            int    `gorm:\"primary_key\"`\n\tAccount       string `gorm:\"unique\"`\n\tPassword      string\n\tAccountType   int         // 帐号类型:0手机号，1邮件\n\tAppKey        string      // authbucket_oauth2_client表的id\n\tUserInfoTblID int         `gorm:\"index\"`\n\tUserInfoTbl   UserInfoTbl `gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\"` // 用户信息\n\tRegTime       time.Time\n\tRegIP         string\n\tBundleID      string\n\tDescrib       string\n}\n```",
+        "plainText": "// UserAccountTbl 用户账号 type UserAccountTbl struct { ID int gorm:\"primary_key\" Account string gorm:\"unique\" Password string AccountType int // 帐号类型:0手机号，1邮件 AppKey string // authbucket_oauth2_client表的id UserInfoTblID int gorm:\"index\" UserInfoTbl UserInfoTbl gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\" // 用户信息 RegTime time.Time RegIP string BundleID string Describ string }"
+      },
+      {
+        "title": "[more>>>](doc/export.md)",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "6. support func export",
+        "level": 2,
+        "markdown": "### The exported function is only the auxiliary class function of Gorm, and calls Gorm completely\n```\n// FetchByPrimaryKey primary or index 获取唯一内容\nfunc (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) {\n\terr = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error\n\tif err == nil && obj.isRelated {\n\t\t{\n\t\t\tvar info UserInfoTbl // 用户信息\n\t\t\terr = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tresult.UserInfoTbl = info\n\t\t}\n\t}\n\n\treturn\n}\n\n```\n\n### [more>>>](https://github.com/xxjwxc/gormt/tree/master/doc/func.md)\n### [how to use call style>>>](https://github.com/xxjwxc/gormt/blob/master/data/view/genfunc/genfunc_test.go)",
+        "plainText": "### The exported function is only the auxiliary class function of Gorm, and calls Gorm completely // FetchByPrimaryKey primary or index 获取唯一内容 func (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) { err = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error if err == nil && obj.isRelated { { var info UserInfoTbl // 用户信息 err = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error if err != nil { return } result.UserInfoTbl = info } } return } ### more>>> ### how to use call style>>>"
+      },
+      {
+        "title": "The exported function is only the auxiliary class function of Gorm, and calls Gorm completely",
+        "level": 3,
+        "markdown": "```\n// FetchByPrimaryKey primary or index 获取唯一内容\nfunc (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) {\n\terr = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error\n\tif err == nil && obj.isRelated {\n\t\t{\n\t\t\tvar info UserInfoTbl // 用户信息\n\t\t\terr = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tresult.UserInfoTbl = info\n\t\t}\n\t}\n\n\treturn\n}\n\n```",
+        "plainText": "// FetchByPrimaryKey primary or index 获取唯一内容 func (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) { err = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error if err == nil && obj.isRelated { { var info UserInfoTbl // 用户信息 err = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error if err != nil { return } result.UserInfoTbl = info } } return }"
+      },
+      {
+        "title": "[more>>>](https://github.com/xxjwxc/gormt/tree/master/doc/func.md)",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[how to use call style>>>](https://github.com/xxjwxc/gormt/blob/master/data/view/genfunc/genfunc_test.go)",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "7. page",
+        "level": 2,
+        "markdown": "### [Use of paging query in gormt](https://xiaojujiang.blog.csdn.net/article/details/122315454?spm=1001.2014.3001.5502)",
+        "plainText": "### Use of paging query in gormt"
+      },
+      {
+        "title": "[Use of paging query in gormt](https://xiaojujiang.blog.csdn.net/article/details/122315454?spm=1001.2014.3001.5502)",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "8. build",
+        "level": 2,
+        "markdown": "```\nmake windows\nmake linux\nmake mac\n```\nor\n\n```\ngo generate\n```\n\n### note : in windows not support utf-8 style . ASCALL model\n- Switch encoding mode\n```\nCHCP 65001 \n```\n\n### column notes default\n\n- Add a comment to the column starting with `[@gorm default:'test']`\n- example `[@gorm default:'test';->;<-:create]this is my notes` Indicates that the default value is 'test',can read/creat/write\n- Use of foreign key notes`[@fk tableName.columnName]this is my notes` Represents the 'columnName' column associated with the 'tableName'",
+        "plainText": "make windows make linux make mac or go generate ### note : in windows not support utf-8 style . ASCALL model - Switch encoding mode CHCP 65001 ### column notes default - Add a comment to the column starting with [@gorm default:'test'] - example [@gorm default:'test';->;<-:create]this is my notes Indicates that the default value is 'test',can read/creat/write - Use of foreign key notes[@fk tableName.columnName]this is my notes Represents the 'columnName' column associated with the 'tableName'"
+      },
+      {
+        "title": "note : in windows not support utf-8 style . ASCALL model",
+        "level": 3,
+        "markdown": "- Switch encoding mode\n```\nCHCP 65001 \n```",
+        "plainText": "- Switch encoding mode CHCP 65001"
+      },
+      {
+        "title": "column notes default",
+        "level": 3,
+        "markdown": "- Add a comment to the column starting with `[@gorm default:'test']`\n- example `[@gorm default:'test';->;<-:create]this is my notes` Indicates that the default value is 'test',can read/creat/write\n- Use of foreign key notes`[@fk tableName.columnName]this is my notes` Represents the 'columnName' column associated with the 'tableName'",
+        "plainText": "- Add a comment to the column starting with [@gorm default:'test'] - example [@gorm default:'test';->;<-:create]this is my notes Indicates that the default value is 'test',can read/creat/write - Use of foreign key notes[@fk tableName.columnName]this is my notes Represents the 'columnName' column associated with the 'tableName'"
+      },
+      {
+        "title": "9. one windows gui tools",
+        "level": 2,
+        "markdown": "![1](/image/gormt/1.png)\n\n![2](/image/gormt/2.jpg)\n\n![3](/image/gormt/3.jpg)\n\n![4](/image/gormt/4.jpg)\n\n[Download](https://github.com/xxjwxc/gormt/releases/download/v0.3.8/v1.0.zip)\n\n\n\n- ###### [link](https://xxjwxc.github.io/post/gormtools/)",
+        "plainText": "Download - ###### link"
+      },
+      {
+        "title": "Stargazers over time",
+        "level": 2,
+        "markdown": "[![Stargazers over time](https://starchart.cc/xxjwxc/gormt.svg)](https://starchart.cc/xxjwxc/gormt)",
+        "plainText": ""
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "./gormt -g=true",
+        "lineStart": 18,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "./gormt -g=false",
+        "lineStart": 25,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "go get -u -v github.com/xxjwxc/gormt@latest",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "yml",
+        "code": "out_dir : \"./model\"  # out dir\nurl_tag : json # web url tag(json,db(https://github.com/google/go-querystring))\nlanguage :  # language(English,中 文)\ndb_tag : gorm # DB tag(gorm,db)\nsimple : false #simple output\nis_out_sql : false # Whether to output sql\nis_out_func : true # Whether to output function\nis_foreign_key : true # Whether to mark foreign key or not\nis_gui : false # Whether to operate on gui\nis_table_name : false # Whether to out GetTableName/column function\nis_null_to_point : false # database is 'DEFAULT NULL' then set element type as point\nis_web_tag: false\nis_web_tag_pk_hidden: false\ntable_prefix: \"\" #table prefix\ntable_names: \"\" # Specified table generation, multiple tables with , separated\nis_column_name: true # Whether to generate column names\nis_out_file_by_table_name: false # Whether to generate multiple models based on table names\ndb_info :\n    host : \"127.0.0.1\"\n    port : 3306\n    username : \"root\"\n    password : \"qwer\"\n    database : \"oauth_db\"\n    type: 0 # database type (0:mysql , 1:sqlite , 2:mssql)\nself_type_define: # Custom data type mapping\n    datetime: time.Time\n    date: time.Time\nout_file_name: \"\" # Custom build file name\nweb_tag_type: 0 # json tag 0: Small Camel-Case 1: _\n",
+        "lineStart": 41,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "./gormt --help\nor\n./gormt -h\n\n-------------------------------------------------------\nbase on gorm tools for mysql database to golang struct\n\nUsage:\n  main [flags]\n\nFlags:\n  -d, --database string   数据库名\n  -f, --foreign           是否导出外键关联\n  -F, --fun               是否导出函数\n  -g, --gui               是否ui显示模式\n  -h, --help              help for main\n  -H, --host string       数据库地址.(注意-H为大写)\n  -o, --outdir string     输出目录\n  -p, --password string   密码.\n      --port int          端口号 (default 3306)\n  -s, --singular          是否禁用表名复数\n  -b, --table_names string 表名称  \n  -l, --url string        url标签(json,url)\n  -u, --user string       用户名.\n  ",
+        "lineStart": 74,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "./gormt -H=127.0.0.1 -d=oauth_db -p=qwer -u=root --port=3306 -F=true",
+        "lineStart": 102,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "CREATE TABLE `user_account_tbl` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `account` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `password` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,\n  `account_type` int(11) NOT NULL DEFAULT '0' COMMENT '帐号类型:0手机号，1邮件',\n  `app_key` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT 'authbucket_oauth2_client表的id',\n  `user_info_tbl_id` int(11) NOT NULL,\n  `reg_time` datetime DEFAULT NULL,\n  `reg_ip` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `bundle_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,\n  `describ` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,\n  PRIMARY KEY (`id`) USING BTREE,\n  UNIQUE KEY `account` (`account`) USING BTREE,\n  KEY `user_info_id` (`user_info_tbl_id`) USING BTREE,\n  CONSTRAINT `user_account_tbl_ibfk_1` FOREIGN KEY (`user_info_tbl_id`) REFERENCES `user_info_tbl` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT\n) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='用户账号'",
+        "lineStart": 125,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "// UserAccountTbl 用户账号\ntype UserAccountTbl struct {\n\tID            int    `gorm:\"primary_key\"`\n\tAccount       string `gorm:\"unique\"`\n\tPassword      string\n\tAccountType   int         // 帐号类型:0手机号，1邮件\n\tAppKey        string      // authbucket_oauth2_client表的id\n\tUserInfoTblID int         `gorm:\"index\"`\n\tUserInfoTbl   UserInfoTbl `gorm:\"association_foreignkey:user_info_tbl_id;foreignkey:id\"` // 用户信息\n\tRegTime       time.Time\n\tRegIP         string\n\tBundleID      string\n\tDescrib       string\n}",
+        "lineStart": 146,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "// FetchByPrimaryKey primary or index 获取唯一内容\nfunc (obj *_UserAccountTblMgr) FetchByPrimaryKey(ID int) (result UserAccountTbl, err error) {\n\terr = obj.DB.Table(obj.GetTableName()).Where(\"id = ?\", ID).Find(&result).Error\n\tif err == nil && obj.isRelated {\n\t\t{\n\t\t\tvar info UserInfoTbl // 用户信息\n\t\t\terr = obj.DB.Table(\"user_info_tbl\").Where(\"id = ?\", result.UserInfoTblID).Find(&info).Error\n\t\t\tif err != nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tresult.UserInfoTbl = info\n\t\t}\n\t}\n\n\treturn\n}\n",
+        "lineStart": 167,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "make windows\nmake linux\nmake mac",
+        "lineStart": 194,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "go generate",
+        "lineStart": 201,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "CHCP 65001 ",
+        "lineStart": 207,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

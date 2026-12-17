@@ -1,0 +1,669 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-nonecap-nonecap-py",
+    "slug": "nonecap-nonecap-py",
+    "name": "nonecap-py",
+    "owner": {
+      "name": "nonecap",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/292718575?v=4"
+    },
+    "fullName": "nonecap/nonecap-py",
+    "repositoryUrl": "https://github.com/nonecap/nonecap-py",
+    "officialWebsite": "https://nonecap.com/",
+    "shortDescription": "Official Python client for NoneCap, the hCaptcha solver API.",
+    "fullDescription": "Official Python client for NoneCap, the hCaptcha solver API.",
+    "repositoryType": "library",
+    "categoryId": "cat-apis-integrations",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "api-client",
+      "captcha",
+      "captcha-solver",
+      "hcaptcha",
+      "hcaptcha-solver",
+      "nonecap",
+      "python",
+      "sdk",
+      "library-catalogue",
+      "apis-integrations"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/292718575?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/nonecap/nonecap-py",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Official Python client for NoneCap, the hCaptcha solver API.",
+      "whatItDoes": "Official Python client for NoneCap, the hCaptcha solver API.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/nonecap/nonecap-py#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Submit a captcha, get back a token. The client handles the polling, the timeouts, and the error cases so you don't write the request loop yourself. Sync and async, fully typed. pip install nonecap Python 3.9+. The only dependency is httpx. Grab an API key from dashboard.nonecap.com, then: from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out. Same surface, awaited. Use it as an async context manager so the connection pool gets cleaned up: import asyncio from nonecap import AsyncNoneCap async def main() -> None: async with AsyncNoneCap(api_key=\"nc_live_...\") as nc: solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\") print(solve.token) asyncio.run(main()) solve() is the simple path when you just want a token. When you need to hold a reference you can cancel — for clean shutdown, freeing a worker slot, or stopping early — use solves.start(). It submits the solve and hands back a SolveHandle right away, with the id already populated, instead of blocking on the result: handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) print(handle.id) # available immediately solve = handle.result(timeout=120) print(solve.token) Holding the handle lets you stop a solve you no longer need — say, on shutdown or when a parallel attempt already won — instead of waiting on its result: handle = nc.solves.start(type=",
+        "sourceUrl": "https://raw.githubusercontent.com/nonecap/nonecap-py/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "api-client",
+        "captcha",
+        "captcha-solver",
+        "hcaptcha",
+        "hcaptcha-solver",
+        "nonecap",
+        "python",
+        "sdk",
+        "library-catalogue",
+        "apis-integrations"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/nonecap/nonecap-py/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 513,
+      "forks": 0,
+      "watchers": 513,
+      "openIssuesAndPullRequests": 2,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-10T23:02:48Z",
+      "createdAt": "2026-06-11T11:04:01Z",
+      "updatedAt": "2026-12-16T08:57:56Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/nonecap/nonecap-py",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/nonecap-nonecap-py.json",
+      "upstreamSections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```sh\npip install nonecap\n```\n\nPython 3.9+. The only dependency is [httpx](https://www.python-httpx.org/).",
+          "plainText": "sh pip install nonecap Python 3.9+. The only dependency is httpx."
+        },
+        {
+          "title": "Quick start",
+          "level": 2,
+          "markdown": "Grab an API key from [dashboard.nonecap.com](https://dashboard.nonecap.com/signup?utm_source=pypi&utm_medium=sdk-readme), then:\n\n```python\nfrom nonecap import NoneCap\n\nnc = NoneCap(api_key=\"nc_live_...\")\n\nsolve = nc.solve(\n    type=\"hcaptcha\",\n    sitekey=\"10000000-ffff-ffff-ffff-000000000001\",\n    url=\"https://example.com/login\",\n)\n\nprint(solve.token)  # the hCaptcha token, ready to submit\nprint(solve.resp_key)  # hcaptcha.getRespKey() equivalent, for sites that verify the pair\nprint(solve.user_agent)  # submit the token with this User-Agent: some sites check the browser version\nprint(solve.warnings)  # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve)\n```\n\n`solve()` submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out.",
+          "plainText": "Grab an API key from dashboard.nonecap.com, then: python from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out."
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/nonecap/nonecap-py",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/nonecap/nonecap-py#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/nonecap/nonecap-py/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/nonecap/nonecap-py/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/nonecap/nonecap-py/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-10T23:02:48Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 2,
+      "securityAdvisoriesUrl": "https://github.com/nonecap/nonecap-py/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/nonecap/nonecap-py/contribute",
+      "issueReportingUrl": "https://github.com/nonecap/nonecap-py/issues",
+      "pullRequestUrl": "https://github.com/nonecap/nonecap-py/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Official Python client for NoneCap, the hCaptcha solver API.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/nonecap/nonecap-py",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/nonecap/nonecap-py/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-apis-integrations",
+      "githubTopic": "api-client",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "api-client",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/nonecap-nonecap-py.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/nonecap/nonecap-py/main/README.md",
+      "readmeBytes": 15131,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 26,
+      "codeExampleCount": 17,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Wait for it, just like solve():",
+      "readmeIntroduction": "Submit a captcha, get back a token. The client handles the polling, the timeouts, and the error cases so you don't write the request loop yourself. Sync and async, fully typed. pip install nonecap Python 3.9+. The only dependency is httpx. Grab an API key from dashboard.nonecap.com, then: from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out. Same surface, awaited. Use it as an async context manager so the connection pool gets cleaned up: import asyncio from nonecap import AsyncNoneCap async def main() -> None: async with AsyncNoneCap(api_key=\"nc_live_...\") as nc: solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\") print(solve.token) asyncio.run(main()) solve() is the simple path when you just want a token. When you need to hold a reference you can cancel — for clean shutdown, freeing a worker slot, or stopping early — use solves.start(). It submits the solve and hands back a SolveHandle right away, with the id already populated, instead of blocking on the result: handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) print(handle.id) # available immediately solve = handle.result(timeout=120) print(solve.token) Holding the handle lets you stop a solve you no longer need — say, on shutdown or when a parallel attempt already won — instead of waiting on its result: handle = nc.solves.start(type=",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/nonecap/nonecap-py/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/nonecap-nonecap-py.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```sh\npip install nonecap\n```\n\nPython 3.9+. The only dependency is [httpx](https://www.python-httpx.org/).",
+          "plainText": "sh pip install nonecap Python 3.9+. The only dependency is httpx."
+        },
+        {
+          "title": "Quick start",
+          "level": 2,
+          "markdown": "Grab an API key from [dashboard.nonecap.com](https://dashboard.nonecap.com/signup?utm_source=pypi&utm_medium=sdk-readme), then:\n\n```python\nfrom nonecap import NoneCap\n\nnc = NoneCap(api_key=\"nc_live_...\")\n\nsolve = nc.solve(\n    type=\"hcaptcha\",\n    sitekey=\"10000000-ffff-ffff-ffff-000000000001\",\n    url=\"https://example.com/login\",\n)\n\nprint(solve.token)  # the hCaptcha token, ready to submit\nprint(solve.resp_key)  # hcaptcha.getRespKey() equivalent, for sites that verify the pair\nprint(solve.user_agent)  # submit the token with this User-Agent: some sites check the browser version\nprint(solve.warnings)  # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve)\n```\n\n`solve()` submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out.",
+          "plainText": "Grab an API key from dashboard.nonecap.com, then: python from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out."
+        },
+        {
+          "title": "Async",
+          "level": 2,
+          "markdown": "Same surface, `await`ed. Use it as an async context manager so the connection pool gets cleaned up:\n\n```python\nimport asyncio\nfrom nonecap import AsyncNoneCap\n\nasync def main() -> None:\n    async with AsyncNoneCap(api_key=\"nc_live_...\") as nc:\n        solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\")\n        print(solve.token)\n\nasyncio.run(main())\n```",
+          "plainText": "Same surface, awaited. Use it as an async context manager so the connection pool gets cleaned up: python import asyncio from nonecap import AsyncNoneCap async def main() -> None: async with AsyncNoneCap(api_key=\"nc_live_...\") as nc: solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\") print(solve.token) asyncio.run(main())"
+        },
+        {
+          "title": "Cancelling a solve",
+          "level": 2,
+          "markdown": "`solve()` is the simple path when you just want a token. When you need to hold a reference you can cancel — for clean shutdown, freeing a worker slot, or stopping early — use `solves.start()`. It submits the solve and hands back a `SolveHandle` right away, with the `id` already populated, instead of blocking on the result:\n\n```python\nhandle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\nprint(handle.id)  # available immediately",
+          "plainText": "solve() is the simple path when you just want a token. When you need to hold a reference you can cancel — for clean shutdown, freeing a worker slot, or stopping early — use solves.start(). It submits the solve and hands back a SolveHandle right away, with the id already populated, instead of blocking on the result: python handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) print(handle.id) # available immediately"
+        },
+        {
+          "title": "Wait for it, just like solve():",
+          "level": 1,
+          "markdown": "solve = handle.result(timeout=120)\nprint(solve.token)\n```\n\nHolding the handle lets you stop a solve you no longer need — say, on shutdown or when a parallel attempt already won — instead of waiting on its result:\n\n```python\nhandle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)",
+          "plainText": "solve = handle.result(timeout=120) print(solve.token) Holding the handle lets you stop a solve you no longer need — say, on shutdown or when a parallel attempt already won — instead of waiting on its result: python handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)"
+        },
+        {
+          "title": "... elsewhere / later, to stop it:",
+          "level": 1,
+          "markdown": "handle.cancel()\n```\n\n`handle.result()` long-polls until the solve finishes and returns it, raising `SolveFailedError` / `SolveTimeoutError` like `solve()` does. The *terminal* outcome is memoized, so once the solve has settled, calling `result()` again replays it for free; a `SolveTimeoutError` is not memoized, so you can call `result()` again with a larger timeout to keep waiting. `handle.cancel()` stops a pending or in-flight solve and returns its final state — if the solve already finished, that's not an error, you just get the completed solve back.\n\nThe async client mirrors this — `await` the start, the result, and the cancel:\n\n```python\nasync with AsyncNoneCap(api_key=\"nc_live_...\") as nc:\n    handle = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\n    print(handle.id)\n\n    # Either wait for the outcome ...\n    solve = await handle.result(timeout=120)\n    print(solve.token)\n\n    # ... or, on another handle, cancel it instead of awaiting:\n    other = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\n    await other.cancel()\n```\n\nCancelled solves are never charged, and a solve you simply abandon expires uncharged at the server deadline — nothing is billed unless a solve actually succeeds. So `cancel()` is for cleanup and early-stop, not cost protection.\n\n### Cleaning up after a `solve()` timeout\n\n`solve()` blocks until the solve settles, so it gives you no handle to cancel a solve while it's still running — for that, use `solves.start()` above. The one thing the `solve()` path offers is cleanup *after* a timeout: when `solve()` raises `SolveTimeoutError`, the error usually carries the in-flight `solve_id` (and last-known `solve`), so you can cancel the solve the wait gave up on. Guard on `solve_id` being present — if the very first submission times out at the transport level, no id has been assigned yet, so `solve_id` is `None`.\n\n```python\nfrom nonecap import SolveTimeoutError\n\ntry:\n    nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveTimeoutError as err:\n    if err.solve_id is not None:\n        nc.solves.cancel(err.solve_id)\n    else:\n        raise\n```\n\n## Handling failures\n\nEvery error this library raises extends `NoneCapError`, so you can catch the whole family or pick out the one you care about.\n\n```python\nfrom nonecap import (\n    NoneCap,\n    SolveFailedError,\n    InsufficientCreditsError,\n    RateLimitError,\n)\n\ntry:\n    solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveFailedError as err:\n    # The message says what happened, what to do, and that nothing was charged.\n    print(err.solve.error.message if err.solve.error else err)\n    if err.retryable:\n        schedule_retry()\nexcept InsufficientCreditsError:\n    print(\"Out of credits. Top up at dashboard.nonecap.com\")\nexcept RateLimitError as err:\n    time.sleep(err.retry_after or 1)\n```\n\nThe subclasses are `AuthenticationError` (401), `PermissionDeniedError` (403), `InsufficientCreditsError` (402, with `KeyCreditLimitError` when one API key hit its own cap), `ValidationError` (422/400, with a `param` naming the bad field; `PayloadTooLargeError` for 413 and `UnsupportedMediaTypeError` for 415), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429, with `ConcurrencyLimitError`, `SitekeyRateLimitedError`, `ProxyUnavailableError` (your own proxy is refusing connections) and `RateCappedError` (your account reached its submit rate cap on this sitekey, or your own-proxy sessions for it are at their limit) telling them apart; `retry_after` is the seconds the API asked you to wait), `RecognitionFailedError` (422, `recognize()` found no answer; nothing was charged), `APIError` (5xx, with `ServiceUnavailableError` for a maintenance pause and its subclass `SitekeyUnavailableError` when solving for one sitekey is currently in maintenance, `retry_after` set), `APIConnectionError` and `APITimeoutError` (the request never landed), and `SolveTimeoutError` (your `solve()` budget ran out). Every error from a response carries `request_id`, the id to quote to support.\n\n`SolveFailedError` carries the full `solve`. `solve.error.code` is a `SolveErrorCode`, `solve.error.reason` a typed sub-reason or `None` (`proxy_rejected`, `sitekey_rate_limited`, …), and `solve.error.retryable` says whether resubmitting the same request unchanged can succeed; `err.retryable`, `err.reason` and `err.solve_code` are shortcuts to those fields. Failed solves are never charged.\n\n## Enterprise captchas\n\nFor `hcaptcha_enterprise`, `rqdata` is optional: many enterprise sites never issue one. When the page does pass an `rqdata` blob to its widget, send it, fresh for each challenge:\n\n```python\nsolve = nc.solve(\n    type=\"hcaptcha_enterprise\",\n    sitekey=sitekey,\n    url=url,\n    rqdata=\"...\",  # only when the site provides one\n)\n```\n\n## Proxies\n\nPass a proxy as a dict or a URL string. The solve runs through it, and the bytes are metered back on the solve. For HTTP/3 through your own proxy, see [HTTP/3 on your own proxy](https://nonecap.com/api-reference#http3-own-proxy).\n\n```python\nnc.solve(\n    type=\"hcaptcha\",\n    sitekey=sitekey,\n    url=url,\n    proxy={\"scheme\": \"http\", \"host\": \"1.2.3.4\", \"port\": 8080, \"username\": \"u\", \"password\": \"p\"},\n    # or: proxy=\"http://u:p@1.2.3.4:8080\"\n    # scheme can be http, https, socks5, socks5h, or socks4 (default http)\n    # e.g. proxy=\"socks5://u:p@1.2.3.4:1080\"\n)\n```\n\n## Reporting token acceptance\n\nA token that hCaptcha blessed can still be refused by the site you send it to. Tell us what happened and we tune minting against your real acceptance rate — it's free, and it's the fastest way to get a regression on your sitekey noticed.\n\nKeep the `solve_id` next to the token you submit downstream, then report the verdict:\n\n```python\nsolve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nok = submit_to_the_site_you_are_automating(solve.token)\n\nnc.feedback.report(\n    solve.id,\n    outcome=\"accepted\" if ok else \"rejected\",\n    reason=None if ok else \"session invalidated\",  # optional, the code your target returned\n    context=None if ok else \"3rd retry, rotating residential pool\",  # optional, anything you think would help us diagnose it\n)\n```\n\nAt volume, buffer the verdicts and flush them in one call. Reports over 500 are split across requests for you:\n\n```python\nbatch = nc.feedback.report_many([\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"accepted\"},\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"rejected\", \"reason\": \"...\", \"context\": \"...\"},\n])",
+          "plainText": "handle.cancel() handle.result() long-polls until the solve finishes and returns it, raising SolveFailedError / SolveTimeoutError like solve() does. The *terminal* outcome is memoized, so once the solve has settled, calling result() again replays it for free; a SolveTimeoutError is not memoized, so you can call result() again with a larger timeout to keep waiting. handle.cancel() stops a pending or in-flight solve and returns its final state — if the solve already finished, that's not an error, you just get the completed solve back. The async client mirrors this — await the start, the result, and the cancel: python async with AsyncNoneCap(api_key=\"nc_live_...\") as nc: handle = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) print(handle.id) # Either wait for the outcome ... solve = await handle.result(timeout=120) print(solve.token) # ... or, on another handle, cancel it instead of awaiting: other = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) await other.cancel() Cancelled solves are never charged, and a solve you simply abandon expires uncharged at the server deadline — nothing is billed unless a solve actually succeeds. So cancel() is for cleanup and early-stop, not cost protection. ### Cleaning up after a solve() timeout solve() blocks until the solve settles, so it gives you no handle to cancel a solve while it's still running — for that, use solves.start() above. The one thing the solve() path offers is cleanup *after* a timeout: when solve() raises SolveTimeoutError, the error usually carries the in-flight solve_id (and last-known solve), so you can cancel the solve the wait gave up on. Guard on solve_id being present — if the very first submission times out at the transport level, no id has been assigned yet, so solve_id is None. python from nonecap import SolveTimeoutError try: nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) except SolveTimeoutError as err: if err.solve_id is not None: nc.solves.cancel(err.solve_id) else: raise ## Handling failures Every error this library raises extends NoneCapError, so you can catch the whole family or pick out the one you care about. python from nonecap import ( NoneCap, SolveFailedError, InsufficientCreditsError, RateLimitError, ) try: solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) except SolveFailedError as err: # The message says what happened, what to do, and that nothing was charged. print(err.solve.error.message if err.solve.error else err) if err.retryable: schedule_retry() except InsufficientCreditsError: print(\"Out of credits. Top up at dashboard.nonecap.com\") except RateLimitError as err: time.sleep(err.retry_after or 1) The subclasses are AuthenticationError (401), PermissionDeniedError (403), InsufficientCreditsError (402, with KeyCreditLimitError when one API key hit its own cap), ValidationError (422/400, with a param naming the bad field; PayloadTooLargeError for 413 and UnsupportedMediaTypeError for 415), NotFoundError (404), ConflictError (409), RateLimitError (429, with ConcurrencyLimitError, SitekeyRateLimitedError, ProxyUnavailableError (your own proxy is refusing connections) and RateCappedError (your account reached its submit rate cap on this sitekey, or your own-proxy sessions for it are at their limit) telling them apart; retry_after is the seconds the API asked you to wait), RecognitionFailedError (422, recognize() found no answer; nothing was charged), APIError (5xx, with ServiceUnavailableError for a maintenance pause and its subclass SitekeyUnavailableError when solving for one sitekey is currently in maintenance, retry_after set), APIConnectionError and APITimeoutError (the request never landed), and SolveTimeoutError (your solve() budget ran out). Every error from a response carries request_id, the id to quote to support. SolveFailedError carries the full solve. solve.error.code is a SolveErrorCode, solve.error.reason a typed sub-reason or None (proxy_rejected, sitekey_rate_limited, …), and solve.error.retryable says whether resubmitting the same request unchanged can succeed; err.retryable, err.reason and err.solve_code are shortcuts to those fields. Failed solves are never charged. ## Enterprise captchas For hcaptcha_enterprise, rqdata is optional: many enterprise sites never issue one. When the page does pass an rqdata blob to its widget, send it, fresh for each challenge: python solve = nc.solve( type=\"hcaptcha_enterprise\", sitekey=sitekey, url=url, rqdata=\"...\", # only when the site provides one ) ## Proxies Pass a proxy as a dict or a URL string. The solve runs through it, and the bytes are metered back on the solve. For HTTP/3 through your own proxy, see HTTP/3 on your own proxy. python nc.solve( type=\"hcaptcha\", sitekey=sitekey, url=url, proxy={\"scheme\": \"http\", \"host\": \"1.2.3.4\", \"port\": 8080, \"username\": \"u\", \"password\": \"p\"}, # or: proxy=\"http://u:p@1.2.3.4:8080\" # scheme can be http, https, socks5, socks5h, or socks4 (default http) # e.g. proxy=\"socks5://u:p@1.2.3.4:1080\" ) ## Reporting token acceptance A token that hCaptcha blessed can still be refused by the site you send it to. Tell us what happened and we tune minting against your real acceptance rate — it's free, and it's the fastest way to get a regression on your sitekey noticed. Keep the solve_id next to the token you submit downstream, then report the verdict: python solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) ok = submit_to_the_site_you_are_automating(solve.token) nc.feedback.report( solve.id, outcome=\"accepted\" if ok else \"rejected\", reason=None if ok else \"session invalidated\", # optional, the code your target returned context=None if ok else \"3rd retry, rotating residential pool\", # optional, anything you think would help us diagnose it ) At volume, buffer the verdicts and flush them in one call. Reports over 500 are split across requests for you: python batch = nc.feedback.report_many([ {\"solve_id\": \"solve_01J...\", \"outcome\": \"accepted\"}, {\"solve_id\": \"solve_01J...\", \"outcome\": \"rejected\", \"reason\": \"...\", \"context\": \"...\"}, ])"
+        },
+        {
+          "title": "Cleaning up after a `solve()` timeout",
+          "level": 3,
+          "markdown": "`solve()` blocks until the solve settles, so it gives you no handle to cancel a solve while it's still running — for that, use `solves.start()` above. The one thing the `solve()` path offers is cleanup *after* a timeout: when `solve()` raises `SolveTimeoutError`, the error usually carries the in-flight `solve_id` (and last-known `solve`), so you can cancel the solve the wait gave up on. Guard on `solve_id` being present — if the very first submission times out at the transport level, no id has been assigned yet, so `solve_id` is `None`.\n\n```python\nfrom nonecap import SolveTimeoutError\n\ntry:\n    nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveTimeoutError as err:\n    if err.solve_id is not None:\n        nc.solves.cancel(err.solve_id)\n    else:\n        raise\n```",
+          "plainText": "solve() blocks until the solve settles, so it gives you no handle to cancel a solve while it's still running — for that, use solves.start() above. The one thing the solve() path offers is cleanup *after* a timeout: when solve() raises SolveTimeoutError, the error usually carries the in-flight solve_id (and last-known solve), so you can cancel the solve the wait gave up on. Guard on solve_id being present — if the very first submission times out at the transport level, no id has been assigned yet, so solve_id is None. python from nonecap import SolveTimeoutError try: nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) except SolveTimeoutError as err: if err.solve_id is not None: nc.solves.cancel(err.solve_id) else: raise"
+        },
+        {
+          "title": "Handling failures",
+          "level": 2,
+          "markdown": "Every error this library raises extends `NoneCapError`, so you can catch the whole family or pick out the one you care about.\n\n```python\nfrom nonecap import (\n    NoneCap,\n    SolveFailedError,\n    InsufficientCreditsError,\n    RateLimitError,\n)\n\ntry:\n    solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveFailedError as err:\n    # The message says what happened, what to do, and that nothing was charged.\n    print(err.solve.error.message if err.solve.error else err)\n    if err.retryable:\n        schedule_retry()\nexcept InsufficientCreditsError:\n    print(\"Out of credits. Top up at dashboard.nonecap.com\")\nexcept RateLimitError as err:\n    time.sleep(err.retry_after or 1)\n```\n\nThe subclasses are `AuthenticationError` (401), `PermissionDeniedError` (403), `InsufficientCreditsError` (402, with `KeyCreditLimitError` when one API key hit its own cap), `ValidationError` (422/400, with a `param` naming the bad field; `PayloadTooLargeError` for 413 and `UnsupportedMediaTypeError` for 415), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429, with `ConcurrencyLimitError`, `SitekeyRateLimitedError`, `ProxyUnavailableError` (your own proxy is refusing connections) and `RateCappedError` (your account reached its submit rate cap on this sitekey, or your own-proxy sessions for it are at their limit) telling them apart; `retry_after` is the seconds the API asked you to wait), `RecognitionFailedError` (422, `recognize()` found no answer; nothing was charged), `APIError` (5xx, with `ServiceUnavailableError` for a maintenance pause and its subclass `SitekeyUnavailableError` when solving for one sitekey is currently in maintenance, `retry_after` set), `APIConnectionError` and `APITimeoutError` (the request never landed), and `SolveTimeoutError` (your `solve()` budget ran out). Every error from a response carries `request_id`, the id to quote to support.\n\n`SolveFailedError` carries the full `solve`. `solve.error.code` is a `SolveErrorCode`, `solve.error.reason` a typed sub-reason or `None` (`proxy_rejected`, `sitekey_rate_limited`, …), and `solve.error.retryable` says whether resubmitting the same request unchanged can succeed; `err.retryable`, `err.reason` and `err.solve_code` are shortcuts to those fields. Failed solves are never charged.",
+          "plainText": "Every error this library raises extends NoneCapError, so you can catch the whole family or pick out the one you care about. python from nonecap import ( NoneCap, SolveFailedError, InsufficientCreditsError, RateLimitError, ) try: solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) except SolveFailedError as err: # The message says what happened, what to do, and that nothing was charged. print(err.solve.error.message if err.solve.error else err) if err.retryable: schedule_retry() except InsufficientCreditsError: print(\"Out of credits. Top up at dashboard.nonecap.com\") except RateLimitError as err: time.sleep(err.retry_after or 1) The subclasses are AuthenticationError (401), PermissionDeniedError (403), InsufficientCreditsError (402, with KeyCreditLimitError when one API key hit its own cap), ValidationError (422/400, with a param naming the bad field; PayloadTooLargeError for 413 and UnsupportedMediaTypeError for 415), NotFoundError (404), ConflictError (409), RateLimitError (429, with ConcurrencyLimitError, SitekeyRateLimitedError, ProxyUnavailableError (your own proxy is refusing connections) and RateCappedError (your account reached its submit rate cap on this sitekey, or your own-proxy sessions for it are at their limit) telling them apart; retry_after is the seconds the API asked you to wait), RecognitionFailedError (422, recognize() found no answer; nothing was charged), APIError (5xx, with ServiceUnavailableError for a maintenance pause and its subclass SitekeyUnavailableError when solving for one sitekey is currently in maintenance, retry_after set), APIConnectionError and APITimeoutError (the request never landed), and SolveTimeoutError (your solve() budget ran out). Every error from a response carries request_id, the id to quote to support. SolveFailedError carries the full solve. solve.error.code is a SolveErrorCode, solve.error.reason a typed sub-reason or None (proxy_rejected, sitekey_rate_limited, …), and solve.error.retryable says whether resubmitting the same request unchanged can succeed; err.retryable, err.reason and err.solve_code are shortcuts to those fields. Failed solves are never charged."
+        },
+        {
+          "title": "Enterprise captchas",
+          "level": 2,
+          "markdown": "For `hcaptcha_enterprise`, `rqdata` is optional: many enterprise sites never issue one. When the page does pass an `rqdata` blob to its widget, send it, fresh for each challenge:\n\n```python\nsolve = nc.solve(\n    type=\"hcaptcha_enterprise\",\n    sitekey=sitekey,\n    url=url,\n    rqdata=\"...\",  # only when the site provides one\n)\n```",
+          "plainText": "For hcaptcha_enterprise, rqdata is optional: many enterprise sites never issue one. When the page does pass an rqdata blob to its widget, send it, fresh for each challenge: python solve = nc.solve( type=\"hcaptcha_enterprise\", sitekey=sitekey, url=url, rqdata=\"...\", # only when the site provides one )"
+        },
+        {
+          "title": "Proxies",
+          "level": 2,
+          "markdown": "Pass a proxy as a dict or a URL string. The solve runs through it, and the bytes are metered back on the solve. For HTTP/3 through your own proxy, see [HTTP/3 on your own proxy](https://nonecap.com/api-reference#http3-own-proxy).\n\n```python\nnc.solve(\n    type=\"hcaptcha\",\n    sitekey=sitekey,\n    url=url,\n    proxy={\"scheme\": \"http\", \"host\": \"1.2.3.4\", \"port\": 8080, \"username\": \"u\", \"password\": \"p\"},\n    # or: proxy=\"http://u:p@1.2.3.4:8080\"\n    # scheme can be http, https, socks5, socks5h, or socks4 (default http)\n    # e.g. proxy=\"socks5://u:p@1.2.3.4:1080\"\n)\n```",
+          "plainText": "Pass a proxy as a dict or a URL string. The solve runs through it, and the bytes are metered back on the solve. For HTTP/3 through your own proxy, see HTTP/3 on your own proxy. python nc.solve( type=\"hcaptcha\", sitekey=sitekey, url=url, proxy={\"scheme\": \"http\", \"host\": \"1.2.3.4\", \"port\": 8080, \"username\": \"u\", \"password\": \"p\"}, # or: proxy=\"http://u:p@1.2.3.4:8080\" # scheme can be http, https, socks5, socks5h, or socks4 (default http) # e.g. proxy=\"socks5://u:p@1.2.3.4:1080\" )"
+        },
+        {
+          "title": "Reporting token acceptance",
+          "level": 2,
+          "markdown": "A token that hCaptcha blessed can still be refused by the site you send it to. Tell us what happened and we tune minting against your real acceptance rate — it's free, and it's the fastest way to get a regression on your sitekey noticed.\n\nKeep the `solve_id` next to the token you submit downstream, then report the verdict:\n\n```python\nsolve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nok = submit_to_the_site_you_are_automating(solve.token)\n\nnc.feedback.report(\n    solve.id,\n    outcome=\"accepted\" if ok else \"rejected\",\n    reason=None if ok else \"session invalidated\",  # optional, the code your target returned\n    context=None if ok else \"3rd retry, rotating residential pool\",  # optional, anything you think would help us diagnose it\n)\n```\n\nAt volume, buffer the verdicts and flush them in one call. Reports over 500 are split across requests for you:\n\n```python\nbatch = nc.feedback.report_many([\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"accepted\"},\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"rejected\", \"reason\": \"...\", \"context\": \"...\"},\n])",
+          "plainText": "A token that hCaptcha blessed can still be refused by the site you send it to. Tell us what happened and we tune minting against your real acceptance rate — it's free, and it's the fastest way to get a regression on your sitekey noticed. Keep the solve_id next to the token you submit downstream, then report the verdict: python solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url) ok = submit_to_the_site_you_are_automating(solve.token) nc.feedback.report( solve.id, outcome=\"accepted\" if ok else \"rejected\", reason=None if ok else \"session invalidated\", # optional, the code your target returned context=None if ok else \"3rd retry, rotating residential pool\", # optional, anything you think would help us diagnose it ) At volume, buffer the verdicts and flush them in one call. Reports over 500 are split across requests for you: python batch = nc.feedback.report_many([ {\"solve_id\": \"solve_01J...\", \"outcome\": \"accepted\"}, {\"solve_id\": \"solve_01J...\", \"outcome\": \"rejected\", \"reason\": \"...\", \"context\": \"...\"}, ])"
+        },
+        {
+          "title": "Items resolve independently, so the call succeeds even when some are",
+          "level": 1,
+          "markdown": "",
+          "plainText": ""
+        },
+        {
+          "title": "rejected — check `failed` rather than relying on a raised error.",
+          "level": 1,
+          "markdown": "if batch.failed:\n    print([r for r in batch.results if r.status == \"error\"])\n```\n\n`outcome` is one of `accepted`, `rejected`, `unknown` (submitted, verdict unclear), `unused` (never submitted), or `error` (downstream broke for a non-token reason). Only `accepted` and `rejected` count toward the acceptance rate.\n\nReporting the same solve again corrects the earlier verdict, so retries and late fixes are safe. You can report any of your own solved solves within ~30 days of the solve; corrections to something you already reported are never cut off by that window. On `AsyncNoneCap` both methods are coroutines.\n\n## Recognizing images\n\nWhen you run your own browser or extension and only need the answer to a challenge, send its images and instruction to `recognize()`. The answer comes back in the same response: no token, no polling.\n\n```python\nrec = nc.recognize(\n    type=\"hcaptcha\",\n    task=\"Please click each image containing a bus\",\n    image_data=tiles,  # base64 strings, data: URIs or raw bytes; or image_urls=[...] for hCaptcha image URLs\n)\nprint(rec.data)  # [True, False, False, True, ...], one per tile\n```\n\n`type=\"hcaptcha\"` takes 1 to 27 tiles and answers one boolean per tile. `type=\"hcaptcha_area_select\"` takes exactly one image and answers the first point to click as `rec.data` (`{\"x\", \"y\", \"w\": 0, \"h\": 0}`, in percent of the image), with every point in `rec.points` for wordings that need several clicks. Pass `image_examples` (the example image or images the challenge shows with the instruction, 1 to 3) when the challenge shows any: a task whose instruction refers to an example cannot be answered without them. Pass `host` (the site's bare domain) when you know it.\n\nYou can also send the challenge's tasklist as hCaptcha served it, which covers drag-and-drop too:\n\n```python\nrec = nc.recognize(data={\n    \"request_type\": \"image_drag_drop\",\n    \"requester_question\": {\"en\": \"Drag the piece to complete the image\"},\n    \"tasklist\": [{\n        \"task_key\": \"...\",\n        \"datapoint_uri\": image_b64,\n        \"entities\": [{\"entity_id\": \"...\", \"entity_uri\": piece_b64, \"coords\": [10, 20], \"size\": [40, 30]}],\n    }],\n})\n```\n\nHere `rec.data` holds pages of 9 booleans for `image_label_binary`, one box per task (or `None`) plus `rec.points` per task for `image_label_area_select`, and per task a list of `{\"entity_id\", \"x\", \"y\", \"w\", \"h\"}` drop boxes for `image_drag_drop`. The field names are NopeCHA's recognition shapes, so a NopeCHA recognition integration ports over as is. `requester_question_example` holds the example image or images the challenge shows with the instruction, exactly as the challenge supplies them (1 to 3, base64 or hCaptcha URLs). A task whose instruction refers to an example cannot be answered without it.\n\nWhen no answer is found, or the challenge type is not supported, `recognize()` raises `RecognitionFailedError` and nothing is charged. A call that returns an answer is charged, whether or not the answer works on the challenge.\n\nYou can tell us how the challenge ended. It is optional, it helps us track recognition accuracy, and it does not refund the call:\n\n```python\nnc.report_recognition_outcome(rec.id, \"solved\")  # or \"failed\"\n```\n\nThe first report for an id sticks. On `AsyncNoneCap` both methods are coroutines.\n\n## Lower-level API\n\n`solve()` is the convenient path. When you want control over submission and polling, the resource methods map one to one to the REST API:\n\n```python",
+          "plainText": "if batch.failed: print([r for r in batch.results if r.status == \"error\"]) outcome is one of accepted, rejected, unknown (submitted, verdict unclear), unused (never submitted), or error (downstream broke for a non-token reason). Only accepted and rejected count toward the acceptance rate. Reporting the same solve again corrects the earlier verdict, so retries and late fixes are safe. You can report any of your own solved solves within ~30 days of the solve; corrections to something you already reported are never cut off by that window. On AsyncNoneCap both methods are coroutines. ## Recognizing images When you run your own browser or extension and only need the answer to a challenge, send its images and instruction to recognize(). The answer comes back in the same response: no token, no polling. python rec = nc.recognize( type=\"hcaptcha\", task=\"Please click each image containing a bus\", image_data=tiles, # base64 strings, data: URIs or raw bytes; or image_urls=[...] for hCaptcha image URLs ) print(rec.data) # [True, False, False, True, ...], one per tile type=\"hcaptcha\" takes 1 to 27 tiles and answers one boolean per tile. type=\"hcaptcha_area_select\" takes exactly one image and answers the first point to click as rec.data ({\"x\", \"y\", \"w\": 0, \"h\": 0}, in percent of the image), with every point in rec.points for wordings that need several clicks. Pass image_examples (the example image or images the challenge shows with the instruction, 1 to 3) when the challenge shows any: a task whose instruction refers to an example cannot be answered without them. Pass host (the site's bare domain) when you know it. You can also send the challenge's tasklist as hCaptcha served it, which covers drag-and-drop too: python rec = nc.recognize(data={ \"request_type\": \"image_drag_drop\", \"requester_question\": {\"en\": \"Drag the piece to complete the image\"}, \"tasklist\": [{ \"task_key\": \"...\", \"datapoint_uri\": image_b64, \"entities\": [{\"entity_id\": \"...\", \"entity_uri\": piece_b64, \"coords\": [10, 20], \"size\": [40, 30]}], }], }) Here rec.data holds pages of 9 booleans for image_label_binary, one box per task (or None) plus rec.points per task for image_label_area_select, and per task a list of {\"entity_id\", \"x\", \"y\", \"w\", \"h\"} drop boxes for image_drag_drop. The field names are NopeCHA's recognition shapes, so a NopeCHA recognition integration ports over as is. requester_question_example holds the example image or images the challenge shows with the instruction, exactly as the challenge supplies them (1 to 3, base64 or hCaptcha URLs). A task whose instruction refers to an example cannot be answered without it. When no answer is found, or the challenge type is not supported, recognize() raises RecognitionFailedError and nothing is charged. A call that returns an answer is charged, whether or not the answer works on the challenge. You can tell us how the challenge ended. It is optional, it helps us track recognition accuracy, and it does not refund the call: python nc.report_recognition_outcome(rec.id, \"solved\") # or \"failed\" The first report for an id sticks. On AsyncNoneCap both methods are coroutines. ## Lower-level API solve() is the convenient path. When you want control over submission and polling, the resource methods map one to one to the REST API: python"
+        },
+        {
+          "title": "Recognizing images",
+          "level": 2,
+          "markdown": "When you run your own browser or extension and only need the answer to a challenge, send its images and instruction to `recognize()`. The answer comes back in the same response: no token, no polling.\n\n```python\nrec = nc.recognize(\n    type=\"hcaptcha\",\n    task=\"Please click each image containing a bus\",\n    image_data=tiles,  # base64 strings, data: URIs or raw bytes; or image_urls=[...] for hCaptcha image URLs\n)\nprint(rec.data)  # [True, False, False, True, ...], one per tile\n```\n\n`type=\"hcaptcha\"` takes 1 to 27 tiles and answers one boolean per tile. `type=\"hcaptcha_area_select\"` takes exactly one image and answers the first point to click as `rec.data` (`{\"x\", \"y\", \"w\": 0, \"h\": 0}`, in percent of the image), with every point in `rec.points` for wordings that need several clicks. Pass `image_examples` (the example image or images the challenge shows with the instruction, 1 to 3) when the challenge shows any: a task whose instruction refers to an example cannot be answered without them. Pass `host` (the site's bare domain) when you know it.\n\nYou can also send the challenge's tasklist as hCaptcha served it, which covers drag-and-drop too:\n\n```python\nrec = nc.recognize(data={\n    \"request_type\": \"image_drag_drop\",\n    \"requester_question\": {\"en\": \"Drag the piece to complete the image\"},\n    \"tasklist\": [{\n        \"task_key\": \"...\",\n        \"datapoint_uri\": image_b64,\n        \"entities\": [{\"entity_id\": \"...\", \"entity_uri\": piece_b64, \"coords\": [10, 20], \"size\": [40, 30]}],\n    }],\n})\n```\n\nHere `rec.data` holds pages of 9 booleans for `image_label_binary`, one box per task (or `None`) plus `rec.points` per task for `image_label_area_select`, and per task a list of `{\"entity_id\", \"x\", \"y\", \"w\", \"h\"}` drop boxes for `image_drag_drop`. The field names are NopeCHA's recognition shapes, so a NopeCHA recognition integration ports over as is. `requester_question_example` holds the example image or images the challenge shows with the instruction, exactly as the challenge supplies them (1 to 3, base64 or hCaptcha URLs). A task whose instruction refers to an example cannot be answered without it.\n\nWhen no answer is found, or the challenge type is not supported, `recognize()` raises `RecognitionFailedError` and nothing is charged. A call that returns an answer is charged, whether or not the answer works on the challenge.\n\nYou can tell us how the challenge ended. It is optional, it helps us track recognition accuracy, and it does not refund the call:\n\n```python\nnc.report_recognition_outcome(rec.id, \"solved\")  # or \"failed\"\n```\n\nThe first report for an id sticks. On `AsyncNoneCap` both methods are coroutines.",
+          "plainText": "When you run your own browser or extension and only need the answer to a challenge, send its images and instruction to recognize(). The answer comes back in the same response: no token, no polling. python rec = nc.recognize( type=\"hcaptcha\", task=\"Please click each image containing a bus\", image_data=tiles, # base64 strings, data: URIs or raw bytes; or image_urls=[...] for hCaptcha image URLs ) print(rec.data) # [True, False, False, True, ...], one per tile type=\"hcaptcha\" takes 1 to 27 tiles and answers one boolean per tile. type=\"hcaptcha_area_select\" takes exactly one image and answers the first point to click as rec.data ({\"x\", \"y\", \"w\": 0, \"h\": 0}, in percent of the image), with every point in rec.points for wordings that need several clicks. Pass image_examples (the example image or images the challenge shows with the instruction, 1 to 3) when the challenge shows any: a task whose instruction refers to an example cannot be answered without them. Pass host (the site's bare domain) when you know it. You can also send the challenge's tasklist as hCaptcha served it, which covers drag-and-drop too: python rec = nc.recognize(data={ \"request_type\": \"image_drag_drop\", \"requester_question\": {\"en\": \"Drag the piece to complete the image\"}, \"tasklist\": [{ \"task_key\": \"...\", \"datapoint_uri\": image_b64, \"entities\": [{\"entity_id\": \"...\", \"entity_uri\": piece_b64, \"coords\": [10, 20], \"size\": [40, 30]}], }], }) Here rec.data holds pages of 9 booleans for image_label_binary, one box per task (or None) plus rec.points per task for image_label_area_select, and per task a list of {\"entity_id\", \"x\", \"y\", \"w\", \"h\"} drop boxes for image_drag_drop. The field names are NopeCHA's recognition shapes, so a NopeCHA recognition integration ports over as is. requester_question_example holds the example image or images the challenge shows with the instruction, exactly as the challenge supplies them (1 to 3, base64 or hCaptcha URLs). A task whose instruction refers to an example cannot be answered without it. When no answer is found, or the challenge type is not supported, recognize() raises RecognitionFailedError and nothing is charged. A call that returns an answer is charged, whether or not the answer works on the challenge. You can tell us how the challenge ended. It is optional, it helps us track recognition accuracy, and it does not refund the call: python nc.report_recognition_outcome(rec.id, \"solved\") # or \"failed\" The first report for an id sticks. On AsyncNoneCap both methods are coroutines."
+        },
+        {
+          "title": "Lower-level API",
+          "level": 2,
+          "markdown": "`solve()` is the convenient path. When you want control over submission and polling, the resource methods map one to one to the REST API:\n\n```python",
+          "plainText": "solve() is the convenient path. When you want control over submission and polling, the resource methods map one to one to the REST API: python"
+        },
+        {
+          "title": "Submit without waiting: returns immediately with a pending solve",
+          "level": 1,
+          "markdown": "pending = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url)",
+          "plainText": "pending = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url)"
+        },
+        {
+          "title": "Submit and hold the connection up to 30s for it to finish",
+          "level": 1,
+          "markdown": "maybe_done = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url, wait=30)",
+          "plainText": "maybe_done = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url, wait=30)"
+        },
+        {
+          "title": "Poll one solve, long-polling up to 30s",
+          "level": 1,
+          "markdown": "solve = nc.solves.retrieve(pending.id, wait=30)",
+          "plainText": "solve = nc.solves.retrieve(pending.id, wait=30)"
+        },
+        {
+          "title": "Cancel a pending or in-flight solve",
+          "level": 1,
+          "markdown": "nc.solves.cancel(pending.id)",
+          "plainText": "nc.solves.cancel(pending.id)"
+        },
+        {
+          "title": "List a page of solves",
+          "level": 1,
+          "markdown": "page = nc.solves.list(limit=50, status=\"solved\")",
+          "plainText": "page = nc.solves.list(limit=50, status=\"solved\")"
+        },
+        {
+          "title": "Or iterate every solve, newest first",
+          "level": 1,
+          "markdown": "for s in nc.solves.list_all():\n    print(s.id, s.status)",
+          "plainText": "for s in nc.solves.list_all(): print(s.id, s.status)"
+        },
+        {
+          "title": "Your account and credit balance",
+          "level": 1,
+          "markdown": "me = nc.me()\nprint(me.credits_balance)",
+          "plainText": "me = nc.me() print(me.credits_balance)"
+        },
+        {
+          "title": "With a plan: what is left of today's solves, and when they reset (00:00 UTC).",
+          "level": 1,
+          "markdown": "if me.plan:\n    print(me.plan.remaining_today, me.plan.resets_at)\n```\n\nOn `AsyncNoneCap` the same methods are coroutines, and `list_all()` is an async iterator (`async for s in nc.solves.list_all()`).\n\n## Configuration\n\n```python\nNoneCap(\n    api_key=\"nc_live_...\",              # required\n    base_url=\"https://api.nonecap.com\", # override if you need to\n    timeout=100.0,                      # per HTTP request, seconds\n    http_client=my_httpx_client,        # inject your own httpx.Client\n)\n```\n\n`solve()` takes its own `timeout` (seconds, default 180) for the overall wait.\n\n## Typing\n\nThe package ships a `py.typed` marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (`solve.token`, `solve.credits_charged`, `solve.queue_ms`), so what you read in the [API reference](https://nonecap.com/api-reference) is what you get in code.\n\n## License\n\nMIT, see [LICENSE](LICENSE).",
+          "plainText": "if me.plan: print(me.plan.remaining_today, me.plan.resets_at) On AsyncNoneCap the same methods are coroutines, and list_all() is an async iterator (async for s in nc.solves.list_all()). ## Configuration python NoneCap( api_key=\"nc_live_...\", # required base_url=\"https://api.nonecap.com\", # override if you need to timeout=100.0, # per HTTP request, seconds http_client=my_httpx_client, # inject your own httpx.Client ) solve() takes its own timeout (seconds, default 180) for the overall wait. ## Typing The package ships a py.typed marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (solve.token, solve.credits_charged, solve.queue_ms), so what you read in the API reference is what you get in code. ## License MIT, see LICENSE."
+        },
+        {
+          "title": "Configuration",
+          "level": 2,
+          "markdown": "```python\nNoneCap(\n    api_key=\"nc_live_...\",              # required\n    base_url=\"https://api.nonecap.com\", # override if you need to\n    timeout=100.0,                      # per HTTP request, seconds\n    http_client=my_httpx_client,        # inject your own httpx.Client\n)\n```\n\n`solve()` takes its own `timeout` (seconds, default 180) for the overall wait.",
+          "plainText": "python NoneCap( api_key=\"nc_live_...\", # required base_url=\"https://api.nonecap.com\", # override if you need to timeout=100.0, # per HTTP request, seconds http_client=my_httpx_client, # inject your own httpx.Client ) solve() takes its own timeout (seconds, default 180) for the overall wait."
+        },
+        {
+          "title": "Typing",
+          "level": 2,
+          "markdown": "The package ships a `py.typed` marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (`solve.token`, `solve.credits_charged`, `solve.queue_ms`), so what you read in the [API reference](https://nonecap.com/api-reference) is what you get in code.",
+          "plainText": "The package ships a py.typed marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (solve.token, solve.credits_charged, solve.queue_ms), so what you read in the API reference is what you get in code."
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "MIT, see [LICENSE](LICENSE).",
+          "plainText": "MIT, see LICENSE."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Official Python client for NoneCap, the hCaptcha solver API.",
+      "upstreamIntroduction": "Submit a captcha, get back a token. The client handles the polling, the timeouts, and the error cases so you don't write the request loop yourself. Sync and async, fully typed. pip install nonecap Python 3.9+. The only dependency is httpx. Grab an API key from dashboard.nonecap.com, then: from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out. Same surface, awaited. Use it as an async context manager so the connection pool gets cleaned up: import asyncio from nonecap import AsyncNoneCap async def main() -> None: async with AsyncNoneCap(api_key=\"nc_live_...\") as nc: solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\") print(solve.token) asyncio.run(main()) solve() is the simple path when you just want a token. When you need to hold a reference you can cancel — for clean shutdown, freeing a worker slot, or stopping early — use solves.start(). It submits the solve and hands back a SolveHandle right away, with the id already populated, instead of blocking on the result: handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url) print(handle.id) # available immediately solve = handle.result(timeout=120) print(solve.token) Holding the handle lets you stop a solve you no longer need — say, on shutdown or when a parallel attempt already won — instead of waiting on its result: handle = nc.solves.start(type=",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/nonecap/nonecap-py/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Quick start",
+        "description": "Grab an API key from dashboard.nonecap.com, then: python from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out.",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```sh\npip install nonecap\n```\n\nPython 3.9+. The only dependency is [httpx](https://www.python-httpx.org/).",
+          "plainText": "sh pip install nonecap Python 3.9+. The only dependency is httpx."
+        },
+        {
+          "title": "Quick start",
+          "level": 2,
+          "markdown": "Grab an API key from [dashboard.nonecap.com](https://dashboard.nonecap.com/signup?utm_source=pypi&utm_medium=sdk-readme), then:\n\n```python\nfrom nonecap import NoneCap\n\nnc = NoneCap(api_key=\"nc_live_...\")\n\nsolve = nc.solve(\n    type=\"hcaptcha\",\n    sitekey=\"10000000-ffff-ffff-ffff-000000000001\",\n    url=\"https://example.com/login\",\n)\n\nprint(solve.token)  # the hCaptcha token, ready to submit\nprint(solve.resp_key)  # hcaptcha.getRespKey() equivalent, for sites that verify the pair\nprint(solve.user_agent)  # submit the token with this User-Agent: some sites check the browser version\nprint(solve.warnings)  # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve)\n```\n\n`solve()` submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out.",
+          "plainText": "Grab an API key from dashboard.nonecap.com, then: python from nonecap import NoneCap nc = NoneCap(api_key=\"nc_live_...\") solve = nc.solve( type=\"hcaptcha\", sitekey=\"10000000-ffff-ffff-ffff-000000000001\", url=\"https://example.com/login\", ) print(solve.token) # the hCaptcha token, ready to submit print(solve.resp_key) # hcaptcha.getRespKey() equivalent, for sites that verify the pair print(solve.user_agent) # submit the token with this User-Agent: some sites check the browser version print(solve.warnings) # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve) solve() submits the captcha and waits until it's done, using the API's long-poll so you aren't hammering it with requests. It returns the solved solve, or raises if the solve fails or your timeout runs out."
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Configuration",
+          "level": 2,
+          "markdown": "```python\nNoneCap(\n    api_key=\"nc_live_...\",              # required\n    base_url=\"https://api.nonecap.com\", # override if you need to\n    timeout=100.0,                      # per HTTP request, seconds\n    http_client=my_httpx_client,        # inject your own httpx.Client\n)\n```\n\n`solve()` takes its own `timeout` (seconds, default 180) for the overall wait.",
+          "plainText": "python NoneCap( api_key=\"nc_live_...\", # required base_url=\"https://api.nonecap.com\", # override if you need to timeout=100.0, # per HTTP request, seconds http_client=my_httpx_client, # inject your own httpx.Client ) solve() takes its own timeout (seconds, default 180) for the overall wait."
+        }
+      ]
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "With a plan: what is left of today's solves, and when they reset (00:00 UTC).",
+          "level": 1,
+          "markdown": "if me.plan:\n    print(me.plan.remaining_today, me.plan.resets_at)\n```\n\nOn `AsyncNoneCap` the same methods are coroutines, and `list_all()` is an async iterator (`async for s in nc.solves.list_all()`).\n\n## Configuration\n\n```python\nNoneCap(\n    api_key=\"nc_live_...\",              # required\n    base_url=\"https://api.nonecap.com\", # override if you need to\n    timeout=100.0,                      # per HTTP request, seconds\n    http_client=my_httpx_client,        # inject your own httpx.Client\n)\n```\n\n`solve()` takes its own `timeout` (seconds, default 180) for the overall wait.\n\n## Typing\n\nThe package ships a `py.typed` marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (`solve.token`, `solve.credits_charged`, `solve.queue_ms`), so what you read in the [API reference](https://nonecap.com/api-reference) is what you get in code.\n\n## License\n\nMIT, see [LICENSE](LICENSE).",
+          "plainText": "if me.plan: print(me.plan.remaining_today, me.plan.resets_at) On AsyncNoneCap the same methods are coroutines, and list_all() is an async iterator (async for s in nc.solves.list_all()). ## Configuration python NoneCap( api_key=\"nc_live_...\", # required base_url=\"https://api.nonecap.com\", # override if you need to timeout=100.0, # per HTTP request, seconds http_client=my_httpx_client, # inject your own httpx.Client ) solve() takes its own timeout (seconds, default 180) for the overall wait. ## Typing The package ships a py.typed marker and full inline annotations. Solves come back as frozen dataclasses with the exact field names the API uses (solve.token, solve.credits_charged, solve.queue_ms), so what you read in the API reference is what you get in code. ## License MIT, see LICENSE."
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "pip install nonecap",
+        "source": "README",
+        "lineStart": 17,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "python",
+        "code": "from nonecap import NoneCap\n\nnc = NoneCap(api_key=\"nc_live_...\")\n\nsolve = nc.solve(\n    type=\"hcaptcha\",\n    sitekey=\"10000000-ffff-ffff-ffff-000000000001\",\n    url=\"https://example.com/login\",\n)\n\nprint(solve.token)  # the hCaptcha token, ready to submit\nprint(solve.resp_key)  # hcaptcha.getRespKey() equivalent, for sites that verify the pair\nprint(solve.user_agent)  # submit the token with this User-Agent: some sites check the browser version\nprint(solve.warnings)  # e.g. proxy_session_refused: tokens you reported through this proxy session or its exit IP were refused; a different exit IP is more likely to pass (or, when your proxy changed its exit IP during the solve, use a sticky session per solve)",
+        "source": "README",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "import asyncio\nfrom nonecap import AsyncNoneCap\n\nasync def main() -> None:\n    async with AsyncNoneCap(api_key=\"nc_live_...\") as nc:\n        solve = await nc.solve(type=\"hcaptcha\", sitekey=\"...\", url=\"https://example.com\")\n        print(solve.token)\n\nasyncio.run(main())",
+        "source": "README",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\nprint(handle.id)  # available immediately\n\n# Wait for it, just like solve():\nsolve = handle.result(timeout=120)\nprint(solve.token)",
+        "source": "README",
+        "lineStart": 66,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "handle = nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\n\n# ... elsewhere / later, to stop it:\nhandle.cancel()",
+        "source": "README",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "async with AsyncNoneCap(api_key=\"nc_live_...\") as nc:\n    handle = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\n    print(handle.id)\n\n    # Either wait for the outcome ...\n    solve = await handle.result(timeout=120)\n    print(solve.token)\n\n    # ... or, on another handle, cancel it instead of awaiting:\n    other = await nc.solves.start(type=\"hcaptcha\", sitekey=sitekey, url=url)\n    await other.cancel()",
+        "source": "README",
+        "lineStart": 88,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "from nonecap import SolveTimeoutError\n\ntry:\n    nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveTimeoutError as err:\n    if err.solve_id is not None:\n        nc.solves.cancel(err.solve_id)\n    else:\n        raise",
+        "source": "README",
+        "lineStart": 108,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": "from nonecap import (\n    NoneCap,\n    SolveFailedError,\n    InsufficientCreditsError,\n    RateLimitError,\n)\n\ntry:\n    solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nexcept SolveFailedError as err:\n    # The message says what happened, what to do, and that nothing was charged.\n    print(err.solve.error.message if err.solve.error else err)\n    if err.retryable:\n        schedule_retry()\nexcept InsufficientCreditsError:\n    print(\"Out of credits. Top up at dashboard.nonecap.com\")\nexcept RateLimitError as err:\n    time.sleep(err.retry_after or 1)",
+        "source": "README",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": "solve = nc.solve(\n    type=\"hcaptcha_enterprise\",\n    sitekey=sitekey,\n    url=url,\n    rqdata=\"...\",  # only when the site provides one\n)",
+        "source": "README",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "nc.solve(\n    type=\"hcaptcha\",\n    sitekey=sitekey,\n    url=url,\n    proxy={\"scheme\": \"http\", \"host\": \"1.2.3.4\", \"port\": 8080, \"username\": \"u\", \"password\": \"p\"},\n    # or: proxy=\"http://u:p@1.2.3.4:8080\"\n    # scheme can be http, https, socks5, socks5h, or socks4 (default http)\n    # e.g. proxy=\"socks5://u:p@1.2.3.4:1080\"\n)",
+        "source": "README",
+        "lineStart": 166,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "python",
+        "code": "solve = nc.solve(type=\"hcaptcha\", sitekey=sitekey, url=url)\nok = submit_to_the_site_you_are_automating(solve.token)\n\nnc.feedback.report(\n    solve.id,\n    outcome=\"accepted\" if ok else \"rejected\",\n    reason=None if ok else \"session invalidated\",  # optional, the code your target returned\n    context=None if ok else \"3rd retry, rotating residential pool\",  # optional, anything you think would help us diagnose it\n)",
+        "source": "README",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "python",
+        "code": "batch = nc.feedback.report_many([\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"accepted\"},\n    {\"solve_id\": \"solve_01J...\", \"outcome\": \"rejected\", \"reason\": \"...\", \"context\": \"...\"},\n])\n\n# Items resolve independently, so the call succeeds even when some are\n# rejected — check `failed` rather than relying on a raised error.\nif batch.failed:\n    print([r for r in batch.results if r.status == \"error\"])",
+        "source": "README",
+        "lineStart": 198,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "python",
+        "code": "rec = nc.recognize(\n    type=\"hcaptcha\",\n    task=\"Please click each image containing a bus\",\n    image_data=tiles,  # base64 strings, data: URIs or raw bytes; or image_urls=[...] for hCaptcha image URLs\n)\nprint(rec.data)  # [True, False, False, True, ...], one per tile",
+        "source": "README",
+        "lineStart": 218,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "python",
+        "code": "rec = nc.recognize(data={\n    \"request_type\": \"image_drag_drop\",\n    \"requester_question\": {\"en\": \"Drag the piece to complete the image\"},\n    \"tasklist\": [{\n        \"task_key\": \"...\",\n        \"datapoint_uri\": image_b64,\n        \"entities\": [{\"entity_id\": \"...\", \"entity_uri\": piece_b64, \"coords\": [10, 20], \"size\": [40, 30]}],\n    }],\n})",
+        "source": "README",
+        "lineStart": 231,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "python",
+        "code": "nc.report_recognition_outcome(rec.id, \"solved\")  # or \"failed\"",
+        "source": "README",
+        "lineStart": 249,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "python",
+        "code": "# Submit without waiting: returns immediately with a pending solve\npending = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url)\n\n# Submit and hold the connection up to 30s for it to finish\nmaybe_done = nc.solves.create(type=\"hcaptcha\", sitekey=sitekey, url=url, wait=30)\n\n# Poll one solve, long-polling up to 30s\nsolve = nc.solves.retrieve(pending.id, wait=30)\n\n# Cancel a pending or in-flight solve\nnc.solves.cancel(pending.id)\n\n# List a page of solves\npage = nc.solves.list(limit=50, status=\"solved\")\n\n# Or iterate every solve, newest first\nfor s in nc.solves.list_all():\n    print(s.id, s.status)\n\n# Your account and credit balance\nme = nc.me()\nprint(me.credits_balance)\n# With a plan: what is left of today's solves, and when they reset (00:00 UTC).\nif me.plan:\n    print(me.plan.remaining_today, me.plan.resets_at)",
+        "source": "README",
+        "lineStart": 259,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "python",
+        "code": "NoneCap(\n    api_key=\"nc_live_...\",              # required\n    base_url=\"https://api.nonecap.com\", # override if you need to\n    timeout=100.0,                      # per HTTP request, seconds\n    http_client=my_httpx_client,        # inject your own httpx.Client\n)",
+        "source": "README",
+        "lineStart": 291,
+        "truncated": false
+      }
+    ]
+  }
+}

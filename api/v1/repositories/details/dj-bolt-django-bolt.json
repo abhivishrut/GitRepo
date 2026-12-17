@@ -1,0 +1,621 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-dj-bolt-django-bolt",
+    "slug": "dj-bolt-django-bolt",
+    "name": "django-bolt",
+    "owner": {
+      "name": "dj-bolt",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/261637427?v=4"
+    },
+    "fullName": "dj-bolt/django-bolt",
+    "repositoryUrl": "https://github.com/dj-bolt/django-bolt",
+    "officialWebsite": "https://bolt.farhana.li/",
+    "shortDescription": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+    "fullDescription": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+    "repositoryType": "framework",
+    "categoryId": "cat-backend-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "actix-web",
+      "api",
+      "async",
+      "django",
+      "django-bolt",
+      "django-ninja",
+      "django-rest-framework",
+      "fastapi-alternative",
+      "high-performance",
+      "msgspec",
+      "openapi",
+      "pyo3",
+      "python",
+      "rest-api",
+      "rust",
+      "web-framework",
+      "websocket",
+      "library-catalogue",
+      "backend-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/261637427?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/dj-bolt/django-bolt",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+      "whatItDoes": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/dj-bolt/django-bolt#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Django-Bolt is an API framework and an HTTP server for Django. You write typed handlers in Python, in a normal Django project. A Rust server (Actix Web) receives each request, and runs routing, authentication, CORS and rate limits before it calls your handler. Your models, admin, migrations and settings do not change. import msgspec from django.contrib.auth.models import User from django_bolt import BoltAPI api = BoltAPI() class UserOut(msgspec.Struct): id: int username: str @api.get(\"/users\") async def list_users(limit: int = 20) -> list[UserOut]: return User.objects.order_by(\"id\")[:limit] python manage.py runbolt --dev curl \"localhost:8000/users?limit=2\" runbolt is also the production server. You do not need gunicorn or uvicorn. Measured on an AMD Ryzen 5 5600G with bombardier. The Benchmarks page gives all results, their conditions and the commands to reproduce them. Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. pip install django-bolt Add the app to your settings: INSTALLED_APPS = [ \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts. Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} Rust checks the token and the guards bef",
+        "sourceUrl": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "actix-web",
+        "api",
+        "async",
+        "django",
+        "django-bolt",
+        "django-ninja",
+        "django-rest-framework",
+        "fastapi-alternative",
+        "high-performance",
+        "msgspec",
+        "openapi",
+        "pyo3",
+        "python",
+        "rest-api",
+        "rust",
+        "web-framework",
+        "websocket",
+        "library-catalogue",
+        "backend-development"
+      ]
+    },
+    "license": {
+      "name": null,
+      "spdxId": null,
+      "url": null,
+      "fileUrl": null,
+      "verifiedAt": null,
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 1818,
+      "forks": 101,
+      "watchers": 1818,
+      "openIssuesAndPullRequests": 11,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-15T17:43:21Z",
+      "createdAt": "2025-09-20T19:04:44Z",
+      "updatedAt": "2026-12-16T03:10:30Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/dj-bolt/django-bolt",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/dj-bolt-django-bolt.json",
+      "upstreamSections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See [Installation](https://bolt.farhana.li/intro/install/) for the full requirements.\n\n```bash\npip install django-bolt\n```\n\nAdd the app to your settings:\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"django_bolt\",\n]\n```\n\nCreate `api.py` next to your `urls.py`, or in any installed app. `runbolt` finds it when it starts:\n\n```python\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\n@api.get(\"/hello/{name}\")\nasync def hello(name: str) -> dict:\n    return {\"message\": f\"Hello, {name}\"}\n```\n\nStart the server:\n\n```bash\npython manage.py runbolt --dev            # development, reloads on change\npython manage.py runbolt --processes 4    # production\n```\n\nOpen `http://localhost:8000/docs` for the OpenAPI docs.\nThen follow the [tutorial](https://bolt.farhana.li/tutorial/). It builds an articles API in four parts.",
+          "plainText": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. bash pip install django-bolt Add the app to your settings: python INSTALLED_APPS = [ # ... \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: python from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: bash python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts."
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/dj-bolt/django-bolt",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/dj-bolt/django-bolt#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/dj-bolt/django-bolt/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/dj-bolt/django-bolt/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/dj-bolt/django-bolt/blob/master/LICENSE",
+        "verified": false
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-15T17:43:21Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 11,
+      "securityAdvisoriesUrl": "https://github.com/dj-bolt/django-bolt/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/dj-bolt/django-bolt/contribute",
+      "issueReportingUrl": "https://github.com/dj-bolt/django-bolt/issues",
+      "pullRequestUrl": "https://github.com/dj-bolt/django-bolt/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/dj-bolt/django-bolt",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/CONTRIBUTING.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-backend-development",
+      "githubTopic": "web-framework",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "web-framework",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/dj-bolt-django-bolt.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/README.md",
+      "readmeBytes": 11229,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 2,
+      "additionalDocumentPaths": [
+        "CONTRIBUTING.md",
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 18,
+      "codeExampleCount": 13,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "[{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"}]",
+      "readmeIntroduction": "Django-Bolt is an API framework and an HTTP server for Django. You write typed handlers in Python, in a normal Django project. A Rust server (Actix Web) receives each request, and runs routing, authentication, CORS and rate limits before it calls your handler. Your models, admin, migrations and settings do not change. import msgspec from django.contrib.auth.models import User from django_bolt import BoltAPI api = BoltAPI() class UserOut(msgspec.Struct): id: int username: str @api.get(\"/users\") async def list_users(limit: int = 20) -> list[UserOut]: return User.objects.order_by(\"id\")[:limit] python manage.py runbolt --dev curl \"localhost:8000/users?limit=2\" runbolt is also the production server. You do not need gunicorn or uvicorn. Measured on an AMD Ryzen 5 5600G with bombardier. The Benchmarks page gives all results, their conditions and the commands to reproduce them. Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. pip install django-bolt Add the app to your settings: INSTALLED_APPS = [ \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts. Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} Rust checks the token and the guards bef",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/dj-bolt-django-bolt.json",
+      "additionalDocuments": [
+        {
+          "name": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/CONTRIBUTING.md",
+          "contentPath": "/api/v1/repositories/documentation/dj-bolt-django-bolt.json",
+          "truncated": false
+        },
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/dj-bolt-django-bolt.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "[{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"}]",
+          "level": 1,
+          "markdown": "```\n\n`runbolt` is also the production server. You do not need gunicorn or uvicorn.\n\n## Speed\n\n| Test | Result |\n| --- | ---: |\n| JSON route, 8 processes, 100 connections | 324,493 req/s |\n| 1 KB JSON, 1 process, against Litestar | 2.8× |\n| 1 KB JSON, 1 process, against FastAPI | 5.8× |\n| 10 rows from PostgreSQL, 1 process, against Litestar and FastAPI | 2.2× and 2.3× |\n\nMeasured on an AMD Ryzen 5 5600G with bombardier. The [Benchmarks](https://bolt.farhana.li/benchmarks/) page gives all results, their conditions and the commands to reproduce them.\n\n## Install\n\nDjango-Bolt needs Python 3.12 or later and Django 5.2 or later. See [Installation](https://bolt.farhana.li/intro/install/) for the full requirements.\n\n```bash\npip install django-bolt\n```\n\nAdd the app to your settings:\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"django_bolt\",\n]\n```\n\nCreate `api.py` next to your `urls.py`, or in any installed app. `runbolt` finds it when it starts:\n\n```python\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\n@api.get(\"/hello/{name}\")\nasync def hello(name: str) -> dict:\n    return {\"message\": f\"Hello, {name}\"}\n```\n\nStart the server:\n\n```bash\npython manage.py runbolt --dev            # development, reloads on change\npython manage.py runbolt --processes 4    # production\n```\n\nOpen `http://localhost:8000/docs` for the OpenAPI docs.\nThen follow the [tutorial](https://bolt.farhana.li/tutorial/). It builds an articles API in four parts.\n\n## Examples\n\n### Validate a request\n\nBolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body.\nA bad value gets a 422 response, and the handler does not run.\n\n```python\nfrom typing import Annotated\n\nimport msgspec\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.params import Header\n\napi = BoltAPI()\n\n\nclass ArticleIn(msgspec.Struct):\n    title: str\n    body: str\n\n\n@api.post(\"/articles\", status_code=201)\nasync def create_article(\n    article: ArticleIn,\n    client: Annotated[str, Header(alias=\"x-client\")],\n    notify: bool = False,\n) -> dict:\n    return {\"title\": article.title, \"client\": client, \"notify\": notify}\n```\n\n### Protect a route\n\nRust checks the token and the guards before Python runs.\n\n```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.auth import IsAuthenticated, JWTAuthentication\n\napi = BoltAPI()\n\n\n@api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()])\nasync def me(request) -> dict:\n    user = await request.auser()\n    return {\"username\": user.username}\n```\n\n### Serve a model with a viewset\n\n```python\nfrom django.contrib.auth.models import User\n\nfrom django_bolt import BoltAPI, ModelViewSet, PageNumberPagination\nfrom django_bolt.serializers import Serializer\n\napi = BoltAPI()\n\n\nclass UserSerializer(Serializer):\n    id: int\n    username: str\n    email: str\n\n\n@api.viewset(\"/users\")\nclass UserViewSet(ModelViewSet):\n    queryset = User.objects.order_by(\"id\")\n    serializer_class = UserSerializer\n    pagination_class = PageNumberPagination\n```\n\n### Stream events and use WebSocket\n\n```python\nimport asyncio\nfrom collections.abc import AsyncIterator\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.responses import EventSourceResponse\nfrom django_bolt.websocket import WebSocket\n\napi = BoltAPI()\n\n\n@api.get(\"/ticks\", response_class=EventSourceResponse)\nasync def ticks() -> AsyncIterator[dict]:\n    for tick in range(3):\n        yield {\"tick\": tick}\n        await asyncio.sleep(1)\n\n\n@api.websocket(\"/ws/echo\")\nasync def echo(websocket: WebSocket):\n    await websocket.accept()\n    async for message in websocket.iter_text():\n        await websocket.send_text(message)\n```\n\n### Limit and allow callers\n\n```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.middleware import cors, rate_limit\n\napi = BoltAPI()\n\n\n@api.get(\"/public\")\n@cors(origins=[\"https://example.com\"])\n@rate_limit(rps=100, burst=200)\nasync def public() -> dict:\n    return {\"ok\": True}\n```\n\n### Serve tools to LLM clients\n\nInstall the MCP add-on with `pip install \"django-bolt[mcp]\"`.\n\n```python\nfrom bolt_mcp import MCP\n\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\nmcp = MCP(\"articles\")\n\n\n@mcp.tool\nasync def add(a: int, b: int) -> dict:\n    return {\"sum\": a + b}\n\n\napi.mount_mcp(mcp)\n```\n\n## What you get\n\n| Area | Features |\n| --- | --- |\n| [Requests](https://bolt.farhana.li/topics/requests/) | Typed path, query, header, cookie, form, file and body parameters |\n| [Responses](https://bolt.farhana.li/topics/responses/) | JSON, HTML, redirects, files, streaming, [server-sent events](https://bolt.farhana.li/topics/sse/) |\n| [Serializers](https://bolt.farhana.li/topics/serializers/) | msgspec structs, field sets, computed fields, model integration |\n| [Django ORM](https://bolt.farhana.li/topics/async-orm/) | Return a QuerySet from an async handler, or use the async ORM |\n| [Authentication](https://bolt.farhana.li/topics/authentication/) | JWT, API key and session auth, checked in Rust |\n| [Permissions](https://bolt.farhana.li/topics/permissions/) | `IsAuthenticated`, `AllowAny`, and claim checks with `Requires(...)` |\n| [CORS](https://bolt.farhana.li/topics/cors/), [rate limits](https://bolt.farhana.li/topics/rate-limiting/), [compression](https://bolt.farhana.li/topics/compression/) | Applied in Rust |\n| [Middleware](https://bolt.farhana.li/topics/middleware/) | Bolt middleware, and Django middleware when you turn it on |\n| [Class-based views](https://bolt.farhana.li/topics/class-based-views/) | `APIView`, `ViewSet`, `ModelViewSet`, `@action` |\n| [Pagination](https://bolt.farhana.li/topics/pagination/) | Page number, limit and offset, cursor |\n| [Dependencies](https://bolt.farhana.li/topics/dependencies/) | `Depends()` |\n| [WebSocket](https://bolt.farhana.li/topics/websocket/) | Handlers with the same auth, guards and CORS as HTTP routes |\n| [OpenAPI](https://bolt.farhana.li/topics/openapi/) | Swagger UI, ReDoc, Scalar, RapiDoc and Stoplight Elements at `/docs` |\n| [Static and media files](https://bolt.farhana.li/topics/static-files/) | Served by Rust, no WhiteNoise |\n| [Testing](https://bolt.farhana.li/topics/testing/) | A test client that runs the same Rust pipeline as the server |\n| [Deployment](https://bolt.farhana.li/topics/deployment/) | Many processes on one port, worker recycling, graceful stop |\n| [MCP servers](https://bolt.farhana.li/topics/mcp/) | Tools, resources and prompts over MCP Streamable HTTP |\n\n## When not to use Django-Bolt\n\n- **You need a stable API.** Django-Bolt is at version 0.x. A minor release can change an API. Read the [changelog](https://github.com/dj-bolt/django-bolt/blob/master/CHANGELOG.md) before you upgrade.\n- **Your host needs a WSGI or ASGI application.** Bolt routes run only in `runbolt`.\n- **You depend on Django REST Framework packages or on Pydantic.** Bolt has its own serializers and validates with msgspec.\n\nThe [comparison](https://bolt.farhana.li/comparison/) gives the full list of trade-offs next to Django Ninja, DRF, FastAPI and Litestar.\n\n## Contribute\n\n[CONTRIBUTING.md](https://github.com/dj-bolt/django-bolt/blob/master/CONTRIBUTING.md) explains the setup (Rust toolchain, `uv`, `just`), the tests and the pull request rules.\n\n```bash\ngit clone https://github.com/dj-bolt/django-bolt.git\ncd django-bolt\nuv sync\njust build\njust test-py\n```\n\n## Get help\n\n- [Documentation](https://bolt.farhana.li/) and [FAQ](https://bolt.farhana.li/faq/)\n- [Discord](https://discord.gg/4xErptXK82)\n- [GitHub Issues](https://github.com/dj-bolt/django-bolt/issues)\n- [Video walkthrough by BugBytes](https://www.youtube.com/watch?v=Pukr-fT4MFY)\n- For AI assistants: [llms.txt](https://bolt.farhana.li/llms.txt)\n\n## Sponsors\n\n[Become a sponsor](https://opencollective.com/django-bolt) to support the development of Django-Bolt. Your logo will show here, with a link to your website.\n\n<a href=\"https://opencollective.com/django-bolt/tiers/sponsor/0/website\" target=\"_blank\"><img src=\"https://opencollective.com/django-bolt/tiers/sponsor/0/avatar.svg\" /></a>\n\n### Backers\n\n<a href=\"https://opencollective.com/django-bolt#backers\" target=\"_blank\"><img src=\"https://opencollective.com/django-bolt/backers.svg?width=890\" /></a>\n\n## Acknowledgments\n\nDjango-Bolt uses ideas and code from these projects:\n\n- [Django REST Framework](https://github.com/encode/django-rest-framework): viewsets and permissions\n- [FastAPI](https://github.com/fastapi/fastapi): dependency injection and parameters from type hints\n- [Litestar](https://github.com/litestar-org/litestar): the OpenAPI plugins, middleware and guards\n- [Robyn](https://github.com/sparckles/Robyn): an early Rust server for Python with PyO3\n- [Actix Web](https://github.com/actix/actix-web), [PyO3](https://github.com/PyO3/pyo3), [msgspec](https://github.com/jcrist/msgspec) and [matchit](https://github.com/ibraheemdev/matchit): the foundations\n\n## License\n\n[MIT](https://opensource.org/licenses/MIT).",
+          "plainText": "runbolt is also the production server. You do not need gunicorn or uvicorn. ## Speed | Test | Result | | --- | ---: | | JSON route, 8 processes, 100 connections | 324,493 req/s | | 1 KB JSON, 1 process, against Litestar | 2.8× | | 1 KB JSON, 1 process, against FastAPI | 5.8× | | 10 rows from PostgreSQL, 1 process, against Litestar and FastAPI | 2.2× and 2.3× | Measured on an AMD Ryzen 5 5600G with bombardier. The Benchmarks page gives all results, their conditions and the commands to reproduce them. ## Install Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. bash pip install django-bolt Add the app to your settings: python INSTALLED_APPS = [ # ... \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: python from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: bash python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts. ## Examples ### Validate a request Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. python from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} ### Protect a route Rust checks the token and the guards before Python runs. python from django_bolt import BoltAPI from django_bolt.auth import IsAuthenticated, JWTAuthentication api = BoltAPI() @api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()]) async def me(request) -> dict: user = await request.auser() return {\"username\": user.username} ### Serve a model with a viewset python from django.contrib.auth.models import User from django_bolt import BoltAPI, ModelViewSet, PageNumberPagination from django_bolt.serializers import Serializer api = BoltAPI() class UserSerializer(Serializer): id: int username: str email: str @api.viewset(\"/users\") class UserViewSet(ModelViewSet): queryset = User.objects.order_by(\"id\") serializer_class = UserSerializer pagination_class = PageNumberPagination ### Stream events and use WebSocket python import asyncio from collections.abc import AsyncIterator from django_bolt import BoltAPI from django_bolt.responses import EventSourceResponse from django_bolt.websocket import WebSocket api = BoltAPI() @api.get(\"/ticks\", response_class=EventSourceResponse) async def ticks() -> AsyncIterator[dict]: for tick in range(3): yield {\"tick\": tick} await asyncio.sleep(1) @api.websocket(\"/ws/echo\") async def echo(websocket: WebSocket): await websocket.accept() async for message in websocket.iter_text(): await websocket.send_text(message) ### Limit and allow callers python from django_bolt import BoltAPI from django_bolt.middleware import cors, rate_limit api = BoltAPI() @api.get(\"/public\") @cors(origins=[\"https://example.com\"]) @rate_limit(rps=100, burst=200) async def public() -> dict: return {\"ok\": True} ### Serve tools to LLM clients Install the MCP add-on with pip install \"django-bolt[mcp]\". python from bolt_mcp import MCP from django_bolt import BoltAPI api = BoltAPI() mcp = MCP(\"articles\") @mcp.tool async def add(a: int, b: int) -> dict: return {\"sum\": a + b} api.mount_mcp(mcp) ## What you get | Area | Features | | --- | --- | | Requests | Typed path, query, header, cookie, form, file and body parameters | | Responses | JSON, HTML, redirects, files, streaming, server-sent events | | Serializers | msgspec structs, field sets, computed fields, model integration | | Django ORM | Return a QuerySet from an async handler, or use the async ORM | | Authentication | JWT, API key and session auth, checked in Rust | | Permissions | IsAuthenticated, AllowAny, and claim checks with Requires(...) | | CORS, rate limits, compression | Applied in Rust | | Middleware | Bolt middleware, and Django middleware when you turn it on | | Class-based views | APIView, ViewSet, ModelViewSet, @action | | Pagination | Page number, limit and offset, cursor | | Dependencies | Depends() | | WebSocket | Handlers with the same auth, guards and CORS as HTTP routes | | OpenAPI | Swagger UI, ReDoc, Scalar, RapiDoc and Stoplight Elements at /docs | | Static and media files | Served by Rust, no WhiteNoise | | Testing | A test client that runs the same Rust pipeline as the server | | Deployment | Many processes on one port, worker recycling, graceful stop | | MCP servers | Tools, resources and prompts over MCP Streamable HTTP | ## When not to use Django-Bolt - **You need a stable API.** Django-Bolt is at version 0.x. A minor release can change an API. Read the changelog before you upgrade. - **Your host needs a WSGI or ASGI application.** Bolt routes run only in runbolt. - **You depend on Django REST Framework packages or on Pydantic.** Bolt has its own serializers and validates with msgspec. The comparison gives the full list of trade-offs next to Django Ninja, DRF, FastAPI and Litestar. ## Contribute CONTRIBUTING.md explains the setup (Rust toolchain, uv, just), the tests and the pull request rules. bash git clone https://github.com/dj-bolt/django-bolt.git cd django-bolt uv sync just build just test-py ## Get help - Documentation and FAQ - Discord - GitHub Issues - Video walkthrough by BugBytes - For AI assistants: llms.txt ## Sponsors Become a sponsor to support the development of Django-Bolt. Your logo will show here, with a link to your website. ### Backers ## Acknowledgments Django-Bolt uses ideas and code from these projects: - Django REST Framework: viewsets and permissions - FastAPI: dependency injection and parameters from type hints - Litestar: the OpenAPI plugins, middleware and guards - Robyn: an early Rust server for Python with PyO3 - Actix Web, PyO3, msgspec and matchit: the foundations ## License MIT."
+        },
+        {
+          "title": "Speed",
+          "level": 2,
+          "markdown": "| Test | Result |\n| --- | ---: |\n| JSON route, 8 processes, 100 connections | 324,493 req/s |\n| 1 KB JSON, 1 process, against Litestar | 2.8× |\n| 1 KB JSON, 1 process, against FastAPI | 5.8× |\n| 10 rows from PostgreSQL, 1 process, against Litestar and FastAPI | 2.2× and 2.3× |\n\nMeasured on an AMD Ryzen 5 5600G with bombardier. The [Benchmarks](https://bolt.farhana.li/benchmarks/) page gives all results, their conditions and the commands to reproduce them.",
+          "plainText": "| Test | Result | | --- | ---: | | JSON route, 8 processes, 100 connections | 324,493 req/s | | 1 KB JSON, 1 process, against Litestar | 2.8× | | 1 KB JSON, 1 process, against FastAPI | 5.8× | | 10 rows from PostgreSQL, 1 process, against Litestar and FastAPI | 2.2× and 2.3× | Measured on an AMD Ryzen 5 5600G with bombardier. The Benchmarks page gives all results, their conditions and the commands to reproduce them."
+        },
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See [Installation](https://bolt.farhana.li/intro/install/) for the full requirements.\n\n```bash\npip install django-bolt\n```\n\nAdd the app to your settings:\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"django_bolt\",\n]\n```\n\nCreate `api.py` next to your `urls.py`, or in any installed app. `runbolt` finds it when it starts:\n\n```python\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\n@api.get(\"/hello/{name}\")\nasync def hello(name: str) -> dict:\n    return {\"message\": f\"Hello, {name}\"}\n```\n\nStart the server:\n\n```bash\npython manage.py runbolt --dev            # development, reloads on change\npython manage.py runbolt --processes 4    # production\n```\n\nOpen `http://localhost:8000/docs` for the OpenAPI docs.\nThen follow the [tutorial](https://bolt.farhana.li/tutorial/). It builds an articles API in four parts.",
+          "plainText": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. bash pip install django-bolt Add the app to your settings: python INSTALLED_APPS = [ # ... \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: python from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: bash python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts."
+        },
+        {
+          "title": "Examples",
+          "level": 2,
+          "markdown": "### Validate a request\n\nBolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body.\nA bad value gets a 422 response, and the handler does not run.\n\n```python\nfrom typing import Annotated\n\nimport msgspec\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.params import Header\n\napi = BoltAPI()\n\n\nclass ArticleIn(msgspec.Struct):\n    title: str\n    body: str\n\n\n@api.post(\"/articles\", status_code=201)\nasync def create_article(\n    article: ArticleIn,\n    client: Annotated[str, Header(alias=\"x-client\")],\n    notify: bool = False,\n) -> dict:\n    return {\"title\": article.title, \"client\": client, \"notify\": notify}\n```\n\n### Protect a route\n\nRust checks the token and the guards before Python runs.\n\n```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.auth import IsAuthenticated, JWTAuthentication\n\napi = BoltAPI()\n\n\n@api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()])\nasync def me(request) -> dict:\n    user = await request.auser()\n    return {\"username\": user.username}\n```\n\n### Serve a model with a viewset\n\n```python\nfrom django.contrib.auth.models import User\n\nfrom django_bolt import BoltAPI, ModelViewSet, PageNumberPagination\nfrom django_bolt.serializers import Serializer\n\napi = BoltAPI()\n\n\nclass UserSerializer(Serializer):\n    id: int\n    username: str\n    email: str\n\n\n@api.viewset(\"/users\")\nclass UserViewSet(ModelViewSet):\n    queryset = User.objects.order_by(\"id\")\n    serializer_class = UserSerializer\n    pagination_class = PageNumberPagination\n```\n\n### Stream events and use WebSocket\n\n```python\nimport asyncio\nfrom collections.abc import AsyncIterator\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.responses import EventSourceResponse\nfrom django_bolt.websocket import WebSocket\n\napi = BoltAPI()\n\n\n@api.get(\"/ticks\", response_class=EventSourceResponse)\nasync def ticks() -> AsyncIterator[dict]:\n    for tick in range(3):\n        yield {\"tick\": tick}\n        await asyncio.sleep(1)\n\n\n@api.websocket(\"/ws/echo\")\nasync def echo(websocket: WebSocket):\n    await websocket.accept()\n    async for message in websocket.iter_text():\n        await websocket.send_text(message)\n```\n\n### Limit and allow callers\n\n```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.middleware import cors, rate_limit\n\napi = BoltAPI()\n\n\n@api.get(\"/public\")\n@cors(origins=[\"https://example.com\"])\n@rate_limit(rps=100, burst=200)\nasync def public() -> dict:\n    return {\"ok\": True}\n```\n\n### Serve tools to LLM clients\n\nInstall the MCP add-on with `pip install \"django-bolt[mcp]\"`.\n\n```python\nfrom bolt_mcp import MCP\n\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\nmcp = MCP(\"articles\")\n\n\n@mcp.tool\nasync def add(a: int, b: int) -> dict:\n    return {\"sum\": a + b}\n\n\napi.mount_mcp(mcp)\n```",
+          "plainText": "### Validate a request Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. python from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} ### Protect a route Rust checks the token and the guards before Python runs. python from django_bolt import BoltAPI from django_bolt.auth import IsAuthenticated, JWTAuthentication api = BoltAPI() @api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()]) async def me(request) -> dict: user = await request.auser() return {\"username\": user.username} ### Serve a model with a viewset python from django.contrib.auth.models import User from django_bolt import BoltAPI, ModelViewSet, PageNumberPagination from django_bolt.serializers import Serializer api = BoltAPI() class UserSerializer(Serializer): id: int username: str email: str @api.viewset(\"/users\") class UserViewSet(ModelViewSet): queryset = User.objects.order_by(\"id\") serializer_class = UserSerializer pagination_class = PageNumberPagination ### Stream events and use WebSocket python import asyncio from collections.abc import AsyncIterator from django_bolt import BoltAPI from django_bolt.responses import EventSourceResponse from django_bolt.websocket import WebSocket api = BoltAPI() @api.get(\"/ticks\", response_class=EventSourceResponse) async def ticks() -> AsyncIterator[dict]: for tick in range(3): yield {\"tick\": tick} await asyncio.sleep(1) @api.websocket(\"/ws/echo\") async def echo(websocket: WebSocket): await websocket.accept() async for message in websocket.iter_text(): await websocket.send_text(message) ### Limit and allow callers python from django_bolt import BoltAPI from django_bolt.middleware import cors, rate_limit api = BoltAPI() @api.get(\"/public\") @cors(origins=[\"https://example.com\"]) @rate_limit(rps=100, burst=200) async def public() -> dict: return {\"ok\": True} ### Serve tools to LLM clients Install the MCP add-on with pip install \"django-bolt[mcp]\". python from bolt_mcp import MCP from django_bolt import BoltAPI api = BoltAPI() mcp = MCP(\"articles\") @mcp.tool async def add(a: int, b: int) -> dict: return {\"sum\": a + b} api.mount_mcp(mcp)"
+        },
+        {
+          "title": "Validate a request",
+          "level": 3,
+          "markdown": "Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body.\nA bad value gets a 422 response, and the handler does not run.\n\n```python\nfrom typing import Annotated\n\nimport msgspec\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.params import Header\n\napi = BoltAPI()\n\n\nclass ArticleIn(msgspec.Struct):\n    title: str\n    body: str\n\n\n@api.post(\"/articles\", status_code=201)\nasync def create_article(\n    article: ArticleIn,\n    client: Annotated[str, Header(alias=\"x-client\")],\n    notify: bool = False,\n) -> dict:\n    return {\"title\": article.title, \"client\": client, \"notify\": notify}\n```",
+          "plainText": "Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. python from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify}"
+        },
+        {
+          "title": "Protect a route",
+          "level": 3,
+          "markdown": "Rust checks the token and the guards before Python runs.\n\n```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.auth import IsAuthenticated, JWTAuthentication\n\napi = BoltAPI()\n\n\n@api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()])\nasync def me(request) -> dict:\n    user = await request.auser()\n    return {\"username\": user.username}\n```",
+          "plainText": "Rust checks the token and the guards before Python runs. python from django_bolt import BoltAPI from django_bolt.auth import IsAuthenticated, JWTAuthentication api = BoltAPI() @api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()]) async def me(request) -> dict: user = await request.auser() return {\"username\": user.username}"
+        },
+        {
+          "title": "Serve a model with a viewset",
+          "level": 3,
+          "markdown": "```python\nfrom django.contrib.auth.models import User\n\nfrom django_bolt import BoltAPI, ModelViewSet, PageNumberPagination\nfrom django_bolt.serializers import Serializer\n\napi = BoltAPI()\n\n\nclass UserSerializer(Serializer):\n    id: int\n    username: str\n    email: str\n\n\n@api.viewset(\"/users\")\nclass UserViewSet(ModelViewSet):\n    queryset = User.objects.order_by(\"id\")\n    serializer_class = UserSerializer\n    pagination_class = PageNumberPagination\n```",
+          "plainText": "python from django.contrib.auth.models import User from django_bolt import BoltAPI, ModelViewSet, PageNumberPagination from django_bolt.serializers import Serializer api = BoltAPI() class UserSerializer(Serializer): id: int username: str email: str @api.viewset(\"/users\") class UserViewSet(ModelViewSet): queryset = User.objects.order_by(\"id\") serializer_class = UserSerializer pagination_class = PageNumberPagination"
+        },
+        {
+          "title": "Stream events and use WebSocket",
+          "level": 3,
+          "markdown": "```python\nimport asyncio\nfrom collections.abc import AsyncIterator\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.responses import EventSourceResponse\nfrom django_bolt.websocket import WebSocket\n\napi = BoltAPI()\n\n\n@api.get(\"/ticks\", response_class=EventSourceResponse)\nasync def ticks() -> AsyncIterator[dict]:\n    for tick in range(3):\n        yield {\"tick\": tick}\n        await asyncio.sleep(1)\n\n\n@api.websocket(\"/ws/echo\")\nasync def echo(websocket: WebSocket):\n    await websocket.accept()\n    async for message in websocket.iter_text():\n        await websocket.send_text(message)\n```",
+          "plainText": "python import asyncio from collections.abc import AsyncIterator from django_bolt import BoltAPI from django_bolt.responses import EventSourceResponse from django_bolt.websocket import WebSocket api = BoltAPI() @api.get(\"/ticks\", response_class=EventSourceResponse) async def ticks() -> AsyncIterator[dict]: for tick in range(3): yield {\"tick\": tick} await asyncio.sleep(1) @api.websocket(\"/ws/echo\") async def echo(websocket: WebSocket): await websocket.accept() async for message in websocket.iter_text(): await websocket.send_text(message)"
+        },
+        {
+          "title": "Limit and allow callers",
+          "level": 3,
+          "markdown": "```python\nfrom django_bolt import BoltAPI\nfrom django_bolt.middleware import cors, rate_limit\n\napi = BoltAPI()\n\n\n@api.get(\"/public\")\n@cors(origins=[\"https://example.com\"])\n@rate_limit(rps=100, burst=200)\nasync def public() -> dict:\n    return {\"ok\": True}\n```",
+          "plainText": "python from django_bolt import BoltAPI from django_bolt.middleware import cors, rate_limit api = BoltAPI() @api.get(\"/public\") @cors(origins=[\"https://example.com\"]) @rate_limit(rps=100, burst=200) async def public() -> dict: return {\"ok\": True}"
+        },
+        {
+          "title": "Serve tools to LLM clients",
+          "level": 3,
+          "markdown": "Install the MCP add-on with `pip install \"django-bolt[mcp]\"`.\n\n```python\nfrom bolt_mcp import MCP\n\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\nmcp = MCP(\"articles\")\n\n\n@mcp.tool\nasync def add(a: int, b: int) -> dict:\n    return {\"sum\": a + b}\n\n\napi.mount_mcp(mcp)\n```",
+          "plainText": "Install the MCP add-on with pip install \"django-bolt[mcp]\". python from bolt_mcp import MCP from django_bolt import BoltAPI api = BoltAPI() mcp = MCP(\"articles\") @mcp.tool async def add(a: int, b: int) -> dict: return {\"sum\": a + b} api.mount_mcp(mcp)"
+        },
+        {
+          "title": "What you get",
+          "level": 2,
+          "markdown": "| Area | Features |\n| --- | --- |\n| [Requests](https://bolt.farhana.li/topics/requests/) | Typed path, query, header, cookie, form, file and body parameters |\n| [Responses](https://bolt.farhana.li/topics/responses/) | JSON, HTML, redirects, files, streaming, [server-sent events](https://bolt.farhana.li/topics/sse/) |\n| [Serializers](https://bolt.farhana.li/topics/serializers/) | msgspec structs, field sets, computed fields, model integration |\n| [Django ORM](https://bolt.farhana.li/topics/async-orm/) | Return a QuerySet from an async handler, or use the async ORM |\n| [Authentication](https://bolt.farhana.li/topics/authentication/) | JWT, API key and session auth, checked in Rust |\n| [Permissions](https://bolt.farhana.li/topics/permissions/) | `IsAuthenticated`, `AllowAny`, and claim checks with `Requires(...)` |\n| [CORS](https://bolt.farhana.li/topics/cors/), [rate limits](https://bolt.farhana.li/topics/rate-limiting/), [compression](https://bolt.farhana.li/topics/compression/) | Applied in Rust |\n| [Middleware](https://bolt.farhana.li/topics/middleware/) | Bolt middleware, and Django middleware when you turn it on |\n| [Class-based views](https://bolt.farhana.li/topics/class-based-views/) | `APIView`, `ViewSet`, `ModelViewSet`, `@action` |\n| [Pagination](https://bolt.farhana.li/topics/pagination/) | Page number, limit and offset, cursor |\n| [Dependencies](https://bolt.farhana.li/topics/dependencies/) | `Depends()` |\n| [WebSocket](https://bolt.farhana.li/topics/websocket/) | Handlers with the same auth, guards and CORS as HTTP routes |\n| [OpenAPI](https://bolt.farhana.li/topics/openapi/) | Swagger UI, ReDoc, Scalar, RapiDoc and Stoplight Elements at `/docs` |\n| [Static and media files](https://bolt.farhana.li/topics/static-files/) | Served by Rust, no WhiteNoise |\n| [Testing](https://bolt.farhana.li/topics/testing/) | A test client that runs the same Rust pipeline as the server |\n| [Deployment](https://bolt.farhana.li/topics/deployment/) | Many processes on one port, worker recycling, graceful stop |\n| [MCP servers](https://bolt.farhana.li/topics/mcp/) | Tools, resources and prompts over MCP Streamable HTTP |",
+          "plainText": "| Area | Features | | --- | --- | | Requests | Typed path, query, header, cookie, form, file and body parameters | | Responses | JSON, HTML, redirects, files, streaming, server-sent events | | Serializers | msgspec structs, field sets, computed fields, model integration | | Django ORM | Return a QuerySet from an async handler, or use the async ORM | | Authentication | JWT, API key and session auth, checked in Rust | | Permissions | IsAuthenticated, AllowAny, and claim checks with Requires(...) | | CORS, rate limits, compression | Applied in Rust | | Middleware | Bolt middleware, and Django middleware when you turn it on | | Class-based views | APIView, ViewSet, ModelViewSet, @action | | Pagination | Page number, limit and offset, cursor | | Dependencies | Depends() | | WebSocket | Handlers with the same auth, guards and CORS as HTTP routes | | OpenAPI | Swagger UI, ReDoc, Scalar, RapiDoc and Stoplight Elements at /docs | | Static and media files | Served by Rust, no WhiteNoise | | Testing | A test client that runs the same Rust pipeline as the server | | Deployment | Many processes on one port, worker recycling, graceful stop | | MCP servers | Tools, resources and prompts over MCP Streamable HTTP |"
+        },
+        {
+          "title": "When not to use Django-Bolt",
+          "level": 2,
+          "markdown": "- **You need a stable API.** Django-Bolt is at version 0.x. A minor release can change an API. Read the [changelog](https://github.com/dj-bolt/django-bolt/blob/master/CHANGELOG.md) before you upgrade.\n- **Your host needs a WSGI or ASGI application.** Bolt routes run only in `runbolt`.\n- **You depend on Django REST Framework packages or on Pydantic.** Bolt has its own serializers and validates with msgspec.\n\nThe [comparison](https://bolt.farhana.li/comparison/) gives the full list of trade-offs next to Django Ninja, DRF, FastAPI and Litestar.",
+          "plainText": "- **You need a stable API.** Django-Bolt is at version 0.x. A minor release can change an API. Read the changelog before you upgrade. - **Your host needs a WSGI or ASGI application.** Bolt routes run only in runbolt. - **You depend on Django REST Framework packages or on Pydantic.** Bolt has its own serializers and validates with msgspec. The comparison gives the full list of trade-offs next to Django Ninja, DRF, FastAPI and Litestar."
+        },
+        {
+          "title": "Contribute",
+          "level": 2,
+          "markdown": "[CONTRIBUTING.md](https://github.com/dj-bolt/django-bolt/blob/master/CONTRIBUTING.md) explains the setup (Rust toolchain, `uv`, `just`), the tests and the pull request rules.\n\n```bash\ngit clone https://github.com/dj-bolt/django-bolt.git\ncd django-bolt\nuv sync\njust build\njust test-py\n```",
+          "plainText": "CONTRIBUTING.md explains the setup (Rust toolchain, uv, just), the tests and the pull request rules. bash git clone https://github.com/dj-bolt/django-bolt.git cd django-bolt uv sync just build just test-py"
+        },
+        {
+          "title": "Get help",
+          "level": 2,
+          "markdown": "- [Documentation](https://bolt.farhana.li/) and [FAQ](https://bolt.farhana.li/faq/)\n- [Discord](https://discord.gg/4xErptXK82)\n- [GitHub Issues](https://github.com/dj-bolt/django-bolt/issues)\n- [Video walkthrough by BugBytes](https://www.youtube.com/watch?v=Pukr-fT4MFY)\n- For AI assistants: [llms.txt](https://bolt.farhana.li/llms.txt)",
+          "plainText": "- Documentation and FAQ - Discord - GitHub Issues - Video walkthrough by BugBytes - For AI assistants: llms.txt"
+        },
+        {
+          "title": "Sponsors",
+          "level": 2,
+          "markdown": "[Become a sponsor](https://opencollective.com/django-bolt) to support the development of Django-Bolt. Your logo will show here, with a link to your website.\n\n<a href=\"https://opencollective.com/django-bolt/tiers/sponsor/0/website\" target=\"_blank\"><img src=\"https://opencollective.com/django-bolt/tiers/sponsor/0/avatar.svg\" /></a>\n\n### Backers\n\n<a href=\"https://opencollective.com/django-bolt#backers\" target=\"_blank\"><img src=\"https://opencollective.com/django-bolt/backers.svg?width=890\" /></a>",
+          "plainText": "Become a sponsor to support the development of Django-Bolt. Your logo will show here, with a link to your website. ### Backers"
+        },
+        {
+          "title": "Backers",
+          "level": 3,
+          "markdown": "<a href=\"https://opencollective.com/django-bolt#backers\" target=\"_blank\"><img src=\"https://opencollective.com/django-bolt/backers.svg?width=890\" /></a>",
+          "plainText": ""
+        },
+        {
+          "title": "Acknowledgments",
+          "level": 2,
+          "markdown": "Django-Bolt uses ideas and code from these projects:\n\n- [Django REST Framework](https://github.com/encode/django-rest-framework): viewsets and permissions\n- [FastAPI](https://github.com/fastapi/fastapi): dependency injection and parameters from type hints\n- [Litestar](https://github.com/litestar-org/litestar): the OpenAPI plugins, middleware and guards\n- [Robyn](https://github.com/sparckles/Robyn): an early Rust server for Python with PyO3\n- [Actix Web](https://github.com/actix/actix-web), [PyO3](https://github.com/PyO3/pyo3), [msgspec](https://github.com/jcrist/msgspec) and [matchit](https://github.com/ibraheemdev/matchit): the foundations",
+          "plainText": "Django-Bolt uses ideas and code from these projects: - Django REST Framework: viewsets and permissions - FastAPI: dependency injection and parameters from type hints - Litestar: the OpenAPI plugins, middleware and guards - Robyn: an early Rust server for Python with PyO3 - Actix Web, PyO3, msgspec and matchit: the foundations"
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "[MIT](https://opensource.org/licenses/MIT).",
+          "plainText": "MIT."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "The fastest Python web framework, built on Django. Rust (Actix Web) HTTP server + async typed handlers + msgspec, with the full Django ORM, Admin, middleware and auth. 300k+ req/s, no gunicorn/uvicorn.",
+      "upstreamIntroduction": "Django-Bolt is an API framework and an HTTP server for Django. You write typed handlers in Python, in a normal Django project. A Rust server (Actix Web) receives each request, and runs routing, authentication, CORS and rate limits before it calls your handler. Your models, admin, migrations and settings do not change. import msgspec from django.contrib.auth.models import User from django_bolt import BoltAPI api = BoltAPI() class UserOut(msgspec.Struct): id: int username: str @api.get(\"/users\") async def list_users(limit: int = 20) -> list[UserOut]: return User.objects.order_by(\"id\")[:limit] python manage.py runbolt --dev curl \"localhost:8000/users?limit=2\" runbolt is also the production server. You do not need gunicorn or uvicorn. Measured on an AMD Ryzen 5 5600G with bombardier. The Benchmarks page gives all results, their conditions and the commands to reproduce them. Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. pip install django-bolt Add the app to your settings: INSTALLED_APPS = [ \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts. Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} Rust checks the token and the guards bef",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Examples",
+        "description": "### Validate a request Bolt reads each argument from its type hint: path, query, header, cookie, form, file or JSON body. A bad value gets a 422 response, and the handler does not run. python from typing import Annotated import msgspec from django_bolt import BoltAPI from django_bolt.params import Header api = BoltAPI() class ArticleIn(msgspec.Struct): title: str body: str @api.post(\"/articles\", status_code=201) async def create_article( article: ArticleIn, client: Annotated[str, Header(alias=\"x-client\")], notify: bool = False, ) -> dict: return {\"title\": article.title, \"client\": client, \"notify\": notify} ### Protect a route Rust checks the token and the guards before Python runs. python from django_bolt import BoltAPI from django_bolt.auth import IsAuthenticated, JWTAuthentication api = BoltAPI() @api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()]) async def me(request) -> dict: user = await request.auser() return {\"username\": user.username} ### Serve a model with a viewset python from django.contrib.auth.models import User from django_bolt import BoltAPI, ModelViewSet, PageNumberPagination from django_bolt.serializers import Serializer api = BoltAPI() class UserSerializer(Serializer): id: int username: str email: str @api.viewset(\"/users\") class UserViewSet(ModelViewSet): queryset = User.objects.order_by(\"id\") serializer_class = UserSerializer pagination_class = PageNumberPagination ### Stream events and use WebSocket python import asyncio from collections.abc import AsyncIterator from django_bolt import BoltAPI from django_bolt.responses import EventSourceResponse from django_bolt.websocket import WebSocket api = BoltAPI() @api.get(\"/ticks\", response_class=EventSourceResponse) async def ticks() -> AsyncIterator[dict]: for tick in range(3): yield {\"tick\": tick} await asyncio.sleep(1) @api.websocket(\"/ws/echo\") async def echo(websocket: WebSocket): await websocket.accept() async for message in websocket.iter_text(): await websocket.send_text(message) ### Limit and allow callers python from django_bolt import BoltAPI from django_bolt.middleware import cors, rate_limit api = BoltAPI() @api.get(\"/public\") @cors(origins=[\"https://example.com\"]) @rate_limit(rps=100, burst=200) async def public() -> dict: return {\"ok\": True} ### Serve tools to LLM clients Install the MCP add-on with pip install \"django-bolt[mcp]\". python from bolt_mcp import MCP from django_bolt import BoltAPI api = BoltAPI() mcp = MCP(\"articles\") @mcp.tool async def add(a: int, b: int) -> dict: return {\"sum\": a + b} api.mount_mcp(mcp)",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See [Installation](https://bolt.farhana.li/intro/install/) for the full requirements.\n\n```bash\npip install django-bolt\n```\n\nAdd the app to your settings:\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"django_bolt\",\n]\n```\n\nCreate `api.py` next to your `urls.py`, or in any installed app. `runbolt` finds it when it starts:\n\n```python\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\n@api.get(\"/hello/{name}\")\nasync def hello(name: str) -> dict:\n    return {\"message\": f\"Hello, {name}\"}\n```\n\nStart the server:\n\n```bash\npython manage.py runbolt --dev            # development, reloads on change\npython manage.py runbolt --processes 4    # production\n```\n\nOpen `http://localhost:8000/docs` for the OpenAPI docs.\nThen follow the [tutorial](https://bolt.farhana.li/tutorial/). It builds an articles API in four parts.",
+          "plainText": "Django-Bolt needs Python 3.12 or later and Django 5.2 or later. See Installation for the full requirements. bash pip install django-bolt Add the app to your settings: python INSTALLED_APPS = [ # ... \"django_bolt\", ] Create api.py next to your urls.py, or in any installed app. runbolt finds it when it starts: python from django_bolt import BoltAPI api = BoltAPI() @api.get(\"/hello/{name}\") async def hello(name: str) -> dict: return {\"message\": f\"Hello, {name}\"} Start the server: bash python manage.py runbolt --dev # development, reloads on change python manage.py runbolt --processes 4 # production Open http://localhost:8000/docs for the OpenAPI docs. Then follow the tutorial. It builds an articles API in four parts."
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "found",
+      "readmeSections": [
+        {
+          "title": "Contribute",
+          "level": 2,
+          "markdown": "[CONTRIBUTING.md](https://github.com/dj-bolt/django-bolt/blob/master/CONTRIBUTING.md) explains the setup (Rust toolchain, `uv`, `just`), the tests and the pull request rules.\n\n```bash\ngit clone https://github.com/dj-bolt/django-bolt.git\ncd django-bolt\nuv sync\njust build\njust test-py\n```",
+          "plainText": "CONTRIBUTING.md explains the setup (Rust toolchain, uv, just), the tests and the pull request rules. bash git clone https://github.com/dj-bolt/django-bolt.git cd django-bolt uv sync just build just test-py"
+        }
+      ],
+      "documents": [
+        {
+          "path": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/dj-bolt/django-bolt/master/CONTRIBUTING.md",
+          "content": "# Contributing to Django-Bolt\n\nThank you for your interest in contributing! Django-Bolt is a Rust + Python project, so the setup has a couple more steps than a pure-Python package. This guide walks through everything you need.\n\n## Table of contents\n\n- [Prerequisites](#prerequisites)\n- [Development setup](#development-setup)\n- [Common commands](#common-commands)\n- [Project layout](#project-layout)\n- [Making changes](#making-changes)\n- [Testing](#testing)\n- [Code style](#code-style)\n- [Benchmarking](#benchmarking)\n- [Documentation](#documentation)\n- [Submitting a pull request](#submitting-a-pull-request)\n- [Areas where help is welcome](#areas-where-help-is-welcome)\n- [Getting help](#getting-help)\n\n## Prerequisites\n\n- **Python 3.12+** (3.12, 3.13, and 3.14 are supported)\n- **Rust toolchain** — install via [rustup](https://rustup.rs/)\n- **[uv](https://docs.astral.sh/uv/)** — Python package and environment manager\n- **[just](https://github.com/casey/just)** — command runner used for all project recipes\n- **[bombardier](https://github.com/codesenberg/bombardier)** *(optional)* — only needed for benchmarks: `go install github.com/codesenberg/bombardier@latest`\n\n## Development setup\n\n```bash\n# 1. Fork and clone\ngit clone https://github.com/<your-username>/django-bolt.git\ncd django-bolt\n\n# 2. Install Python dependencies\nuv sync\n\n# 3. Build the Rust extension (required after any Rust change)\njust build            # or: maturin develop --release\n\n# 4. Verify everything works\njust test-py\njust lint-lib\n```\n\n## Common commands\n\n| Command | What it does |\n| --- | --- |\n| `just build` | Build the Rust extension in-place |\n| `just rebuild` | Clean and rebuild from scratch |\n| `just clean` | Remove build artifacts |\n| `just test-py` | Run the Python test suite |\n| `just test-rs` | Run the Rust unit tests |\n| `just test-example` | Check and test the example project |\n| `just docs-check` | Check the Python examples in the docs and the readmes |\n| `just clippy` | Lint the Rust code (CI fails on any warning) |\n| `just coverage` | Measure Python and Rust coverage into `coverage/` (needs `cargo-llvm-cov`) |\n| `just fuzz TARGET [SECONDS]` | Fuzz one request parser (needs nightly Rust and `cargo-fuzz`) |\n| `just mutants [JOBS]` | Mutation-test the Rust parsers and security checks (needs `cargo-mutants`). JOBS defaults to half the CPUs, at most 8 |\n| `just mutmut` | Mutation-test the Python modules in `[tool.mutmut]` |\n| `just lint` | Run ruff on library, tests, and examples |\n| `just lint-lib` | Lint library code only (must always pass) |\n| `just ruff-fix` | Auto-fix lint errors |\n| `just format` | Format code with ruff |\n| `just save-bench` | Run the full benchmark suite and save results |\n| `just smoke` | Quick endpoint smoke test against a running server |\n| `just kill` | Kill any running dev servers |\n\nRun the example project from `python/example/`:\n\n```bash\ncd python/example\npython manage.py migrate\npython manage.py runbolt --dev\n```\n\n## Project layout\n\n```\nsrc/                     Rust extension entry crate (PyO3 module, Actix server, dispatch)\ncrates/                  Rust workspace crates (bolt-loop, bolt-core, bolt-asgi, bolt-websocket, bolt-mcp)\npython/django_bolt/      Python framework (BoltAPI, serializers, responses, auth, viewsets, ...)\npython/bolt-mcp/         Optional MCP add-on package\npython/tests/            Python test suite\npython/tests/integration/apps/   Real app modules used by server-integration tests\npython/example/          Example Django project (also used for benchmarks)\nbench/                   Benchmark results and JS-runtime comparison\ndocs/                    Documentation site source\n```\n\nSee [`CLAUDE.md`](CLAUDE.md) for a deeper architecture overview, request flow, and hot-path performance rules.\n\n## Making changes\n\n1. **Create a branch** from `master`: `git checkout -b feature/my-change`\n2. **Rust changes** live in `src/` and `crates/`. Run `just build` after every edit — Python tests use the compiled extension.\n3. **Python changes** live in `python/django_bolt/`. No rebuild needed.\n4. **Keep changes focused.** Small, surgical PRs are reviewed and merged faster than sweeping ones.\n5. **Never silently swallow errors.** Raise or log — silent failures make bugs hard to trace.\n6. **Imports at the top of the file**, and prefer `from __future__ import annotations`.\n\n### Performance-sensitive code\n\nAnything on the per-request path (`api.py:_dispatch`, `serialization.py`, `_kwargs/`, `dependencies.py`, `src/handler.rs`, `src/response_builder.rs`) follows one rule: **do it once at registration, reuse forever at runtime.** Avoid per-request allocations, `meta.get()` with defaults, `hasattr()` checks, and string dispatch in loops. If you touch these files, run `\n## Testing\n\n```bash\njust test-py                                         # everything\nuv run pytest python/tests/test_syntax.py -s -vv     # one file\nuv run pytest python/tests/test_syntax.py::test_name -s -vv\njust test-rs                                         # Rust unit tests\n```\n\nGuidelines:\n\n- **Warnings fail the tests.** `pytest.ini` turns each warning into an error. Fix the cause of a warning. If you must silence a warning, add an `ignore` line to `filterwarnings` and give the reason.\n- **Do not skip on a missing dev dependency.** Add the dependency to the `dev` group in `pyproject.toml`.\n- **Red-Green.** Write the test first and confirm it fails without your change. A test that passes without the fix is not testing the fix.\n- **Use `TestClient`** for integration tests. It runs requests through the full Rust pipeline in-process — fast and deterministic:\n\n  ```python\n  from django_bolt import BoltAPI\n  from django_bolt.testing import TestClient\n\n  api = BoltAPI()\n\n  @api.get(\"/hello\")\n  async def hello():\n      return {\"message\": \"world\"}\n\n  with TestClient(api) as client:\n      assert client.get(\"/hello\").status_code == 200\n  ```\n\n- **PostgreSQL tests** (`@pytest.mark.postgres`) skip unless `DJANGO_BOLT_TEST_POSTGRES_DSN` is set. `just test-pg` starts a Docker server and runs them. On macOS, set `PGGSSENCMODE=disable` (for example `PGGSSENCMODE=disable just test-pg`), because forked `runbolt` workers can hang in libpq. See [the FAQ](docs/src/faq.md#why-does-runbolt-hang-on-macos-when-it-connects-to-postgresql).\n- **Subprocess (`runbolt`) tests** are only for behavior `TestClient` cannot exercise: startup wiring, auto-reload, multi-process, real TCP, streaming, WebSocket handshakes. Mark them `@pytest.mark.server_integration` and author the app as a real module in `python/tests/integration/apps/`.\n- **Mutation testing.** `just mutants` (Rust) and `just mutmut` (Python) change the code in small ways and check that a test fails. A mutant that no test catches shows a gap in the tests. To close a gap, add a test that fails for that mutant. If the mutant cannot change the behavior, make the code simpler. cargo-mutants runs only the Rust tests, so it cannot see the Python tests of a function. CI does not run these: a full run takes a long time.\n- **Test behavior, not implementation.** Assert on HTTP responses and observable side effects.\n- **Property tests for parsers.** A parser of request data (query, form, cookies, typed values) gets a property: a rule for every input. In Python, write a Hypothesis test in `python/tests/test_properties.py`, and compare with Django where Django has the same parser. In Rust, write a `proptest!` block next to the parser. CI runs both with fixed cases. Each week, the Fuzz workflow runs many random cases and the `cargo-fuzz` targets in `fuzz/`. To run more cases locally, use `uv run pytest python/tests/test_properties.py --hypothesis-profile=fuzz` or `PROPTEST_CASES=20000 just test-rs`.\n- **Don't delete or skip failing asserts** to make a test pass — investigate the root cause.\n\n## Code style\n\n- Python is linted and formatted with [ruff](https://docs.astral.sh/ruff/). `just lint-lib` must pass with zero errors for library code.\n- Rust follows `cargo fmt` / `cargo clippy` defaults.\n- Run `just format` before committing.\n\n## Benchmarking\n\n```bash\njust save-bench          # full suite → python/benchmark/BENCHMARK.md; git diff shows the delta\n```\n\nAlways publish the conditions (processes, concurrency, request count, machine) next to any number you report. See [`docs/PROFILING.md`](docs/PROFILING.md) for the layered measurement strategy (micro → in-process → macro → flamegraphs).\n\n## Documentation\n\nDocs live in `docs/src/` and are published at [bolt.farhana.li](https://bolt.farhana.li/). If your change adds or alters user-facing behavior, update the relevant topic guide in `docs/src/topics/` and, for notable changes, add an entry to `CHANGELOG.md`.\n\nCI checks each Python code block in the docs and in the package readmes: it must parse, and each name that it imports from `django_bolt` or `bolt_mcp` must exist. Run the check with `just docs-check`. A block that is not complete code, for example a signature, needs the line `<!-- fragment -->` directly before it.\n\nThe example project in `python/example/` is checked too. CI runs its Django checks, checks that its migrations match its models, and runs its tests. `test_docs_testing_guide.py` runs each pattern of the testing guide. Run all of this with `just test-example`.\n\n## Submitting a pull request\n\n1. Make sure `just test-py` and `just lint-lib` pass.\n2. If you touched Rust, make sure `just build` succeeds from clean (`just rebuild`), and that `just clippy` and `just test-rs` pass.\n3. If you touched hot paths, include before/after numbers from `just save-bench`.\n4. Push your branch and open a PR against `master`. Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).\n5. Keep the PR description focused on **what** changed and **why**; link related issues.\n\nA maintainer will review your PR. Please be patient — and feel free to ping on Discord if it has been quiet for a while.\n\n## Areas where help is welcome\n\n- Testing and fixing bugs\n- Extension points (lifecycle events, richer dependency injection)\n- Code cleanup and simplification\n- Examples, tutorials, and documentation\n\n## Getting help\n\n- 💬 [Discord](https://discord.gg/4xErptXK82)\n- 🐛 [GitHub Issues](https://github.com/dj-bolt/django-bolt/issues)\n- 📖 [Documentation](https://bolt.farhana.li/)\n\nBy contributing, you agree that your contributions will be licensed under the project's MIT License.\n",
+          "truncated": false
+        }
+      ]
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "import msgspec\nfrom django.contrib.auth.models import User\n\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\nclass UserOut(msgspec.Struct):\n    id: int\n    username: str\n\n\n@api.get(\"/users\")\nasync def list_users(limit: int = 20) -> list[UserOut]:\n    return User.objects.order_by(\"id\")[:limit]",
+        "source": "README",
+        "lineStart": 30,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "python manage.py runbolt --dev\ncurl \"localhost:8000/users?limit=2\"\n# [{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"}]",
+        "source": "README",
+        "lineStart": 49,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "pip install django-bolt",
+        "source": "README",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "INSTALLED_APPS = [\n    # ...\n    \"django_bolt\",\n]",
+        "source": "README",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "from django_bolt import BoltAPI\n\napi = BoltAPI()\n\n\n@api.get(\"/hello/{name}\")\nasync def hello(name: str) -> dict:\n    return {\"message\": f\"Hello, {name}\"}",
+        "source": "README",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "python manage.py runbolt --dev            # development, reloads on change\npython manage.py runbolt --processes 4    # production",
+        "source": "README",
+        "lineStart": 100,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "from typing import Annotated\n\nimport msgspec\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.params import Header\n\napi = BoltAPI()\n\n\nclass ArticleIn(msgspec.Struct):\n    title: str\n    body: str\n\n\n@api.post(\"/articles\", status_code=201)\nasync def create_article(\n    article: ArticleIn,\n    client: Annotated[str, Header(alias=\"x-client\")],\n    notify: bool = False,\n) -> dict:\n    return {\"title\": article.title, \"client\": client, \"notify\": notify}",
+        "source": "README",
+        "lineStart": 115,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": "from django_bolt import BoltAPI\nfrom django_bolt.auth import IsAuthenticated, JWTAuthentication\n\napi = BoltAPI()\n\n\n@api.get(\"/me\", auth=[JWTAuthentication()], guards=[IsAuthenticated()])\nasync def me(request) -> dict:\n    user = await request.auser()\n    return {\"username\": user.username}",
+        "source": "README",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": "from django.contrib.auth.models import User\n\nfrom django_bolt import BoltAPI, ModelViewSet, PageNumberPagination\nfrom django_bolt.serializers import Serializer\n\napi = BoltAPI()\n\n\nclass UserSerializer(Serializer):\n    id: int\n    username: str\n    email: str\n\n\n@api.viewset(\"/users\")\nclass UserViewSet(ModelViewSet):\n    queryset = User.objects.order_by(\"id\")\n    serializer_class = UserSerializer\n    pagination_class = PageNumberPagination",
+        "source": "README",
+        "lineStart": 159,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "python",
+        "code": "import asyncio\nfrom collections.abc import AsyncIterator\n\nfrom django_bolt import BoltAPI\nfrom django_bolt.responses import EventSourceResponse\nfrom django_bolt.websocket import WebSocket\n\napi = BoltAPI()\n\n\n@api.get(\"/ticks\", response_class=EventSourceResponse)\nasync def ticks() -> AsyncIterator[dict]:\n    for tick in range(3):\n        yield {\"tick\": tick}\n        await asyncio.sleep(1)\n\n\n@api.websocket(\"/ws/echo\")\nasync def echo(websocket: WebSocket):\n    await websocket.accept()\n    async for message in websocket.iter_text():\n        await websocket.send_text(message)",
+        "source": "README",
+        "lineStart": 183,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "python",
+        "code": "from django_bolt import BoltAPI\nfrom django_bolt.middleware import cors, rate_limit\n\napi = BoltAPI()\n\n\n@api.get(\"/public\")\n@cors(origins=[\"https://example.com\"])\n@rate_limit(rps=100, burst=200)\nasync def public() -> dict:\n    return {\"ok\": True}",
+        "source": "README",
+        "lineStart": 210,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "python",
+        "code": "from bolt_mcp import MCP\n\nfrom django_bolt import BoltAPI\n\napi = BoltAPI()\nmcp = MCP(\"articles\")\n\n\n@mcp.tool\nasync def add(a: int, b: int) -> dict:\n    return {\"sum\": a + b}\n\n\napi.mount_mcp(mcp)",
+        "source": "README",
+        "lineStart": 228,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "git clone https://github.com/dj-bolt/django-bolt.git\ncd django-bolt\nuv sync\njust build\njust test-py",
+        "source": "README",
+        "lineStart": 279,
+        "truncated": false
+      }
+    ]
+  }
+}

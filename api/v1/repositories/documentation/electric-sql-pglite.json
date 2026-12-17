@@ -1,0 +1,207 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-electric-sql-pglite",
+    "slug": "electric-sql-pglite",
+    "fullName": "electric-sql/pglite",
+    "repositoryUrl": "https://github.com/electric-sql/pglite",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/electric-sql/pglite/main/README.md",
+      "bytes": 8544,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <a href=\"https://pglite.dev\" target=\"_blank\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\"\n          srcset=\"https://raw.githubusercontent.com/electric-sql/pglite/main/docs/public/img/brand/logo.svg\"\n      />\n      <source media=\"(prefers-color-scheme: light)\"\n          srcset=\"https://raw.githubusercontent.com/electric-sql/pglite/main/docs/public/img/brand/logo-light.svg\"\n      />\n      <img alt=\"PGlite logo\"\n          src=\"https://raw.githubusercontent.com/electric-sql/pglite/main/docs/public/img/brand/logo-light.svg\"\n      />\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://pglite.dev\">PGlite</a> - the WASM build of Postgres from <a href=\"https://electric.ax\" target=\"_blank\">Electric</a>.<br>\n  Build reactive, realtime, local-first apps directly on Postgres.\n<p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/electric-sql/pglite/stargazers/\"><img src=\"https://img.shields.io/github/stars/electric-sql/pglite?style=social&label=Star\" /></a>\n  <!-- <a href=\"https://github.com/electric-sql/pglite/actions\"><img src=\"https://github.com/electric-sql/pglite/workflows/CI/badge.svg\" alt=\"CI\"></a> -->\n  <a href=\"https://github.com/electric-sql/pglite/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache_2.0-green\" alt=\"License - Apache 2.0\"></a>\n  <a href=\"#roadmap\"><img src=\"https://img.shields.io/badge/status-alpha-orange\" alt=\"Status - Alpha\"></a>\n  <a href=\"https://discord.electric-sql.com\"><img src=\"https://img.shields.io/discord/933657521581858818?color=5969EA&label=discord\" alt=\"Chat - Discord\"></a>\n  <a href=\"https://x.com/ElectricSQL\"><img src=\"https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow%20@ElectricSQL\"></a>\n  <a href=\"https://fosstodon.org/@electric\"><img src=\"https://img.shields.io/mastodon/follow/109599644322136925.svg?domain=https%3A%2F%2Ffosstodon.org\"></a>\n</p>\n\n# PGlite - Postgres in WASM\n\n![PGlite](https://raw.githubusercontent.com/electric-sql/pglite/main/screenshot.png)\n\nPGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js, Bun and Deno, with no need to install any other dependencies. It is only 3mb gzipped and has support for many Postgres extensions, including [pgvector](https://github.com/pgvector/pgvector) and [PostGIS](https://postgis.net).\n\n```javascript\nimport { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nIt can be used as an ephemeral in-memory database, or with persistence either to the file system (Node/Bun/Deno) or indexedDB (Browser).\n\nUnlike previous \"Postgres in the browser\" projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.\n\nFor full documentation and user guides see [pglite.dev](https://pglite.dev).\n\n## Browser\n\nIt can be installed and imported using your usual package manager:\n\n```js\nimport { PGlite } from \"@electric-sql/pglite\";\n```\nor using a CDN such as JSDeliver:\n\n```js\nimport { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\";\n```\n\nThen for an in-memory Postgres:\n\n```js\nconst db = new PGlite()\nawait db.query(\"select 'Hello world' as message;\")\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist the database to indexedDB:\n\n```js\nconst db = new PGlite(\"idb://my-pgdata\");\n```\n\n## Node/Bun/Deno\n\nInstall into your project:\n\n**NodeJS**\n\n```bash\nnpm install @electric-sql/pglite\n```\n\n**Bun**\n\n```bash\nbun install @electric-sql/pglite\n```\n\n**Deno**\n\n```bash\ndeno add npm:@electric-sql/pglite\n```\n\nTo use the in-memory Postgres:\n\n```javascript\nimport { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist to the filesystem:\n\n```javascript\nconst db = new PGlite(\"./path/to/pgdata\");\n```\n\n## pg (node-postgres)\n\nSince `v0.5.13`, PGlite exposes a connection object that you can directly pass to `pg` ([node-postgres](https://github.com/brianc/node-postgres)) modules (clients):\n\n```javascript\nimport { createPgConfig } from '@electric-sql/pglite/node-postgres'\nimport { Client, Pool } from 'pg'\nimport Cursor from 'pg-cursor'\n\n// use with pg Client\nconst pgConfig1 = createPgConfig()\nconst client = new Client(pgConfig1)\nawait client.connect()\nawait client.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or with Pool\nconst pgConfig2 = createPgConfig()\nconst pool = new Pool(pgConfig2)\nconst conn = await pool.connect()\n\nawait conn.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or even with Cursor from pg-cursor\nconst cursor = client.query(new Cursor('SELECT * FROM items;'))\n\n```\n\n## How it works\n\nPostgreSQL typically operates using a process forking model; whenever a client initiates a connection, a new process is forked to manage that connection. However, programs compiled with Emscripten - a C to WebAssembly (WASM) compiler - cannot fork new processes, and operates strictly in a single-process mode. As a result, PostgreSQL cannot be directly compiled to WASM for conventional operation.\n\nFortunately, PostgreSQL includes a \"single user mode\" primarily intended for command-line usage during bootstrapping and recovery procedures. Building upon this capability, PGlite introduces an input/output pathway that facilitates interaction with PostgreSQL when it is compiled to WASM within a JavaScript environment.\n\n## Limitations\n\n- PGlite is single user/connection.\n\n## How to build PGlite and contribute\n\nThe build process of PGlite is split into two parts:\n\n1. Building the Postgres WASM module.\n2. Building the PGlite client library and other TypeScript packages.\n\nDocker is required to build the WASM module, along with Node (v20 or above) and [pnpm](https://pnpm.io/) for package management and building the TypeScript packages.\n\nTo start checkout the repository and install dependencies:\n\n```bash\ngit clone --recurse-submodules https://github.com/electric-sql/pglite\ncd pglite\npnpm install\n```\n\nTo build everything, we have the convenient `pnpm build:all` command in the root of the repository. This command will:\n\n1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to `/packages/pglite/release`.\n2. Build the PGlite client library and other TypeScript packages.\n\nTo _only_ build the Postgres WASM module (i.e. point 1 above), run\n\n```bash\npnpm wasm:build\n```\n\nIf you don't want to build the WASM module and assorted WASM binaries from scratch, they are generated automatically on Github after each successful PR merge. You can download the latest binaries by going to the last successfully merged PR and clicking the link after the comment _Interim build files:_. Extract the files and place them under `packages/pglite/release` in your local repo copy.\n\nTo build all TypeScript packages (i.e. point 2 of the above), run:\n\n```bash\npnpm ts:build\n```\n\nThis will build all packages in the correct order based on their dependency relationships. You can now develop any individual package using the `build` and `test` scripts, as well as the `stylecheck` and `typecheck` scripts to ensure style and type validity.\n\nOr alternatively to build a single package, move into the package directory and run:\n\n```bash\ncd packages/pglite\npnpm build\n```\n\nWhen ready to open a PR, run the following command at the root of the repository:\n```bash\npnpm changeset\n```\nAnd follow the instructions to create an appropriate changeset. Please ensure any contributions that touch code are accompanied by a changeset.\n\n## Acknowledgments\n\nPGlite builds on the work of [Stas Kelvich](https://github.com/kelvich) of [Neon](https://neon.tech) in this [Postgres fork](https://github.com/electric-sql/postgres-pglite).\n\n## Sponsors\n\nBig shoutout to everybody supporting us!\n\n### Blacksmith\n\n<a href=\"https://blacksmith.sh\">\n  <img src=\"./docs/img/blacksmith-logo-white-on-black.svg\" width=\"350px\"/>\n</a>\n\n## License\n\nPGlite is dual-licensed under the terms of the [Apache License 2.0](https://github.com/electric-sql/pglite/blob/main/LICENSE) and the [PostgreSQL License](https://github.com/electric-sql/pglite/blob/main/POSTGRES-LICENSE), you can choose which you prefer.\n\nChanges to the [Postgres source](https://github.com/electric-sql/postgres-pglite) are licensed under the PostgreSQL License.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "PGlite - Postgres in WASM",
+        "level": 1,
+        "markdown": "![PGlite](https://raw.githubusercontent.com/electric-sql/pglite/main/screenshot.png)\n\nPGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js, Bun and Deno, with no need to install any other dependencies. It is only 3mb gzipped and has support for many Postgres extensions, including [pgvector](https://github.com/pgvector/pgvector) and [PostGIS](https://postgis.net).\n\n```javascript\nimport { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nIt can be used as an ephemeral in-memory database, or with persistence either to the file system (Node/Bun/Deno) or indexedDB (Browser).\n\nUnlike previous \"Postgres in the browser\" projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.\n\nFor full documentation and user guides see [pglite.dev](https://pglite.dev).\n\n## Browser\n\nIt can be installed and imported using your usual package manager:\n\n```js\nimport { PGlite } from \"@electric-sql/pglite\";\n```\nor using a CDN such as JSDeliver:\n\n```js\nimport { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\";\n```\n\nThen for an in-memory Postgres:\n\n```js\nconst db = new PGlite()\nawait db.query(\"select 'Hello world' as message;\")\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist the database to indexedDB:\n\n```js\nconst db = new PGlite(\"idb://my-pgdata\");\n```\n\n## Node/Bun/Deno\n\nInstall into your project:\n\n**NodeJS**\n\n```bash\nnpm install @electric-sql/pglite\n```\n\n**Bun**\n\n```bash\nbun install @electric-sql/pglite\n```\n\n**Deno**\n\n```bash\ndeno add npm:@electric-sql/pglite\n```\n\nTo use the in-memory Postgres:\n\n```javascript\nimport { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist to the filesystem:\n\n```javascript\nconst db = new PGlite(\"./path/to/pgdata\");\n```\n\n## pg (node-postgres)\n\nSince `v0.5.13`, PGlite exposes a connection object that you can directly pass to `pg` ([node-postgres](https://github.com/brianc/node-postgres)) modules (clients):\n\n```javascript\nimport { createPgConfig } from '@electric-sql/pglite/node-postgres'\nimport { Client, Pool } from 'pg'\nimport Cursor from 'pg-cursor'\n\n// use with pg Client\nconst pgConfig1 = createPgConfig()\nconst client = new Client(pgConfig1)\nawait client.connect()\nawait client.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or with Pool\nconst pgConfig2 = createPgConfig()\nconst pool = new Pool(pgConfig2)\nconst conn = await pool.connect()\n\nawait conn.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or even with Cursor from pg-cursor\nconst cursor = client.query(new Cursor('SELECT * FROM items;'))\n\n```\n\n## How it works\n\nPostgreSQL typically operates using a process forking model; whenever a client initiates a connection, a new process is forked to manage that connection. However, programs compiled with Emscripten - a C to WebAssembly (WASM) compiler - cannot fork new processes, and operates strictly in a single-process mode. As a result, PostgreSQL cannot be directly compiled to WASM for conventional operation.\n\nFortunately, PostgreSQL includes a \"single user mode\" primarily intended for command-line usage during bootstrapping and recovery procedures. Building upon this capability, PGlite introduces an input/output pathway that facilitates interaction with PostgreSQL when it is compiled to WASM within a JavaScript environment.\n\n## Limitations\n\n- PGlite is single user/connection.\n\n## How to build PGlite and contribute\n\nThe build process of PGlite is split into two parts:\n\n1. Building the Postgres WASM module.\n2. Building the PGlite client library and other TypeScript packages.\n\nDocker is required to build the WASM module, along with Node (v20 or above) and [pnpm](https://pnpm.io/) for package management and building the TypeScript packages.\n\nTo start checkout the repository and install dependencies:\n\n```bash\ngit clone --recurse-submodules https://github.com/electric-sql/pglite\ncd pglite\npnpm install\n```\n\nTo build everything, we have the convenient `pnpm build:all` command in the root of the repository. This command will:\n\n1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to `/packages/pglite/release`.\n2. Build the PGlite client library and other TypeScript packages.\n\nTo _only_ build the Postgres WASM module (i.e. point 1 above), run\n\n```bash\npnpm wasm:build\n```\n\nIf you don't want to build the WASM module and assorted WASM binaries from scratch, they are generated automatically on Github after each successful PR merge. You can download the latest binaries by going to the last successfully merged PR and clicking the link after the comment _Interim build files:_. Extract the files and place them under `packages/pglite/release` in your local repo copy.\n\nTo build all TypeScript packages (i.e. point 2 of the above), run:\n\n```bash\npnpm ts:build\n```\n\nThis will build all packages in the correct order based on their dependency relationships. You can now develop any individual package using the `build` and `test` scripts, as well as the `stylecheck` and `typecheck` scripts to ensure style and type validity.\n\nOr alternatively to build a single package, move into the package directory and run:\n\n```bash\ncd packages/pglite\npnpm build\n```\n\nWhen ready to open a PR, run the following command at the root of the repository:\n```bash\npnpm changeset\n```\nAnd follow the instructions to create an appropriate changeset. Please ensure any contributions that touch code are accompanied by a changeset.\n\n## Acknowledgments\n\nPGlite builds on the work of [Stas Kelvich](https://github.com/kelvich) of [Neon](https://neon.tech) in this [Postgres fork](https://github.com/electric-sql/postgres-pglite).\n\n## Sponsors\n\nBig shoutout to everybody supporting us!\n\n### Blacksmith\n\n<a href=\"https://blacksmith.sh\">\n  <img src=\"./docs/img/blacksmith-logo-white-on-black.svg\" width=\"350px\"/>\n</a>\n\n## License\n\nPGlite is dual-licensed under the terms of the [Apache License 2.0](https://github.com/electric-sql/pglite/blob/main/LICENSE) and the [PostgreSQL License](https://github.com/electric-sql/pglite/blob/main/POSTGRES-LICENSE), you can choose which you prefer.\n\nChanges to the [Postgres source](https://github.com/electric-sql/postgres-pglite) are licensed under the PostgreSQL License.",
+        "plainText": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js, Bun and Deno, with no need to install any other dependencies. It is only 3mb gzipped and has support for many Postgres extensions, including pgvector and PostGIS. javascript import { PGlite } from \"@electric-sql/pglite\"; const db = new PGlite(); await db.query(\"select 'Hello world' as message;\"); // -> { rows: [ { message: \"Hello world\" } ] } It can be used as an ephemeral in-memory database, or with persistence either to the file system (Node/Bun/Deno) or indexedDB (Browser). Unlike previous \"Postgres in the browser\" projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM. For full documentation and user guides see pglite.dev. ## Browser It can be installed and imported using your usual package manager: js import { PGlite } from \"@electric-sql/pglite\"; or using a CDN such as JSDeliver: js import { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\"; Then for an in-memory Postgres: js const db = new PGlite() await db.query(\"select 'Hello world' as message;\") // -> { rows: [ { message: \"Hello world\" } ] } or to persist the database to indexedDB: js const db = new PGlite(\"idb://my-pgdata\"); ## Node/Bun/Deno Install into your project: **NodeJS** bash npm install @electric-sql/pglite **Bun** bash bun install @electric-sql/pglite **Deno** bash deno add npm:@electric-sql/pglite To use the in-memory Postgres: javascript import { PGlite } from \"@electric-sql/pglite\"; const db = new PGlite(); await db.query(\"select 'Hello world' as message;\"); // -> { rows: [ { message: \"Hello world\" } ] } or to persist to the filesystem: javascript const db = new PGlite(\"./path/to/pgdata\"); ## pg (node-postgres) Since v0.5.13, PGlite exposes a connection object that you can directly pass to pg (node-postgres) modules (clients): javascript import { createPgConfig } from '@electric-sql/pglite/node-postgres' import { Client, Pool } from 'pg' import Cursor from 'pg-cursor' // use with pg Client const pgConfig1 = createPgConfig() const client = new Client(pgConfig1) await client.connect() await client.query( CREATE TABLE IF NOT EXISTS test ( id SERIAL PRIMARY KEY, name TEXT ); ) // or with Pool const pgConfig2 = createPgConfig() const pool = new Pool(pgConfig2) const conn = await pool.connect() await conn.query( CREATE TABLE IF NOT EXISTS test ( id SERIAL PRIMARY KEY, name TEXT ); ) // or even with Cursor from pg-cursor const cursor = client.query(new Cursor('SELECT * FROM items;')) ## How it works PostgreSQL typically operates using a process forking model; whenever a client initiates a connection, a new process is forked to manage that connection. However, programs compiled with Emscripten - a C to WebAssembly (WASM) compiler - cannot fork new processes, and operates strictly in a single-process mode. As a result, PostgreSQL cannot be directly compiled to WASM for conventional operation. Fortunately, PostgreSQL includes a \"single user mode\" primarily intended for command-line usage during bootstrapping and recovery procedures. Building upon this capability, PGlite introduces an input/output pathway that facilitates interaction with PostgreSQL when it is compiled to WASM within a JavaScript environment. ## Limitations - PGlite is single user/connection. ## How to build PGlite and contribute The build process of PGlite is split into two parts: 1. Building the Postgres WASM module. 2. Building the PGlite client library and other TypeScript packages. Docker is required to build the WASM module, along with Node (v20 or above) and pnpm for package management and building the TypeScript packages. To start checkout the repository and install dependencies: bash git clone --recurse-submodules https://github.com/electric-sql/pglite cd pglite pnpm install To build everything, we have the convenient pnpm build:all command in the root of the repository. This command will: 1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to /packages/pglite/release. 2. Build the PGlite client library and other TypeScript packages. To _only_ build the Postgres WASM module (i.e. point 1 above), run bash pnpm wasm:build If you don't want to build the WASM module and assorted WASM binaries from scratch, they are generated automatically on Github after each successful PR merge. You can download the latest binaries by going to the last successfully merged PR and clicking the link after the comment _Interim build files:_. Extract the files and place them under packages/pglite/release in your local repo copy. To build all TypeScript packages (i.e. point 2 of the above), run: bash pnpm ts:build This will build all packages in the correct order based on their dependency relationships. You can now develop any individual package using the build and test scripts, as well as the stylecheck and typecheck scripts to ensure style and type validity. Or alternatively to build a single package, move into the package directory and run: bash cd packages/pglite pnpm build When ready to open a PR, run the following command at the root of the repository: bash pnpm changeset And follow the instructions to create an appropriate changeset. Please ensure any contributions that touch code are accompanied by a changeset. ## Acknowledgments PGlite builds on the work of Stas Kelvich of Neon in this Postgres fork. ## Sponsors Big shoutout to everybody supporting us! ### Blacksmith ## License PGlite is dual-licensed under the terms of the Apache License 2.0 and the PostgreSQL License, you can choose which you prefer. Changes to the Postgres source are licensed under the PostgreSQL License."
+      },
+      {
+        "title": "Browser",
+        "level": 2,
+        "markdown": "It can be installed and imported using your usual package manager:\n\n```js\nimport { PGlite } from \"@electric-sql/pglite\";\n```\nor using a CDN such as JSDeliver:\n\n```js\nimport { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\";\n```\n\nThen for an in-memory Postgres:\n\n```js\nconst db = new PGlite()\nawait db.query(\"select 'Hello world' as message;\")\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist the database to indexedDB:\n\n```js\nconst db = new PGlite(\"idb://my-pgdata\");\n```",
+        "plainText": "It can be installed and imported using your usual package manager: js import { PGlite } from \"@electric-sql/pglite\"; or using a CDN such as JSDeliver: js import { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\"; Then for an in-memory Postgres: js const db = new PGlite() await db.query(\"select 'Hello world' as message;\") // -> { rows: [ { message: \"Hello world\" } ] } or to persist the database to indexedDB: js const db = new PGlite(\"idb://my-pgdata\");"
+      },
+      {
+        "title": "Node/Bun/Deno",
+        "level": 2,
+        "markdown": "Install into your project:\n\n**NodeJS**\n\n```bash\nnpm install @electric-sql/pglite\n```\n\n**Bun**\n\n```bash\nbun install @electric-sql/pglite\n```\n\n**Deno**\n\n```bash\ndeno add npm:@electric-sql/pglite\n```\n\nTo use the in-memory Postgres:\n\n```javascript\nimport { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }\n```\n\nor to persist to the filesystem:\n\n```javascript\nconst db = new PGlite(\"./path/to/pgdata\");\n```",
+        "plainText": "Install into your project: **NodeJS** bash npm install @electric-sql/pglite **Bun** bash bun install @electric-sql/pglite **Deno** bash deno add npm:@electric-sql/pglite To use the in-memory Postgres: javascript import { PGlite } from \"@electric-sql/pglite\"; const db = new PGlite(); await db.query(\"select 'Hello world' as message;\"); // -> { rows: [ { message: \"Hello world\" } ] } or to persist to the filesystem: javascript const db = new PGlite(\"./path/to/pgdata\");"
+      },
+      {
+        "title": "pg (node-postgres)",
+        "level": 2,
+        "markdown": "Since `v0.5.13`, PGlite exposes a connection object that you can directly pass to `pg` ([node-postgres](https://github.com/brianc/node-postgres)) modules (clients):\n\n```javascript\nimport { createPgConfig } from '@electric-sql/pglite/node-postgres'\nimport { Client, Pool } from 'pg'\nimport Cursor from 'pg-cursor'\n\n// use with pg Client\nconst pgConfig1 = createPgConfig()\nconst client = new Client(pgConfig1)\nawait client.connect()\nawait client.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or with Pool\nconst pgConfig2 = createPgConfig()\nconst pool = new Pool(pgConfig2)\nconst conn = await pool.connect()\n\nawait conn.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or even with Cursor from pg-cursor\nconst cursor = client.query(new Cursor('SELECT * FROM items;'))\n\n```",
+        "plainText": "Since v0.5.13, PGlite exposes a connection object that you can directly pass to pg (node-postgres) modules (clients): javascript import { createPgConfig } from '@electric-sql/pglite/node-postgres' import { Client, Pool } from 'pg' import Cursor from 'pg-cursor' // use with pg Client const pgConfig1 = createPgConfig() const client = new Client(pgConfig1) await client.connect() await client.query( CREATE TABLE IF NOT EXISTS test ( id SERIAL PRIMARY KEY, name TEXT ); ) // or with Pool const pgConfig2 = createPgConfig() const pool = new Pool(pgConfig2) const conn = await pool.connect() await conn.query( CREATE TABLE IF NOT EXISTS test ( id SERIAL PRIMARY KEY, name TEXT ); ) // or even with Cursor from pg-cursor const cursor = client.query(new Cursor('SELECT * FROM items;'))"
+      },
+      {
+        "title": "How it works",
+        "level": 2,
+        "markdown": "PostgreSQL typically operates using a process forking model; whenever a client initiates a connection, a new process is forked to manage that connection. However, programs compiled with Emscripten - a C to WebAssembly (WASM) compiler - cannot fork new processes, and operates strictly in a single-process mode. As a result, PostgreSQL cannot be directly compiled to WASM for conventional operation.\n\nFortunately, PostgreSQL includes a \"single user mode\" primarily intended for command-line usage during bootstrapping and recovery procedures. Building upon this capability, PGlite introduces an input/output pathway that facilitates interaction with PostgreSQL when it is compiled to WASM within a JavaScript environment.",
+        "plainText": "PostgreSQL typically operates using a process forking model; whenever a client initiates a connection, a new process is forked to manage that connection. However, programs compiled with Emscripten - a C to WebAssembly (WASM) compiler - cannot fork new processes, and operates strictly in a single-process mode. As a result, PostgreSQL cannot be directly compiled to WASM for conventional operation. Fortunately, PostgreSQL includes a \"single user mode\" primarily intended for command-line usage during bootstrapping and recovery procedures. Building upon this capability, PGlite introduces an input/output pathway that facilitates interaction with PostgreSQL when it is compiled to WASM within a JavaScript environment."
+      },
+      {
+        "title": "Limitations",
+        "level": 2,
+        "markdown": "- PGlite is single user/connection.",
+        "plainText": "- PGlite is single user/connection."
+      },
+      {
+        "title": "How to build PGlite and contribute",
+        "level": 2,
+        "markdown": "The build process of PGlite is split into two parts:\n\n1. Building the Postgres WASM module.\n2. Building the PGlite client library and other TypeScript packages.\n\nDocker is required to build the WASM module, along with Node (v20 or above) and [pnpm](https://pnpm.io/) for package management and building the TypeScript packages.\n\nTo start checkout the repository and install dependencies:\n\n```bash\ngit clone --recurse-submodules https://github.com/electric-sql/pglite\ncd pglite\npnpm install\n```\n\nTo build everything, we have the convenient `pnpm build:all` command in the root of the repository. This command will:\n\n1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to `/packages/pglite/release`.\n2. Build the PGlite client library and other TypeScript packages.\n\nTo _only_ build the Postgres WASM module (i.e. point 1 above), run\n\n```bash\npnpm wasm:build\n```\n\nIf you don't want to build the WASM module and assorted WASM binaries from scratch, they are generated automatically on Github after each successful PR merge. You can download the latest binaries by going to the last successfully merged PR and clicking the link after the comment _Interim build files:_. Extract the files and place them under `packages/pglite/release` in your local repo copy.\n\nTo build all TypeScript packages (i.e. point 2 of the above), run:\n\n```bash\npnpm ts:build\n```\n\nThis will build all packages in the correct order based on their dependency relationships. You can now develop any individual package using the `build` and `test` scripts, as well as the `stylecheck` and `typecheck` scripts to ensure style and type validity.\n\nOr alternatively to build a single package, move into the package directory and run:\n\n```bash\ncd packages/pglite\npnpm build\n```\n\nWhen ready to open a PR, run the following command at the root of the repository:\n```bash\npnpm changeset\n```\nAnd follow the instructions to create an appropriate changeset. Please ensure any contributions that touch code are accompanied by a changeset.",
+        "plainText": "The build process of PGlite is split into two parts: 1. Building the Postgres WASM module. 2. Building the PGlite client library and other TypeScript packages. Docker is required to build the WASM module, along with Node (v20 or above) and pnpm for package management and building the TypeScript packages. To start checkout the repository and install dependencies: bash git clone --recurse-submodules https://github.com/electric-sql/pglite cd pglite pnpm install To build everything, we have the convenient pnpm build:all command in the root of the repository. This command will: 1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to /packages/pglite/release. 2. Build the PGlite client library and other TypeScript packages. To _only_ build the Postgres WASM module (i.e. point 1 above), run bash pnpm wasm:build If you don't want to build the WASM module and assorted WASM binaries from scratch, they are generated automatically on Github after each successful PR merge. You can download the latest binaries by going to the last successfully merged PR and clicking the link after the comment _Interim build files:_. Extract the files and place them under packages/pglite/release in your local repo copy. To build all TypeScript packages (i.e. point 2 of the above), run: bash pnpm ts:build This will build all packages in the correct order based on their dependency relationships. You can now develop any individual package using the build and test scripts, as well as the stylecheck and typecheck scripts to ensure style and type validity. Or alternatively to build a single package, move into the package directory and run: bash cd packages/pglite pnpm build When ready to open a PR, run the following command at the root of the repository: bash pnpm changeset And follow the instructions to create an appropriate changeset. Please ensure any contributions that touch code are accompanied by a changeset."
+      },
+      {
+        "title": "Acknowledgments",
+        "level": 2,
+        "markdown": "PGlite builds on the work of [Stas Kelvich](https://github.com/kelvich) of [Neon](https://neon.tech) in this [Postgres fork](https://github.com/electric-sql/postgres-pglite).",
+        "plainText": "PGlite builds on the work of Stas Kelvich of Neon in this Postgres fork."
+      },
+      {
+        "title": "Sponsors",
+        "level": 2,
+        "markdown": "Big shoutout to everybody supporting us!\n\n### Blacksmith\n\n<a href=\"https://blacksmith.sh\">\n  <img src=\"./docs/img/blacksmith-logo-white-on-black.svg\" width=\"350px\"/>\n</a>",
+        "plainText": "Big shoutout to everybody supporting us! ### Blacksmith"
+      },
+      {
+        "title": "Blacksmith",
+        "level": 3,
+        "markdown": "<a href=\"https://blacksmith.sh\">\n  <img src=\"./docs/img/blacksmith-logo-white-on-black.svg\" width=\"350px\"/>\n</a>",
+        "plainText": ""
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "PGlite is dual-licensed under the terms of the [Apache License 2.0](https://github.com/electric-sql/pglite/blob/main/LICENSE) and the [PostgreSQL License](https://github.com/electric-sql/pglite/blob/main/POSTGRES-LICENSE), you can choose which you prefer.\n\nChanges to the [Postgres source](https://github.com/electric-sql/postgres-pglite) are licensed under the PostgreSQL License.",
+        "plainText": "PGlite is dual-licensed under the terms of the Apache License 2.0 and the PostgreSQL License, you can choose which you prefer. Changes to the Postgres source are licensed under the PostgreSQL License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "javascript",
+        "code": "import { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "js",
+        "code": "import { PGlite } from \"@electric-sql/pglite\";",
+        "lineStart": 57,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "js",
+        "code": "import { PGlite } from \"https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js\";",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "js",
+        "code": "const db = new PGlite()\nawait db.query(\"select 'Hello world' as message;\")\n// -> { rows: [ { message: \"Hello world\" } ] }",
+        "lineStart": 68,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "js",
+        "code": "const db = new PGlite(\"idb://my-pgdata\");",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "npm install @electric-sql/pglite",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "bun install @electric-sql/pglite",
+        "lineStart": 92,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "deno add npm:@electric-sql/pglite",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "javascript",
+        "code": "import { PGlite } from \"@electric-sql/pglite\";\n\nconst db = new PGlite();\nawait db.query(\"select 'Hello world' as message;\");\n// -> { rows: [ { message: \"Hello world\" } ] }",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "javascript",
+        "code": "const db = new PGlite(\"./path/to/pgdata\");",
+        "lineStart": 114,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "javascript",
+        "code": "import { createPgConfig } from '@electric-sql/pglite/node-postgres'\nimport { Client, Pool } from 'pg'\nimport Cursor from 'pg-cursor'\n\n// use with pg Client\nconst pgConfig1 = createPgConfig()\nconst client = new Client(pgConfig1)\nawait client.connect()\nawait client.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or with Pool\nconst pgConfig2 = createPgConfig()\nconst pool = new Pool(pgConfig2)\nconst conn = await pool.connect()\n\nawait conn.query(`\n  CREATE TABLE IF NOT EXISTS test (\n    id SERIAL PRIMARY KEY,\n    name TEXT\n  );\n`)\n\n// or even with Cursor from pg-cursor\nconst cursor = client.query(new Cursor('SELECT * FROM items;'))\n",
+        "lineStart": 122,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "git clone --recurse-submodules https://github.com/electric-sql/pglite\ncd pglite\npnpm install",
+        "lineStart": 176,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "pnpm wasm:build",
+        "lineStart": 189,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "pnpm ts:build",
+        "lineStart": 197,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "cd packages/pglite\npnpm build",
+        "lineStart": 205,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "pnpm changeset",
+        "lineStart": 211,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

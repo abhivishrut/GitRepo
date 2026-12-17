@@ -1,0 +1,487 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-shuxinqin-chloe",
+    "slug": "shuxinqin-chloe",
+    "name": "Chloe",
+    "owner": {
+      "name": "shuxinqin",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/11437679?v=4"
+    },
+    "fullName": "shuxinqin/Chloe",
+    "repositoryUrl": "https://github.com/shuxinqin/Chloe",
+    "officialWebsite": "https://github.com/shuxinqin/Chloe/wiki",
+    "shortDescription": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+    "fullDescription": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+    "repositoryType": "library",
+    "categoryId": "cat-databases-storage",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "c-sharp",
+      "chloe",
+      "dameng",
+      "dotnet",
+      "dotnetcore",
+      "kingbasees",
+      "mysql",
+      "oracle",
+      "orm",
+      "postgresql",
+      "sonnetdb",
+      "sqlite",
+      "sqlserver",
+      "library-catalogue",
+      "databases-storage"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11437679?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/shuxinqin/Chloe",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+      "whatItDoes": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/shuxinqin/Chloe#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Chloe is a lightweight Object/Relational Mapping(ORM) library. The query interface is similar to LINQ. You can query data like LINQ and do any things(Join Query | Group Query | Aggregate Query | Insert | Batch Update | Batch Delete | Sharding) by lambda with Chloe.ORM. **Documentation**: https://github.com/shuxinqin/Chloe/wiki MIT License SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂： using Chloe.SonnetDB; using SonnetDB.Data; using var context = new SonnetDBContext( () => new SndbConnection(\"Data Source=./chloe-data\")); 驱动使用 SonnetDB NuGet 包（程序集与命名空间为 SonnetDB.Data）。当前适配面向已发布的 5.2.0，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 SonnetDB 能力清单，旧版本验证保留在测试说明的历史章节。 * **Entity** public enum Gender { Male = 1, Female } [Table(\"Users\")] public class User { [Column(IsPrimaryKey = true)] [AutoIncrement] public int Id { get; set; } public string Name { get; set; } public Gender? Gender { get; set; } public int? Age { get; set; } public int? CityId { get; set; } public DateTime? OpTime { get; set; } } public class City { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } public int ProvinceId { get; set; } } public class Province { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } } * **DbContext** IDbContext context = new MsSqlContext(DbHelper.ConnectionString); IQuery q = context.Query (); * **Query** IQuery q = context.Query (); q.Where(a => a.Id > 0).FirstOrDefault(); q.Where(a => a.Id > 0).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList(); /* * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20 */ q.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList(); /* * SELECT [Users]",
+        "sourceUrl": "https://raw.githubusercontent.com/shuxinqin/Chloe/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "C#",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "c-sharp",
+        "chloe",
+        "dameng",
+        "dotnet",
+        "dotnetcore",
+        "kingbasees",
+        "mysql",
+        "oracle",
+        "orm",
+        "postgresql",
+        "sonnetdb",
+        "sqlite",
+        "sqlserver",
+        "library-catalogue",
+        "databases-storage"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/shuxinqin/Chloe/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 1538,
+      "forks": 450,
+      "watchers": 1538,
+      "openIssuesAndPullRequests": 23,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-05T03:59:15Z",
+      "createdAt": "2016-03-17T07:06:49Z",
+      "updatedAt": "2026-12-12T05:47:38Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/shuxinqin/Chloe",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/shuxinqin-chloe.json",
+      "upstreamSections": [
+        {
+          "title": "NuGet Install Command",
+          "level": 1,
+          "markdown": "|     Database         | Install Command  |\n| ------------ | --------------- |\n| SqlServer  | Install-Package Chloe.SqlServer  |\n| MySql  | Install-Package Chloe.MySql  |\n| Oracle  | Install-Package Chloe.Oracle  |\n| SQLite  | Install-Package Chloe.SQLite  |\n| PostgreSQL  | Install-Package Chloe.PostgreSQL  |\n| SonnetDB  | Install-Package Chloe.SonnetDB (待发布) |\n| 达梦  | Install-Package Chloe.Dameng  |\n| 人大金仓  | Install-Package Chloe.KingbaseES  |",
+          "plainText": "| Database | Install Command | | ------------ | --------------- | | SqlServer | Install-Package Chloe.SqlServer | | MySql | Install-Package Chloe.MySql | | Oracle | Install-Package Chloe.Oracle | | SQLite | Install-Package Chloe.SQLite | | PostgreSQL | Install-Package Chloe.PostgreSQL | | SonnetDB | Install-Package Chloe.SonnetDB (待发布) | | 达梦 | Install-Package Chloe.Dameng | | 人大金仓 | Install-Package Chloe.KingbaseES |"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/shuxinqin/Chloe",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/shuxinqin/Chloe#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/shuxinqin/Chloe/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/shuxinqin/Chloe/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/shuxinqin/Chloe/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-05T03:59:15Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 23,
+      "securityAdvisoriesUrl": "https://github.com/shuxinqin/Chloe/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/shuxinqin/Chloe/contribute",
+      "issueReportingUrl": "https://github.com/shuxinqin/Chloe/issues",
+      "pullRequestUrl": "https://github.com/shuxinqin/Chloe/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/shuxinqin/Chloe",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/shuxinqin/Chloe/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-databases-storage",
+      "githubTopic": "orm",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "orm",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/shuxinqin-chloe.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/shuxinqin/Chloe/master/README.md",
+      "readmeBytes": 14042,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 5,
+      "codeExampleCount": 12,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Chloe(克洛伊)",
+      "readmeIntroduction": "Chloe is a lightweight Object/Relational Mapping(ORM) library. The query interface is similar to LINQ. You can query data like LINQ and do any things(Join Query | Group Query | Aggregate Query | Insert | Batch Update | Batch Delete | Sharding) by lambda with Chloe.ORM. **Documentation**: https://github.com/shuxinqin/Chloe/wiki MIT License SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂： using Chloe.SonnetDB; using SonnetDB.Data; using var context = new SonnetDBContext( () => new SndbConnection(\"Data Source=./chloe-data\")); 驱动使用 SonnetDB NuGet 包（程序集与命名空间为 SonnetDB.Data）。当前适配面向已发布的 5.2.0，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 SonnetDB 能力清单，旧版本验证保留在测试说明的历史章节。 * **Entity** public enum Gender { Male = 1, Female } [Table(\"Users\")] public class User { [Column(IsPrimaryKey = true)] [AutoIncrement] public int Id { get; set; } public string Name { get; set; } public Gender? Gender { get; set; } public int? Age { get; set; } public int? CityId { get; set; } public DateTime? OpTime { get; set; } } public class City { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } public int ProvinceId { get; set; } } public class Province { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } } * **DbContext** IDbContext context = new MsSqlContext(DbHelper.ConnectionString); IQuery q = context.Query (); * **Query** IQuery q = context.Query (); q.Where(a => a.Id > 0).FirstOrDefault(); q.Where(a => a.Id > 0).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList(); /* * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20 */ q.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList(); /* * SELECT [Users]",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/shuxinqin/Chloe/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/shuxinqin-chloe.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "Chloe(克洛伊)",
+          "level": 1,
+          "markdown": "Chloe is a lightweight Object/Relational Mapping(ORM) library.\nThe query interface is similar to LINQ. You can query data like LINQ and do any things(Join Query | Group Query | Aggregate Query | Insert | Batch Update | Batch Delete | Sharding) by lambda with Chloe.ORM.\n\n**Documentation**: [https://github.com/shuxinqin/Chloe/wiki](https://github.com/shuxinqin/Chloe/wiki \"https://github.com/shuxinqin/Chloe/wiki\")",
+          "plainText": "Chloe is a lightweight Object/Relational Mapping(ORM) library. The query interface is similar to LINQ. You can query data like LINQ and do any things(Join Query | Group Query | Aggregate Query | Insert | Batch Update | Batch Delete | Sharding) by lambda with Chloe.ORM. **Documentation**: https://github.com/shuxinqin/Chloe/wiki"
+        },
+        {
+          "title": "NuGet Install Command",
+          "level": 1,
+          "markdown": "|     Database         | Install Command  |\n| ------------ | --------------- |\n| SqlServer  | Install-Package Chloe.SqlServer  |\n| MySql  | Install-Package Chloe.MySql  |\n| Oracle  | Install-Package Chloe.Oracle  |\n| SQLite  | Install-Package Chloe.SQLite  |\n| PostgreSQL  | Install-Package Chloe.PostgreSQL  |\n| SonnetDB  | Install-Package Chloe.SonnetDB (待发布) |\n| 达梦  | Install-Package Chloe.Dameng  |\n| 人大金仓  | Install-Package Chloe.KingbaseES  |",
+          "plainText": "| Database | Install Command | | ------------ | --------------- | | SqlServer | Install-Package Chloe.SqlServer | | MySql | Install-Package Chloe.MySql | | Oracle | Install-Package Chloe.Oracle | | SQLite | Install-Package Chloe.SQLite | | PostgreSQL | Install-Package Chloe.PostgreSQL | | SonnetDB | Install-Package Chloe.SonnetDB (待发布) | | 达梦 | Install-Package Chloe.Dameng | | 人大金仓 | Install-Package Chloe.KingbaseES |"
+        },
+        {
+          "title": "License",
+          "level": 1,
+          "markdown": "[MIT](http://opensource.org/licenses/MIT) License\n\n## SonnetDB\n\nSonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂：\n\n```C#\nusing Chloe.SonnetDB;\nusing SonnetDB.Data;\n\nusing var context = new SonnetDBContext(\n    () => new SndbConnection(\"Data Source=./chloe-data\"));\n```\n\n驱动使用 `SonnetDB` NuGet 包（程序集与命名空间为 `SonnetDB.Data`）。当前适配面向已发布的 `5.2.0`，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 [SonnetDB 能力清单](docs/sonnetdb-support.md)，旧版本验证保留在[测试说明](tests/Chloe.SonnetDB.Tests/README.md)的历史章节。",
+          "plainText": "MIT License ## SonnetDB SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂： C# using Chloe.SonnetDB; using SonnetDB.Data; using var context = new SonnetDBContext( () => new SndbConnection(\"Data Source=./chloe-data\")); 驱动使用 SonnetDB NuGet 包（程序集与命名空间为 SonnetDB.Data）。当前适配面向已发布的 5.2.0，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 SonnetDB 能力清单，旧版本验证保留在测试说明的历史章节。"
+        },
+        {
+          "title": "SonnetDB",
+          "level": 2,
+          "markdown": "SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂：\n\n```C#\nusing Chloe.SonnetDB;\nusing SonnetDB.Data;\n\nusing var context = new SonnetDBContext(\n    () => new SndbConnection(\"Data Source=./chloe-data\"));\n```\n\n驱动使用 `SonnetDB` NuGet 包（程序集与命名空间为 `SonnetDB.Data`）。当前适配面向已发布的 `5.2.0`，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 [SonnetDB 能力清单](docs/sonnetdb-support.md)，旧版本验证保留在[测试说明](tests/Chloe.SonnetDB.Tests/README.md)的历史章节。",
+          "plainText": "SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂： C# using Chloe.SonnetDB; using SonnetDB.Data; using var context = new SonnetDBContext( () => new SndbConnection(\"Data Source=./chloe-data\")); 驱动使用 SonnetDB NuGet 包（程序集与命名空间为 SonnetDB.Data）。当前适配面向已发布的 5.2.0，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 SonnetDB 能力清单，旧版本验证保留在测试说明的历史章节。"
+        },
+        {
+          "title": "Usage",
+          "level": 1,
+          "markdown": "* **Entity**\n```C#\npublic enum Gender\n{\n    Male = 1,\n    Female\n}\n\n[Table(\"Users\")]\npublic class User\n{\n    [Column(IsPrimaryKey = true)]\n    [AutoIncrement]\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public Gender? Gender { get; set; }\n    public int? Age { get; set; }\n    public int? CityId { get; set; }\n    public DateTime? OpTime { get; set; }\n}\n\npublic class City\n{\n    [Column(IsPrimaryKey = true)]\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public int ProvinceId { get; set; }\n}\n\npublic class Province\n{\n    [Column(IsPrimaryKey = true)]\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n```\n* **DbContext**\n```C#\nIDbContext context = new MsSqlContext(DbHelper.ConnectionString);\nIQuery<User> q = context.Query<User>();\n```\n* **Query**\n```C#\nIQuery<User> q = context.Query<User>();\nq.Where(a => a.Id > 0).FirstOrDefault();\nq.Where(a => a.Id > 0).ToList();\nq.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList();\nq.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList();\n\nq.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList();\n/*\n * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20\n */\n\nq.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList();\n/*\n * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime] \n * FROM [Users] AS [Users] \n * WHERE ([Users].[Id] > 0 AND [Users].[Name] LIKE '%' + N'lu' + '%')\n */\n```\n* **Join Query**\n```C#\nMsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\nvar user_city_province = context.Query<User>()\n                         .InnerJoin<City>((user, city) => user.CityId == city.Id)\n                         .InnerJoin<Province>((user, city, province) => city.ProvinceId == province.Id);\n\nuser_city_province.Select((user, city, province) => new { UserId = user.Id, CityName = city.Name, ProvinceName = province.Name }).Where(a => a.UserId == 1).ToList();\n/*\n * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n \nvar view = user_city_province.Select((user, city, province) => new { User = user, City = city, Province = province });\n \nview.Where(a => a.User.Id == 1).ToList();\n/*\n * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime],[City].[Id] AS [Id0],[City].[Name] AS [Name0],[City].[ProvinceId] AS [ProvinceId],[Province].[Id] AS [Id1],[Province].[Name] AS [Name1] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n \nview.Where(a => a.User.Id == 1).Select(a => new { UserId = a.User.Id, CityName = a.City.Name, ProvinceName = a.Province.Name }).ToList();\n/*\n * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n\n/*\n * Chloe also supports left join,right join and full join query.\n * For details please see 'https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/IQuery%60.cs'.\n */\n```\n* **Group Query**\n```C#\nIQuery<User> q = context.Query<User>();\n\nIGroupingQuery<User> g = q.Where(a => a.Id > 0).GroupBy(a => a.Age);\ng = g.Having(a => a.Age > 1 && Sql.Count() > 0);\n\ng.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList();\n/*\n * SELECT [Users].[Age] AS [Age],COUNT(1) AS [Count],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Avg] \n * FROM [Users] AS [Users] \n * WHERE [Users].[Id] > 0 \n * GROUP BY [Users].[Age] HAVING ([Users].[Age] > 1 AND COUNT(1) > 0)\n */\n```\n* **Sql Query**\n```C#\ncontext.SqlQuery<User>(\"select Id,Name,Age from Users where Name=@name\", DbParam.Create(\"@name\", \"lu\")).ToList();\ncontext.SqlQuery<int>(\"select Id from Users\").ToList();\n```\n* **Aggregate Query**\n```C#\nIQuery<User> q = context.Query<User>();\n\nq.Select(a => Sql.Count()).First();\n/*\n * SELECT TOP (1) COUNT(1) AS [C] FROM [Users] AS [Users]\n */\n\nq.Select(a => new { Count = Sql.Count(), LongCount = Sql.LongCount(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Average = Sql.Average(a.Age) }).First();\n/*\n * SELECT TOP (1) COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Average] \n * FROM [Users] AS [Users]\n */\n\nvar count = q.Count();\n/*\n * SELECT COUNT(1) AS [C] FROM [Users] AS [Users]\n */\n\nvar longCount = q.LongCount();\n/*\n * SELECT COUNT_BIG(1) AS [C] FROM [Users] AS [Users]\n */\n\nvar sum = q.Sum(a => a.Age);\n/*\n * SELECT SUM([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar max = q.Max(a => a.Age);\n/*\n * SELECT MAX([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar min = q.Min(a => a.Age);\n/*\n * SELECT MIN([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar avg = q.Average(a => a.Age);\n/*\n * SELECT CAST(AVG([Users].[Age]) AS FLOAT) AS [C] FROM [Users] AS [Users]\n */\n```\n* **Method**\n```C#\nIQuery<User> q = context.Query<User>();\n\nvar space = new char[] { ' ' };\n\nDateTime startTime = DateTime.Now;\nDateTime endTime = DateTime.Now.AddDays(1);\nq.Select(a => new\n{\n    Id = a.Id,\n\n    String_Length = (int?)a.Name.Length,//LEN([Users].[Name])\n    Substring = a.Name.Substring(0),//SUBSTRING([Users].[Name],0 + 1,LEN([Users].[Name]))\n    Substring1 = a.Name.Substring(1),//SUBSTRING([Users].[Name],1 + 1,LEN([Users].[Name]))\n    Substring1_2 = a.Name.Substring(1, 2),//SUBSTRING([Users].[Name],1 + 1,2)\n    ToLower = a.Name.ToLower(),//LOWER([Users].[Name])\n    ToUpper = a.Name.ToUpper(),//UPPER([Users].[Name])\n    IsNullOrEmpty = string.IsNullOrEmpty(a.Name),//too long\n    Contains = (bool?)a.Name.Contains(\"s\"),//\n    Trim = a.Name.Trim(),//RTRIM(LTRIM([Users].[Name]))\n    TrimStart = a.Name.TrimStart(space),//LTRIM([Users].[Name])\n    TrimEnd = a.Name.TrimEnd(space),//RTRIM([Users].[Name])\n    StartsWith = (bool?)a.Name.StartsWith(\"s\"),//\n    EndsWith = (bool?)a.Name.EndsWith(\"s\"),//\n\n    DiffYears = Sql.DiffYears(startTime, endTime),//DATEDIFF(YEAR,@P_0,@P_1)\n    DiffMonths = Sql.DiffMonths(startTime, endTime),//DATEDIFF(MONTH,@P_0,@P_1)\n    DiffDays = Sql.DiffDays(startTime, endTime),//DATEDIFF(DAY,@P_0,@P_1)\n    DiffHours = Sql.DiffHours(startTime, endTime),//DATEDIFF(HOUR,@P_0,@P_1)\n    DiffMinutes = Sql.DiffMinutes(startTime, endTime),//DATEDIFF(MINUTE,@P_0,@P_1)\n    DiffSeconds = Sql.DiffSeconds(startTime, endTime),//DATEDIFF(SECOND,@P_0,@P_1)\n    DiffMilliseconds = Sql.DiffMilliseconds(startTime, endTime),//DATEDIFF(MILLISECOND,@P_0,@P_1)\n    //DiffMicroseconds = Sql.DiffMicroseconds(startTime, endTime),//DATEDIFF(MICROSECOND,@P_0,@P_1)  Exception\n\n    AddYears = startTime.AddYears(1),//DATEADD(YEAR,1,@P_0)\n    AddMonths = startTime.AddMonths(1),//DATEADD(MONTH,1,@P_0)\n    AddDays = startTime.AddDays(1),//DATEADD(DAY,1,@P_0)\n    AddHours = startTime.AddHours(1),//DATEADD(HOUR,1,@P_0)\n    AddMinutes = startTime.AddMinutes(2),//DATEADD(MINUTE,2,@P_0)\n    AddSeconds = startTime.AddSeconds(120),//DATEADD(SECOND,120,@P_0)\n    AddMilliseconds = startTime.AddMilliseconds(20000),//DATEADD(MILLISECOND,20000,@P_0)\n\t\n    Now = DateTime.Now,//GETDATE()\n    UtcNow = DateTime.UtcNow,//GETUTCDATE()\n    Today = DateTime.Today,//CAST(GETDATE() AS DATE)\n    Date = DateTime.Now.Date,//CAST(GETDATE() AS DATE)\n    Year = DateTime.Now.Year,//DATEPART(YEAR,GETDATE())\n    Month = DateTime.Now.Month,//DATEPART(MONTH,GETDATE())\n    Day = DateTime.Now.Day,//DATEPART(DAY,GETDATE())\n    Hour = DateTime.Now.Hour,//DATEPART(HOUR,GETDATE())\n    Minute = DateTime.Now.Minute,//DATEPART(MINUTE,GETDATE())\n    Second = DateTime.Now.Second,//DATEPART(SECOND,GETDATE())\n    Millisecond = DateTime.Now.Millisecond,//DATEPART(MILLISECOND,GETDATE())\n    DayOfWeek = DateTime.Now.DayOfWeek,//(DATEPART(WEEKDAY,GETDATE()) - 1)\n\n    Int_Parse = int.Parse(\"1\"),//CAST(N'1' AS INT)\n    Int16_Parse = Int16.Parse(\"11\"),//CAST(N'11' AS SMALLINT)\n    Long_Parse = long.Parse(\"2\"),//CAST(N'2' AS BIGINT)\n    Double_Parse = double.Parse(\"3\"),//CAST(N'3' AS FLOAT)\n    Float_Parse = float.Parse(\"4\"),//CAST(N'4' AS REAL)\n    //Decimal_Parse = decimal.Parse(\"5\"),//CAST(N'5' AS DECIMAL)  ps: 'Decimal.Parse(string s)' is not supported now,because we don't know the precision and scale information.\n    Guid_Parse = Guid.Parse(\"D544BC4C-739E-4CD3-A3D3-7BF803FCE179\"),//CAST(N'D544BC4C-739E-4CD3-A3D3-7BF803FCE179' AS UNIQUEIDENTIFIER) AS [Guid_Parse]\n\n    Bool_Parse = bool.Parse(\"1\"),//CASE WHEN CAST(N'1' AS BIT) = CAST(1 AS BIT) THEN CAST(1 AS BIT) WHEN NOT (CAST(N'1' AS BIT) = CAST(1 AS BIT)) THEN CAST(0 AS BIT) ELSE NULL END AS [Bool_Parse]\n    DateTime_Parse = DateTime.Parse(\"1949-10-01\"),//CAST(N'1949-10-01' AS DATETIME) AS [DateTime_Parse]\n\n    B = a.Age == null ? false : a.Age > 1,\n}).ToList();\n```\n* **Insert**\n```C#\nIDbContext context = new MsSqlContext(DbHelper.ConnectionString);\n\n//return the key value\nint id = (int)context.Insert<User>(() => new User() { Name = \"lu\", Age = 18, Gender = Gender.Male, CityId = 1, OpTime = DateTime.Now });\n/*\n * INSERT INTO [Users]([Name],[Age],[Gender],[CityId],[OpTime]) VALUES(N'lu',18,1,1,GETDATE());SELECT @@IDENTITY\n */\n\n\nUser user = new User();\nuser.Name = \"lu\";\nuser.Age = 18;\nuser.Gender = Gender.Male;\nuser.CityId = 1;\nuser.OpTime = new DateTime(1970, 1, 1);\n\nuser = context.Insert(user);\n/*\n * String @P_0 = \"lu\";\n   Gender @P_1 = Male;\n   Int32 @P_2 = 18;\n   Int32 @P_3 = 1;\n   DateTime @P_4 = \"1970/1/1 0:00:00\";\n   INSERT INTO [Users]([Name],[Gender],[Age],[CityId],[OpTime]) VALUES(@P_0,@P_1,@P_2,@P_3,@P_4);SELECT @@IDENTITY\n */\n```\n* **Update**\n```C#\nMsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\ncontext.Update<User>(a => a.Id == 1, a => new User() { Name = a.Name, Age = a.Age + 1, Gender = Gender.Male, OpTime = DateTime.Now });\n/*\n * UPDATE [Users] SET [Name]=[Users].[Name],[Age]=([Users].[Age] + 1),[Gender]=1,[OpTime]=GETDATE() WHERE [Users].[Id] = 1\n */\n\ncontext.Update<User>(a => a.Gender == Gender.Woman, a => new User() { Age = a.Age - 1, OpTime = DateTime.Now });\n/*\n * UPDATE [Users] SET [Age]=([Users].[Age] - 1),[OpTime]=GETDATE() WHERE [Users].[Gender] = 2\n */\n\n\nUser user = new User();\nuser.Id = 1;\nuser.Name = \"lu\";\nuser.Age = 28;\nuser.Gender = Gender.Male;\nuser.OpTime = DateTime.Now;\n\ncontext.Update(user); //update all columns\n/*\n * String @P_0 = \"lu\";\n   Gender @P_1 = Male;\n   Int32 @P_2 = 28;\n   Nullable<Int32> @P_3 = NULL;\n   DateTime @P_4 = \"2016/7/8 11:28:27\";\n   Int32 @P_5 = 1;\n   UPDATE [Users] SET [Name]=@P_0,[Gender]=@P_1,[Age]=@P_2,[CityId]=@P_3,[OpTime]=@P_4 WHERE [Users].[Id] = @P_5\n */\n\ncontext.TrackEntity(user);//track entity\nuser.Name = user.Name + \"1\";\ncontext.Update(user);//update the column 'Name' only\n/*\n * String @P_0 = \"lu1\";\n   Int32 @P_1 = 1;\n   UPDATE [Users] SET [Name]=@P_0 WHERE [Users].[Id] = @P_1\n */\n```\n* **Delete**\n```C#\nMsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\ncontext.Delete<User>(a => a.Id == 1);\n/*\n * DELETE [Users] WHERE [Users].[Id] = 1\n */\n\ncontext.Delete<User>(a => a.Gender == null);\n/*\n * DELETE [Users] WHERE [Users].[Gender] IS NULL\n */\n \n \nUser user = new User();\nuser.Id = 1;\ncontext.Delete(user);\n/*\n * Int32 @P_0 = 1;\n   DELETE [Users] WHERE [Users].[Id] = @P_0\n */\n```",
+          "plainText": "* **Entity** C# public enum Gender { Male = 1, Female } [Table(\"Users\")] public class User { [Column(IsPrimaryKey = true)] [AutoIncrement] public int Id { get; set; } public string Name { get; set; } public Gender? Gender { get; set; } public int? Age { get; set; } public int? CityId { get; set; } public DateTime? OpTime { get; set; } } public class City { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } public int ProvinceId { get; set; } } public class Province { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } } * **DbContext** C# IDbContext context = new MsSqlContext(DbHelper.ConnectionString); IQuery q = context.Query (); * **Query** C# IQuery q = context.Query (); q.Where(a => a.Id > 0).FirstOrDefault(); q.Where(a => a.Id > 0).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList(); /* * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20 */ q.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList(); /* * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime] * FROM [Users] AS [Users] * WHERE ([Users].[Id] > 0 AND [Users].[Name] LIKE '%' + N'lu' + '%') */ * **Join Query** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); var user_city_province = context.Query () .InnerJoin ((user, city) => user.CityId == city.Id) .InnerJoin ((user, city, province) => city.ProvinceId == province.Id); user_city_province.Select((user, city, province) => new { UserId = user.Id, CityName = city.Name, ProvinceName = province.Name }).Where(a => a.UserId == 1).ToList(); /* * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ var view = user_city_province.Select((user, city, province) => new { User = user, City = city, Province = province }); view.Where(a => a.User.Id == 1).ToList(); /* * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime],[City].[Id] AS [Id0],[City].[Name] AS [Name0],[City].[ProvinceId] AS [ProvinceId],[Province].[Id] AS [Id1],[Province].[Name] AS [Name1] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ view.Where(a => a.User.Id == 1).Select(a => new { UserId = a.User.Id, CityName = a.City.Name, ProvinceName = a.Province.Name }).ToList(); /* * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ /* * Chloe also supports left join,right join and full join query. * For details please see 'https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/IQuery%60.cs'. */ * **Group Query** C# IQuery q = context.Query (); IGroupingQuery g = q.Where(a => a.Id > 0).GroupBy(a => a.Age); g = g.Having(a => a.Age > 1 && Sql.Count() > 0); g.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList(); /* * SELECT [Users].[Age] AS [Age],COUNT(1) AS [Count],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Avg] * FROM [Users] AS [Users] * WHERE [Users].[Id] > 0 * GROUP BY [Users].[Age] HAVING ([Users].[Age] > 1 AND COUNT(1) > 0) */ * **Sql Query** C# context.SqlQuery (\"select Id,Name,Age from Users where Name=@name\", DbParam.Create(\"@name\", \"lu\")).ToList(); context.SqlQuery (\"select Id from Users\").ToList(); * **Aggregate Query** C# IQuery q = context.Query (); q.Select(a => Sql.Count()).First(); /* * SELECT TOP (1) COUNT(1) AS [C] FROM [Users] AS [Users] */ q.Select(a => new { Count = Sql.Count(), LongCount = Sql.LongCount(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Average = Sql.Average(a.Age) }).First(); /* * SELECT TOP (1) COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Average] * FROM [Users] AS [Users] */ var count = q.Count(); /* * SELECT COUNT(1) AS [C] FROM [Users] AS [Users] */ var longCount = q.LongCount(); /* * SELECT COUNT_BIG(1) AS [C] FROM [Users] AS [Users] */ var sum = q.Sum(a => a.Age); /* * SELECT SUM([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var max = q.Max(a => a.Age); /* * SELECT MAX([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var min = q.Min(a => a.Age); /* * SELECT MIN([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var avg = q.Average(a => a.Age); /* * SELECT CAST(AVG([Users].[Age]) AS FLOAT) AS [C] FROM [Users] AS [Users] */ * **Method** C# IQuery q = context.Query (); var space = new char[] { ' ' }; DateTime startTime = DateTime.Now; DateTime endTime = DateTime.Now.AddDays(1); q.Select(a => new { Id = a.Id, String_Length = (int?)a.Name.Length,//LEN([Users].[Name]) Substring = a.Name.Substring(0),//SUBSTRING([Users].[Name],0 + 1,LEN([Users].[Name])) Substring1 = a.Name.Substring(1),//SUBSTRING([Users].[Name],1 + 1,LEN([Users].[Name])) Substring1_2 = a.Name.Substring(1, 2),//SUBSTRING([Users].[Name],1 + 1,2) ToLower = a.Name.ToLower(),//LOWER([Users].[Name]) ToUpper = a.Name.ToUpper(),//UPPER([Users].[Name]) IsNullOrEmpty = string.IsNullOrEmpty(a.Name),//too long Contains = (bool?)a.Name.Contains(\"s\"),// Trim = a.Name.Trim(),//RTRIM(LTRIM([Users].[Name])) TrimStart = a.Name.TrimStart(space),//LTRIM([Users].[Name]) TrimEnd = a.Name.TrimEnd(space),//RTRIM([Users].[Name]) StartsWith = (bool?)a.Name.StartsWith(\"s\"),// EndsWith = (bool?)a.Name.EndsWith(\"s\"),// DiffYears = Sql.DiffYears(startTime, endTime),//DATEDIFF(YEAR,@P_0,@P_1) DiffMonths = Sql.DiffMonths(startTime, endTime),//DATEDIFF(MONTH,@P_0,@P_1) DiffDays = Sql.DiffDays(startTime, endTime),//DATEDIFF(DAY,@P_0,@P_1) DiffHours = Sql.DiffHours(startTime, endTime),//DATEDIFF(HOUR,@P_0,@P_1) DiffMinutes = Sql.DiffMinutes(startTime, endTime),//DATEDIFF(MINUTE,@P_0,@P_1) DiffSeconds = Sql.DiffSeconds(startTime, endTime),//DATEDIFF(SECOND,@P_0,@P_1) DiffMilliseconds = Sql.DiffMilliseconds(startTime, endTime),//DATEDIFF(MILLISECOND,@P_0,@P_1) //DiffMicroseconds = Sql.DiffMicroseconds(startTime, endTime),//DATEDIFF(MICROSECOND,@P_0,@P_1) Exception AddYears = startTime.AddYears(1),//DATEADD(YEAR,1,@P_0) AddMonths = startTime.AddMonths(1),//DATEADD(MONTH,1,@P_0) AddDays = startTime.AddDays(1),//DATEADD(DAY,1,@P_0) AddHours = startTime.AddHours(1),//DATEADD(HOUR,1,@P_0) AddMinutes = startTime.AddMinutes(2),//DATEADD(MINUTE,2,@P_0) AddSeconds = startTime.AddSeconds(120),//DATEADD(SECOND,120,@P_0) AddMilliseconds = startTime.AddMilliseconds(20000),//DATEADD(MILLISECOND,20000,@P_0) Now = DateTime.Now,//GETDATE() UtcNow = DateTime.UtcNow,//GETUTCDATE() Today = DateTime.Today,//CAST(GETDATE() AS DATE) Date = DateTime.Now.Date,//CAST(GETDATE() AS DATE) Year = DateTime.Now.Year,//DATEPART(YEAR,GETDATE()) Month = DateTime.Now.Month,//DATEPART(MONTH,GETDATE()) Day = DateTime.Now.Day,//DATEPART(DAY,GETDATE()) Hour = DateTime.Now.Hour,//DATEPART(HOUR,GETDATE()) Minute = DateTime.Now.Minute,//DATEPART(MINUTE,GETDATE()) Second = DateTime.Now.Second,//DATEPART(SECOND,GETDATE()) Millisecond = DateTime.Now.Millisecond,//DATEPART(MILLISECOND,GETDATE()) DayOfWeek = DateTime.Now.DayOfWeek,//(DATEPART(WEEKDAY,GETDATE()) - 1) Int_Parse = int.Parse(\"1\"),//CAST(N'1' AS INT) Int16_Parse = Int16.Parse(\"11\"),//CAST(N'11' AS SMALLINT) Long_Parse = long.Parse(\"2\"),//CAST(N'2' AS BIGINT) Double_Parse = double.Parse(\"3\"),//CAST(N'3' AS FLOAT) Float_Parse = float.Parse(\"4\"),//CAST(N'4' AS REAL) //Decimal_Parse = decimal.Parse(\"5\"),//CAST(N'5' AS DECIMAL) ps: 'Decimal.Parse(string s)' is not supported now,because we don't know the precision and scale information. Guid_Parse = Guid.Parse(\"D544BC4C-739E-4CD3-A3D3-7BF803FCE179\"),//CAST(N'D544BC4C-739E-4CD3-A3D3-7BF803FCE179' AS UNIQUEIDENTIFIER) AS [Guid_Parse] Bool_Parse = bool.Parse(\"1\"),//CASE WHEN CAST(N'1' AS BIT) = CAST(1 AS BIT) THEN CAST(1 AS BIT) WHEN NOT (CAST(N'1' AS BIT) = CAST(1 AS BIT)) THEN CAST(0 AS BIT) ELSE NULL END AS [Bool_Parse] DateTime_Parse = DateTime.Parse(\"1949-10-01\"),//CAST(N'1949-10-01' AS DATETIME) AS [DateTime_Parse] B = a.Age == null ? false : a.Age > 1, }).ToList(); * **Insert** C# IDbContext context = new MsSqlContext(DbHelper.ConnectionString); //return the key value int id = (int)context.Insert (() => new User() { Name = \"lu\", Age = 18, Gender = Gender.Male, CityId = 1, OpTime = DateTime.Now }); /* * INSERT INTO Users VALUES(N'lu',18,1,1,GETDATE());SELECT @@IDENTITY */ User user = new User(); user.Name = \"lu\"; user.Age = 18; user.Gender = Gender.Male; user.CityId = 1; user.OpTime = new DateTime(1970, 1, 1); user = context.Insert(user); /* * String @P_0 = \"lu\"; Gender @P_1 = Male; Int32 @P_2 = 18; Int32 @P_3 = 1; DateTime @P_4 = \"1970/1/1 0:00:00\"; INSERT INTO Users VALUES(@P_0,@P_1,@P_2,@P_3,@P_4);SELECT @@IDENTITY */ * **Update** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); context.Update (a => a.Id == 1, a => new User() { Name = a.Name, Age = a.Age + 1, Gender = Gender.Male, OpTime = DateTime.Now }); /* * UPDATE [Users] SET [Name]=[Users].[Name],[Age]=([Users].[Age] + 1),[Gender]=1,[OpTime]=GETDATE() WHERE [Users].[Id] = 1 */ context.Update (a => a.Gender == Gender.Woman, a => new User() { Age = a.Age - 1, OpTime = DateTime.Now }); /* * UPDATE [Users] SET [Age]=([Users].[Age] - 1),[OpTime]=GETDATE() WHERE [Users].[Gender] = 2 */ User user = new User(); user.Id = 1; user.Name = \"lu\"; user.Age = 28; user.Gender = Gender.Male; user.OpTime = DateTime.Now; context.Update(user); //update all columns /* * String @P_0 = \"lu\"; Gender @P_1 = Male; Int32 @P_2 = 28; Nullable @P_3 = NULL; DateTime @P_4 = \"2016/7/8 11:28:27\"; Int32 @P_5 = 1; UPDATE [Users] SET [Name]=@P_0,[Gender]=@P_1,[Age]=@P_2,[CityId]=@P_3,[OpTime]=@P_4 WHERE [Users].[Id] = @P_5 */ context.TrackEntity(user);//track entity user.Name = user.Name + \"1\"; context.Update(user);//update the column 'Name' only /* * String @P_0 = \"lu1\"; Int32 @P_1 = 1; UPDATE [Users] SET [Name]=@P_0 WHERE [Users].[Id] = @P_1 */ * **Delete** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); context.Delete (a => a.Id == 1); /* * DELETE [Users] WHERE [Users].[Id] = 1 */ context.Delete (a => a.Gender == null); /* * DELETE [Users] WHERE [Users].[Gender] IS NULL */ User user = new User(); user.Id = 1; context.Delete(user); /* * Int32 @P_0 = 1; DELETE [Users] WHERE [Users].[Id] = @P_0 */"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "A lightweight and high-performance Object/Relational Mapping(ORM) library for .NET  --C#",
+      "upstreamIntroduction": "Chloe is a lightweight Object/Relational Mapping(ORM) library. The query interface is similar to LINQ. You can query data like LINQ and do any things(Join Query | Group Query | Aggregate Query | Insert | Batch Update | Batch Delete | Sharding) by lambda with Chloe.ORM. **Documentation**: https://github.com/shuxinqin/Chloe/wiki MIT License SonnetDB 适配使用原生关系 SQL，与其他数据库适配一样接受连接工厂： using Chloe.SonnetDB; using SonnetDB.Data; using var context = new SonnetDBContext( () => new SndbConnection(\"Data Source=./chloe-data\")); 驱动使用 SonnetDB NuGet 包（程序集与命名空间为 SonnetDB.Data）。当前适配面向已发布的 5.2.0，实际驱动要求 .NET 10；适配程序集本身保持与现有 provider 相同的目标框架。SonnetDB 5.2.0 的嵌入式回归已取得 105/105 通过，远程 REST 与 Frame HTTP/2、公开 Chloe 包发布和干净机器消费者验收仍分别记录。能力与边界见 SonnetDB 能力清单，旧版本验证保留在测试说明的历史章节。 * **Entity** public enum Gender { Male = 1, Female } [Table(\"Users\")] public class User { [Column(IsPrimaryKey = true)] [AutoIncrement] public int Id { get; set; } public string Name { get; set; } public Gender? Gender { get; set; } public int? Age { get; set; } public int? CityId { get; set; } public DateTime? OpTime { get; set; } } public class City { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } public int ProvinceId { get; set; } } public class Province { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } } * **DbContext** IDbContext context = new MsSqlContext(DbHelper.ConnectionString); IQuery q = context.Query (); * **Query** IQuery q = context.Query (); q.Where(a => a.Id > 0).FirstOrDefault(); q.Where(a => a.Id > 0).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList(); /* * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20 */ q.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList(); /* * SELECT [Users]",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/shuxinqin/Chloe/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Usage",
+        "description": "* **Entity** C# public enum Gender { Male = 1, Female } [Table(\"Users\")] public class User { [Column(IsPrimaryKey = true)] [AutoIncrement] public int Id { get; set; } public string Name { get; set; } public Gender? Gender { get; set; } public int? Age { get; set; } public int? CityId { get; set; } public DateTime? OpTime { get; set; } } public class City { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } public int ProvinceId { get; set; } } public class Province { [Column(IsPrimaryKey = true)] public int Id { get; set; } public string Name { get; set; } } * **DbContext** C# IDbContext context = new MsSqlContext(DbHelper.ConnectionString); IQuery q = context.Query (); * **Query** C# IQuery q = context.Query (); q.Where(a => a.Id > 0).FirstOrDefault(); q.Where(a => a.Id > 0).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList(); q.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList(); /* * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20 */ q.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList(); /* * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime] * FROM [Users] AS [Users] * WHERE ([Users].[Id] > 0 AND [Users].[Name] LIKE '%' + N'lu' + '%') */ * **Join Query** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); var user_city_province = context.Query () .InnerJoin ((user, city) => user.CityId == city.Id) .InnerJoin ((user, city, province) => city.ProvinceId == province.Id); user_city_province.Select((user, city, province) => new { UserId = user.Id, CityName = city.Name, ProvinceName = province.Name }).Where(a => a.UserId == 1).ToList(); /* * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ var view = user_city_province.Select((user, city, province) => new { User = user, City = city, Province = province }); view.Where(a => a.User.Id == 1).ToList(); /* * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime],[City].[Id] AS [Id0],[City].[Name] AS [Name0],[City].[ProvinceId] AS [ProvinceId],[Province].[Id] AS [Id1],[Province].[Name] AS [Name1] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ view.Where(a => a.User.Id == 1).Select(a => new { UserId = a.User.Id, CityName = a.City.Name, ProvinceName = a.Province.Name }).ToList(); /* * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] * FROM [Users] AS [Users] * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] * WHERE [Users].[Id] = 1 */ /* * Chloe also supports left join,right join and full join query. * For details please see 'https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/IQuery%60.cs'. */ * **Group Query** C# IQuery q = context.Query (); IGroupingQuery g = q.Where(a => a.Id > 0).GroupBy(a => a.Age); g = g.Having(a => a.Age > 1 && Sql.Count() > 0); g.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList(); /* * SELECT [Users].[Age] AS [Age],COUNT(1) AS [Count],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Avg] * FROM [Users] AS [Users] * WHERE [Users].[Id] > 0 * GROUP BY [Users].[Age] HAVING ([Users].[Age] > 1 AND COUNT(1) > 0) */ * **Sql Query** C# context.SqlQuery (\"select Id,Name,Age from Users where Name=@name\", DbParam.Create(\"@name\", \"lu\")).ToList(); context.SqlQuery (\"select Id from Users\").ToList(); * **Aggregate Query** C# IQuery q = context.Query (); q.Select(a => Sql.Count()).First(); /* * SELECT TOP (1) COUNT(1) AS [C] FROM [Users] AS [Users] */ q.Select(a => new { Count = Sql.Count(), LongCount = Sql.LongCount(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Average = Sql.Average(a.Age) }).First(); /* * SELECT TOP (1) COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Average] * FROM [Users] AS [Users] */ var count = q.Count(); /* * SELECT COUNT(1) AS [C] FROM [Users] AS [Users] */ var longCount = q.LongCount(); /* * SELECT COUNT_BIG(1) AS [C] FROM [Users] AS [Users] */ var sum = q.Sum(a => a.Age); /* * SELECT SUM([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var max = q.Max(a => a.Age); /* * SELECT MAX([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var min = q.Min(a => a.Age); /* * SELECT MIN([Users].[Age]) AS [C] FROM [Users] AS [Users] */ var avg = q.Average(a => a.Age); /* * SELECT CAST(AVG([Users].[Age]) AS FLOAT) AS [C] FROM [Users] AS [Users] */ * **Method** C# IQuery q = context.Query (); var space = new char[] { ' ' }; DateTime startTime = DateTime.Now; DateTime endTime = DateTime.Now.AddDays(1); q.Select(a => new { Id = a.Id, String_Length = (int?)a.Name.Length,//LEN([Users].[Name]) Substring = a.Name.Substring(0),//SUBSTRING([Users].[Name],0 + 1,LEN([Users].[Name])) Substring1 = a.Name.Substring(1),//SUBSTRING([Users].[Name],1 + 1,LEN([Users].[Name])) Substring1_2 = a.Name.Substring(1, 2),//SUBSTRING([Users].[Name],1 + 1,2) ToLower = a.Name.ToLower(),//LOWER([Users].[Name]) ToUpper = a.Name.ToUpper(),//UPPER([Users].[Name]) IsNullOrEmpty = string.IsNullOrEmpty(a.Name),//too long Contains = (bool?)a.Name.Contains(\"s\"),// Trim = a.Name.Trim(),//RTRIM(LTRIM([Users].[Name])) TrimStart = a.Name.TrimStart(space),//LTRIM([Users].[Name]) TrimEnd = a.Name.TrimEnd(space),//RTRIM([Users].[Name]) StartsWith = (bool?)a.Name.StartsWith(\"s\"),// EndsWith = (bool?)a.Name.EndsWith(\"s\"),// DiffYears = Sql.DiffYears(startTime, endTime),//DATEDIFF(YEAR,@P_0,@P_1) DiffMonths = Sql.DiffMonths(startTime, endTime),//DATEDIFF(MONTH,@P_0,@P_1) DiffDays = Sql.DiffDays(startTime, endTime),//DATEDIFF(DAY,@P_0,@P_1) DiffHours = Sql.DiffHours(startTime, endTime),//DATEDIFF(HOUR,@P_0,@P_1) DiffMinutes = Sql.DiffMinutes(startTime, endTime),//DATEDIFF(MINUTE,@P_0,@P_1) DiffSeconds = Sql.DiffSeconds(startTime, endTime),//DATEDIFF(SECOND,@P_0,@P_1) DiffMilliseconds = Sql.DiffMilliseconds(startTime, endTime),//DATEDIFF(MILLISECOND,@P_0,@P_1) //DiffMicroseconds = Sql.DiffMicroseconds(startTime, endTime),//DATEDIFF(MICROSECOND,@P_0,@P_1) Exception AddYears = startTime.AddYears(1),//DATEADD(YEAR,1,@P_0) AddMonths = startTime.AddMonths(1),//DATEADD(MONTH,1,@P_0) AddDays = startTime.AddDays(1),//DATEADD(DAY,1,@P_0) AddHours = startTime.AddHours(1),//DATEADD(HOUR,1,@P_0) AddMinutes = startTime.AddMinutes(2),//DATEADD(MINUTE,2,@P_0) AddSeconds = startTime.AddSeconds(120),//DATEADD(SECOND,120,@P_0) AddMilliseconds = startTime.AddMilliseconds(20000),//DATEADD(MILLISECOND,20000,@P_0) Now = DateTime.Now,//GETDATE() UtcNow = DateTime.UtcNow,//GETUTCDATE() Today = DateTime.Today,//CAST(GETDATE() AS DATE) Date = DateTime.Now.Date,//CAST(GETDATE() AS DATE) Year = DateTime.Now.Year,//DATEPART(YEAR,GETDATE()) Month = DateTime.Now.Month,//DATEPART(MONTH,GETDATE()) Day = DateTime.Now.Day,//DATEPART(DAY,GETDATE()) Hour = DateTime.Now.Hour,//DATEPART(HOUR,GETDATE()) Minute = DateTime.Now.Minute,//DATEPART(MINUTE,GETDATE()) Second = DateTime.Now.Second,//DATEPART(SECOND,GETDATE()) Millisecond = DateTime.Now.Millisecond,//DATEPART(MILLISECOND,GETDATE()) DayOfWeek = DateTime.Now.DayOfWeek,//(DATEPART(WEEKDAY,GETDATE()) - 1) Int_Parse = int.Parse(\"1\"),//CAST(N'1' AS INT) Int16_Parse = Int16.Parse(\"11\"),//CAST(N'11' AS SMALLINT) Long_Parse = long.Parse(\"2\"),//CAST(N'2' AS BIGINT) Double_Parse = double.Parse(\"3\"),//CAST(N'3' AS FLOAT) Float_Parse = float.Parse(\"4\"),//CAST(N'4' AS REAL) //Decimal_Parse = decimal.Parse(\"5\"),//CAST(N'5' AS DECIMAL) ps: 'Decimal.Parse(string s)' is not supported now,because we don't know the precision and scale information. Guid_Parse = Guid.Parse(\"D544BC4C-739E-4CD3-A3D3-7BF803FCE179\"),//CAST(N'D544BC4C-739E-4CD3-A3D3-7BF803FCE179' AS UNIQUEIDENTIFIER) AS [Guid_Parse] Bool_Parse = bool.Parse(\"1\"),//CASE WHEN CAST(N'1' AS BIT) = CAST(1 AS BIT) THEN CAST(1 AS BIT) WHEN NOT (CAST(N'1' AS BIT) = CAST(1 AS BIT)) THEN CAST(0 AS BIT) ELSE NULL END AS [Bool_Parse] DateTime_Parse = DateTime.Parse(\"1949-10-01\"),//CAST(N'1949-10-01' AS DATETIME) AS [DateTime_Parse] B = a.Age == null ? false : a.Age > 1, }).ToList(); * **Insert** C# IDbContext context = new MsSqlContext(DbHelper.ConnectionString); //return the key value int id = (int)context.Insert (() => new User() { Name = \"lu\", Age = 18, Gender = Gender.Male, CityId = 1, OpTime = DateTime.Now }); /* * INSERT INTO Users VALUES(N'lu',18,1,1,GETDATE());SELECT @@IDENTITY */ User user = new User(); user.Name = \"lu\"; user.Age = 18; user.Gender = Gender.Male; user.CityId = 1; user.OpTime = new DateTime(1970, 1, 1); user = context.Insert(user); /* * String @P_0 = \"lu\"; Gender @P_1 = Male; Int32 @P_2 = 18; Int32 @P_3 = 1; DateTime @P_4 = \"1970/1/1 0:00:00\"; INSERT INTO Users VALUES(@P_0,@P_1,@P_2,@P_3,@P_4);SELECT @@IDENTITY */ * **Update** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); context.Update (a => a.Id == 1, a => new User() { Name = a.Name, Age = a.Age + 1, Gender = Gender.Male, OpTime = DateTime.Now }); /* * UPDATE [Users] SET [Name]=[Users].[Name],[Age]=([Users].[Age] + 1),[Gender]=1,[OpTime]=GETDATE() WHERE [Users].[Id] = 1 */ context.Update (a => a.Gender == Gender.Woman, a => new User() { Age = a.Age - 1, OpTime = DateTime.Now }); /* * UPDATE [Users] SET [Age]=([Users].[Age] - 1),[OpTime]=GETDATE() WHERE [Users].[Gender] = 2 */ User user = new User(); user.Id = 1; user.Name = \"lu\"; user.Age = 28; user.Gender = Gender.Male; user.OpTime = DateTime.Now; context.Update(user); //update all columns /* * String @P_0 = \"lu\"; Gender @P_1 = Male; Int32 @P_2 = 28; Nullable @P_3 = NULL; DateTime @P_4 = \"2016/7/8 11:28:27\"; Int32 @P_5 = 1; UPDATE [Users] SET [Name]=@P_0,[Gender]=@P_1,[Age]=@P_2,[CityId]=@P_3,[OpTime]=@P_4 WHERE [Users].[Id] = @P_5 */ context.TrackEntity(user);//track entity user.Name = user.Name + \"1\"; context.Update(user);//update the column 'Name' only /* * String @P_0 = \"lu1\"; Int32 @P_1 = 1; UPDATE [Users] SET [Name]=@P_0 WHERE [Users].[Id] = @P_1 */ * **Delete** C# MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString); context.Delete (a => a.Id == 1); /* * DELETE [Users] WHERE [Users].[Id] = 1 */ context.Delete (a => a.Gender == null); /* * DELETE [Users] WHERE [Users].[Gender] IS NULL */ User user = new User(); user.Id = 1; context.Delete(user); /* * Int32 @P_0 = 1; DELETE [Users] WHERE [Users].[Id] = @P_0 */",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "NuGet Install Command",
+          "level": 1,
+          "markdown": "|     Database         | Install Command  |\n| ------------ | --------------- |\n| SqlServer  | Install-Package Chloe.SqlServer  |\n| MySql  | Install-Package Chloe.MySql  |\n| Oracle  | Install-Package Chloe.Oracle  |\n| SQLite  | Install-Package Chloe.SQLite  |\n| PostgreSQL  | Install-Package Chloe.PostgreSQL  |\n| SonnetDB  | Install-Package Chloe.SonnetDB (待发布) |\n| 达梦  | Install-Package Chloe.Dameng  |\n| 人大金仓  | Install-Package Chloe.KingbaseES  |",
+          "plainText": "| Database | Install Command | | ------------ | --------------- | | SqlServer | Install-Package Chloe.SqlServer | | MySql | Install-Package Chloe.MySql | | Oracle | Install-Package Chloe.Oracle | | SQLite | Install-Package Chloe.SQLite | | PostgreSQL | Install-Package Chloe.PostgreSQL | | SonnetDB | Install-Package Chloe.SonnetDB (待发布) | | 达梦 | Install-Package Chloe.Dameng | | 人大金仓 | Install-Package Chloe.KingbaseES |"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "C#",
+        "code": "using Chloe.SonnetDB;\nusing SonnetDB.Data;\n\nusing var context = new SonnetDBContext(\n    () => new SndbConnection(\"Data Source=./chloe-data\"));",
+        "source": "README",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "C#",
+        "code": "public enum Gender\n{\n    Male = 1,\n    Female\n}\n\n[Table(\"Users\")]\npublic class User\n{\n    [Column(IsPrimaryKey = true)]\n    [AutoIncrement]\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public Gender? Gender { get; set; }\n    public int? Age { get; set; }\n    public int? CityId { get; set; }\n    public DateTime? OpTime { get; set; }\n}\n\npublic class City\n{\n    [Column(IsPrimaryKey = true)]\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public int ProvinceId { get; set; }\n}\n\npublic class Province\n{\n    [Column(IsPrimaryKey = true)]\n    public int Id { get; set; }\n    public string Name { get; set; }\n}",
+        "source": "README",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "C#",
+        "code": "IDbContext context = new MsSqlContext(DbHelper.ConnectionString);\nIQuery<User> q = context.Query<User>();",
+        "source": "README",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "C#",
+        "code": "IQuery<User> q = context.Query<User>();\nq.Where(a => a.Id > 0).FirstOrDefault();\nq.Where(a => a.Id > 0).ToList();\nq.Where(a => a.Id > 0).OrderBy(a => a.Age).ToList();\nq.Where(a => a.Id > 0).Take(10).OrderBy(a => a.Age).ToList();\n\nq.Where(a => a.Id > 0).OrderBy(a => a.Age).ThenByDesc(a => a.Id).Select(a => new { a.Id, a.Name }).Skip(20).Take(10).ToList();\n/*\n * SELECT TOP (10) [T].[Id] AS [Id],[T].[Name] AS [Name] FROM (SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],ROW_NUMBER() OVER(ORDER BY [Users].[Age] ASC,[Users].[Id] DESC) AS [ROW_NUMBER_0] FROM [Users] AS [Users] WHERE [Users].[Id] > 0) AS [T] WHERE [T].[ROW_NUMBER_0] > 20\n */\n\nq.Where(a => a.Id > 0).Where(a => a.Name.Contains(\"lu\")).ToList();\n/*\n * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime] \n * FROM [Users] AS [Users] \n * WHERE ([Users].[Id] > 0 AND [Users].[Name] LIKE '%' + N'lu' + '%')\n */",
+        "source": "README",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "C#",
+        "code": "MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\nvar user_city_province = context.Query<User>()\n                         .InnerJoin<City>((user, city) => user.CityId == city.Id)\n                         .InnerJoin<Province>((user, city, province) => city.ProvinceId == province.Id);\n\nuser_city_province.Select((user, city, province) => new { UserId = user.Id, CityName = city.Name, ProvinceName = province.Name }).Where(a => a.UserId == 1).ToList();\n/*\n * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n \nvar view = user_city_province.Select((user, city, province) => new { User = user, City = city, Province = province });\n \nview.Where(a => a.User.Id == 1).ToList();\n/*\n * SELECT [Users].[Id] AS [Id],[Users].[Name] AS [Name],[Users].[Gender] AS [Gender],[Users].[Age] AS [Age],[Users].[CityId] AS [CityId],[Users].[OpTime] AS [OpTime],[City].[Id] AS [Id0],[City].[Name] AS [Name0],[City].[ProvinceId] AS [ProvinceId],[Province].[Id] AS [Id1],[Province].[Name] AS [Name1] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n \nview.Where(a => a.User.Id == 1).Select(a => new { UserId = a.User.Id, CityName = a.City.Name, ProvinceName = a.Province.Name }).ToList();\n/*\n * SELECT [Users].[Id] AS [UserId],[City].[Name] AS [CityName],[Province].[Name] AS [ProvinceName] \n * FROM [Users] AS [Users] \n * INNER JOIN [City] AS [City] ON [Users].[CityId] = [City].[Id] \n * INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id] \n * WHERE [Users].[Id] = 1\n */\n\n/*\n * Chloe also supports left join,right join and full join query.\n * For details please see 'https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/IQuery%60.cs'.\n */",
+        "source": "README",
+        "lineStart": 101,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "C#",
+        "code": "IQuery<User> q = context.Query<User>();\n\nIGroupingQuery<User> g = q.Where(a => a.Id > 0).GroupBy(a => a.Age);\ng = g.Having(a => a.Age > 1 && Sql.Count() > 0);\n\ng.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList();\n/*\n * SELECT [Users].[Age] AS [Age],COUNT(1) AS [Count],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Avg] \n * FROM [Users] AS [Users] \n * WHERE [Users].[Id] > 0 \n * GROUP BY [Users].[Age] HAVING ([Users].[Age] > 1 AND COUNT(1) > 0)\n */",
+        "source": "README",
+        "lineStart": 143,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "C#",
+        "code": "context.SqlQuery<User>(\"select Id,Name,Age from Users where Name=@name\", DbParam.Create(\"@name\", \"lu\")).ToList();\ncontext.SqlQuery<int>(\"select Id from Users\").ToList();",
+        "source": "README",
+        "lineStart": 158,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "C#",
+        "code": "IQuery<User> q = context.Query<User>();\n\nq.Select(a => Sql.Count()).First();\n/*\n * SELECT TOP (1) COUNT(1) AS [C] FROM [Users] AS [Users]\n */\n\nq.Select(a => new { Count = Sql.Count(), LongCount = Sql.LongCount(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Average = Sql.Average(a.Age) }).First();\n/*\n * SELECT TOP (1) COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],SUM([Users].[Age]) AS [Sum],MAX([Users].[Age]) AS [Max],MIN([Users].[Age]) AS [Min],CAST(AVG([Users].[Age]) AS FLOAT) AS [Average] \n * FROM [Users] AS [Users]\n */\n\nvar count = q.Count();\n/*\n * SELECT COUNT(1) AS [C] FROM [Users] AS [Users]\n */\n\nvar longCount = q.LongCount();\n/*\n * SELECT COUNT_BIG(1) AS [C] FROM [Users] AS [Users]\n */\n\nvar sum = q.Sum(a => a.Age);\n/*\n * SELECT SUM([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar max = q.Max(a => a.Age);\n/*\n * SELECT MAX([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar min = q.Min(a => a.Age);\n/*\n * SELECT MIN([Users].[Age]) AS [C] FROM [Users] AS [Users]\n */\n\nvar avg = q.Average(a => a.Age);\n/*\n * SELECT CAST(AVG([Users].[Age]) AS FLOAT) AS [C] FROM [Users] AS [Users]\n */",
+        "source": "README",
+        "lineStart": 163,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "C#",
+        "code": "IQuery<User> q = context.Query<User>();\n\nvar space = new char[] { ' ' };\n\nDateTime startTime = DateTime.Now;\nDateTime endTime = DateTime.Now.AddDays(1);\nq.Select(a => new\n{\n    Id = a.Id,\n\n    String_Length = (int?)a.Name.Length,//LEN([Users].[Name])\n    Substring = a.Name.Substring(0),//SUBSTRING([Users].[Name],0 + 1,LEN([Users].[Name]))\n    Substring1 = a.Name.Substring(1),//SUBSTRING([Users].[Name],1 + 1,LEN([Users].[Name]))\n    Substring1_2 = a.Name.Substring(1, 2),//SUBSTRING([Users].[Name],1 + 1,2)\n    ToLower = a.Name.ToLower(),//LOWER([Users].[Name])\n    ToUpper = a.Name.ToUpper(),//UPPER([Users].[Name])\n    IsNullOrEmpty = string.IsNullOrEmpty(a.Name),//too long\n    Contains = (bool?)a.Name.Contains(\"s\"),//\n    Trim = a.Name.Trim(),//RTRIM(LTRIM([Users].[Name]))\n    TrimStart = a.Name.TrimStart(space),//LTRIM([Users].[Name])\n    TrimEnd = a.Name.TrimEnd(space),//RTRIM([Users].[Name])\n    StartsWith = (bool?)a.Name.StartsWith(\"s\"),//\n    EndsWith = (bool?)a.Name.EndsWith(\"s\"),//\n\n    DiffYears = Sql.DiffYears(startTime, endTime),//DATEDIFF(YEAR,@P_0,@P_1)\n    DiffMonths = Sql.DiffMonths(startTime, endTime),//DATEDIFF(MONTH,@P_0,@P_1)\n    DiffDays = Sql.DiffDays(startTime, endTime),//DATEDIFF(DAY,@P_0,@P_1)\n    DiffHours = Sql.DiffHours(startTime, endTime),//DATEDIFF(HOUR,@P_0,@P_1)\n    DiffMinutes = Sql.DiffMinutes(startTime, endTime),//DATEDIFF(MINUTE,@P_0,@P_1)\n    DiffSeconds = Sql.DiffSeconds(startTime, endTime),//DATEDIFF(SECOND,@P_0,@P_1)\n    DiffMilliseconds = Sql.DiffMilliseconds(startTime, endTime),//DATEDIFF(MILLISECOND,@P_0,@P_1)\n    //DiffMicroseconds = Sql.DiffMicroseconds(startTime, endTime),//DATEDIFF(MICROSECOND,@P_0,@P_1)  Exception\n\n    AddYears = startTime.AddYears(1),//DATEADD(YEAR,1,@P_0)\n    AddMonths = startTime.AddMonths(1),//DATEADD(MONTH,1,@P_0)\n    AddDays = startTime.AddDays(1),//DATEADD(DAY,1,@P_0)\n    AddHours = startTime.AddHours(1),//DATEADD(HOUR,1,@P_0)\n    AddMinutes = startTime.AddMinutes(2),//DATEADD(MINUTE,2,@P_0)\n    AddSeconds = startTime.AddSeconds(120),//DATEADD(SECOND,120,@P_0)\n    AddMilliseconds = startTime.AddMilliseconds(20000),//DATEADD(MILLISECOND,20000,@P_0)\n\t\n    Now = DateTime.Now,//GETDATE()\n    UtcNow = DateTime.UtcNow,//GETUTCDATE()\n    Today = DateTime.Today,//CAST(GETDATE() AS DATE)\n    Date = DateTime.Now.Date,//CAST(GETDATE() AS DATE)\n    Year = DateTime.Now.Year,//DATEPART(YEAR,GETDATE())\n    Month = DateTime.Now.Month,//DATEPART(MONTH,GETDATE())\n    Day = DateTime.Now.Day,//DATEPART(DAY,GETDATE())\n    Hour = DateTime.Now.Hour,//DATEPART(HOUR,GETDATE())\n    Minute = DateTime.Now.Minute,//DATEPART(MINUTE,GETDATE())\n    Second = DateTime.Now.Second,//DATEPART(SECOND,GETDATE())\n    Millisecond = DateTime.Now.Millisecond,//DATEPART(MILLISECOND,GETDATE())\n    DayOfWeek = DateTime.Now.DayOfWeek,//(DATEPART(WEEKDAY,GETDATE()) - 1)\n\n    Int_Parse = int.Parse(\"1\"),//CAST(N'1' AS INT)\n    Int16_Parse = Int16.Parse(\"11\"),//CAST(N'11' AS SMALLINT)\n    Long_Parse = long.Parse(\"2\"),//CAST(N'2' AS BIGINT)\n    Double_Parse = double.Parse(\"3\"),//CAST(N'3' AS FLOAT)\n    Float_Parse = float.Parse(\"4\"),//CAST(N'4' AS REAL)\n    //Decimal_Parse = decimal.Parse(\"5\"),//CAST(N'5' AS DECIMAL)  ps: 'Decimal.Parse(string s)' is not supported now,because we don't know the precision and scale information.\n    Guid_Parse = Guid.Parse(\"D544BC4C-739E-4CD3-A3D3-7BF803FCE179\"),//CAST(N'D544BC4C-739E-4CD3-A3D3-7BF803FCE179' AS UNIQUEIDENTIFIER) AS [Guid_Parse]\n\n    Bool_Parse = bool.Parse(\"1\"),//CASE WHEN CAST(N'1' AS BIT) = CAST(1 AS BIT) THEN CAST(1 AS BIT) WHEN NOT (CAST(N'1' AS BIT) = CAST(1 AS BIT)) THEN CAST(0 AS BIT) ELSE NULL END AS [Bool_Parse]\n    DateTime_Parse = DateTime.Parse(\"1949-10-01\"),//CAST(N'1949-10-01' AS DATETIME) AS [DateTime_Parse]\n\n    B = a.Age == null ? false : a.Age > 1,\n}).ToList();",
+        "source": "README",
+        "lineStart": 208,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "C#",
+        "code": "IDbContext context = new MsSqlContext(DbHelper.ConnectionString);\n\n//return the key value\nint id = (int)context.Insert<User>(() => new User() { Name = \"lu\", Age = 18, Gender = Gender.Male, CityId = 1, OpTime = DateTime.Now });\n/*\n * INSERT INTO [Users]([Name],[Age],[Gender],[CityId],[OpTime]) VALUES(N'lu',18,1,1,GETDATE());SELECT @@IDENTITY\n */\n\n\nUser user = new User();\nuser.Name = \"lu\";\nuser.Age = 18;\nuser.Gender = Gender.Male;\nuser.CityId = 1;\nuser.OpTime = new DateTime(1970, 1, 1);\n\nuser = context.Insert(user);\n/*\n * String @P_0 = \"lu\";\n   Gender @P_1 = Male;\n   Int32 @P_2 = 18;\n   Int32 @P_3 = 1;\n   DateTime @P_4 = \"1970/1/1 0:00:00\";\n   INSERT INTO [Users]([Name],[Gender],[Age],[CityId],[OpTime]) VALUES(@P_0,@P_1,@P_2,@P_3,@P_4);SELECT @@IDENTITY\n */",
+        "source": "README",
+        "lineStart": 278,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "C#",
+        "code": "MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\ncontext.Update<User>(a => a.Id == 1, a => new User() { Name = a.Name, Age = a.Age + 1, Gender = Gender.Male, OpTime = DateTime.Now });\n/*\n * UPDATE [Users] SET [Name]=[Users].[Name],[Age]=([Users].[Age] + 1),[Gender]=1,[OpTime]=GETDATE() WHERE [Users].[Id] = 1\n */\n\ncontext.Update<User>(a => a.Gender == Gender.Woman, a => new User() { Age = a.Age - 1, OpTime = DateTime.Now });\n/*\n * UPDATE [Users] SET [Age]=([Users].[Age] - 1),[OpTime]=GETDATE() WHERE [Users].[Gender] = 2\n */\n\n\nUser user = new User();\nuser.Id = 1;\nuser.Name = \"lu\";\nuser.Age = 28;\nuser.Gender = Gender.Male;\nuser.OpTime = DateTime.Now;\n\ncontext.Update(user); //update all columns\n/*\n * String @P_0 = \"lu\";\n   Gender @P_1 = Male;\n   Int32 @P_2 = 28;\n   Nullable<Int32> @P_3 = NULL;\n   DateTime @P_4 = \"2016/7/8 11:28:27\";\n   Int32 @P_5 = 1;\n   UPDATE [Users] SET [Name]=@P_0,[Gender]=@P_1,[Age]=@P_2,[CityId]=@P_3,[OpTime]=@P_4 WHERE [Users].[Id] = @P_5\n */\n\ncontext.TrackEntity(user);//track entity\nuser.Name = user.Name + \"1\";\ncontext.Update(user);//update the column 'Name' only\n/*\n * String @P_0 = \"lu1\";\n   Int32 @P_1 = 1;\n   UPDATE [Users] SET [Name]=@P_0 WHERE [Users].[Id] = @P_1\n */",
+        "source": "README",
+        "lineStart": 306,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "C#",
+        "code": "MsSqlContext context = new MsSqlContext(DbHelper.ConnectionString);\n\ncontext.Delete<User>(a => a.Id == 1);\n/*\n * DELETE [Users] WHERE [Users].[Id] = 1\n */\n\ncontext.Delete<User>(a => a.Gender == null);\n/*\n * DELETE [Users] WHERE [Users].[Gender] IS NULL\n */\n \n \nUser user = new User();\nuser.Id = 1;\ncontext.Delete(user);\n/*\n * Int32 @P_0 = 1;\n   DELETE [Users] WHERE [Users].[Id] = @P_0\n */",
+        "source": "README",
+        "lineStart": 348,
+        "truncated": false
+      }
+    ]
+  }
+}

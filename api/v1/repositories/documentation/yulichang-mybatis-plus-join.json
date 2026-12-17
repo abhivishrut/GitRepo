@@ -1,0 +1,111 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-yulichang-mybatis-plus-join",
+    "slug": "yulichang-mybatis-plus-join",
+    "fullName": "yulichang/mybatis-plus-join",
+    "repositoryUrl": "https://github.com/yulichang/mybatis-plus-join",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/yulichang/mybatis-plus-join/master/README.md",
+      "bytes": 4134,
+      "truncated": false,
+      "content": "<!--suppress HtmlDeprecatedAttribute -->\r\n<p align=\"center\">\r\n  <a href=\"https://github.com/yulichang/mybatis-plus-join\" target=\"_blank\">\r\n   <img alt=\"Mybatis-Plus-Join-Logo\" src=\"https://github.com/yulichang/mybatis-plus-join/assets/33247410/f61a92d0-dc6e-463d-b431-61f469bd35f8\">\r\n  </a>\r\n</p>\r\n<h1 align=\"center\">MyBatis-Plus-Join</h1>\r\n<p align=\"center\">\r\n  为简化开发工作、提高生产率而生\r\n</p>\r\n<p align=\"center\">\r\n  <a href=\"https://central.sonatype.com/artifact/com.github.yulichang/mybatis-plus-join-boot-starter\">\r\n    <img alt=\"Maven central\" src=\"https://img.shields.io/maven-central/v/com.github.yulichang/mybatis-plus-join-boot-starter.svg?style=flat-square\">\r\n  </a>\r\n  <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">\r\n    <img alt=\"code style\" src=\"https://img.shields.io/badge/license-Apache%202-4EB1BA.svg?style=flat-square\">\r\n  </a>\r\n  <a href=\"https://github.com/yulichang/mybatis-plus-join\" target=\"_blank\">\r\n    <img src=\"https://img.shields.io/github/stars/yulichang/mybatis-plus-join\" alt=\"\"/>\r\n  </a>\r\n  <a href=\"https://gitee.com/yulichang/mybatis-plus-join\" target=\"_blank\">\r\n    <img src=\"https://gitee.com/yulichang/mybatis-plus-join/badge/star.svg?theme=dark\" alt=\"\"/>\r\n  </a>\r\n  <a href=\"https://gitcode.com/yulichang/mybatis-plus-join\" target=\"_blank\">\r\n    <img src=\"https://gitcode.com/yulichang/mybatis-plus-join/star/badge.svg\" alt=\"\"/>\r\n  </a>\r\n</p>\r\n<p align=\"center\">\r\n对 <a href=\"https://github.com/baomidou/mybatis-plus\" target=\"_blank\">MyBatis-Plus</a> 多表查询的扩展 |\r\n<a href=\"https://github.com/yulichang/mybatis-plus-join-demo\" target=\"_blank\">演示工程</a> |\r\n<a href=\"https://mybatis-plus-join.github.io\" target=\"_blank\">使用文档</a> |\r\n点个Star支持一下吧 (☆▽☆)\r\n</p>\r\n\r\n<p align=\"center\">\r\n可添加作者微信，咨询问题或提供意见与建议\r\n<br/>\r\n<img width=\"200px\" height=\"200px\" src=\"https://github.com/yulichang/mybatis-plus-join/assets/33247410/6a2aedfa-c67d-4691-9441-204f28b6c73d\"  alt=\"添加作者微信，备注MPJ，加入微信群\"/>\r\n</p>\r\n\r\n### <a href=\"https://mybatis-plus-join.github.io\" target=\"_blank\">使用文档WIKI</a>\r\n\r\n## 使用方法\r\n\r\n### 安装\r\n\r\n- Maven\r\n  ```xml\r\n  <dependency>\r\n      <groupId>com.github.yulichang</groupId>\r\n      <artifactId>mybatis-plus-join-boot-starter</artifactId>\r\n      <version>1.5.11</version>\r\n  </dependency>\r\n  ```\r\n- Gradle\r\n  ```\r\n   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11'\r\n  ```\r\n  或者clone代码到本地执行 `mvn install`, 再引入以上依赖  \r\n\r\n### 版本对应关系：\r\n| Mybatis-Plus-Join | Mybatis-Plus   |\r\n|-------------------|----------------|\r\n| 1.5.11            | 3.5.17+        |\r\n| 1.5.8.1           | 3.1.2 - 3.5.16 |\r\n\r\n### 使用\r\n\r\n* mapper继承MPJBaseMapper \r\n\r\n### Lambda形式用法（MPJLambdaWrapper）\r\n\r\n#### 简单的连表查询\r\n\r\n```java\r\nclass test {\r\n    @Resource\r\n    private UserMapper userMapper;\r\n\r\n    void testJoin() {\r\n        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)\r\n                .selectAll(UserDO.class)\r\n                .select(AddressDO::getTel)\r\n                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)\r\n                .eq(UserDO::getId, 1)\r\n                .like(AddressDO::getTel, \"1\");\r\n\r\n        //连表查询 返回自定义ResultType\r\n        List<UserDTO> list = userMapper.selectJoinList(UserDTO.class, wrapper);\r\n\r\n        //分页查询 （需要启用 mybatis plus 分页插件）\r\n        Page<UserDTO> listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper);\r\n    }\r\n}\r\n```\r\n\r\n对应sql\r\n\r\n```\r\nSELECT  \r\n    t.id, t.name, t.sex, t.head_img, \r\n    t1.tel\r\nFROM user t \r\n    LEFT JOIN address t1 ON t1.user_id = t.id\r\nWHERE ( t.id = ? AND t1.tel LIKE ? )\r\n```\r\n\r\n# <a href=\"https://mybatis-plus-join.github.io\" target=\"_blank\">完整使用文档 wiki</a>\r\n# 用爱发电\r\n<a href=\"https://mybatis-plus-join.github.io/pages/quickstart/support.html\" target=\"_blank\">\r\n  <img alt=\"支持一下mybatis-plus-join\" src=\"https://mybatis-plus-join.github.io/support.png\">\r\n</a>\r\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "<a href=\"https://mybatis-plus-join.github.io\" target=\"_blank\">使用文档WIKI</a>",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "使用方法",
+        "level": 2,
+        "markdown": "### 安装\n\n- Maven\n  ```xml\n  <dependency>\n      <groupId>com.github.yulichang</groupId>\n      <artifactId>mybatis-plus-join-boot-starter</artifactId>\n      <version>1.5.11</version>\n  </dependency>\n  ```\n- Gradle\n  ```\n   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11'\n  ```\n  或者clone代码到本地执行 `mvn install`, 再引入以上依赖  \n\n### 版本对应关系：\n| Mybatis-Plus-Join | Mybatis-Plus   |\n|-------------------|----------------|\n| 1.5.11            | 3.5.17+        |\n| 1.5.8.1           | 3.1.2 - 3.5.16 |\n\n### 使用\n\n* mapper继承MPJBaseMapper \n\n### Lambda形式用法（MPJLambdaWrapper）\n\n#### 简单的连表查询\n\n```java\nclass test {\n    @Resource\n    private UserMapper userMapper;\n\n    void testJoin() {\n        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)\n                .selectAll(UserDO.class)\n                .select(AddressDO::getTel)\n                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)\n                .eq(UserDO::getId, 1)\n                .like(AddressDO::getTel, \"1\");\n\n        //连表查询 返回自定义ResultType\n        List<UserDTO> list = userMapper.selectJoinList(UserDTO.class, wrapper);\n\n        //分页查询 （需要启用 mybatis plus 分页插件）\n        Page<UserDTO> listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper);\n    }\n}\n```\n\n对应sql\n\n```\nSELECT  \n    t.id, t.name, t.sex, t.head_img, \n    t1.tel\nFROM user t \n    LEFT JOIN address t1 ON t1.user_id = t.id\nWHERE ( t.id = ? AND t1.tel LIKE ? )\n```",
+        "plainText": "### 安装 - Maven xml com.github.yulichang mybatis-plus-join-boot-starter 1.5.11 - Gradle implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11' 或者clone代码到本地执行 mvn install, 再引入以上依赖 ### 版本对应关系： | Mybatis-Plus-Join | Mybatis-Plus | |-------------------|----------------| | 1.5.11 | 3.5.17+ | | 1.5.8.1 | 3.1.2 - 3.5.16 | ### 使用 * mapper继承MPJBaseMapper ### Lambda形式用法（MPJLambdaWrapper） #### 简单的连表查询 java class test { @Resource private UserMapper userMapper; void testJoin() { MPJLambdaWrapper wrapper = JoinWrappers.lambda(UserDO.class) .selectAll(UserDO.class) .select(AddressDO::getTel) .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId) .eq(UserDO::getId, 1) .like(AddressDO::getTel, \"1\"); //连表查询 返回自定义ResultType List list = userMapper.selectJoinList(UserDTO.class, wrapper); //分页查询 （需要启用 mybatis plus 分页插件） Page listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper); } } 对应sql SELECT t.id, t.name, t.sex, t.head_img, t1.tel FROM user t LEFT JOIN address t1 ON t1.user_id = t.id WHERE ( t.id = ? AND t1.tel LIKE ? )"
+      },
+      {
+        "title": "安装",
+        "level": 3,
+        "markdown": "- Maven\n  ```xml\n  <dependency>\n      <groupId>com.github.yulichang</groupId>\n      <artifactId>mybatis-plus-join-boot-starter</artifactId>\n      <version>1.5.11</version>\n  </dependency>\n  ```\n- Gradle\n  ```\n   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11'\n  ```\n  或者clone代码到本地执行 `mvn install`, 再引入以上依赖",
+        "plainText": "- Maven xml com.github.yulichang mybatis-plus-join-boot-starter 1.5.11 - Gradle implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11' 或者clone代码到本地执行 mvn install, 再引入以上依赖"
+      },
+      {
+        "title": "版本对应关系：",
+        "level": 3,
+        "markdown": "| Mybatis-Plus-Join | Mybatis-Plus   |\n|-------------------|----------------|\n| 1.5.11            | 3.5.17+        |\n| 1.5.8.1           | 3.1.2 - 3.5.16 |",
+        "plainText": "| Mybatis-Plus-Join | Mybatis-Plus | |-------------------|----------------| | 1.5.11 | 3.5.17+ | | 1.5.8.1 | 3.1.2 - 3.5.16 |"
+      },
+      {
+        "title": "使用",
+        "level": 3,
+        "markdown": "* mapper继承MPJBaseMapper",
+        "plainText": "* mapper继承MPJBaseMapper"
+      },
+      {
+        "title": "Lambda形式用法（MPJLambdaWrapper）",
+        "level": 3,
+        "markdown": "#### 简单的连表查询\n\n```java\nclass test {\n    @Resource\n    private UserMapper userMapper;\n\n    void testJoin() {\n        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)\n                .selectAll(UserDO.class)\n                .select(AddressDO::getTel)\n                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)\n                .eq(UserDO::getId, 1)\n                .like(AddressDO::getTel, \"1\");\n\n        //连表查询 返回自定义ResultType\n        List<UserDTO> list = userMapper.selectJoinList(UserDTO.class, wrapper);\n\n        //分页查询 （需要启用 mybatis plus 分页插件）\n        Page<UserDTO> listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper);\n    }\n}\n```\n\n对应sql\n\n```\nSELECT  \n    t.id, t.name, t.sex, t.head_img, \n    t1.tel\nFROM user t \n    LEFT JOIN address t1 ON t1.user_id = t.id\nWHERE ( t.id = ? AND t1.tel LIKE ? )\n```",
+        "plainText": "#### 简单的连表查询 java class test { @Resource private UserMapper userMapper; void testJoin() { MPJLambdaWrapper wrapper = JoinWrappers.lambda(UserDO.class) .selectAll(UserDO.class) .select(AddressDO::getTel) .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId) .eq(UserDO::getId, 1) .like(AddressDO::getTel, \"1\"); //连表查询 返回自定义ResultType List list = userMapper.selectJoinList(UserDTO.class, wrapper); //分页查询 （需要启用 mybatis plus 分页插件） Page listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper); } } 对应sql SELECT t.id, t.name, t.sex, t.head_img, t1.tel FROM user t LEFT JOIN address t1 ON t1.user_id = t.id WHERE ( t.id = ? AND t1.tel LIKE ? )"
+      },
+      {
+        "title": "简单的连表查询",
+        "level": 4,
+        "markdown": "```java\nclass test {\n    @Resource\n    private UserMapper userMapper;\n\n    void testJoin() {\n        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)\n                .selectAll(UserDO.class)\n                .select(AddressDO::getTel)\n                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)\n                .eq(UserDO::getId, 1)\n                .like(AddressDO::getTel, \"1\");\n\n        //连表查询 返回自定义ResultType\n        List<UserDTO> list = userMapper.selectJoinList(UserDTO.class, wrapper);\n\n        //分页查询 （需要启用 mybatis plus 分页插件）\n        Page<UserDTO> listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper);\n    }\n}\n```\n\n对应sql\n\n```\nSELECT  \n    t.id, t.name, t.sex, t.head_img, \n    t1.tel\nFROM user t \n    LEFT JOIN address t1 ON t1.user_id = t.id\nWHERE ( t.id = ? AND t1.tel LIKE ? )\n```",
+        "plainText": "java class test { @Resource private UserMapper userMapper; void testJoin() { MPJLambdaWrapper wrapper = JoinWrappers.lambda(UserDO.class) .selectAll(UserDO.class) .select(AddressDO::getTel) .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId) .eq(UserDO::getId, 1) .like(AddressDO::getTel, \"1\"); //连表查询 返回自定义ResultType List list = userMapper.selectJoinList(UserDTO.class, wrapper); //分页查询 （需要启用 mybatis plus 分页插件） Page listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper); } } 对应sql SELECT t.id, t.name, t.sex, t.head_img, t1.tel FROM user t LEFT JOIN address t1 ON t1.user_id = t.id WHERE ( t.id = ? AND t1.tel LIKE ? )"
+      },
+      {
+        "title": "<a href=\"https://mybatis-plus-join.github.io\" target=\"_blank\">完整使用文档 wiki</a>",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "用爱发电",
+        "level": 1,
+        "markdown": "<a href=\"https://mybatis-plus-join.github.io/pages/quickstart/support.html\" target=\"_blank\">\n  <img alt=\"支持一下mybatis-plus-join\" src=\"https://mybatis-plus-join.github.io/support.png\">\n</a>",
+        "plainText": ""
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "xml",
+        "code": "  <dependency>\n      <groupId>com.github.yulichang</groupId>\n      <artifactId>mybatis-plus-join-boot-starter</artifactId>\n      <version>1.5.11</version>\n  </dependency>",
+        "lineStart": 49,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11'",
+        "lineStart": 57,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "class test {\n    @Resource\n    private UserMapper userMapper;\n\n    void testJoin() {\n        MPJLambdaWrapper<UserDO> wrapper = JoinWrappers.lambda(UserDO.class)\n                .selectAll(UserDO.class)\n                .select(AddressDO::getTel)\n                .leftJoin(AddressDO.class, AddressDO::getUserId, UserDO::getId)\n                .eq(UserDO::getId, 1)\n                .like(AddressDO::getTel, \"1\");\n\n        //连表查询 返回自定义ResultType\n        List<UserDTO> list = userMapper.selectJoinList(UserDTO.class, wrapper);\n\n        //分页查询 （需要启用 mybatis plus 分页插件）\n        Page<UserDTO> listPage = userMapper.selectJoinPage(new Page<>(2, 10), UserDTO.class, wrapper);\n    }\n}",
+        "lineStart": 76,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "SELECT  \n    t.id, t.name, t.sex, t.head_img, \n    t1.tel\nFROM user t \n    LEFT JOIN address t1 ON t1.user_id = t.id\nWHERE ( t.id = ? AND t1.tel LIKE ? )",
+        "lineStart": 100,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

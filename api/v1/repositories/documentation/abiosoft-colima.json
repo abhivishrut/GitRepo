@@ -1,0 +1,303 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-abiosoft-colima",
+    "slug": "abiosoft-colima",
+    "fullName": "abiosoft/colima",
+    "repositoryUrl": "https://github.com/abiosoft/colima",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/main/README.md",
+      "bytes": 7092,
+      "truncated": false,
+      "content": "![colima-logo](colima.png)\n\n## Colima - container runtimes on macOS (and Linux) with minimal setup.\n\n[![Go](https://github.com/abiosoft/colima/actions/workflows/go.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/go.yml)\n[![Integration](https://github.com/abiosoft/colima/actions/workflows/linux-integration.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/linux-integration.yml)\n[![Integration](https://github.com/abiosoft/colima/actions/workflows/macos-integration.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/macos-integration.yml)\n[![Go Report Card](https://goreportcard.com/badge/github.com/abiosoft/colima)](https://goreportcard.com/report/github.com/abiosoft/colima)\n\n![Demonstration](colima.gif)\n\n**Website & Documentation:** [colima.run](https://colima.run) | [colima.run/docs](https://colima.run/docs/)\n\n## Features\n\nSupport for Intel and Apple Silicon macOS, and Linux\n\n- Simple CLI interface with sensible defaults\n- Automatic Port Forwarding\n- Volume mounts\n- Multiple instances\n- Support for multiple container runtimes\n  - [Docker](https://docker.com) (with optional Kubernetes)\n  - [Containerd](https://containerd.io) (with optional Kubernetes)\n  - [Incus](https://linuxcontainers.org/incus) (containers and virtual machines)\n- GPU accelerated containers for AI workloads\n\n## Getting Started\n\n### Installation\n\nColima is available on Homebrew, MacPorts, Nix and [Mise](http://github.com/jdx/mise). Check [here](docs/INSTALL.md) for other installation options.\n\n```sh\n# Homebrew\nbrew install colima\n\n# MacPorts\nsudo port install colima\n\n# Nix\nnix-env -iA nixpkgs.colima\n\n# Mise\nmise use -g colima@latest\n\n```\n\nOr stay on the bleeding edge (only Homebrew)\n\n```\nbrew install --HEAD colima\n```\n\n## Usage\n\nStart Colima with defaults\n\n```\ncolima start\n```\n\nFor more usage options\n\n```\ncolima --help\ncolima start --help\n```\n\nOr use a config file\n\n```\ncolima start --edit\n```\n\n## Runtimes\n\nOn initial startup, Colima initiates with a user specified runtime that defaults to Docker.\n\n### Docker\n\nDocker client is required for Docker runtime. Installable with `brew install docker`.\n\n```\ncolima start\ndocker run hello-world\ndocker ps\n```\n\nYou can use the `docker` client on macOS after `colima start` with no additional setup.\n\n### Containerd\n\n`colima start --runtime containerd` starts and setup Containerd. You can use `colima nerdctl` to interact with\nContainerd using [nerdctl](https://github.com/containerd/nerdctl).\n\n```\ncolima start --runtime containerd\nnerdctl run hello-world\nnerdctl ps\n```\n\nIt is recommended to run `colima nerdctl install` to install `nerdctl` alias script in $PATH.\n\n### Kubernetes\n\nkubectl is required for Kubernetes. Installable with `brew install kubectl`.\n\nTo enable Kubernetes, start Colima with `--kubernetes` flag.\n\n```\ncolima start --kubernetes\nkubectl run caddy --image=caddy\nkubectl get pods\n```\n\n#### Interacting with Image Registry\n\nFor Docker runtime, images built or pulled with Docker are accessible to Kubernetes.\n\nFor Containerd runtime, images built or pulled in the `k8s.io` namespace are accessible to Kubernetes.\n\n### Incus\n\n<small>**Requires v0.7.0**</small>\n\n\nIncus client is required for Incus runtime. Installable with brew `brew install incus`.\n\n`colima start --runtime incus` starts and setup Incus.\n\n```\ncolima start --runtime incus\nincus launch images:alpine/edge\nincus list\n```\n\nYou can use the `incus` client on macOS after `colima start` with no additional setup.\n\n**Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices.\n\n### AI Models (GPU Accelerated)\n\n<small>**Requires v0.10.0, Apple Silicon and macOS 13+**</small>\n\nColima supports GPU accelerated containers for AI workloads using the `krunkit` VM type.\n\n**Note:** To use krunkit with colima, ensure it is installed.  Please follow their [installation instructions](https://github.com/containers/krunkit#installation)\n\nSetup and use a model.\n\n```\ncolima start --runtime docker --vm-type krunkit\ncolima model run gemma3\n```\n\nColima supports two model runner backends:\n\n- **Docker Model Runner** (default) — supports [Docker AI Registry](https://hub.docker.com/u/ai) and [HuggingFace](https://huggingface.co).\n- **Ramalama** — supports [HuggingFace](https://huggingface.co) and [Ollama](https://ollama.com) registries.\n\nThe default registry is the Docker AI Registry. Models can be run by name without a prefix:\n\n```sh\ncolima model run gemma3\ncolima model run llama3.2\n# HuggingFace (Docker Model Runner)\ncolima model run hf.co/microsoft/Phi-3-mini-4k-instruct-gguf\n# Ollama (requires ramalama runner)\ncolima model run ollama://gemma3 --runner ramalama\n```\n\nSee the [AI Workloads documentation](https://colima.run/docs/ai/) for more details.\n\n### Customizing the VM\n\nThe default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage.\n\nThe VM can be customized either by passing additional flags to `colima start`.\ne.g. `--cpu`, `--memory`, `--disk`, `--runtime`.\nOr by editing the config file with `colima start --edit`.\n\n**NOTE**: Disk size can be increased after the VM is created.\n\n#### Customization Examples\n\n- create VM with 1CPU, 2GiB memory and 10GiB storage.\n\n  ```\n  colima start --cpu 1 --memory 2 --disk 10\n  ```\n\n- modify an existing VM to 4CPUs and 8GiB memory.\n\n  ```\n  colima stop\n  colima start --cpu 4 --memory 8\n  ```\n\n- create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon.\n\n  ```\n  colima start --vm-type=vz --vz-rosetta\n  ```\n\n## Project Goal\n\nTo provide container runtimes on macOS with minimal setup.\n\n## What is with the name?\n\nColima means Containers on [Lima](https://github.com/lima-vm/lima).\n\nSince Lima is aka Linux Machines. By transitivity, Colima can also mean Containers on Linux Machines.\n\n## And the Logo?\n\nThe logo was contributed by [Daniel Hodvogner](https://github.com/dhodvogner). Check [this issue](https://github.com/abiosoft/colima/issues/781) for more.\n\n## Troubleshooting and FAQs\n\nCheck [here](docs/FAQ.md) for Frequently Asked Questions, or visit the [online FAQ](https://colima.run/docs/faq/) for a searchable version.\n\n## How to Contribute?\n\nCheck [here](docs/CONTRIBUTE.md) for the instructions on contributing to the project.\n\n## Community\n- [GitHub Discussions](https://github.com/abiosoft/colima/discussions)\n- [GitHub Issues](https://github.com/abiosoft/colima/issues)\n- [Announcements](https://colima.run/announcements/)\n- `#colima` channel in the CNCF Slack\n  - New account: <https://slack.cncf.io/>\n  - Login: <https://cloud-native.slack.com/>\n\n## License\n\nMIT\n\n\n## Sponsoring the Project\n\nIf you (or your company) are benefiting from the project and would like to support the contributors, kindly sponsor.\n\n- [Github Sponsors](https://github.com/sponsors/abiosoft)\n- [Buy me a coffee](https://www.buymeacoffee.com/abiosoft)\n- [Patreon](https://patreon.com/colima)\n\n---\n\n[<img src=\"https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png\" style=\"max-height: 150px\"/>](https://macstadium.com)\n\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/abiosoft/colima/main/SECURITY.md",
+        "content": "Thanks for helping make Colima safe for everyone.\n\n## Security\n\nWe take the security of Colima seriously.\n\nWe will ensure that your finding gets passed along to the appropriate maintainers for remediation. \n\n## Reporting Security Issues\n\nIf you believe you have found a security vulnerability in this repository, please report it to us through coordinated disclosure.\n\n**Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.**\n\nInstead, please send an email to git[@]abiosoft.com.\n\nPlease include as much of the information listed below as you can to help us better understand and resolve the issue:\n\n  * The type of issue (e.g., buffer overflow, SQL injection, or cross-site scripting)\n  * Full paths of source file(s) related to the manifestation of the issue\n  * The location of the affected source code (tag/branch/commit or direct URL)\n  * Any special configuration required to reproduce the issue\n  * Step-by-step instructions to reproduce the issue\n  * Proof-of-concept or exploit code (if possible)\n  * Impact of the issue, including how an attacker might exploit the issue\n\nThis information will help us triage your report more quickly.\n",
+        "bytes": 1199,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Colima - container runtimes on macOS (and Linux) with minimal setup.",
+        "level": 2,
+        "markdown": "[![Go](https://github.com/abiosoft/colima/actions/workflows/go.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/go.yml)\n[![Integration](https://github.com/abiosoft/colima/actions/workflows/linux-integration.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/linux-integration.yml)\n[![Integration](https://github.com/abiosoft/colima/actions/workflows/macos-integration.yml/badge.svg)](https://github.com/abiosoft/colima/actions/workflows/macos-integration.yml)\n[![Go Report Card](https://goreportcard.com/badge/github.com/abiosoft/colima)](https://goreportcard.com/report/github.com/abiosoft/colima)\n\n![Demonstration](colima.gif)\n\n**Website & Documentation:** [colima.run](https://colima.run) | [colima.run/docs](https://colima.run/docs/)",
+        "plainText": "**Website & Documentation:** colima.run | colima.run/docs"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "Support for Intel and Apple Silicon macOS, and Linux\n\n- Simple CLI interface with sensible defaults\n- Automatic Port Forwarding\n- Volume mounts\n- Multiple instances\n- Support for multiple container runtimes\n  - [Docker](https://docker.com) (with optional Kubernetes)\n  - [Containerd](https://containerd.io) (with optional Kubernetes)\n  - [Incus](https://linuxcontainers.org/incus) (containers and virtual machines)\n- GPU accelerated containers for AI workloads",
+        "plainText": "Support for Intel and Apple Silicon macOS, and Linux - Simple CLI interface with sensible defaults - Automatic Port Forwarding - Volume mounts - Multiple instances - Support for multiple container runtimes - Docker (with optional Kubernetes) - Containerd (with optional Kubernetes) - Incus (containers and virtual machines) - GPU accelerated containers for AI workloads"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "### Installation\n\nColima is available on Homebrew, MacPorts, Nix and [Mise](http://github.com/jdx/mise). Check [here](docs/INSTALL.md) for other installation options.\n\n```sh",
+        "plainText": "### Installation Colima is available on Homebrew, MacPorts, Nix and Mise. Check here for other installation options. sh"
+      },
+      {
+        "title": "Installation",
+        "level": 3,
+        "markdown": "Colima is available on Homebrew, MacPorts, Nix and [Mise](http://github.com/jdx/mise). Check [here](docs/INSTALL.md) for other installation options.\n\n```sh",
+        "plainText": "Colima is available on Homebrew, MacPorts, Nix and Mise. Check here for other installation options. sh"
+      },
+      {
+        "title": "Homebrew",
+        "level": 1,
+        "markdown": "brew install colima",
+        "plainText": "brew install colima"
+      },
+      {
+        "title": "MacPorts",
+        "level": 1,
+        "markdown": "sudo port install colima",
+        "plainText": "sudo port install colima"
+      },
+      {
+        "title": "Nix",
+        "level": 1,
+        "markdown": "nix-env -iA nixpkgs.colima",
+        "plainText": "nix-env -iA nixpkgs.colima"
+      },
+      {
+        "title": "Mise",
+        "level": 1,
+        "markdown": "mise use -g colima@latest\n\n```\n\nOr stay on the bleeding edge (only Homebrew)\n\n```\nbrew install --HEAD colima\n```\n\n## Usage\n\nStart Colima with defaults\n\n```\ncolima start\n```\n\nFor more usage options\n\n```\ncolima --help\ncolima start --help\n```\n\nOr use a config file\n\n```\ncolima start --edit\n```\n\n## Runtimes\n\nOn initial startup, Colima initiates with a user specified runtime that defaults to Docker.\n\n### Docker\n\nDocker client is required for Docker runtime. Installable with `brew install docker`.\n\n```\ncolima start\ndocker run hello-world\ndocker ps\n```\n\nYou can use the `docker` client on macOS after `colima start` with no additional setup.\n\n### Containerd\n\n`colima start --runtime containerd` starts and setup Containerd. You can use `colima nerdctl` to interact with\nContainerd using [nerdctl](https://github.com/containerd/nerdctl).\n\n```\ncolima start --runtime containerd\nnerdctl run hello-world\nnerdctl ps\n```\n\nIt is recommended to run `colima nerdctl install` to install `nerdctl` alias script in $PATH.\n\n### Kubernetes\n\nkubectl is required for Kubernetes. Installable with `brew install kubectl`.\n\nTo enable Kubernetes, start Colima with `--kubernetes` flag.\n\n```\ncolima start --kubernetes\nkubectl run caddy --image=caddy\nkubectl get pods\n```\n\n#### Interacting with Image Registry\n\nFor Docker runtime, images built or pulled with Docker are accessible to Kubernetes.\n\nFor Containerd runtime, images built or pulled in the `k8s.io` namespace are accessible to Kubernetes.\n\n### Incus\n\n<small>**Requires v0.7.0**</small>\n\n\nIncus client is required for Incus runtime. Installable with brew `brew install incus`.\n\n`colima start --runtime incus` starts and setup Incus.\n\n```\ncolima start --runtime incus\nincus launch images:alpine/edge\nincus list\n```\n\nYou can use the `incus` client on macOS after `colima start` with no additional setup.\n\n**Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices.\n\n### AI Models (GPU Accelerated)\n\n<small>**Requires v0.10.0, Apple Silicon and macOS 13+**</small>\n\nColima supports GPU accelerated containers for AI workloads using the `krunkit` VM type.\n\n**Note:** To use krunkit with colima, ensure it is installed.  Please follow their [installation instructions](https://github.com/containers/krunkit#installation)\n\nSetup and use a model.\n\n```\ncolima start --runtime docker --vm-type krunkit\ncolima model run gemma3\n```\n\nColima supports two model runner backends:\n\n- **Docker Model Runner** (default) — supports [Docker AI Registry](https://hub.docker.com/u/ai) and [HuggingFace](https://huggingface.co).\n- **Ramalama** — supports [HuggingFace](https://huggingface.co) and [Ollama](https://ollama.com) registries.\n\nThe default registry is the Docker AI Registry. Models can be run by name without a prefix:\n\n```sh\ncolima model run gemma3\ncolima model run llama3.2",
+        "plainText": "mise use -g colima@latest Or stay on the bleeding edge (only Homebrew) brew install --HEAD colima ## Usage Start Colima with defaults colima start For more usage options colima --help colima start --help Or use a config file colima start --edit ## Runtimes On initial startup, Colima initiates with a user specified runtime that defaults to Docker. ### Docker Docker client is required for Docker runtime. Installable with brew install docker. colima start docker run hello-world docker ps You can use the docker client on macOS after colima start with no additional setup. ### Containerd colima start --runtime containerd starts and setup Containerd. You can use colima nerdctl to interact with Containerd using nerdctl. colima start --runtime containerd nerdctl run hello-world nerdctl ps It is recommended to run colima nerdctl install to install nerdctl alias script in $PATH. ### Kubernetes kubectl is required for Kubernetes. Installable with brew install kubectl. To enable Kubernetes, start Colima with --kubernetes flag. colima start --kubernetes kubectl run caddy --image=caddy kubectl get pods #### Interacting with Image Registry For Docker runtime, images built or pulled with Docker are accessible to Kubernetes. For Containerd runtime, images built or pulled in the k8s.io namespace are accessible to Kubernetes. ### Incus **Requires v0.7.0** Incus client is required for Incus runtime. Installable with brew brew install incus. colima start --runtime incus starts and setup Incus. colima start --runtime incus incus launch images:alpine/edge incus list You can use the incus client on macOS after colima start with no additional setup. **Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices. ### AI Models (GPU Accelerated) **Requires v0.10.0, Apple Silicon and macOS 13+** Colima supports GPU accelerated containers for AI workloads using the krunkit VM type. **Note:** To use krunkit with colima, ensure it is installed. Please follow their installation instructions Setup and use a model. colima start --runtime docker --vm-type krunkit colima model run gemma3 Colima supports two model runner backends: - **Docker Model Runner** (default) — supports Docker AI Registry and HuggingFace. - **Ramalama** — supports HuggingFace and Ollama registries. The default registry is the Docker AI Registry. Models can be run by name without a prefix: sh colima model run gemma3 colima model run llama3.2"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Start Colima with defaults\n\n```\ncolima start\n```\n\nFor more usage options\n\n```\ncolima --help\ncolima start --help\n```\n\nOr use a config file\n\n```\ncolima start --edit\n```",
+        "plainText": "Start Colima with defaults colima start For more usage options colima --help colima start --help Or use a config file colima start --edit"
+      },
+      {
+        "title": "Runtimes",
+        "level": 2,
+        "markdown": "On initial startup, Colima initiates with a user specified runtime that defaults to Docker.\n\n### Docker\n\nDocker client is required for Docker runtime. Installable with `brew install docker`.\n\n```\ncolima start\ndocker run hello-world\ndocker ps\n```\n\nYou can use the `docker` client on macOS after `colima start` with no additional setup.\n\n### Containerd\n\n`colima start --runtime containerd` starts and setup Containerd. You can use `colima nerdctl` to interact with\nContainerd using [nerdctl](https://github.com/containerd/nerdctl).\n\n```\ncolima start --runtime containerd\nnerdctl run hello-world\nnerdctl ps\n```\n\nIt is recommended to run `colima nerdctl install` to install `nerdctl` alias script in $PATH.\n\n### Kubernetes\n\nkubectl is required for Kubernetes. Installable with `brew install kubectl`.\n\nTo enable Kubernetes, start Colima with `--kubernetes` flag.\n\n```\ncolima start --kubernetes\nkubectl run caddy --image=caddy\nkubectl get pods\n```\n\n#### Interacting with Image Registry\n\nFor Docker runtime, images built or pulled with Docker are accessible to Kubernetes.\n\nFor Containerd runtime, images built or pulled in the `k8s.io` namespace are accessible to Kubernetes.\n\n### Incus\n\n<small>**Requires v0.7.0**</small>\n\n\nIncus client is required for Incus runtime. Installable with brew `brew install incus`.\n\n`colima start --runtime incus` starts and setup Incus.\n\n```\ncolima start --runtime incus\nincus launch images:alpine/edge\nincus list\n```\n\nYou can use the `incus` client on macOS after `colima start` with no additional setup.\n\n**Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices.\n\n### AI Models (GPU Accelerated)\n\n<small>**Requires v0.10.0, Apple Silicon and macOS 13+**</small>\n\nColima supports GPU accelerated containers for AI workloads using the `krunkit` VM type.\n\n**Note:** To use krunkit with colima, ensure it is installed.  Please follow their [installation instructions](https://github.com/containers/krunkit#installation)\n\nSetup and use a model.\n\n```\ncolima start --runtime docker --vm-type krunkit\ncolima model run gemma3\n```\n\nColima supports two model runner backends:\n\n- **Docker Model Runner** (default) — supports [Docker AI Registry](https://hub.docker.com/u/ai) and [HuggingFace](https://huggingface.co).\n- **Ramalama** — supports [HuggingFace](https://huggingface.co) and [Ollama](https://ollama.com) registries.\n\nThe default registry is the Docker AI Registry. Models can be run by name without a prefix:\n\n```sh\ncolima model run gemma3\ncolima model run llama3.2",
+        "plainText": "On initial startup, Colima initiates with a user specified runtime that defaults to Docker. ### Docker Docker client is required for Docker runtime. Installable with brew install docker. colima start docker run hello-world docker ps You can use the docker client on macOS after colima start with no additional setup. ### Containerd colima start --runtime containerd starts and setup Containerd. You can use colima nerdctl to interact with Containerd using nerdctl. colima start --runtime containerd nerdctl run hello-world nerdctl ps It is recommended to run colima nerdctl install to install nerdctl alias script in $PATH. ### Kubernetes kubectl is required for Kubernetes. Installable with brew install kubectl. To enable Kubernetes, start Colima with --kubernetes flag. colima start --kubernetes kubectl run caddy --image=caddy kubectl get pods #### Interacting with Image Registry For Docker runtime, images built or pulled with Docker are accessible to Kubernetes. For Containerd runtime, images built or pulled in the k8s.io namespace are accessible to Kubernetes. ### Incus **Requires v0.7.0** Incus client is required for Incus runtime. Installable with brew brew install incus. colima start --runtime incus starts and setup Incus. colima start --runtime incus incus launch images:alpine/edge incus list You can use the incus client on macOS after colima start with no additional setup. **Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices. ### AI Models (GPU Accelerated) **Requires v0.10.0, Apple Silicon and macOS 13+** Colima supports GPU accelerated containers for AI workloads using the krunkit VM type. **Note:** To use krunkit with colima, ensure it is installed. Please follow their installation instructions Setup and use a model. colima start --runtime docker --vm-type krunkit colima model run gemma3 Colima supports two model runner backends: - **Docker Model Runner** (default) — supports Docker AI Registry and HuggingFace. - **Ramalama** — supports HuggingFace and Ollama registries. The default registry is the Docker AI Registry. Models can be run by name without a prefix: sh colima model run gemma3 colima model run llama3.2"
+      },
+      {
+        "title": "Docker",
+        "level": 3,
+        "markdown": "Docker client is required for Docker runtime. Installable with `brew install docker`.\n\n```\ncolima start\ndocker run hello-world\ndocker ps\n```\n\nYou can use the `docker` client on macOS after `colima start` with no additional setup.",
+        "plainText": "Docker client is required for Docker runtime. Installable with brew install docker. colima start docker run hello-world docker ps You can use the docker client on macOS after colima start with no additional setup."
+      },
+      {
+        "title": "Containerd",
+        "level": 3,
+        "markdown": "`colima start --runtime containerd` starts and setup Containerd. You can use `colima nerdctl` to interact with\nContainerd using [nerdctl](https://github.com/containerd/nerdctl).\n\n```\ncolima start --runtime containerd\nnerdctl run hello-world\nnerdctl ps\n```\n\nIt is recommended to run `colima nerdctl install` to install `nerdctl` alias script in $PATH.",
+        "plainText": "colima start --runtime containerd starts and setup Containerd. You can use colima nerdctl to interact with Containerd using nerdctl. colima start --runtime containerd nerdctl run hello-world nerdctl ps It is recommended to run colima nerdctl install to install nerdctl alias script in $PATH."
+      },
+      {
+        "title": "Kubernetes",
+        "level": 3,
+        "markdown": "kubectl is required for Kubernetes. Installable with `brew install kubectl`.\n\nTo enable Kubernetes, start Colima with `--kubernetes` flag.\n\n```\ncolima start --kubernetes\nkubectl run caddy --image=caddy\nkubectl get pods\n```\n\n#### Interacting with Image Registry\n\nFor Docker runtime, images built or pulled with Docker are accessible to Kubernetes.\n\nFor Containerd runtime, images built or pulled in the `k8s.io` namespace are accessible to Kubernetes.",
+        "plainText": "kubectl is required for Kubernetes. Installable with brew install kubectl. To enable Kubernetes, start Colima with --kubernetes flag. colima start --kubernetes kubectl run caddy --image=caddy kubectl get pods #### Interacting with Image Registry For Docker runtime, images built or pulled with Docker are accessible to Kubernetes. For Containerd runtime, images built or pulled in the k8s.io namespace are accessible to Kubernetes."
+      },
+      {
+        "title": "Interacting with Image Registry",
+        "level": 4,
+        "markdown": "For Docker runtime, images built or pulled with Docker are accessible to Kubernetes.\n\nFor Containerd runtime, images built or pulled in the `k8s.io` namespace are accessible to Kubernetes.",
+        "plainText": "For Docker runtime, images built or pulled with Docker are accessible to Kubernetes. For Containerd runtime, images built or pulled in the k8s.io namespace are accessible to Kubernetes."
+      },
+      {
+        "title": "Incus",
+        "level": 3,
+        "markdown": "<small>**Requires v0.7.0**</small>\n\n\nIncus client is required for Incus runtime. Installable with brew `brew install incus`.\n\n`colima start --runtime incus` starts and setup Incus.\n\n```\ncolima start --runtime incus\nincus launch images:alpine/edge\nincus list\n```\n\nYou can use the `incus` client on macOS after `colima start` with no additional setup.\n\n**Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices.",
+        "plainText": "**Requires v0.7.0** Incus client is required for Incus runtime. Installable with brew brew install incus. colima start --runtime incus starts and setup Incus. colima start --runtime incus incus launch images:alpine/edge incus list You can use the incus client on macOS after colima start with no additional setup. **Note:** Running virtual machines on Incus is only supported on m3 or newer Apple Silicon devices."
+      },
+      {
+        "title": "AI Models (GPU Accelerated)",
+        "level": 3,
+        "markdown": "<small>**Requires v0.10.0, Apple Silicon and macOS 13+**</small>\n\nColima supports GPU accelerated containers for AI workloads using the `krunkit` VM type.\n\n**Note:** To use krunkit with colima, ensure it is installed.  Please follow their [installation instructions](https://github.com/containers/krunkit#installation)\n\nSetup and use a model.\n\n```\ncolima start --runtime docker --vm-type krunkit\ncolima model run gemma3\n```\n\nColima supports two model runner backends:\n\n- **Docker Model Runner** (default) — supports [Docker AI Registry](https://hub.docker.com/u/ai) and [HuggingFace](https://huggingface.co).\n- **Ramalama** — supports [HuggingFace](https://huggingface.co) and [Ollama](https://ollama.com) registries.\n\nThe default registry is the Docker AI Registry. Models can be run by name without a prefix:\n\n```sh\ncolima model run gemma3\ncolima model run llama3.2",
+        "plainText": "**Requires v0.10.0, Apple Silicon and macOS 13+** Colima supports GPU accelerated containers for AI workloads using the krunkit VM type. **Note:** To use krunkit with colima, ensure it is installed. Please follow their installation instructions Setup and use a model. colima start --runtime docker --vm-type krunkit colima model run gemma3 Colima supports two model runner backends: - **Docker Model Runner** (default) — supports Docker AI Registry and HuggingFace. - **Ramalama** — supports HuggingFace and Ollama registries. The default registry is the Docker AI Registry. Models can be run by name without a prefix: sh colima model run gemma3 colima model run llama3.2"
+      },
+      {
+        "title": "HuggingFace (Docker Model Runner)",
+        "level": 1,
+        "markdown": "colima model run hf.co/microsoft/Phi-3-mini-4k-instruct-gguf",
+        "plainText": "colima model run hf.co/microsoft/Phi-3-mini-4k-instruct-gguf"
+      },
+      {
+        "title": "Ollama (requires ramalama runner)",
+        "level": 1,
+        "markdown": "colima model run ollama://gemma3 --runner ramalama\n```\n\nSee the [AI Workloads documentation](https://colima.run/docs/ai/) for more details.\n\n### Customizing the VM\n\nThe default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage.\n\nThe VM can be customized either by passing additional flags to `colima start`.\ne.g. `--cpu`, `--memory`, `--disk`, `--runtime`.\nOr by editing the config file with `colima start --edit`.\n\n**NOTE**: Disk size can be increased after the VM is created.\n\n#### Customization Examples\n\n- create VM with 1CPU, 2GiB memory and 10GiB storage.\n\n  ```\n  colima start --cpu 1 --memory 2 --disk 10\n  ```\n\n- modify an existing VM to 4CPUs and 8GiB memory.\n\n  ```\n  colima stop\n  colima start --cpu 4 --memory 8\n  ```\n\n- create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon.\n\n  ```\n  colima start --vm-type=vz --vz-rosetta\n  ```\n\n## Project Goal\n\nTo provide container runtimes on macOS with minimal setup.\n\n## What is with the name?\n\nColima means Containers on [Lima](https://github.com/lima-vm/lima).\n\nSince Lima is aka Linux Machines. By transitivity, Colima can also mean Containers on Linux Machines.\n\n## And the Logo?\n\nThe logo was contributed by [Daniel Hodvogner](https://github.com/dhodvogner). Check [this issue](https://github.com/abiosoft/colima/issues/781) for more.\n\n## Troubleshooting and FAQs\n\nCheck [here](docs/FAQ.md) for Frequently Asked Questions, or visit the [online FAQ](https://colima.run/docs/faq/) for a searchable version.\n\n## How to Contribute?\n\nCheck [here](docs/CONTRIBUTE.md) for the instructions on contributing to the project.\n\n## Community\n- [GitHub Discussions](https://github.com/abiosoft/colima/discussions)\n- [GitHub Issues](https://github.com/abiosoft/colima/issues)\n- [Announcements](https://colima.run/announcements/)\n- `#colima` channel in the CNCF Slack\n  - New account: <https://slack.cncf.io/>\n  - Login: <https://cloud-native.slack.com/>\n\n## License\n\nMIT\n\n\n## Sponsoring the Project\n\nIf you (or your company) are benefiting from the project and would like to support the contributors, kindly sponsor.\n\n- [Github Sponsors](https://github.com/sponsors/abiosoft)\n- [Buy me a coffee](https://www.buymeacoffee.com/abiosoft)\n- [Patreon](https://patreon.com/colima)\n\n---\n\n[<img src=\"https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png\" style=\"max-height: 150px\"/>](https://macstadium.com)",
+        "plainText": "colima model run ollama://gemma3 --runner ramalama See the AI Workloads documentation for more details. ### Customizing the VM The default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage. The VM can be customized either by passing additional flags to colima start. e.g. --cpu, --memory, --disk, --runtime. Or by editing the config file with colima start --edit. **NOTE**: Disk size can be increased after the VM is created. #### Customization Examples - create VM with 1CPU, 2GiB memory and 10GiB storage. colima start --cpu 1 --memory 2 --disk 10 - modify an existing VM to 4CPUs and 8GiB memory. colima stop colima start --cpu 4 --memory 8 - create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon. colima start --vm-type=vz --vz-rosetta ## Project Goal To provide container runtimes on macOS with minimal setup. ## What is with the name? Colima means Containers on Lima. Since Lima is aka Linux Machines. By transitivity, Colima can also mean Containers on Linux Machines. ## And the Logo? The logo was contributed by Daniel Hodvogner. Check this issue for more. ## Troubleshooting and FAQs Check here for Frequently Asked Questions, or visit the online FAQ for a searchable version. ## How to Contribute? Check here for the instructions on contributing to the project. ## Community - GitHub Discussions - GitHub Issues - Announcements - #colima channel in the CNCF Slack - New account: - Login: ## License MIT ## Sponsoring the Project If you (or your company) are benefiting from the project and would like to support the contributors, kindly sponsor. - Github Sponsors - Buy me a coffee - Patreon ---"
+      },
+      {
+        "title": "Customizing the VM",
+        "level": 3,
+        "markdown": "The default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage.\n\nThe VM can be customized either by passing additional flags to `colima start`.\ne.g. `--cpu`, `--memory`, `--disk`, `--runtime`.\nOr by editing the config file with `colima start --edit`.\n\n**NOTE**: Disk size can be increased after the VM is created.\n\n#### Customization Examples\n\n- create VM with 1CPU, 2GiB memory and 10GiB storage.\n\n  ```\n  colima start --cpu 1 --memory 2 --disk 10\n  ```\n\n- modify an existing VM to 4CPUs and 8GiB memory.\n\n  ```\n  colima stop\n  colima start --cpu 4 --memory 8\n  ```\n\n- create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon.\n\n  ```\n  colima start --vm-type=vz --vz-rosetta\n  ```",
+        "plainText": "The default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage. The VM can be customized either by passing additional flags to colima start. e.g. --cpu, --memory, --disk, --runtime. Or by editing the config file with colima start --edit. **NOTE**: Disk size can be increased after the VM is created. #### Customization Examples - create VM with 1CPU, 2GiB memory and 10GiB storage. colima start --cpu 1 --memory 2 --disk 10 - modify an existing VM to 4CPUs and 8GiB memory. colima stop colima start --cpu 4 --memory 8 - create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon. colima start --vm-type=vz --vz-rosetta"
+      },
+      {
+        "title": "Customization Examples",
+        "level": 4,
+        "markdown": "- create VM with 1CPU, 2GiB memory and 10GiB storage.\n\n  ```\n  colima start --cpu 1 --memory 2 --disk 10\n  ```\n\n- modify an existing VM to 4CPUs and 8GiB memory.\n\n  ```\n  colima stop\n  colima start --cpu 4 --memory 8\n  ```\n\n- create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon.\n\n  ```\n  colima start --vm-type=vz --vz-rosetta\n  ```",
+        "plainText": "- create VM with 1CPU, 2GiB memory and 10GiB storage. colima start --cpu 1 --memory 2 --disk 10 - modify an existing VM to 4CPUs and 8GiB memory. colima stop colima start --cpu 4 --memory 8 - create VM with Rosetta 2 emulation. Requires v0.5.3 and macOS >= 13 (Ventura) on Apple Silicon. colima start --vm-type=vz --vz-rosetta"
+      },
+      {
+        "title": "Project Goal",
+        "level": 2,
+        "markdown": "To provide container runtimes on macOS with minimal setup.",
+        "plainText": "To provide container runtimes on macOS with minimal setup."
+      },
+      {
+        "title": "What is with the name?",
+        "level": 2,
+        "markdown": "Colima means Containers on [Lima](https://github.com/lima-vm/lima).\n\nSince Lima is aka Linux Machines. By transitivity, Colima can also mean Containers on Linux Machines.",
+        "plainText": "Colima means Containers on Lima. Since Lima is aka Linux Machines. By transitivity, Colima can also mean Containers on Linux Machines."
+      },
+      {
+        "title": "And the Logo?",
+        "level": 2,
+        "markdown": "The logo was contributed by [Daniel Hodvogner](https://github.com/dhodvogner). Check [this issue](https://github.com/abiosoft/colima/issues/781) for more.",
+        "plainText": "The logo was contributed by Daniel Hodvogner. Check this issue for more."
+      },
+      {
+        "title": "Troubleshooting and FAQs",
+        "level": 2,
+        "markdown": "Check [here](docs/FAQ.md) for Frequently Asked Questions, or visit the [online FAQ](https://colima.run/docs/faq/) for a searchable version.",
+        "plainText": "Check here for Frequently Asked Questions, or visit the online FAQ for a searchable version."
+      },
+      {
+        "title": "How to Contribute?",
+        "level": 2,
+        "markdown": "Check [here](docs/CONTRIBUTE.md) for the instructions on contributing to the project.",
+        "plainText": "Check here for the instructions on contributing to the project."
+      },
+      {
+        "title": "Community",
+        "level": 2,
+        "markdown": "- [GitHub Discussions](https://github.com/abiosoft/colima/discussions)\n- [GitHub Issues](https://github.com/abiosoft/colima/issues)\n- [Announcements](https://colima.run/announcements/)\n- `#colima` channel in the CNCF Slack\n  - New account: <https://slack.cncf.io/>\n  - Login: <https://cloud-native.slack.com/>",
+        "plainText": "- GitHub Discussions - GitHub Issues - Announcements - #colima channel in the CNCF Slack - New account: - Login:"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "MIT",
+        "plainText": "MIT"
+      },
+      {
+        "title": "Sponsoring the Project",
+        "level": 2,
+        "markdown": "If you (or your company) are benefiting from the project and would like to support the contributors, kindly sponsor.\n\n- [Github Sponsors](https://github.com/sponsors/abiosoft)\n- [Buy me a coffee](https://www.buymeacoffee.com/abiosoft)\n- [Patreon](https://patreon.com/colima)\n\n---\n\n[<img src=\"https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png\" style=\"max-height: 150px\"/>](https://macstadium.com)",
+        "plainText": "If you (or your company) are benefiting from the project and would like to support the contributors, kindly sponsor. - Github Sponsors - Buy me a coffee - Patreon ---"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "# Homebrew\nbrew install colima\n\n# MacPorts\nsudo port install colima\n\n# Nix\nnix-env -iA nixpkgs.colima\n\n# Mise\nmise use -g colima@latest\n",
+        "lineStart": 35,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "brew install --HEAD colima",
+        "lineStart": 52,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "colima start",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "colima --help\ncolima start --help",
+        "lineStart": 66,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "colima start --edit",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "colima start\ndocker run hello-world\ndocker ps",
+        "lineStart": 85,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "colima start --runtime containerd\nnerdctl run hello-world\nnerdctl ps",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "colima start --kubernetes\nkubectl run caddy --image=caddy\nkubectl get pods",
+        "lineStart": 112,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "colima start --runtime incus\nincus launch images:alpine/edge\nincus list",
+        "lineStart": 133,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "colima start --runtime docker --vm-type krunkit\ncolima model run gemma3",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "colima model run gemma3\ncolima model run llama3.2\n# HuggingFace (Docker Model Runner)\ncolima model run hf.co/microsoft/Phi-3-mini-4k-instruct-gguf\n# Ollama (requires ramalama runner)\ncolima model run ollama://gemma3 --runner ramalama",
+        "lineStart": 165,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "  colima start --cpu 1 --memory 2 --disk 10",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "text",
+        "code": "  colima stop\n  colima start --cpu 4 --memory 8",
+        "lineStart": 196,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "text",
+        "code": "  colima start --vm-type=vz --vz-rosetta",
+        "lineStart": 203,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

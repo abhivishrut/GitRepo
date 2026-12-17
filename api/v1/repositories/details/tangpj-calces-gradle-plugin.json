@@ -1,0 +1,543 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-tangpj-calces-gradle-plugin",
+    "slug": "tangpj-calces-gradle-plugin",
+    "name": "calces-gradle-plugin",
+    "owner": {
+      "name": "tangpj",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/13374092?v=4"
+    },
+    "fullName": "tangpj/calces-gradle-plugin",
+    "repositoryUrl": "https://github.com/tangpj/calces-gradle-plugin",
+    "officialWebsite": null,
+    "shortDescription": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+    "fullDescription": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+    "repositoryType": "application",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "android",
+      "android-architecture",
+      "android-library",
+      "gradle",
+      "gradle-plugin",
+      "groovy",
+      "screen",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/13374092?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/tangpj/calces-gradle-plugin",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+      "whatItDoes": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/tangpj/calces-gradle-plugin#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the android-development category after a public GitHub topic search (topic:android-architecture), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "> 🍭wow Android辅助构建工具，机械性工作交给我来处理，把时间用在更有价值的工作上。 - 介绍 - 教程 - 功能介绍 - 快速开始 - 演示 - 属性介绍 - UPDATE - TODO - License Android构建工具包，这个工具的主旨是使用脚本自动处理机械化的重复劳动，让开发者专注更有价值的工作。 目前提供自动组件化控制与屏幕适配插件。 - 组件化构建Gradle插件 插件包的名字叫: component，其中提供了两个组件化辅助插件，分别叫calces.appconfig和calces.modules。 主要的功能是: 提供Gradle配置App依赖的组件、配置组件是否能单独运行、实现多个依赖不同模块的App同时构建等。 - 屏幕适配插件 组件包的名字叫: screen,其中提供了calces.screen插件 主要功能是: 根据设计稿与配置，自动生成smallestWidth适配文件，让你从此不需要再关注屏幕适配。 - 组件化插件 Gradle自动实现Android组件化模块构建 - 屏幕适配插件 给你一个全自动的屏幕适配方案（基于SW方案）！—— 解放你和UI的双手 - 根据Gradle配置，自动实现Android组件的构建模式（application or library） - 可配置多个依赖不同组件的App - 自动要依赖需要的组件 - 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity - 根据Gradle配置，自动生成你需要的smallestWidth适配文件 - 自动压缩位图 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.appconfig\" version \"3.3.0-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\" } } apply plugin: \"calces.appconfig\" 2. 在项目build.gradle配置AppConfig appConfig { debugEnable true apps { app1 { mainActivity \"com.xxx.MainActivity1\" modules ':modules1', ':modules2' } app2 { mainActivity \"com.xxx.MainActivity2\" modules ':modules1' } } modules { modules1 { applicationId \"com.xxxx.modules1\" mainActivity \".Modules1Activity\" isRunAlone true } modules2 { applicationId \"com.xxxx.modules2\" mainActivity \".Modules2Activity\" isRunAlone true } } } 3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application) apply plugin: 'calces.modules' 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.screen\" version \"1.3.4-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\" } } apply plugin: \"calces.screen\" 2. 在需要适配的组建上build.gradle配置Screen值 screen{ auto true dimens{ designPx 375 smallesWidths 360,480 scale 3 //保留小数位，默认为2 scaleMode BigDecimal.ROUND_HALF_UP //小数保留的方式 } } auto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。 除此之外，可以通过手动调用gradle任务来",
+        "sourceUrl": "https://raw.githubusercontent.com/tangpj/calces-gradle-plugin/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Groovy",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "android",
+        "android-architecture",
+        "android-library",
+        "gradle",
+        "gradle-plugin",
+        "groovy",
+        "screen",
+        "library-catalogue",
+        "android-development"
+      ]
+    },
+    "license": {
+      "name": null,
+      "spdxId": null,
+      "url": null,
+      "fileUrl": null,
+      "verifiedAt": null,
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 385,
+      "forks": 47,
+      "watchers": 385,
+      "openIssuesAndPullRequests": 0,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2021-02-03T07:53:33Z",
+      "createdAt": "2018-06-08T08:03:05Z",
+      "updatedAt": "2026-11-03T07:36:51Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/tangpj/calces-gradle-plugin",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/tangpj-calces-gradle-plugin.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/tangpj/calces-gradle-plugin",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/tangpj/calces-gradle-plugin#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/tangpj/calces-gradle-plugin/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/tangpj/calces-gradle-plugin/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/tangpj/calces-gradle-plugin/blob/master/LICENSE",
+        "verified": false
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2021-02-03T07:53:33Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 0,
+      "securityAdvisoriesUrl": "https://github.com/tangpj/calces-gradle-plugin/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/tangpj/calces-gradle-plugin/contribute",
+      "issueReportingUrl": "https://github.com/tangpj/calces-gradle-plugin/issues",
+      "pullRequestUrl": "https://github.com/tangpj/calces-gradle-plugin/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/tangpj/calces-gradle-plugin",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/tangpj/calces-gradle-plugin/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "android-architecture",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "application",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "android-architecture",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/tangpj-calces-gradle-plugin.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/tangpj/calces-gradle-plugin/master/README.md",
+      "readmeBytes": 11949,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 25,
+      "codeExampleCount": 8,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "",
+      "readmeIntroduction": "> 🍭wow Android辅助构建工具，机械性工作交给我来处理，把时间用在更有价值的工作上。 - 介绍 - 教程 - 功能介绍 - 快速开始 - 演示 - 属性介绍 - UPDATE - TODO - License Android构建工具包，这个工具的主旨是使用脚本自动处理机械化的重复劳动，让开发者专注更有价值的工作。 目前提供自动组件化控制与屏幕适配插件。 - 组件化构建Gradle插件 插件包的名字叫: component，其中提供了两个组件化辅助插件，分别叫calces.appconfig和calces.modules。 主要的功能是: 提供Gradle配置App依赖的组件、配置组件是否能单独运行、实现多个依赖不同模块的App同时构建等。 - 屏幕适配插件 组件包的名字叫: screen,其中提供了calces.screen插件 主要功能是: 根据设计稿与配置，自动生成smallestWidth适配文件，让你从此不需要再关注屏幕适配。 - 组件化插件 Gradle自动实现Android组件化模块构建 - 屏幕适配插件 给你一个全自动的屏幕适配方案（基于SW方案）！—— 解放你和UI的双手 - 根据Gradle配置，自动实现Android组件的构建模式（application or library） - 可配置多个依赖不同组件的App - 自动要依赖需要的组件 - 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity - 根据Gradle配置，自动生成你需要的smallestWidth适配文件 - 自动压缩位图 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.appconfig\" version \"3.3.0-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\" } } apply plugin: \"calces.appconfig\" 2. 在项目build.gradle配置AppConfig appConfig { debugEnable true apps { app1 { mainActivity \"com.xxx.MainActivity1\" modules ':modules1', ':modules2' } app2 { mainActivity \"com.xxx.MainActivity2\" modules ':modules1' } } modules { modules1 { applicationId \"com.xxxx.modules1\" mainActivity \".Modules1Activity\" isRunAlone true } modules2 { applicationId \"com.xxxx.modules2\" mainActivity \".Modules2Activity\" isRunAlone true } } } 3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application) apply plugin: 'calces.modules' 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.screen\" version \"1.3.4-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\" } } apply plugin: \"calces.screen\" 2. 在需要适配的组建上build.gradle配置Screen值 screen{ auto true dimens{ designPx 375 smallesWidths 360,480 scale 3 //保留小数位，默认为2 scaleMode BigDecimal.ROUND_HALF_UP //小数保留的方式 } } auto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。 除此之外，可以通过手动调用gradle任务来",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/tangpj/calces-gradle-plugin/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/tangpj-calces-gradle-plugin.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "目录",
+          "level": 2,
+          "markdown": "- [介绍](#介绍)\n- [教程](#教程)\n- [功能介绍](#功能介绍)\n- [快速开始](#快速开始)\n- [演示](#演示)\n- [属性介绍](#属性介绍)\n- [UPDATE](#UPDATE)\n- [TODO](#TODO)\n- [License](#License)",
+          "plainText": "- 介绍 - 教程 - 功能介绍 - 快速开始 - 演示 - 属性介绍 - UPDATE - TODO - License"
+        },
+        {
+          "title": "介绍",
+          "level": 2,
+          "markdown": "Android构建工具包，这个工具的主旨是使用脚本自动处理机械化的重复劳动，让开发者专注更有价值的工作。\n目前提供自动组件化控制与屏幕适配插件。\n\n- 组件化构建Gradle插件\n插件包的名字叫: component，其中提供了两个组件化辅助插件，分别叫calces.appconfig和calces.modules。\n主要的功能是: 提供Gradle配置App依赖的组件、配置组件是否能单独运行、实现多个依赖不同模块的App同时构建等。\n\n\n- 屏幕适配插件\n组件包的名字叫: screen,其中提供了calces.screen插件\n主要功能是: 根据设计稿与配置，自动生成smallestWidth适配文件，让你从此不需要再关注屏幕适配。",
+          "plainText": "Android构建工具包，这个工具的主旨是使用脚本自动处理机械化的重复劳动，让开发者专注更有价值的工作。 目前提供自动组件化控制与屏幕适配插件。 - 组件化构建Gradle插件 插件包的名字叫: component，其中提供了两个组件化辅助插件，分别叫calces.appconfig和calces.modules。 主要的功能是: 提供Gradle配置App依赖的组件、配置组件是否能单独运行、实现多个依赖不同模块的App同时构建等。 - 屏幕适配插件 组件包的名字叫: screen,其中提供了calces.screen插件 主要功能是: 根据设计稿与配置，自动生成smallestWidth适配文件，让你从此不需要再关注屏幕适配。"
+        },
+        {
+          "title": "教程",
+          "level": 2,
+          "markdown": "- 组件化插件\n\n[Gradle自动实现Android组件化模块构建](https://tangpj.dev/2018/07/22/calces-componentization/)\n\n- 屏幕适配插件\n\n[给你一个全自动的屏幕适配方案（基于SW方案）！—— 解放你和UI的双手](https://tangpj.dev/2018/09/29/calces-screen/)",
+          "plainText": "- 组件化插件 Gradle自动实现Android组件化模块构建 - 屏幕适配插件 给你一个全自动的屏幕适配方案（基于SW方案）！—— 解放你和UI的双手"
+        },
+        {
+          "title": "功能介绍",
+          "level": 2,
+          "markdown": "### 自动组件化构建插件\n- 根据Gradle配置，自动实现Android组件的构建模式（application or library）\n- 可配置多个依赖不同组件的App\n- 自动要依赖需要的组件\n- 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity\n\n### 屏幕适配插件\n- 根据Gradle配置，自动生成你需要的smallestWidth适配文件\n- 自动压缩位图",
+          "plainText": "### 自动组件化构建插件 - 根据Gradle配置，自动实现Android组件的构建模式（application or library） - 可配置多个依赖不同组件的App - 自动要依赖需要的组件 - 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity ### 屏幕适配插件 - 根据Gradle配置，自动生成你需要的smallestWidth适配文件 - 自动压缩位图"
+        },
+        {
+          "title": "自动组件化构建插件",
+          "level": 3,
+          "markdown": "- 根据Gradle配置，自动实现Android组件的构建模式（application or library）\n- 可配置多个依赖不同组件的App\n- 自动要依赖需要的组件\n- 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity",
+          "plainText": "- 根据Gradle配置，自动实现Android组件的构建模式（application or library） - 可配置多个依赖不同组件的App - 自动要依赖需要的组件 - 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity"
+        },
+        {
+          "title": "屏幕适配插件",
+          "level": 3,
+          "markdown": "- 根据Gradle配置，自动生成你需要的smallestWidth适配文件\n- 自动压缩位图",
+          "plainText": "- 根据Gradle配置，自动生成你需要的smallestWidth适配文件 - 自动压缩位图"
+        },
+        {
+          "title": "快速开始",
+          "level": 2,
+          "markdown": "### 自动组件化构建插件\n1. 引入依赖库\n   在Gradle 2.1及更高版本的插件构建脚本代码：\n   在项目的build.gradle中\n\n   ```\n   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.appconfig\" version \"3.3.0-alpha01\"\n   }\n   ```\n\n   \n   在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码：\n\n   ```\n      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.appconfig\"\n   ```\n\n\n2. 在项目build.gradle配置AppConfig\n\n   ```groovy\n   appConfig {\n       debugEnable true\n       apps {\n           app1 {\n               mainActivity \"com.xxx.MainActivity1\"\n               modules ':modules1',\n                       ':modules2'\n           }\n   \n             app2 {\n               mainActivity \"com.xxx.MainActivity2\"\n               modules ':modules1'\n           }\n       }\n   \n       modules {\n           modules1 {\n               applicationId \"com.xxxx.modules1\"\n               mainActivity \".Modules1Activity\"\n               isRunAlone true\n           }\n   \n            modules2 {\n               applicationId \"com.xxxx.modules2\"\n               mainActivity \".Modules2Activity\"\n               isRunAlone true\n           }\n       }\n   } \n   \n   \n   ```\n\n   \n\n3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application)\n\n   ```groovy\n   apply plugin: 'calces.modules'\n   ```\n\n\n### 屏幕适配插件\n\n1. 引入依赖库\n   在Gradle 2.1及更高版本的插件构建脚本代码：\n   在项目的build.gradle中\n\n   ```\n   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.screen\" version \"1.3.4-alpha01\"\n   }\n   ```\n\n   \n   在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码：\n\n   ```\n      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.screen\"\n   ```\n\n\n2. 在需要适配的组建上build.gradle配置Screen值\n```groovy\nscreen{\n    auto true\n    dimens{\n        designPx 375\n        smallesWidths 360,480\n        scale 3            //保留小数位，默认为2\n        scaleMode BigDecimal.ROUND_HALF_UP  //小数保留的方式\n    }\n}\n```\n\nauto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。\n除此之外，可以通过手动调用gradle任务来手动生成sw文件。",
+          "plainText": "### 自动组件化构建插件 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.appconfig\" version \"3.3.0-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\" } } apply plugin: \"calces.appconfig\" 2. 在项目build.gradle配置AppConfig groovy appConfig { debugEnable true apps { app1 { mainActivity \"com.xxx.MainActivity1\" modules ':modules1', ':modules2' } app2 { mainActivity \"com.xxx.MainActivity2\" modules ':modules1' } } modules { modules1 { applicationId \"com.xxxx.modules1\" mainActivity \".Modules1Activity\" isRunAlone true } modules2 { applicationId \"com.xxxx.modules2\" mainActivity \".Modules2Activity\" isRunAlone true } } } 3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application) groovy apply plugin: 'calces.modules' ### 屏幕适配插件 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.screen\" version \"1.3.4-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\" } } apply plugin: \"calces.screen\" 2. 在需要适配的组建上build.gradle配置Screen值 groovy screen{ auto true dimens{ designPx 375 smallesWidths 360,480 scale 3 //保留小数位，默认为2 scaleMode BigDecimal.ROUND_HALF_UP //小数保留的方式 } } auto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。 除此之外，可以通过手动调用gradle任务来手动生成sw文件。"
+        },
+        {
+          "title": "自动组件化构建插件",
+          "level": 3,
+          "markdown": "1. 引入依赖库\n   在Gradle 2.1及更高版本的插件构建脚本代码：\n   在项目的build.gradle中\n\n   ```\n   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.appconfig\" version \"3.3.0-alpha01\"\n   }\n   ```\n\n   \n   在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码：\n\n   ```\n      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.appconfig\"\n   ```\n\n\n2. 在项目build.gradle配置AppConfig\n\n   ```groovy\n   appConfig {\n       debugEnable true\n       apps {\n           app1 {\n               mainActivity \"com.xxx.MainActivity1\"\n               modules ':modules1',\n                       ':modules2'\n           }\n   \n             app2 {\n               mainActivity \"com.xxx.MainActivity2\"\n               modules ':modules1'\n           }\n       }\n   \n       modules {\n           modules1 {\n               applicationId \"com.xxxx.modules1\"\n               mainActivity \".Modules1Activity\"\n               isRunAlone true\n           }\n   \n            modules2 {\n               applicationId \"com.xxxx.modules2\"\n               mainActivity \".Modules2Activity\"\n               isRunAlone true\n           }\n       }\n   } \n   \n   \n   ```\n\n   \n\n3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application)\n\n   ```groovy\n   apply plugin: 'calces.modules'\n   ```",
+          "plainText": "1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.appconfig\" version \"3.3.0-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\" } } apply plugin: \"calces.appconfig\" 2. 在项目build.gradle配置AppConfig groovy appConfig { debugEnable true apps { app1 { mainActivity \"com.xxx.MainActivity1\" modules ':modules1', ':modules2' } app2 { mainActivity \"com.xxx.MainActivity2\" modules ':modules1' } } modules { modules1 { applicationId \"com.xxxx.modules1\" mainActivity \".Modules1Activity\" isRunAlone true } modules2 { applicationId \"com.xxxx.modules2\" mainActivity \".Modules2Activity\" isRunAlone true } } } 3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application) groovy apply plugin: 'calces.modules'"
+        },
+        {
+          "title": "屏幕适配插件",
+          "level": 3,
+          "markdown": "1. 引入依赖库\n   在Gradle 2.1及更高版本的插件构建脚本代码：\n   在项目的build.gradle中\n\n   ```\n   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.screen\" version \"1.3.4-alpha01\"\n   }\n   ```\n\n   \n   在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码：\n\n   ```\n      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.screen\"\n   ```\n\n\n2. 在需要适配的组建上build.gradle配置Screen值\n```groovy\nscreen{\n    auto true\n    dimens{\n        designPx 375\n        smallesWidths 360,480\n        scale 3            //保留小数位，默认为2\n        scaleMode BigDecimal.ROUND_HALF_UP  //小数保留的方式\n    }\n}\n```\n\nauto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。\n除此之外，可以通过手动调用gradle任务来手动生成sw文件。",
+          "plainText": "1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.screen\" version \"1.3.4-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\" } } apply plugin: \"calces.screen\" 2. 在需要适配的组建上build.gradle配置Screen值 groovy screen{ auto true dimens{ designPx 375 smallesWidths 360,480 scale 3 //保留小数位，默认为2 scaleMode BigDecimal.ROUND_HALF_UP //小数保留的方式 } } auto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。 除此之外，可以通过手动调用gradle任务来手动生成sw文件。"
+        },
+        {
+          "title": "演示",
+          "level": 2,
+          "markdown": "[**Android-advanced-blueprint**](https://github.com/Tangpj/Android-advanced-blueprint) \n\n\n该开源项目包含了笔者关于Android进阶系列教程的示例代码，其中TodoCalces是该构建脚本的Demo。",
+          "plainText": "**Android-advanced-blueprint** 该开源项目包含了笔者关于Android进阶系列教程的示例代码，其中TodoCalces是该构建脚本的Demo。"
+        },
+        {
+          "title": "属性介绍",
+          "level": 2,
+          "markdown": "### 自动组件化构建插件\n**AppConfig**\n\n- debugEnable, 布尔值\n  是否开个debug模式，只有当debugEnbale为true时，modules的isRunAlone才能生效。即modoules只能在debug模式中独立启动\n  \n- apps, String列表\n  app列表，控制当debug模式为false时的app数量与基础配置\n  \n- modules, String列表\n  组件列表，配置需要实现自动组件化控制的组件列表\n  \n\n**App（apps里面的配置项）**\n\n- name, String类型\n  app的名字，需要和项目路径对应，如果不填写默认为该配置的名字（如配置名为app的话，name则为:name）。导入规则和setting.gradle中的include规则保持一致\n- modules, String列表\n  需要依赖的组件列表，通过修改该属性实现依赖不同的组件\n- dependMethod, String类型\n  依赖的方法，默认为implementation，一般不需要配置该字段，除非有特殊需求\n- applicationId, String类型\n  动态填入applicationId。非特殊情况，建议为空\n- applicationName, String类型\n  配置启动Application（对应manifest中的application name属性）\n- mainActivity, String类型\n  配置启动Activity，为空则默认为AndroidManifest中的Activity。非特殊情况，建议为空\n\n\n**Modules（modules里的配置项）**\n\n- name, String类型\n  与app中的name一致\n- isRunAlone, 布尔值\n  该组件能否独立启动\n- applicationId, String类型\n  独立启动时的applicationId\n\n- applicationName, String类型\n  配置启动Application（对应manifest中的application name属性）\n- mainActivity, String类型\n  独立启动的Activity\n  \n### 屏幕适配插件\n**dimens( 自动化Sw屏幕适配方案配置 )**\n\n- dimensFileName, String类型\n  待转换dimensions文件名，默认为dimens(/res/values/dimens.xml)\n- designPx, int类型\n  设计稿width的px值，默认为375。需要根据设计稿的实际width值来确定\n- scale, int类型\n  保留小数位, 需要手动设置scaleMode值才会生效\n- scaleMode, int类型\n  取整方式，和BigDecimal的Sacle值一致，这里需要注意的是，必须要设置scaleMode值，scale才会生效。\n  不设置的话，默认**不**保留小数位，会把转换后的dp四舍五入成int值。\n- auto, 布尔值\n  是否自动启动转换任务，设置为false可以避免每次构建时自动检查是否转换\n  如果设置为false需要手动启动任务，任务名称为dimensCovert\n  启动方法：./gradlew dimensCovert\n- smallestWidths, int列表\n  需要适配的sw值\n\n**mipmap( 图片资源自动适配指定密度 )**\n- folder, String类型\n  待转换资源文件夹的文件夹名字，默认为mipmap，如果图片资源保存在drawable-xxx文件夹下，则设置为drawable\n- designDensity, String\n  待转换资源文件夹的密度，如xxxhdpi，会与folder组合成真正的文件夹名字。designDensity为xxxdpi, folder为mipmap时则待转换资源文件保存在mipmap-xxxhdpi路径下\n- convertDensity, String列表\n  需要转换的密度，只支持高密度图片转换为低密度图片。如待转换的图片密度为xxhdpi，则可以转换为xhdpi密度的图片，但是不能转换为xxxhdpi密度的图片\n- auto, 布尔值\n  作用与dimens的auto一样",
+          "plainText": "### 自动组件化构建插件 **AppConfig** - debugEnable, 布尔值 是否开个debug模式，只有当debugEnbale为true时，modules的isRunAlone才能生效。即modoules只能在debug模式中独立启动 - apps, String列表 app列表，控制当debug模式为false时的app数量与基础配置 - modules, String列表 组件列表，配置需要实现自动组件化控制的组件列表 **App（apps里面的配置项）** - name, String类型 app的名字，需要和项目路径对应，如果不填写默认为该配置的名字（如配置名为app的话，name则为:name）。导入规则和setting.gradle中的include规则保持一致 - modules, String列表 需要依赖的组件列表，通过修改该属性实现依赖不同的组件 - dependMethod, String类型 依赖的方法，默认为implementation，一般不需要配置该字段，除非有特殊需求 - applicationId, String类型 动态填入applicationId。非特殊情况，建议为空 - applicationName, String类型 配置启动Application（对应manifest中的application name属性） - mainActivity, String类型 配置启动Activity，为空则默认为AndroidManifest中的Activity。非特殊情况，建议为空 **Modules（modules里的配置项）** - name, String类型 与app中的name一致 - isRunAlone, 布尔值 该组件能否独立启动 - applicationId, String类型 独立启动时的applicationId - applicationName, String类型 配置启动Application（对应manifest中的application name属性） - mainActivity, String类型 独立启动的Activity ### 屏幕适配插件 **dimens( 自动化Sw屏幕适配方案配置 )** - dimensFileName, String类型 待转换dimensions文件名，默认为dimens(/res/values/dimens.xml) - designPx, int类型 设计稿width的px值，默认为375。需要根据设计稿的实际width值来确定 - scale, int类型 保留小数位, 需要手动设置scaleMode值才会生效 - scaleMode, int类型 取整方式，和BigDecimal的Sacle值一致，这里需要注意的是，必须要设置scaleMode值，scale才会生效。 不设置的话，默认**不**保留小数位，会把转换后的dp四舍五入成int值。 - auto, 布尔值 是否自动启动转换任务，设置为false可以避免每次构建时自动检查是否转换 如果设置为false需要手动启动任务，任务名称为dimensCovert 启动方法：./gradlew dimensCovert - smallestWidths, int列表 需要适配的sw值 **mipmap( 图片资源自动适配指定密度 )** - folder, String类型 待转换资源文件夹的文件夹名字，默认为mipmap，如果图片资源保存在drawable-xxx文件夹下，则设置为drawable - designDensity, String 待转换资源文件夹的密度，如xxxhdpi，会与folder组合成真正的文件夹名字。designDensity为xxxdpi, folder为mipmap时则待转换资源文件保存在mipmap-xxxhdpi路径下 - convertDensity, String列表 需要转换的密度，只支持高密度图片转换为低密度图片。如待转换的图片密度为xxhdpi，则可以转换为xhdpi密度的图片，但是不能转换为xxxhdpi密度的图片 - auto, 布尔值 作用与dimens的auto一样"
+        },
+        {
+          "title": "自动组件化构建插件",
+          "level": 3,
+          "markdown": "**AppConfig**\n\n- debugEnable, 布尔值\n  是否开个debug模式，只有当debugEnbale为true时，modules的isRunAlone才能生效。即modoules只能在debug模式中独立启动\n  \n- apps, String列表\n  app列表，控制当debug模式为false时的app数量与基础配置\n  \n- modules, String列表\n  组件列表，配置需要实现自动组件化控制的组件列表\n  \n\n**App（apps里面的配置项）**\n\n- name, String类型\n  app的名字，需要和项目路径对应，如果不填写默认为该配置的名字（如配置名为app的话，name则为:name）。导入规则和setting.gradle中的include规则保持一致\n- modules, String列表\n  需要依赖的组件列表，通过修改该属性实现依赖不同的组件\n- dependMethod, String类型\n  依赖的方法，默认为implementation，一般不需要配置该字段，除非有特殊需求\n- applicationId, String类型\n  动态填入applicationId。非特殊情况，建议为空\n- applicationName, String类型\n  配置启动Application（对应manifest中的application name属性）\n- mainActivity, String类型\n  配置启动Activity，为空则默认为AndroidManifest中的Activity。非特殊情况，建议为空\n\n\n**Modules（modules里的配置项）**\n\n- name, String类型\n  与app中的name一致\n- isRunAlone, 布尔值\n  该组件能否独立启动\n- applicationId, String类型\n  独立启动时的applicationId\n\n- applicationName, String类型\n  配置启动Application（对应manifest中的application name属性）\n- mainActivity, String类型\n  独立启动的Activity",
+          "plainText": "**AppConfig** - debugEnable, 布尔值 是否开个debug模式，只有当debugEnbale为true时，modules的isRunAlone才能生效。即modoules只能在debug模式中独立启动 - apps, String列表 app列表，控制当debug模式为false时的app数量与基础配置 - modules, String列表 组件列表，配置需要实现自动组件化控制的组件列表 **App（apps里面的配置项）** - name, String类型 app的名字，需要和项目路径对应，如果不填写默认为该配置的名字（如配置名为app的话，name则为:name）。导入规则和setting.gradle中的include规则保持一致 - modules, String列表 需要依赖的组件列表，通过修改该属性实现依赖不同的组件 - dependMethod, String类型 依赖的方法，默认为implementation，一般不需要配置该字段，除非有特殊需求 - applicationId, String类型 动态填入applicationId。非特殊情况，建议为空 - applicationName, String类型 配置启动Application（对应manifest中的application name属性） - mainActivity, String类型 配置启动Activity，为空则默认为AndroidManifest中的Activity。非特殊情况，建议为空 **Modules（modules里的配置项）** - name, String类型 与app中的name一致 - isRunAlone, 布尔值 该组件能否独立启动 - applicationId, String类型 独立启动时的applicationId - applicationName, String类型 配置启动Application（对应manifest中的application name属性） - mainActivity, String类型 独立启动的Activity"
+        },
+        {
+          "title": "屏幕适配插件",
+          "level": 3,
+          "markdown": "**dimens( 自动化Sw屏幕适配方案配置 )**\n\n- dimensFileName, String类型\n  待转换dimensions文件名，默认为dimens(/res/values/dimens.xml)\n- designPx, int类型\n  设计稿width的px值，默认为375。需要根据设计稿的实际width值来确定\n- scale, int类型\n  保留小数位, 需要手动设置scaleMode值才会生效\n- scaleMode, int类型\n  取整方式，和BigDecimal的Sacle值一致，这里需要注意的是，必须要设置scaleMode值，scale才会生效。\n  不设置的话，默认**不**保留小数位，会把转换后的dp四舍五入成int值。\n- auto, 布尔值\n  是否自动启动转换任务，设置为false可以避免每次构建时自动检查是否转换\n  如果设置为false需要手动启动任务，任务名称为dimensCovert\n  启动方法：./gradlew dimensCovert\n- smallestWidths, int列表\n  需要适配的sw值\n\n**mipmap( 图片资源自动适配指定密度 )**\n- folder, String类型\n  待转换资源文件夹的文件夹名字，默认为mipmap，如果图片资源保存在drawable-xxx文件夹下，则设置为drawable\n- designDensity, String\n  待转换资源文件夹的密度，如xxxhdpi，会与folder组合成真正的文件夹名字。designDensity为xxxdpi, folder为mipmap时则待转换资源文件保存在mipmap-xxxhdpi路径下\n- convertDensity, String列表\n  需要转换的密度，只支持高密度图片转换为低密度图片。如待转换的图片密度为xxhdpi，则可以转换为xhdpi密度的图片，但是不能转换为xxxhdpi密度的图片\n- auto, 布尔值\n  作用与dimens的auto一样",
+          "plainText": "**dimens( 自动化Sw屏幕适配方案配置 )** - dimensFileName, String类型 待转换dimensions文件名，默认为dimens(/res/values/dimens.xml) - designPx, int类型 设计稿width的px值，默认为375。需要根据设计稿的实际width值来确定 - scale, int类型 保留小数位, 需要手动设置scaleMode值才会生效 - scaleMode, int类型 取整方式，和BigDecimal的Sacle值一致，这里需要注意的是，必须要设置scaleMode值，scale才会生效。 不设置的话，默认**不**保留小数位，会把转换后的dp四舍五入成int值。 - auto, 布尔值 是否自动启动转换任务，设置为false可以避免每次构建时自动检查是否转换 如果设置为false需要手动启动任务，任务名称为dimensCovert 启动方法：./gradlew dimensCovert - smallestWidths, int列表 需要适配的sw值 **mipmap( 图片资源自动适配指定密度 )** - folder, String类型 待转换资源文件夹的文件夹名字，默认为mipmap，如果图片资源保存在drawable-xxx文件夹下，则设置为drawable - designDensity, String 待转换资源文件夹的密度，如xxxhdpi，会与folder组合成真正的文件夹名字。designDensity为xxxdpi, folder为mipmap时则待转换资源文件保存在mipmap-xxxhdpi路径下 - convertDensity, String列表 需要转换的密度，只支持高密度图片转换为低密度图片。如待转换的图片密度为xxhdpi，则可以转换为xhdpi密度的图片，但是不能转换为xxxhdpi密度的图片 - auto, 布尔值 作用与dimens的auto一样"
+        },
+        {
+          "title": "UPDATE",
+          "level": 2,
+          "markdown": "### Version 1.1.0\n\n- 增加applicationName属性，用于配置启动application\n- 不再直接对AndroidManifest进行修改，改成根据配置动态生成新的AndroidManifest的模式，生成目录：/app/calces\n  建议在使用版本管理的时候忽略对calces文件夹的跟踪。\n  \n### Version 1.2.0 \n- 增加ScreenPlugin屏幕适配插件\n- 可指定设计稿尺寸width，根据设计稿width值生成对应适配文件\n- 屏幕适配方案为smallestWidth方案\n\n### Version 1.2.3 \n- ScreenPlugin支持位图缩放功能\n- 可以根据配置，实现高分辨率位图自动缩放为低分辨率位图\n\n### Version 1.2.31 \n- 修复ModulesPlugin无法编译Manifest BUG\n\n### Version 1.2.42\n- screen插件提供转换文件路径控制。\n  dimens任务提供配置dimensFileName字段( 控制待转换dimensions文件的名称)\n  mipmap任务提供配置folder字段( 控制图片资源保存路径，目的时支持采用drawable保存图片资源的项目)\n- 更新com.android.tools.build:gradle插件版本到3.2.1\n\n### Version 1.2.52\n- screen插件dimens支持浮点数格式转换\n- dimens浮点数控制配置更新\n  更改为：sacle控制保留小数位，scaleMode控制小数保留模式\n  \n### 插件分离，由原来的calces插件包分离成calces.component包和calces.screen插件包\n主要目的是为了解耦，把组件化插件和屏幕适配插件分离。\n\n### calces.component version 3.3.0-alpha01\n组件化插件会依赖Android Build Plugin，所以从3.3.0版本开始，版本好会与Android Build Plugin保持一致，而alpha01则是calces.component自身的版本变化。\n\n### calces.screen version 1.3.4-alpha02\n与1.2.52功能一样，唯一的区别是能单独依赖calces.screen包，不需要再依赖整个calces插件包",
+          "plainText": "### Version 1.1.0 - 增加applicationName属性，用于配置启动application - 不再直接对AndroidManifest进行修改，改成根据配置动态生成新的AndroidManifest的模式，生成目录：/app/calces 建议在使用版本管理的时候忽略对calces文件夹的跟踪。 ### Version 1.2.0 - 增加ScreenPlugin屏幕适配插件 - 可指定设计稿尺寸width，根据设计稿width值生成对应适配文件 - 屏幕适配方案为smallestWidth方案 ### Version 1.2.3 - ScreenPlugin支持位图缩放功能 - 可以根据配置，实现高分辨率位图自动缩放为低分辨率位图 ### Version 1.2.31 - 修复ModulesPlugin无法编译Manifest BUG ### Version 1.2.42 - screen插件提供转换文件路径控制。 dimens任务提供配置dimensFileName字段( 控制待转换dimensions文件的名称) mipmap任务提供配置folder字段( 控制图片资源保存路径，目的时支持采用drawable保存图片资源的项目) - 更新com.android.tools.build:gradle插件版本到3.2.1 ### Version 1.2.52 - screen插件dimens支持浮点数格式转换 - dimens浮点数控制配置更新 更改为：sacle控制保留小数位，scaleMode控制小数保留模式 ### 插件分离，由原来的calces插件包分离成calces.component包和calces.screen插件包 主要目的是为了解耦，把组件化插件和屏幕适配插件分离。 ### calces.component version 3.3.0-alpha01 组件化插件会依赖Android Build Plugin，所以从3.3.0版本开始，版本好会与Android Build Plugin保持一致，而alpha01则是calces.component自身的版本变化。 ### calces.screen version 1.3.4-alpha02 与1.2.52功能一样，唯一的区别是能单独依赖calces.screen包，不需要再依赖整个calces插件包"
+        },
+        {
+          "title": "Version 1.1.0",
+          "level": 3,
+          "markdown": "- 增加applicationName属性，用于配置启动application\n- 不再直接对AndroidManifest进行修改，改成根据配置动态生成新的AndroidManifest的模式，生成目录：/app/calces\n  建议在使用版本管理的时候忽略对calces文件夹的跟踪。",
+          "plainText": "- 增加applicationName属性，用于配置启动application - 不再直接对AndroidManifest进行修改，改成根据配置动态生成新的AndroidManifest的模式，生成目录：/app/calces 建议在使用版本管理的时候忽略对calces文件夹的跟踪。"
+        },
+        {
+          "title": "Version 1.2.0",
+          "level": 3,
+          "markdown": "- 增加ScreenPlugin屏幕适配插件\n- 可指定设计稿尺寸width，根据设计稿width值生成对应适配文件\n- 屏幕适配方案为smallestWidth方案",
+          "plainText": "- 增加ScreenPlugin屏幕适配插件 - 可指定设计稿尺寸width，根据设计稿width值生成对应适配文件 - 屏幕适配方案为smallestWidth方案"
+        },
+        {
+          "title": "Version 1.2.3",
+          "level": 3,
+          "markdown": "- ScreenPlugin支持位图缩放功能\n- 可以根据配置，实现高分辨率位图自动缩放为低分辨率位图",
+          "plainText": "- ScreenPlugin支持位图缩放功能 - 可以根据配置，实现高分辨率位图自动缩放为低分辨率位图"
+        },
+        {
+          "title": "Version 1.2.31",
+          "level": 3,
+          "markdown": "- 修复ModulesPlugin无法编译Manifest BUG",
+          "plainText": "- 修复ModulesPlugin无法编译Manifest BUG"
+        },
+        {
+          "title": "Version 1.2.42",
+          "level": 3,
+          "markdown": "- screen插件提供转换文件路径控制。\n  dimens任务提供配置dimensFileName字段( 控制待转换dimensions文件的名称)\n  mipmap任务提供配置folder字段( 控制图片资源保存路径，目的时支持采用drawable保存图片资源的项目)\n- 更新com.android.tools.build:gradle插件版本到3.2.1",
+          "plainText": "- screen插件提供转换文件路径控制。 dimens任务提供配置dimensFileName字段( 控制待转换dimensions文件的名称) mipmap任务提供配置folder字段( 控制图片资源保存路径，目的时支持采用drawable保存图片资源的项目) - 更新com.android.tools.build:gradle插件版本到3.2.1"
+        },
+        {
+          "title": "Version 1.2.52",
+          "level": 3,
+          "markdown": "- screen插件dimens支持浮点数格式转换\n- dimens浮点数控制配置更新\n  更改为：sacle控制保留小数位，scaleMode控制小数保留模式",
+          "plainText": "- screen插件dimens支持浮点数格式转换 - dimens浮点数控制配置更新 更改为：sacle控制保留小数位，scaleMode控制小数保留模式"
+        },
+        {
+          "title": "插件分离，由原来的calces插件包分离成calces.component包和calces.screen插件包",
+          "level": 3,
+          "markdown": "主要目的是为了解耦，把组件化插件和屏幕适配插件分离。",
+          "plainText": "主要目的是为了解耦，把组件化插件和屏幕适配插件分离。"
+        },
+        {
+          "title": "calces.component version 3.3.0-alpha01",
+          "level": 3,
+          "markdown": "组件化插件会依赖Android Build Plugin，所以从3.3.0版本开始，版本好会与Android Build Plugin保持一致，而alpha01则是calces.component自身的版本变化。",
+          "plainText": "组件化插件会依赖Android Build Plugin，所以从3.3.0版本开始，版本好会与Android Build Plugin保持一致，而alpha01则是calces.component自身的版本变化。"
+        },
+        {
+          "title": "calces.screen version 1.3.4-alpha02",
+          "level": 3,
+          "markdown": "与1.2.52功能一样，唯一的区别是能单独依赖calces.screen包，不需要再依赖整个calces插件包",
+          "plainText": "与1.2.52功能一样，唯一的区别是能单独依赖calces.screen包，不需要再依赖整个calces插件包"
+        },
+        {
+          "title": "TODO",
+          "level": 2,
+          "markdown": "- 位图自动压缩，减少安装包体积\n- 组件版本管理支持\n- 暂时还没想到...",
+          "plainText": "- 位图自动压缩，减少安装包体积 - 组件版本管理支持 - 暂时还没想到..."
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "```\nCopyright 2018 Tang.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```",
+          "plainText": "Copyright 2018 Tang. Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Android构建工具集：包含快速实现组件化构建脚本，快速实现屏幕最小宽度适配脚本",
+      "upstreamIntroduction": "> 🍭wow Android辅助构建工具，机械性工作交给我来处理，把时间用在更有价值的工作上。 - 介绍 - 教程 - 功能介绍 - 快速开始 - 演示 - 属性介绍 - UPDATE - TODO - License Android构建工具包，这个工具的主旨是使用脚本自动处理机械化的重复劳动，让开发者专注更有价值的工作。 目前提供自动组件化控制与屏幕适配插件。 - 组件化构建Gradle插件 插件包的名字叫: component，其中提供了两个组件化辅助插件，分别叫calces.appconfig和calces.modules。 主要的功能是: 提供Gradle配置App依赖的组件、配置组件是否能单独运行、实现多个依赖不同模块的App同时构建等。 - 屏幕适配插件 组件包的名字叫: screen,其中提供了calces.screen插件 主要功能是: 根据设计稿与配置，自动生成smallestWidth适配文件，让你从此不需要再关注屏幕适配。 - 组件化插件 Gradle自动实现Android组件化模块构建 - 屏幕适配插件 给你一个全自动的屏幕适配方案（基于SW方案）！—— 解放你和UI的双手 - 根据Gradle配置，自动实现Android组件的构建模式（application or library） - 可配置多个依赖不同组件的App - 自动要依赖需要的组件 - 自动配置组件独立运行（被依赖）时的AndroidManifest文件格式，即独立运行时自动配置启动Activity - 根据Gradle配置，自动生成你需要的smallestWidth适配文件 - 自动压缩位图 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.appconfig\" version \"3.3.0-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\" } } apply plugin: \"calces.appconfig\" 2. 在项目build.gradle配置AppConfig appConfig { debugEnable true apps { app1 { mainActivity \"com.xxx.MainActivity1\" modules ':modules1', ':modules2' } app2 { mainActivity \"com.xxx.MainActivity2\" modules ':modules1' } } modules { modules1 { applicationId \"com.xxxx.modules1\" mainActivity \".Modules1Activity\" isRunAlone true } modules2 { applicationId \"com.xxxx.modules2\" mainActivity \".Modules2Activity\" isRunAlone true } } } 3. 在modules（子模块）引入模块自动化构建插件 (注意：不需要手动配置com.android.library或com.android.application) apply plugin: 'calces.modules' 1. 引入依赖库 在Gradle 2.1及更高版本的插件构建脚本代码： 在项目的build.gradle中 buildscript { ... } plugins { id \"calces.screen\" version \"1.3.4-alpha01\" } 在较旧版本的Gradle中或需要动态配置的情况下的插件构建脚本代码： buildscript { repositories { maven { url \"https://plugins.gradle.org/m2/\" } } dependencies { classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\" } } apply plugin: \"calces.screen\" 2. 在需要适配的组建上build.gradle配置Screen值 screen{ auto true dimens{ designPx 375 smallesWidths 360,480 scale 3 //保留小数位，默认为2 scaleMode BigDecimal.ROUND_HALF_UP //小数保留的方式 } } auto 是用来确认是否需要自动生成sw文件的，会影响编译时间，如果values没有更新的话建议设置为false。 除此之外，可以通过手动调用gradle任务来",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/tangpj/calces-gradle-plugin/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.appconfig\" version \"3.3.0-alpha01\"\n   }",
+        "source": "README",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:component:3.3.0-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.appconfig\"",
+        "source": "README",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "groovy",
+        "code": "   appConfig {\n       debugEnable true\n       apps {\n           app1 {\n               mainActivity \"com.xxx.MainActivity1\"\n               modules ':modules1',\n                       ':modules2'\n           }\n   \n             app2 {\n               mainActivity \"com.xxx.MainActivity2\"\n               modules ':modules1'\n           }\n       }\n   \n       modules {\n           modules1 {\n               applicationId \"com.xxxx.modules1\"\n               mainActivity \".Modules1Activity\"\n               isRunAlone true\n           }\n   \n            modules2 {\n               applicationId \"com.xxxx.modules2\"\n               mainActivity \".Modules2Activity\"\n               isRunAlone true\n           }\n       }\n   } \n   \n   ",
+        "source": "README",
+        "lineStart": 111,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "groovy",
+        "code": "   apply plugin: 'calces.modules'",
+        "source": "README",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "   buildscript {\n       ...\n   }\n   plugins {\n     id \"calces.screen\" version \"1.3.4-alpha01\"\n   }",
+        "source": "README",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "      buildscript {\n        repositories {\n          maven {\n            url \"https://plugins.gradle.org/m2/\"\n          }\n        }\n        dependencies {\n          classpath \"gradle.plugin.com.tangpj.tools:screen:1.3.4-alpha01\"\n        }\n      }\n      \n      apply plugin: \"calces.screen\"",
+        "source": "README",
+        "lineStart": 172,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "groovy",
+        "code": "screen{\n    auto true\n    dimens{\n        designPx 375\n        smallesWidths 360,480\n        scale 3            //保留小数位，默认为2\n        scaleMode BigDecimal.ROUND_HALF_UP  //小数保留的方式\n    }\n}",
+        "source": "README",
+        "lineStart": 189,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "Copyright 2018 Tang.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n   http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+        "source": "README",
+        "lineStart": 338,
+        "truncated": false
+      }
+    ]
+  }
+}

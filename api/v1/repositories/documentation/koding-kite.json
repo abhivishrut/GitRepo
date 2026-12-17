@@ -1,0 +1,84 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-koding-kite",
+    "slug": "koding-kite",
+    "fullName": "koding/kite",
+    "repositoryUrl": "https://github.com/koding/kite",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/koding/kite/master/README.md",
+      "bytes": 4383,
+      "truncated": false,
+      "content": "Kite Micro-Service Framework\n============================\n\nKite is a framework for developing micro-services in Go.\n\n[![GoDoc](http://img.shields.io/badge/go-documentation-brightgreen.svg?style=flat-square)](https://godoc.org/github.com/koding/kite)\n[![Build Status](http://img.shields.io/travis/koding/kite/master.svg?style=flat-square)](https://travis-ci.org/koding/kite)\n\n![Kite](http://i.imgur.com/iNcltPN.png)\n\n\nKite is both the name of the framework and the micro-service that is written by\nusing this framework.  Basically, Kite is a RPC server as well as a client. It\nconnects to other kites and peers to communicate with each other. They can\ndiscover other kites using a service called Kontrol, and communicate with them \nbidirectionaly. The communication protocol uses a WebSocket (or XHR) as transport \nin order to allow web applications to connect directly to kites.\n\nKites can talk with each other by sending\n[dnode](https://github.com/substack/dnode-protocol/blob/master/doc/protocol.markdown)\nmessages over a socket session.  If the client knows the URL of the server kite it\ncan connect to it directly.  If the URL is not known, client can ask for it\nfrom Kontrol (Service Discovery).\n\nFor more info checkout the blog post at GopherAcademy which explains Kite in more detail: http://blog.gopheracademy.com/birthday-bash-2014/kite-microservice-library/\n\nInstall and Usage\n-----------------\n\nInstall the package with:\n\n```bash\ngo get github.com/koding/kite\n```\n\nImport it with:\n\n```go\nimport \"github.com/koding/kite\"\n```\n\nand use `kite` as the package name inside the code.\n\nWhat is *Kontrol*?\n------------------\n\nKontrol is the service registry and authentication service used by Kites.  It\nis itself a kite too.\n\nWhen a kite starts to run, it can registers itself to Kontrol with the\n`Register()` method if wished.  That enables others to find it by querying\nKontrol. There is also a Proxy Kite for giving public URLs to registered\nkites.\n\nQuery has 7 fields:\n\n    /<username>/<environment>/<name>/<version>/<region>/<hostname>/<id>\n\n* You must at least give the username.\n* The order of the fields is from general to specific.\n* Query cannot contains empty parts between fields.\n\nInstalling *Kontrol*\n------------------\n\nInstall Kontrol:\n\n```\ngo get github.com/koding/kite/kontrol/kontrol\n```\n\nGenerate keys for the Kite key:\n\n```\nopenssl genrsa -out key.pem 2048\nopenssl rsa -in key.pem -pubout > key_pub.pem\n```\n\nSet environment variables:\n\n```\nKONTROL_PORT=6000\nKONTROL_USERNAME=\"kontrol\"\nKONTROL_STORAGE=\"etcd\"\nKONTROL_KONTROLURL=\"http://127.0.0.1:6000/kite\"\nKONTROL_PUBLICKEYFILE=\"certs/key_pub.pem\"\nKONTROL_PRIVATEKEYFILE=\"certs/key.pem\"\n```\n\nGenerate initial Kite key:\n\n```\n./bin/kontrol -initial\n```\n\nHow can I use kites from a browser?\n---------------------------------\n\nA browser can also be a Kite. It has it's own methods (\"log\" for logging a\nmessage to the console, \"alert\" for displaying alert to the user, etc.). A\nconnected kite can call methods defined on the webpage.\n\nSee [kite.js library](https://github.com/koding/kite.js) for more information.\n\nHow can I write a new kite?\n---------------------------\n\n* Import `kite` package.\n* Create a new instance with `kite.New()`.\n* Add your method handlers with `k.HandleFunc()` or `k.Handle()`.\n* Call `k.Run()`\n\nBelow you can find an example, a math kite which calculates the square of a\nreceived number:\n\n```go\npackage main\n\nimport \"github.com/koding/kite\"\n\nfunc main() {\n\t// Create a kite\n\tk := kite.New(\"math\", \"1.0.0\")\n\n\t// Add our handler method with the name \"square\"\n\tk.HandleFunc(\"square\", func(r *kite.Request) (interface{}, error) {\n\t\ta := r.Args.One().MustFloat64()\n\t\tresult := a * a    // calculate the square\n\t\treturn result, nil // send back the result\n\t}).DisableAuthentication()\n\n\t// Attach to a server with port 3636 and run it\n\tk.Config.Port = 3636\n\tk.Run()\n}\n```\n\nNow let's connect to it and send a `4` as an argument.\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/koding/kite\"\n)\n\nfunc main() {\n\tk := kite.New(\"exp2\", \"1.0.0\")\n\n\t// Connect to our math kite\n\tmathWorker := k.NewClient(\"http://localhost:3636/kite\")\n\tmathWorker.Dial()\n\n\tresponse, _ := mathWorker.Tell(\"square\", 4) // call \"square\" method with argument 4\n\tfmt.Println(\"result:\", response.MustFloat64())\n}\n```\n\nCheck out the [examples](https://github.com/koding/kite/tree/master/examples)\nfolder for more examples.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "go get github.com/koding/kite",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "go",
+        "code": "import \"github.com/koding/kite\"",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "go get github.com/koding/kite/kontrol/kontrol",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "openssl genrsa -out key.pem 2048\nopenssl rsa -in key.pem -pubout > key_pub.pem",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "KONTROL_PORT=6000\nKONTROL_USERNAME=\"kontrol\"\nKONTROL_STORAGE=\"etcd\"\nKONTROL_KONTROLURL=\"http://127.0.0.1:6000/kite\"\nKONTROL_PUBLICKEYFILE=\"certs/key_pub.pem\"\nKONTROL_PRIVATEKEYFILE=\"certs/key.pem\"",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "./bin/kontrol -initial",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "go",
+        "code": "package main\n\nimport \"github.com/koding/kite\"\n\nfunc main() {\n\t// Create a kite\n\tk := kite.New(\"math\", \"1.0.0\")\n\n\t// Add our handler method with the name \"square\"\n\tk.HandleFunc(\"square\", func(r *kite.Request) (interface{}, error) {\n\t\ta := r.Args.One().MustFloat64()\n\t\tresult := a * a    // calculate the square\n\t\treturn result, nil // send back the result\n\t}).DisableAuthentication()\n\n\t// Attach to a server with port 3636 and run it\n\tk.Config.Port = 3636\n\tk.Run()\n}",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/koding/kite\"\n)\n\nfunc main() {\n\tk := kite.New(\"exp2\", \"1.0.0\")\n\n\t// Connect to our math kite\n\tmathWorker := k.NewClient(\"http://localhost:3636/kite\")\n\tmathWorker.Dial()\n\n\tresponse, _ := mathWorker.Tell(\"square\", 4) // call \"square\" method with argument 4\n\tfmt.Println(\"result:\", response.MustFloat64())\n}",
+        "lineStart": 141,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

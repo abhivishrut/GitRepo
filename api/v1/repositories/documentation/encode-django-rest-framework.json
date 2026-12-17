@@ -1,0 +1,207 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-encode-django-rest-framework",
+    "slug": "encode-django-rest-framework",
+    "fullName": "encode/django-rest-framework",
+    "repositoryUrl": "https://github.com/encode/django-rest-framework",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md",
+      "bytes": 6412,
+      "truncated": false,
+      "content": "# [Django REST framework][docs]\n\n[![build-status-image]][build-status]\n[![coverage-status-image]][codecov]\n[![pypi-version]][pypi]\n\n**Awesome web-browsable Web APIs.**\n\nFull documentation for the project is available at [https://www.django-rest-framework.org/][docs].\n\n---\n\n# Overview\n\nDjango REST framework is a powerful and flexible toolkit for building Web APIs.\n\nSome reasons you might want to use REST framework:\n\n* The Web browsable API is a huge usability win for your developers.\n* [Authentication policies][authentication] including optional packages for [OAuth1a][oauth1-section] and [OAuth2][oauth2-section].\n* [Serialization][serializers] that supports both [ORM][modelserializer-section] and [non-ORM][serializer-section] data sources.\n* Customizable all the way down - just use [regular function-based views][functionview-section] if you don't need the [more][generic-views] [powerful][viewsets] [features][routers].\n* [Extensive documentation][docs], and [great community support][group].\n\n**Below**: *Screenshot from the browsable API*\n\n![Screenshot][image]\n\n----\n\n# Requirements\n\n* Python 3.10+\n* Django 5.2, 6.0, 6.1\n\nWe **highly recommend** and only officially support the latest patch release of\neach Python and Django series.\n\n# Installation\n\nInstall using `pip`...\n\n    pip install djangorestframework\n\nAdd `'rest_framework'` to your `INSTALLED_APPS` setting.\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"rest_framework\",\n]\n```\n\n# Example\n\nLet's take a look at a quick example of using REST framework to build a simple model-backed API for accessing users and groups.\n\nStart up a new project like so...\n\n    pip install django\n    pip install djangorestframework\n    django-admin startproject example .\n    ./manage.py migrate\n    ./manage.py createsuperuser\n\n\nNow edit the `example/urls.py` module in your project:\n\n```python\nfrom django.contrib.auth.models import User\nfrom django.urls import include, path\nfrom rest_framework import routers, serializers, viewsets\n\n\n# Serializers define the API representation.\nclass UserSerializer(serializers.HyperlinkedModelSerializer):\n    class Meta:\n        model = User\n        fields = [\"url\", \"username\", \"email\", \"is_staff\"]\n\n\n# ViewSets define the view behavior.\nclass UserViewSet(viewsets.ModelViewSet):\n    queryset = User.objects.all()\n    serializer_class = UserSerializer\n\n\n# Routers provide a way of automatically determining the URL conf.\nrouter = routers.DefaultRouter()\nrouter.register(r\"users\", UserViewSet)\n\n# Wire up our API using automatic URL routing.\n# Additionally, we include login URLs for the browsable API.\nurlpatterns = [\n    path(\"\", include(router.urls)),\n    path(\"api-auth/\", include(\"rest_framework.urls\", namespace=\"rest_framework\")),\n]\n```\n\nWe'd also like to configure a couple of settings for our API.\n\nAdd the following to your `settings.py` module:\n\n```python\nINSTALLED_APPS = [\n    # ... make sure to include the default installed apps here.\n    \"rest_framework\",\n]\n\nREST_FRAMEWORK = {\n    # Use Django's standard `django.contrib.auth` permissions,\n    # or allow read-only access for unauthenticated users.\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly\",\n    ]\n}\n```\n\nThat's it, we're done!\n\n    ./manage.py runserver\n\nYou can now open the API in your browser at `http://127.0.0.1:8000/`, and view your new 'users' API. If you use the `Login` control in the top right corner you'll also be able to add, create and delete users from the system.\n\nYou can also interact with the API using command line tools such as [`curl`](https://curl.haxx.se/). For example, to list the users endpoint:\n\n    $ curl -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/\n    [\n        {\n            \"url\": \"http://127.0.0.1:8000/users/1/\",\n            \"username\": \"admin\",\n            \"email\": \"admin@example.com\",\n            \"is_staff\": true,\n        }\n    ]\n\nOr to create a new user:\n\n    $ curl -X POST -d username=new -d email=new@example.com -d is_staff=false -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/\n    {\n        \"url\": \"http://127.0.0.1:8000/users/2/\",\n        \"username\": \"new\",\n        \"email\": \"new@example.com\",\n        \"is_staff\": false,\n    }\n\n# Documentation & Support\n\nFull documentation for the project is available at [https://www.django-rest-framework.org/][docs].\n\nFor questions and support, use the [REST framework discussion group][group], or `#restframework` on libera.chat IRC.\n\n# Security\n\nPlease see the [security policy][security-policy].\n\n[build-status-image]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml/badge.svg\n[build-status]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml\n[coverage-status-image]: https://img.shields.io/codecov/c/github/encode/django-rest-framework/main.svg\n[codecov]: https://codecov.io/github/encode/django-rest-framework?branch=main\n[pypi-version]: https://img.shields.io/pypi/v/djangorestframework.svg\n[pypi]: https://pypi.org/project/djangorestframework/\n[group]: https://groups.google.com/forum/?fromgroups#!forum/django-rest-framework\n\n[funding]: https://fund.django-rest-framework.org/topics/funding/\n[sponsors]: https://fund.django-rest-framework.org/topics/funding/#our-sponsors\n\n[oauth1-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-rest-framework-oauth\n[oauth2-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-oauth-toolkit\n[serializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#serializers\n[modelserializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#modelserializer\n[functionview-section]: https://www.django-rest-framework.org/api-guide/views/#function-based-views\n[generic-views]: https://www.django-rest-framework.org/api-guide/generic-views/\n[viewsets]: https://www.django-rest-framework.org/api-guide/viewsets/\n[routers]: https://www.django-rest-framework.org/api-guide/routers/\n[serializers]: https://www.django-rest-framework.org/api-guide/serializers/\n[authentication]: https://www.django-rest-framework.org/api-guide/authentication/\n[image]: https://www.django-rest-framework.org/img/quickstart.png\n\n[docs]: https://www.django-rest-framework.org/\n[security-policy]: https://github.com/encode/django-rest-framework/security/policy\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/encode/django-rest-framework/main/CONTRIBUTING.md",
+        "content": "# Contributing to REST framework\n\nAt this point in its lifespan we consider Django REST framework to be essentially feature-complete. We may accept pull requests that track the continued development of Django versions, but would prefer not to accept new features or code formatting changes.\n\nApart from minor documentation changes, the [GitHub discussions page](https://github.com/encode/django-rest-framework/discussions) should generally be your starting point. Please only open a pull request if you've been recommended to do so **after discussion**.\n\nThe [Contributing guide in the documentation](https://www.django-rest-framework.org/community/contributing/) gives some more information on our process and code of conduct.\n",
+        "bytes": 728,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/encode/django-rest-framework/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nOnly the latest version of django-rest-framework is supported:\n\n[![PyPI version](https://badge.fury.io/py/djangorestframework.svg)](https://pypi.python.org/pypi/djangorestframework)\n\n## Reporting a Vulnerability\n\nIf you think you have found a vulnerability, and even if you are not sure, please [report it to us in private](https://github.com/encode/django-rest-framework/security/advisories/new). We will review it and get back to you. Please refrain from public discussions of the issue.",
+        "bytes": 531,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE.md",
+        "url": "https://raw.githubusercontent.com/encode/django-rest-framework/main/LICENSE.md",
+        "content": "# License\n\nCopyright © 2011-present, [Encode OSS Ltd](https://www.encode.io/).\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+        "bytes": 1537,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "[Django REST framework][docs]",
+        "level": 1,
+        "markdown": "[![build-status-image]][build-status]\n[![coverage-status-image]][codecov]\n[![pypi-version]][pypi]\n\n**Awesome web-browsable Web APIs.**\n\nFull documentation for the project is available at [https://www.django-rest-framework.org/][docs].\n\n---",
+        "plainText": "[![build-status-image]][build-status] [![coverage-status-image]][codecov] [![pypi-version]][pypi] **Awesome web-browsable Web APIs.** Full documentation for the project is available at [https://www.django-rest-framework.org/][docs]. ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Overview",
+        "level": 1,
+        "markdown": "Django REST framework is a powerful and flexible toolkit for building Web APIs.\n\nSome reasons you might want to use REST framework:\n\n* The Web browsable API is a huge usability win for your developers.\n* [Authentication policies][authentication] including optional packages for [OAuth1a][oauth1-section] and [OAuth2][oauth2-section].\n* [Serialization][serializers] that supports both [ORM][modelserializer-section] and [non-ORM][serializer-section] data sources.\n* Customizable all the way down - just use [regular function-based views][functionview-section] if you don't need the [more][generic-views] [powerful][viewsets] [features][routers].\n* [Extensive documentation][docs], and [great community support][group].\n\n**Below**: *Screenshot from the browsable API*\n\n![Screenshot][image]\n\n----",
+        "plainText": "Django REST framework is a powerful and flexible toolkit for building Web APIs. Some reasons you might want to use REST framework: * The Web browsable API is a huge usability win for your developers. * [Authentication policies][authentication] including optional packages for [OAuth1a][oauth1-section] and [OAuth2][oauth2-section]. * [Serialization][serializers] that supports both [ORM][modelserializer-section] and [non-ORM][serializer-section] data sources. * Customizable all the way down - just use [regular function-based views][functionview-section] if you don't need the [more][generic-views] [powerful][viewsets] [features][routers]. * [Extensive documentation][docs], and [great community support][group]. **Below**: *Screenshot from the browsable API* ![Screenshot][image] ----",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Requirements",
+        "level": 1,
+        "markdown": "* Python 3.10+\n* Django 5.2, 6.0, 6.1\n\nWe **highly recommend** and only officially support the latest patch release of\neach Python and Django series.",
+        "plainText": "* Python 3.10+ * Django 5.2, 6.0, 6.1 We **highly recommend** and only officially support the latest patch release of each Python and Django series.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Installation",
+        "level": 1,
+        "markdown": "Install using `pip`...\n\n    pip install djangorestframework\n\nAdd `'rest_framework'` to your `INSTALLED_APPS` setting.\n\n```python\nINSTALLED_APPS = [\n    # ...\n    \"rest_framework\",\n]\n```",
+        "plainText": "Install using pip... pip install djangorestframework Add 'rest_framework' to your INSTALLED_APPS setting. python INSTALLED_APPS = [ # ... \"rest_framework\", ]",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Example",
+        "level": 1,
+        "markdown": "Let's take a look at a quick example of using REST framework to build a simple model-backed API for accessing users and groups.\n\nStart up a new project like so...\n\n    pip install django\n    pip install djangorestframework\n    django-admin startproject example .\n    ./manage.py migrate\n    ./manage.py createsuperuser\n\n\nNow edit the `example/urls.py` module in your project:\n\n```python\nfrom django.contrib.auth.models import User\nfrom django.urls import include, path\nfrom rest_framework import routers, serializers, viewsets",
+        "plainText": "Let's take a look at a quick example of using REST framework to build a simple model-backed API for accessing users and groups. Start up a new project like so... pip install django pip install djangorestframework django-admin startproject example . ./manage.py migrate ./manage.py createsuperuser Now edit the example/urls.py module in your project: python from django.contrib.auth.models import User from django.urls import include, path from rest_framework import routers, serializers, viewsets",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Serializers define the API representation.",
+        "level": 1,
+        "markdown": "class UserSerializer(serializers.HyperlinkedModelSerializer):\n    class Meta:\n        model = User\n        fields = [\"url\", \"username\", \"email\", \"is_staff\"]",
+        "plainText": "class UserSerializer(serializers.HyperlinkedModelSerializer): class Meta: model = User fields = [\"url\", \"username\", \"email\", \"is_staff\"]",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "ViewSets define the view behavior.",
+        "level": 1,
+        "markdown": "class UserViewSet(viewsets.ModelViewSet):\n    queryset = User.objects.all()\n    serializer_class = UserSerializer",
+        "plainText": "class UserViewSet(viewsets.ModelViewSet): queryset = User.objects.all() serializer_class = UserSerializer",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Routers provide a way of automatically determining the URL conf.",
+        "level": 1,
+        "markdown": "router = routers.DefaultRouter()\nrouter.register(r\"users\", UserViewSet)",
+        "plainText": "router = routers.DefaultRouter() router.register(r\"users\", UserViewSet)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Wire up our API using automatic URL routing.",
+        "level": 1,
+        "markdown": "",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Additionally, we include login URLs for the browsable API.",
+        "level": 1,
+        "markdown": "urlpatterns = [\n    path(\"\", include(router.urls)),\n    path(\"api-auth/\", include(\"rest_framework.urls\", namespace=\"rest_framework\")),\n]\n```\n\nWe'd also like to configure a couple of settings for our API.\n\nAdd the following to your `settings.py` module:\n\n```python\nINSTALLED_APPS = [\n    # ... make sure to include the default installed apps here.\n    \"rest_framework\",\n]\n\nREST_FRAMEWORK = {\n    # Use Django's standard `django.contrib.auth` permissions,\n    # or allow read-only access for unauthenticated users.\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly\",\n    ]\n}\n```\n\nThat's it, we're done!\n\n    ./manage.py runserver\n\nYou can now open the API in your browser at `http://127.0.0.1:8000/`, and view your new 'users' API. If you use the `Login` control in the top right corner you'll also be able to add, create and delete users from the system.\n\nYou can also interact with the API using command line tools such as [`curl`](https://curl.haxx.se/). For example, to list the users endpoint:\n\n    $ curl -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/\n    [\n        {\n            \"url\": \"http://127.0.0.1:8000/users/1/\",\n            \"username\": \"admin\",\n            \"email\": \"admin@example.com\",\n            \"is_staff\": true,\n        }\n    ]\n\nOr to create a new user:\n\n    $ curl -X POST -d username=new -d email=new@example.com -d is_staff=false -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/\n    {\n        \"url\": \"http://127.0.0.1:8000/users/2/\",\n        \"username\": \"new\",\n        \"email\": \"new@example.com\",\n        \"is_staff\": false,\n    }",
+        "plainText": "urlpatterns = [ path(\"\", include(router.urls)), path(\"api-auth/\", include(\"rest_framework.urls\", namespace=\"rest_framework\")), ] We'd also like to configure a couple of settings for our API. Add the following to your settings.py module: python INSTALLED_APPS = [ # ... make sure to include the default installed apps here. \"rest_framework\", ] REST_FRAMEWORK = { # Use Django's standard django.contrib.auth permissions, # or allow read-only access for unauthenticated users. \"DEFAULT_PERMISSION_CLASSES\": [ \"rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly\", ] } That's it, we're done! ./manage.py runserver You can now open the API in your browser at http://127.0.0.1:8000/, and view your new 'users' API. If you use the Login control in the top right corner you'll also be able to add, create and delete users from the system. You can also interact with the API using command line tools such as curl. For example, to list the users endpoint: $ curl -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/ [ { \"url\": \"http://127.0.0.1:8000/users/1/\", \"username\": \"admin\", \"email\": \"admin@example.com\", \"is_staff\": true, } ] Or to create a new user: $ curl -X POST -d username=new -d email=new@example.com -d is_staff=false -H 'Accept: application/json; indent=4' -u admin:password http://127.0.0.1:8000/users/ { \"url\": \"http://127.0.0.1:8000/users/2/\", \"username\": \"new\", \"email\": \"new@example.com\", \"is_staff\": false, }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Documentation & Support",
+        "level": 1,
+        "markdown": "Full documentation for the project is available at [https://www.django-rest-framework.org/][docs].\n\nFor questions and support, use the [REST framework discussion group][group], or `#restframework` on libera.chat IRC.",
+        "plainText": "Full documentation for the project is available at [https://www.django-rest-framework.org/][docs]. For questions and support, use the [REST framework discussion group][group], or #restframework on libera.chat IRC.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Security",
+        "level": 1,
+        "markdown": "Please see the [security policy][security-policy].\n\n[build-status-image]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml/badge.svg\n[build-status]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml\n[coverage-status-image]: https://img.shields.io/codecov/c/github/encode/django-rest-framework/main.svg\n[codecov]: https://codecov.io/github/encode/django-rest-framework?branch=main\n[pypi-version]: https://img.shields.io/pypi/v/djangorestframework.svg\n[pypi]: https://pypi.org/project/djangorestframework/\n[group]: https://groups.google.com/forum/?fromgroups#!forum/django-rest-framework\n\n[funding]: https://fund.django-rest-framework.org/topics/funding/\n[sponsors]: https://fund.django-rest-framework.org/topics/funding/#our-sponsors\n\n[oauth1-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-rest-framework-oauth\n[oauth2-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-oauth-toolkit\n[serializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#serializers\n[modelserializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#modelserializer\n[functionview-section]: https://www.django-rest-framework.org/api-guide/views/#function-based-views\n[generic-views]: https://www.django-rest-framework.org/api-guide/generic-views/\n[viewsets]: https://www.django-rest-framework.org/api-guide/viewsets/\n[routers]: https://www.django-rest-framework.org/api-guide/routers/\n[serializers]: https://www.django-rest-framework.org/api-guide/serializers/\n[authentication]: https://www.django-rest-framework.org/api-guide/authentication/\n[image]: https://www.django-rest-framework.org/img/quickstart.png\n\n[docs]: https://www.django-rest-framework.org/\n[security-policy]: https://github.com/encode/django-rest-framework/security/policy",
+        "plainText": "Please see the [security policy][security-policy]. [build-status-image]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml/badge.svg [build-status]: https://github.com/encode/django-rest-framework/actions/workflows/main.yml [coverage-status-image]: https://img.shields.io/codecov/c/github/encode/django-rest-framework/main.svg [codecov]: https://codecov.io/github/encode/django-rest-framework?branch=main [pypi-version]: https://img.shields.io/pypi/v/djangorestframework.svg [pypi]: https://pypi.org/project/djangorestframework/ [group]: https://groups.google.com/forum/?fromgroups#!forum/django-rest-framework [funding]: https://fund.django-rest-framework.org/topics/funding/ [sponsors]: https://fund.django-rest-framework.org/topics/funding/#our-sponsors [oauth1-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-rest-framework-oauth [oauth2-section]: https://www.django-rest-framework.org/api-guide/authentication/#django-oauth-toolkit [serializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#serializers [modelserializer-section]: https://www.django-rest-framework.org/api-guide/serializers/#modelserializer [functionview-section]: https://www.django-rest-framework.org/api-guide/views/#function-based-views [generic-views]: https://www.django-rest-framework.org/api-guide/generic-views/ [viewsets]: https://www.django-rest-framework.org/api-guide/viewsets/ [routers]: https://www.django-rest-framework.org/api-guide/routers/ [serializers]: https://www.django-rest-framework.org/api-guide/serializers/ [authentication]: https://www.django-rest-framework.org/api-guide/authentication/ [image]: https://www.django-rest-framework.org/img/quickstart.png [docs]: https://www.django-rest-framework.org/ [security-policy]: https://github.com/encode/django-rest-framework/security/policy",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "title": "Contributing to REST framework",
+        "level": 1,
+        "markdown": "At this point in its lifespan we consider Django REST framework to be essentially feature-complete. We may accept pull requests that track the continued development of Django versions, but would prefer not to accept new features or code formatting changes.\n\nApart from minor documentation changes, the [GitHub discussions page](https://github.com/encode/django-rest-framework/discussions) should generally be your starting point. Please only open a pull request if you've been recommended to do so **after discussion**.\n\nThe [Contributing guide in the documentation](https://www.django-rest-framework.org/community/contributing/) gives some more information on our process and code of conduct.",
+        "plainText": "At this point in its lifespan we consider Django REST framework to be essentially feature-complete. We may accept pull requests that track the continued development of Django versions, but would prefer not to accept new features or code formatting changes. Apart from minor documentation changes, the GitHub discussions page should generally be your starting point. Please only open a pull request if you've been recommended to do so **after discussion**. The Contributing guide in the documentation gives some more information on our process and code of conduct.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Security Policy",
+        "level": 1,
+        "markdown": "## Supported Versions\n\nOnly the latest version of django-rest-framework is supported:\n\n[![PyPI version](https://badge.fury.io/py/djangorestframework.svg)](https://pypi.python.org/pypi/djangorestframework)\n\n## Reporting a Vulnerability\n\nIf you think you have found a vulnerability, and even if you are not sure, please [report it to us in private](https://github.com/encode/django-rest-framework/security/advisories/new). We will review it and get back to you. Please refrain from public discussions of the issue.",
+        "plainText": "## Supported Versions Only the latest version of django-rest-framework is supported: ## Reporting a Vulnerability If you think you have found a vulnerability, and even if you are not sure, please report it to us in private. We will review it and get back to you. Please refrain from public discussions of the issue.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/SECURITY.md"
+      },
+      {
+        "title": "Supported Versions",
+        "level": 2,
+        "markdown": "Only the latest version of django-rest-framework is supported:\n\n[![PyPI version](https://badge.fury.io/py/djangorestframework.svg)](https://pypi.python.org/pypi/djangorestframework)",
+        "plainText": "Only the latest version of django-rest-framework is supported:",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/SECURITY.md"
+      },
+      {
+        "title": "Reporting a Vulnerability",
+        "level": 2,
+        "markdown": "If you think you have found a vulnerability, and even if you are not sure, please [report it to us in private](https://github.com/encode/django-rest-framework/security/advisories/new). We will review it and get back to you. Please refrain from public discussions of the issue.",
+        "plainText": "If you think you have found a vulnerability, and even if you are not sure, please report it to us in private. We will review it and get back to you. Please refrain from public discussions of the issue.",
+        "sourceFile": "SECURITY.md",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/SECURITY.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "INSTALLED_APPS = [\n    # ...\n    \"rest_framework\",\n]",
+        "lineStart": 48,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "python",
+        "code": "from django.contrib.auth.models import User\nfrom django.urls import include, path\nfrom rest_framework import routers, serializers, viewsets\n\n\n# Serializers define the API representation.\nclass UserSerializer(serializers.HyperlinkedModelSerializer):\n    class Meta:\n        model = User\n        fields = [\"url\", \"username\", \"email\", \"is_staff\"]\n\n\n# ViewSets define the view behavior.\nclass UserViewSet(viewsets.ModelViewSet):\n    queryset = User.objects.all()\n    serializer_class = UserSerializer\n\n\n# Routers provide a way of automatically determining the URL conf.\nrouter = routers.DefaultRouter()\nrouter.register(r\"users\", UserViewSet)\n\n# Wire up our API using automatic URL routing.\n# Additionally, we include login URLs for the browsable API.\nurlpatterns = [\n    path(\"\", include(router.urls)),\n    path(\"api-auth/\", include(\"rest_framework.urls\", namespace=\"rest_framework\")),\n]",
+        "lineStart": 70,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "INSTALLED_APPS = [\n    # ... make sure to include the default installed apps here.\n    \"rest_framework\",\n]\n\nREST_FRAMEWORK = {\n    # Use Django's standard `django.contrib.auth` permissions,\n    # or allow read-only access for unauthenticated users.\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly\",\n    ]\n}",
+        "lineStart": 105,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/encode/django-rest-framework/main/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

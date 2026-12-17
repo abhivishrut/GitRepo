@@ -1,0 +1,131 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-beanieodm-beanie",
+    "slug": "beanieodm-beanie",
+    "fullName": "BeanieODM/beanie",
+    "repositoryUrl": "https://github.com/BeanieODM/beanie",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/BeanieODM/beanie/main/README.md",
+      "bytes": 5677,
+      "truncated": false,
+      "content": "[![Beanie](https://raw.githubusercontent.com/roman-right/beanie/main/assets/logo/white_bg.svg)](https://github.com/roman-right/beanie)\n\n[![shields badge](https://shields.io/badge/-docs-blue)](https://beanie-odm.dev)\n[![pypi](https://img.shields.io/pypi/v/beanie.svg)](https://pypi.python.org/pypi/beanie)\n[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/BeanieODM/beanie/main.svg)](https://results.pre-commit.ci/latest/github/BeanieODM/beanie/main)\n\n\n\n> [!IMPORTANT]\n> **We are actively working on Beanie v3.** This is a major release -\n> it brings multiple significant new features and improvements across\n> the whole library. It's a substantial amount of work, and it has\n> most of our attention right now, so reviews and responses on open\n> pull requests and issues may be slower than usual. Thanks for your\n> patience - v3 will be worth the wait.\n\n## Overview\n\n[Beanie](https://github.com/roman-right/beanie) - is an asynchronous Python object-document mapper (ODM) for MongoDB. Data models are based on [Pydantic](https://pydantic-docs.helpmanual.io/).\n\nWhen using Beanie each database collection has a corresponding `Document` that\nis used to interact with that collection. In addition to retrieving data,\nBeanie allows you to add, update, or delete documents from the collection as\nwell.\n\nBeanie saves you time by removing boilerplate code, and it helps you focus on\nthe parts of your app that actually matter.\n\nData and schema migrations are supported by Beanie out of the box.\n\nThere is a synchronous version of Beanie ODM - [Bunnet](https://github.com/roman-right/bunnet)\n\n## Installation\n\n### PIP\n\n```shell\npip install beanie\n```\n\n### Poetry\n\n```shell\npoetry add beanie\n```\n\nFor more installation options (eg: `aws`, `gcp`, `srv` ...) you can look in the [getting started](./docs/getting-started.md#optional-dependencies)\n\n## Example\n\n```python\nimport asyncio\nfrom typing import Optional\n\nfrom pymongo import AsyncMongoClient\nfrom pydantic import BaseModel\n\nfrom beanie import Document, Indexed, init_beanie\n\n\nclass Category(BaseModel):\n    name: str\n    description: str\n\n\nclass Product(Document):\n    name: str                          # You can use normal types just like in pydantic\n    description: Optional[str] = None\n    price: Indexed(float)              # You can also specify that a field should correspond to an index\n    category: Category                 # You can include pydantic models as well\n\n\n# This is an asynchronous example, so we will access it from an async function\nasync def example():\n    # Beanie uses PyMongo async client under the hood\n    client = AsyncMongoClient(\"mongodb://user:pass@host:27017\")\n\n    # Initialize beanie with the Product document class\n    await init_beanie(database=client.db_name, document_models=[Product])\n\n    chocolate = Category(name=\"Chocolate\", description=\"A preparation of roasted and ground cacao seeds.\")\n    # Beanie documents work just like pydantic models\n    tonybar = Product(name=\"Tony's\", price=5.95, category=chocolate)\n    # And can be inserted into the database\n    await tonybar.insert() \n    \n    # You can find documents with pythonic syntax\n    product = await Product.find_one(Product.price < 10)\n    \n    # And update them\n    await product.set({Product.name:\"Gold bar\"})\n\n\nif __name__ == \"__main__\":\n    asyncio.run(example())\n```\n\n## Links\n\n### Documentation\n\n- **[Doc](https://beanie-odm.dev/)** - Tutorial, API documentation, and development guidelines.\n\n### Example Projects\n\n- **[Activity Log & Notification Service](https://github.com/documentdb/documentdb-samples-gallery/tree/main/activity-log-fastapi-py)** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by [Khelan Modi](https://github.com/knowkhelan)\n- **[fastapi-beanie-jwt](https://github.com/flyinactor91/fastapi-beanie-jwt)** - \n  Sample FastAPI server with JWT auth and Beanie ODM by [Michael duPont](https://github.com/flyinactor91)\n- **[fastapi-cosmos-beanie](https://github.com/tonybaloney/ants-azure-demos/tree/master/fastapi-cosmos-beanie)** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by [Anthony Shaw](https://github.com/tonybaloney)\n- **[LCCN Predictor](https://github.com/baoliay2008/lccn_predictor)** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by [L. Bao](https://github.com/baoliay2008)\n- **[Shortify](https://github.com/IHosseini083/Shortify)** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by [\nIliya Hosseini](https://github.com/IHosseini083)\n\n### Articles\n\n- **[Announcing Beanie - MongoDB ODM](https://dev.to/romanright/announcing-beanie-mongodb-odm-56e)**\n- **[Build a Cocktail API with Beanie and MongoDB](https://developer.mongodb.com/article/beanie-odm-fastapi-cocktails/)**\n- **[MongoDB indexes with Beanie](https://dev.to/romanright/mongodb-indexes-with-beanie-43e8)**\n- **[Beanie Projections. Reducing network and database load.](https://dev.to/romanright/beanie-projections-reducing-network-and-database-load-3bih)**\n- **[Beanie 1.0 - Query Builder](https://dev.to/romanright/announcing-beanie-1-0-mongodb-odm-with-query-builder-4mbl)**\n- **[Beanie 1.8 - Relations, Cache, Actions and more!](https://dev.to/romanright/announcing-beanie-odm-18-relations-cache-actions-and-more-24ef)**\n\n### Resources\n\n- **[GitHub](https://github.com/roman-right/beanie)** - GitHub page of the\n  project\n- **[Changelog](https://beanie-odm.dev/changelog)** - list of all\n  the valuable changes\n- **[Discord](https://discord.gg/AwwTrbCASP)** - ask your questions, share\n  ideas or just say `Hello!!`\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/BeanieODM/beanie/main/CONTRIBUTING.md",
+        "content": "Contributing\n------------\n\nPlease check [this page in the documentation](https://beanie-odm.dev/development/).\n",
+        "bytes": 111,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/BeanieODM/beanie/main/CODE_OF_CONDUCT.md",
+        "content": "Code of Conduct\n---------------\n\nPlease check [this page in the documentation](https://roman-right.github.io/beanie/code-of-conduct/).\n",
+        "bytes": 135,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Overview",
+        "level": 2,
+        "markdown": "[Beanie](https://github.com/roman-right/beanie) - is an asynchronous Python object-document mapper (ODM) for MongoDB. Data models are based on [Pydantic](https://pydantic-docs.helpmanual.io/).\n\nWhen using Beanie each database collection has a corresponding `Document` that\nis used to interact with that collection. In addition to retrieving data,\nBeanie allows you to add, update, or delete documents from the collection as\nwell.\n\nBeanie saves you time by removing boilerplate code, and it helps you focus on\nthe parts of your app that actually matter.\n\nData and schema migrations are supported by Beanie out of the box.\n\nThere is a synchronous version of Beanie ODM - [Bunnet](https://github.com/roman-right/bunnet)",
+        "plainText": "Beanie - is an asynchronous Python object-document mapper (ODM) for MongoDB. Data models are based on Pydantic. When using Beanie each database collection has a corresponding Document that is used to interact with that collection. In addition to retrieving data, Beanie allows you to add, update, or delete documents from the collection as well. Beanie saves you time by removing boilerplate code, and it helps you focus on the parts of your app that actually matter. Data and schema migrations are supported by Beanie out of the box. There is a synchronous version of Beanie ODM - Bunnet"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### PIP\n\n```shell\npip install beanie\n```\n\n### Poetry\n\n```shell\npoetry add beanie\n```\n\nFor more installation options (eg: `aws`, `gcp`, `srv` ...) you can look in the [getting started](./docs/getting-started.md#optional-dependencies)",
+        "plainText": "### PIP shell pip install beanie ### Poetry shell poetry add beanie For more installation options (eg: aws, gcp, srv ...) you can look in the getting started"
+      },
+      {
+        "title": "PIP",
+        "level": 3,
+        "markdown": "```shell\npip install beanie\n```",
+        "plainText": "shell pip install beanie"
+      },
+      {
+        "title": "Poetry",
+        "level": 3,
+        "markdown": "```shell\npoetry add beanie\n```\n\nFor more installation options (eg: `aws`, `gcp`, `srv` ...) you can look in the [getting started](./docs/getting-started.md#optional-dependencies)",
+        "plainText": "shell poetry add beanie For more installation options (eg: aws, gcp, srv ...) you can look in the getting started"
+      },
+      {
+        "title": "Example",
+        "level": 2,
+        "markdown": "```python\nimport asyncio\nfrom typing import Optional\n\nfrom pymongo import AsyncMongoClient\nfrom pydantic import BaseModel\n\nfrom beanie import Document, Indexed, init_beanie\n\n\nclass Category(BaseModel):\n    name: str\n    description: str\n\n\nclass Product(Document):\n    name: str                          # You can use normal types just like in pydantic\n    description: Optional[str] = None\n    price: Indexed(float)              # You can also specify that a field should correspond to an index\n    category: Category                 # You can include pydantic models as well",
+        "plainText": "python import asyncio from typing import Optional from pymongo import AsyncMongoClient from pydantic import BaseModel from beanie import Document, Indexed, init_beanie class Category(BaseModel): name: str description: str class Product(Document): name: str # You can use normal types just like in pydantic description: Optional[str] = None price: Indexed(float) # You can also specify that a field should correspond to an index category: Category # You can include pydantic models as well"
+      },
+      {
+        "title": "This is an asynchronous example, so we will access it from an async function",
+        "level": 1,
+        "markdown": "async def example():\n    # Beanie uses PyMongo async client under the hood\n    client = AsyncMongoClient(\"mongodb://user:pass@host:27017\")\n\n    # Initialize beanie with the Product document class\n    await init_beanie(database=client.db_name, document_models=[Product])\n\n    chocolate = Category(name=\"Chocolate\", description=\"A preparation of roasted and ground cacao seeds.\")\n    # Beanie documents work just like pydantic models\n    tonybar = Product(name=\"Tony's\", price=5.95, category=chocolate)\n    # And can be inserted into the database\n    await tonybar.insert() \n    \n    # You can find documents with pythonic syntax\n    product = await Product.find_one(Product.price < 10)\n    \n    # And update them\n    await product.set({Product.name:\"Gold bar\"})\n\n\nif __name__ == \"__main__\":\n    asyncio.run(example())\n```\n\n## Links\n\n### Documentation\n\n- **[Doc](https://beanie-odm.dev/)** - Tutorial, API documentation, and development guidelines.\n\n### Example Projects\n\n- **[Activity Log & Notification Service](https://github.com/documentdb/documentdb-samples-gallery/tree/main/activity-log-fastapi-py)** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by [Khelan Modi](https://github.com/knowkhelan)\n- **[fastapi-beanie-jwt](https://github.com/flyinactor91/fastapi-beanie-jwt)** - \n  Sample FastAPI server with JWT auth and Beanie ODM by [Michael duPont](https://github.com/flyinactor91)\n- **[fastapi-cosmos-beanie](https://github.com/tonybaloney/ants-azure-demos/tree/master/fastapi-cosmos-beanie)** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by [Anthony Shaw](https://github.com/tonybaloney)\n- **[LCCN Predictor](https://github.com/baoliay2008/lccn_predictor)** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by [L. Bao](https://github.com/baoliay2008)\n- **[Shortify](https://github.com/IHosseini083/Shortify)** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by [\nIliya Hosseini](https://github.com/IHosseini083)\n\n### Articles\n\n- **[Announcing Beanie - MongoDB ODM](https://dev.to/romanright/announcing-beanie-mongodb-odm-56e)**\n- **[Build a Cocktail API with Beanie and MongoDB](https://developer.mongodb.com/article/beanie-odm-fastapi-cocktails/)**\n- **[MongoDB indexes with Beanie](https://dev.to/romanright/mongodb-indexes-with-beanie-43e8)**\n- **[Beanie Projections. Reducing network and database load.](https://dev.to/romanright/beanie-projections-reducing-network-and-database-load-3bih)**\n- **[Beanie 1.0 - Query Builder](https://dev.to/romanright/announcing-beanie-1-0-mongodb-odm-with-query-builder-4mbl)**\n- **[Beanie 1.8 - Relations, Cache, Actions and more!](https://dev.to/romanright/announcing-beanie-odm-18-relations-cache-actions-and-more-24ef)**\n\n### Resources\n\n- **[GitHub](https://github.com/roman-right/beanie)** - GitHub page of the\n  project\n- **[Changelog](https://beanie-odm.dev/changelog)** - list of all\n  the valuable changes\n- **[Discord](https://discord.gg/AwwTrbCASP)** - ask your questions, share\n  ideas or just say `Hello!!`",
+        "plainText": "async def example(): # Beanie uses PyMongo async client under the hood client = AsyncMongoClient(\"mongodb://user:pass@host:27017\") # Initialize beanie with the Product document class await init_beanie(database=client.db_name, document_models=[Product]) chocolate = Category(name=\"Chocolate\", description=\"A preparation of roasted and ground cacao seeds.\") # Beanie documents work just like pydantic models tonybar = Product(name=\"Tony's\", price=5.95, category=chocolate) # And can be inserted into the database await tonybar.insert() # You can find documents with pythonic syntax product = await Product.find_one(Product.price < 10) # And update them await product.set({Product.name:\"Gold bar\"}) if __name__ == \"__main__\": asyncio.run(example()) ## Links ### Documentation - **Doc** - Tutorial, API documentation, and development guidelines. ### Example Projects - **Activity Log & Notification Service** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by Khelan Modi - **fastapi-beanie-jwt** - Sample FastAPI server with JWT auth and Beanie ODM by Michael duPont - **fastapi-cosmos-beanie** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by Anthony Shaw - **LCCN Predictor** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by L. Bao - **Shortify** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by Iliya Hosseini ### Articles - **Announcing Beanie - MongoDB ODM** - **Build a Cocktail API with Beanie and MongoDB** - **MongoDB indexes with Beanie** - **Beanie Projections. Reducing network and database load.** - **Beanie 1.0 - Query Builder** - **Beanie 1.8 - Relations, Cache, Actions and more!** ### Resources - **GitHub** - GitHub page of the project - **Changelog** - list of all the valuable changes - **Discord** - ask your questions, share ideas or just say Hello!!"
+      },
+      {
+        "title": "Links",
+        "level": 2,
+        "markdown": "### Documentation\n\n- **[Doc](https://beanie-odm.dev/)** - Tutorial, API documentation, and development guidelines.\n\n### Example Projects\n\n- **[Activity Log & Notification Service](https://github.com/documentdb/documentdb-samples-gallery/tree/main/activity-log-fastapi-py)** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by [Khelan Modi](https://github.com/knowkhelan)\n- **[fastapi-beanie-jwt](https://github.com/flyinactor91/fastapi-beanie-jwt)** - \n  Sample FastAPI server with JWT auth and Beanie ODM by [Michael duPont](https://github.com/flyinactor91)\n- **[fastapi-cosmos-beanie](https://github.com/tonybaloney/ants-azure-demos/tree/master/fastapi-cosmos-beanie)** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by [Anthony Shaw](https://github.com/tonybaloney)\n- **[LCCN Predictor](https://github.com/baoliay2008/lccn_predictor)** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by [L. Bao](https://github.com/baoliay2008)\n- **[Shortify](https://github.com/IHosseini083/Shortify)** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by [\nIliya Hosseini](https://github.com/IHosseini083)\n\n### Articles\n\n- **[Announcing Beanie - MongoDB ODM](https://dev.to/romanright/announcing-beanie-mongodb-odm-56e)**\n- **[Build a Cocktail API with Beanie and MongoDB](https://developer.mongodb.com/article/beanie-odm-fastapi-cocktails/)**\n- **[MongoDB indexes with Beanie](https://dev.to/romanright/mongodb-indexes-with-beanie-43e8)**\n- **[Beanie Projections. Reducing network and database load.](https://dev.to/romanright/beanie-projections-reducing-network-and-database-load-3bih)**\n- **[Beanie 1.0 - Query Builder](https://dev.to/romanright/announcing-beanie-1-0-mongodb-odm-with-query-builder-4mbl)**\n- **[Beanie 1.8 - Relations, Cache, Actions and more!](https://dev.to/romanright/announcing-beanie-odm-18-relations-cache-actions-and-more-24ef)**\n\n### Resources\n\n- **[GitHub](https://github.com/roman-right/beanie)** - GitHub page of the\n  project\n- **[Changelog](https://beanie-odm.dev/changelog)** - list of all\n  the valuable changes\n- **[Discord](https://discord.gg/AwwTrbCASP)** - ask your questions, share\n  ideas or just say `Hello!!`",
+        "plainText": "### Documentation - **Doc** - Tutorial, API documentation, and development guidelines. ### Example Projects - **Activity Log & Notification Service** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by Khelan Modi - **fastapi-beanie-jwt** - Sample FastAPI server with JWT auth and Beanie ODM by Michael duPont - **fastapi-cosmos-beanie** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by Anthony Shaw - **LCCN Predictor** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by L. Bao - **Shortify** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by Iliya Hosseini ### Articles - **Announcing Beanie - MongoDB ODM** - **Build a Cocktail API with Beanie and MongoDB** - **MongoDB indexes with Beanie** - **Beanie Projections. Reducing network and database load.** - **Beanie 1.0 - Query Builder** - **Beanie 1.8 - Relations, Cache, Actions and more!** ### Resources - **GitHub** - GitHub page of the project - **Changelog** - list of all the valuable changes - **Discord** - ask your questions, share ideas or just say Hello!!"
+      },
+      {
+        "title": "Documentation",
+        "level": 3,
+        "markdown": "- **[Doc](https://beanie-odm.dev/)** - Tutorial, API documentation, and development guidelines.",
+        "plainText": "- **Doc** - Tutorial, API documentation, and development guidelines."
+      },
+      {
+        "title": "Example Projects",
+        "level": 3,
+        "markdown": "- **[Activity Log & Notification Service](https://github.com/documentdb/documentdb-samples-gallery/tree/main/activity-log-fastapi-py)** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by [Khelan Modi](https://github.com/knowkhelan)\n- **[fastapi-beanie-jwt](https://github.com/flyinactor91/fastapi-beanie-jwt)** - \n  Sample FastAPI server with JWT auth and Beanie ODM by [Michael duPont](https://github.com/flyinactor91)\n- **[fastapi-cosmos-beanie](https://github.com/tonybaloney/ants-azure-demos/tree/master/fastapi-cosmos-beanie)** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by [Anthony Shaw](https://github.com/tonybaloney)\n- **[LCCN Predictor](https://github.com/baoliay2008/lccn_predictor)** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by [L. Bao](https://github.com/baoliay2008)\n- **[Shortify](https://github.com/IHosseini083/Shortify)** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by [\nIliya Hosseini](https://github.com/IHosseini083)",
+        "plainText": "- **Activity Log & Notification Service** - Real-time event ingestion with FastAPI, Beanie ODM, and DocumentDB (MongoDB-compatible), an async backend for high-volume activity events with aggregation statistics and WebSocket alerts by Khelan Modi - **fastapi-beanie-jwt** - Sample FastAPI server with JWT auth and Beanie ODM by Michael duPont - **fastapi-cosmos-beanie** - FastAPI + Beanie ODM + Azure Cosmos Demo Application by Anthony Shaw - **LCCN Predictor** - Leetcode contest rating predictor (FastAPI + Beanie ODM + React) by L. Bao - **Shortify** - URL shortener RESTful API (FastAPI + Beanie ODM + JWT & OAuth2) by Iliya Hosseini"
+      },
+      {
+        "title": "Articles",
+        "level": 3,
+        "markdown": "- **[Announcing Beanie - MongoDB ODM](https://dev.to/romanright/announcing-beanie-mongodb-odm-56e)**\n- **[Build a Cocktail API with Beanie and MongoDB](https://developer.mongodb.com/article/beanie-odm-fastapi-cocktails/)**\n- **[MongoDB indexes with Beanie](https://dev.to/romanright/mongodb-indexes-with-beanie-43e8)**\n- **[Beanie Projections. Reducing network and database load.](https://dev.to/romanright/beanie-projections-reducing-network-and-database-load-3bih)**\n- **[Beanie 1.0 - Query Builder](https://dev.to/romanright/announcing-beanie-1-0-mongodb-odm-with-query-builder-4mbl)**\n- **[Beanie 1.8 - Relations, Cache, Actions and more!](https://dev.to/romanright/announcing-beanie-odm-18-relations-cache-actions-and-more-24ef)**",
+        "plainText": "- **Announcing Beanie - MongoDB ODM** - **Build a Cocktail API with Beanie and MongoDB** - **MongoDB indexes with Beanie** - **Beanie Projections. Reducing network and database load.** - **Beanie 1.0 - Query Builder** - **Beanie 1.8 - Relations, Cache, Actions and more!**"
+      },
+      {
+        "title": "Resources",
+        "level": 3,
+        "markdown": "- **[GitHub](https://github.com/roman-right/beanie)** - GitHub page of the\n  project\n- **[Changelog](https://beanie-odm.dev/changelog)** - list of all\n  the valuable changes\n- **[Discord](https://discord.gg/AwwTrbCASP)** - ask your questions, share\n  ideas or just say `Hello!!`",
+        "plainText": "- **GitHub** - GitHub page of the project - **Changelog** - list of all the valuable changes - **Discord** - ask your questions, share ideas or just say Hello!!"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "shell",
+        "code": "pip install beanie",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "shell",
+        "code": "poetry add beanie",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "import asyncio\nfrom typing import Optional\n\nfrom pymongo import AsyncMongoClient\nfrom pydantic import BaseModel\n\nfrom beanie import Document, Indexed, init_beanie\n\n\nclass Category(BaseModel):\n    name: str\n    description: str\n\n\nclass Product(Document):\n    name: str                          # You can use normal types just like in pydantic\n    description: Optional[str] = None\n    price: Indexed(float)              # You can also specify that a field should correspond to an index\n    category: Category                 # You can include pydantic models as well\n\n\n# This is an asynchronous example, so we will access it from an async function\nasync def example():\n    # Beanie uses PyMongo async client under the hood\n    client = AsyncMongoClient(\"mongodb://user:pass@host:27017\")\n\n    # Initialize beanie with the Product document class\n    await init_beanie(database=client.db_name, document_models=[Product])\n\n    chocolate = Category(name=\"Chocolate\", description=\"A preparation of roasted and ground cacao seeds.\")\n    # Beanie documents work just like pydantic models\n    tonybar = Product(name=\"Tony's\", price=5.95, category=chocolate)\n    # And can be inserted into the database\n    await tonybar.insert() \n    \n    # You can find documents with pythonic syntax\n    product = await Product.find_one(Product.price < 10)\n    \n    # And update them\n    await product.set({Product.name:\"Gold bar\"})\n\n\nif __name__ == \"__main__\":\n    asyncio.run(example())",
+        "lineStart": 52,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

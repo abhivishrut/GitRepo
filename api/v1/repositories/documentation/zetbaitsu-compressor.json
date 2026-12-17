@@ -1,0 +1,215 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-zetbaitsu-compressor",
+    "slug": "zetbaitsu-compressor",
+    "fullName": "zetbaitsu/Compressor",
+    "repositoryUrl": "https://github.com/zetbaitsu/Compressor",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T08:42:00Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md",
+      "bytes": 3884,
+      "truncated": false,
+      "content": "Compressor\n======\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-Compressor-blue.svg?style=flat)](http://android-arsenal.com/details/1/3758)\n[![Build Status](https://travis-ci.org/zetbaitsu/Compressor.svg?branch=master)](https://travis-ci.org/zetbaitsu/Compressor)\n[![codecov](https://codecov.io/gh/zetbaitsu/Compressor/branch/master/graph/badge.svg)](https://codecov.io/gh/zetbaitsu/Compressor)\n<p align=\"center\"><img src=\"https://raw.githubusercontent.com/zetbaitsu/Compressor/master/ss.png\" width=\"50%\" /></p>\nCompressor is a lightweight and powerful android image compression library. Compressor will allow you to compress large photos into smaller sized photos with very less or negligible loss in quality of the image.\n\n# Gradle\n```groovy\ndependencies {\n    implementation 'id.zelory:compressor:3.0.1'\n}\n```\n# Let's compress the image size!\n#### Compress Image File\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile)\n```\n#### Compress Image File to specific destination\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default()\n    destination(myFile)\n}\n```\n### I want custom Compressor!\n#### Using default constraint and custom partial of it\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default(width = 640, format = Bitmap.CompressFormat.WEBP)\n}\n```\n#### Full custom constraint\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    resolution(1280, 720)\n    quality(80)\n    format(Bitmap.CompressFormat.WEBP)\n    size(2_097_152) // 2 MB\n}\n```\n#### Using your own custom constraint\n```kotlin\nclass MyLowerCaseNameConstraint: Constraint {\n    override fun isSatisfied(imageFile: File): Boolean {\n        return imageFile.name.all { it.isLowerCase() }\n    }\n\n    override fun satisfy(imageFile: File): File {\n        val destination = File(imageFile.parent, imageFile.name.toLowerCase())\n        imageFile.renameTo(destination)\n        return destination\n    }\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    constraint(MyLowerCaseNameConstraint()) // your own constraint\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```\n#### You can create your own extension too\n```kotlin\nfun Compression.lowerCaseName() {\n    constraint(MyLowerCaseNameConstraint())\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    lowerCaseName() // your own extension\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```\n\n### Compressor now is using Kotlin coroutines!\n#### Calling Compressor should be done from coroutines scope\n```kotlin\n// e.g calling from activity lifecycle scope\nlifecycleScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n\n// calling from global scope\nGlobalScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n```\n#### Run Compressor in main thread\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)\n```\n\n### Old version\nPlease read this [readme](https://github.com/zetbaitsu/Compressor/blob/master/README_v2.md)\n\nLicense\n-------\n    Copyright (c) 2016 Zetra.\n    \n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Gradle",
+        "level": 1,
+        "markdown": "```groovy\ndependencies {\n    implementation 'id.zelory:compressor:3.0.1'\n}\n```",
+        "plainText": "groovy dependencies { implementation 'id.zelory:compressor:3.0.1' }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Let's compress the image size!",
+        "level": 1,
+        "markdown": "#### Compress Image File\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile)\n```\n#### Compress Image File to specific destination\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default()\n    destination(myFile)\n}\n```\n### I want custom Compressor!\n#### Using default constraint and custom partial of it\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default(width = 640, format = Bitmap.CompressFormat.WEBP)\n}\n```\n#### Full custom constraint\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    resolution(1280, 720)\n    quality(80)\n    format(Bitmap.CompressFormat.WEBP)\n    size(2_097_152) // 2 MB\n}\n```\n#### Using your own custom constraint\n```kotlin\nclass MyLowerCaseNameConstraint: Constraint {\n    override fun isSatisfied(imageFile: File): Boolean {\n        return imageFile.name.all { it.isLowerCase() }\n    }\n\n    override fun satisfy(imageFile: File): File {\n        val destination = File(imageFile.parent, imageFile.name.toLowerCase())\n        imageFile.renameTo(destination)\n        return destination\n    }\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    constraint(MyLowerCaseNameConstraint()) // your own constraint\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```\n#### You can create your own extension too\n```kotlin\nfun Compression.lowerCaseName() {\n    constraint(MyLowerCaseNameConstraint())\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    lowerCaseName() // your own extension\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```\n\n### Compressor now is using Kotlin coroutines!\n#### Calling Compressor should be done from coroutines scope\n```kotlin\n// e.g calling from activity lifecycle scope\nlifecycleScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n\n// calling from global scope\nGlobalScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n```\n#### Run Compressor in main thread\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)\n```\n\n### Old version\nPlease read this [readme](https://github.com/zetbaitsu/Compressor/blob/master/README_v2.md)\n\nLicense\n-------\n    Copyright (c) 2016 Zetra.\n    \n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "#### Compress Image File kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) #### Compress Image File to specific destination kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { default() destination(myFile) } ### I want custom Compressor! #### Using default constraint and custom partial of it kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { default(width = 640, format = Bitmap.CompressFormat.WEBP) } #### Full custom constraint kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { resolution(1280, 720) quality(80) format(Bitmap.CompressFormat.WEBP) size(2_097_152) // 2 MB } #### Using your own custom constraint kotlin class MyLowerCaseNameConstraint: Constraint { override fun isSatisfied(imageFile: File): Boolean { return imageFile.name.all { it.isLowerCase() } } override fun satisfy(imageFile: File): File { val destination = File(imageFile.parent, imageFile.name.toLowerCase()) imageFile.renameTo(destination) return destination } } val compressedImageFile = Compressor.compress(context, actualImageFile) { constraint(MyLowerCaseNameConstraint()) // your own constraint quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) } #### You can create your own extension too kotlin fun Compression.lowerCaseName() { constraint(MyLowerCaseNameConstraint()) } val compressedImageFile = Compressor.compress(context, actualImageFile) { lowerCaseName() // your own extension quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) } ### Compressor now is using Kotlin coroutines! #### Calling Compressor should be done from coroutines scope kotlin // e.g calling from activity lifecycle scope lifecycleScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) } // calling from global scope GlobalScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) } #### Run Compressor in main thread kotlin val compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main) ### Old version Please read this readme License ------- Copyright (c) 2016 Zetra. Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Compress Image File",
+        "level": 4,
+        "markdown": "```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile)\n```",
+        "plainText": "kotlin val compressedImageFile = Compressor.compress(context, actualImageFile)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Compress Image File to specific destination",
+        "level": 4,
+        "markdown": "```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default()\n    destination(myFile)\n}\n```",
+        "plainText": "kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { default() destination(myFile) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "I want custom Compressor!",
+        "level": 3,
+        "markdown": "#### Using default constraint and custom partial of it\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default(width = 640, format = Bitmap.CompressFormat.WEBP)\n}\n```\n#### Full custom constraint\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    resolution(1280, 720)\n    quality(80)\n    format(Bitmap.CompressFormat.WEBP)\n    size(2_097_152) // 2 MB\n}\n```\n#### Using your own custom constraint\n```kotlin\nclass MyLowerCaseNameConstraint: Constraint {\n    override fun isSatisfied(imageFile: File): Boolean {\n        return imageFile.name.all { it.isLowerCase() }\n    }\n\n    override fun satisfy(imageFile: File): File {\n        val destination = File(imageFile.parent, imageFile.name.toLowerCase())\n        imageFile.renameTo(destination)\n        return destination\n    }\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    constraint(MyLowerCaseNameConstraint()) // your own constraint\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```\n#### You can create your own extension too\n```kotlin\nfun Compression.lowerCaseName() {\n    constraint(MyLowerCaseNameConstraint())\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    lowerCaseName() // your own extension\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```",
+        "plainText": "#### Using default constraint and custom partial of it kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { default(width = 640, format = Bitmap.CompressFormat.WEBP) } #### Full custom constraint kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { resolution(1280, 720) quality(80) format(Bitmap.CompressFormat.WEBP) size(2_097_152) // 2 MB } #### Using your own custom constraint kotlin class MyLowerCaseNameConstraint: Constraint { override fun isSatisfied(imageFile: File): Boolean { return imageFile.name.all { it.isLowerCase() } } override fun satisfy(imageFile: File): File { val destination = File(imageFile.parent, imageFile.name.toLowerCase()) imageFile.renameTo(destination) return destination } } val compressedImageFile = Compressor.compress(context, actualImageFile) { constraint(MyLowerCaseNameConstraint()) // your own constraint quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) } #### You can create your own extension too kotlin fun Compression.lowerCaseName() { constraint(MyLowerCaseNameConstraint()) } val compressedImageFile = Compressor.compress(context, actualImageFile) { lowerCaseName() // your own extension quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Using default constraint and custom partial of it",
+        "level": 4,
+        "markdown": "```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default(width = 640, format = Bitmap.CompressFormat.WEBP)\n}\n```",
+        "plainText": "kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { default(width = 640, format = Bitmap.CompressFormat.WEBP) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Full custom constraint",
+        "level": 4,
+        "markdown": "```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    resolution(1280, 720)\n    quality(80)\n    format(Bitmap.CompressFormat.WEBP)\n    size(2_097_152) // 2 MB\n}\n```",
+        "plainText": "kotlin val compressedImageFile = Compressor.compress(context, actualImageFile) { resolution(1280, 720) quality(80) format(Bitmap.CompressFormat.WEBP) size(2_097_152) // 2 MB }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Using your own custom constraint",
+        "level": 4,
+        "markdown": "```kotlin\nclass MyLowerCaseNameConstraint: Constraint {\n    override fun isSatisfied(imageFile: File): Boolean {\n        return imageFile.name.all { it.isLowerCase() }\n    }\n\n    override fun satisfy(imageFile: File): File {\n        val destination = File(imageFile.parent, imageFile.name.toLowerCase())\n        imageFile.renameTo(destination)\n        return destination\n    }\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    constraint(MyLowerCaseNameConstraint()) // your own constraint\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```",
+        "plainText": "kotlin class MyLowerCaseNameConstraint: Constraint { override fun isSatisfied(imageFile: File): Boolean { return imageFile.name.all { it.isLowerCase() } } override fun satisfy(imageFile: File): File { val destination = File(imageFile.parent, imageFile.name.toLowerCase()) imageFile.renameTo(destination) return destination } } val compressedImageFile = Compressor.compress(context, actualImageFile) { constraint(MyLowerCaseNameConstraint()) // your own constraint quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "You can create your own extension too",
+        "level": 4,
+        "markdown": "```kotlin\nfun Compression.lowerCaseName() {\n    constraint(MyLowerCaseNameConstraint())\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    lowerCaseName() // your own extension\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}\n```",
+        "plainText": "kotlin fun Compression.lowerCaseName() { constraint(MyLowerCaseNameConstraint()) } val compressedImageFile = Compressor.compress(context, actualImageFile) { lowerCaseName() // your own extension quality(80) // combine with compressor constraint format(Bitmap.CompressFormat.WEBP) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Compressor now is using Kotlin coroutines!",
+        "level": 3,
+        "markdown": "#### Calling Compressor should be done from coroutines scope\n```kotlin\n// e.g calling from activity lifecycle scope\nlifecycleScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n\n// calling from global scope\nGlobalScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n```\n#### Run Compressor in main thread\n```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)\n```",
+        "plainText": "#### Calling Compressor should be done from coroutines scope kotlin // e.g calling from activity lifecycle scope lifecycleScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) } // calling from global scope GlobalScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) } #### Run Compressor in main thread kotlin val compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Calling Compressor should be done from coroutines scope",
+        "level": 4,
+        "markdown": "```kotlin\n// e.g calling from activity lifecycle scope\nlifecycleScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n\n// calling from global scope\nGlobalScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n```",
+        "plainText": "kotlin // e.g calling from activity lifecycle scope lifecycleScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) } // calling from global scope GlobalScope.launch { val compressedImageFile = Compressor.compress(context, actualImageFile) }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Run Compressor in main thread",
+        "level": 4,
+        "markdown": "```kotlin\nval compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)\n```",
+        "plainText": "kotlin val compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "title": "Old version",
+        "level": 3,
+        "markdown": "Please read this [readme](https://github.com/zetbaitsu/Compressor/blob/master/README_v2.md)\n\nLicense\n-------\n    Copyright (c) 2016 Zetra.\n    \n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "Please read this readme License ------- Copyright (c) 2016 Zetra. Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "groovy",
+        "code": "dependencies {\n    implementation 'id.zelory:compressor:3.0.1'\n}",
+        "lineStart": 11,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "kotlin",
+        "code": "val compressedImageFile = Compressor.compress(context, actualImageFile)",
+        "lineStart": 18,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "val compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default()\n    destination(myFile)\n}",
+        "lineStart": 22,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "val compressedImageFile = Compressor.compress(context, actualImageFile) {\n    default(width = 640, format = Bitmap.CompressFormat.WEBP)\n}",
+        "lineStart": 30,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "kotlin",
+        "code": "val compressedImageFile = Compressor.compress(context, actualImageFile) {\n    resolution(1280, 720)\n    quality(80)\n    format(Bitmap.CompressFormat.WEBP)\n    size(2_097_152) // 2 MB\n}",
+        "lineStart": 36,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "class MyLowerCaseNameConstraint: Constraint {\n    override fun isSatisfied(imageFile: File): Boolean {\n        return imageFile.name.all { it.isLowerCase() }\n    }\n\n    override fun satisfy(imageFile: File): File {\n        val destination = File(imageFile.parent, imageFile.name.toLowerCase())\n        imageFile.renameTo(destination)\n        return destination\n    }\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    constraint(MyLowerCaseNameConstraint()) // your own constraint\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}",
+        "lineStart": 45,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "kotlin",
+        "code": "fun Compression.lowerCaseName() {\n    constraint(MyLowerCaseNameConstraint())\n}\n\nval compressedImageFile = Compressor.compress(context, actualImageFile) {\n    lowerCaseName() // your own extension\n    quality(80) // combine with compressor constraint\n    format(Bitmap.CompressFormat.WEBP)\n}",
+        "lineStart": 65,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "// e.g calling from activity lifecycle scope\nlifecycleScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}\n\n// calling from global scope\nGlobalScope.launch {\n    val compressedImageFile = Compressor.compress(context, actualImageFile)\n}",
+        "lineStart": 79,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "kotlin",
+        "code": "val compressedImageFile = Compressor.compress(context, actualImageFile, Dispatchers.Main)",
+        "lineStart": 91,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/zetbaitsu/Compressor/master/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:42:00Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

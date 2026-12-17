@@ -1,0 +1,548 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-cogmasters-concord",
+    "slug": "cogmasters-concord",
+    "fullName": "Cogmasters/concord",
+    "repositoryUrl": "https://github.com/Cogmasters/concord",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Cogmasters/concord/master/README.md",
+      "bytes": 13911,
+      "truncated": false,
+      "content": "[migrating-shield]: https://img.shields.io/badge/Gist-Migrating%20from%20v1-yellow\n[migrating-link]: https://gist.github.com/lcsmuller/d6aee306bac229a7873f5c243bf7858b\n[migrating-orca-link]: https://gist.github.com/lcsmuller/b5137e66d534a57e0075f9d838c9170e\n[discord-shield]: https://img.shields.io/discord/928763123362578552?color=5865F2&logo=discord&logoColor=white\n[discord-invite]: https://discord.gg/Y7Xa6MA82v\n[discord-config-init]: https://cogmasters.github.io/concord/group__DiscordClient.html#ga75bbe1d3eb9e6d03953b6313e5543afb\n[discord-config-get-field]: https://cogmasters.github.io/concord/group__DiscordClient.html#gac4486003ffab83de397c0bebb74b3307\n\n<div align=\"center\">\n<img src=\"https://raw.githubusercontent.com/Cogmasters/concord/bd1436a84af21384d93d92aed32b4c7828d0d793/docs/static/logo.svg\" width=\"250\" alt=\"Concord Logo\">\n</div>\n\n# Concord - C Discord API library\n\n[ ![discord-shield][] ][discord-invite]\n[ ![migrating-shield][] ][migrating-link]\n\n## 🚨 Concord is not dead! 🚨\nDevelopment has been happening in the dev branch. We are working on new features and improvements. To access the latest version of the library, please check out the dev branch.\n\n## About\n\nConcord is an asynchronous C99 Discord API library with minimal external dependencies, and a low-level translation of the Discord official documentation to C code.\n\n### Examples\n\n*The following are minimalistic examples, refer to [`examples/`](examples/) for a better overview.*\n\n#### Slash Commands (new method)\n\n*Note: you need to replace `GUILD_ID` with an actual guild ID, or this example won't compile!*\nYou can use a macro to do this: `#define GUILD_ID 1234567898765431`\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}\n```\n\n#### Message Commands (old method)\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}\n```\n\n## Supported operating systems (minimum requirements)\n\n* GNU/Linux 4.x\n* FreeBSD 12\n* NetBSD 8.1\n* Windows 7 (Cygwin)\n* GNU/Hurd 0.9\n* Mac OS X 10.9\n\n*Note: big-endian processors running certain OSes like SPARC Solaris, PowerPC AIX, System Z z/OS or Linux, or MIPS IRIX are NOT supported. There are currently a few issues that prevent some of the logic from correctly on big-endian systems. This will be fixed soon.*\n\n## Build Instructions\n\nThe only dependency is `curl-7.56.1` or higher. If you are compiling libcurl from source, you will need to build it with SSL support.\n\n### On Windows\n\n* Install **Cygwin**\n* **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!**\n* You will want to check the Windows tutorial [here](docs/guides/compiling_on_windows.md)!\n* Mingw64 and Msys2 are currently NOT supported. Please see [this](docs/guides/msys2_and_mingw64.md) for more information.\n* Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD.\n* Note: you will likely need to include `-L/usr/local/lib -I/usr/local/include` on your `gcc` command, or in your `CFLAGS` variable in your Makefile for your bot.\n\n### On Linux, BSD, and Mac OS X\n\n*(note -- `#` means that you should be running as root)*\n\n#### Ubuntu and Debian\n\n```console\n# apt update && apt install -y libcurl4-openssl-dev\n```\n\n#### Void Linux\n\n```console\n# xbps-install -S libcurl-devel\n```\n\n#### Alpine\n\n```console\n# apk add curl-dev\n```\n\n#### FreeBSD\n\n```console\n# pkg install curl\n```\n\n#### OS X\n* Note: you will need to install Xcode, or at a minimum, the command-line tools with `xcode-select --install`.\n```console\n$ brew install curl (Homebrew)\n$ port install curl (MacPorts)\n```\n\n#### Arch Linux / Manjaro (Arch based)\n\n```console\ngit clone https://aur.archlinux.org/concord-git.git\ncd concord-git\nmakepkg -Acs\npacman -U concord-git-version-any.pkg.tar.zst\n```\n\nAlternatively, you can use an AUR helper:\n\n```console\nyay -S concord-git\n```\n\n## Setting up your environment\n\n### Clone Concord into your workspace\n\n```console\n$ git clone https://github.com/cogmasters/concord.git && cd concord\n```\n\n### Compile Concord\n\n```console\n$ make\n```\n\n### Special notes for non-Linux systems\n\nYou might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this:\n```console\n$ CFLAGS=-I<some_path> LDFLAGS=-L<some_path> make\n```\nFor instance, on a FreeBSD system:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make\n```\nOn OS X using MacPorts:\n```console\n$ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make\n```\nOn OS X using a self-compiled libcurl:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make\n```\nOn Windows with Cygwin, you might need to pass both arguments to use POSIX threading:\n```console\n$ CFLAGS=\"-pthread -lpthread\" make\n```\n\n### Special note about linking Concord against another library\nIn some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared\nobject. In that case, you will need to compile Concord with `CFLAGS=\"-fpic\" make`. \n\n## Configuring Concord\n\n[discord\\_config\\_init()][discord-config-init] is the initialization method that allows configuring your bot without recompiling.\n\nThe following outlines `config.json` fields:\n```js\n{\n  \"logging\": { // logging directives\n    \"level\": \"trace\",        // trace, debug, info, warn, error, fatal\n    \"filename\": \"bot.log\",   // the log output file\n    \"quiet\": false,          // change to true to disable logs in console\n    \"overwrite\": true,       // overwrite file if already exists, append otherwise\n    \"use_color\": true,       // display color for log entries\n    \"http\": {\n      \"enable\": true,        // generate http specific logging\n      \"filename\": \"http.log\" // the HTTP log output file\n    },\n    \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules\n  },\n  \"discord\": { // discord directives\n    \"token\": \"YOUR-BOT-TOKEN\",         // replace with your bot token\n    \"default_prefix\": {                 \n      \"enable\": false,                 // enable default command prefix\n      \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix\n    }\n  },\n  ... // here you can add your custom fields *\n}\n```\n\\* *Your custom field contents can be fetched with [discord\\_config\\_get\\_field()][discord-config-get-field]*\n\n## Test Copycat-Bot\n\n1. Get your bot token and add it to `config.json`, \n   by assigning it to discord's \"token\" field. There are \n   well written instructions from \n   [discord-irc](https://github.com/reactiflux/discord-irc/wiki/Creating-a-discord-bot-&-getting-a-token)\n   explaining how to get your bot token and adding it to a server.\n2. Build example executables:\n   ```console\n   $ make examples\n   ```\n3. Run Copycat-Bot:\n   ```console\n   $ cd examples && ./copycat\n   ```\n\n### Get Copycat-Bot Response\n\nType a message in any channel the bot is part of and the bot should send an exact copy of it in return.\n\n### Terminate Copycat-Bot\n\nWith <kbd>Ctrl</kbd>+<kbd>c</kbd> or with <kbd>Ctrl</kbd>+<kbd>|</kbd>\n\n## Configure your build\n\nThe following outlines special flags and targets to override the default Makefile build with additional functionalities.\n\n### Special compilation flags\n\n* `-DCCORD_SIGINTCATCH`\n    * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. <kbd>Ctrl</kbd>+<kbd>c</kbd>), enable this flag if you wish it to be handled for you.\n* `-DCCORD_DEBUG_WEBSOCKETS`\n    * Enable verbose debugging for WebSockets communication.\n* `-DCCORD_DEBUG_HTTP`\n    * Enable verbose debugging for HTTP communication.\n\n*Example:*\n```console\n$ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make\n```\n\n### Special targets\n\n* `make shared`\n    * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as `gcc` or `clang`.\n* `make shared_osx`\n    * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. \n* `make voice`\n    * Enable experimental Voice Connection handling - not production ready.\n* `make debug`\n    * Enable some flags useful while developing, such as `-O0` and `-g`\n\n## Installing Concord\n\n*(note -- `#` means that you should be running as root)*\n\n```console\n# make install\n```\n\nThis will install the headers and library files into $PREFIX. You can override this as such:\n```console\n# PREFIX=/opt/concord make install\n```\n\n### Cross-compiling Concord\nTo cross-compile Concord, see the manual [here](docs/guides/cross_compiling.md).\n\n### Included dependencies\n\nThe following are `stable` and well documented dependencies that are packaged with Concord and can be included to your projects:\n\n| File                                                  | Description                                        |\n|-------------------------------------------------------|----------------------------------------------------|\n| [cog-utils](https://github.com/Cogmasters/cog-utils)  | General purpose functions aimed at portability     |\n| [log.c](https://github.com/rxi/log.c)\\*               | A simple C99 logging library                       |\n| [carray](https://github.com/c-ware/carray)\\*          | Macro-based implementation of type-safe arrays     |\n| [anomap](https://github.com/Anotra/anomap)\\*          | Sorted key/value storage for C99                   |\n| [chash](https://github.com/c-ware/chash)\\*            | Macro-based implementation of type-safe hashtables |\n| [json-build](https://github.com/lcsmuller/json-build) | Tiny, zero-allocation JSON serializer              |\n| [jsmn-find](https://github.com/lcsmuller/jsmn-find)   | Tiny, zero-allocation JSON tokenizer               |\n\n\\* *Concord uses its own modified version that may be not up to date with the original*\n\nNote that included headers must be `concord/` prefixed:\n```c\n#include <concord/discord.h>\n#include <concord/log.h>\n```\n\n### Standalone executable\n\n#### GCC \n\n```console\n$ gcc myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### Clang\n\n```console\n$ clang myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### UNIX C compilers\n##### This includes the following compilers:\n\n* IBM XL C/C++ (AIX, z/OS, IBM i)\n* Sun/Oracle Studio (Solaris)\n* IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported\n* HP aCC (HP-UX)\n* Compaq C (Tru64 UNIX) -- NOTE: also currently not supported\n*Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.*\n\n```console\n$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread\n```\n\nNote: some systems such as **Cygwin** require you to do this:\n```console\n$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl\n```\n(this links against libpthread.a in `/usr/lib`)\n\n## Recommended debuggers\n\nFirst, make sure your executable is compiled with the `-g` flag to ensure human-readable debugger messages.\n\n### Valgrind\n\nUsing valgrind to check for memory leaks:\n\n```console\nvalgrind --leak-check=full ./myBot\n```\nFor a more comprehensive guide check [Valgrind's Quick Start](https://valgrind.org/docs/manual/quick-start.html).\n\n### GDB\n\nUsing GDB to check for runtime errors, such as segmentation faults:\n\n```console\n$ gdb ./myBot\n```\nAnd then execute your bot from the gdb environment:\n```console\n(gdb) run\n```\nIf the program has crashed, get a backtrace of the function calls leading to it:\n```console\n(gdb) bt\n```\n\nFor a more comprehensive guide check [Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/)\n\n## Support\n\nProblems? Check out our [Discord Server][discord-invite]\n\n## Contributing\n\nAll kinds of contributions are welcome, all we ask is to abide to our [guidelines](docs/CONTRIBUTING.md)! If you want to help but is unsure where to get started then our [Discord API Roadmap](docs/DISCORD_ROADMAP.md) is a good starting point. Check our [links](#links) for more helpful information.\n\n## Getting Started\n\n- [Documentation](https://cogmasters.github.io/concord/)\n- [Discord API Roadmap](docs/DISCORD_ROADMAP.md)\n\n## Useful links\n\n- [Migrating from V1][migrating-link]\n- [Migrating from Orca][migrating-orca-link]\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/Cogmasters/concord/master/SECURITY.md",
+        "content": "# Concord Cybersecurity Policy\n\n## Covered Versions\nOnly the latest Concord versioned release will receive security fixes. \nNo older versions fall under this requirement.\n\n## How Security Patches Are Implemented\nAll security patches will be applied to the `dev` branch of the repository.\nTo install these patches, simply clone the source code, `git checkout dev`, and\ncompile as normal. Please note that `dev` might contain some breaking changes.\nIt is advised that you do NOT attempt to manually backport fixes to older\nConcord releases, as your bot will eventually become inoperable due to old\nlibrary age. \n\n## Reporting A Security Issue (Vulnerability)\nIf you come across a serious security issue, please file an issue request.\nPull requests for security fixes will be examined in great detail.\nAlternatively, you can join the Discord chat as linked in the README file\nif you'd like to have one-on-one conversations with the Concord developers.\n",
+        "bytes": 949,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Concord - C Discord API library",
+        "level": 1,
+        "markdown": "[ ![discord-shield][] ][discord-invite]\n[ ![migrating-shield][] ][migrating-link]\n\n## 🚨 Concord is not dead! 🚨\nDevelopment has been happening in the dev branch. We are working on new features and improvements. To access the latest version of the library, please check out the dev branch.\n\n## About\n\nConcord is an asynchronous C99 Discord API library with minimal external dependencies, and a low-level translation of the Discord official documentation to C code.\n\n### Examples\n\n*The following are minimalistic examples, refer to [`examples/`](examples/) for a better overview.*\n\n#### Slash Commands (new method)\n\n*Note: you need to replace `GUILD_ID` with an actual guild ID, or this example won't compile!*\nYou can use a macro to do this: `#define GUILD_ID 1234567898765431`\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}\n```\n\n#### Message Commands (old method)\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}\n```\n\n## Supported operating systems (minimum requirements)\n\n* GNU/Linux 4.x\n* FreeBSD 12\n* NetBSD 8.1\n* Windows 7 (Cygwin)\n* GNU/Hurd 0.9\n* Mac OS X 10.9\n\n*Note: big-endian processors running certain OSes like SPARC Solaris, PowerPC AIX, System Z z/OS or Linux, or MIPS IRIX are NOT supported. There are currently a few issues that prevent some of the logic from correctly on big-endian systems. This will be fixed soon.*\n\n## Build Instructions\n\nThe only dependency is `curl-7.56.1` or higher. If you are compiling libcurl from source, you will need to build it with SSL support.\n\n### On Windows\n\n* Install **Cygwin**\n* **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!**\n* You will want to check the Windows tutorial [here](docs/guides/compiling_on_windows.md)!\n* Mingw64 and Msys2 are currently NOT supported. Please see [this](docs/guides/msys2_and_mingw64.md) for more information.\n* Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD.\n* Note: you will likely need to include `-L/usr/local/lib -I/usr/local/include` on your `gcc` command, or in your `CFLAGS` variable in your Makefile for your bot.\n\n### On Linux, BSD, and Mac OS X\n\n*(note -- `#` means that you should be running as root)*\n\n#### Ubuntu and Debian\n\n```console",
+        "plainText": "[ ![discord-shield][] ][discord-invite] [ ![migrating-shield][] ][migrating-link] ## 🚨 Concord is not dead! 🚨 Development has been happening in the dev branch. We are working on new features and improvements. To access the latest version of the library, please check out the dev branch. ## About Concord is an asynchronous C99 Discord API library with minimal external dependencies, and a low-level translation of the Discord official documentation to C code. ### Examples *The following are minimalistic examples, refer to examples/ for a better overview.* #### Slash Commands (new method) *Note: you need to replace GUILD_ID with an actual guild ID, or this example won't compile!* You can use a macro to do this: #define GUILD_ID 1234567898765431 c #include #include void on_ready(struct discord *client, const struct discord_ready *event) { struct discord_create_guild_application_command params = { .name = \"ping\", .description = \"Ping command!\" }; discord_create_guild_application_command(client, event->application->id, GUILD_ID, ¶ms, NULL); } void on_interaction(struct discord *client, const struct discord_interaction *event) { if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND) return; /* return if interaction isn't a slash command */ if (strcmp(event->data->name, \"ping\") == 0) { struct discord_interaction_response params = { .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE, .data = &(struct discord_interaction_callback_data){ .content = \"pong\" } }; discord_create_interaction_response(client, event->id, event->token, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_set_on_ready(client, &on_ready); discord_set_on_interaction_create(client, &on_interaction); discord_run(client); } #### Message Commands (old method) c #include #include #include void on_ready(struct discord *client, const struct discord_ready *event) { log_info(\"Logged in as %s!\", event->user->username); } void on_message(struct discord *client, const struct discord_message *event) { if (strcmp(event->content, \"ping\") == 0) { struct discord_create_message params = { .content = \"pong\" }; discord_create_message(client, event->channel_id, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT); discord_set_on_ready(client, &on_ready); discord_set_on_message_create(client, &on_message); discord_run(client); } ## Supported operating systems (minimum requirements) * GNU/Linux 4.x * FreeBSD 12 * NetBSD 8.1 * Windows 7 (Cygwin) * GNU/Hurd 0.9 * Mac OS X 10.9 *Note: big-endian processors running certain OSes like SPARC Solaris, PowerPC AIX, System Z z/OS or Linux, or MIPS IRIX are NOT supported. There are currently a few issues that prevent some of the logic from correctly on big-endian systems. This will be fixed soon.* ## Build Instructions The only dependency is curl-7.56.1 or higher. If you are compiling libcurl from source, you will need to build it with SSL support. ### On Windows * Install **Cygwin** * **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!** * You will want to check the Windows tutorial here! * Mingw64 and Msys2 are currently NOT supported. Please see this for more information. * Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD. * Note: you will likely need to include -L/usr/local/lib -I/usr/local/include on your gcc command, or in your CFLAGS variable in your Makefile for your bot. ### On Linux, BSD, and Mac OS X *(note -- # means that you should be running as root)* #### Ubuntu and Debian console"
+      },
+      {
+        "title": "🚨 Concord is not dead! 🚨",
+        "level": 2,
+        "markdown": "Development has been happening in the dev branch. We are working on new features and improvements. To access the latest version of the library, please check out the dev branch.",
+        "plainText": "Development has been happening in the dev branch. We are working on new features and improvements. To access the latest version of the library, please check out the dev branch."
+      },
+      {
+        "title": "About",
+        "level": 2,
+        "markdown": "Concord is an asynchronous C99 Discord API library with minimal external dependencies, and a low-level translation of the Discord official documentation to C code.\n\n### Examples\n\n*The following are minimalistic examples, refer to [`examples/`](examples/) for a better overview.*\n\n#### Slash Commands (new method)\n\n*Note: you need to replace `GUILD_ID` with an actual guild ID, or this example won't compile!*\nYou can use a macro to do this: `#define GUILD_ID 1234567898765431`\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}\n```\n\n#### Message Commands (old method)\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}\n```",
+        "plainText": "Concord is an asynchronous C99 Discord API library with minimal external dependencies, and a low-level translation of the Discord official documentation to C code. ### Examples *The following are minimalistic examples, refer to examples/ for a better overview.* #### Slash Commands (new method) *Note: you need to replace GUILD_ID with an actual guild ID, or this example won't compile!* You can use a macro to do this: #define GUILD_ID 1234567898765431 c #include #include void on_ready(struct discord *client, const struct discord_ready *event) { struct discord_create_guild_application_command params = { .name = \"ping\", .description = \"Ping command!\" }; discord_create_guild_application_command(client, event->application->id, GUILD_ID, ¶ms, NULL); } void on_interaction(struct discord *client, const struct discord_interaction *event) { if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND) return; /* return if interaction isn't a slash command */ if (strcmp(event->data->name, \"ping\") == 0) { struct discord_interaction_response params = { .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE, .data = &(struct discord_interaction_callback_data){ .content = \"pong\" } }; discord_create_interaction_response(client, event->id, event->token, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_set_on_ready(client, &on_ready); discord_set_on_interaction_create(client, &on_interaction); discord_run(client); } #### Message Commands (old method) c #include #include #include void on_ready(struct discord *client, const struct discord_ready *event) { log_info(\"Logged in as %s!\", event->user->username); } void on_message(struct discord *client, const struct discord_message *event) { if (strcmp(event->content, \"ping\") == 0) { struct discord_create_message params = { .content = \"pong\" }; discord_create_message(client, event->channel_id, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT); discord_set_on_ready(client, &on_ready); discord_set_on_message_create(client, &on_message); discord_run(client); }"
+      },
+      {
+        "title": "Examples",
+        "level": 3,
+        "markdown": "*The following are minimalistic examples, refer to [`examples/`](examples/) for a better overview.*\n\n#### Slash Commands (new method)\n\n*Note: you need to replace `GUILD_ID` with an actual guild ID, or this example won't compile!*\nYou can use a macro to do this: `#define GUILD_ID 1234567898765431`\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}\n```\n\n#### Message Commands (old method)\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}\n```",
+        "plainText": "*The following are minimalistic examples, refer to examples/ for a better overview.* #### Slash Commands (new method) *Note: you need to replace GUILD_ID with an actual guild ID, or this example won't compile!* You can use a macro to do this: #define GUILD_ID 1234567898765431 c #include #include void on_ready(struct discord *client, const struct discord_ready *event) { struct discord_create_guild_application_command params = { .name = \"ping\", .description = \"Ping command!\" }; discord_create_guild_application_command(client, event->application->id, GUILD_ID, ¶ms, NULL); } void on_interaction(struct discord *client, const struct discord_interaction *event) { if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND) return; /* return if interaction isn't a slash command */ if (strcmp(event->data->name, \"ping\") == 0) { struct discord_interaction_response params = { .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE, .data = &(struct discord_interaction_callback_data){ .content = \"pong\" } }; discord_create_interaction_response(client, event->id, event->token, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_set_on_ready(client, &on_ready); discord_set_on_interaction_create(client, &on_interaction); discord_run(client); } #### Message Commands (old method) c #include #include #include void on_ready(struct discord *client, const struct discord_ready *event) { log_info(\"Logged in as %s!\", event->user->username); } void on_message(struct discord *client, const struct discord_message *event) { if (strcmp(event->content, \"ping\") == 0) { struct discord_create_message params = { .content = \"pong\" }; discord_create_message(client, event->channel_id, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT); discord_set_on_ready(client, &on_ready); discord_set_on_message_create(client, &on_message); discord_run(client); }"
+      },
+      {
+        "title": "Slash Commands (new method)",
+        "level": 4,
+        "markdown": "*Note: you need to replace `GUILD_ID` with an actual guild ID, or this example won't compile!*\nYou can use a macro to do this: `#define GUILD_ID 1234567898765431`\n\n```c\n#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}\n```",
+        "plainText": "*Note: you need to replace GUILD_ID with an actual guild ID, or this example won't compile!* You can use a macro to do this: #define GUILD_ID 1234567898765431 c #include #include void on_ready(struct discord *client, const struct discord_ready *event) { struct discord_create_guild_application_command params = { .name = \"ping\", .description = \"Ping command!\" }; discord_create_guild_application_command(client, event->application->id, GUILD_ID, ¶ms, NULL); } void on_interaction(struct discord *client, const struct discord_interaction *event) { if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND) return; /* return if interaction isn't a slash command */ if (strcmp(event->data->name, \"ping\") == 0) { struct discord_interaction_response params = { .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE, .data = &(struct discord_interaction_callback_data){ .content = \"pong\" } }; discord_create_interaction_response(client, event->id, event->token, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_set_on_ready(client, &on_ready); discord_set_on_interaction_create(client, &on_interaction); discord_run(client); }"
+      },
+      {
+        "title": "Message Commands (old method)",
+        "level": 4,
+        "markdown": "```c\n#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}\n```",
+        "plainText": "c #include #include #include void on_ready(struct discord *client, const struct discord_ready *event) { log_info(\"Logged in as %s!\", event->user->username); } void on_message(struct discord *client, const struct discord_message *event) { if (strcmp(event->content, \"ping\") == 0) { struct discord_create_message params = { .content = \"pong\" }; discord_create_message(client, event->channel_id, ¶ms, NULL); } } int main(void) { struct discord *client = discord_init(BOT_TOKEN); discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT); discord_set_on_ready(client, &on_ready); discord_set_on_message_create(client, &on_message); discord_run(client); }"
+      },
+      {
+        "title": "Supported operating systems (minimum requirements)",
+        "level": 2,
+        "markdown": "* GNU/Linux 4.x\n* FreeBSD 12\n* NetBSD 8.1\n* Windows 7 (Cygwin)\n* GNU/Hurd 0.9\n* Mac OS X 10.9\n\n*Note: big-endian processors running certain OSes like SPARC Solaris, PowerPC AIX, System Z z/OS or Linux, or MIPS IRIX are NOT supported. There are currently a few issues that prevent some of the logic from correctly on big-endian systems. This will be fixed soon.*",
+        "plainText": "* GNU/Linux 4.x * FreeBSD 12 * NetBSD 8.1 * Windows 7 (Cygwin) * GNU/Hurd 0.9 * Mac OS X 10.9 *Note: big-endian processors running certain OSes like SPARC Solaris, PowerPC AIX, System Z z/OS or Linux, or MIPS IRIX are NOT supported. There are currently a few issues that prevent some of the logic from correctly on big-endian systems. This will be fixed soon.*"
+      },
+      {
+        "title": "Build Instructions",
+        "level": 2,
+        "markdown": "The only dependency is `curl-7.56.1` or higher. If you are compiling libcurl from source, you will need to build it with SSL support.\n\n### On Windows\n\n* Install **Cygwin**\n* **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!**\n* You will want to check the Windows tutorial [here](docs/guides/compiling_on_windows.md)!\n* Mingw64 and Msys2 are currently NOT supported. Please see [this](docs/guides/msys2_and_mingw64.md) for more information.\n* Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD.\n* Note: you will likely need to include `-L/usr/local/lib -I/usr/local/include` on your `gcc` command, or in your `CFLAGS` variable in your Makefile for your bot.\n\n### On Linux, BSD, and Mac OS X\n\n*(note -- `#` means that you should be running as root)*\n\n#### Ubuntu and Debian\n\n```console",
+        "plainText": "The only dependency is curl-7.56.1 or higher. If you are compiling libcurl from source, you will need to build it with SSL support. ### On Windows * Install **Cygwin** * **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!** * You will want to check the Windows tutorial here! * Mingw64 and Msys2 are currently NOT supported. Please see this for more information. * Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD. * Note: you will likely need to include -L/usr/local/lib -I/usr/local/include on your gcc command, or in your CFLAGS variable in your Makefile for your bot. ### On Linux, BSD, and Mac OS X *(note -- # means that you should be running as root)* #### Ubuntu and Debian console"
+      },
+      {
+        "title": "On Windows",
+        "level": 3,
+        "markdown": "* Install **Cygwin**\n* **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!**\n* You will want to check the Windows tutorial [here](docs/guides/compiling_on_windows.md)!\n* Mingw64 and Msys2 are currently NOT supported. Please see [this](docs/guides/msys2_and_mingw64.md) for more information.\n* Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD.\n* Note: you will likely need to include `-L/usr/local/lib -I/usr/local/include` on your `gcc` command, or in your `CFLAGS` variable in your Makefile for your bot.",
+        "plainText": "* Install **Cygwin** * **Make sure that you installed libcurl, gcc, make, and git when you ran the Cygwin installer!** * You will want to check the Windows tutorial here! * Mingw64 and Msys2 are currently NOT supported. Please see this for more information. * Once installed, compile it normally like you would on UNIX/Linux/OS X/BSD. * Note: you will likely need to include -L/usr/local/lib -I/usr/local/include on your gcc command, or in your CFLAGS variable in your Makefile for your bot."
+      },
+      {
+        "title": "On Linux, BSD, and Mac OS X",
+        "level": 3,
+        "markdown": "*(note -- `#` means that you should be running as root)*\n\n#### Ubuntu and Debian\n\n```console",
+        "plainText": "*(note -- # means that you should be running as root)* #### Ubuntu and Debian console"
+      },
+      {
+        "title": "Ubuntu and Debian",
+        "level": 4,
+        "markdown": "```console",
+        "plainText": "console"
+      },
+      {
+        "title": "apt update && apt install -y libcurl4-openssl-dev",
+        "level": 1,
+        "markdown": "```\n\n#### Void Linux\n\n```console",
+        "plainText": "#### Void Linux console"
+      },
+      {
+        "title": "Void Linux",
+        "level": 4,
+        "markdown": "```console",
+        "plainText": "console"
+      },
+      {
+        "title": "xbps-install -S libcurl-devel",
+        "level": 1,
+        "markdown": "```\n\n#### Alpine\n\n```console",
+        "plainText": "#### Alpine console"
+      },
+      {
+        "title": "Alpine",
+        "level": 4,
+        "markdown": "```console",
+        "plainText": "console"
+      },
+      {
+        "title": "apk add curl-dev",
+        "level": 1,
+        "markdown": "```\n\n#### FreeBSD\n\n```console",
+        "plainText": "#### FreeBSD console"
+      },
+      {
+        "title": "FreeBSD",
+        "level": 4,
+        "markdown": "```console",
+        "plainText": "console"
+      },
+      {
+        "title": "pkg install curl",
+        "level": 1,
+        "markdown": "```\n\n#### OS X\n* Note: you will need to install Xcode, or at a minimum, the command-line tools with `xcode-select --install`.\n```console\n$ brew install curl (Homebrew)\n$ port install curl (MacPorts)\n```\n\n#### Arch Linux / Manjaro (Arch based)\n\n```console\ngit clone https://aur.archlinux.org/concord-git.git\ncd concord-git\nmakepkg -Acs\npacman -U concord-git-version-any.pkg.tar.zst\n```\n\nAlternatively, you can use an AUR helper:\n\n```console\nyay -S concord-git\n```\n\n## Setting up your environment\n\n### Clone Concord into your workspace\n\n```console\n$ git clone https://github.com/cogmasters/concord.git && cd concord\n```\n\n### Compile Concord\n\n```console\n$ make\n```\n\n### Special notes for non-Linux systems\n\nYou might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this:\n```console\n$ CFLAGS=-I<some_path> LDFLAGS=-L<some_path> make\n```\nFor instance, on a FreeBSD system:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make\n```\nOn OS X using MacPorts:\n```console\n$ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make\n```\nOn OS X using a self-compiled libcurl:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make\n```\nOn Windows with Cygwin, you might need to pass both arguments to use POSIX threading:\n```console\n$ CFLAGS=\"-pthread -lpthread\" make\n```\n\n### Special note about linking Concord against another library\nIn some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared\nobject. In that case, you will need to compile Concord with `CFLAGS=\"-fpic\" make`. \n\n## Configuring Concord\n\n[discord\\_config\\_init()][discord-config-init] is the initialization method that allows configuring your bot without recompiling.\n\nThe following outlines `config.json` fields:\n```js\n{\n  \"logging\": { // logging directives\n    \"level\": \"trace\",        // trace, debug, info, warn, error, fatal\n    \"filename\": \"bot.log\",   // the log output file\n    \"quiet\": false,          // change to true to disable logs in console\n    \"overwrite\": true,       // overwrite file if already exists, append otherwise\n    \"use_color\": true,       // display color for log entries\n    \"http\": {\n      \"enable\": true,        // generate http specific logging\n      \"filename\": \"http.log\" // the HTTP log output file\n    },\n    \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules\n  },\n  \"discord\": { // discord directives\n    \"token\": \"YOUR-BOT-TOKEN\",         // replace with your bot token\n    \"default_prefix\": {                 \n      \"enable\": false,                 // enable default command prefix\n      \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix\n    }\n  },\n  ... // here you can add your custom fields *\n}\n```\n\\* *Your custom field contents can be fetched with [discord\\_config\\_get\\_field()][discord-config-get-field]*\n\n## Test Copycat-Bot\n\n1. Get your bot token and add it to `config.json`, \n   by assigning it to discord's \"token\" field. There are \n   well written instructions from \n   [discord-irc](https://github.com/reactiflux/discord-irc/wiki/Creating-a-discord-bot-&-getting-a-token)\n   explaining how to get your bot token and adding it to a server.\n2. Build example executables:\n   ```console\n   $ make examples\n   ```\n3. Run Copycat-Bot:\n   ```console\n   $ cd examples && ./copycat\n   ```\n\n### Get Copycat-Bot Response\n\nType a message in any channel the bot is part of and the bot should send an exact copy of it in return.\n\n### Terminate Copycat-Bot\n\nWith <kbd>Ctrl</kbd>+<kbd>c</kbd> or with <kbd>Ctrl</kbd>+<kbd>|</kbd>\n\n## Configure your build\n\nThe following outlines special flags and targets to override the default Makefile build with additional functionalities.\n\n### Special compilation flags\n\n* `-DCCORD_SIGINTCATCH`\n    * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. <kbd>Ctrl</kbd>+<kbd>c</kbd>), enable this flag if you wish it to be handled for you.\n* `-DCCORD_DEBUG_WEBSOCKETS`\n    * Enable verbose debugging for WebSockets communication.\n* `-DCCORD_DEBUG_HTTP`\n    * Enable verbose debugging for HTTP communication.\n\n*Example:*\n```console\n$ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make\n```\n\n### Special targets\n\n* `make shared`\n    * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as `gcc` or `clang`.\n* `make shared_osx`\n    * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. \n* `make voice`\n    * Enable experimental Voice Connection handling - not production ready.\n* `make debug`\n    * Enable some flags useful while developing, such as `-O0` and `-g`\n\n## Installing Concord\n\n*(note -- `#` means that you should be running as root)*\n\n```console",
+        "plainText": "#### OS X * Note: you will need to install Xcode, or at a minimum, the command-line tools with xcode-select --install. console $ brew install curl (Homebrew) $ port install curl (MacPorts) #### Arch Linux / Manjaro (Arch based) console git clone https://aur.archlinux.org/concord-git.git cd concord-git makepkg -Acs pacman -U concord-git-version-any.pkg.tar.zst Alternatively, you can use an AUR helper: console yay -S concord-git ## Setting up your environment ### Clone Concord into your workspace console $ git clone https://github.com/cogmasters/concord.git && cd concord ### Compile Concord console $ make ### Special notes for non-Linux systems You might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this: console $ CFLAGS=-I LDFLAGS=-L make For instance, on a FreeBSD system: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make On OS X using MacPorts: console $ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make On OS X using a self-compiled libcurl: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make On Windows with Cygwin, you might need to pass both arguments to use POSIX threading: console $ CFLAGS=\"-pthread -lpthread\" make ### Special note about linking Concord against another library In some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared object. In that case, you will need to compile Concord with CFLAGS=\"-fpic\" make. ## Configuring Concord [discord\\_config\\_init()][discord-config-init] is the initialization method that allows configuring your bot without recompiling. The following outlines config.json fields: js { \"logging\": { // logging directives \"level\": \"trace\", // trace, debug, info, warn, error, fatal \"filename\": \"bot.log\", // the log output file \"quiet\": false, // change to true to disable logs in console \"overwrite\": true, // overwrite file if already exists, append otherwise \"use_color\": true, // display color for log entries \"http\": { \"enable\": true, // generate http specific logging \"filename\": \"http.log\" // the HTTP log output file }, \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules }, \"discord\": { // discord directives \"token\": \"YOUR-BOT-TOKEN\", // replace with your bot token \"default_prefix\": { \"enable\": false, // enable default command prefix \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix } }, ... // here you can add your custom fields * } \\* *Your custom field contents can be fetched with [discord\\_config\\_get\\_field()][discord-config-get-field]* ## Test Copycat-Bot 1. Get your bot token and add it to config.json, by assigning it to discord's \"token\" field. There are well written instructions from discord-irc explaining how to get your bot token and adding it to a server. 2. Build example executables: console $ make examples 3. Run Copycat-Bot: console $ cd examples && ./copycat ### Get Copycat-Bot Response Type a message in any channel the bot is part of and the bot should send an exact copy of it in return. ### Terminate Copycat-Bot With Ctrl + c or with Ctrl + | ## Configure your build The following outlines special flags and targets to override the default Makefile build with additional functionalities. ### Special compilation flags * -DCCORD_SIGINTCATCH * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. Ctrl + c ), enable this flag if you wish it to be handled for you. * -DCCORD_DEBUG_WEBSOCKETS * Enable verbose debugging for WebSockets communication. * -DCCORD_DEBUG_HTTP * Enable verbose debugging for HTTP communication. *Example:* console $ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make ### Special targets * make shared * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as gcc or clang. * make shared_osx * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. * make voice * Enable experimental Voice Connection handling - not production ready. * make debug * Enable some flags useful while developing, such as -O0 and -g ## Installing Concord *(note -- # means that you should be running as root)* console"
+      },
+      {
+        "title": "OS X",
+        "level": 4,
+        "markdown": "* Note: you will need to install Xcode, or at a minimum, the command-line tools with `xcode-select --install`.\n```console\n$ brew install curl (Homebrew)\n$ port install curl (MacPorts)\n```",
+        "plainText": "* Note: you will need to install Xcode, or at a minimum, the command-line tools with xcode-select --install. console $ brew install curl (Homebrew) $ port install curl (MacPorts)"
+      },
+      {
+        "title": "Arch Linux / Manjaro (Arch based)",
+        "level": 4,
+        "markdown": "```console\ngit clone https://aur.archlinux.org/concord-git.git\ncd concord-git\nmakepkg -Acs\npacman -U concord-git-version-any.pkg.tar.zst\n```\n\nAlternatively, you can use an AUR helper:\n\n```console\nyay -S concord-git\n```",
+        "plainText": "console git clone https://aur.archlinux.org/concord-git.git cd concord-git makepkg -Acs pacman -U concord-git-version-any.pkg.tar.zst Alternatively, you can use an AUR helper: console yay -S concord-git"
+      },
+      {
+        "title": "Setting up your environment",
+        "level": 2,
+        "markdown": "### Clone Concord into your workspace\n\n```console\n$ git clone https://github.com/cogmasters/concord.git && cd concord\n```\n\n### Compile Concord\n\n```console\n$ make\n```\n\n### Special notes for non-Linux systems\n\nYou might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this:\n```console\n$ CFLAGS=-I<some_path> LDFLAGS=-L<some_path> make\n```\nFor instance, on a FreeBSD system:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make\n```\nOn OS X using MacPorts:\n```console\n$ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make\n```\nOn OS X using a self-compiled libcurl:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make\n```\nOn Windows with Cygwin, you might need to pass both arguments to use POSIX threading:\n```console\n$ CFLAGS=\"-pthread -lpthread\" make\n```\n\n### Special note about linking Concord against another library\nIn some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared\nobject. In that case, you will need to compile Concord with `CFLAGS=\"-fpic\" make`.",
+        "plainText": "### Clone Concord into your workspace console $ git clone https://github.com/cogmasters/concord.git && cd concord ### Compile Concord console $ make ### Special notes for non-Linux systems You might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this: console $ CFLAGS=-I LDFLAGS=-L make For instance, on a FreeBSD system: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make On OS X using MacPorts: console $ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make On OS X using a self-compiled libcurl: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make On Windows with Cygwin, you might need to pass both arguments to use POSIX threading: console $ CFLAGS=\"-pthread -lpthread\" make ### Special note about linking Concord against another library In some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared object. In that case, you will need to compile Concord with CFLAGS=\"-fpic\" make."
+      },
+      {
+        "title": "Clone Concord into your workspace",
+        "level": 3,
+        "markdown": "```console\n$ git clone https://github.com/cogmasters/concord.git && cd concord\n```",
+        "plainText": "console $ git clone https://github.com/cogmasters/concord.git && cd concord"
+      },
+      {
+        "title": "Compile Concord",
+        "level": 3,
+        "markdown": "```console\n$ make\n```",
+        "plainText": "console $ make"
+      },
+      {
+        "title": "Special notes for non-Linux systems",
+        "level": 3,
+        "markdown": "You might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this:\n```console\n$ CFLAGS=-I<some_path> LDFLAGS=-L<some_path> make\n```\nFor instance, on a FreeBSD system:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make\n```\nOn OS X using MacPorts:\n```console\n$ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make\n```\nOn OS X using a self-compiled libcurl:\n```console\n$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make\n```\nOn Windows with Cygwin, you might need to pass both arguments to use POSIX threading:\n```console\n$ CFLAGS=\"-pthread -lpthread\" make\n```",
+        "plainText": "You might run into trouble with the compiler and linker not finding your Libcurl headers. You can do something like this: console $ CFLAGS=-I LDFLAGS=-L make For instance, on a FreeBSD system: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make On OS X using MacPorts: console $ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make On OS X using a self-compiled libcurl: console $ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make On Windows with Cygwin, you might need to pass both arguments to use POSIX threading: console $ CFLAGS=\"-pthread -lpthread\" make"
+      },
+      {
+        "title": "Special note about linking Concord against another library",
+        "level": 3,
+        "markdown": "In some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared\nobject. In that case, you will need to compile Concord with `CFLAGS=\"-fpic\" make`.",
+        "plainText": "In some cases, you might want to link Concord into a shared object, or link it as a shared object into another shared object. In that case, you will need to compile Concord with CFLAGS=\"-fpic\" make."
+      },
+      {
+        "title": "Configuring Concord",
+        "level": 2,
+        "markdown": "[discord\\_config\\_init()][discord-config-init] is the initialization method that allows configuring your bot without recompiling.\n\nThe following outlines `config.json` fields:\n```js\n{\n  \"logging\": { // logging directives\n    \"level\": \"trace\",        // trace, debug, info, warn, error, fatal\n    \"filename\": \"bot.log\",   // the log output file\n    \"quiet\": false,          // change to true to disable logs in console\n    \"overwrite\": true,       // overwrite file if already exists, append otherwise\n    \"use_color\": true,       // display color for log entries\n    \"http\": {\n      \"enable\": true,        // generate http specific logging\n      \"filename\": \"http.log\" // the HTTP log output file\n    },\n    \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules\n  },\n  \"discord\": { // discord directives\n    \"token\": \"YOUR-BOT-TOKEN\",         // replace with your bot token\n    \"default_prefix\": {                 \n      \"enable\": false,                 // enable default command prefix\n      \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix\n    }\n  },\n  ... // here you can add your custom fields *\n}\n```\n\\* *Your custom field contents can be fetched with [discord\\_config\\_get\\_field()][discord-config-get-field]*",
+        "plainText": "[discord\\_config\\_init()][discord-config-init] is the initialization method that allows configuring your bot without recompiling. The following outlines config.json fields: js { \"logging\": { // logging directives \"level\": \"trace\", // trace, debug, info, warn, error, fatal \"filename\": \"bot.log\", // the log output file \"quiet\": false, // change to true to disable logs in console \"overwrite\": true, // overwrite file if already exists, append otherwise \"use_color\": true, // display color for log entries \"http\": { \"enable\": true, // generate http specific logging \"filename\": \"http.log\" // the HTTP log output file }, \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules }, \"discord\": { // discord directives \"token\": \"YOUR-BOT-TOKEN\", // replace with your bot token \"default_prefix\": { \"enable\": false, // enable default command prefix \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix } }, ... // here you can add your custom fields * } \\* *Your custom field contents can be fetched with [discord\\_config\\_get\\_field()][discord-config-get-field]*"
+      },
+      {
+        "title": "Test Copycat-Bot",
+        "level": 2,
+        "markdown": "1. Get your bot token and add it to `config.json`, \n   by assigning it to discord's \"token\" field. There are \n   well written instructions from \n   [discord-irc](https://github.com/reactiflux/discord-irc/wiki/Creating-a-discord-bot-&-getting-a-token)\n   explaining how to get your bot token and adding it to a server.\n2. Build example executables:\n   ```console\n   $ make examples\n   ```\n3. Run Copycat-Bot:\n   ```console\n   $ cd examples && ./copycat\n   ```\n\n### Get Copycat-Bot Response\n\nType a message in any channel the bot is part of and the bot should send an exact copy of it in return.\n\n### Terminate Copycat-Bot\n\nWith <kbd>Ctrl</kbd>+<kbd>c</kbd> or with <kbd>Ctrl</kbd>+<kbd>|</kbd>",
+        "plainText": "1. Get your bot token and add it to config.json, by assigning it to discord's \"token\" field. There are well written instructions from discord-irc explaining how to get your bot token and adding it to a server. 2. Build example executables: console $ make examples 3. Run Copycat-Bot: console $ cd examples && ./copycat ### Get Copycat-Bot Response Type a message in any channel the bot is part of and the bot should send an exact copy of it in return. ### Terminate Copycat-Bot With Ctrl + c or with Ctrl + |"
+      },
+      {
+        "title": "Get Copycat-Bot Response",
+        "level": 3,
+        "markdown": "Type a message in any channel the bot is part of and the bot should send an exact copy of it in return.",
+        "plainText": "Type a message in any channel the bot is part of and the bot should send an exact copy of it in return."
+      },
+      {
+        "title": "Terminate Copycat-Bot",
+        "level": 3,
+        "markdown": "With <kbd>Ctrl</kbd>+<kbd>c</kbd> or with <kbd>Ctrl</kbd>+<kbd>|</kbd>",
+        "plainText": "With Ctrl + c or with Ctrl + |"
+      },
+      {
+        "title": "Configure your build",
+        "level": 2,
+        "markdown": "The following outlines special flags and targets to override the default Makefile build with additional functionalities.\n\n### Special compilation flags\n\n* `-DCCORD_SIGINTCATCH`\n    * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. <kbd>Ctrl</kbd>+<kbd>c</kbd>), enable this flag if you wish it to be handled for you.\n* `-DCCORD_DEBUG_WEBSOCKETS`\n    * Enable verbose debugging for WebSockets communication.\n* `-DCCORD_DEBUG_HTTP`\n    * Enable verbose debugging for HTTP communication.\n\n*Example:*\n```console\n$ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make\n```\n\n### Special targets\n\n* `make shared`\n    * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as `gcc` or `clang`.\n* `make shared_osx`\n    * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. \n* `make voice`\n    * Enable experimental Voice Connection handling - not production ready.\n* `make debug`\n    * Enable some flags useful while developing, such as `-O0` and `-g`",
+        "plainText": "The following outlines special flags and targets to override the default Makefile build with additional functionalities. ### Special compilation flags * -DCCORD_SIGINTCATCH * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. Ctrl + c ), enable this flag if you wish it to be handled for you. * -DCCORD_DEBUG_WEBSOCKETS * Enable verbose debugging for WebSockets communication. * -DCCORD_DEBUG_HTTP * Enable verbose debugging for HTTP communication. *Example:* console $ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make ### Special targets * make shared * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as gcc or clang. * make shared_osx * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. * make voice * Enable experimental Voice Connection handling - not production ready. * make debug * Enable some flags useful while developing, such as -O0 and -g"
+      },
+      {
+        "title": "Special compilation flags",
+        "level": 3,
+        "markdown": "* `-DCCORD_SIGINTCATCH`\n    * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. <kbd>Ctrl</kbd>+<kbd>c</kbd>), enable this flag if you wish it to be handled for you.\n* `-DCCORD_DEBUG_WEBSOCKETS`\n    * Enable verbose debugging for WebSockets communication.\n* `-DCCORD_DEBUG_HTTP`\n    * Enable verbose debugging for HTTP communication.\n\n*Example:*\n```console\n$ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make\n```",
+        "plainText": "* -DCCORD_SIGINTCATCH * By default Concord will not shutdown gracefully when a SIGINT is received (i.e. Ctrl + c ), enable this flag if you wish it to be handled for you. * -DCCORD_DEBUG_WEBSOCKETS * Enable verbose debugging for WebSockets communication. * -DCCORD_DEBUG_HTTP * Enable verbose debugging for HTTP communication. *Example:* console $ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make"
+      },
+      {
+        "title": "Special targets",
+        "level": 3,
+        "markdown": "* `make shared`\n    * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as `gcc` or `clang`.\n* `make shared_osx`\n    * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. \n* `make voice`\n    * Enable experimental Voice Connection handling - not production ready.\n* `make debug`\n    * Enable some flags useful while developing, such as `-O0` and `-g`",
+        "plainText": "* make shared * Produce a dynamically-linked version of Concord. This Makefile is intended for GNU-style compilers, such as gcc or clang. * make shared_osx * Produce a dynamically-linked version of Concord, for OS X and Darwin systems. * make voice * Enable experimental Voice Connection handling - not production ready. * make debug * Enable some flags useful while developing, such as -O0 and -g"
+      },
+      {
+        "title": "Installing Concord",
+        "level": 2,
+        "markdown": "*(note -- `#` means that you should be running as root)*\n\n```console",
+        "plainText": "*(note -- # means that you should be running as root)* console"
+      },
+      {
+        "title": "make install",
+        "level": 1,
+        "markdown": "```\n\nThis will install the headers and library files into $PREFIX. You can override this as such:\n```console",
+        "plainText": "This will install the headers and library files into $PREFIX. You can override this as such: console"
+      },
+      {
+        "title": "PREFIX=/opt/concord make install",
+        "level": 1,
+        "markdown": "```\n\n### Cross-compiling Concord\nTo cross-compile Concord, see the manual [here](docs/guides/cross_compiling.md).\n\n### Included dependencies\n\nThe following are `stable` and well documented dependencies that are packaged with Concord and can be included to your projects:\n\n| File                                                  | Description                                        |\n|-------------------------------------------------------|----------------------------------------------------|\n| [cog-utils](https://github.com/Cogmasters/cog-utils)  | General purpose functions aimed at portability     |\n| [log.c](https://github.com/rxi/log.c)\\*               | A simple C99 logging library                       |\n| [carray](https://github.com/c-ware/carray)\\*          | Macro-based implementation of type-safe arrays     |\n| [anomap](https://github.com/Anotra/anomap)\\*          | Sorted key/value storage for C99                   |\n| [chash](https://github.com/c-ware/chash)\\*            | Macro-based implementation of type-safe hashtables |\n| [json-build](https://github.com/lcsmuller/json-build) | Tiny, zero-allocation JSON serializer              |\n| [jsmn-find](https://github.com/lcsmuller/jsmn-find)   | Tiny, zero-allocation JSON tokenizer               |\n\n\\* *Concord uses its own modified version that may be not up to date with the original*\n\nNote that included headers must be `concord/` prefixed:\n```c\n#include <concord/discord.h>\n#include <concord/log.h>\n```\n\n### Standalone executable\n\n#### GCC \n\n```console\n$ gcc myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### Clang\n\n```console\n$ clang myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### UNIX C compilers\n##### This includes the following compilers:\n\n* IBM XL C/C++ (AIX, z/OS, IBM i)\n* Sun/Oracle Studio (Solaris)\n* IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported\n* HP aCC (HP-UX)\n* Compaq C (Tru64 UNIX) -- NOTE: also currently not supported\n*Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.*\n\n```console\n$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread\n```\n\nNote: some systems such as **Cygwin** require you to do this:\n```console\n$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl\n```\n(this links against libpthread.a in `/usr/lib`)\n\n## Recommended debuggers\n\nFirst, make sure your executable is compiled with the `-g` flag to ensure human-readable debugger messages.\n\n### Valgrind\n\nUsing valgrind to check for memory leaks:\n\n```console\nvalgrind --leak-check=full ./myBot\n```\nFor a more comprehensive guide check [Valgrind's Quick Start](https://valgrind.org/docs/manual/quick-start.html).\n\n### GDB\n\nUsing GDB to check for runtime errors, such as segmentation faults:\n\n```console\n$ gdb ./myBot\n```\nAnd then execute your bot from the gdb environment:\n```console\n(gdb) run\n```\nIf the program has crashed, get a backtrace of the function calls leading to it:\n```console\n(gdb) bt\n```\n\nFor a more comprehensive guide check [Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/)\n\n## Support\n\nProblems? Check out our [Discord Server][discord-invite]\n\n## Contributing\n\nAll kinds of contributions are welcome, all we ask is to abide to our [guidelines](docs/CONTRIBUTING.md)! If you want to help but is unsure where to get started then our [Discord API Roadmap](docs/DISCORD_ROADMAP.md) is a good starting point. Check our [links](#links) for more helpful information.\n\n## Getting Started\n\n- [Documentation](https://cogmasters.github.io/concord/)\n- [Discord API Roadmap](docs/DISCORD_ROADMAP.md)\n\n## Useful links\n\n- [Migrating from V1][migrating-link]\n- [Migrating from Orca][migrating-orca-link]",
+        "plainText": "### Cross-compiling Concord To cross-compile Concord, see the manual here. ### Included dependencies The following are stable and well documented dependencies that are packaged with Concord and can be included to your projects: | File | Description | |-------------------------------------------------------|----------------------------------------------------| | cog-utils | General purpose functions aimed at portability | | log.c\\* | A simple C99 logging library | | carray\\* | Macro-based implementation of type-safe arrays | | anomap\\* | Sorted key/value storage for C99 | | chash\\* | Macro-based implementation of type-safe hashtables | | json-build | Tiny, zero-allocation JSON serializer | | jsmn-find | Tiny, zero-allocation JSON tokenizer | \\* *Concord uses its own modified version that may be not up to date with the original* Note that included headers must be concord/ prefixed: c #include #include ### Standalone executable #### GCC console $ gcc myBot.c -o myBot -pthread -ldiscord -lcurl #### Clang console $ clang myBot.c -o myBot -pthread -ldiscord -lcurl #### UNIX C compilers ##### This includes the following compilers: * IBM XL C/C++ (AIX, z/OS, IBM i) * Sun/Oracle Studio (Solaris) * IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported * HP aCC (HP-UX) * Compaq C (Tru64 UNIX) -- NOTE: also currently not supported *Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.* console $ cc myBot.c -o myBot -ldiscord -lcurl -lpthread Note: some systems such as **Cygwin** require you to do this: console $ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl (this links against libpthread.a in /usr/lib) ## Recommended debuggers First, make sure your executable is compiled with the -g flag to ensure human-readable debugger messages. ### Valgrind Using valgrind to check for memory leaks: console valgrind --leak-check=full ./myBot For a more comprehensive guide check Valgrind's Quick Start. ### GDB Using GDB to check for runtime errors, such as segmentation faults: console $ gdb ./myBot And then execute your bot from the gdb environment: console (gdb) run If the program has crashed, get a backtrace of the function calls leading to it: console (gdb) bt For a more comprehensive guide check Beej's Quick Guide to GDB ## Support Problems? Check out our [Discord Server][discord-invite] ## Contributing All kinds of contributions are welcome, all we ask is to abide to our guidelines! If you want to help but is unsure where to get started then our Discord API Roadmap is a good starting point. Check our links for more helpful information. ## Getting Started - Documentation - Discord API Roadmap ## Useful links - [Migrating from V1][migrating-link] - [Migrating from Orca][migrating-orca-link]"
+      },
+      {
+        "title": "Cross-compiling Concord",
+        "level": 3,
+        "markdown": "To cross-compile Concord, see the manual [here](docs/guides/cross_compiling.md).",
+        "plainText": "To cross-compile Concord, see the manual here."
+      },
+      {
+        "title": "Included dependencies",
+        "level": 3,
+        "markdown": "The following are `stable` and well documented dependencies that are packaged with Concord and can be included to your projects:\n\n| File                                                  | Description                                        |\n|-------------------------------------------------------|----------------------------------------------------|\n| [cog-utils](https://github.com/Cogmasters/cog-utils)  | General purpose functions aimed at portability     |\n| [log.c](https://github.com/rxi/log.c)\\*               | A simple C99 logging library                       |\n| [carray](https://github.com/c-ware/carray)\\*          | Macro-based implementation of type-safe arrays     |\n| [anomap](https://github.com/Anotra/anomap)\\*          | Sorted key/value storage for C99                   |\n| [chash](https://github.com/c-ware/chash)\\*            | Macro-based implementation of type-safe hashtables |\n| [json-build](https://github.com/lcsmuller/json-build) | Tiny, zero-allocation JSON serializer              |\n| [jsmn-find](https://github.com/lcsmuller/jsmn-find)   | Tiny, zero-allocation JSON tokenizer               |\n\n\\* *Concord uses its own modified version that may be not up to date with the original*\n\nNote that included headers must be `concord/` prefixed:\n```c\n#include <concord/discord.h>\n#include <concord/log.h>\n```",
+        "plainText": "The following are stable and well documented dependencies that are packaged with Concord and can be included to your projects: | File | Description | |-------------------------------------------------------|----------------------------------------------------| | cog-utils | General purpose functions aimed at portability | | log.c\\* | A simple C99 logging library | | carray\\* | Macro-based implementation of type-safe arrays | | anomap\\* | Sorted key/value storage for C99 | | chash\\* | Macro-based implementation of type-safe hashtables | | json-build | Tiny, zero-allocation JSON serializer | | jsmn-find | Tiny, zero-allocation JSON tokenizer | \\* *Concord uses its own modified version that may be not up to date with the original* Note that included headers must be concord/ prefixed: c #include #include"
+      },
+      {
+        "title": "Standalone executable",
+        "level": 3,
+        "markdown": "#### GCC \n\n```console\n$ gcc myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### Clang\n\n```console\n$ clang myBot.c -o myBot -pthread -ldiscord -lcurl\n```\n\n#### UNIX C compilers\n##### This includes the following compilers:\n\n* IBM XL C/C++ (AIX, z/OS, IBM i)\n* Sun/Oracle Studio (Solaris)\n* IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported\n* HP aCC (HP-UX)\n* Compaq C (Tru64 UNIX) -- NOTE: also currently not supported\n*Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.*\n\n```console\n$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread\n```\n\nNote: some systems such as **Cygwin** require you to do this:\n```console\n$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl\n```\n(this links against libpthread.a in `/usr/lib`)",
+        "plainText": "#### GCC console $ gcc myBot.c -o myBot -pthread -ldiscord -lcurl #### Clang console $ clang myBot.c -o myBot -pthread -ldiscord -lcurl #### UNIX C compilers ##### This includes the following compilers: * IBM XL C/C++ (AIX, z/OS, IBM i) * Sun/Oracle Studio (Solaris) * IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported * HP aCC (HP-UX) * Compaq C (Tru64 UNIX) -- NOTE: also currently not supported *Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.* console $ cc myBot.c -o myBot -ldiscord -lcurl -lpthread Note: some systems such as **Cygwin** require you to do this: console $ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl (this links against libpthread.a in /usr/lib)"
+      },
+      {
+        "title": "GCC",
+        "level": 4,
+        "markdown": "```console\n$ gcc myBot.c -o myBot -pthread -ldiscord -lcurl\n```",
+        "plainText": "console $ gcc myBot.c -o myBot -pthread -ldiscord -lcurl"
+      },
+      {
+        "title": "Clang",
+        "level": 4,
+        "markdown": "```console\n$ clang myBot.c -o myBot -pthread -ldiscord -lcurl\n```",
+        "plainText": "console $ clang myBot.c -o myBot -pthread -ldiscord -lcurl"
+      },
+      {
+        "title": "UNIX C compilers",
+        "level": 4,
+        "markdown": "##### This includes the following compilers:\n\n* IBM XL C/C++ (AIX, z/OS, IBM i)\n* Sun/Oracle Studio (Solaris)\n* IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported\n* HP aCC (HP-UX)\n* Compaq C (Tru64 UNIX) -- NOTE: also currently not supported\n*Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.*\n\n```console\n$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread\n```\n\nNote: some systems such as **Cygwin** require you to do this:\n```console\n$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl\n```\n(this links against libpthread.a in `/usr/lib`)",
+        "plainText": "##### This includes the following compilers: * IBM XL C/C++ (AIX, z/OS, IBM i) * Sun/Oracle Studio (Solaris) * IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported * HP aCC (HP-UX) * Compaq C (Tru64 UNIX) -- NOTE: also currently not supported *Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.* console $ cc myBot.c -o myBot -ldiscord -lcurl -lpthread Note: some systems such as **Cygwin** require you to do this: console $ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl (this links against libpthread.a in /usr/lib)"
+      },
+      {
+        "title": "This includes the following compilers:",
+        "level": 5,
+        "markdown": "* IBM XL C/C++ (AIX, z/OS, IBM i)\n* Sun/Oracle Studio (Solaris)\n* IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported\n* HP aCC (HP-UX)\n* Compaq C (Tru64 UNIX) -- NOTE: also currently not supported\n*Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.*\n\n```console\n$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread\n```\n\nNote: some systems such as **Cygwin** require you to do this:\n```console\n$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl\n```\n(this links against libpthread.a in `/usr/lib`)",
+        "plainText": "* IBM XL C/C++ (AIX, z/OS, IBM i) * Sun/Oracle Studio (Solaris) * IRIX MIPSpro C++ (IRIX) -- NOTE: currently not supported * HP aCC (HP-UX) * Compaq C (Tru64 UNIX) -- NOTE: also currently not supported *Note: if you want to actually compile this on one of the systems listed above, please see the \"Compiling on old computers\" guide.* console $ cc myBot.c -o myBot -ldiscord -lcurl -lpthread Note: some systems such as **Cygwin** require you to do this: console $ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl (this links against libpthread.a in /usr/lib)"
+      },
+      {
+        "title": "Recommended debuggers",
+        "level": 2,
+        "markdown": "First, make sure your executable is compiled with the `-g` flag to ensure human-readable debugger messages.\n\n### Valgrind\n\nUsing valgrind to check for memory leaks:\n\n```console\nvalgrind --leak-check=full ./myBot\n```\nFor a more comprehensive guide check [Valgrind's Quick Start](https://valgrind.org/docs/manual/quick-start.html).\n\n### GDB\n\nUsing GDB to check for runtime errors, such as segmentation faults:\n\n```console\n$ gdb ./myBot\n```\nAnd then execute your bot from the gdb environment:\n```console\n(gdb) run\n```\nIf the program has crashed, get a backtrace of the function calls leading to it:\n```console\n(gdb) bt\n```\n\nFor a more comprehensive guide check [Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/)",
+        "plainText": "First, make sure your executable is compiled with the -g flag to ensure human-readable debugger messages. ### Valgrind Using valgrind to check for memory leaks: console valgrind --leak-check=full ./myBot For a more comprehensive guide check Valgrind's Quick Start. ### GDB Using GDB to check for runtime errors, such as segmentation faults: console $ gdb ./myBot And then execute your bot from the gdb environment: console (gdb) run If the program has crashed, get a backtrace of the function calls leading to it: console (gdb) bt For a more comprehensive guide check Beej's Quick Guide to GDB"
+      },
+      {
+        "title": "Valgrind",
+        "level": 3,
+        "markdown": "Using valgrind to check for memory leaks:\n\n```console\nvalgrind --leak-check=full ./myBot\n```\nFor a more comprehensive guide check [Valgrind's Quick Start](https://valgrind.org/docs/manual/quick-start.html).",
+        "plainText": "Using valgrind to check for memory leaks: console valgrind --leak-check=full ./myBot For a more comprehensive guide check Valgrind's Quick Start."
+      },
+      {
+        "title": "GDB",
+        "level": 3,
+        "markdown": "Using GDB to check for runtime errors, such as segmentation faults:\n\n```console\n$ gdb ./myBot\n```\nAnd then execute your bot from the gdb environment:\n```console\n(gdb) run\n```\nIf the program has crashed, get a backtrace of the function calls leading to it:\n```console\n(gdb) bt\n```\n\nFor a more comprehensive guide check [Beej's Quick Guide to GDB](https://beej.us/guide/bggdb/)",
+        "plainText": "Using GDB to check for runtime errors, such as segmentation faults: console $ gdb ./myBot And then execute your bot from the gdb environment: console (gdb) run If the program has crashed, get a backtrace of the function calls leading to it: console (gdb) bt For a more comprehensive guide check Beej's Quick Guide to GDB"
+      },
+      {
+        "title": "Support",
+        "level": 2,
+        "markdown": "Problems? Check out our [Discord Server][discord-invite]",
+        "plainText": "Problems? Check out our [Discord Server][discord-invite]"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "All kinds of contributions are welcome, all we ask is to abide to our [guidelines](docs/CONTRIBUTING.md)! If you want to help but is unsure where to get started then our [Discord API Roadmap](docs/DISCORD_ROADMAP.md) is a good starting point. Check our [links](#links) for more helpful information.",
+        "plainText": "All kinds of contributions are welcome, all we ask is to abide to our guidelines! If you want to help but is unsure where to get started then our Discord API Roadmap is a good starting point. Check our links for more helpful information."
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "- [Documentation](https://cogmasters.github.io/concord/)\n- [Discord API Roadmap](docs/DISCORD_ROADMAP.md)",
+        "plainText": "- Documentation - Discord API Roadmap"
+      },
+      {
+        "title": "Useful links",
+        "level": 2,
+        "markdown": "- [Migrating from V1][migrating-link]\n- [Migrating from Orca][migrating-orca-link]",
+        "plainText": "- [Migrating from V1][migrating-link] - [Migrating from Orca][migrating-orca-link]"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "c",
+        "code": "#include <string.h>\n#include <concord/discord.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    struct discord_create_guild_application_command params = {\n        .name = \"ping\",\n        .description = \"Ping command!\"\n    };\n    discord_create_guild_application_command(client, event->application->id,\n                                             GUILD_ID, &params, NULL);\n}\n\nvoid on_interaction(struct discord *client, const struct discord_interaction *event) {\n    if (event->type != DISCORD_INTERACTION_APPLICATION_COMMAND)\n        return; /* return if interaction isn't a slash command */\n\n    if (strcmp(event->data->name, \"ping\") == 0) {\n          struct discord_interaction_response params = {\n                .type = DISCORD_INTERACTION_CHANNEL_MESSAGE_WITH_SOURCE,\n                .data = &(struct discord_interaction_callback_data){\n                      .content = \"pong\"\n                }\n          };\n          discord_create_interaction_response(client, event->id,\n                                              event->token, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_interaction_create(client, &on_interaction);\n    discord_run(client);\n}",
+        "lineStart": 35,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "c",
+        "code": "#include <string.h>\n#include <concord/discord.h>\n#include <concord/log.h>\n\nvoid on_ready(struct discord *client, const struct discord_ready *event) {\n    log_info(\"Logged in as %s!\", event->user->username);\n}\n\nvoid on_message(struct discord *client, const struct discord_message *event) {\n    if (strcmp(event->content, \"ping\") == 0) {\n        struct discord_create_message params = { .content = \"pong\" };\n        discord_create_message(client, event->channel_id, &params, NULL);\n    }\n}\n\nint main(void) {\n    struct discord *client = discord_init(BOT_TOKEN);\n    discord_add_intents(client, DISCORD_GATEWAY_MESSAGE_CONTENT);\n    discord_set_on_ready(client, &on_ready);\n    discord_set_on_message_create(client, &on_message);\n    discord_run(client);\n}",
+        "lineStart": 74,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "console",
+        "code": "# apt update && apt install -y libcurl4-openssl-dev",
+        "lineStart": 129,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "console",
+        "code": "# xbps-install -S libcurl-devel",
+        "lineStart": 135,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "console",
+        "code": "# apk add curl-dev",
+        "lineStart": 141,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "console",
+        "code": "# pkg install curl",
+        "lineStart": 147,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "console",
+        "code": "$ brew install curl (Homebrew)\n$ port install curl (MacPorts)",
+        "lineStart": 153,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "console",
+        "code": "git clone https://aur.archlinux.org/concord-git.git\ncd concord-git\nmakepkg -Acs\npacman -U concord-git-version-any.pkg.tar.zst",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "console",
+        "code": "yay -S concord-git",
+        "lineStart": 169,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "console",
+        "code": "$ git clone https://github.com/cogmasters/concord.git && cd concord",
+        "lineStart": 177,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "console",
+        "code": "$ make",
+        "lineStart": 183,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "console",
+        "code": "$ CFLAGS=-I<some_path> LDFLAGS=-L<some_path> make",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "console",
+        "code": "$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/lib make",
+        "lineStart": 194,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "console",
+        "code": "$ CFLAGS=-I/opt/local/include LDFLAGS=-L/opt/local/lib make",
+        "lineStart": 198,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "console",
+        "code": "$ CFLAGS=-I/usr/local/include LDFLAGS=-L/usr/local/include make",
+        "lineStart": 202,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "console",
+        "code": "$ CFLAGS=\"-pthread -lpthread\" make",
+        "lineStart": 206,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "js",
+        "code": "{\n  \"logging\": { // logging directives\n    \"level\": \"trace\",        // trace, debug, info, warn, error, fatal\n    \"filename\": \"bot.log\",   // the log output file\n    \"quiet\": false,          // change to true to disable logs in console\n    \"overwrite\": true,       // overwrite file if already exists, append otherwise\n    \"use_color\": true,       // display color for log entries\n    \"http\": {\n      \"enable\": true,        // generate http specific logging\n      \"filename\": \"http.log\" // the HTTP log output file\n    },\n    \"disable_modules\": [\"WEBSOCKETS\", \"USER_AGENT\"] // disable logging for these modules\n  },\n  \"discord\": { // discord directives\n    \"token\": \"YOUR-BOT-TOKEN\",         // replace with your bot token\n    \"default_prefix\": {                 \n      \"enable\": false,                 // enable default command prefix\n      \"prefix\": \"YOUR-COMMANDS-PREFIX\" // replace with your prefix\n    }\n  },\n  ... // here you can add your custom fields *\n}",
+        "lineStart": 219,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "console",
+        "code": "   $ make examples",
+        "lineStart": 253,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "console",
+        "code": "   $ cd examples && ./copycat",
+        "lineStart": 257,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "console",
+        "code": "$ CFLAGS=\"-DCCORD_SIGINTCATCH -DCCORD_DEBUG_HTTP\" make",
+        "lineStart": 283,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "console",
+        "code": "# make install",
+        "lineStart": 302,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "console",
+        "code": "# PREFIX=/opt/concord make install",
+        "lineStart": 307,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "c",
+        "code": "#include <concord/discord.h>\n#include <concord/log.h>",
+        "lineStart": 331,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "console",
+        "code": "$ gcc myBot.c -o myBot -pthread -ldiscord -lcurl",
+        "lineStart": 340,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "console",
+        "code": "$ clang myBot.c -o myBot -pthread -ldiscord -lcurl",
+        "lineStart": 346,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "console",
+        "code": "$ cc myBot.c -o myBot -ldiscord -lcurl -lpthread",
+        "lineStart": 360,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "console",
+        "code": "$ gcc myBot.c -o myBot -pthread -lpthread -ldiscord -lcurl",
+        "lineStart": 365,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "console",
+        "code": "valgrind --leak-check=full ./myBot",
+        "lineStart": 378,
+        "truncated": false
+      },
+      {
+        "id": "code-29",
+        "language": "console",
+        "code": "$ gdb ./myBot",
+        "lineStart": 387,
+        "truncated": false
+      },
+      {
+        "id": "code-30",
+        "language": "console",
+        "code": "(gdb) run",
+        "lineStart": 391,
+        "truncated": false
+      },
+      {
+        "id": "code-31",
+        "language": "console",
+        "code": "(gdb) bt",
+        "lineStart": 395,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

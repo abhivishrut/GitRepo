@@ -1,0 +1,123 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-kittinunf-fuel",
+    "slug": "kittinunf-fuel",
+    "fullName": "kittinunf/fuel",
+    "repositoryUrl": "https://github.com/kittinunf/fuel",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/kittinunf/fuel/main/README.md",
+      "bytes": 4221,
+      "truncated": false,
+      "content": "# Fuel\n\n[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-blue.svg)](http://kotlinlang.org)\n[![MavenCentral](https://maven-badges.herokuapp.com/maven-central/com.github.kittinunf.fuel/fuel-jvm/badge.svg)](https://search.maven.org/search?q=com.github.kittinunf.fuel)\n[![ktlint](https://img.shields.io/badge/code%20style-%E2%9D%A4-FF4081.svg)](https://ktlint.github.io)\n[![Run Gradle Push](https://github.com/kittinunf/fuel/actions/workflows/main.yml/badge.svg)](https://github.com/kittinunf/fuel/actions/workflows/main.yml)\n[![Codecov](https://codecov.io/github/kittinunf/fuel/coverage.svg?branch=main)](https://codecov.io/gh/kittinunf/fuel/branch/main)\n\nThe easiest HTTP networking library for Kotlin backed by Kotlinx Coroutines.\n\n## Migration\n\nFrom 3.x onwards, we are using [main](https://github.com/kittinunf/fuel/tree/main) as our new base branch. If you are finding the old version [2.x](https://github.com/kittinunf/fuel/tree/2.x), please take a look at our old branch.\n\n## Download\n\n### For release version\n\n```kotlin\nimplementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")\n```\n\n## Quick Start\n\nuse the `any http method` [suspend](https://kotlinlang.org/docs/reference/coroutines/basics.html) function:\n\n```kotlin\nrunBlocking {\n    val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string()\n    println(string)\n}\n\nrunBlocking {\n    val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string()\n    println(string)\n}\n\nrunBlocking {\n    val fuel = FuelBuilder().build()\n    val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n    println(string)\n}\n\n```\n\n## Custom Configuration\n\nJVM uses [OkHttpClient](https://square.github.io/okhttp/4.x/okhttp/okhttp3/-ok-http-client/) configurations\n\n```kotlin\nval fuel = FuelBuilder().config(OKHttpClient()).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nApple uses [NSURLSessionConfiguration](https://developer.apple.com/documentation/foundation/nsurlsessionconfiguration)\n\n```kotlin\nval fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nPlease note it will throw Exceptions. Make sure you catch it on the production apps.\n\nFuel requires Java 8 byte code.\n\n## Requirements\n\n- If you are using Android, It needs to be Android 5+.\n- Java 8+\n\n## R8 / Proguard\n\nFuel is fully compatible with R8 out of the box and doesn't require adding any extra rules.\n\nIf you use Proguard, you may need to add rules for [Coroutines](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/resources/META-INF/proguard/coroutines.pro), [OkHttp](https://github.com/square/okhttp/blob/master/okhttp/src/main/resources/META-INF/proguard/okhttp3.pro) and [Okio](https://github.com/square/okio/blob/master/okio/src/jvmMain/resources/META-INF/proguard/okio.pro).\n\nIf you use the fuel-serialization modules, you may need to add rules for [Serialization](https://github.com/Kotlin/kotlinx.serialization#androidjvm).\n\nIf you use the fuel-moshi modules, you may need to add rules for [Moshi](https://github.com/square/moshi/blob/master/moshi/src/main/resources/META-INF/proguard/moshi.pro) and [Moshi-Kotlin](https://github.com/square/moshi/blob/master/kotlin/reflect/src/main/resources/META-INF/proguard/moshi-kotlin.pro)\n\n## Other libraries\n\nIf you like Fuel, you might also like other libraries of mine;\n\n- [Result](https://github.com/kittinunf/Result) - The modelling for success/failure of operations in Kotlin\n- [Fuse](https://github.com/kittinunf/Fuse) - A simple generic LRU memory/disk cache for Android written in Kotlin\n- [Forge](https://github.com/kittinunf/Forge) - Functional style JSON parsing written in Kotlin\n- [ReactiveAndroid](https://github.com/kittinunf/ReactiveAndroid) - Reactive events and properties with RxJava for Android SDK\n\n## Credits\n\nFuel brought to you by [contributors](https://github.com/kittinunf/Fuel/graphs/contributors).\n\n## Licenses\n\nFuel released under the [MIT](https://opensource.org/licenses/MIT) license.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Fuel",
+        "level": 1,
+        "markdown": "[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-blue.svg)](http://kotlinlang.org)\n[![MavenCentral](https://maven-badges.herokuapp.com/maven-central/com.github.kittinunf.fuel/fuel-jvm/badge.svg)](https://search.maven.org/search?q=com.github.kittinunf.fuel)\n[![ktlint](https://img.shields.io/badge/code%20style-%E2%9D%A4-FF4081.svg)](https://ktlint.github.io)\n[![Run Gradle Push](https://github.com/kittinunf/fuel/actions/workflows/main.yml/badge.svg)](https://github.com/kittinunf/fuel/actions/workflows/main.yml)\n[![Codecov](https://codecov.io/github/kittinunf/fuel/coverage.svg?branch=main)](https://codecov.io/gh/kittinunf/fuel/branch/main)\n\nThe easiest HTTP networking library for Kotlin backed by Kotlinx Coroutines.\n\n## Migration\n\nFrom 3.x onwards, we are using [main](https://github.com/kittinunf/fuel/tree/main) as our new base branch. If you are finding the old version [2.x](https://github.com/kittinunf/fuel/tree/2.x), please take a look at our old branch.\n\n## Download\n\n### For release version\n\n```kotlin\nimplementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")\n```\n\n## Quick Start\n\nuse the `any http method` [suspend](https://kotlinlang.org/docs/reference/coroutines/basics.html) function:\n\n```kotlin\nrunBlocking {\n    val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string()\n    println(string)\n}\n\nrunBlocking {\n    val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string()\n    println(string)\n}\n\nrunBlocking {\n    val fuel = FuelBuilder().build()\n    val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n    println(string)\n}\n\n```\n\n## Custom Configuration\n\nJVM uses [OkHttpClient](https://square.github.io/okhttp/4.x/okhttp/okhttp3/-ok-http-client/) configurations\n\n```kotlin\nval fuel = FuelBuilder().config(OKHttpClient()).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nApple uses [NSURLSessionConfiguration](https://developer.apple.com/documentation/foundation/nsurlsessionconfiguration)\n\n```kotlin\nval fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nPlease note it will throw Exceptions. Make sure you catch it on the production apps.\n\nFuel requires Java 8 byte code.\n\n## Requirements\n\n- If you are using Android, It needs to be Android 5+.\n- Java 8+\n\n## R8 / Proguard\n\nFuel is fully compatible with R8 out of the box and doesn't require adding any extra rules.\n\nIf you use Proguard, you may need to add rules for [Coroutines](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/resources/META-INF/proguard/coroutines.pro), [OkHttp](https://github.com/square/okhttp/blob/master/okhttp/src/main/resources/META-INF/proguard/okhttp3.pro) and [Okio](https://github.com/square/okio/blob/master/okio/src/jvmMain/resources/META-INF/proguard/okio.pro).\n\nIf you use the fuel-serialization modules, you may need to add rules for [Serialization](https://github.com/Kotlin/kotlinx.serialization#androidjvm).\n\nIf you use the fuel-moshi modules, you may need to add rules for [Moshi](https://github.com/square/moshi/blob/master/moshi/src/main/resources/META-INF/proguard/moshi.pro) and [Moshi-Kotlin](https://github.com/square/moshi/blob/master/kotlin/reflect/src/main/resources/META-INF/proguard/moshi-kotlin.pro)\n\n## Other libraries\n\nIf you like Fuel, you might also like other libraries of mine;\n\n- [Result](https://github.com/kittinunf/Result) - The modelling for success/failure of operations in Kotlin\n- [Fuse](https://github.com/kittinunf/Fuse) - A simple generic LRU memory/disk cache for Android written in Kotlin\n- [Forge](https://github.com/kittinunf/Forge) - Functional style JSON parsing written in Kotlin\n- [ReactiveAndroid](https://github.com/kittinunf/ReactiveAndroid) - Reactive events and properties with RxJava for Android SDK\n\n## Credits\n\nFuel brought to you by [contributors](https://github.com/kittinunf/Fuel/graphs/contributors).\n\n## Licenses\n\nFuel released under the [MIT](https://opensource.org/licenses/MIT) license.",
+        "plainText": "The easiest HTTP networking library for Kotlin backed by Kotlinx Coroutines. ## Migration From 3.x onwards, we are using main as our new base branch. If you are finding the old version 2.x, please take a look at our old branch. ## Download ### For release version kotlin implementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\") ## Quick Start use the any http method suspend function: kotlin runBlocking { val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string() println(string) } runBlocking { val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string() println(string) } runBlocking { val fuel = FuelBuilder().build() val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() println(string) } ## Custom Configuration JVM uses OkHttpClient configurations kotlin val fuel = FuelBuilder().config(OKHttpClient()).build() val string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() Apple uses NSURLSessionConfiguration kotlin val fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build() val string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() Please note it will throw Exceptions. Make sure you catch it on the production apps. Fuel requires Java 8 byte code. ## Requirements - If you are using Android, It needs to be Android 5+. - Java 8+ ## R8 / Proguard Fuel is fully compatible with R8 out of the box and doesn't require adding any extra rules. If you use Proguard, you may need to add rules for Coroutines, OkHttp and Okio. If you use the fuel-serialization modules, you may need to add rules for Serialization. If you use the fuel-moshi modules, you may need to add rules for Moshi and Moshi-Kotlin ## Other libraries If you like Fuel, you might also like other libraries of mine; - Result - The modelling for success/failure of operations in Kotlin - Fuse - A simple generic LRU memory/disk cache for Android written in Kotlin - Forge - Functional style JSON parsing written in Kotlin - ReactiveAndroid - Reactive events and properties with RxJava for Android SDK ## Credits Fuel brought to you by contributors. ## Licenses Fuel released under the MIT license."
+      },
+      {
+        "title": "Migration",
+        "level": 2,
+        "markdown": "From 3.x onwards, we are using [main](https://github.com/kittinunf/fuel/tree/main) as our new base branch. If you are finding the old version [2.x](https://github.com/kittinunf/fuel/tree/2.x), please take a look at our old branch.",
+        "plainText": "From 3.x onwards, we are using main as our new base branch. If you are finding the old version 2.x, please take a look at our old branch."
+      },
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "### For release version\n\n```kotlin\nimplementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")\n```",
+        "plainText": "### For release version kotlin implementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")"
+      },
+      {
+        "title": "For release version",
+        "level": 3,
+        "markdown": "```kotlin\nimplementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")\n```",
+        "plainText": "kotlin implementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")"
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "use the `any http method` [suspend](https://kotlinlang.org/docs/reference/coroutines/basics.html) function:\n\n```kotlin\nrunBlocking {\n    val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string()\n    println(string)\n}\n\nrunBlocking {\n    val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string()\n    println(string)\n}\n\nrunBlocking {\n    val fuel = FuelBuilder().build()\n    val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n    println(string)\n}\n\n```",
+        "plainText": "use the any http method suspend function: kotlin runBlocking { val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string() println(string) } runBlocking { val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string() println(string) } runBlocking { val fuel = FuelBuilder().build() val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() println(string) }"
+      },
+      {
+        "title": "Custom Configuration",
+        "level": 2,
+        "markdown": "JVM uses [OkHttpClient](https://square.github.io/okhttp/4.x/okhttp/okhttp3/-ok-http-client/) configurations\n\n```kotlin\nval fuel = FuelBuilder().config(OKHttpClient()).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nApple uses [NSURLSessionConfiguration](https://developer.apple.com/documentation/foundation/nsurlsessionconfiguration)\n\n```kotlin\nval fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n```\n\nPlease note it will throw Exceptions. Make sure you catch it on the production apps.\n\nFuel requires Java 8 byte code.",
+        "plainText": "JVM uses OkHttpClient configurations kotlin val fuel = FuelBuilder().config(OKHttpClient()).build() val string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() Apple uses NSURLSessionConfiguration kotlin val fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build() val string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string() Please note it will throw Exceptions. Make sure you catch it on the production apps. Fuel requires Java 8 byte code."
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "- If you are using Android, It needs to be Android 5+.\n- Java 8+",
+        "plainText": "- If you are using Android, It needs to be Android 5+. - Java 8+"
+      },
+      {
+        "title": "R8 / Proguard",
+        "level": 2,
+        "markdown": "Fuel is fully compatible with R8 out of the box and doesn't require adding any extra rules.\n\nIf you use Proguard, you may need to add rules for [Coroutines](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/resources/META-INF/proguard/coroutines.pro), [OkHttp](https://github.com/square/okhttp/blob/master/okhttp/src/main/resources/META-INF/proguard/okhttp3.pro) and [Okio](https://github.com/square/okio/blob/master/okio/src/jvmMain/resources/META-INF/proguard/okio.pro).\n\nIf you use the fuel-serialization modules, you may need to add rules for [Serialization](https://github.com/Kotlin/kotlinx.serialization#androidjvm).\n\nIf you use the fuel-moshi modules, you may need to add rules for [Moshi](https://github.com/square/moshi/blob/master/moshi/src/main/resources/META-INF/proguard/moshi.pro) and [Moshi-Kotlin](https://github.com/square/moshi/blob/master/kotlin/reflect/src/main/resources/META-INF/proguard/moshi-kotlin.pro)",
+        "plainText": "Fuel is fully compatible with R8 out of the box and doesn't require adding any extra rules. If you use Proguard, you may need to add rules for Coroutines, OkHttp and Okio. If you use the fuel-serialization modules, you may need to add rules for Serialization. If you use the fuel-moshi modules, you may need to add rules for Moshi and Moshi-Kotlin"
+      },
+      {
+        "title": "Other libraries",
+        "level": 2,
+        "markdown": "If you like Fuel, you might also like other libraries of mine;\n\n- [Result](https://github.com/kittinunf/Result) - The modelling for success/failure of operations in Kotlin\n- [Fuse](https://github.com/kittinunf/Fuse) - A simple generic LRU memory/disk cache for Android written in Kotlin\n- [Forge](https://github.com/kittinunf/Forge) - Functional style JSON parsing written in Kotlin\n- [ReactiveAndroid](https://github.com/kittinunf/ReactiveAndroid) - Reactive events and properties with RxJava for Android SDK",
+        "plainText": "If you like Fuel, you might also like other libraries of mine; - Result - The modelling for success/failure of operations in Kotlin - Fuse - A simple generic LRU memory/disk cache for Android written in Kotlin - Forge - Functional style JSON parsing written in Kotlin - ReactiveAndroid - Reactive events and properties with RxJava for Android SDK"
+      },
+      {
+        "title": "Credits",
+        "level": 2,
+        "markdown": "Fuel brought to you by [contributors](https://github.com/kittinunf/Fuel/graphs/contributors).",
+        "plainText": "Fuel brought to you by contributors."
+      },
+      {
+        "title": "Licenses",
+        "level": 2,
+        "markdown": "Fuel released under the [MIT](https://opensource.org/licenses/MIT) license.",
+        "plainText": "Fuel released under the MIT license."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "kotlin",
+        "code": "implementation(\"com.github.kittinunf.fuel:fuel:3.0.0-alpha04\")",
+        "lineStart": 20,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "kotlin",
+        "code": "runBlocking {\n    val string: String = Fuel.get(\"https://publicobject.com/helloworld.txt\").body.string()\n    println(string)\n}\n\nrunBlocking {\n    val string: String = \"https://publicobject.com/helloworld.txt\".httpGet().body.string()\n    println(string)\n}\n\nrunBlocking {\n    val fuel = FuelBuilder().build()\n    val string: String = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()\n    println(string)\n}\n",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "val fuel = FuelBuilder().config(OKHttpClient()).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "val fuel = FuelBuilder().config(NSURLSessionConfiguration.defaultSessionConfiguration).build()\nval string = fuel.get(request = { url = \"https://publicobject.com/helloworld.txt\" }).body.string()",
+        "lineStart": 58,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

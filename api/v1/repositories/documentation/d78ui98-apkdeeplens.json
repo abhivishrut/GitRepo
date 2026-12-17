@@ -1,0 +1,192 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-d78ui98-apkdeeplens",
+    "slug": "d78ui98-apkdeeplens",
+    "fullName": "d78ui98/APKDeepLens",
+    "repositoryUrl": "https://github.com/d78ui98/APKDeepLens",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/d78ui98/APKDeepLens/main/README.md",
+      "bytes": 6995,
+      "truncated": false,
+      "content": "# APKDeepLens\n\n<div align=\"center\">\n\n**Android security insights in full spectrum.**\n\n[Features](#features) • [Detection](#detection-at-a-glance) • [Installation](#installation) • [Usage](#usage) • [Reports](#reports) • [deepanshugajbhiye.com](https://deepanshugajbhiye.com/)\n\n*Featured at [Black Hat MEA 2023](https://blackhatmea.com/session/apkaleidoscope-android-security-insights-full-spectrum-0) and [Black Hat ASIA 2024](https://www.blackhat.com/asia-24/arsenal/schedule/index.html#apkdeeplens---android-security-insights-in-full-spectrum-37182)*\n\n</div>\n\n---\n\n![image](https://github.com/d78ui98/APKDeepLens/assets/27950739/c9236e3d-60d5-4832-85dc-f09a449bade3)\n\n## What is APKDeepLens?\n\nAPKDeepLens is a Python-based static analysis tool for Android APK files. It decompiles APKs using JADX and runs a deep multi-layer security scan covering the OWASP Mobile Top 10 (2024). Every finding is tagged with a severity level (CRITICAL / HIGH / MEDIUM / LOW / INFO) and an OWASP category, and results are exported in JSON, HTML, PDF, or TXT format.\n\n---\n\n## Features\n\n- **APK decompilation** via JADX (Windows, Linux, macOS, Docker)\n- **AndroidManifest.xml analysis** — permissions, exported components, misconfigurations\n- **Deep code scanning** — walks all decompiled Java/Kotlin/XML source\n- **Hardcoded secret detection** — API keys, OAuth tokens, private keys, passwords\n- **Insecure communication detection** — HTTP, FTP, SMTP, JavaScript protocol URLs\n- **Cryptographic weakness detection** — weak algorithms, ECB mode, insecure random\n- **WebView security analysis** — JavaScript interface, file access, SSL ignore\n- **SSL/TLS misconfiguration** — trust-all certs, hostname bypass, legacy protocols\n- **Dynamic code execution** — DexClassLoader, Runtime.exec(), ProcessBuilder\n- **Insecure data storage** — world-readable files, clipboard, external storage, raw SQL\n- **Sensitive data in logs** — Log.*, System.out.println, printStackTrace\n- **Intent security** — implicit PendingIntents, sticky broadcasts\n- **Zip path traversal** (Zip Slip) detection\n- **Severity classification** — CRITICAL, HIGH, MEDIUM, LOW, INFO per finding\n- **OWASP Mobile Top 10 (2024) mapping** on every finding\n- **Multi-format reports** — JSON, HTML, PDF, TXT\n- **CI/CD ready** — JSON output integrates directly into pipelines\n- **Cross-platform** — Windows, Linux, macOS, Docker\n\n---\n\n## Detection at a Glance\n\n| Category                | Checks | Severity Range    | OWASP           |\n|-------------------------|--------|-------------------|-----------------|\n| Manifest Security       | 10     | CRITICAL → MEDIUM | M3–M9           |\n| Cryptography            | 7      | CRITICAL → MEDIUM | M1, M10         |\n| WebView Security        | 6      | CRITICAL → HIGH   | M4, M5, M7, M9  |\n| SSL / TLS               | 5      | CRITICAL → MEDIUM | M5              |\n| Dynamic Code Execution  | 4      | HIGH → MEDIUM     | M4, M7          |\n| Insecure Data Storage   | 6      | HIGH → LOW        | M4, M6, M9      |\n| Logs / Privacy          | 3      | MEDIUM → LOW      | M6              |\n| Intent Security         | 2      | HIGH → MEDIUM     | M4              |\n| Zip Path Traversal      | 1      | HIGH              | M4              |\n| Hardcoded Secrets       | 16+    | —                 | M1              |\n| Insecure Communications | —      | —                 | M5              |\n\nFor full check IDs, regex patterns, and evidence examples see [DETECTION.md](DETECTION.md).\n\n---\n\n## Installation\n\n**Requirements:** Python 3.10+, Java / OpenJDK\n\n### Linux / macOS\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Windows\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\n.\\venv\\Scripts\\activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Docker\n\n```bash\ndocker build -t apkdeeplens .\ndocker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk\n```\n\n---\n\n## Usage\n\n```bash\n# Basic scan — outputs JSON report\npython APKDeepLens.py -apk app.apk\n\n# Skip decompilation when source is already extracted\npython APKDeepLens.py -apk app.apk -source_code_path /path/to/source\n\n# Generate HTML report\npython APKDeepLens.py -apk app.apk -report html\n\n# Generate PDF report\npython APKDeepLens.py -apk app.apk -report pdf\n\n# Generate plain-text report\npython APKDeepLens.py -apk app.apk -report txt\n\n# Specify output directory\npython APKDeepLens.py -apk app.apk -report json -o /path/to/output/\n\n# Skip virtualenv check (CI/CD)\npython APKDeepLens.py -apk app.apk --ignore_virtualenv\n```\n\nAll reports are saved to a `reports/` subdirectory of the output path.\n\n---\n\n## Reports\n\n| Format | Description |\n|--------|-------------|\n| **JSON** (default) | Machine-readable. All findings include `id`, `severity`, `owasp`, `description`, and `evidence`. Ideal for pipeline integration. |\n| **HTML / PDF** | Colour-coded severity tables — CRITICAL in red, HIGH in orange, MEDIUM in amber. |\n| **TXT** | Human-readable, severity-sorted findings with file locations and descriptions. |\n\nSee [DETECTION.md](DETECTION.md) for the full JSON output schema.\n\n---\n\n## Project Structure\n\n```\nAPKDeepLens/\n├── APKDeepLens.py               # Main entry point\n├── report_gen.py                # Report generation (JSON, HTML, PDF, TXT)\n├── report_template.html         # HTML report template\n├── requirements.txt\n└── static_tools/\n    ├── code_scanner.py          # Deep code-pattern security scanner (40+ checks)\n    ├── scan_android_manifest.py # Manifest parser + security checker\n    ├── sensitive_info_extractor.py  # Hardcoded secret + insecure URL scanner\n    ├── known_false_positives.txt    # Curated false-positive filter list\n    └── utility/\n        └── utility_class.py    # Shared constants (DANGEROUS_PERMISSIONS, util)\n```\n\n---\n\n## Contributing\n\nFeature requests, bug reports, and pull requests are welcome at [github.com/d78ui98/APKDeepLens/issues](https://github.com/d78ui98/APKDeepLens/issues).\n\nFeel free to reach out to me at https://deepanshugajbhiye.com/\n\n---\n\n## Featured at\n\n- Black Hat MEA 2023 — [APKaleidoscope: Android Security Insights in Full Spectrum](https://blackhatmea.com/session/apkaleidoscope-android-security-insights-full-spectrum-0)\n- Black Hat ASIA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://www.blackhat.com/asia-24/arsenal/schedule/index.html#apkdeeplens---android-security-insights-in-full-spectrum-37182)\n- Black Hat MEA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://attend.blackhatevents.virtual.informatech.com/event/black-hat-mea-2024/planning/UGxhbm5pbmdfMjE5Nzg5OA==)\n- GISEC Global Dubai 2024 — APKDeepLens: Android Security Insights in Full Spectrum\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/d78ui98/APKDeepLens/main/CHANGELOG.md",
+        "content": "# Changelog\n\nAll the notable changes to this project will be documented in this file.\n\n## [Released]\n\n## [1.0.3 - 2024-09-19]\n- Bug fixes and code optimization\n- Added more detection for vulnerable code\n\n## [1.0.3 - 2024-07-25]\n- Added support for text format output\n\n## [1.0.2] - 2023-12-5\n- Better structuring of project be seperating code for android manifest analysis and report generation\n- updated debugging methods\n\n## [1.0.1] - 2023-08-16\n- Optimized code to improve speed\n- Added better support for windows\n- Removed redundant files\n\n## [1.0.0] - 2023-08-05\n- Initial release of APKaleidoscope.\n- Added proper readme file\n- Added changelog, License file\n\n\n## [Unreleased]\n\n## [0.2.0] - 2023-08-01\n### Added\n- Feature to add more detection of security vulnerabilites\n- Experimenting a lot with various apk files\n\n## [0.1.0] - 2023-06-15\n### Added\n- Over the days developed various scripts in static_tool\n\n## [0.0.1] - 2023-05-22\n### Added\n- Project setup and initial commit.\n- Implemented JDAX to extract \n",
+        "bytes": 1014,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "APKDeepLens",
+        "level": 1,
+        "markdown": "<div align=\"center\">\n\n**Android security insights in full spectrum.**\n\n[Features](#features) • [Detection](#detection-at-a-glance) • [Installation](#installation) • [Usage](#usage) • [Reports](#reports) • [deepanshugajbhiye.com](https://deepanshugajbhiye.com/)\n\n*Featured at [Black Hat MEA 2023](https://blackhatmea.com/session/apkaleidoscope-android-security-insights-full-spectrum-0) and [Black Hat ASIA 2024](https://www.blackhat.com/asia-24/arsenal/schedule/index.html#apkdeeplens---android-security-insights-in-full-spectrum-37182)*\n\n</div>\n\n---\n\n![image](https://github.com/d78ui98/APKDeepLens/assets/27950739/c9236e3d-60d5-4832-85dc-f09a449bade3)\n\n## What is APKDeepLens?\n\nAPKDeepLens is a Python-based static analysis tool for Android APK files. It decompiles APKs using JADX and runs a deep multi-layer security scan covering the OWASP Mobile Top 10 (2024). Every finding is tagged with a severity level (CRITICAL / HIGH / MEDIUM / LOW / INFO) and an OWASP category, and results are exported in JSON, HTML, PDF, or TXT format.\n\n---\n\n## Features\n\n- **APK decompilation** via JADX (Windows, Linux, macOS, Docker)\n- **AndroidManifest.xml analysis** — permissions, exported components, misconfigurations\n- **Deep code scanning** — walks all decompiled Java/Kotlin/XML source\n- **Hardcoded secret detection** — API keys, OAuth tokens, private keys, passwords\n- **Insecure communication detection** — HTTP, FTP, SMTP, JavaScript protocol URLs\n- **Cryptographic weakness detection** — weak algorithms, ECB mode, insecure random\n- **WebView security analysis** — JavaScript interface, file access, SSL ignore\n- **SSL/TLS misconfiguration** — trust-all certs, hostname bypass, legacy protocols\n- **Dynamic code execution** — DexClassLoader, Runtime.exec(), ProcessBuilder\n- **Insecure data storage** — world-readable files, clipboard, external storage, raw SQL\n- **Sensitive data in logs** — Log.*, System.out.println, printStackTrace\n- **Intent security** — implicit PendingIntents, sticky broadcasts\n- **Zip path traversal** (Zip Slip) detection\n- **Severity classification** — CRITICAL, HIGH, MEDIUM, LOW, INFO per finding\n- **OWASP Mobile Top 10 (2024) mapping** on every finding\n- **Multi-format reports** — JSON, HTML, PDF, TXT\n- **CI/CD ready** — JSON output integrates directly into pipelines\n- **Cross-platform** — Windows, Linux, macOS, Docker\n\n---\n\n## Detection at a Glance\n\n| Category                | Checks | Severity Range    | OWASP           |\n|-------------------------|--------|-------------------|-----------------|\n| Manifest Security       | 10     | CRITICAL → MEDIUM | M3–M9           |\n| Cryptography            | 7      | CRITICAL → MEDIUM | M1, M10         |\n| WebView Security        | 6      | CRITICAL → HIGH   | M4, M5, M7, M9  |\n| SSL / TLS               | 5      | CRITICAL → MEDIUM | M5              |\n| Dynamic Code Execution  | 4      | HIGH → MEDIUM     | M4, M7          |\n| Insecure Data Storage   | 6      | HIGH → LOW        | M4, M6, M9      |\n| Logs / Privacy          | 3      | MEDIUM → LOW      | M6              |\n| Intent Security         | 2      | HIGH → MEDIUM     | M4              |\n| Zip Path Traversal      | 1      | HIGH              | M4              |\n| Hardcoded Secrets       | 16+    | —                 | M1              |\n| Insecure Communications | —      | —                 | M5              |\n\nFor full check IDs, regex patterns, and evidence examples see [DETECTION.md](DETECTION.md).\n\n---\n\n## Installation\n\n**Requirements:** Python 3.10+, Java / OpenJDK\n\n### Linux / macOS\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Windows\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\n.\\venv\\Scripts\\activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Docker\n\n```bash\ndocker build -t apkdeeplens .\ndocker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk\n```\n\n---\n\n## Usage\n\n```bash",
+        "plainText": "**Android security insights in full spectrum.** Features • Detection • Installation • Usage • Reports • deepanshugajbhiye.com *Featured at Black Hat MEA 2023 and Black Hat ASIA 2024* --- ## What is APKDeepLens? APKDeepLens is a Python-based static analysis tool for Android APK files. It decompiles APKs using JADX and runs a deep multi-layer security scan covering the OWASP Mobile Top 10 (2024). Every finding is tagged with a severity level (CRITICAL / HIGH / MEDIUM / LOW / INFO) and an OWASP category, and results are exported in JSON, HTML, PDF, or TXT format. --- ## Features - **APK decompilation** via JADX (Windows, Linux, macOS, Docker) - **AndroidManifest.xml analysis** — permissions, exported components, misconfigurations - **Deep code scanning** — walks all decompiled Java/Kotlin/XML source - **Hardcoded secret detection** — API keys, OAuth tokens, private keys, passwords - **Insecure communication detection** — HTTP, FTP, SMTP, JavaScript protocol URLs - **Cryptographic weakness detection** — weak algorithms, ECB mode, insecure random - **WebView security analysis** — JavaScript interface, file access, SSL ignore - **SSL/TLS misconfiguration** — trust-all certs, hostname bypass, legacy protocols - **Dynamic code execution** — DexClassLoader, Runtime.exec(), ProcessBuilder - **Insecure data storage** — world-readable files, clipboard, external storage, raw SQL - **Sensitive data in logs** — Log.*, System.out.println, printStackTrace - **Intent security** — implicit PendingIntents, sticky broadcasts - **Zip path traversal** (Zip Slip) detection - **Severity classification** — CRITICAL, HIGH, MEDIUM, LOW, INFO per finding - **OWASP Mobile Top 10 (2024) mapping** on every finding - **Multi-format reports** — JSON, HTML, PDF, TXT - **CI/CD ready** — JSON output integrates directly into pipelines - **Cross-platform** — Windows, Linux, macOS, Docker --- ## Detection at a Glance | Category | Checks | Severity Range | OWASP | |-------------------------|--------|-------------------|-----------------| | Manifest Security | 10 | CRITICAL → MEDIUM | M3–M9 | | Cryptography | 7 | CRITICAL → MEDIUM | M1, M10 | | WebView Security | 6 | CRITICAL → HIGH | M4, M5, M7, M9 | | SSL / TLS | 5 | CRITICAL → MEDIUM | M5 | | Dynamic Code Execution | 4 | HIGH → MEDIUM | M4, M7 | | Insecure Data Storage | 6 | HIGH → LOW | M4, M6, M9 | | Logs / Privacy | 3 | MEDIUM → LOW | M6 | | Intent Security | 2 | HIGH → MEDIUM | M4 | | Zip Path Traversal | 1 | HIGH | M4 | | Hardcoded Secrets | 16+ | — | M1 | | Insecure Communications | — | — | M5 | For full check IDs, regex patterns, and evidence examples see DETECTION.md. --- ## Installation **Requirements:** Python 3.10+, Java / OpenJDK ### Linux / macOS bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv source venv/bin/activate pip install -r requirements.txt python APKDeepLens.py --help ### Windows bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv .\\venv\\Scripts\\activate pip install -r requirements.txt python APKDeepLens.py --help ### Docker bash docker build -t apkdeeplens . docker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk --- ## Usage bash"
+      },
+      {
+        "title": "What is APKDeepLens?",
+        "level": 2,
+        "markdown": "APKDeepLens is a Python-based static analysis tool for Android APK files. It decompiles APKs using JADX and runs a deep multi-layer security scan covering the OWASP Mobile Top 10 (2024). Every finding is tagged with a severity level (CRITICAL / HIGH / MEDIUM / LOW / INFO) and an OWASP category, and results are exported in JSON, HTML, PDF, or TXT format.\n\n---",
+        "plainText": "APKDeepLens is a Python-based static analysis tool for Android APK files. It decompiles APKs using JADX and runs a deep multi-layer security scan covering the OWASP Mobile Top 10 (2024). Every finding is tagged with a severity level (CRITICAL / HIGH / MEDIUM / LOW / INFO) and an OWASP category, and results are exported in JSON, HTML, PDF, or TXT format. ---"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **APK decompilation** via JADX (Windows, Linux, macOS, Docker)\n- **AndroidManifest.xml analysis** — permissions, exported components, misconfigurations\n- **Deep code scanning** — walks all decompiled Java/Kotlin/XML source\n- **Hardcoded secret detection** — API keys, OAuth tokens, private keys, passwords\n- **Insecure communication detection** — HTTP, FTP, SMTP, JavaScript protocol URLs\n- **Cryptographic weakness detection** — weak algorithms, ECB mode, insecure random\n- **WebView security analysis** — JavaScript interface, file access, SSL ignore\n- **SSL/TLS misconfiguration** — trust-all certs, hostname bypass, legacy protocols\n- **Dynamic code execution** — DexClassLoader, Runtime.exec(), ProcessBuilder\n- **Insecure data storage** — world-readable files, clipboard, external storage, raw SQL\n- **Sensitive data in logs** — Log.*, System.out.println, printStackTrace\n- **Intent security** — implicit PendingIntents, sticky broadcasts\n- **Zip path traversal** (Zip Slip) detection\n- **Severity classification** — CRITICAL, HIGH, MEDIUM, LOW, INFO per finding\n- **OWASP Mobile Top 10 (2024) mapping** on every finding\n- **Multi-format reports** — JSON, HTML, PDF, TXT\n- **CI/CD ready** — JSON output integrates directly into pipelines\n- **Cross-platform** — Windows, Linux, macOS, Docker\n\n---",
+        "plainText": "- **APK decompilation** via JADX (Windows, Linux, macOS, Docker) - **AndroidManifest.xml analysis** — permissions, exported components, misconfigurations - **Deep code scanning** — walks all decompiled Java/Kotlin/XML source - **Hardcoded secret detection** — API keys, OAuth tokens, private keys, passwords - **Insecure communication detection** — HTTP, FTP, SMTP, JavaScript protocol URLs - **Cryptographic weakness detection** — weak algorithms, ECB mode, insecure random - **WebView security analysis** — JavaScript interface, file access, SSL ignore - **SSL/TLS misconfiguration** — trust-all certs, hostname bypass, legacy protocols - **Dynamic code execution** — DexClassLoader, Runtime.exec(), ProcessBuilder - **Insecure data storage** — world-readable files, clipboard, external storage, raw SQL - **Sensitive data in logs** — Log.*, System.out.println, printStackTrace - **Intent security** — implicit PendingIntents, sticky broadcasts - **Zip path traversal** (Zip Slip) detection - **Severity classification** — CRITICAL, HIGH, MEDIUM, LOW, INFO per finding - **OWASP Mobile Top 10 (2024) mapping** on every finding - **Multi-format reports** — JSON, HTML, PDF, TXT - **CI/CD ready** — JSON output integrates directly into pipelines - **Cross-platform** — Windows, Linux, macOS, Docker ---"
+      },
+      {
+        "title": "Detection at a Glance",
+        "level": 2,
+        "markdown": "| Category                | Checks | Severity Range    | OWASP           |\n|-------------------------|--------|-------------------|-----------------|\n| Manifest Security       | 10     | CRITICAL → MEDIUM | M3–M9           |\n| Cryptography            | 7      | CRITICAL → MEDIUM | M1, M10         |\n| WebView Security        | 6      | CRITICAL → HIGH   | M4, M5, M7, M9  |\n| SSL / TLS               | 5      | CRITICAL → MEDIUM | M5              |\n| Dynamic Code Execution  | 4      | HIGH → MEDIUM     | M4, M7          |\n| Insecure Data Storage   | 6      | HIGH → LOW        | M4, M6, M9      |\n| Logs / Privacy          | 3      | MEDIUM → LOW      | M6              |\n| Intent Security         | 2      | HIGH → MEDIUM     | M4              |\n| Zip Path Traversal      | 1      | HIGH              | M4              |\n| Hardcoded Secrets       | 16+    | —                 | M1              |\n| Insecure Communications | —      | —                 | M5              |\n\nFor full check IDs, regex patterns, and evidence examples see [DETECTION.md](DETECTION.md).\n\n---",
+        "plainText": "| Category | Checks | Severity Range | OWASP | |-------------------------|--------|-------------------|-----------------| | Manifest Security | 10 | CRITICAL → MEDIUM | M3–M9 | | Cryptography | 7 | CRITICAL → MEDIUM | M1, M10 | | WebView Security | 6 | CRITICAL → HIGH | M4, M5, M7, M9 | | SSL / TLS | 5 | CRITICAL → MEDIUM | M5 | | Dynamic Code Execution | 4 | HIGH → MEDIUM | M4, M7 | | Insecure Data Storage | 6 | HIGH → LOW | M4, M6, M9 | | Logs / Privacy | 3 | MEDIUM → LOW | M6 | | Intent Security | 2 | HIGH → MEDIUM | M4 | | Zip Path Traversal | 1 | HIGH | M4 | | Hardcoded Secrets | 16+ | — | M1 | | Insecure Communications | — | — | M5 | For full check IDs, regex patterns, and evidence examples see DETECTION.md. ---"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "**Requirements:** Python 3.10+, Java / OpenJDK\n\n### Linux / macOS\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Windows\n\n```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\n.\\venv\\Scripts\\activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```\n\n### Docker\n\n```bash\ndocker build -t apkdeeplens .\ndocker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk\n```\n\n---",
+        "plainText": "**Requirements:** Python 3.10+, Java / OpenJDK ### Linux / macOS bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv source venv/bin/activate pip install -r requirements.txt python APKDeepLens.py --help ### Windows bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv .\\venv\\Scripts\\activate pip install -r requirements.txt python APKDeepLens.py --help ### Docker bash docker build -t apkdeeplens . docker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk ---"
+      },
+      {
+        "title": "Linux / macOS",
+        "level": 3,
+        "markdown": "```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```",
+        "plainText": "bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv source venv/bin/activate pip install -r requirements.txt python APKDeepLens.py --help"
+      },
+      {
+        "title": "Windows",
+        "level": 3,
+        "markdown": "```bash\ngit clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\n.\\venv\\Scripts\\activate\npip install -r requirements.txt\npython APKDeepLens.py --help\n```",
+        "plainText": "bash git clone https://github.com/d78ui98/APKDeepLens.git cd APKDeepLens python3 -m venv venv .\\venv\\Scripts\\activate pip install -r requirements.txt python APKDeepLens.py --help"
+      },
+      {
+        "title": "Docker",
+        "level": 3,
+        "markdown": "```bash\ndocker build -t apkdeeplens .\ndocker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk\n```\n\n---",
+        "plainText": "bash docker build -t apkdeeplens . docker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk ---"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Basic scan — outputs JSON report",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk",
+        "plainText": "python APKDeepLens.py -apk app.apk"
+      },
+      {
+        "title": "Skip decompilation when source is already extracted",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk -source_code_path /path/to/source",
+        "plainText": "python APKDeepLens.py -apk app.apk -source_code_path /path/to/source"
+      },
+      {
+        "title": "Generate HTML report",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk -report html",
+        "plainText": "python APKDeepLens.py -apk app.apk -report html"
+      },
+      {
+        "title": "Generate PDF report",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk -report pdf",
+        "plainText": "python APKDeepLens.py -apk app.apk -report pdf"
+      },
+      {
+        "title": "Generate plain-text report",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk -report txt",
+        "plainText": "python APKDeepLens.py -apk app.apk -report txt"
+      },
+      {
+        "title": "Specify output directory",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk -report json -o /path/to/output/",
+        "plainText": "python APKDeepLens.py -apk app.apk -report json -o /path/to/output/"
+      },
+      {
+        "title": "Skip virtualenv check (CI/CD)",
+        "level": 1,
+        "markdown": "python APKDeepLens.py -apk app.apk --ignore_virtualenv\n```\n\nAll reports are saved to a `reports/` subdirectory of the output path.\n\n---\n\n## Reports\n\n| Format | Description |\n|--------|-------------|\n| **JSON** (default) | Machine-readable. All findings include `id`, `severity`, `owasp`, `description`, and `evidence`. Ideal for pipeline integration. |\n| **HTML / PDF** | Colour-coded severity tables — CRITICAL in red, HIGH in orange, MEDIUM in amber. |\n| **TXT** | Human-readable, severity-sorted findings with file locations and descriptions. |\n\nSee [DETECTION.md](DETECTION.md) for the full JSON output schema.\n\n---\n\n## Project Structure\n\n```\nAPKDeepLens/\n├── APKDeepLens.py               # Main entry point\n├── report_gen.py                # Report generation (JSON, HTML, PDF, TXT)\n├── report_template.html         # HTML report template\n├── requirements.txt\n└── static_tools/\n    ├── code_scanner.py          # Deep code-pattern security scanner (40+ checks)\n    ├── scan_android_manifest.py # Manifest parser + security checker\n    ├── sensitive_info_extractor.py  # Hardcoded secret + insecure URL scanner\n    ├── known_false_positives.txt    # Curated false-positive filter list\n    └── utility/\n        └── utility_class.py    # Shared constants (DANGEROUS_PERMISSIONS, util)\n```\n\n---\n\n## Contributing\n\nFeature requests, bug reports, and pull requests are welcome at [github.com/d78ui98/APKDeepLens/issues](https://github.com/d78ui98/APKDeepLens/issues).\n\nFeel free to reach out to me at https://deepanshugajbhiye.com/\n\n---\n\n## Featured at\n\n- Black Hat MEA 2023 — [APKaleidoscope: Android Security Insights in Full Spectrum](https://blackhatmea.com/session/apkaleidoscope-android-security-insights-full-spectrum-0)\n- Black Hat ASIA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://www.blackhat.com/asia-24/arsenal/schedule/index.html#apkdeeplens---android-security-insights-in-full-spectrum-37182)\n- Black Hat MEA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://attend.blackhatevents.virtual.informatech.com/event/black-hat-mea-2024/planning/UGxhbm5pbmdfMjE5Nzg5OA==)\n- GISEC Global Dubai 2024 — APKDeepLens: Android Security Insights in Full Spectrum",
+        "plainText": "python APKDeepLens.py -apk app.apk --ignore_virtualenv All reports are saved to a reports/ subdirectory of the output path. --- ## Reports | Format | Description | |--------|-------------| | **JSON** (default) | Machine-readable. All findings include id, severity, owasp, description, and evidence. Ideal for pipeline integration. | | **HTML / PDF** | Colour-coded severity tables — CRITICAL in red, HIGH in orange, MEDIUM in amber. | | **TXT** | Human-readable, severity-sorted findings with file locations and descriptions. | See DETECTION.md for the full JSON output schema. --- ## Project Structure APKDeepLens/ ├── APKDeepLens.py # Main entry point ├── report_gen.py # Report generation (JSON, HTML, PDF, TXT) ├── report_template.html # HTML report template ├── requirements.txt └── static_tools/ ├── code_scanner.py # Deep code-pattern security scanner (40+ checks) ├── scan_android_manifest.py # Manifest parser + security checker ├── sensitive_info_extractor.py # Hardcoded secret + insecure URL scanner ├── known_false_positives.txt # Curated false-positive filter list └── utility/ └── utility_class.py # Shared constants (DANGEROUS_PERMISSIONS, util) --- ## Contributing Feature requests, bug reports, and pull requests are welcome at github.com/d78ui98/APKDeepLens/issues. Feel free to reach out to me at https://deepanshugajbhiye.com/ --- ## Featured at - Black Hat MEA 2023 — APKaleidoscope: Android Security Insights in Full Spectrum - Black Hat ASIA 2024 — APKDeepLens: Android Security Insights in Full Spectrum - Black Hat MEA 2024 — APKDeepLens: Android Security Insights in Full Spectrum - GISEC Global Dubai 2024 — APKDeepLens: Android Security Insights in Full Spectrum"
+      },
+      {
+        "title": "Reports",
+        "level": 2,
+        "markdown": "| Format | Description |\n|--------|-------------|\n| **JSON** (default) | Machine-readable. All findings include `id`, `severity`, `owasp`, `description`, and `evidence`. Ideal for pipeline integration. |\n| **HTML / PDF** | Colour-coded severity tables — CRITICAL in red, HIGH in orange, MEDIUM in amber. |\n| **TXT** | Human-readable, severity-sorted findings with file locations and descriptions. |\n\nSee [DETECTION.md](DETECTION.md) for the full JSON output schema.\n\n---",
+        "plainText": "| Format | Description | |--------|-------------| | **JSON** (default) | Machine-readable. All findings include id, severity, owasp, description, and evidence. Ideal for pipeline integration. | | **HTML / PDF** | Colour-coded severity tables — CRITICAL in red, HIGH in orange, MEDIUM in amber. | | **TXT** | Human-readable, severity-sorted findings with file locations and descriptions. | See DETECTION.md for the full JSON output schema. ---"
+      },
+      {
+        "title": "Project Structure",
+        "level": 2,
+        "markdown": "```\nAPKDeepLens/\n├── APKDeepLens.py               # Main entry point\n├── report_gen.py                # Report generation (JSON, HTML, PDF, TXT)\n├── report_template.html         # HTML report template\n├── requirements.txt\n└── static_tools/\n    ├── code_scanner.py          # Deep code-pattern security scanner (40+ checks)\n    ├── scan_android_manifest.py # Manifest parser + security checker\n    ├── sensitive_info_extractor.py  # Hardcoded secret + insecure URL scanner\n    ├── known_false_positives.txt    # Curated false-positive filter list\n    └── utility/\n        └── utility_class.py    # Shared constants (DANGEROUS_PERMISSIONS, util)\n```\n\n---",
+        "plainText": "APKDeepLens/ ├── APKDeepLens.py # Main entry point ├── report_gen.py # Report generation (JSON, HTML, PDF, TXT) ├── report_template.html # HTML report template ├── requirements.txt └── static_tools/ ├── code_scanner.py # Deep code-pattern security scanner (40+ checks) ├── scan_android_manifest.py # Manifest parser + security checker ├── sensitive_info_extractor.py # Hardcoded secret + insecure URL scanner ├── known_false_positives.txt # Curated false-positive filter list └── utility/ └── utility_class.py # Shared constants (DANGEROUS_PERMISSIONS, util) ---"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Feature requests, bug reports, and pull requests are welcome at [github.com/d78ui98/APKDeepLens/issues](https://github.com/d78ui98/APKDeepLens/issues).\n\nFeel free to reach out to me at https://deepanshugajbhiye.com/\n\n---",
+        "plainText": "Feature requests, bug reports, and pull requests are welcome at github.com/d78ui98/APKDeepLens/issues. Feel free to reach out to me at https://deepanshugajbhiye.com/ ---"
+      },
+      {
+        "title": "Featured at",
+        "level": 2,
+        "markdown": "- Black Hat MEA 2023 — [APKaleidoscope: Android Security Insights in Full Spectrum](https://blackhatmea.com/session/apkaleidoscope-android-security-insights-full-spectrum-0)\n- Black Hat ASIA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://www.blackhat.com/asia-24/arsenal/schedule/index.html#apkdeeplens---android-security-insights-in-full-spectrum-37182)\n- Black Hat MEA 2024 — [APKDeepLens: Android Security Insights in Full Spectrum](https://attend.blackhatevents.virtual.informatech.com/event/black-hat-mea-2024/planning/UGxhbm5pbmdfMjE5Nzg5OA==)\n- GISEC Global Dubai 2024 — APKDeepLens: Android Security Insights in Full Spectrum",
+        "plainText": "- Black Hat MEA 2023 — APKaleidoscope: Android Security Insights in Full Spectrum - Black Hat ASIA 2024 — APKDeepLens: Android Security Insights in Full Spectrum - Black Hat MEA 2024 — APKDeepLens: Android Security Insights in Full Spectrum - GISEC Global Dubai 2024 — APKDeepLens: Android Security Insights in Full Spectrum"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "git clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\npython APKDeepLens.py --help",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "git clone https://github.com/d78ui98/APKDeepLens.git\ncd APKDeepLens\npython3 -m venv venv\n.\\venv\\Scripts\\activate\npip install -r requirements.txt\npython APKDeepLens.py --help",
+        "lineStart": 84,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "docker build -t apkdeeplens .\ndocker run --rm -v /path/to/apk/files:/apk apkdeeplens -apk /apk/file.apk",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# Basic scan — outputs JSON report\npython APKDeepLens.py -apk app.apk\n\n# Skip decompilation when source is already extracted\npython APKDeepLens.py -apk app.apk -source_code_path /path/to/source\n\n# Generate HTML report\npython APKDeepLens.py -apk app.apk -report html\n\n# Generate PDF report\npython APKDeepLens.py -apk app.apk -report pdf\n\n# Generate plain-text report\npython APKDeepLens.py -apk app.apk -report txt\n\n# Specify output directory\npython APKDeepLens.py -apk app.apk -report json -o /path/to/output/\n\n# Skip virtualenv check (CI/CD)\npython APKDeepLens.py -apk app.apk --ignore_virtualenv",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "APKDeepLens/\n├── APKDeepLens.py               # Main entry point\n├── report_gen.py                # Report generation (JSON, HTML, PDF, TXT)\n├── report_template.html         # HTML report template\n├── requirements.txt\n└── static_tools/\n    ├── code_scanner.py          # Deep code-pattern security scanner (40+ checks)\n    ├── scan_android_manifest.py # Manifest parser + security checker\n    ├── sensitive_info_extractor.py  # Hardcoded secret + insecure URL scanner\n    ├── known_false_positives.txt    # Curated false-positive filter list\n    └── utility/\n        └── utility_class.py    # Shared constants (DANGEROUS_PERMISSIONS, util)",
+        "lineStart": 145,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

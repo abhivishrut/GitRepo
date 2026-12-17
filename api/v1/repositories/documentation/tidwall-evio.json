@@ -1,0 +1,174 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-tidwall-evio",
+    "slug": "tidwall-evio",
+    "fullName": "tidwall/evio",
+    "repositoryUrl": "https://github.com/tidwall/evio",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/tidwall/evio/master/README.md",
+      "bytes": 6236,
+      "truncated": false,
+      "content": "<p align=\"center\">\n<img \n    src=\"logo.png\" \n    width=\"213\" height=\"75\" border=\"0\" alt=\"evio\">\n<br>\n<a href=\"https://godoc.org/github.com/tidwall/evio\"><img src=\"https://img.shields.io/badge/api-reference-blue.svg?style=flat-square\" alt=\"GoDoc\"></a>\n</p>\n\n`evio` is an event loop networking framework that is fast and small. It makes direct [epoll](https://en.wikipedia.org/wiki/Epoll) and [kqueue](https://en.wikipedia.org/wiki/Kqueue) syscalls rather than using the standard Go [net](https://golang.org/pkg/net/) package, and works in a similar manner as [libuv](https://github.com/libuv/libuv) and [libevent](https://github.com/libevent/libevent).\n\nThe goal of this project is to create a server framework for Go that performs on par with [Redis](http://redis.io) and [Haproxy](http://www.haproxy.org) for packet handling. It was built to be the foundation for [Tile38](https://github.com/tidwall/tile38) and a future L7 proxy for Go.\n\n*Please note: Evio should not be considered as a drop-in replacement for the standard Go net or net/http packages.*\n\n## Features\n\n- [Fast](#performance) single-threaded or [multithreaded](#multithreaded) event loop\n- Built-in [load balancing](#load-balancing) options\n- Simple API\n- Low memory usage\n- Supports tcp, [udp](#udp), and unix sockets\n- Allows [multiple network binding](#multiple-addresses) on the same event loop\n- Flexible [ticker](#ticker) event\n- Fallback for non-epoll/kqueue operating systems by simulating events with the [net](https://golang.org/pkg/net/) package\n- [SO_REUSEPORT](#so_reuseport) socket option\n\n## Getting Started\n\n### Installing\n\nTo start using evio, install Go and run `go get`:\n\n```sh\n$ go get -u github.com/tidwall/evio\n```\n\nThis will retrieve the library.\n\n### Usage\n\nStarting a server is easy with `evio`. Just set up your events and pass them to the `Serve` function along with the binding address(es). Each connections is represented as an `evio.Conn` object that is passed to various events to differentiate the clients. At any point you can close a client or shutdown the server by return a `Close` or `Shutdown` action from an event.\n\nExample echo server that binds to port 5000:\n\n```go\npackage main\n\nimport \"github.com/tidwall/evio\"\n\nfunc main() {\n\tvar events evio.Events\n\tevents.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) {\n\t\tout = in\n\t\treturn\n\t}\n\tif err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil {\n\t\tpanic(err.Error())\n\t}\n}\n```\n\nHere the only event being used is `Data`, which fires when the server receives input data from a client.\nThe exact same input data is then passed through the output return value, which is then sent back to the client. \n\nConnect to the echo server:\n\n```sh\n$ telnet localhost 5000\n```\n\n### Events\n\nThe event type has a bunch of handy events:\n\n- `Serving` fires when the server is ready to accept new connections.\n- `Opened` fires when a connection has opened.\n- `Closed` fires when a connection has closed.\n- `Detach` fires when a connection has been detached using the `Detach` return action.\n- `Data` fires when the server receives new data from a connection.\n- `Tick` fires immediately after the server starts and will fire again after a specified interval.\n\n### Multiple addresses\n\nA server can bind to multiple addresses and share the same event loop.\n\n```go\nevio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\")\n```\n\n### Ticker\n\nThe `Tick` event fires ticks at a specified interval. \nThe first tick fires immediately after the `Serving` events.\n\n```go\nevents.Tick = func() (delay time.Duration, action Action){\n\tlog.Printf(\"tick\")\n\tdelay = time.Second\n\treturn\n}\n```\n\n## UDP\n\nThe `Serve` function can bind to UDP addresses. \n\n- All incoming and outgoing packets are not buffered and sent individually.\n- The `Opened` and `Closed` events are not availble for UDP sockets, only the `Data` event.\n\n## Multithreaded\n\nThe `events.NumLoops` options sets the number of loops to use for the server. \nA value greater than 1 will effectively make the server multithreaded for multi-core machines. \nWhich means you must take care when synchonizing memory between event callbacks. \nSetting to 0 or 1 will run the server as single-threaded. \nSetting to -1 will automatically assign this value equal to `runtime.NumProcs()`.\n\n## Load balancing\n\nThe `events.LoadBalance` options sets the load balancing method. \nLoad balancing is always a best effort to attempt to distribute the incoming connections between multiple loops.\nThis option is only available when `events.NumLoops` is set.\n\n- `Random` requests that connections are randomly distributed.\n- `RoundRobin` requests that connections are distributed to a loop in a round-robin fashion.\n- `LeastConnections` assigns the next accepted connection to the loop with the least number of active connections.\n\n## SO_REUSEPORT\n\nServers can utilize the [SO_REUSEPORT](https://lwn.net/Articles/542629/) option which allows multiple sockets on the same host to bind to the same port.\n\nJust provide `reuseport=true` to an address:\n\n```go\nevio.Serve(events, \"tcp://0.0.0.0:1234?reuseport=true\"))\n```\n\n## More examples\n\nPlease check out the [examples](examples) subdirectory for a simplified [redis](examples/redis-server/main.go) clone, an [echo](examples/echo-server/main.go) server, and a very basic [http](examples/http-server/main.go) server.\n\nTo run an example:\n\n```sh\n$ go run examples/http-server/main.go\n$ go run examples/redis-server/main.go\n$ go run examples/echo-server/main.go\n```\n\n## Performance\n\n### Benchmarks\n\nThese benchmarks were run on an ec2 c4.xlarge instance in single-threaded mode (GOMAXPROC=1) over Ipv4 localhost.\nCheck out [benchmarks](benchmarks) for more info.\n\n<img src=\"benchmarks/out/echo.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"echo benchmark\"><img src=\"benchmarks/out/http.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"http benchmark\"><img src=\"benchmarks/out/redis_pipeline_1.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 1 benchmark\"><img src=\"benchmarks/out/redis_pipeline_8.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 8 benchmark\">\n\n\n## Contact\n\nJosh Baker [@tidwall](http://twitter.com/tidwall)\n\n## License\n\n`evio` source code is available under the MIT [License](/LICENSE).\n\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- [Fast](#performance) single-threaded or [multithreaded](#multithreaded) event loop\n- Built-in [load balancing](#load-balancing) options\n- Simple API\n- Low memory usage\n- Supports tcp, [udp](#udp), and unix sockets\n- Allows [multiple network binding](#multiple-addresses) on the same event loop\n- Flexible [ticker](#ticker) event\n- Fallback for non-epoll/kqueue operating systems by simulating events with the [net](https://golang.org/pkg/net/) package\n- [SO_REUSEPORT](#so_reuseport) socket option",
+        "plainText": "- Fast single-threaded or multithreaded event loop - Built-in load balancing options - Simple API - Low memory usage - Supports tcp, udp, and unix sockets - Allows multiple network binding on the same event loop - Flexible ticker event - Fallback for non-epoll/kqueue operating systems by simulating events with the net package - SO_REUSEPORT socket option"
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "### Installing\n\nTo start using evio, install Go and run `go get`:\n\n```sh\n$ go get -u github.com/tidwall/evio\n```\n\nThis will retrieve the library.\n\n### Usage\n\nStarting a server is easy with `evio`. Just set up your events and pass them to the `Serve` function along with the binding address(es). Each connections is represented as an `evio.Conn` object that is passed to various events to differentiate the clients. At any point you can close a client or shutdown the server by return a `Close` or `Shutdown` action from an event.\n\nExample echo server that binds to port 5000:\n\n```go\npackage main\n\nimport \"github.com/tidwall/evio\"\n\nfunc main() {\n\tvar events evio.Events\n\tevents.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) {\n\t\tout = in\n\t\treturn\n\t}\n\tif err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil {\n\t\tpanic(err.Error())\n\t}\n}\n```\n\nHere the only event being used is `Data`, which fires when the server receives input data from a client.\nThe exact same input data is then passed through the output return value, which is then sent back to the client. \n\nConnect to the echo server:\n\n```sh\n$ telnet localhost 5000\n```\n\n### Events\n\nThe event type has a bunch of handy events:\n\n- `Serving` fires when the server is ready to accept new connections.\n- `Opened` fires when a connection has opened.\n- `Closed` fires when a connection has closed.\n- `Detach` fires when a connection has been detached using the `Detach` return action.\n- `Data` fires when the server receives new data from a connection.\n- `Tick` fires immediately after the server starts and will fire again after a specified interval.\n\n### Multiple addresses\n\nA server can bind to multiple addresses and share the same event loop.\n\n```go\nevio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\")\n```\n\n### Ticker\n\nThe `Tick` event fires ticks at a specified interval. \nThe first tick fires immediately after the `Serving` events.\n\n```go\nevents.Tick = func() (delay time.Duration, action Action){\n\tlog.Printf(\"tick\")\n\tdelay = time.Second\n\treturn\n}\n```",
+        "plainText": "### Installing To start using evio, install Go and run go get: sh $ go get -u github.com/tidwall/evio This will retrieve the library. ### Usage Starting a server is easy with evio. Just set up your events and pass them to the Serve function along with the binding address(es). Each connections is represented as an evio.Conn object that is passed to various events to differentiate the clients. At any point you can close a client or shutdown the server by return a Close or Shutdown action from an event. Example echo server that binds to port 5000: go package main import \"github.com/tidwall/evio\" func main() { var events evio.Events events.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) { out = in return } if err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil { panic(err.Error()) } } Here the only event being used is Data, which fires when the server receives input data from a client. The exact same input data is then passed through the output return value, which is then sent back to the client. Connect to the echo server: sh $ telnet localhost 5000 ### Events The event type has a bunch of handy events: - Serving fires when the server is ready to accept new connections. - Opened fires when a connection has opened. - Closed fires when a connection has closed. - Detach fires when a connection has been detached using the Detach return action. - Data fires when the server receives new data from a connection. - Tick fires immediately after the server starts and will fire again after a specified interval. ### Multiple addresses A server can bind to multiple addresses and share the same event loop. go evio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\") ### Ticker The Tick event fires ticks at a specified interval. The first tick fires immediately after the Serving events. go events.Tick = func() (delay time.Duration, action Action){ log.Printf(\"tick\") delay = time.Second return }"
+      },
+      {
+        "title": "Installing",
+        "level": 3,
+        "markdown": "To start using evio, install Go and run `go get`:\n\n```sh\n$ go get -u github.com/tidwall/evio\n```\n\nThis will retrieve the library.",
+        "plainText": "To start using evio, install Go and run go get: sh $ go get -u github.com/tidwall/evio This will retrieve the library."
+      },
+      {
+        "title": "Usage",
+        "level": 3,
+        "markdown": "Starting a server is easy with `evio`. Just set up your events and pass them to the `Serve` function along with the binding address(es). Each connections is represented as an `evio.Conn` object that is passed to various events to differentiate the clients. At any point you can close a client or shutdown the server by return a `Close` or `Shutdown` action from an event.\n\nExample echo server that binds to port 5000:\n\n```go\npackage main\n\nimport \"github.com/tidwall/evio\"\n\nfunc main() {\n\tvar events evio.Events\n\tevents.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) {\n\t\tout = in\n\t\treturn\n\t}\n\tif err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil {\n\t\tpanic(err.Error())\n\t}\n}\n```\n\nHere the only event being used is `Data`, which fires when the server receives input data from a client.\nThe exact same input data is then passed through the output return value, which is then sent back to the client. \n\nConnect to the echo server:\n\n```sh\n$ telnet localhost 5000\n```",
+        "plainText": "Starting a server is easy with evio. Just set up your events and pass them to the Serve function along with the binding address(es). Each connections is represented as an evio.Conn object that is passed to various events to differentiate the clients. At any point you can close a client or shutdown the server by return a Close or Shutdown action from an event. Example echo server that binds to port 5000: go package main import \"github.com/tidwall/evio\" func main() { var events evio.Events events.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) { out = in return } if err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil { panic(err.Error()) } } Here the only event being used is Data, which fires when the server receives input data from a client. The exact same input data is then passed through the output return value, which is then sent back to the client. Connect to the echo server: sh $ telnet localhost 5000"
+      },
+      {
+        "title": "Events",
+        "level": 3,
+        "markdown": "The event type has a bunch of handy events:\n\n- `Serving` fires when the server is ready to accept new connections.\n- `Opened` fires when a connection has opened.\n- `Closed` fires when a connection has closed.\n- `Detach` fires when a connection has been detached using the `Detach` return action.\n- `Data` fires when the server receives new data from a connection.\n- `Tick` fires immediately after the server starts and will fire again after a specified interval.",
+        "plainText": "The event type has a bunch of handy events: - Serving fires when the server is ready to accept new connections. - Opened fires when a connection has opened. - Closed fires when a connection has closed. - Detach fires when a connection has been detached using the Detach return action. - Data fires when the server receives new data from a connection. - Tick fires immediately after the server starts and will fire again after a specified interval."
+      },
+      {
+        "title": "Multiple addresses",
+        "level": 3,
+        "markdown": "A server can bind to multiple addresses and share the same event loop.\n\n```go\nevio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\")\n```",
+        "plainText": "A server can bind to multiple addresses and share the same event loop. go evio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\")"
+      },
+      {
+        "title": "Ticker",
+        "level": 3,
+        "markdown": "The `Tick` event fires ticks at a specified interval. \nThe first tick fires immediately after the `Serving` events.\n\n```go\nevents.Tick = func() (delay time.Duration, action Action){\n\tlog.Printf(\"tick\")\n\tdelay = time.Second\n\treturn\n}\n```",
+        "plainText": "The Tick event fires ticks at a specified interval. The first tick fires immediately after the Serving events. go events.Tick = func() (delay time.Duration, action Action){ log.Printf(\"tick\") delay = time.Second return }"
+      },
+      {
+        "title": "UDP",
+        "level": 2,
+        "markdown": "The `Serve` function can bind to UDP addresses. \n\n- All incoming and outgoing packets are not buffered and sent individually.\n- The `Opened` and `Closed` events are not availble for UDP sockets, only the `Data` event.",
+        "plainText": "The Serve function can bind to UDP addresses. - All incoming and outgoing packets are not buffered and sent individually. - The Opened and Closed events are not availble for UDP sockets, only the Data event."
+      },
+      {
+        "title": "Multithreaded",
+        "level": 2,
+        "markdown": "The `events.NumLoops` options sets the number of loops to use for the server. \nA value greater than 1 will effectively make the server multithreaded for multi-core machines. \nWhich means you must take care when synchonizing memory between event callbacks. \nSetting to 0 or 1 will run the server as single-threaded. \nSetting to -1 will automatically assign this value equal to `runtime.NumProcs()`.",
+        "plainText": "The events.NumLoops options sets the number of loops to use for the server. A value greater than 1 will effectively make the server multithreaded for multi-core machines. Which means you must take care when synchonizing memory between event callbacks. Setting to 0 or 1 will run the server as single-threaded. Setting to -1 will automatically assign this value equal to runtime.NumProcs()."
+      },
+      {
+        "title": "Load balancing",
+        "level": 2,
+        "markdown": "The `events.LoadBalance` options sets the load balancing method. \nLoad balancing is always a best effort to attempt to distribute the incoming connections between multiple loops.\nThis option is only available when `events.NumLoops` is set.\n\n- `Random` requests that connections are randomly distributed.\n- `RoundRobin` requests that connections are distributed to a loop in a round-robin fashion.\n- `LeastConnections` assigns the next accepted connection to the loop with the least number of active connections.",
+        "plainText": "The events.LoadBalance options sets the load balancing method. Load balancing is always a best effort to attempt to distribute the incoming connections between multiple loops. This option is only available when events.NumLoops is set. - Random requests that connections are randomly distributed. - RoundRobin requests that connections are distributed to a loop in a round-robin fashion. - LeastConnections assigns the next accepted connection to the loop with the least number of active connections."
+      },
+      {
+        "title": "SO_REUSEPORT",
+        "level": 2,
+        "markdown": "Servers can utilize the [SO_REUSEPORT](https://lwn.net/Articles/542629/) option which allows multiple sockets on the same host to bind to the same port.\n\nJust provide `reuseport=true` to an address:\n\n```go\nevio.Serve(events, \"tcp://0.0.0.0:1234?reuseport=true\"))\n```",
+        "plainText": "Servers can utilize the SO_REUSEPORT option which allows multiple sockets on the same host to bind to the same port. Just provide reuseport=true to an address: go evio.Serve(events, \"tcp://0.0.0.0:1234?reuseport=true\"))"
+      },
+      {
+        "title": "More examples",
+        "level": 2,
+        "markdown": "Please check out the [examples](examples) subdirectory for a simplified [redis](examples/redis-server/main.go) clone, an [echo](examples/echo-server/main.go) server, and a very basic [http](examples/http-server/main.go) server.\n\nTo run an example:\n\n```sh\n$ go run examples/http-server/main.go\n$ go run examples/redis-server/main.go\n$ go run examples/echo-server/main.go\n```",
+        "plainText": "Please check out the examples subdirectory for a simplified redis clone, an echo server, and a very basic http server. To run an example: sh $ go run examples/http-server/main.go $ go run examples/redis-server/main.go $ go run examples/echo-server/main.go"
+      },
+      {
+        "title": "Performance",
+        "level": 2,
+        "markdown": "### Benchmarks\n\nThese benchmarks were run on an ec2 c4.xlarge instance in single-threaded mode (GOMAXPROC=1) over Ipv4 localhost.\nCheck out [benchmarks](benchmarks) for more info.\n\n<img src=\"benchmarks/out/echo.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"echo benchmark\"><img src=\"benchmarks/out/http.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"http benchmark\"><img src=\"benchmarks/out/redis_pipeline_1.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 1 benchmark\"><img src=\"benchmarks/out/redis_pipeline_8.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 8 benchmark\">",
+        "plainText": "### Benchmarks These benchmarks were run on an ec2 c4.xlarge instance in single-threaded mode (GOMAXPROC=1) over Ipv4 localhost. Check out benchmarks for more info."
+      },
+      {
+        "title": "Benchmarks",
+        "level": 3,
+        "markdown": "These benchmarks were run on an ec2 c4.xlarge instance in single-threaded mode (GOMAXPROC=1) over Ipv4 localhost.\nCheck out [benchmarks](benchmarks) for more info.\n\n<img src=\"benchmarks/out/echo.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"echo benchmark\"><img src=\"benchmarks/out/http.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"http benchmark\"><img src=\"benchmarks/out/redis_pipeline_1.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 1 benchmark\"><img src=\"benchmarks/out/redis_pipeline_8.png\" width=\"336\" height=\"144\" border=\"0\" alt=\"redis 8 benchmark\">",
+        "plainText": "These benchmarks were run on an ec2 c4.xlarge instance in single-threaded mode (GOMAXPROC=1) over Ipv4 localhost. Check out benchmarks for more info."
+      },
+      {
+        "title": "Contact",
+        "level": 2,
+        "markdown": "Josh Baker [@tidwall](http://twitter.com/tidwall)",
+        "plainText": "Josh Baker @tidwall"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "`evio` source code is available under the MIT [License](/LICENSE).",
+        "plainText": "evio source code is available under the MIT License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "$ go get -u github.com/tidwall/evio",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "go",
+        "code": "package main\n\nimport \"github.com/tidwall/evio\"\n\nfunc main() {\n\tvar events evio.Events\n\tevents.Data = func(c evio.Conn, in []byte) (out []byte, action evio.Action) {\n\t\tout = in\n\t\treturn\n\t}\n\tif err := evio.Serve(events, \"tcp://localhost:5000\"); err != nil {\n\t\tpanic(err.Error())\n\t}\n}",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "$ telnet localhost 5000",
+        "lineStart": 68,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "go",
+        "code": "evio.Serve(events, \"tcp://192.168.0.10:5000\", \"unix://socket\")",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "go",
+        "code": "events.Tick = func() (delay time.Duration, action Action){\n\tlog.Printf(\"tick\")\n\tdelay = time.Second\n\treturn\n}",
+        "lineStart": 96,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "go",
+        "code": "evio.Serve(events, \"tcp://0.0.0.0:1234?reuseport=true\"))",
+        "lineStart": 135,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "$ go run examples/http-server/main.go\n$ go run examples/redis-server/main.go\n$ go run examples/echo-server/main.go",
+        "lineStart": 145,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

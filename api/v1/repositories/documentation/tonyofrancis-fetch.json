@@ -1,0 +1,161 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-tonyofrancis-fetch",
+    "slug": "tonyofrancis-fetch",
+    "fullName": "tonyofrancis/Fetch",
+    "repositoryUrl": "https://github.com/tonyofrancis/Fetch",
+    "defaultBranch": "v3.1",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/tonyofrancis/Fetch/v3.1/README.md",
+      "bytes": 17565,
+      "truncated": false,
+      "content": "[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-Android%20Networking-blue.svg?style=flat)](https://android-arsenal.com/details/1/5196)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/tonyofrancis/Fetch/blob/master/LICENSE)\n\n![ScreenShot](https://github.com/tonyofrancis/Fetch/blob/v2/full_logo.png)\n\nOverview\n--------\n\nFetch is a simple, powerful, customizable file download manager library for Android.\n\n![ScreenShot](https://github.com/tonyofrancis/Fetch/blob/v2/screenshot.png)\n\nFeatures\n--------\n\n* Simple and easy to use API.\n* Continuous downloading in the background.\n* Concurrent downloading support.\n* Ability to pause and resume downloads.\n* Set the priority of a download.\n* Network-specific downloading support.\n* Ability to retry failed downloads.\n* Ability to group downloads.\n* Easy progress and status tracking.\n* Download remaining time reporting (ETA).\n* Download speed reporting.\n* Save and Retrieve download information anytime.\n* Notification Support.\n* Storage Access Framework, Content Provider and URI support.\n* And more...\n\nRequirements\n------------\n\n* Android 6.0 (API 23) or newer. `minSdk` is 23 from version 3.5.0.\n* Your app must compile against SDK 36 or newer (`compileSdk 36`).\n* AndroidX.\n\nWhat's new in 3.5.3\n-------------------\n\nVersion 3.5.3 fixes one bug. The full list is in the [CHANGELOG](CHANGELOG).\n\n* Enqueueing a completed download again over a file that exists but is empty now downloads it again. It used\n  to be reported as complete with a 0 byte file. Apps that delete a finished document, create it again and\n  enqueue the same request ran into this.\n\nWhat's new in 3.5.2\n-------------------\n\nVersion 3.5.2 is a small bug-fix release. The full list is in the [CHANGELOG](CHANGELOG).\n\n* A database error during startup is logged instead of crashing the app.\n* A download that cannot be started (for example a custom `Downloader` or `StorageResolver` that throws)\n  now fails with an error instead of staying queued forever.\n* Corrected API docs for the default enqueue action and for retry on network gain.\n\nWhat's new in 3.5.1\n-------------------\n\nVersion 3.5.1 makes resuming safer. The full list is in the [CHANGELOG](CHANGELOG).\n\n* The database moves to version 8 (a new column for the server's ETag). It is migrated when Fetch opens\n  it. Going back to 3.5.0 afterwards is not supported.\n* A resumed download is checked against the saved ETag, so a remote file that changed is downloaded again.\n* `updateRequest` with a new url keeps the saved progress only when the url names the same file on the\n  same host (for example a renewed signature in the query). Any other url starts the download again.\n* With hash checking on, a `content://` document that Fetch cannot read back now fails the check.\n\nWhat's new in 3.5.0\n-------------------\n\nVersion 3.5.0 is a large bug-fix release: over 100 fixes to the download engine, networking,\nthe database, notifications, RxFetch and the FetchFileServer. The full list is in the\n[CHANGELOG](CHANGELOG). Changes you may need to act on when upgrading from 3.4.x:\n\n* `minSdk` is now 23 and apps need `compileSdk 36`.\n* Fetch instances that use the same namespace share one download queue. The queue's settings\n  (concurrent limit, downloaders, network type) come from the first configuration used for\n  that namespace.\n* Redirects: `HttpUrlConnectionDownloader` no longer follows redirects when\n  `HttpUrlConnectionPreferences.followsRedirect` is `false`, and `OkHttpDownloader` no longer\n  follows them for a client built with `followRedirects(false)`. `HttpUrlConnectionDownloader`\n  does not send the `Authorization` header to a different host after a redirect.\n* `HttpUrlConnectionDownloader` asks servers for uncompressed content (`Accept-Encoding: identity`)\n  unless your request sets its own `Accept-Encoding` header.\n* A database manager you pass to `FetchConfiguration.Builder.setDatabaseManager` is no longer\n  closed by Fetch. Close it yourself when you are done with it.\n* `freeze()` now holds the queue until `unfreeze()` is called.\n* A download that is replaced by a new request for the same file is reported through\n  `FetchListener.onDeleted`.\n* `RxFetch` has a new `enqueueBatch` method. Classes that implement `RxFetch` must add it.\n\nPrerequisites\n-------------\n\nFetch needs the Internet permission to download files. Add it to your application's manifest.\n\n```xml\n<uses-permission android:name=\"android.permission.INTERNET\"/>\n```\n\nFiles saved inside your application's own directories need no storage permission. To save\ndownloads elsewhere on Android 10 (API 29) and above, use the Storage Access Framework or\nMediaStore and give Fetch the `content://` uri as the request's file. On Android 9 (API 28)\nand below, saving outside your application's directories needs the storage permissions, which\nyou must also request from the user at runtime.\n\n```xml\n<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"28\"/>\n<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"28\"/>\n```\n\nHow to use Fetch\n----------------\n\nUsing Fetch is easy! Add the JitPack repository to your project's `settings.gradle` file.\n```groovy\ndependencyResolutionManagement {\n    repositories {\n        google()\n        mavenCentral()\n        maven { url 'https://jitpack.io' }\n    }\n}\n```\nOlder projects that list repositories in the root `build.gradle` add it to `allprojects { repositories { } }` instead.\n\nAdd the Gradle dependency to your application's build.gradle file.\n```groovy\nimplementation \"com.github.tonyofrancis.Fetch:fetch2:3.5.3\"\n```\n\nNext, get an instance of Fetch and request a download.\n\n```java\npublic class TestActivity extends AppCompatActivity {\n\n    private Fetch fetch;\n\n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n\n        FetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n                .setDownloadConcurrentLimit(3)\n                .build();\n\n        fetch = Fetch.Impl.getInstance(fetchConfiguration);\n\n        String url = \"https://www.example.com/test.txt\";\n        String file = getFilesDir() + \"/downloads/test.txt\";\n        \n        final Request request = new Request(url, file);\n        request.setPriority(Priority.HIGH);\n        request.setNetworkType(NetworkType.ALL);\n        request.addHeader(\"clientKey\", \"SD78DF93_3947&MVNGHE1WONG\");\n        \n        fetch.enqueue(request, updatedRequest -> {\n            //Request was successfully enqueued for download.\n        }, error -> {\n            //An error occurred enqueuing the request.\n        });\n\n    }\n}\n```\n\nTracking a download's progress and status is very easy with Fetch. \nSimply add a FetchListener to your Fetch instance, and the listener will be notified whenever a download's\nstatus or progress changes.\n\n```java\nFetchListener fetchListener = new FetchListener() {\n    @Override\n    public void onQueued(@NotNull Download download, boolean waitingOnNetwork) {\n        if (request.getId() == download.getId()) {\n            showDownloadInList(download);\n        }\n    }\n\n    @Override\n    public void onCompleted(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onError(@NotNull Download download) {\n        Error error = download.getError();\n    }\n\n    @Override\n    public void onProgress(@NotNull Download download, long etaInMilliSeconds, long downloadedBytesPerSecond) {\n        if (request.getId() == download.getId()) {\n            updateDownload(download, etaInMilliSeconds);\n        }\n        int progress = download.getProgress();\n    }\n\n    @Override\n    public void onPaused(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onResumed(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onCancelled(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onRemoved(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onDeleted(@NotNull Download download) {\n\n    }\n};\n\nfetch.addListener(fetchListener);\n\n//Remove listener when done.\nfetch.removeListener(fetchListener);\n```\n\nFetch supports pausing and resuming downloads using the request's id.\nA request's id is a unique identifier that maps a request to a Fetch Download.\nA download returned by Fetch will have an id that matches the request id that\nstarted the download.\n\n```java\nRequest request1 = new Request(url, file);\nRequest request2 = new Request(url2, file2);\n\nfetch.pause(request1.getId());\n\n...\n\nfetch.resume(request2.getId());\n\n```\n\nYou can query Fetch for download information in several ways.\n\n```java\n//Query all downloads\nfetch.getDownloads(new Func<List<? extends Download>>() {\n    @Override\n        public void call(List<? extends Download> downloads) {\n            //Access all downloads here\n        }\n});\n\n//Get all downloads with a status\nfetch.getDownloadsWithStatus(Status.DOWNLOADING, new Func<List<? extends Download>>() {\n    @Override\n        public void call(List<? extends Download> downloads) {\n            //Access downloads that are downloading\n        }\n});\n\n// You can also access grouped downloads\nint groupId = 526874477;\nfetch.getDownloadsInGroup(groupId, new Func<List<? extends Download>>() {\n    @Override\n      public void call(List<? extends Download> downloads) {\n              //Access grouped downloads\n      }\n});\n```\n\nWhen you are done with an instance of Fetch, simply release it.\n\n```java\n//do work\n\nfetch.close();\n\n//do more work\n```\n\nDownloaders\n----------------\n\nBy default Fetch uses the HttpUrlConnection client via the HttpUrlConnectionDownloader\nto download requests. Add the following Gradle dependency to your application's build.gradle\nto use the OkHttp Downloader instead. You can create your custom downloaders\nif necessary. See the Java docs for details.\n\n```groovy\nimplementation \"com.github.tonyofrancis.Fetch:fetch2okhttp:3.5.3\"\n```\n\nSet the OkHttp Downloader for Fetch to use.\n```java\nOkHttpClient okHttpClient = new OkHttpClient.Builder().build();\n\nFetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n    .setDownloadConcurrentLimit(10)\n    .setHttpDownloader(new OkHttpDownloader(okHttpClient))\n    .build();\n\nFetch fetch = Fetch.Impl.getInstance(fetchConfiguration);\n```\n\nRxFetch\n----------------\n\nIf you would like to take advantage of RxJava2 features when using Fetch,\nadd the following gradle dependency to your application's build.gradle file.\n\n```groovy\nimplementation \"com.github.tonyofrancis.Fetch:fetch2rx:3.5.3\"\n```\n\nRxFetch makes it super easy to enqueue download requests and query downloads using rxJava2 functional methods.\n\n```java\nFetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this).build();\nRxFetch rxFetch = RxFetch.Impl.getInstance(fetchConfiguration);\n\nrxFetch.getDownloads()\n        .getFlowable()\n        .subscribe(new Consumer<List<Download>>() {\n            @Override\n            public void accept(List<Download> downloads) throws Exception {\n                //Access results\n            }\n        }, new Consumer<Throwable>() {\n            @Override\n            public void accept(Throwable throwable) throws Exception {\n                //An error occurred\n                final Error error = FetchErrorUtils.getErrorFromThrowable(throwable);\n            }\n        });\n```\n\nFetchFileServer\n----------------\n\nIntroducing the FetchFileServer. The FetchFileServer is a lightweight TCP File Server that acts like\nan HTTP file server designed specifically to share files between Android devices. You can host file resources\nwith the FetchFileServer on one device and have to Fetch download Files from the server\non another device. See the sample app for more information.\n\nStart using FetchFileServer by adding the gradle dependency to your application's build.gradle file.\n \n```groovy\nimplementation \"com.github.tonyofrancis.Fetch:fetch2fileserver:3.5.3\"\n```\n\nStart a FetchFileServer instance and add resource files that it can serve to connected clients.\n```java\npublic class TestActivity extends AppCompatActivity {\n\n    FetchFileServer fetchFileServer;\n    \n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        fetchFileServer = new FetchFileServer.Builder(this)\n                .build();\n        \n        fetchFileServer.start(); //listen for client connections\n\n        File file = new File(\"/downloads/testfile.txt\");\n        FileResource fileResource = new FileResource();\n        fileResource.setFile(file.getAbsolutePath());\n        fileResource.setLength(file.length()); //optional from 3.5.0: read from the file when not set\n        fileResource.setName(\"testfile.txt\");\n        fileResource.setId(UUID.randomUUID().hashCode());\n        \n        fetchFileServer.addFileResource(fileResource);\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        fetchFileServer.shutDown(false);\n    }\n}\n```\n\nDownloading a file from a FetchFileServer using the Fetch is easy.\n\n```java\npublic class TestActivity extends AppCompatActivity {\n\n    Fetch fetch;\n\n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        FetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n                .setFileServerDownloader(new FetchFileServerDownloader()) //have to set the file server downloader\n                .build();\n        fetch = Fetch.Impl.getInstance(fetchConfiguration);\n        fetch.addListener(fetchListener);\n\n        String file = getFilesDir() + \"/downloads/sample.txt\";\n        String url = new FetchFileServerUriBuilder()\n                .setHostInetAddress(\"127.0.0.1\", 6886) //file server ip and port\n                .setFileResourceIdentifier(\"testfile.txt\") //file resource name or id\n                .toString();\n        Request request = new Request(url, file);\n        fetch.enqueue(request, request1 -> {\n            //Request enqueued for download\n        }, error -> {\n            //Error while enqueuing download\n        });\n    }\n\n    @Override\n    protected void onResume() {\n        super.onResume();\n        fetch.addListener(fetchListener);\n    }\n\n    @Override\n    protected void onPause() {\n        super.onPause();\n        fetch.removeListener(fetchListener);\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        fetch.close();\n    }\n\n    private FetchListener fetchListener = new AbstractFetchListener() {\n        @Override\n        public void onProgress(@NotNull Download download, long etaInMilliSeconds, long downloadedBytesPerSecond) {\n            super.onProgress(download, etaInMilliSeconds, downloadedBytesPerSecond);\n            Log.d(\"TestActivity\", \"Progress: \" + download.getProgress());\n        }\n\n        @Override\n        public void onError(@NotNull Download download) {\n            super.onError(download);\n            Log.d(\"TestActivity\", \"Error: \" + download.getError().toString());\n        }\n\n        @Override\n        public void onCompleted(@NotNull Download download) {\n            super.onCompleted(download);\n            Log.d(\"TestActivity\", \"Completed \");\n        }\n    };\n}\n```\n\nFetch1 Migration\n----------------\n\nMigrate downloads from Fetch1 to Fetch2 using the migration assistant. Add the following gradle dependency to your application's build.gradle file.\n\n```groovy\nimplementation \"com.github.tonyofrancis.Fetch:fetchmigrator:3.5.3\"\n```\n\nThen run the Migrator.\n\n```java\n        if (!didMigrationRun()) {\n            //Migration has to run on a background thread\n            new Thread(new Runnable() {\n                @Override\n                public void run() {\n                    try {\n                        final List<DownloadTransferPair> transferredDownloads = FetchMigrator.migrateFromV1toV2(getApplicationContext(), APP_FETCH_NAMESPACE);\n                        //TODO: update external references of ids\n                        for (DownloadTransferPair transferredDownload : transferredDownloads) {\n                            Log.d(\"newDownload\", transferredDownload.getNewDownload().toString());\n                            Log.d(\"oldId in Fetch v1\", transferredDownload.getOldID() + \"\");\n                        }\n                        FetchMigrator.deleteFetchV1Database(getApplicationContext());\n                        setMigrationDidRun(true);\n                        //Setup and Run Fetch2 after the migration\n                    } catch (SQLException e) {\n                        e.printStackTrace();\n                    }\n                }\n            }).start();\n        } else {\n            //Setup and Run Fetch2  normally\n        }\n```\n\nContribute\n----------\n\nFetch can only get better if you make code contributions. Found a bug? Report it.\nHave a feature idea you'd love to see in Fetch? Contribute to the project!\n\nLicense\n-------\n\n```\nCopyright (C) 2017 Tonyo Francis.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n```\n"
+    },
+    "additionalDocuments": [],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "xml",
+        "code": "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+        "lineStart": 100,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "xml",
+        "code": "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"28\"/>\n<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"28\"/>",
+        "lineStart": 110,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "groovy",
+        "code": "dependencyResolutionManagement {\n    repositories {\n        google()\n        mavenCentral()\n        maven { url 'https://jitpack.io' }\n    }\n}",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "groovy",
+        "code": "implementation \"com.github.tonyofrancis.Fetch:fetch2:3.5.3\"",
+        "lineStart": 131,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "public class TestActivity extends AppCompatActivity {\n\n    private Fetch fetch;\n\n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n\n        FetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n                .setDownloadConcurrentLimit(3)\n                .build();\n\n        fetch = Fetch.Impl.getInstance(fetchConfiguration);\n\n        String url = \"https://www.example.com/test.txt\";\n        String file = getFilesDir() + \"/downloads/test.txt\";\n        \n        final Request request = new Request(url, file);\n        request.setPriority(Priority.HIGH);\n        request.setNetworkType(NetworkType.ALL);\n        request.addHeader(\"clientKey\", \"SD78DF93_3947&MVNGHE1WONG\");\n        \n        fetch.enqueue(request, updatedRequest -> {\n            //Request was successfully enqueued for download.\n        }, error -> {\n            //An error occurred enqueuing the request.\n        });\n\n    }\n}",
+        "lineStart": 137,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "FetchListener fetchListener = new FetchListener() {\n    @Override\n    public void onQueued(@NotNull Download download, boolean waitingOnNetwork) {\n        if (request.getId() == download.getId()) {\n            showDownloadInList(download);\n        }\n    }\n\n    @Override\n    public void onCompleted(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onError(@NotNull Download download) {\n        Error error = download.getError();\n    }\n\n    @Override\n    public void onProgress(@NotNull Download download, long etaInMilliSeconds, long downloadedBytesPerSecond) {\n        if (request.getId() == download.getId()) {\n            updateDownload(download, etaInMilliSeconds);\n        }\n        int progress = download.getProgress();\n    }\n\n    @Override\n    public void onPaused(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onResumed(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onCancelled(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onRemoved(@NotNull Download download) {\n\n    }\n\n    @Override\n    public void onDeleted(@NotNull Download download) {\n\n    }\n};\n\nfetch.addListener(fetchListener);\n\n//Remove listener when done.\nfetch.removeListener(fetchListener);",
+        "lineStart": 174,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "java",
+        "code": "Request request1 = new Request(url, file);\nRequest request2 = new Request(url2, file2);\n\nfetch.pause(request1.getId());\n\n...\n\nfetch.resume(request2.getId());\n",
+        "lineStart": 238,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "java",
+        "code": "//Query all downloads\nfetch.getDownloads(new Func<List<? extends Download>>() {\n    @Override\n        public void call(List<? extends Download> downloads) {\n            //Access all downloads here\n        }\n});\n\n//Get all downloads with a status\nfetch.getDownloadsWithStatus(Status.DOWNLOADING, new Func<List<? extends Download>>() {\n    @Override\n        public void call(List<? extends Download> downloads) {\n            //Access downloads that are downloading\n        }\n});\n\n// You can also access grouped downloads\nint groupId = 526874477;\nfetch.getDownloadsInGroup(groupId, new Func<List<? extends Download>>() {\n    @Override\n      public void call(List<? extends Download> downloads) {\n              //Access grouped downloads\n      }\n});",
+        "lineStart": 252,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "java",
+        "code": "//do work\n\nfetch.close();\n\n//do more work",
+        "lineStart": 281,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "groovy",
+        "code": "implementation \"com.github.tonyofrancis.Fetch:fetch2okhttp:3.5.3\"",
+        "lineStart": 297,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "java",
+        "code": "OkHttpClient okHttpClient = new OkHttpClient.Builder().build();\n\nFetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n    .setDownloadConcurrentLimit(10)\n    .setHttpDownloader(new OkHttpDownloader(okHttpClient))\n    .build();\n\nFetch fetch = Fetch.Impl.getInstance(fetchConfiguration);",
+        "lineStart": 302,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "groovy",
+        "code": "implementation \"com.github.tonyofrancis.Fetch:fetch2rx:3.5.3\"",
+        "lineStart": 319,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "java",
+        "code": "FetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this).build();\nRxFetch rxFetch = RxFetch.Impl.getInstance(fetchConfiguration);\n\nrxFetch.getDownloads()\n        .getFlowable()\n        .subscribe(new Consumer<List<Download>>() {\n            @Override\n            public void accept(List<Download> downloads) throws Exception {\n                //Access results\n            }\n        }, new Consumer<Throwable>() {\n            @Override\n            public void accept(Throwable throwable) throws Exception {\n                //An error occurred\n                final Error error = FetchErrorUtils.getErrorFromThrowable(throwable);\n            }\n        });",
+        "lineStart": 325,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "groovy",
+        "code": "implementation \"com.github.tonyofrancis.Fetch:fetch2fileserver:3.5.3\"",
+        "lineStart": 355,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "java",
+        "code": "public class TestActivity extends AppCompatActivity {\n\n    FetchFileServer fetchFileServer;\n    \n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        fetchFileServer = new FetchFileServer.Builder(this)\n                .build();\n        \n        fetchFileServer.start(); //listen for client connections\n\n        File file = new File(\"/downloads/testfile.txt\");\n        FileResource fileResource = new FileResource();\n        fileResource.setFile(file.getAbsolutePath());\n        fileResource.setLength(file.length()); //optional from 3.5.0: read from the file when not set\n        fileResource.setName(\"testfile.txt\");\n        fileResource.setId(UUID.randomUUID().hashCode());\n        \n        fetchFileServer.addFileResource(fileResource);\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        fetchFileServer.shutDown(false);\n    }\n}",
+        "lineStart": 360,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "java",
+        "code": "public class TestActivity extends AppCompatActivity {\n\n    Fetch fetch;\n\n    @Override\n    protected void onCreate(@Nullable Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        FetchConfiguration fetchConfiguration = new FetchConfiguration.Builder(this)\n                .setFileServerDownloader(new FetchFileServerDownloader()) //have to set the file server downloader\n                .build();\n        fetch = Fetch.Impl.getInstance(fetchConfiguration);\n        fetch.addListener(fetchListener);\n\n        String file = getFilesDir() + \"/downloads/sample.txt\";\n        String url = new FetchFileServerUriBuilder()\n                .setHostInetAddress(\"127.0.0.1\", 6886) //file server ip and port\n                .setFileResourceIdentifier(\"testfile.txt\") //file resource name or id\n                .toString();\n        Request request = new Request(url, file);\n        fetch.enqueue(request, request1 -> {\n            //Request enqueued for download\n        }, error -> {\n            //Error while enqueuing download\n        });\n    }\n\n    @Override\n    protected void onResume() {\n        super.onResume();\n        fetch.addListener(fetchListener);\n    }\n\n    @Override\n    protected void onPause() {\n        super.onPause();\n        fetch.removeListener(fetchListener);\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        fetch.close();\n    }\n\n    private FetchListener fetchListener = new AbstractFetchListener() {\n        @Override\n        public void onProgress(@NotNull Download download, long etaInMilliSeconds, long downloadedBytesPerSecond) {\n            super.onProgress(download, etaInMilliSeconds, downloadedBytesPerSecond);\n            Log.d(\"TestActivity\", \"Progress: \" + download.getProgress());\n        }\n\n        @Override\n        public void onError(@NotNull Download download) {\n            super.onError(download);\n            Log.d(\"TestActivity\", \"Error: \" + download.getError().toString());\n        }\n\n        @Override\n        public void onCompleted(@NotNull Download download) {\n            super.onCompleted(download);\n            Log.d(\"TestActivity\", \"Completed \");\n        }\n    };\n}",
+        "lineStart": 393,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "groovy",
+        "code": "implementation \"com.github.tonyofrancis.Fetch:fetchmigrator:3.5.3\"",
+        "lineStart": 465,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "java",
+        "code": "        if (!didMigrationRun()) {\n            //Migration has to run on a background thread\n            new Thread(new Runnable() {\n                @Override\n                public void run() {\n                    try {\n                        final List<DownloadTransferPair> transferredDownloads = FetchMigrator.migrateFromV1toV2(getApplicationContext(), APP_FETCH_NAMESPACE);\n                        //TODO: update external references of ids\n                        for (DownloadTransferPair transferredDownload : transferredDownloads) {\n                            Log.d(\"newDownload\", transferredDownload.getNewDownload().toString());\n                            Log.d(\"oldId in Fetch v1\", transferredDownload.getOldID() + \"\");\n                        }\n                        FetchMigrator.deleteFetchV1Database(getApplicationContext());\n                        setMigrationDidRun(true);\n                        //Setup and Run Fetch2 after the migration\n                    } catch (SQLException e) {\n                        e.printStackTrace();\n                    }\n                }\n            }).start();\n        } else {\n            //Setup and Run Fetch2  normally\n        }",
+        "lineStart": 471,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "text",
+        "code": "Copyright (C) 2017 Tonyo Francis.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+        "lineStart": 506,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,612 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-kennethreitz-responder",
+    "slug": "kennethreitz-responder",
+    "name": "responder",
+    "owner": {
+      "name": "kennethreitz",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/119893?v=4"
+    },
+    "fullName": "kennethreitz/responder",
+    "repositoryUrl": "https://github.com/kennethreitz/responder",
+    "officialWebsite": "https://responder.kennethreitz.org/",
+    "shortDescription": "A familiar HTTP Service Framework for Python.",
+    "fullDescription": "A familiar HTTP Service Framework for Python.",
+    "repositoryType": "library",
+    "categoryId": "cat-apis-integrations",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "falcon",
+      "flask",
+      "graphql",
+      "http-framework",
+      "microservices",
+      "python",
+      "web-services",
+      "library-catalogue",
+      "apis-integrations"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/119893?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/kennethreitz/responder",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "A familiar HTTP Service Framework for Python.",
+      "whatItDoes": "A familiar HTTP Service Framework for Python.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/kennethreitz/responder#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "A familiar HTTP Service Framework for Python, powered by Starlette. · Quickstart · Tour · Examples · Changelog import responder api = responder.API() @api.get(\"/hello/{name}\") def hello(req, resp, *, name): resp.media = {\"hello\": name} if __name__ == \"__main__\": api.run() $ pip install \"responder[orjson]\" $ python app.py Open http://127.0.0.1:5042/hello/world. That's it. Responder is the friendly request/response shape of Flask and Falcon, brought to ASGI with Starlette underneath. Every view receives a req and a resp. Read from one, write to the other. Sync and async views both work. Responder is for people who like small, expressive web frameworks with real batteries included. Routes look like Python strings, because they are meant to be read. @api.get(\"/users/{user_id:int}\") def get_user(req, resp, *, user_id): resp.media = {\"id\": user_id, \"name\": \"Ada\"} Write the response you mean: resp.text = \"hello\" resp.html = \" Hello \" resp.media = {\"ok\": True} # JSON by default, YAML/msgpack by negotiation resp.file(\"report.pdf\") # content type detected for you resp.status_code = 201 resp.headers[\"Location\"] = \"/items/1\" Read requests without ceremony: @api.post(\"/echo\") async def echo(req, resp): payload = await req.media() resp.media = {\"you_sent\": payload} Return values work too, when that style feels right: @api.get(\"/ping\") def ping(req, resp): return {\"pong\": True} Responder can stay tiny, but it does not stop at toy apps. from pydantic import BaseModel, Field import responder from responder.ext.auth import BearerAuth class ItemIn(BaseModel): name: str = Field(min_length=1) price: float = Field(gt=0) class ItemOut(ItemIn): id: int class User(BaseModel): name: str scopes: list[str] api = responder.API( title=\"Store API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", request_id=True, ) users = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])} auth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\") writer = api.policy(\"writer\", auth.requires(\"items:write\")) @api.post( \"/items\", auth=writer, status_code=201, summary=\"Create an item\", ) def create_item(req, resp, *, item: ItemIn, user) -> ItemOut: return ItemOut(id=1, **item.mode",
+        "sourceUrl": "https://raw.githubusercontent.com/kennethreitz/responder/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "falcon",
+        "flask",
+        "graphql",
+        "http-framework",
+        "microservices",
+        "python",
+        "web-services",
+        "library-catalogue",
+        "apis-integrations"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/kennethreitz/responder/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 3618,
+      "forks": 212,
+      "watchers": 3618,
+      "openIssuesAndPullRequests": 1,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-11-10T02:22:42Z",
+      "createdAt": "2018-10-09T11:15:00Z",
+      "updatedAt": "2026-11-19T22:57:37Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/kennethreitz/responder",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/kennethreitz-responder.json",
+      "upstreamSections": [
+        {
+          "title": "Installation",
+          "level": 2,
+          "markdown": "```console\n$ pip install \"responder[orjson]\"\n```\n\nThis is the recommended installation on standard GIL-enabled CPython:\nResponder detects `orjson` automatically and uses it for faster JSON response\nencoding. Python 3.11 and newer are supported.\n\nFeature combinations:\n\n```console\n$ pip install \"responder[orjson,server]\"   # Granian production server\n$ pip install \"responder[graphql,orjson]\"  # GraphQL with Graphene\n$ pip install \"responder[jwt,orjson]\"      # JWT auth helpers\n```\n\nWith `uv`:\n\n```console\n$ uv add \"responder[orjson]\"\n```\n\nFree-threaded CPython builds (`3.14t` and `3.15t`) should install the base\npackage with `pip install responder`. Responder gracefully falls back to the\nstandard-library JSON encoder when `orjson` is unavailable; no application\ncode changes are required.",
+          "plainText": "console $ pip install \"responder[orjson]\" This is the recommended installation on standard GIL-enabled CPython: Responder detects orjson automatically and uses it for faster JSON response encoding. Python 3.11 and newer are supported. Feature combinations: console $ pip install \"responder[orjson,server]\" # Granian production server $ pip install \"responder[graphql,orjson]\" # GraphQL with Graphene $ pip install \"responder[jwt,orjson]\" # JWT auth helpers With uv: console $ uv add \"responder[orjson]\" Free-threaded CPython builds (3.14t and 3.15t) should install the base package with pip install responder. Responder gracefully falls back to the standard-library JSON encoder when orjson is unavailable; no application code changes are required."
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/kennethreitz/responder",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/kennethreitz/responder#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/kennethreitz/responder/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/kennethreitz/responder/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/kennethreitz/responder/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-11-10T02:22:42Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 1,
+      "securityAdvisoriesUrl": "https://github.com/kennethreitz/responder/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/kennethreitz/responder/contribute",
+      "issueReportingUrl": "https://github.com/kennethreitz/responder/issues",
+      "pullRequestUrl": "https://github.com/kennethreitz/responder/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "A familiar HTTP Service Framework for Python.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/kennethreitz/responder",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/kennethreitz/responder/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/kennethreitz/responder/main/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-apis-integrations",
+      "githubTopic": "graphql",
+      "query": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "graphql",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/kennethreitz-responder.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/kennethreitz/responder/main/README.md",
+      "readmeBytes": 11258,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 14,
+      "codeExampleCount": 19,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "app.py",
+      "readmeIntroduction": "A familiar HTTP Service Framework for Python, powered by Starlette. · Quickstart · Tour · Examples · Changelog import responder api = responder.API() @api.get(\"/hello/{name}\") def hello(req, resp, *, name): resp.media = {\"hello\": name} if __name__ == \"__main__\": api.run() $ pip install \"responder[orjson]\" $ python app.py Open http://127.0.0.1:5042/hello/world. That's it. Responder is the friendly request/response shape of Flask and Falcon, brought to ASGI with Starlette underneath. Every view receives a req and a resp. Read from one, write to the other. Sync and async views both work. Responder is for people who like small, expressive web frameworks with real batteries included. Routes look like Python strings, because they are meant to be read. @api.get(\"/users/{user_id:int}\") def get_user(req, resp, *, user_id): resp.media = {\"id\": user_id, \"name\": \"Ada\"} Write the response you mean: resp.text = \"hello\" resp.html = \" Hello \" resp.media = {\"ok\": True} # JSON by default, YAML/msgpack by negotiation resp.file(\"report.pdf\") # content type detected for you resp.status_code = 201 resp.headers[\"Location\"] = \"/items/1\" Read requests without ceremony: @api.post(\"/echo\") async def echo(req, resp): payload = await req.media() resp.media = {\"you_sent\": payload} Return values work too, when that style feels right: @api.get(\"/ping\") def ping(req, resp): return {\"pong\": True} Responder can stay tiny, but it does not stop at toy apps. from pydantic import BaseModel, Field import responder from responder.ext.auth import BearerAuth class ItemIn(BaseModel): name: str = Field(min_length=1) price: float = Field(gt=0) class ItemOut(ItemIn): id: int class User(BaseModel): name: str scopes: list[str] api = responder.API( title=\"Store API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", request_id=True, ) users = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])} auth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\") writer = api.policy(\"writer\", auth.requires(\"items:write\")) @api.post( \"/items\", auth=writer, status_code=201, summary=\"Create an item\", ) def create_item(req, resp, *, item: ItemIn, user) -> ItemOut: return ItemOut(id=1, **item.mode",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/kennethreitz/responder/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/kennethreitz-responder.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/kennethreitz/responder/main/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/kennethreitz-responder.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "Why Responder?",
+          "level": 2,
+          "markdown": "Responder is for people who like small, expressive web frameworks with real\nbatteries included.\n\n| You want | Responder gives you |\n| --- | --- |\n| A simple mental model | `def view(req, resp): ...` with mutable request and response objects |\n| Modern Python I/O | ASGI, Starlette routing, uvicorn by default, optional Granian |\n| Real API contracts | Typed request/response validation and generated OpenAPI 3.0/3.1 |\n| Live typed data | Validated SSE and NDJSON with streaming generated clients |\n| Pleasant responses | `resp.text`, `resp.html`, `resp.media`, `resp.file()`, `resp.problem()` |\n| Production ergonomics | request IDs, structured logging, rate limiting, health checks, metrics |\n| Safer defaults | Problem Details errors, capped request bodies, secure session guidance |\n| Escape hatches | mount Flask, Django, WSGI, ASGI apps, or plain routers under one API |",
+          "plainText": "Responder is for people who like small, expressive web frameworks with real batteries included. | You want | Responder gives you | | --- | --- | | A simple mental model | def view(req, resp): ... with mutable request and response objects | | Modern Python I/O | ASGI, Starlette routing, uvicorn by default, optional Granian | | Real API contracts | Typed request/response validation and generated OpenAPI 3.0/3.1 | | Live typed data | Validated SSE and NDJSON with streaming generated clients | | Pleasant responses | resp.text, resp.html, resp.media, resp.file(), resp.problem() | | Production ergonomics | request IDs, structured logging, rate limiting, health checks, metrics | | Safer defaults | Problem Details errors, capped request bodies, secure session guidance | | Escape hatches | mount Flask, Django, WSGI, ASGI apps, or plain routers under one API |"
+        },
+        {
+          "title": "The Shape",
+          "level": 2,
+          "markdown": "Routes look like Python strings, because they are meant to be read.\n\n```python\n@api.get(\"/users/{user_id:int}\")\ndef get_user(req, resp, *, user_id):\n    resp.media = {\"id\": user_id, \"name\": \"Ada\"}\n```\n\nWrite the response you mean:\n\n```python\nresp.text = \"hello\"\nresp.html = \"<h1>Hello</h1>\"\nresp.media = {\"ok\": True}       # JSON by default, YAML/msgpack by negotiation\nresp.file(\"report.pdf\")         # content type detected for you\nresp.status_code = 201\nresp.headers[\"Location\"] = \"/items/1\"\n```\n\nRead requests without ceremony:\n\n```python\n@api.post(\"/echo\")\nasync def echo(req, resp):\n    payload = await req.media()\n    resp.media = {\"you_sent\": payload}\n```\n\nReturn values work too, when that style feels right:\n\n```python\n@api.get(\"/ping\")\ndef ping(req, resp):\n    return {\"pong\": True}\n```",
+          "plainText": "Routes look like Python strings, because they are meant to be read. python @api.get(\"/users/{user_id:int}\") def get_user(req, resp, *, user_id): resp.media = {\"id\": user_id, \"name\": \"Ada\"} Write the response you mean: python resp.text = \"hello\" resp.html = \" Hello \" resp.media = {\"ok\": True} # JSON by default, YAML/msgpack by negotiation resp.file(\"report.pdf\") # content type detected for you resp.status_code = 201 resp.headers[\"Location\"] = \"/items/1\" Read requests without ceremony: python @api.post(\"/echo\") async def echo(req, resp): payload = await req.media() resp.media = {\"you_sent\": payload} Return values work too, when that style feels right: python @api.get(\"/ping\") def ping(req, resp): return {\"pong\": True}"
+        },
+        {
+          "title": "A Real Endpoint",
+          "level": 2,
+          "markdown": "Responder can stay tiny, but it does not stop at toy apps.\n\n```python\nfrom pydantic import BaseModel, Field\n\nimport responder\nfrom responder.ext.auth import BearerAuth\n\n\nclass ItemIn(BaseModel):\n    name: str = Field(min_length=1)\n    price: float = Field(gt=0)\n\n\nclass ItemOut(ItemIn):\n    id: int\n\n\nclass User(BaseModel):\n    name: str\n    scopes: list[str]\n\n\napi = responder.API(\n    title=\"Store API\",\n    version=\"1.0\",\n    openapi=\"3.1.0\",\n    docs_route=\"/docs\",\n    request_id=True,\n)\n\nusers = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])}\nauth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\")\nwriter = api.policy(\"writer\", auth.requires(\"items:write\"))\n\n\n@api.post(\n    \"/items\",\n    auth=writer,\n    status_code=201,\n    summary=\"Create an item\",\n)\ndef create_item(req, resp, *, item: ItemIn, user) -> ItemOut:\n    return ItemOut(id=1, **item.model_dump())\n```\n\nYou get validation, auth enforcement, a documented request body, a documented\nresponse body, `401`/`403`/`422` Problem Details responses, request IDs, and\nSwagger UI at `/docs`. The same inference works for collections:\n\n```python\n@api.get(\"/items\")\ndef list_items(req, resp) -> list[ItemOut]:\n    return items\n```\n\nContracts can stream too. Each event is validated and serialized as it is\nyielded, OpenAPI carries the item schema, and generated clients expose a lazy\niterator instead of buffering the response:\n\n```python\nfrom collections.abc import AsyncIterator\n\n\n@api.sse(\"/inventory/events\", heartbeat=15)\nasync def inventory_events(\n    req, resp\n) -> AsyncIterator[responder.SSE[ItemOut]]:\n    async for item in inventory.watch():\n        yield responder.SSE(item, event=\"item\", id=item.id)\n\n\n@api.ndjson(\"/inventory/export\")\nasync def inventory_export(req, resp) -> AsyncIterator[ItemOut]:\n    async for item in inventory.all():\n        yield item\n```",
+          "plainText": "Responder can stay tiny, but it does not stop at toy apps. python from pydantic import BaseModel, Field import responder from responder.ext.auth import BearerAuth class ItemIn(BaseModel): name: str = Field(min_length=1) price: float = Field(gt=0) class ItemOut(ItemIn): id: int class User(BaseModel): name: str scopes: list[str] api = responder.API( title=\"Store API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", request_id=True, ) users = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])} auth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\") writer = api.policy(\"writer\", auth.requires(\"items:write\")) @api.post( \"/items\", auth=writer, status_code=201, summary=\"Create an item\", ) def create_item(req, resp, *, item: ItemIn, user) -> ItemOut: return ItemOut(id=1, **item.model_dump()) You get validation, auth enforcement, a documented request body, a documented response body, 401/403/422 Problem Details responses, request IDs, and Swagger UI at /docs. The same inference works for collections: python @api.get(\"/items\") def list_items(req, resp) -> list[ItemOut]: return items Contracts can stream too. Each event is validated and serialized as it is yielded, OpenAPI carries the item schema, and generated clients expose a lazy iterator instead of buffering the response: python from collections.abc import AsyncIterator @api.sse(\"/inventory/events\", heartbeat=15) async def inventory_events( req, resp ) -> AsyncIterator[responder.SSE[ItemOut]]: async for item in inventory.watch(): yield responder.SSE(item, event=\"item\", id=item.id) @api.ndjson(\"/inventory/export\") async def inventory_export(req, resp) -> AsyncIterator[ItemOut]: async for item in inventory.all(): yield item"
+        },
+        {
+          "title": "What's Included",
+          "level": 2,
+          "markdown": "| Area | Highlights |\n| --- | --- |\n| Routing | `@api.get`, `@api.post`, route groups, class-based views, typed path convertors |\n| Validation | Pydantic body models, query/header/cookie markers, typed response models |\n| OpenAPI | OpenAPI 3.0/3.1, Swagger UI, examples, security schemes, generated clients |\n| Responses | JSON/YAML/msgpack, files, typed SSE/NDJSON, byte ranges, ETags |\n| Security | signed sessions, server-side sessions, CSRF protection, auth helpers, JWT/OAuth2 |\n| Operations | request IDs, structured access logs, health checks, Prometheus metrics |\n| Limits | request body caps, streaming multipart uploads, in-memory/Redis rate limiting |\n| Composition | dependencies with teardown, background tasks, WSGI/ASGI mounting, WebSockets |\n| Deployment | built-in uvicorn runner, optional Granian, proxy-header support |\n| Testing | in-process `api.requests` and configurable `api.test_client(...)` |",
+          "plainText": "| Area | Highlights | | --- | --- | | Routing | @api.get, @api.post, route groups, class-based views, typed path convertors | | Validation | Pydantic body models, query/header/cookie markers, typed response models | | OpenAPI | OpenAPI 3.0/3.1, Swagger UI, examples, security schemes, generated clients | | Responses | JSON/YAML/msgpack, files, typed SSE/NDJSON, byte ranges, ETags | | Security | signed sessions, server-side sessions, CSRF protection, auth helpers, JWT/OAuth2 | | Operations | request IDs, structured access logs, health checks, Prometheus metrics | | Limits | request body caps, streaming multipart uploads, in-memory/Redis rate limiting | | Composition | dependencies with teardown, background tasks, WSGI/ASGI mounting, WebSockets | | Deployment | built-in uvicorn runner, optional Granian, proxy-header support | | Testing | in-process api.requests and configurable api.test_client(...) |"
+        },
+        {
+          "title": "v9 Highlights",
+          "level": 2,
+          "markdown": "Responder 9 tightened the production story while keeping the familiar API:\n\n- Multipart uploads stream from the wire and spool to disk instead of buffering\n  entire files in memory.\n- Request bodies are capped at 100 MiB by default; pass\n  `API(max_request_size=None)` for the legacy unlimited behavior.\n- `API(csrf=True)` adds session-bound CSRF protection for unsafe requests, with\n  per-route opt-outs for webhooks.\n- `API(trust_proxy_headers=True)` rewrites scheme, host, and client IP from\n  trusted reverse-proxy headers.\n- Framework-generated errors use RFC 9457-style `application/problem+json`\n  responses by default.\n- OpenAPI documents operational responses such as CSRF `403`, body-cap `413`,\n  rate-limit `429`, fail-closed limiter `503`, validation `422`, and timeout\n  `504` where they can actually happen.\n\nUpgrading from an earlier major version? Start with the\n[v9 migration guide](https://responder.kennethreitz.org/migration-v9.html).",
+          "plainText": "Responder 9 tightened the production story while keeping the familiar API: - Multipart uploads stream from the wire and spool to disk instead of buffering entire files in memory. - Request bodies are capped at 100 MiB by default; pass API(max_request_size=None) for the legacy unlimited behavior. - API(csrf=True) adds session-bound CSRF protection for unsafe requests, with per-route opt-outs for webhooks. - API(trust_proxy_headers=True) rewrites scheme, host, and client IP from trusted reverse-proxy headers. - Framework-generated errors use RFC 9457-style application/problem+json responses by default. - OpenAPI documents operational responses such as CSRF 403, body-cap 413, rate-limit 429, fail-closed limiter 503, validation 422, and timeout 504 where they can actually happen. Upgrading from an earlier major version? Start with the v9 migration guide."
+        },
+        {
+          "title": "Installation",
+          "level": 2,
+          "markdown": "```console\n$ pip install \"responder[orjson]\"\n```\n\nThis is the recommended installation on standard GIL-enabled CPython:\nResponder detects `orjson` automatically and uses it for faster JSON response\nencoding. Python 3.11 and newer are supported.\n\nFeature combinations:\n\n```console\n$ pip install \"responder[orjson,server]\"   # Granian production server\n$ pip install \"responder[graphql,orjson]\"  # GraphQL with Graphene\n$ pip install \"responder[jwt,orjson]\"      # JWT auth helpers\n```\n\nWith `uv`:\n\n```console\n$ uv add \"responder[orjson]\"\n```\n\nFree-threaded CPython builds (`3.14t` and `3.15t`) should install the base\npackage with `pip install responder`. Responder gracefully falls back to the\nstandard-library JSON encoder when `orjson` is unavailable; no application\ncode changes are required.",
+          "plainText": "console $ pip install \"responder[orjson]\" This is the recommended installation on standard GIL-enabled CPython: Responder detects orjson automatically and uses it for faster JSON response encoding. Python 3.11 and newer are supported. Feature combinations: console $ pip install \"responder[orjson,server]\" # Granian production server $ pip install \"responder[graphql,orjson]\" # GraphQL with Graphene $ pip install \"responder[jwt,orjson]\" # JWT auth helpers With uv: console $ uv add \"responder[orjson]\" Free-threaded CPython builds (3.14t and 3.15t) should install the base package with pip install responder. Responder gracefully falls back to the standard-library JSON encoder when orjson is unavailable; no application code changes are required."
+        },
+        {
+          "title": "Run It",
+          "level": 2,
+          "markdown": "```python",
+          "plainText": "python"
+        },
+        {
+          "title": "app.py",
+          "level": 1,
+          "markdown": "import responder\n\napi = responder.API()\n\n\n@api.get(\"/\")\ndef index(req, resp):\n    resp.text = \"hello, world!\"\n\n\nif __name__ == \"__main__\":\n    api.run(port=8000)\n```\n\n```console\n$ python app.py\n```\n\nOr through the CLI:\n\n```console\n$ responder run app.py\n```\n\n## OpenAPI and Clients\n\nTurn on OpenAPI with two arguments:\n\n```python\napi = responder.API(\n    title=\"Acme API\",\n    version=\"1.0\",\n    openapi=\"3.1.0\",\n    docs_route=\"/docs\",\n)\n```\n\nResponder builds the schema from routes, type hints, Pydantic models, auth\nhelpers, and framework behavior. The docs UI appears at `/docs`, the schema at\n`/schema.yml`, and client code can be generated for Python, JavaScript,\nTypeScript, Ruby, and PHP.\n\n```console\n$ responder client --class-name StoreClient --output store_client.py app:api\n```\n\nList the routes an app actually registered:\n\n```console\n$ responder routes app:api\n$ responder routes --json app:api\n```\n\n## Model Context Protocol\n\n`api.mcp(\"/mcp\")`, or `API(mcp=True)`, publishes those same routes as MCP\ntools over Streamable HTTP. Names, descriptions, and input schemas come from\nthe route, its docstring, and the types you already wrote. A tool call is a\nnormal in-process request, so validation, dependencies, and auth hooks still\napply. Opt a route out with `mcp=False`. There is no extra package to install.\n\n## Examples Worth Reading\n\n| Example | Why it is useful |\n| --- | --- |\n| [`examples/atelier.py`](examples/atelier.py) | The golden contract app: auth, policies, examples, OpenAPI, generated-client coverage |\n| [`examples/todo.py`](examples/todo.py) | A practical typed Todo API with protected writes and polished schema metadata |\n| [`examples/fortunes.py`](examples/fortunes.py) | Tiny app wrapping the local `fortune` CLI tool |\n| [`examples/tarot.py`](examples/tarot.py) | A playful API that shuffles, lists, and deals tarot cards |\n| [`examples/sse_stream.py`](examples/sse_stream.py) | Typed Server-Sent Events with metadata, heartbeats, and OpenAPI |\n| [`examples/websocket_chat.py`](examples/websocket_chat.py) | WebSocket chat with Responder's route style |\n| [`examples/marimo_mount.py`](examples/marimo_mount.py) | Mounting a marimo notebook app under Responder |\n\nRun most examples with:\n\n```console\n$ responder run examples/todo.py\n```\n\n## Philosophy\n\nResponder is intentionally familiar. If you know Flask, Falcon, Requests, or\nStarlette, you already know most of the ideas. The framework tries to make the\nsimple thing feel natural, then keeps enough power nearby for real services:\ntyped contracts, OpenAPI, auth, rate limiting, streaming uploads, websockets,\nand production middleware.\n\nIt is a passion project and a practical toolkit. It is especially good for\npersonal services, internal tools, prototypes, teaching, research apps, and\nsmall APIs where clarity matters more than ceremony.\n\n## Documentation\n\nThe full guide lives at [responder.kennethreitz.org](https://responder.kennethreitz.org).\n\n- [Quickstart](https://responder.kennethreitz.org/quickstart.html)\n- [Tour](https://responder.kennethreitz.org/tour.html)\n- [Examples](https://responder.kennethreitz.org/examples.html)\n- [Deployment](https://responder.kennethreitz.org/deployment.html)\n- [Testing](https://responder.kennethreitz.org/testing.html)\n- [API reference](https://responder.kennethreitz.org/api.html)\n- [Changelog](CHANGELOG.md)\n\n## License\n\nApache-2.0.",
+          "plainText": "import responder api = responder.API() @api.get(\"/\") def index(req, resp): resp.text = \"hello, world!\" if __name__ == \"__main__\": api.run(port=8000) console $ python app.py Or through the CLI: console $ responder run app.py ## OpenAPI and Clients Turn on OpenAPI with two arguments: python api = responder.API( title=\"Acme API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", ) Responder builds the schema from routes, type hints, Pydantic models, auth helpers, and framework behavior. The docs UI appears at /docs, the schema at /schema.yml, and client code can be generated for Python, JavaScript, TypeScript, Ruby, and PHP. console $ responder client --class-name StoreClient --output store_client.py app:api List the routes an app actually registered: console $ responder routes app:api $ responder routes --json app:api ## Model Context Protocol api.mcp(\"/mcp\"), or API(mcp=True), publishes those same routes as MCP tools over Streamable HTTP. Names, descriptions, and input schemas come from the route, its docstring, and the types you already wrote. A tool call is a normal in-process request, so validation, dependencies, and auth hooks still apply. Opt a route out with mcp=False. There is no extra package to install. ## Examples Worth Reading | Example | Why it is useful | | --- | --- | | examples/atelier.py | The golden contract app: auth, policies, examples, OpenAPI, generated-client coverage | | examples/todo.py | A practical typed Todo API with protected writes and polished schema metadata | | examples/fortunes.py | Tiny app wrapping the local fortune CLI tool | | examples/tarot.py | A playful API that shuffles, lists, and deals tarot cards | | examples/sse_stream.py | Typed Server-Sent Events with metadata, heartbeats, and OpenAPI | | examples/websocket_chat.py | WebSocket chat with Responder's route style | | examples/marimo_mount.py | Mounting a marimo notebook app under Responder | Run most examples with: console $ responder run examples/todo.py ## Philosophy Responder is intentionally familiar. If you know Flask, Falcon, Requests, or Starlette, you already know most of the ideas. The framework tries to make the simple thing feel natural, then keeps enough power nearby for real services: typed contracts, OpenAPI, auth, rate limiting, streaming uploads, websockets, and production middleware. It is a passion project and a practical toolkit. It is especially good for personal services, internal tools, prototypes, teaching, research apps, and small APIs where clarity matters more than ceremony. ## Documentation The full guide lives at responder.kennethreitz.org. - Quickstart - Tour - Examples - Deployment - Testing - API reference - Changelog ## License Apache-2.0."
+        },
+        {
+          "title": "OpenAPI and Clients",
+          "level": 2,
+          "markdown": "Turn on OpenAPI with two arguments:\n\n```python\napi = responder.API(\n    title=\"Acme API\",\n    version=\"1.0\",\n    openapi=\"3.1.0\",\n    docs_route=\"/docs\",\n)\n```\n\nResponder builds the schema from routes, type hints, Pydantic models, auth\nhelpers, and framework behavior. The docs UI appears at `/docs`, the schema at\n`/schema.yml`, and client code can be generated for Python, JavaScript,\nTypeScript, Ruby, and PHP.\n\n```console\n$ responder client --class-name StoreClient --output store_client.py app:api\n```\n\nList the routes an app actually registered:\n\n```console\n$ responder routes app:api\n$ responder routes --json app:api\n```",
+          "plainText": "Turn on OpenAPI with two arguments: python api = responder.API( title=\"Acme API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", ) Responder builds the schema from routes, type hints, Pydantic models, auth helpers, and framework behavior. The docs UI appears at /docs, the schema at /schema.yml, and client code can be generated for Python, JavaScript, TypeScript, Ruby, and PHP. console $ responder client --class-name StoreClient --output store_client.py app:api List the routes an app actually registered: console $ responder routes app:api $ responder routes --json app:api"
+        },
+        {
+          "title": "Model Context Protocol",
+          "level": 2,
+          "markdown": "`api.mcp(\"/mcp\")`, or `API(mcp=True)`, publishes those same routes as MCP\ntools over Streamable HTTP. Names, descriptions, and input schemas come from\nthe route, its docstring, and the types you already wrote. A tool call is a\nnormal in-process request, so validation, dependencies, and auth hooks still\napply. Opt a route out with `mcp=False`. There is no extra package to install.",
+          "plainText": "api.mcp(\"/mcp\"), or API(mcp=True), publishes those same routes as MCP tools over Streamable HTTP. Names, descriptions, and input schemas come from the route, its docstring, and the types you already wrote. A tool call is a normal in-process request, so validation, dependencies, and auth hooks still apply. Opt a route out with mcp=False. There is no extra package to install."
+        },
+        {
+          "title": "Examples Worth Reading",
+          "level": 2,
+          "markdown": "| Example | Why it is useful |\n| --- | --- |\n| [`examples/atelier.py`](examples/atelier.py) | The golden contract app: auth, policies, examples, OpenAPI, generated-client coverage |\n| [`examples/todo.py`](examples/todo.py) | A practical typed Todo API with protected writes and polished schema metadata |\n| [`examples/fortunes.py`](examples/fortunes.py) | Tiny app wrapping the local `fortune` CLI tool |\n| [`examples/tarot.py`](examples/tarot.py) | A playful API that shuffles, lists, and deals tarot cards |\n| [`examples/sse_stream.py`](examples/sse_stream.py) | Typed Server-Sent Events with metadata, heartbeats, and OpenAPI |\n| [`examples/websocket_chat.py`](examples/websocket_chat.py) | WebSocket chat with Responder's route style |\n| [`examples/marimo_mount.py`](examples/marimo_mount.py) | Mounting a marimo notebook app under Responder |\n\nRun most examples with:\n\n```console\n$ responder run examples/todo.py\n```",
+          "plainText": "| Example | Why it is useful | | --- | --- | | examples/atelier.py | The golden contract app: auth, policies, examples, OpenAPI, generated-client coverage | | examples/todo.py | A practical typed Todo API with protected writes and polished schema metadata | | examples/fortunes.py | Tiny app wrapping the local fortune CLI tool | | examples/tarot.py | A playful API that shuffles, lists, and deals tarot cards | | examples/sse_stream.py | Typed Server-Sent Events with metadata, heartbeats, and OpenAPI | | examples/websocket_chat.py | WebSocket chat with Responder's route style | | examples/marimo_mount.py | Mounting a marimo notebook app under Responder | Run most examples with: console $ responder run examples/todo.py"
+        },
+        {
+          "title": "Philosophy",
+          "level": 2,
+          "markdown": "Responder is intentionally familiar. If you know Flask, Falcon, Requests, or\nStarlette, you already know most of the ideas. The framework tries to make the\nsimple thing feel natural, then keeps enough power nearby for real services:\ntyped contracts, OpenAPI, auth, rate limiting, streaming uploads, websockets,\nand production middleware.\n\nIt is a passion project and a practical toolkit. It is especially good for\npersonal services, internal tools, prototypes, teaching, research apps, and\nsmall APIs where clarity matters more than ceremony.",
+          "plainText": "Responder is intentionally familiar. If you know Flask, Falcon, Requests, or Starlette, you already know most of the ideas. The framework tries to make the simple thing feel natural, then keeps enough power nearby for real services: typed contracts, OpenAPI, auth, rate limiting, streaming uploads, websockets, and production middleware. It is a passion project and a practical toolkit. It is especially good for personal services, internal tools, prototypes, teaching, research apps, and small APIs where clarity matters more than ceremony."
+        },
+        {
+          "title": "Documentation",
+          "level": 2,
+          "markdown": "The full guide lives at [responder.kennethreitz.org](https://responder.kennethreitz.org).\n\n- [Quickstart](https://responder.kennethreitz.org/quickstart.html)\n- [Tour](https://responder.kennethreitz.org/tour.html)\n- [Examples](https://responder.kennethreitz.org/examples.html)\n- [Deployment](https://responder.kennethreitz.org/deployment.html)\n- [Testing](https://responder.kennethreitz.org/testing.html)\n- [API reference](https://responder.kennethreitz.org/api.html)\n- [Changelog](CHANGELOG.md)",
+          "plainText": "The full guide lives at responder.kennethreitz.org. - Quickstart - Tour - Examples - Deployment - Testing - API reference - Changelog"
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "Apache-2.0.",
+          "plainText": "Apache-2.0."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "A familiar HTTP Service Framework for Python.",
+      "upstreamIntroduction": "A familiar HTTP Service Framework for Python, powered by Starlette. · Quickstart · Tour · Examples · Changelog import responder api = responder.API() @api.get(\"/hello/{name}\") def hello(req, resp, *, name): resp.media = {\"hello\": name} if __name__ == \"__main__\": api.run() $ pip install \"responder[orjson]\" $ python app.py Open http://127.0.0.1:5042/hello/world. That's it. Responder is the friendly request/response shape of Flask and Falcon, brought to ASGI with Starlette underneath. Every view receives a req and a resp. Read from one, write to the other. Sync and async views both work. Responder is for people who like small, expressive web frameworks with real batteries included. Routes look like Python strings, because they are meant to be read. @api.get(\"/users/{user_id:int}\") def get_user(req, resp, *, user_id): resp.media = {\"id\": user_id, \"name\": \"Ada\"} Write the response you mean: resp.text = \"hello\" resp.html = \" Hello \" resp.media = {\"ok\": True} # JSON by default, YAML/msgpack by negotiation resp.file(\"report.pdf\") # content type detected for you resp.status_code = 201 resp.headers[\"Location\"] = \"/items/1\" Read requests without ceremony: @api.post(\"/echo\") async def echo(req, resp): payload = await req.media() resp.media = {\"you_sent\": payload} Return values work too, when that style feels right: @api.get(\"/ping\") def ping(req, resp): return {\"pong\": True} Responder can stay tiny, but it does not stop at toy apps. from pydantic import BaseModel, Field import responder from responder.ext.auth import BearerAuth class ItemIn(BaseModel): name: str = Field(min_length=1) price: float = Field(gt=0) class ItemOut(ItemIn): id: int class User(BaseModel): name: str scopes: list[str] api = responder.API( title=\"Store API\", version=\"1.0\", openapi=\"3.1.0\", docs_route=\"/docs\", request_id=True, ) users = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])} auth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\") writer = api.policy(\"writer\", auth.requires(\"items:write\")) @api.post( \"/items\", auth=writer, status_code=201, summary=\"Create an item\", ) def create_item(req, resp, *, item: ItemIn, user) -> ItemOut: return ItemOut(id=1, **item.mode",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/kennethreitz/responder/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Examples Worth Reading",
+        "description": "| Example | Why it is useful | | --- | --- | | examples/atelier.py | The golden contract app: auth, policies, examples, OpenAPI, generated-client coverage | | examples/todo.py | A practical typed Todo API with protected writes and polished schema metadata | | examples/fortunes.py | Tiny app wrapping the local fortune CLI tool | | examples/tarot.py | A playful API that shuffles, lists, and deals tarot cards | | examples/sse_stream.py | Typed Server-Sent Events with metadata, heartbeats, and OpenAPI | | examples/websocket_chat.py | WebSocket chat with Responder's route style | | examples/marimo_mount.py | Mounting a marimo notebook app under Responder | Run most examples with: console $ responder run examples/todo.py",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Installation",
+          "level": 2,
+          "markdown": "```console\n$ pip install \"responder[orjson]\"\n```\n\nThis is the recommended installation on standard GIL-enabled CPython:\nResponder detects `orjson` automatically and uses it for faster JSON response\nencoding. Python 3.11 and newer are supported.\n\nFeature combinations:\n\n```console\n$ pip install \"responder[orjson,server]\"   # Granian production server\n$ pip install \"responder[graphql,orjson]\"  # GraphQL with Graphene\n$ pip install \"responder[jwt,orjson]\"      # JWT auth helpers\n```\n\nWith `uv`:\n\n```console\n$ uv add \"responder[orjson]\"\n```\n\nFree-threaded CPython builds (`3.14t` and `3.15t`) should install the base\npackage with `pip install responder`. Responder gracefully falls back to the\nstandard-library JSON encoder when `orjson` is unavailable; no application\ncode changes are required.",
+          "plainText": "console $ pip install \"responder[orjson]\" This is the recommended installation on standard GIL-enabled CPython: Responder detects orjson automatically and uses it for faster JSON response encoding. Python 3.11 and newer are supported. Feature combinations: console $ pip install \"responder[orjson,server]\" # Granian production server $ pip install \"responder[graphql,orjson]\" # GraphQL with Graphene $ pip install \"responder[jwt,orjson]\" # JWT auth helpers With uv: console $ uv add \"responder[orjson]\" Free-threaded CPython builds (3.14t and 3.15t) should install the base package with pip install responder. Responder gracefully falls back to the standard-library JSON encoder when orjson is unavailable; no application code changes are required."
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Why Responder?",
+          "level": 2,
+          "markdown": "Responder is for people who like small, expressive web frameworks with real\nbatteries included.\n\n| You want | Responder gives you |\n| --- | --- |\n| A simple mental model | `def view(req, resp): ...` with mutable request and response objects |\n| Modern Python I/O | ASGI, Starlette routing, uvicorn by default, optional Granian |\n| Real API contracts | Typed request/response validation and generated OpenAPI 3.0/3.1 |\n| Live typed data | Validated SSE and NDJSON with streaming generated clients |\n| Pleasant responses | `resp.text`, `resp.html`, `resp.media`, `resp.file()`, `resp.problem()` |\n| Production ergonomics | request IDs, structured logging, rate limiting, health checks, metrics |\n| Safer defaults | Problem Details errors, capped request bodies, secure session guidance |\n| Escape hatches | mount Flask, Django, WSGI, ASGI apps, or plain routers under one API |",
+          "plainText": "Responder is for people who like small, expressive web frameworks with real batteries included. | You want | Responder gives you | | --- | --- | | A simple mental model | def view(req, resp): ... with mutable request and response objects | | Modern Python I/O | ASGI, Starlette routing, uvicorn by default, optional Granian | | Real API contracts | Typed request/response validation and generated OpenAPI 3.0/3.1 | | Live typed data | Validated SSE and NDJSON with streaming generated clients | | Pleasant responses | resp.text, resp.html, resp.media, resp.file(), resp.problem() | | Production ergonomics | request IDs, structured logging, rate limiting, health checks, metrics | | Safer defaults | Problem Details errors, capped request bodies, secure session guidance | | Escape hatches | mount Flask, Django, WSGI, ASGI apps, or plain routers under one API |"
+        },
+        {
+          "title": "v9 Highlights",
+          "level": 2,
+          "markdown": "Responder 9 tightened the production story while keeping the familiar API:\n\n- Multipart uploads stream from the wire and spool to disk instead of buffering\n  entire files in memory.\n- Request bodies are capped at 100 MiB by default; pass\n  `API(max_request_size=None)` for the legacy unlimited behavior.\n- `API(csrf=True)` adds session-bound CSRF protection for unsafe requests, with\n  per-route opt-outs for webhooks.\n- `API(trust_proxy_headers=True)` rewrites scheme, host, and client IP from\n  trusted reverse-proxy headers.\n- Framework-generated errors use RFC 9457-style `application/problem+json`\n  responses by default.\n- OpenAPI documents operational responses such as CSRF `403`, body-cap `413`,\n  rate-limit `429`, fail-closed limiter `503`, validation `422`, and timeout\n  `504` where they can actually happen.\n\nUpgrading from an earlier major version? Start with the\n[v9 migration guide](https://responder.kennethreitz.org/migration-v9.html).",
+          "plainText": "Responder 9 tightened the production story while keeping the familiar API: - Multipart uploads stream from the wire and spool to disk instead of buffering entire files in memory. - Request bodies are capped at 100 MiB by default; pass API(max_request_size=None) for the legacy unlimited behavior. - API(csrf=True) adds session-bound CSRF protection for unsafe requests, with per-route opt-outs for webhooks. - API(trust_proxy_headers=True) rewrites scheme, host, and client IP from trusted reverse-proxy headers. - Framework-generated errors use RFC 9457-style application/problem+json responses by default. - OpenAPI documents operational responses such as CSRF 403, body-cap 413, rate-limit 429, fail-closed limiter 503, validation 422, and timeout 504 where they can actually happen. Upgrading from an earlier major version? Start with the v9 migration guide."
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "import responder\n\napi = responder.API()\n\n\n@api.get(\"/hello/{name}\")\ndef hello(req, resp, *, name):\n    resp.media = {\"hello\": name}\n\n\nif __name__ == \"__main__\":\n    api.run()",
+        "source": "README",
+        "lineStart": 23,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "console",
+        "code": "$ pip install \"responder[orjson]\"\n$ python app.py",
+        "source": "README",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "@api.get(\"/users/{user_id:int}\")\ndef get_user(req, resp, *, user_id):\n    resp.media = {\"id\": user_id, \"name\": \"Ada\"}",
+        "source": "README",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "python",
+        "code": "resp.text = \"hello\"\nresp.html = \"<h1>Hello</h1>\"\nresp.media = {\"ok\": True}       # JSON by default, YAML/msgpack by negotiation\nresp.file(\"report.pdf\")         # content type detected for you\nresp.status_code = 201\nresp.headers[\"Location\"] = \"/items/1\"",
+        "source": "README",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "@api.post(\"/echo\")\nasync def echo(req, resp):\n    payload = await req.media()\n    resp.media = {\"you_sent\": payload}",
+        "source": "README",
+        "lineStart": 88,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "@api.get(\"/ping\")\ndef ping(req, resp):\n    return {\"pong\": True}",
+        "source": "README",
+        "lineStart": 97,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "python",
+        "code": "from pydantic import BaseModel, Field\n\nimport responder\nfrom responder.ext.auth import BearerAuth\n\n\nclass ItemIn(BaseModel):\n    name: str = Field(min_length=1)\n    price: float = Field(gt=0)\n\n\nclass ItemOut(ItemIn):\n    id: int\n\n\nclass User(BaseModel):\n    name: str\n    scopes: list[str]\n\n\napi = responder.API(\n    title=\"Store API\",\n    version=\"1.0\",\n    openapi=\"3.1.0\",\n    docs_route=\"/docs\",\n    request_id=True,\n)\n\nusers = {\"secret-token\": User(name=\"Ada\", scopes=[\"items:write\"])}\nauth = BearerAuth(verify=lambda token: users.get(token), bearer_format=\"opaque\")\nwriter = api.policy(\"writer\", auth.requires(\"items:write\"))\n\n\n@api.post(\n    \"/items\",\n    auth=writer,\n    status_code=201,\n    summary=\"Create an item\",\n)\ndef create_item(req, resp, *, item: ItemIn, user) -> ItemOut:\n    return ItemOut(id=1, **item.model_dump())",
+        "source": "README",
+        "lineStart": 107,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "python",
+        "code": "@api.get(\"/items\")\ndef list_items(req, resp) -> list[ItemOut]:\n    return items",
+        "source": "README",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "python",
+        "code": "from collections.abc import AsyncIterator\n\n\n@api.sse(\"/inventory/events\", heartbeat=15)\nasync def inventory_events(\n    req, resp\n) -> AsyncIterator[responder.SSE[ItemOut]]:\n    async for item in inventory.watch():\n        yield responder.SSE(item, event=\"item\", id=item.id)\n\n\n@api.ndjson(\"/inventory/export\")\nasync def inventory_export(req, resp) -> AsyncIterator[ItemOut]:\n    async for item in inventory.all():\n        yield item",
+        "source": "README",
+        "lineStart": 165,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "console",
+        "code": "$ pip install \"responder[orjson]\"",
+        "source": "README",
+        "lineStart": 221,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "console",
+        "code": "$ pip install \"responder[orjson,server]\"   # Granian production server\n$ pip install \"responder[graphql,orjson]\"  # GraphQL with Graphene\n$ pip install \"responder[jwt,orjson]\"      # JWT auth helpers",
+        "source": "README",
+        "lineStart": 231,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "console",
+        "code": "$ uv add \"responder[orjson]\"",
+        "source": "README",
+        "lineStart": 239,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "python",
+        "code": "# app.py\nimport responder\n\napi = responder.API()\n\n\n@api.get(\"/\")\ndef index(req, resp):\n    resp.text = \"hello, world!\"\n\n\nif __name__ == \"__main__\":\n    api.run(port=8000)",
+        "source": "README",
+        "lineStart": 250,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "console",
+        "code": "$ python app.py",
+        "source": "README",
+        "lineStart": 266,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "console",
+        "code": "$ responder run app.py",
+        "source": "README",
+        "lineStart": 272,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "python",
+        "code": "api = responder.API(\n    title=\"Acme API\",\n    version=\"1.0\",\n    openapi=\"3.1.0\",\n    docs_route=\"/docs\",\n)",
+        "source": "README",
+        "lineStart": 280,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "console",
+        "code": "$ responder client --class-name StoreClient --output store_client.py app:api",
+        "source": "README",
+        "lineStart": 294,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "console",
+        "code": "$ responder routes app:api\n$ responder routes --json app:api",
+        "source": "README",
+        "lineStart": 300,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "console",
+        "code": "$ responder run examples/todo.py",
+        "source": "README",
+        "lineStart": 327,
+        "truncated": false
+      }
+    ]
+  }
+}

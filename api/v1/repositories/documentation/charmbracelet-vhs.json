@@ -1,0 +1,881 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-charmbracelet-vhs",
+    "slug": "charmbracelet-vhs",
+    "fullName": "charmbracelet/vhs",
+    "repositoryUrl": "https://github.com/charmbracelet/vhs",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/charmbracelet/vhs/main/README.md",
+      "bytes": 26095,
+      "truncated": false,
+      "content": "# VHS\n\n<p>\n  <img src=\"https://user-images.githubusercontent.com/42545625/198402537-12ca2f6c-0779-4eb8-a67c-8db9cb3df13c.png#gh-dark-mode-only\" width=\"500\" />\n  <img src=\"https://user-images.githubusercontent.com/42545625/198402542-a305f669-a05a-4d91-b18b-ca76e72b655a.png#gh-light-mode-only\" width=\"500\" />\n  <br>\n  <a href=\"https://github.com/charmbracelet/vhs/releases\"><img src=\"https://img.shields.io/github/release/charmbracelet/vhs.svg\" alt=\"Latest Release\"></a>\n  <a href=\"https://pkg.go.dev/github.com/charmbracelet/vhs?tab=doc\"><img src=\"https://godoc.org/github.com/golang/gddo?status.svg\" alt=\"Go Docs\"></a>\n  <a href=\"https://github.com/charmbracelet/vhs/actions\"><img src=\"https://github.com/charmbracelet/vhs/workflows/build/badge.svg\" alt=\"Build Status\"></a>\n</p>\n\nWrite terminal GIFs as code for integration testing and demoing your CLI tools.\n\n<img alt=\"Welcome to VHS\" src=\"https://stuff.charm.sh/vhs/examples/neofetch_3.gif\" width=\"600\" />\n\nThe above example was generated with VHS ([view source](./examples/neofetch/neofetch.tape)).\n\n## Tutorial\n\nTo get started, [install VHS](#installation) and create a new `.tape` file.\n\n```sh\nvhs new demo.tape\n```\n\nOpen the `.tape` file with your favorite `$EDITOR`.\n\n```sh\nvim demo.tape\n```\n\nTape files consist of a series of [commands](#vhs-command-reference). The commands are\ninstructions for VHS to perform on its virtual terminal. For a list of all\npossible commands see [the command reference](#vhs-command-reference).\n\n```tape\n# Where should we write the GIF?\nOutput demo.gif\n\n# Set up a 1200x600 terminal with 46px font.\nSet FontSize 46\nSet Width 1200\nSet Height 600\n\n# Type a command in the terminal.\nType \"echo 'Welcome to VHS!'\"\n\n# Pause for dramatic effect...\nSleep 500ms\n\n# Run the command by pressing enter.\nEnter\n\n# Admire the output for a bit.\nSleep 5s\n```\n\nOnce you've finished, save the file and feed it into VHS.\n\n```sh\nvhs demo.tape\n```\n\nAll done! You should see a new file called `demo.gif` (or whatever you named\nthe `Output`) in the directory.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n  <img width=\"600\" alt=\"A GIF produced by the VHS code above\" src=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n</picture>\n\nFor more examples see the [`examples/`](https://github.com/charmbracelet/vhs/tree/main/examples) directory.\n\n## Installation\n\n> [!NOTE]\n> VHS requires [`ffmpeg`](https://ffmpeg.org) to be installed and available on your `PATH`.\n\nUse a package manager:\n\n```sh\n# macOS or Linux\nbrew install vhs\n\n# Arch Linux (btw)\npacman -S vhs\n\n# Nix\nnix-env -iA nixpkgs.vhs\n\n# Windows using scoop\nscoop install vhs\n```\n\nOr, use Docker to run VHS directly, dependencies included:\n\n```sh\ndocker run --rm -v $PWD:/vhs ghcr.io/charmbracelet/vhs <cassette>.tape\n```\n\nOr, download it:\n\n- [Packages][releases] are available in Debian and RPM formats\n- [Binaries][releases] are available for Linux, macOS, and Windows\n\nOr, just install it with `go`:\n\n```sh\ngo install github.com/charmbracelet/vhs@latest\n```\n\n<details>\n<summary>Windows, Debian, Ubuntu, Fedora, RHEL, Void Instructions</summary>\n\n- Debian / Ubuntu\n\n```sh\n# Debian/Ubuntu\nsudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install vhs ffmpeg\n```\n\n- Fedora / RHEL\n\n```sh\necho '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install vhs ffmpeg\n```\n\n- Void\n\n```sh\nsudo xbps-install vhs\n```\n\n- Windows\n\n```sh\nwinget install charmbracelet.vhs\n# or scoop\nscoop install vhs\n```\n\n</details>\n\n[releases]: https://github.com/charmbracelet/vhs/releases\n\n## Record Tapes\n\nVHS has the ability to generate tape files from your terminal actions!\n\nTo record to a tape file, run:\n\n```bash\nvhs record > cassette.tape\n```\n\nPerform any actions you want and then `exit` the terminal session to stop\nrecording. You may want to manually edit the generated `.tape` file to add\nsettings or modify actions. Then, you can generate the GIF:\n\n```bash\nvhs cassette.tape\n```\n\n## Publish Tapes\n\nVHS allows you to publish your GIFs to our servers for easy sharing with your\nfriends and colleagues. Specify which file you want to share, then use the\n`publish` sub-command to host it on `vhs.charm.sh`. The output will provide you\nwith links to share your GIF via browser, HTML, and Markdown.\n\n```bash\nvhs publish demo.gif\n```\n\n## The VHS Server\n\nVHS has an SSH server built in! When you self-host VHS you can access it as\nthough it were installed locally. VHS will have access to commands and\napplications on the host, so you don't need to install them on your machine.\n\nTo start the server run:\n\n```sh\nvhs serve\n```\n\n<details>\n<summary>Configuration Options</summary>\n\n- `VHS_PORT`: The port to listen on (`1976`)\n- `VHS_HOST`: The host to listen on (`localhost`)\n- `VHS_GID`: The Group ID to run the server as (current user's GID)\n- `VHS_UID`: The User ID to run the server as (current user's UID)\n- `VHS_KEY_PATH`: The path to the SSH key to use (`.ssh/vhs_ed25519`)\n- `VHS_AUTHORIZED_KEYS_PATH`: The path to the authorized keys file (empty, publicly accessible)\n\n</details>\n\nThen, simply access VHS from a different machine via `ssh`:\n\n```sh\nssh vhs.example.com < demo.tape > demo.gif\n```\n\n## VHS Command Reference\n\n> [!NOTE]\n> You can view all VHS documentation on the command line with `vhs manual`.\n\nThere are a few basic types of VHS commands:\n\n- [`Output <path>`](#output): specify file output\n- [`Require <program>`](#require): specify required programs for tape file\n- [`Set <Setting> Value`](#settings): set recording settings\n- [`Type \"<characters>\"`](#type): emulate typing\n- [`Left`](#arrow-keys) [`Right`](#arrow-keys) [`Up`](#arrow-keys) [`Down`](#arrow-keys): arrow keys\n- [`Backspace`](#backspace) [`Enter`](#enter) [`Tab`](#tab) [`Space`](#space): special keys\n- [`ScrollUp`](#scroll-up--down) [`ScrollDown`](#scroll-up--down): scroll terminal viewport\n- [`Ctrl[+Alt][+Shift]+<char>`](#ctrl): press control + key and/or modifier\n- [`Sleep <time>`](#sleep): wait for a certain amount of time\n- [`Wait[+Screen][+Line] /regex/`](#wait): wait for specific conditions\n- [`Hide`](#hide): hide commands from output\n- [`Show`](#show): stop hiding commands from output\n- [`Screenshot`](#screenshot): screenshot the current frame\n- [`Copy/Paste`](#copy--paste): copy and paste text from clipboard.\n- [`Source`](#source): source commands from another tape\n- [`Env <Key> Value`](#env): set environment variables\n\n### Output\n\nThe `Output` command allows you to specify the location and file format\nof the render. You can specify more than one output in a tape file which\nwill render them to the respective locations.\n\n```tape\nOutput out.gif\nOutput out.mp4\nOutput out.webm\nOutput frames/ # a directory of frames as a PNG sequence\n```\n\n### Require\n\nThe `Require` command allows you to specify dependencies for your tape file.\nThese are useful to fail early if a required program is missing from the\n`$PATH`, and it is certain that the VHS execution will not work as expected.\n\nRequire commands must be defined at the top of a tape file, before any non-\nsetting or non-output command.\n\n```tape\n# A tape file that requires gum and glow to be in the $PATH\nRequire gum\nRequire glow\n```\n\n### Settings\n\nThe `Set` command allows you to change global aspects of the terminal, such as\nthe font settings, window dimensions, and GIF output location.\n\nSetting must be administered at the top of the tape file. Any setting (except\n`TypingSpeed`) applied after a non-setting or non-output command will be\nignored.\n\n#### Set Shell\n\nSet the shell with the `Set Shell <shell>` command\n\n```tape\nSet Shell fish\n```\n\n#### Set Font Size\n\nSet the font size with the `Set FontSize <number>` command.\n\n```tape\nSet FontSize 10\nSet FontSize 20\nSet FontSize 40\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 10 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 20 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 40 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n</picture>\n\n#### Set Font Family\n\nSet the font family with the `Set FontFamily \"<font>\"` command\n\n```tape\nSet FontFamily \"Monoflow\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <img width=\"600\" alt=\"Example of changing the font family to Monoflow\" src=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n</picture>\n\n#### Set Width\n\nSet the width of the terminal with the `Set Width` command.\n\n```tape\nSet Width 300\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <img width=\"300\" alt=\"Example of changing the width of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n</picture>\n\n#### Set Height\n\nSet the height of the terminal with the `Set Height` command.\n\n```tape\nSet Height 1000\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <img width=\"300\" alt=\"Example of changing the height of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n</picture>\n\n#### Set Columns\n\nSet the width of the terminal in columns (character cells) with the `Set\nColumns` command. VHS derives the final pixel width from the current font\nsettings (`FontSize`, `FontFamily`, `LetterSpacing`) plus `Padding`/`Margin`.\n\n```tape\nSet Columns 100\n```\n\n`Set Columns` cannot be combined with `Set Width` — use one or the other to\ncontrol the terminal's width. It can be freely combined with `Set Height`\nor `Set Rows` to control height.\n\n#### Set Rows\n\nSet the height of the terminal in rows (character cells) with the `Set Rows`\ncommand. VHS derives the final pixel height from the current font settings\n(`FontSize`, `FontFamily`, `LineHeight`) plus `Padding`/`Margin`/`WindowBar`.\n\n```tape\nSet Rows 40\n```\n\n`Set Rows` cannot be combined with `Set Height` — use one or the other to\ncontrol the terminal's height. It can be freely combined with `Set Width`\nor `Set Columns` to control width.\n\n#### Set Letter Spacing\n\nSet the spacing between letters (tracking) with the `Set LetterSpacing`\nCommand.\n\n```tape\nSet LetterSpacing 20\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <img width=\"600\" alt=\"Example of changing the letter spacing to 20 pixels between characters\" src=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n</picture>\n\n#### Set Line Height\n\nSet the spacing between lines with the `Set LineHeight` Command.\n\n```tape\nSet LineHeight 1.8\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <img width=\"600\" alt=\"Example of changing the line height to 1.8\" src=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n</picture>\n\n#### Set Typing Speed\n\n```tape\nSet TypingSpeed 500ms # 500ms\nSet TypingSpeed 1s    # 1s\n```\n\nSet the typing speed of seconds per key press. For example, a typing speed of\n`0.1` would result in a `0.1s` (`100ms`) delay between each character being typed.\n\nThis setting can also be overwritten per command with the `@<time>` syntax.\n\n```tape\nSet TypingSpeed 0.1\nType \"100ms delay per character\"\nType@500ms \"500ms delay per character\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n</picture>\n\n#### Set Theme\n\nSet the theme of the terminal with the `Set Theme` command. The theme value\nshould be a JSON string with the base 16 colors and foreground + background.\n\n```tape\nSet Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" }\n```\n\n<img alt=\"Example of changing the theme to Whimsy\" src=\"https://stuff.charm.sh/vhs/examples/theme.gif\" width=\"600\" />\n\nYou can also set themes by name:\n\n```tape\nSet Theme \"Catppuccin Frappe\"\n```\n\nSee the full list by running `vhs themes`, or in [THEMES.md](./THEMES.md).\n\n#### Set Padding\n\nSet the padding (in pixels) of the terminal frame with the `Set Padding`\ncommand.\n\n```tape\nSet Padding 0\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <img width=\"600\" alt=\"Example of setting the padding\" src=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n</picture>\n\n#### Set Margin\n\nSet the margin (in pixels) of the video with the `Set Margin` command.\n\n```tape\nSet Margin 60\nSet MarginFill \"#6B50FF\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n</picture>\n\n#### Set Window Bar\n\nSet the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the `Set WindowBar` command.\n\n```tape\nSet WindowBar Colorful\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n</picture>\n\n#### Set Border Radius\n\nSet the border radius (in pixels) of the terminal window with the `Set BorderRadius` command.\n\n```tape\n# You'll likely want to add a Margin + MarginFill if you use BorderRadius.\nSet Margin 20\nSet MarginFill \"#674EFF\"\nSet BorderRadius 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n  <img width=\"400\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n</picture>\n\n#### Set Framerate\n\nSet the rate at which VHS captures frames with the `Set Framerate` command.\n\n```tape\nSet Framerate 60\n```\n\n#### Set Playback Speed\n\nSet the playback speed of the final render.\n\n```tape\nSet PlaybackSpeed 0.5 # Make output 2 times slower\nSet PlaybackSpeed 1.0 # Keep output at normal speed (default)\nSet PlaybackSpeed 2.0 # Make output 2 times faster\n```\n\n#### Set Loop Offset\n\nSet the offset for when the GIF loop should begin. This allows you to make the\nfirst frame of the GIF (generally used for previews) more interesting.\n\n```tape\nSet LoopOffset 5 # Start the GIF at the 5th frame\nSet LoopOffset 50% # Start the GIF halfway through\n```\n\n#### Set Cursor Blink\n\nSet whether the cursor should blink. Enabled by default.\n\n```tape\nSet CursorBlink false\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <img width=\"600\" alt=\"Example of setting the cursor blink.\" src=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n</picture>\n\n### Type\n\nUse `Type` to emulate key presses. That is, you can use `Type` to script typing\nin a terminal. Type is handy for both entering commands and interacting with\nprompts and TUIs in the terminal. The command takes a string argument of the\ncharacters to type.\n\nYou can set the standard typing speed with [`Set TypingSpeed`](#set-typing-speed)\nand override it in places with a `@time` argument.\n\n```tape\n# Type something\nType \"Whatever you want\"\n\n# Type something really slowly!\nType@500ms \"Slow down there, partner.\"\n```\n\nEscape single and double quotes with backticks.\n\n```tape\nType `VAR=\"Escaped\"`\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n</picture>\n\n### Keys\n\nKey commands take an optional `@time` and optional repeat `count` for repeating\nthe key press every interval of `<time>`.\n\n```\nKey[@<time>] [count]\n```\n\n#### Backspace\n\nPress the backspace key with the `Backspace` command.\n\n```tape\nBackspace 18\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Backspace key 18 times\" src=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n</picture>\n\n#### Ctrl\n\nYou can access the control modifier and send control sequences with the `Ctrl`\ncommand.\n\n```tape\nCtrl+R\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Ctrl+R key to reverse search\" src=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n</picture>\n\n#### Enter\n\nPress the enter key with the `Enter` command.\n\n```tape\nEnter 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Enter key twice\" src=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n</picture>\n\n#### Arrow Keys\n\nPress any of the arrow keys with the `Up`, `Down`, `Left`, `Right` commands.\n\n```tape\nUp 2\nDown 2\nLeft\nRight\nLeft\nRight\nType \"B\"\nType \"A\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <img width=\"600\" alt=\"Example of pressing the arrow keys to navigate text\" src=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n</picture>\n\n#### Tab\n\nEnter a tab with the `Tab` command.\n\n```tape\nTab@500ms 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <img width=\"600\" alt=\"Example of pressing the tab key twice for autocomplete\" src=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n</picture>\n\n#### Space\n\nPress the space bar with the `Space` command.\n\n```tape\nSpace 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <img width=\"600\" alt=\"Example of pressing the space key\" src=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n</picture>\n\n#### Page Up / Down\n\nPress the Page Up / Down keys with the `PageUp` or `PageDown` commands.\n\n```tape\nPageUp 3\nPageDown 5\n```\n\n#### Scroll Up / Down\n\nScroll the terminal viewport directly with `ScrollUp` and `ScrollDown`.\nBoth commands use the same optional `@time` and repeat count shape as other\nrepeatable key commands: `ScrollUp[@<time>] [count]`.\n\n```tape\nScrollUp 10\nScrollDown 4\nScrollDown@100ms 12\n```\n\n### Wait\n\nThe `Wait` command allows you to wait for something to appear on the screen.\nThis is useful when you need to wait on something to complete, even if you don't\nknow how long it'll take, while including it in the recording like a spinner or\nloading state.\nThe command takes a regular expression as an argument, and optionally allows you\nto set the duration to wait and if you want to check the whole screen or just the\nlast line (the scope).\n\n```tape\nWait\nWait            /World/\nWait+Screen     /World/\nWait+Line       /World/\nWait@10ms       /World/\nWait+Line@10ms  /World/\n```\n\nThe default regular expression is `/>$/`, the wait timeout is `15s`, and the\ndefault scope is `Line`.\n\n### Sleep\n\nThe `Sleep` command allows you to continue capturing frames without interacting\nwith the terminal. This is useful when you need to wait on something to\ncomplete while including it in the recording like a spinner or loading state.\nThe command takes a number argument in seconds.\n\n```tape\nSleep 0.5   # 500ms\nSleep 2     # 2s\nSleep 100ms # 100ms\nSleep 1s    # 1s\n```\n\n### Hide\n\nThe `Hide` command instructs VHS to stop capturing frames. It's useful to pause\na recording to perform hidden commands.\n\n```tape\nHide\n```\n\nThis command is helpful for performing any setup and cleanup required to record\na GIF, such as building the latest version of a binary and removing the binary\nonce the demo is recorded.\n\n```tape\nOutput example.gif\n\n# Setup\nHide\nType \"go build -o example . && clear\"\nEnter\nShow\n\n# Recording...\nType 'Running ./example'\n...\nEnter\n\n# Cleanup\nHide\nType 'rm example'\nEnter\n```\n\n### Show\n\nThe `Show` command instructs VHS to begin capturing frames, again. It's useful\nafter a `Hide` command to resume frame recording for the output.\n\n```tape\nHide\nType \"You won't see this being typed.\"\nShow\nType \"You will see this being typed.\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <img width=\"600\" alt=\"Example of typing something while hidden\" src=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n</picture>\n\n### Screenshot\n\nThe `Screenshot` command captures the current frame (png format).\n\n```tape\n# At any point...\nScreenshot examples/screenshot.png\n```\n\n### Copy / Paste\n\nThe `Copy` and `Paste` copy and paste the string from clipboard.\n\n```tape\nCopy \"https://github.com/charmbracelet\"\nType \"open \"\nSleep 500ms\nPaste\n```\n\n### Env\n\n`Env` command sets the environment variable via key-value pair.\n\n```tape\nEnv HELLO \"WORLD\"\n\nType \"echo $HELLO\"\nEnter\nSleep 1s\n```\n\n### Source\n\nThe `source` command allows you to execute commands from another tape.\n\n```tape\nSource config.tape\n```\n\n---\n\n## Continuous Integration\n\nYou can hook up VHS to your CI pipeline to keep your GIFs up-to-date with\nthe official VHS GitHub Action:\n\n> [⚙️ charmbracelet/vhs-action](https://github.com/charmbracelet/vhs-action)\n\nVHS can also be used for integration testing. Use the `.txt` or `.ascii` output\nto generate golden files. Store these files in a git repository to ensure there\nare no diffs between runs of the tape file.\n\n```tape\nOutput golden.ascii\n```\n\n## Syntax Highlighting\n\nThere’s a tree-sitter grammar for `.tape` files available for editors that\nsupport syntax highlighting with tree-sitter:\n\n> [🌳 charmbracelet/tree-sitter-vhs](https://github.com/charmbracelet/tree-sitter-vhs)\n\nIt works great with Neovim, Emacs, and so on!\n\n## Contributing\n\nSee [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/vhs/contribute\n\n## Feedback\n\nWe’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)\n\n## License\n\n[MIT](https://github.com/charmbracelet/vhs/raw/main/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\">\n  <img\n    alt=\"The Charm logo\"\n    width=\"400\"\n    src=\"https://stuff.charm.sh/charm-badge.jpg\"\n  />\n</a>\n\nCharm热爱开源 • Charm loves open source\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "VHS",
+        "level": 1,
+        "markdown": "<p>\n  <img src=\"https://user-images.githubusercontent.com/42545625/198402537-12ca2f6c-0779-4eb8-a67c-8db9cb3df13c.png#gh-dark-mode-only\" width=\"500\" />\n  <img src=\"https://user-images.githubusercontent.com/42545625/198402542-a305f669-a05a-4d91-b18b-ca76e72b655a.png#gh-light-mode-only\" width=\"500\" />\n  <br>\n  <a href=\"https://github.com/charmbracelet/vhs/releases\"><img src=\"https://img.shields.io/github/release/charmbracelet/vhs.svg\" alt=\"Latest Release\"></a>\n  <a href=\"https://pkg.go.dev/github.com/charmbracelet/vhs?tab=doc\"><img src=\"https://godoc.org/github.com/golang/gddo?status.svg\" alt=\"Go Docs\"></a>\n  <a href=\"https://github.com/charmbracelet/vhs/actions\"><img src=\"https://github.com/charmbracelet/vhs/workflows/build/badge.svg\" alt=\"Build Status\"></a>\n</p>\n\nWrite terminal GIFs as code for integration testing and demoing your CLI tools.\n\n<img alt=\"Welcome to VHS\" src=\"https://stuff.charm.sh/vhs/examples/neofetch_3.gif\" width=\"600\" />\n\nThe above example was generated with VHS ([view source](./examples/neofetch/neofetch.tape)).\n\n## Tutorial\n\nTo get started, [install VHS](#installation) and create a new `.tape` file.\n\n```sh\nvhs new demo.tape\n```\n\nOpen the `.tape` file with your favorite `$EDITOR`.\n\n```sh\nvim demo.tape\n```\n\nTape files consist of a series of [commands](#vhs-command-reference). The commands are\ninstructions for VHS to perform on its virtual terminal. For a list of all\npossible commands see [the command reference](#vhs-command-reference).\n\n```tape",
+        "plainText": "Write terminal GIFs as code for integration testing and demoing your CLI tools. The above example was generated with VHS (view source). ## Tutorial To get started, install VHS and create a new .tape file. sh vhs new demo.tape Open the .tape file with your favorite $EDITOR. sh vim demo.tape Tape files consist of a series of commands. The commands are instructions for VHS to perform on its virtual terminal. For a list of all possible commands see the command reference. tape"
+      },
+      {
+        "title": "Tutorial",
+        "level": 2,
+        "markdown": "To get started, [install VHS](#installation) and create a new `.tape` file.\n\n```sh\nvhs new demo.tape\n```\n\nOpen the `.tape` file with your favorite `$EDITOR`.\n\n```sh\nvim demo.tape\n```\n\nTape files consist of a series of [commands](#vhs-command-reference). The commands are\ninstructions for VHS to perform on its virtual terminal. For a list of all\npossible commands see [the command reference](#vhs-command-reference).\n\n```tape",
+        "plainText": "To get started, install VHS and create a new .tape file. sh vhs new demo.tape Open the .tape file with your favorite $EDITOR. sh vim demo.tape Tape files consist of a series of commands. The commands are instructions for VHS to perform on its virtual terminal. For a list of all possible commands see the command reference. tape"
+      },
+      {
+        "title": "Where should we write the GIF?",
+        "level": 1,
+        "markdown": "Output demo.gif",
+        "plainText": "Output demo.gif"
+      },
+      {
+        "title": "Set up a 1200x600 terminal with 46px font.",
+        "level": 1,
+        "markdown": "Set FontSize 46\nSet Width 1200\nSet Height 600",
+        "plainText": "Set FontSize 46 Set Width 1200 Set Height 600"
+      },
+      {
+        "title": "Type a command in the terminal.",
+        "level": 1,
+        "markdown": "Type \"echo 'Welcome to VHS!'\"",
+        "plainText": "Type \"echo 'Welcome to VHS!'\""
+      },
+      {
+        "title": "Pause for dramatic effect...",
+        "level": 1,
+        "markdown": "Sleep 500ms",
+        "plainText": "Sleep 500ms"
+      },
+      {
+        "title": "Run the command by pressing enter.",
+        "level": 1,
+        "markdown": "Enter",
+        "plainText": "Enter"
+      },
+      {
+        "title": "Admire the output for a bit.",
+        "level": 1,
+        "markdown": "Sleep 5s\n```\n\nOnce you've finished, save the file and feed it into VHS.\n\n```sh\nvhs demo.tape\n```\n\nAll done! You should see a new file called `demo.gif` (or whatever you named\nthe `Output`) in the directory.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n  <img width=\"600\" alt=\"A GIF produced by the VHS code above\" src=\"https://stuff.charm.sh/vhs/examples/demo.gif\">\n</picture>\n\nFor more examples see the [`examples/`](https://github.com/charmbracelet/vhs/tree/main/examples) directory.\n\n## Installation\n\n> [!NOTE]\n> VHS requires [`ffmpeg`](https://ffmpeg.org) to be installed and available on your `PATH`.\n\nUse a package manager:\n\n```sh",
+        "plainText": "Sleep 5s Once you've finished, save the file and feed it into VHS. sh vhs demo.tape All done! You should see a new file called demo.gif (or whatever you named the Output) in the directory. For more examples see the examples/ directory. ## Installation > [!NOTE] > VHS requires ffmpeg to be installed and available on your PATH. Use a package manager: sh"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "> [!NOTE]\n> VHS requires [`ffmpeg`](https://ffmpeg.org) to be installed and available on your `PATH`.\n\nUse a package manager:\n\n```sh",
+        "plainText": "> [!NOTE] > VHS requires ffmpeg to be installed and available on your PATH. Use a package manager: sh"
+      },
+      {
+        "title": "macOS or Linux",
+        "level": 1,
+        "markdown": "brew install vhs",
+        "plainText": "brew install vhs"
+      },
+      {
+        "title": "Arch Linux (btw)",
+        "level": 1,
+        "markdown": "pacman -S vhs",
+        "plainText": "pacman -S vhs"
+      },
+      {
+        "title": "Nix",
+        "level": 1,
+        "markdown": "nix-env -iA nixpkgs.vhs",
+        "plainText": "nix-env -iA nixpkgs.vhs"
+      },
+      {
+        "title": "Windows using scoop",
+        "level": 1,
+        "markdown": "scoop install vhs\n```\n\nOr, use Docker to run VHS directly, dependencies included:\n\n```sh\ndocker run --rm -v $PWD:/vhs ghcr.io/charmbracelet/vhs <cassette>.tape\n```\n\nOr, download it:\n\n- [Packages][releases] are available in Debian and RPM formats\n- [Binaries][releases] are available for Linux, macOS, and Windows\n\nOr, just install it with `go`:\n\n```sh\ngo install github.com/charmbracelet/vhs@latest\n```\n\n<details>\n<summary>Windows, Debian, Ubuntu, Fedora, RHEL, Void Instructions</summary>\n\n- Debian / Ubuntu\n\n```sh",
+        "plainText": "scoop install vhs Or, use Docker to run VHS directly, dependencies included: sh docker run --rm -v $PWD:/vhs ghcr.io/charmbracelet/vhs .tape Or, download it: - [Packages][releases] are available in Debian and RPM formats - [Binaries][releases] are available for Linux, macOS, and Windows Or, just install it with go: sh go install github.com/charmbracelet/vhs@latest Windows, Debian, Ubuntu, Fedora, RHEL, Void Instructions - Debian / Ubuntu sh"
+      },
+      {
+        "title": "Debian/Ubuntu",
+        "level": 1,
+        "markdown": "sudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install vhs ffmpeg\n```\n\n- Fedora / RHEL\n\n```sh\necho '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install vhs ffmpeg\n```\n\n- Void\n\n```sh\nsudo xbps-install vhs\n```\n\n- Windows\n\n```sh\nwinget install charmbracelet.vhs",
+        "plainText": "sudo mkdir -p /etc/apt/keyrings curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg echo \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list sudo apt update && sudo apt install vhs ffmpeg - Fedora / RHEL sh echo '[charm] name=Charm baseurl=https://repo.charm.sh/yum/ enabled=1 gpgcheck=1 gpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo sudo yum install vhs ffmpeg - Void sh sudo xbps-install vhs - Windows sh winget install charmbracelet.vhs"
+      },
+      {
+        "title": "or scoop",
+        "level": 1,
+        "markdown": "scoop install vhs\n```\n\n</details>\n\n[releases]: https://github.com/charmbracelet/vhs/releases\n\n## Record Tapes\n\nVHS has the ability to generate tape files from your terminal actions!\n\nTo record to a tape file, run:\n\n```bash\nvhs record > cassette.tape\n```\n\nPerform any actions you want and then `exit` the terminal session to stop\nrecording. You may want to manually edit the generated `.tape` file to add\nsettings or modify actions. Then, you can generate the GIF:\n\n```bash\nvhs cassette.tape\n```\n\n## Publish Tapes\n\nVHS allows you to publish your GIFs to our servers for easy sharing with your\nfriends and colleagues. Specify which file you want to share, then use the\n`publish` sub-command to host it on `vhs.charm.sh`. The output will provide you\nwith links to share your GIF via browser, HTML, and Markdown.\n\n```bash\nvhs publish demo.gif\n```\n\n## The VHS Server\n\nVHS has an SSH server built in! When you self-host VHS you can access it as\nthough it were installed locally. VHS will have access to commands and\napplications on the host, so you don't need to install them on your machine.\n\nTo start the server run:\n\n```sh\nvhs serve\n```\n\n<details>\n<summary>Configuration Options</summary>\n\n- `VHS_PORT`: The port to listen on (`1976`)\n- `VHS_HOST`: The host to listen on (`localhost`)\n- `VHS_GID`: The Group ID to run the server as (current user's GID)\n- `VHS_UID`: The User ID to run the server as (current user's UID)\n- `VHS_KEY_PATH`: The path to the SSH key to use (`.ssh/vhs_ed25519`)\n- `VHS_AUTHORIZED_KEYS_PATH`: The path to the authorized keys file (empty, publicly accessible)\n\n</details>\n\nThen, simply access VHS from a different machine via `ssh`:\n\n```sh\nssh vhs.example.com < demo.tape > demo.gif\n```\n\n## VHS Command Reference\n\n> [!NOTE]\n> You can view all VHS documentation on the command line with `vhs manual`.\n\nThere are a few basic types of VHS commands:\n\n- [`Output <path>`](#output): specify file output\n- [`Require <program>`](#require): specify required programs for tape file\n- [`Set <Setting> Value`](#settings): set recording settings\n- [`Type \"<characters>\"`](#type): emulate typing\n- [`Left`](#arrow-keys) [`Right`](#arrow-keys) [`Up`](#arrow-keys) [`Down`](#arrow-keys): arrow keys\n- [`Backspace`](#backspace) [`Enter`](#enter) [`Tab`](#tab) [`Space`](#space): special keys\n- [`ScrollUp`](#scroll-up--down) [`ScrollDown`](#scroll-up--down): scroll terminal viewport\n- [`Ctrl[+Alt][+Shift]+<char>`](#ctrl): press control + key and/or modifier\n- [`Sleep <time>`](#sleep): wait for a certain amount of time\n- [`Wait[+Screen][+Line] /regex/`](#wait): wait for specific conditions\n- [`Hide`](#hide): hide commands from output\n- [`Show`](#show): stop hiding commands from output\n- [`Screenshot`](#screenshot): screenshot the current frame\n- [`Copy/Paste`](#copy--paste): copy and paste text from clipboard.\n- [`Source`](#source): source commands from another tape\n- [`Env <Key> Value`](#env): set environment variables\n\n### Output\n\nThe `Output` command allows you to specify the location and file format\nof the render. You can specify more than one output in a tape file which\nwill render them to the respective locations.\n\n```tape\nOutput out.gif\nOutput out.mp4\nOutput out.webm\nOutput frames/ # a directory of frames as a PNG sequence\n```\n\n### Require\n\nThe `Require` command allows you to specify dependencies for your tape file.\nThese are useful to fail early if a required program is missing from the\n`$PATH`, and it is certain that the VHS execution will not work as expected.\n\nRequire commands must be defined at the top of a tape file, before any non-\nsetting or non-output command.\n\n```tape",
+        "plainText": "scoop install vhs [releases]: https://github.com/charmbracelet/vhs/releases ## Record Tapes VHS has the ability to generate tape files from your terminal actions! To record to a tape file, run: bash vhs record > cassette.tape Perform any actions you want and then exit the terminal session to stop recording. You may want to manually edit the generated .tape file to add settings or modify actions. Then, you can generate the GIF: bash vhs cassette.tape ## Publish Tapes VHS allows you to publish your GIFs to our servers for easy sharing with your friends and colleagues. Specify which file you want to share, then use the publish sub-command to host it on vhs.charm.sh. The output will provide you with links to share your GIF via browser, HTML, and Markdown. bash vhs publish demo.gif ## The VHS Server VHS has an SSH server built in! When you self-host VHS you can access it as though it were installed locally. VHS will have access to commands and applications on the host, so you don't need to install them on your machine. To start the server run: sh vhs serve Configuration Options - VHS_PORT: The port to listen on (1976) - VHS_HOST: The host to listen on (localhost) - VHS_GID: The Group ID to run the server as (current user's GID) - VHS_UID: The User ID to run the server as (current user's UID) - VHS_KEY_PATH: The path to the SSH key to use (.ssh/vhs_ed25519) - VHS_AUTHORIZED_KEYS_PATH: The path to the authorized keys file (empty, publicly accessible) Then, simply access VHS from a different machine via ssh: sh ssh vhs.example.com demo.gif ## VHS Command Reference > [!NOTE] > You can view all VHS documentation on the command line with vhs manual. There are a few basic types of VHS commands: - Output : specify file output - Require : specify required programs for tape file - Set Value: set recording settings - Type \" \": emulate typing - Left Right Up Down: arrow keys - Backspace Enter Tab Space: special keys - ScrollUp ScrollDown: scroll terminal viewport - [Ctrl[+Alt][+Shift]+ ](#ctrl): press control + key and/or modifier - Sleep : wait for a certain amount of time - [Wait[+Screen][+Line] /regex/](#wait): wait for specific conditions - Hide: hide commands from output - Show: stop hiding commands from output - Screenshot: screenshot the current frame - Copy/Paste: copy and paste text from clipboard. - Source: source commands from another tape - Env Value: set environment variables ### Output The Output command allows you to specify the location and file format of the render. You can specify more than one output in a tape file which will render them to the respective locations. tape Output out.gif Output out.mp4 Output out.webm Output frames/ # a directory of frames as a PNG sequence ### Require The Require command allows you to specify dependencies for your tape file. These are useful to fail early if a required program is missing from the $PATH, and it is certain that the VHS execution will not work as expected. Require commands must be defined at the top of a tape file, before any non- setting or non-output command. tape"
+      },
+      {
+        "title": "Record Tapes",
+        "level": 2,
+        "markdown": "VHS has the ability to generate tape files from your terminal actions!\n\nTo record to a tape file, run:\n\n```bash\nvhs record > cassette.tape\n```\n\nPerform any actions you want and then `exit` the terminal session to stop\nrecording. You may want to manually edit the generated `.tape` file to add\nsettings or modify actions. Then, you can generate the GIF:\n\n```bash\nvhs cassette.tape\n```",
+        "plainText": "VHS has the ability to generate tape files from your terminal actions! To record to a tape file, run: bash vhs record > cassette.tape Perform any actions you want and then exit the terminal session to stop recording. You may want to manually edit the generated .tape file to add settings or modify actions. Then, you can generate the GIF: bash vhs cassette.tape"
+      },
+      {
+        "title": "Publish Tapes",
+        "level": 2,
+        "markdown": "VHS allows you to publish your GIFs to our servers for easy sharing with your\nfriends and colleagues. Specify which file you want to share, then use the\n`publish` sub-command to host it on `vhs.charm.sh`. The output will provide you\nwith links to share your GIF via browser, HTML, and Markdown.\n\n```bash\nvhs publish demo.gif\n```",
+        "plainText": "VHS allows you to publish your GIFs to our servers for easy sharing with your friends and colleagues. Specify which file you want to share, then use the publish sub-command to host it on vhs.charm.sh. The output will provide you with links to share your GIF via browser, HTML, and Markdown. bash vhs publish demo.gif"
+      },
+      {
+        "title": "The VHS Server",
+        "level": 2,
+        "markdown": "VHS has an SSH server built in! When you self-host VHS you can access it as\nthough it were installed locally. VHS will have access to commands and\napplications on the host, so you don't need to install them on your machine.\n\nTo start the server run:\n\n```sh\nvhs serve\n```\n\n<details>\n<summary>Configuration Options</summary>\n\n- `VHS_PORT`: The port to listen on (`1976`)\n- `VHS_HOST`: The host to listen on (`localhost`)\n- `VHS_GID`: The Group ID to run the server as (current user's GID)\n- `VHS_UID`: The User ID to run the server as (current user's UID)\n- `VHS_KEY_PATH`: The path to the SSH key to use (`.ssh/vhs_ed25519`)\n- `VHS_AUTHORIZED_KEYS_PATH`: The path to the authorized keys file (empty, publicly accessible)\n\n</details>\n\nThen, simply access VHS from a different machine via `ssh`:\n\n```sh\nssh vhs.example.com < demo.tape > demo.gif\n```",
+        "plainText": "VHS has an SSH server built in! When you self-host VHS you can access it as though it were installed locally. VHS will have access to commands and applications on the host, so you don't need to install them on your machine. To start the server run: sh vhs serve Configuration Options - VHS_PORT: The port to listen on (1976) - VHS_HOST: The host to listen on (localhost) - VHS_GID: The Group ID to run the server as (current user's GID) - VHS_UID: The User ID to run the server as (current user's UID) - VHS_KEY_PATH: The path to the SSH key to use (.ssh/vhs_ed25519) - VHS_AUTHORIZED_KEYS_PATH: The path to the authorized keys file (empty, publicly accessible) Then, simply access VHS from a different machine via ssh: sh ssh vhs.example.com demo.gif"
+      },
+      {
+        "title": "VHS Command Reference",
+        "level": 2,
+        "markdown": "> [!NOTE]\n> You can view all VHS documentation on the command line with `vhs manual`.\n\nThere are a few basic types of VHS commands:\n\n- [`Output <path>`](#output): specify file output\n- [`Require <program>`](#require): specify required programs for tape file\n- [`Set <Setting> Value`](#settings): set recording settings\n- [`Type \"<characters>\"`](#type): emulate typing\n- [`Left`](#arrow-keys) [`Right`](#arrow-keys) [`Up`](#arrow-keys) [`Down`](#arrow-keys): arrow keys\n- [`Backspace`](#backspace) [`Enter`](#enter) [`Tab`](#tab) [`Space`](#space): special keys\n- [`ScrollUp`](#scroll-up--down) [`ScrollDown`](#scroll-up--down): scroll terminal viewport\n- [`Ctrl[+Alt][+Shift]+<char>`](#ctrl): press control + key and/or modifier\n- [`Sleep <time>`](#sleep): wait for a certain amount of time\n- [`Wait[+Screen][+Line] /regex/`](#wait): wait for specific conditions\n- [`Hide`](#hide): hide commands from output\n- [`Show`](#show): stop hiding commands from output\n- [`Screenshot`](#screenshot): screenshot the current frame\n- [`Copy/Paste`](#copy--paste): copy and paste text from clipboard.\n- [`Source`](#source): source commands from another tape\n- [`Env <Key> Value`](#env): set environment variables\n\n### Output\n\nThe `Output` command allows you to specify the location and file format\nof the render. You can specify more than one output in a tape file which\nwill render them to the respective locations.\n\n```tape\nOutput out.gif\nOutput out.mp4\nOutput out.webm\nOutput frames/ # a directory of frames as a PNG sequence\n```\n\n### Require\n\nThe `Require` command allows you to specify dependencies for your tape file.\nThese are useful to fail early if a required program is missing from the\n`$PATH`, and it is certain that the VHS execution will not work as expected.\n\nRequire commands must be defined at the top of a tape file, before any non-\nsetting or non-output command.\n\n```tape",
+        "plainText": "> [!NOTE] > You can view all VHS documentation on the command line with vhs manual. There are a few basic types of VHS commands: - Output : specify file output - Require : specify required programs for tape file - Set Value: set recording settings - Type \" \": emulate typing - Left Right Up Down: arrow keys - Backspace Enter Tab Space: special keys - ScrollUp ScrollDown: scroll terminal viewport - [Ctrl[+Alt][+Shift]+ ](#ctrl): press control + key and/or modifier - Sleep : wait for a certain amount of time - [Wait[+Screen][+Line] /regex/](#wait): wait for specific conditions - Hide: hide commands from output - Show: stop hiding commands from output - Screenshot: screenshot the current frame - Copy/Paste: copy and paste text from clipboard. - Source: source commands from another tape - Env Value: set environment variables ### Output The Output command allows you to specify the location and file format of the render. You can specify more than one output in a tape file which will render them to the respective locations. tape Output out.gif Output out.mp4 Output out.webm Output frames/ # a directory of frames as a PNG sequence ### Require The Require command allows you to specify dependencies for your tape file. These are useful to fail early if a required program is missing from the $PATH, and it is certain that the VHS execution will not work as expected. Require commands must be defined at the top of a tape file, before any non- setting or non-output command. tape"
+      },
+      {
+        "title": "Output",
+        "level": 3,
+        "markdown": "The `Output` command allows you to specify the location and file format\nof the render. You can specify more than one output in a tape file which\nwill render them to the respective locations.\n\n```tape\nOutput out.gif\nOutput out.mp4\nOutput out.webm\nOutput frames/ # a directory of frames as a PNG sequence\n```",
+        "plainText": "The Output command allows you to specify the location and file format of the render. You can specify more than one output in a tape file which will render them to the respective locations. tape Output out.gif Output out.mp4 Output out.webm Output frames/ # a directory of frames as a PNG sequence"
+      },
+      {
+        "title": "Require",
+        "level": 3,
+        "markdown": "The `Require` command allows you to specify dependencies for your tape file.\nThese are useful to fail early if a required program is missing from the\n`$PATH`, and it is certain that the VHS execution will not work as expected.\n\nRequire commands must be defined at the top of a tape file, before any non-\nsetting or non-output command.\n\n```tape",
+        "plainText": "The Require command allows you to specify dependencies for your tape file. These are useful to fail early if a required program is missing from the $PATH, and it is certain that the VHS execution will not work as expected. Require commands must be defined at the top of a tape file, before any non- setting or non-output command. tape"
+      },
+      {
+        "title": "A tape file that requires gum and glow to be in the $PATH",
+        "level": 1,
+        "markdown": "Require gum\nRequire glow\n```\n\n### Settings\n\nThe `Set` command allows you to change global aspects of the terminal, such as\nthe font settings, window dimensions, and GIF output location.\n\nSetting must be administered at the top of the tape file. Any setting (except\n`TypingSpeed`) applied after a non-setting or non-output command will be\nignored.\n\n#### Set Shell\n\nSet the shell with the `Set Shell <shell>` command\n\n```tape\nSet Shell fish\n```\n\n#### Set Font Size\n\nSet the font size with the `Set FontSize <number>` command.\n\n```tape\nSet FontSize 10\nSet FontSize 20\nSet FontSize 40\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 10 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 20 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 40 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n</picture>\n\n#### Set Font Family\n\nSet the font family with the `Set FontFamily \"<font>\"` command\n\n```tape\nSet FontFamily \"Monoflow\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <img width=\"600\" alt=\"Example of changing the font family to Monoflow\" src=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n</picture>\n\n#### Set Width\n\nSet the width of the terminal with the `Set Width` command.\n\n```tape\nSet Width 300\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <img width=\"300\" alt=\"Example of changing the width of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n</picture>\n\n#### Set Height\n\nSet the height of the terminal with the `Set Height` command.\n\n```tape\nSet Height 1000\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <img width=\"300\" alt=\"Example of changing the height of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n</picture>\n\n#### Set Columns\n\nSet the width of the terminal in columns (character cells) with the `Set\nColumns` command. VHS derives the final pixel width from the current font\nsettings (`FontSize`, `FontFamily`, `LetterSpacing`) plus `Padding`/`Margin`.\n\n```tape\nSet Columns 100\n```\n\n`Set Columns` cannot be combined with `Set Width` — use one or the other to\ncontrol the terminal's width. It can be freely combined with `Set Height`\nor `Set Rows` to control height.\n\n#### Set Rows\n\nSet the height of the terminal in rows (character cells) with the `Set Rows`\ncommand. VHS derives the final pixel height from the current font settings\n(`FontSize`, `FontFamily`, `LineHeight`) plus `Padding`/`Margin`/`WindowBar`.\n\n```tape\nSet Rows 40\n```\n\n`Set Rows` cannot be combined with `Set Height` — use one or the other to\ncontrol the terminal's height. It can be freely combined with `Set Width`\nor `Set Columns` to control width.\n\n#### Set Letter Spacing\n\nSet the spacing between letters (tracking) with the `Set LetterSpacing`\nCommand.\n\n```tape\nSet LetterSpacing 20\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <img width=\"600\" alt=\"Example of changing the letter spacing to 20 pixels between characters\" src=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n</picture>\n\n#### Set Line Height\n\nSet the spacing between lines with the `Set LineHeight` Command.\n\n```tape\nSet LineHeight 1.8\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <img width=\"600\" alt=\"Example of changing the line height to 1.8\" src=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n</picture>\n\n#### Set Typing Speed\n\n```tape\nSet TypingSpeed 500ms # 500ms\nSet TypingSpeed 1s    # 1s\n```\n\nSet the typing speed of seconds per key press. For example, a typing speed of\n`0.1` would result in a `0.1s` (`100ms`) delay between each character being typed.\n\nThis setting can also be overwritten per command with the `@<time>` syntax.\n\n```tape\nSet TypingSpeed 0.1\nType \"100ms delay per character\"\nType@500ms \"500ms delay per character\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n</picture>\n\n#### Set Theme\n\nSet the theme of the terminal with the `Set Theme` command. The theme value\nshould be a JSON string with the base 16 colors and foreground + background.\n\n```tape\nSet Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" }\n```\n\n<img alt=\"Example of changing the theme to Whimsy\" src=\"https://stuff.charm.sh/vhs/examples/theme.gif\" width=\"600\" />\n\nYou can also set themes by name:\n\n```tape\nSet Theme \"Catppuccin Frappe\"\n```\n\nSee the full list by running `vhs themes`, or in [THEMES.md](./THEMES.md).\n\n#### Set Padding\n\nSet the padding (in pixels) of the terminal frame with the `Set Padding`\ncommand.\n\n```tape\nSet Padding 0\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <img width=\"600\" alt=\"Example of setting the padding\" src=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n</picture>\n\n#### Set Margin\n\nSet the margin (in pixels) of the video with the `Set Margin` command.\n\n```tape\nSet Margin 60\nSet MarginFill \"#6B50FF\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n</picture>\n\n#### Set Window Bar\n\nSet the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the `Set WindowBar` command.\n\n```tape\nSet WindowBar Colorful\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n</picture>\n\n#### Set Border Radius\n\nSet the border radius (in pixels) of the terminal window with the `Set BorderRadius` command.\n\n```tape",
+        "plainText": "Require gum Require glow ### Settings The Set command allows you to change global aspects of the terminal, such as the font settings, window dimensions, and GIF output location. Setting must be administered at the top of the tape file. Any setting (except TypingSpeed) applied after a non-setting or non-output command will be ignored. #### Set Shell Set the shell with the Set Shell command tape Set Shell fish #### Set Font Size Set the font size with the Set FontSize command. tape Set FontSize 10 Set FontSize 20 Set FontSize 40 #### Set Font Family Set the font family with the Set FontFamily \" \" command tape Set FontFamily \"Monoflow\" #### Set Width Set the width of the terminal with the Set Width command. tape Set Width 300 #### Set Height Set the height of the terminal with the Set Height command. tape Set Height 1000 #### Set Columns Set the width of the terminal in columns (character cells) with the Set Columns command. VHS derives the final pixel width from the current font settings (FontSize, FontFamily, LetterSpacing) plus Padding/Margin. tape Set Columns 100 Set Columns cannot be combined with Set Width — use one or the other to control the terminal's width. It can be freely combined with Set Height or Set Rows to control height. #### Set Rows Set the height of the terminal in rows (character cells) with the Set Rows command. VHS derives the final pixel height from the current font settings (FontSize, FontFamily, LineHeight) plus Padding/Margin/WindowBar. tape Set Rows 40 Set Rows cannot be combined with Set Height — use one or the other to control the terminal's height. It can be freely combined with Set Width or Set Columns to control width. #### Set Letter Spacing Set the spacing between letters (tracking) with the Set LetterSpacing Command. tape Set LetterSpacing 20 #### Set Line Height Set the spacing between lines with the Set LineHeight Command. tape Set LineHeight 1.8 #### Set Typing Speed tape Set TypingSpeed 500ms # 500ms Set TypingSpeed 1s # 1s Set the typing speed of seconds per key press. For example, a typing speed of 0.1 would result in a 0.1s (100ms) delay between each character being typed. This setting can also be overwritten per command with the @ syntax. tape Set TypingSpeed 0.1 Type \"100ms delay per character\" Type@500ms \"500ms delay per character\" #### Set Theme Set the theme of the terminal with the Set Theme command. The theme value should be a JSON string with the base 16 colors and foreground + background. tape Set Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" } You can also set themes by name: tape Set Theme \"Catppuccin Frappe\" See the full list by running vhs themes, or in THEMES.md. #### Set Padding Set the padding (in pixels) of the terminal frame with the Set Padding command. tape Set Padding 0 #### Set Margin Set the margin (in pixels) of the video with the Set Margin command. tape Set Margin 60 Set MarginFill \"#6B50FF\" #### Set Window Bar Set the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the Set WindowBar command. tape Set WindowBar Colorful #### Set Border Radius Set the border radius (in pixels) of the terminal window with the Set BorderRadius command. tape"
+      },
+      {
+        "title": "Settings",
+        "level": 3,
+        "markdown": "The `Set` command allows you to change global aspects of the terminal, such as\nthe font settings, window dimensions, and GIF output location.\n\nSetting must be administered at the top of the tape file. Any setting (except\n`TypingSpeed`) applied after a non-setting or non-output command will be\nignored.\n\n#### Set Shell\n\nSet the shell with the `Set Shell <shell>` command\n\n```tape\nSet Shell fish\n```\n\n#### Set Font Size\n\nSet the font size with the `Set FontSize <number>` command.\n\n```tape\nSet FontSize 10\nSet FontSize 20\nSet FontSize 40\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 10 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 20 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 40 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n</picture>\n\n#### Set Font Family\n\nSet the font family with the `Set FontFamily \"<font>\"` command\n\n```tape\nSet FontFamily \"Monoflow\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <img width=\"600\" alt=\"Example of changing the font family to Monoflow\" src=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n</picture>\n\n#### Set Width\n\nSet the width of the terminal with the `Set Width` command.\n\n```tape\nSet Width 300\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <img width=\"300\" alt=\"Example of changing the width of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n</picture>\n\n#### Set Height\n\nSet the height of the terminal with the `Set Height` command.\n\n```tape\nSet Height 1000\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <img width=\"300\" alt=\"Example of changing the height of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n</picture>\n\n#### Set Columns\n\nSet the width of the terminal in columns (character cells) with the `Set\nColumns` command. VHS derives the final pixel width from the current font\nsettings (`FontSize`, `FontFamily`, `LetterSpacing`) plus `Padding`/`Margin`.\n\n```tape\nSet Columns 100\n```\n\n`Set Columns` cannot be combined with `Set Width` — use one or the other to\ncontrol the terminal's width. It can be freely combined with `Set Height`\nor `Set Rows` to control height.\n\n#### Set Rows\n\nSet the height of the terminal in rows (character cells) with the `Set Rows`\ncommand. VHS derives the final pixel height from the current font settings\n(`FontSize`, `FontFamily`, `LineHeight`) plus `Padding`/`Margin`/`WindowBar`.\n\n```tape\nSet Rows 40\n```\n\n`Set Rows` cannot be combined with `Set Height` — use one or the other to\ncontrol the terminal's height. It can be freely combined with `Set Width`\nor `Set Columns` to control width.\n\n#### Set Letter Spacing\n\nSet the spacing between letters (tracking) with the `Set LetterSpacing`\nCommand.\n\n```tape\nSet LetterSpacing 20\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <img width=\"600\" alt=\"Example of changing the letter spacing to 20 pixels between characters\" src=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n</picture>\n\n#### Set Line Height\n\nSet the spacing between lines with the `Set LineHeight` Command.\n\n```tape\nSet LineHeight 1.8\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <img width=\"600\" alt=\"Example of changing the line height to 1.8\" src=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n</picture>\n\n#### Set Typing Speed\n\n```tape\nSet TypingSpeed 500ms # 500ms\nSet TypingSpeed 1s    # 1s\n```\n\nSet the typing speed of seconds per key press. For example, a typing speed of\n`0.1` would result in a `0.1s` (`100ms`) delay between each character being typed.\n\nThis setting can also be overwritten per command with the `@<time>` syntax.\n\n```tape\nSet TypingSpeed 0.1\nType \"100ms delay per character\"\nType@500ms \"500ms delay per character\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n</picture>\n\n#### Set Theme\n\nSet the theme of the terminal with the `Set Theme` command. The theme value\nshould be a JSON string with the base 16 colors and foreground + background.\n\n```tape\nSet Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" }\n```\n\n<img alt=\"Example of changing the theme to Whimsy\" src=\"https://stuff.charm.sh/vhs/examples/theme.gif\" width=\"600\" />\n\nYou can also set themes by name:\n\n```tape\nSet Theme \"Catppuccin Frappe\"\n```\n\nSee the full list by running `vhs themes`, or in [THEMES.md](./THEMES.md).\n\n#### Set Padding\n\nSet the padding (in pixels) of the terminal frame with the `Set Padding`\ncommand.\n\n```tape\nSet Padding 0\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <img width=\"600\" alt=\"Example of setting the padding\" src=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n</picture>\n\n#### Set Margin\n\nSet the margin (in pixels) of the video with the `Set Margin` command.\n\n```tape\nSet Margin 60\nSet MarginFill \"#6B50FF\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n</picture>\n\n#### Set Window Bar\n\nSet the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the `Set WindowBar` command.\n\n```tape\nSet WindowBar Colorful\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n</picture>\n\n#### Set Border Radius\n\nSet the border radius (in pixels) of the terminal window with the `Set BorderRadius` command.\n\n```tape",
+        "plainText": "The Set command allows you to change global aspects of the terminal, such as the font settings, window dimensions, and GIF output location. Setting must be administered at the top of the tape file. Any setting (except TypingSpeed) applied after a non-setting or non-output command will be ignored. #### Set Shell Set the shell with the Set Shell command tape Set Shell fish #### Set Font Size Set the font size with the Set FontSize command. tape Set FontSize 10 Set FontSize 20 Set FontSize 40 #### Set Font Family Set the font family with the Set FontFamily \" \" command tape Set FontFamily \"Monoflow\" #### Set Width Set the width of the terminal with the Set Width command. tape Set Width 300 #### Set Height Set the height of the terminal with the Set Height command. tape Set Height 1000 #### Set Columns Set the width of the terminal in columns (character cells) with the Set Columns command. VHS derives the final pixel width from the current font settings (FontSize, FontFamily, LetterSpacing) plus Padding/Margin. tape Set Columns 100 Set Columns cannot be combined with Set Width — use one or the other to control the terminal's width. It can be freely combined with Set Height or Set Rows to control height. #### Set Rows Set the height of the terminal in rows (character cells) with the Set Rows command. VHS derives the final pixel height from the current font settings (FontSize, FontFamily, LineHeight) plus Padding/Margin/WindowBar. tape Set Rows 40 Set Rows cannot be combined with Set Height — use one or the other to control the terminal's height. It can be freely combined with Set Width or Set Columns to control width. #### Set Letter Spacing Set the spacing between letters (tracking) with the Set LetterSpacing Command. tape Set LetterSpacing 20 #### Set Line Height Set the spacing between lines with the Set LineHeight Command. tape Set LineHeight 1.8 #### Set Typing Speed tape Set TypingSpeed 500ms # 500ms Set TypingSpeed 1s # 1s Set the typing speed of seconds per key press. For example, a typing speed of 0.1 would result in a 0.1s (100ms) delay between each character being typed. This setting can also be overwritten per command with the @ syntax. tape Set TypingSpeed 0.1 Type \"100ms delay per character\" Type@500ms \"500ms delay per character\" #### Set Theme Set the theme of the terminal with the Set Theme command. The theme value should be a JSON string with the base 16 colors and foreground + background. tape Set Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" } You can also set themes by name: tape Set Theme \"Catppuccin Frappe\" See the full list by running vhs themes, or in THEMES.md. #### Set Padding Set the padding (in pixels) of the terminal frame with the Set Padding command. tape Set Padding 0 #### Set Margin Set the margin (in pixels) of the video with the Set Margin command. tape Set Margin 60 Set MarginFill \"#6B50FF\" #### Set Window Bar Set the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the Set WindowBar command. tape Set WindowBar Colorful #### Set Border Radius Set the border radius (in pixels) of the terminal window with the Set BorderRadius command. tape"
+      },
+      {
+        "title": "Set Shell",
+        "level": 4,
+        "markdown": "Set the shell with the `Set Shell <shell>` command\n\n```tape\nSet Shell fish\n```",
+        "plainText": "Set the shell with the Set Shell command tape Set Shell fish"
+      },
+      {
+        "title": "Set Font Size",
+        "level": 4,
+        "markdown": "Set the font size with the `Set FontSize <number>` command.\n\n```tape\nSet FontSize 10\nSet FontSize 20\nSet FontSize 40\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 10 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-10.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 20 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-20.gif\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n  <img width=\"600\" alt=\"Example of setting the font size to 40 pixels\" src=\"https://stuff.charm.sh/vhs/examples/font-size-40.gif\">\n</picture>",
+        "plainText": "Set the font size with the Set FontSize command. tape Set FontSize 10 Set FontSize 20 Set FontSize 40"
+      },
+      {
+        "title": "Set Font Family",
+        "level": 4,
+        "markdown": "Set the font family with the `Set FontFamily \"<font>\"` command\n\n```tape\nSet FontFamily \"Monoflow\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n  <img width=\"600\" alt=\"Example of changing the font family to Monoflow\" src=\"https://stuff.charm.sh/vhs/examples/font-family.gif\">\n</picture>",
+        "plainText": "Set the font family with the Set FontFamily \" \" command tape Set FontFamily \"Monoflow\""
+      },
+      {
+        "title": "Set Width",
+        "level": 4,
+        "markdown": "Set the width of the terminal with the `Set Width` command.\n\n```tape\nSet Width 300\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n  <img width=\"300\" alt=\"Example of changing the width of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/width.gif\">\n</picture>",
+        "plainText": "Set the width of the terminal with the Set Width command. tape Set Width 300"
+      },
+      {
+        "title": "Set Height",
+        "level": 4,
+        "markdown": "Set the height of the terminal with the `Set Height` command.\n\n```tape\nSet Height 1000\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n  <img width=\"300\" alt=\"Example of changing the height of the terminal\" src=\"https://stuff.charm.sh/vhs/examples/height.gif\">\n</picture>",
+        "plainText": "Set the height of the terminal with the Set Height command. tape Set Height 1000"
+      },
+      {
+        "title": "Set Columns",
+        "level": 4,
+        "markdown": "Set the width of the terminal in columns (character cells) with the `Set\nColumns` command. VHS derives the final pixel width from the current font\nsettings (`FontSize`, `FontFamily`, `LetterSpacing`) plus `Padding`/`Margin`.\n\n```tape\nSet Columns 100\n```\n\n`Set Columns` cannot be combined with `Set Width` — use one or the other to\ncontrol the terminal's width. It can be freely combined with `Set Height`\nor `Set Rows` to control height.",
+        "plainText": "Set the width of the terminal in columns (character cells) with the Set Columns command. VHS derives the final pixel width from the current font settings (FontSize, FontFamily, LetterSpacing) plus Padding/Margin. tape Set Columns 100 Set Columns cannot be combined with Set Width — use one or the other to control the terminal's width. It can be freely combined with Set Height or Set Rows to control height."
+      },
+      {
+        "title": "Set Rows",
+        "level": 4,
+        "markdown": "Set the height of the terminal in rows (character cells) with the `Set Rows`\ncommand. VHS derives the final pixel height from the current font settings\n(`FontSize`, `FontFamily`, `LineHeight`) plus `Padding`/`Margin`/`WindowBar`.\n\n```tape\nSet Rows 40\n```\n\n`Set Rows` cannot be combined with `Set Height` — use one or the other to\ncontrol the terminal's height. It can be freely combined with `Set Width`\nor `Set Columns` to control width.",
+        "plainText": "Set the height of the terminal in rows (character cells) with the Set Rows command. VHS derives the final pixel height from the current font settings (FontSize, FontFamily, LineHeight) plus Padding/Margin/WindowBar. tape Set Rows 40 Set Rows cannot be combined with Set Height — use one or the other to control the terminal's height. It can be freely combined with Set Width or Set Columns to control width."
+      },
+      {
+        "title": "Set Letter Spacing",
+        "level": 4,
+        "markdown": "Set the spacing between letters (tracking) with the `Set LetterSpacing`\nCommand.\n\n```tape\nSet LetterSpacing 20\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n  <img width=\"600\" alt=\"Example of changing the letter spacing to 20 pixels between characters\" src=\"https://stuff.charm.sh/vhs/examples/letter-spacing.gif\">\n</picture>",
+        "plainText": "Set the spacing between letters (tracking) with the Set LetterSpacing Command. tape Set LetterSpacing 20"
+      },
+      {
+        "title": "Set Line Height",
+        "level": 4,
+        "markdown": "Set the spacing between lines with the `Set LineHeight` Command.\n\n```tape\nSet LineHeight 1.8\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n  <img width=\"600\" alt=\"Example of changing the line height to 1.8\" src=\"https://stuff.charm.sh/vhs/examples/line-height.gif\">\n</picture>",
+        "plainText": "Set the spacing between lines with the Set LineHeight Command. tape Set LineHeight 1.8"
+      },
+      {
+        "title": "Set Typing Speed",
+        "level": 4,
+        "markdown": "```tape\nSet TypingSpeed 500ms # 500ms\nSet TypingSpeed 1s    # 1s\n```\n\nSet the typing speed of seconds per key press. For example, a typing speed of\n`0.1` would result in a `0.1s` (`100ms`) delay between each character being typed.\n\nThis setting can also be overwritten per command with the `@<time>` syntax.\n\n```tape\nSet TypingSpeed 0.1\nType \"100ms delay per character\"\nType@500ms \"500ms delay per character\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/typing-speed.gif\">\n</picture>",
+        "plainText": "tape Set TypingSpeed 500ms # 500ms Set TypingSpeed 1s # 1s Set the typing speed of seconds per key press. For example, a typing speed of 0.1 would result in a 0.1s (100ms) delay between each character being typed. This setting can also be overwritten per command with the @ syntax. tape Set TypingSpeed 0.1 Type \"100ms delay per character\" Type@500ms \"500ms delay per character\""
+      },
+      {
+        "title": "Set Theme",
+        "level": 4,
+        "markdown": "Set the theme of the terminal with the `Set Theme` command. The theme value\nshould be a JSON string with the base 16 colors and foreground + background.\n\n```tape\nSet Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" }\n```\n\n<img alt=\"Example of changing the theme to Whimsy\" src=\"https://stuff.charm.sh/vhs/examples/theme.gif\" width=\"600\" />\n\nYou can also set themes by name:\n\n```tape\nSet Theme \"Catppuccin Frappe\"\n```\n\nSee the full list by running `vhs themes`, or in [THEMES.md](./THEMES.md).",
+        "plainText": "Set the theme of the terminal with the Set Theme command. The theme value should be a JSON string with the base 16 colors and foreground + background. tape Set Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" } You can also set themes by name: tape Set Theme \"Catppuccin Frappe\" See the full list by running vhs themes, or in THEMES.md."
+      },
+      {
+        "title": "Set Padding",
+        "level": 4,
+        "markdown": "Set the padding (in pixels) of the terminal frame with the `Set Padding`\ncommand.\n\n```tape\nSet Padding 0\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n  <img width=\"600\" alt=\"Example of setting the padding\" src=\"https://stuff.charm.sh/vhs/examples/padding.gif\">\n</picture>",
+        "plainText": "Set the padding (in pixels) of the terminal frame with the Set Padding command. tape Set Padding 0"
+      },
+      {
+        "title": "Set Margin",
+        "level": 4,
+        "markdown": "Set the margin (in pixels) of the video with the `Set Margin` command.\n\n```tape\nSet Margin 60\nSet MarginFill \"#6B50FF\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-1miKMtNHenh7O4sv76TMwG.gif\">\n</picture>",
+        "plainText": "Set the margin (in pixels) of the video with the Set Margin command. tape Set Margin 60 Set MarginFill \"#6B50FF\""
+      },
+      {
+        "title": "Set Window Bar",
+        "level": 4,
+        "markdown": "Set the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the `Set WindowBar` command.\n\n```tape\nSet WindowBar Colorful\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n  <img width=\"600\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4VgviCu38DbaGtbRzhtOUI.gif\">\n</picture>",
+        "plainText": "Set the type of window bar (Colorful, ColorfulRight, Rings, RingsRight) on the terminal window with the Set WindowBar command. tape Set WindowBar Colorful"
+      },
+      {
+        "title": "Set Border Radius",
+        "level": 4,
+        "markdown": "Set the border radius (in pixels) of the terminal window with the `Set BorderRadius` command.\n\n```tape",
+        "plainText": "Set the border radius (in pixels) of the terminal window with the Set BorderRadius command. tape"
+      },
+      {
+        "title": "You'll likely want to add a Margin + MarginFill if you use BorderRadius.",
+        "level": 1,
+        "markdown": "Set Margin 20\nSet MarginFill \"#674EFF\"\nSet BorderRadius 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n  <img width=\"400\" alt=\"Example of setting the margin\" src=\"https://vhs.charm.sh/vhs-4nYoy6IsUKmleJANG7N1BH.gif\">\n</picture>\n\n#### Set Framerate\n\nSet the rate at which VHS captures frames with the `Set Framerate` command.\n\n```tape\nSet Framerate 60\n```\n\n#### Set Playback Speed\n\nSet the playback speed of the final render.\n\n```tape\nSet PlaybackSpeed 0.5 # Make output 2 times slower\nSet PlaybackSpeed 1.0 # Keep output at normal speed (default)\nSet PlaybackSpeed 2.0 # Make output 2 times faster\n```\n\n#### Set Loop Offset\n\nSet the offset for when the GIF loop should begin. This allows you to make the\nfirst frame of the GIF (generally used for previews) more interesting.\n\n```tape\nSet LoopOffset 5 # Start the GIF at the 5th frame\nSet LoopOffset 50% # Start the GIF halfway through\n```\n\n#### Set Cursor Blink\n\nSet whether the cursor should blink. Enabled by default.\n\n```tape\nSet CursorBlink false\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <img width=\"600\" alt=\"Example of setting the cursor blink.\" src=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n</picture>\n\n### Type\n\nUse `Type` to emulate key presses. That is, you can use `Type` to script typing\nin a terminal. Type is handy for both entering commands and interacting with\nprompts and TUIs in the terminal. The command takes a string argument of the\ncharacters to type.\n\nYou can set the standard typing speed with [`Set TypingSpeed`](#set-typing-speed)\nand override it in places with a `@time` argument.\n\n```tape",
+        "plainText": "Set Margin 20 Set MarginFill \"#674EFF\" Set BorderRadius 10 #### Set Framerate Set the rate at which VHS captures frames with the Set Framerate command. tape Set Framerate 60 #### Set Playback Speed Set the playback speed of the final render. tape Set PlaybackSpeed 0.5 # Make output 2 times slower Set PlaybackSpeed 1.0 # Keep output at normal speed (default) Set PlaybackSpeed 2.0 # Make output 2 times faster #### Set Loop Offset Set the offset for when the GIF loop should begin. This allows you to make the first frame of the GIF (generally used for previews) more interesting. tape Set LoopOffset 5 # Start the GIF at the 5th frame Set LoopOffset 50% # Start the GIF halfway through #### Set Cursor Blink Set whether the cursor should blink. Enabled by default. tape Set CursorBlink false ### Type Use Type to emulate key presses. That is, you can use Type to script typing in a terminal. Type is handy for both entering commands and interacting with prompts and TUIs in the terminal. The command takes a string argument of the characters to type. You can set the standard typing speed with Set TypingSpeed and override it in places with a @time argument. tape"
+      },
+      {
+        "title": "Set Framerate",
+        "level": 4,
+        "markdown": "Set the rate at which VHS captures frames with the `Set Framerate` command.\n\n```tape\nSet Framerate 60\n```",
+        "plainText": "Set the rate at which VHS captures frames with the Set Framerate command. tape Set Framerate 60"
+      },
+      {
+        "title": "Set Playback Speed",
+        "level": 4,
+        "markdown": "Set the playback speed of the final render.\n\n```tape\nSet PlaybackSpeed 0.5 # Make output 2 times slower\nSet PlaybackSpeed 1.0 # Keep output at normal speed (default)\nSet PlaybackSpeed 2.0 # Make output 2 times faster\n```",
+        "plainText": "Set the playback speed of the final render. tape Set PlaybackSpeed 0.5 # Make output 2 times slower Set PlaybackSpeed 1.0 # Keep output at normal speed (default) Set PlaybackSpeed 2.0 # Make output 2 times faster"
+      },
+      {
+        "title": "Set Loop Offset",
+        "level": 4,
+        "markdown": "Set the offset for when the GIF loop should begin. This allows you to make the\nfirst frame of the GIF (generally used for previews) more interesting.\n\n```tape\nSet LoopOffset 5 # Start the GIF at the 5th frame\nSet LoopOffset 50% # Start the GIF halfway through\n```",
+        "plainText": "Set the offset for when the GIF loop should begin. This allows you to make the first frame of the GIF (generally used for previews) more interesting. tape Set LoopOffset 5 # Start the GIF at the 5th frame Set LoopOffset 50% # Start the GIF halfway through"
+      },
+      {
+        "title": "Set Cursor Blink",
+        "level": 4,
+        "markdown": "Set whether the cursor should blink. Enabled by default.\n\n```tape\nSet CursorBlink false\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n  <img width=\"600\" alt=\"Example of setting the cursor blink.\" src=\"https://vhs.charm.sh/vhs-3rMCb80VEkaDdTOJMCrxKy.gif\">\n</picture>",
+        "plainText": "Set whether the cursor should blink. Enabled by default. tape Set CursorBlink false"
+      },
+      {
+        "title": "Type",
+        "level": 3,
+        "markdown": "Use `Type` to emulate key presses. That is, you can use `Type` to script typing\nin a terminal. Type is handy for both entering commands and interacting with\nprompts and TUIs in the terminal. The command takes a string argument of the\ncharacters to type.\n\nYou can set the standard typing speed with [`Set TypingSpeed`](#set-typing-speed)\nand override it in places with a `@time` argument.\n\n```tape",
+        "plainText": "Use Type to emulate key presses. That is, you can use Type to script typing in a terminal. Type is handy for both entering commands and interacting with prompts and TUIs in the terminal. The command takes a string argument of the characters to type. You can set the standard typing speed with Set TypingSpeed and override it in places with a @time argument. tape"
+      },
+      {
+        "title": "Type something",
+        "level": 1,
+        "markdown": "Type \"Whatever you want\"",
+        "plainText": "Type \"Whatever you want\""
+      },
+      {
+        "title": "Type something really slowly!",
+        "level": 1,
+        "markdown": "Type@500ms \"Slow down there, partner.\"\n```\n\nEscape single and double quotes with backticks.\n\n```tape\nType `VAR=\"Escaped\"`\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n  <img width=\"600\" alt=\"Example of using the Type command in VHS\" src=\"https://stuff.charm.sh/vhs/examples/type.gif\">\n</picture>\n\n### Keys\n\nKey commands take an optional `@time` and optional repeat `count` for repeating\nthe key press every interval of `<time>`.\n\n```\nKey[@<time>] [count]\n```\n\n#### Backspace\n\nPress the backspace key with the `Backspace` command.\n\n```tape\nBackspace 18\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Backspace key 18 times\" src=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n</picture>\n\n#### Ctrl\n\nYou can access the control modifier and send control sequences with the `Ctrl`\ncommand.\n\n```tape\nCtrl+R\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Ctrl+R key to reverse search\" src=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n</picture>\n\n#### Enter\n\nPress the enter key with the `Enter` command.\n\n```tape\nEnter 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Enter key twice\" src=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n</picture>\n\n#### Arrow Keys\n\nPress any of the arrow keys with the `Up`, `Down`, `Left`, `Right` commands.\n\n```tape\nUp 2\nDown 2\nLeft\nRight\nLeft\nRight\nType \"B\"\nType \"A\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <img width=\"600\" alt=\"Example of pressing the arrow keys to navigate text\" src=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n</picture>\n\n#### Tab\n\nEnter a tab with the `Tab` command.\n\n```tape\nTab@500ms 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <img width=\"600\" alt=\"Example of pressing the tab key twice for autocomplete\" src=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n</picture>\n\n#### Space\n\nPress the space bar with the `Space` command.\n\n```tape\nSpace 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <img width=\"600\" alt=\"Example of pressing the space key\" src=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n</picture>\n\n#### Page Up / Down\n\nPress the Page Up / Down keys with the `PageUp` or `PageDown` commands.\n\n```tape\nPageUp 3\nPageDown 5\n```\n\n#### Scroll Up / Down\n\nScroll the terminal viewport directly with `ScrollUp` and `ScrollDown`.\nBoth commands use the same optional `@time` and repeat count shape as other\nrepeatable key commands: `ScrollUp[@<time>] [count]`.\n\n```tape\nScrollUp 10\nScrollDown 4\nScrollDown@100ms 12\n```\n\n### Wait\n\nThe `Wait` command allows you to wait for something to appear on the screen.\nThis is useful when you need to wait on something to complete, even if you don't\nknow how long it'll take, while including it in the recording like a spinner or\nloading state.\nThe command takes a regular expression as an argument, and optionally allows you\nto set the duration to wait and if you want to check the whole screen or just the\nlast line (the scope).\n\n```tape\nWait\nWait            /World/\nWait+Screen     /World/\nWait+Line       /World/\nWait@10ms       /World/\nWait+Line@10ms  /World/\n```\n\nThe default regular expression is `/>$/`, the wait timeout is `15s`, and the\ndefault scope is `Line`.\n\n### Sleep\n\nThe `Sleep` command allows you to continue capturing frames without interacting\nwith the terminal. This is useful when you need to wait on something to\ncomplete while including it in the recording like a spinner or loading state.\nThe command takes a number argument in seconds.\n\n```tape\nSleep 0.5   # 500ms\nSleep 2     # 2s\nSleep 100ms # 100ms\nSleep 1s    # 1s\n```\n\n### Hide\n\nThe `Hide` command instructs VHS to stop capturing frames. It's useful to pause\na recording to perform hidden commands.\n\n```tape\nHide\n```\n\nThis command is helpful for performing any setup and cleanup required to record\na GIF, such as building the latest version of a binary and removing the binary\nonce the demo is recorded.\n\n```tape\nOutput example.gif",
+        "plainText": "Type@500ms \"Slow down there, partner.\" Escape single and double quotes with backticks. tape Type VAR=\"Escaped\" ### Keys Key commands take an optional @time and optional repeat count for repeating the key press every interval of . Key[@ ] [count] #### Backspace Press the backspace key with the Backspace command. tape Backspace 18 #### Ctrl You can access the control modifier and send control sequences with the Ctrl command. tape Ctrl+R #### Enter Press the enter key with the Enter command. tape Enter 2 #### Arrow Keys Press any of the arrow keys with the Up, Down, Left, Right commands. tape Up 2 Down 2 Left Right Left Right Type \"B\" Type \"A\" #### Tab Enter a tab with the Tab command. tape Tab@500ms 2 #### Space Press the space bar with the Space command. tape Space 10 #### Page Up / Down Press the Page Up / Down keys with the PageUp or PageDown commands. tape PageUp 3 PageDown 5 #### Scroll Up / Down Scroll the terminal viewport directly with ScrollUp and ScrollDown. Both commands use the same optional @time and repeat count shape as other repeatable key commands: ScrollUp[@ ] [count]. tape ScrollUp 10 ScrollDown 4 ScrollDown@100ms 12 ### Wait The Wait command allows you to wait for something to appear on the screen. This is useful when you need to wait on something to complete, even if you don't know how long it'll take, while including it in the recording like a spinner or loading state. The command takes a regular expression as an argument, and optionally allows you to set the duration to wait and if you want to check the whole screen or just the last line (the scope). tape Wait Wait /World/ Wait+Screen /World/ Wait+Line /World/ Wait@10ms /World/ Wait+Line@10ms /World/ The default regular expression is />$/, the wait timeout is 15s, and the default scope is Line. ### Sleep The Sleep command allows you to continue capturing frames without interacting with the terminal. This is useful when you need to wait on something to complete while including it in the recording like a spinner or loading state. The command takes a number argument in seconds. tape Sleep 0.5 # 500ms Sleep 2 # 2s Sleep 100ms # 100ms Sleep 1s # 1s ### Hide The Hide command instructs VHS to stop capturing frames. It's useful to pause a recording to perform hidden commands. tape Hide This command is helpful for performing any setup and cleanup required to record a GIF, such as building the latest version of a binary and removing the binary once the demo is recorded. tape Output example.gif"
+      },
+      {
+        "title": "Keys",
+        "level": 3,
+        "markdown": "Key commands take an optional `@time` and optional repeat `count` for repeating\nthe key press every interval of `<time>`.\n\n```\nKey[@<time>] [count]\n```\n\n#### Backspace\n\nPress the backspace key with the `Backspace` command.\n\n```tape\nBackspace 18\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Backspace key 18 times\" src=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n</picture>\n\n#### Ctrl\n\nYou can access the control modifier and send control sequences with the `Ctrl`\ncommand.\n\n```tape\nCtrl+R\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Ctrl+R key to reverse search\" src=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n</picture>\n\n#### Enter\n\nPress the enter key with the `Enter` command.\n\n```tape\nEnter 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Enter key twice\" src=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n</picture>\n\n#### Arrow Keys\n\nPress any of the arrow keys with the `Up`, `Down`, `Left`, `Right` commands.\n\n```tape\nUp 2\nDown 2\nLeft\nRight\nLeft\nRight\nType \"B\"\nType \"A\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <img width=\"600\" alt=\"Example of pressing the arrow keys to navigate text\" src=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n</picture>\n\n#### Tab\n\nEnter a tab with the `Tab` command.\n\n```tape\nTab@500ms 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <img width=\"600\" alt=\"Example of pressing the tab key twice for autocomplete\" src=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n</picture>\n\n#### Space\n\nPress the space bar with the `Space` command.\n\n```tape\nSpace 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <img width=\"600\" alt=\"Example of pressing the space key\" src=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n</picture>\n\n#### Page Up / Down\n\nPress the Page Up / Down keys with the `PageUp` or `PageDown` commands.\n\n```tape\nPageUp 3\nPageDown 5\n```\n\n#### Scroll Up / Down\n\nScroll the terminal viewport directly with `ScrollUp` and `ScrollDown`.\nBoth commands use the same optional `@time` and repeat count shape as other\nrepeatable key commands: `ScrollUp[@<time>] [count]`.\n\n```tape\nScrollUp 10\nScrollDown 4\nScrollDown@100ms 12\n```",
+        "plainText": "Key commands take an optional @time and optional repeat count for repeating the key press every interval of . Key[@ ] [count] #### Backspace Press the backspace key with the Backspace command. tape Backspace 18 #### Ctrl You can access the control modifier and send control sequences with the Ctrl command. tape Ctrl+R #### Enter Press the enter key with the Enter command. tape Enter 2 #### Arrow Keys Press any of the arrow keys with the Up, Down, Left, Right commands. tape Up 2 Down 2 Left Right Left Right Type \"B\" Type \"A\" #### Tab Enter a tab with the Tab command. tape Tab@500ms 2 #### Space Press the space bar with the Space command. tape Space 10 #### Page Up / Down Press the Page Up / Down keys with the PageUp or PageDown commands. tape PageUp 3 PageDown 5 #### Scroll Up / Down Scroll the terminal viewport directly with ScrollUp and ScrollDown. Both commands use the same optional @time and repeat count shape as other repeatable key commands: ScrollUp[@ ] [count]. tape ScrollUp 10 ScrollDown 4 ScrollDown@100ms 12"
+      },
+      {
+        "title": "Backspace",
+        "level": 4,
+        "markdown": "Press the backspace key with the `Backspace` command.\n\n```tape\nBackspace 18\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Backspace key 18 times\" src=\"https://stuff.charm.sh/vhs/examples/backspace.gif\">\n</picture>",
+        "plainText": "Press the backspace key with the Backspace command. tape Backspace 18"
+      },
+      {
+        "title": "Ctrl",
+        "level": 4,
+        "markdown": "You can access the control modifier and send control sequences with the `Ctrl`\ncommand.\n\n```tape\nCtrl+R\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Ctrl+R key to reverse search\" src=\"https://stuff.charm.sh/vhs/examples/ctrl.gif\">\n</picture>",
+        "plainText": "You can access the control modifier and send control sequences with the Ctrl command. tape Ctrl+R"
+      },
+      {
+        "title": "Enter",
+        "level": 4,
+        "markdown": "Press the enter key with the `Enter` command.\n\n```tape\nEnter 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n  <img width=\"600\" alt=\"Example of pressing the Enter key twice\" src=\"https://stuff.charm.sh/vhs/examples/enter.gif\">\n</picture>",
+        "plainText": "Press the enter key with the Enter command. tape Enter 2"
+      },
+      {
+        "title": "Arrow Keys",
+        "level": 4,
+        "markdown": "Press any of the arrow keys with the `Up`, `Down`, `Left`, `Right` commands.\n\n```tape\nUp 2\nDown 2\nLeft\nRight\nLeft\nRight\nType \"B\"\nType \"A\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n  <img width=\"600\" alt=\"Example of pressing the arrow keys to navigate text\" src=\"https://stuff.charm.sh/vhs/examples/arrow.gif\">\n</picture>",
+        "plainText": "Press any of the arrow keys with the Up, Down, Left, Right commands. tape Up 2 Down 2 Left Right Left Right Type \"B\" Type \"A\""
+      },
+      {
+        "title": "Tab",
+        "level": 4,
+        "markdown": "Enter a tab with the `Tab` command.\n\n```tape\nTab@500ms 2\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n  <img width=\"600\" alt=\"Example of pressing the tab key twice for autocomplete\" src=\"https://stuff.charm.sh/vhs/examples/tab.gif\">\n</picture>",
+        "plainText": "Enter a tab with the Tab command. tape Tab@500ms 2"
+      },
+      {
+        "title": "Space",
+        "level": 4,
+        "markdown": "Press the space bar with the `Space` command.\n\n```tape\nSpace 10\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n  <img width=\"600\" alt=\"Example of pressing the space key\" src=\"https://stuff.charm.sh/vhs/examples/space.gif\">\n</picture>",
+        "plainText": "Press the space bar with the Space command. tape Space 10"
+      },
+      {
+        "title": "Page Up / Down",
+        "level": 4,
+        "markdown": "Press the Page Up / Down keys with the `PageUp` or `PageDown` commands.\n\n```tape\nPageUp 3\nPageDown 5\n```",
+        "plainText": "Press the Page Up / Down keys with the PageUp or PageDown commands. tape PageUp 3 PageDown 5"
+      },
+      {
+        "title": "Scroll Up / Down",
+        "level": 4,
+        "markdown": "Scroll the terminal viewport directly with `ScrollUp` and `ScrollDown`.\nBoth commands use the same optional `@time` and repeat count shape as other\nrepeatable key commands: `ScrollUp[@<time>] [count]`.\n\n```tape\nScrollUp 10\nScrollDown 4\nScrollDown@100ms 12\n```",
+        "plainText": "Scroll the terminal viewport directly with ScrollUp and ScrollDown. Both commands use the same optional @time and repeat count shape as other repeatable key commands: ScrollUp[@ ] [count]. tape ScrollUp 10 ScrollDown 4 ScrollDown@100ms 12"
+      },
+      {
+        "title": "Wait",
+        "level": 3,
+        "markdown": "The `Wait` command allows you to wait for something to appear on the screen.\nThis is useful when you need to wait on something to complete, even if you don't\nknow how long it'll take, while including it in the recording like a spinner or\nloading state.\nThe command takes a regular expression as an argument, and optionally allows you\nto set the duration to wait and if you want to check the whole screen or just the\nlast line (the scope).\n\n```tape\nWait\nWait            /World/\nWait+Screen     /World/\nWait+Line       /World/\nWait@10ms       /World/\nWait+Line@10ms  /World/\n```\n\nThe default regular expression is `/>$/`, the wait timeout is `15s`, and the\ndefault scope is `Line`.",
+        "plainText": "The Wait command allows you to wait for something to appear on the screen. This is useful when you need to wait on something to complete, even if you don't know how long it'll take, while including it in the recording like a spinner or loading state. The command takes a regular expression as an argument, and optionally allows you to set the duration to wait and if you want to check the whole screen or just the last line (the scope). tape Wait Wait /World/ Wait+Screen /World/ Wait+Line /World/ Wait@10ms /World/ Wait+Line@10ms /World/ The default regular expression is />$/, the wait timeout is 15s, and the default scope is Line."
+      },
+      {
+        "title": "Sleep",
+        "level": 3,
+        "markdown": "The `Sleep` command allows you to continue capturing frames without interacting\nwith the terminal. This is useful when you need to wait on something to\ncomplete while including it in the recording like a spinner or loading state.\nThe command takes a number argument in seconds.\n\n```tape\nSleep 0.5   # 500ms\nSleep 2     # 2s\nSleep 100ms # 100ms\nSleep 1s    # 1s\n```",
+        "plainText": "The Sleep command allows you to continue capturing frames without interacting with the terminal. This is useful when you need to wait on something to complete while including it in the recording like a spinner or loading state. The command takes a number argument in seconds. tape Sleep 0.5 # 500ms Sleep 2 # 2s Sleep 100ms # 100ms Sleep 1s # 1s"
+      },
+      {
+        "title": "Hide",
+        "level": 3,
+        "markdown": "The `Hide` command instructs VHS to stop capturing frames. It's useful to pause\na recording to perform hidden commands.\n\n```tape\nHide\n```\n\nThis command is helpful for performing any setup and cleanup required to record\na GIF, such as building the latest version of a binary and removing the binary\nonce the demo is recorded.\n\n```tape\nOutput example.gif",
+        "plainText": "The Hide command instructs VHS to stop capturing frames. It's useful to pause a recording to perform hidden commands. tape Hide This command is helpful for performing any setup and cleanup required to record a GIF, such as building the latest version of a binary and removing the binary once the demo is recorded. tape Output example.gif"
+      },
+      {
+        "title": "Setup",
+        "level": 1,
+        "markdown": "Hide\nType \"go build -o example . && clear\"\nEnter\nShow",
+        "plainText": "Hide Type \"go build -o example . && clear\" Enter Show"
+      },
+      {
+        "title": "Recording...",
+        "level": 1,
+        "markdown": "Type 'Running ./example'\n...\nEnter",
+        "plainText": "Type 'Running ./example' ... Enter"
+      },
+      {
+        "title": "Cleanup",
+        "level": 1,
+        "markdown": "Hide\nType 'rm example'\nEnter\n```\n\n### Show\n\nThe `Show` command instructs VHS to begin capturing frames, again. It's useful\nafter a `Hide` command to resume frame recording for the output.\n\n```tape\nHide\nType \"You won't see this being typed.\"\nShow\nType \"You will see this being typed.\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <img width=\"600\" alt=\"Example of typing something while hidden\" src=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n</picture>\n\n### Screenshot\n\nThe `Screenshot` command captures the current frame (png format).\n\n```tape",
+        "plainText": "Hide Type 'rm example' Enter ### Show The Show command instructs VHS to begin capturing frames, again. It's useful after a Hide command to resume frame recording for the output. tape Hide Type \"You won't see this being typed.\" Show Type \"You will see this being typed.\" ### Screenshot The Screenshot command captures the current frame (png format). tape"
+      },
+      {
+        "title": "Show",
+        "level": 3,
+        "markdown": "The `Show` command instructs VHS to begin capturing frames, again. It's useful\nafter a `Hide` command to resume frame recording for the output.\n\n```tape\nHide\nType \"You won't see this being typed.\"\nShow\nType \"You will see this being typed.\"\n```\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n  <img width=\"600\" alt=\"Example of typing something while hidden\" src=\"https://stuff.charm.sh/vhs/examples/hide.gif\">\n</picture>",
+        "plainText": "The Show command instructs VHS to begin capturing frames, again. It's useful after a Hide command to resume frame recording for the output. tape Hide Type \"You won't see this being typed.\" Show Type \"You will see this being typed.\""
+      },
+      {
+        "title": "Screenshot",
+        "level": 3,
+        "markdown": "The `Screenshot` command captures the current frame (png format).\n\n```tape",
+        "plainText": "The Screenshot command captures the current frame (png format). tape"
+      },
+      {
+        "title": "At any point...",
+        "level": 1,
+        "markdown": "Screenshot examples/screenshot.png\n```\n\n### Copy / Paste\n\nThe `Copy` and `Paste` copy and paste the string from clipboard.\n\n```tape\nCopy \"https://github.com/charmbracelet\"\nType \"open \"\nSleep 500ms\nPaste\n```\n\n### Env\n\n`Env` command sets the environment variable via key-value pair.\n\n```tape\nEnv HELLO \"WORLD\"\n\nType \"echo $HELLO\"\nEnter\nSleep 1s\n```\n\n### Source\n\nThe `source` command allows you to execute commands from another tape.\n\n```tape\nSource config.tape\n```\n\n---\n\n## Continuous Integration\n\nYou can hook up VHS to your CI pipeline to keep your GIFs up-to-date with\nthe official VHS GitHub Action:\n\n> [⚙️ charmbracelet/vhs-action](https://github.com/charmbracelet/vhs-action)\n\nVHS can also be used for integration testing. Use the `.txt` or `.ascii` output\nto generate golden files. Store these files in a git repository to ensure there\nare no diffs between runs of the tape file.\n\n```tape\nOutput golden.ascii\n```\n\n## Syntax Highlighting\n\nThere’s a tree-sitter grammar for `.tape` files available for editors that\nsupport syntax highlighting with tree-sitter:\n\n> [🌳 charmbracelet/tree-sitter-vhs](https://github.com/charmbracelet/tree-sitter-vhs)\n\nIt works great with Neovim, Emacs, and so on!\n\n## Contributing\n\nSee [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/vhs/contribute\n\n## Feedback\n\nWe’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)\n\n## License\n\n[MIT](https://github.com/charmbracelet/vhs/raw/main/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\">\n  <img\n    alt=\"The Charm logo\"\n    width=\"400\"\n    src=\"https://stuff.charm.sh/charm-badge.jpg\"\n  />\n</a>\n\nCharm热爱开源 • Charm loves open source",
+        "plainText": "Screenshot examples/screenshot.png ### Copy / Paste The Copy and Paste copy and paste the string from clipboard. tape Copy \"https://github.com/charmbracelet\" Type \"open \" Sleep 500ms Paste ### Env Env command sets the environment variable via key-value pair. tape Env HELLO \"WORLD\" Type \"echo $HELLO\" Enter Sleep 1s ### Source The source command allows you to execute commands from another tape. tape Source config.tape --- ## Continuous Integration You can hook up VHS to your CI pipeline to keep your GIFs up-to-date with the official VHS GitHub Action: > ⚙️ charmbracelet/vhs-action VHS can also be used for integration testing. Use the .txt or .ascii output to generate golden files. Store these files in a git repository to ensure there are no diffs between runs of the tape file. tape Output golden.ascii ## Syntax Highlighting There’s a tree-sitter grammar for .tape files available for editors that support syntax highlighting with tree-sitter: > 🌳 charmbracelet/tree-sitter-vhs It works great with Neovim, Emacs, and so on! ## Contributing See [contributing][contribute]. [contribute]: https://github.com/charmbracelet/vhs/contribute ## Feedback We’d love to hear your thoughts on this project. Feel free to drop us a note! - Twitter - The Fediverse - Discord ## License MIT --- Part of Charm. Charm热爱开源 • Charm loves open source"
+      },
+      {
+        "title": "Copy / Paste",
+        "level": 3,
+        "markdown": "The `Copy` and `Paste` copy and paste the string from clipboard.\n\n```tape\nCopy \"https://github.com/charmbracelet\"\nType \"open \"\nSleep 500ms\nPaste\n```",
+        "plainText": "The Copy and Paste copy and paste the string from clipboard. tape Copy \"https://github.com/charmbracelet\" Type \"open \" Sleep 500ms Paste"
+      },
+      {
+        "title": "Env",
+        "level": 3,
+        "markdown": "`Env` command sets the environment variable via key-value pair.\n\n```tape\nEnv HELLO \"WORLD\"\n\nType \"echo $HELLO\"\nEnter\nSleep 1s\n```",
+        "plainText": "Env command sets the environment variable via key-value pair. tape Env HELLO \"WORLD\" Type \"echo $HELLO\" Enter Sleep 1s"
+      },
+      {
+        "title": "Source",
+        "level": 3,
+        "markdown": "The `source` command allows you to execute commands from another tape.\n\n```tape\nSource config.tape\n```\n\n---",
+        "plainText": "The source command allows you to execute commands from another tape. tape Source config.tape ---"
+      },
+      {
+        "title": "Continuous Integration",
+        "level": 2,
+        "markdown": "You can hook up VHS to your CI pipeline to keep your GIFs up-to-date with\nthe official VHS GitHub Action:\n\n> [⚙️ charmbracelet/vhs-action](https://github.com/charmbracelet/vhs-action)\n\nVHS can also be used for integration testing. Use the `.txt` or `.ascii` output\nto generate golden files. Store these files in a git repository to ensure there\nare no diffs between runs of the tape file.\n\n```tape\nOutput golden.ascii\n```",
+        "plainText": "You can hook up VHS to your CI pipeline to keep your GIFs up-to-date with the official VHS GitHub Action: > ⚙️ charmbracelet/vhs-action VHS can also be used for integration testing. Use the .txt or .ascii output to generate golden files. Store these files in a git repository to ensure there are no diffs between runs of the tape file. tape Output golden.ascii"
+      },
+      {
+        "title": "Syntax Highlighting",
+        "level": 2,
+        "markdown": "There’s a tree-sitter grammar for `.tape` files available for editors that\nsupport syntax highlighting with tree-sitter:\n\n> [🌳 charmbracelet/tree-sitter-vhs](https://github.com/charmbracelet/tree-sitter-vhs)\n\nIt works great with Neovim, Emacs, and so on!",
+        "plainText": "There’s a tree-sitter grammar for .tape files available for editors that support syntax highlighting with tree-sitter: > 🌳 charmbracelet/tree-sitter-vhs It works great with Neovim, Emacs, and so on!"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "See [contributing][contribute].\n\n[contribute]: https://github.com/charmbracelet/vhs/contribute",
+        "plainText": "See [contributing][contribute]. [contribute]: https://github.com/charmbracelet/vhs/contribute"
+      },
+      {
+        "title": "Feedback",
+        "level": 2,
+        "markdown": "We’d love to hear your thoughts on this project. Feel free to drop us a note!\n\n- [Twitter](https://twitter.com/charmcli)\n- [The Fediverse](https://mastodon.social/@charmcli)\n- [Discord](https://charm.sh/chat)",
+        "plainText": "We’d love to hear your thoughts on this project. Feel free to drop us a note! - Twitter - The Fediverse - Discord"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT](https://github.com/charmbracelet/vhs/raw/main/LICENSE)\n\n---\n\nPart of [Charm](https://charm.sh).\n\n<a href=\"https://charm.sh/\">\n  <img\n    alt=\"The Charm logo\"\n    width=\"400\"\n    src=\"https://stuff.charm.sh/charm-badge.jpg\"\n  />\n</a>\n\nCharm热爱开源 • Charm loves open source",
+        "plainText": "MIT --- Part of Charm. Charm热爱开源 • Charm loves open source"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "vhs new demo.tape",
+        "lineStart": 23,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "vim demo.tape",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "tape",
+        "code": "# Where should we write the GIF?\nOutput demo.gif\n\n# Set up a 1200x600 terminal with 46px font.\nSet FontSize 46\nSet Width 1200\nSet Height 600\n\n# Type a command in the terminal.\nType \"echo 'Welcome to VHS!'\"\n\n# Pause for dramatic effect...\nSleep 500ms\n\n# Run the command by pressing enter.\nEnter\n\n# Admire the output for a bit.\nSleep 5s",
+        "lineStart": 37,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "vhs demo.tape",
+        "lineStart": 61,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "sh",
+        "code": "# macOS or Linux\nbrew install vhs\n\n# Arch Linux (btw)\npacman -S vhs\n\n# Nix\nnix-env -iA nixpkgs.vhs\n\n# Windows using scoop\nscoop install vhs",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "sh",
+        "code": "docker run --rm -v $PWD:/vhs ghcr.io/charmbracelet/vhs <cassette>.tape",
+        "lineStart": 99,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "go install github.com/charmbracelet/vhs@latest",
+        "lineStart": 110,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "sh",
+        "code": "# Debian/Ubuntu\nsudo mkdir -p /etc/apt/keyrings\ncurl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg\necho \"deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *\" | sudo tee /etc/apt/sources.list.d/charm.list\nsudo apt update && sudo apt install vhs ffmpeg",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "echo '[charm]\nname=Charm\nbaseurl=https://repo.charm.sh/yum/\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.charm.sh/yum/gpg.key' | sudo tee /etc/yum.repos.d/charm.repo\nsudo yum install vhs ffmpeg",
+        "lineStart": 129,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "sudo xbps-install vhs",
+        "lineStart": 141,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "winget install charmbracelet.vhs\n# or scoop\nscoop install vhs",
+        "lineStart": 147,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "vhs record > cassette.tape",
+        "lineStart": 163,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "vhs cassette.tape",
+        "lineStart": 171,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "vhs publish demo.gif",
+        "lineStart": 182,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "sh",
+        "code": "vhs serve",
+        "lineStart": 194,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "sh",
+        "code": "ssh vhs.example.com < demo.tape > demo.gif",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "tape",
+        "code": "Output out.gif\nOutput out.mp4\nOutput out.webm\nOutput frames/ # a directory of frames as a PNG sequence",
+        "lineStart": 246,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "tape",
+        "code": "# A tape file that requires gum and glow to be in the $PATH\nRequire gum\nRequire glow",
+        "lineStart": 262,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "tape",
+        "code": "Set Shell fish",
+        "lineStart": 281,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "tape",
+        "code": "Set FontSize 10\nSet FontSize 20\nSet FontSize 40",
+        "lineStart": 289,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "tape",
+        "code": "Set FontFamily \"Monoflow\"",
+        "lineStart": 317,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "tape",
+        "code": "Set Width 300",
+        "lineStart": 331,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "tape",
+        "code": "Set Height 1000",
+        "lineStart": 345,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "tape",
+        "code": "Set Columns 100",
+        "lineStart": 361,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "tape",
+        "code": "Set Rows 40",
+        "lineStart": 375,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "tape",
+        "code": "Set LetterSpacing 20",
+        "lineStart": 388,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "tape",
+        "code": "Set LineHeight 1.8",
+        "lineStart": 402,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "tape",
+        "code": "Set TypingSpeed 500ms # 500ms\nSet TypingSpeed 1s    # 1s",
+        "lineStart": 414,
+        "truncated": false
+      },
+      {
+        "id": "code-29",
+        "language": "tape",
+        "code": "Set TypingSpeed 0.1\nType \"100ms delay per character\"\nType@500ms \"500ms delay per character\"",
+        "lineStart": 424,
+        "truncated": false
+      },
+      {
+        "id": "code-30",
+        "language": "tape",
+        "code": "Set Theme { \"name\": \"Whimsy\", \"black\": \"#535178\", \"red\": \"#ef6487\", \"green\": \"#5eca89\", \"yellow\": \"#fdd877\", \"blue\": \"#65aef7\", \"magenta\": \"#aa7ff0\", \"cyan\": \"#43c1be\", \"white\": \"#ffffff\", \"brightBlack\": \"#535178\", \"brightRed\": \"#ef6487\", \"brightGreen\": \"#5eca89\", \"brightYellow\": \"#fdd877\", \"brightBlue\": \"#65aef7\", \"brightMagenta\": \"#aa7ff0\", \"brightCyan\": \"#43c1be\", \"brightWhite\": \"#ffffff\", \"background\": \"#29283b\", \"foreground\": \"#b3b0d6\", \"selection\": \"#3d3c58\", \"cursor\": \"#b3b0d6\" }",
+        "lineStart": 441,
+        "truncated": false
+      },
+      {
+        "id": "code-31",
+        "language": "tape",
+        "code": "Set Theme \"Catppuccin Frappe\"",
+        "lineStart": 449,
+        "truncated": false
+      },
+      {
+        "id": "code-32",
+        "language": "tape",
+        "code": "Set Padding 0",
+        "lineStart": 460,
+        "truncated": false
+      },
+      {
+        "id": "code-33",
+        "language": "tape",
+        "code": "Set Margin 60\nSet MarginFill \"#6B50FF\"",
+        "lineStart": 474,
+        "truncated": false
+      },
+      {
+        "id": "code-34",
+        "language": "tape",
+        "code": "Set WindowBar Colorful",
+        "lineStart": 489,
+        "truncated": false
+      },
+      {
+        "id": "code-35",
+        "language": "tape",
+        "code": "# You'll likely want to add a Margin + MarginFill if you use BorderRadius.\nSet Margin 20\nSet MarginFill \"#674EFF\"\nSet BorderRadius 10",
+        "lineStart": 503,
+        "truncated": false
+      },
+      {
+        "id": "code-36",
+        "language": "tape",
+        "code": "Set Framerate 60",
+        "lineStart": 520,
+        "truncated": false
+      },
+      {
+        "id": "code-37",
+        "language": "tape",
+        "code": "Set PlaybackSpeed 0.5 # Make output 2 times slower\nSet PlaybackSpeed 1.0 # Keep output at normal speed (default)\nSet PlaybackSpeed 2.0 # Make output 2 times faster",
+        "lineStart": 528,
+        "truncated": false
+      },
+      {
+        "id": "code-38",
+        "language": "tape",
+        "code": "Set LoopOffset 5 # Start the GIF at the 5th frame\nSet LoopOffset 50% # Start the GIF halfway through",
+        "lineStart": 539,
+        "truncated": false
+      },
+      {
+        "id": "code-39",
+        "language": "tape",
+        "code": "Set CursorBlink false",
+        "lineStart": 548,
+        "truncated": false
+      },
+      {
+        "id": "code-40",
+        "language": "tape",
+        "code": "# Type something\nType \"Whatever you want\"\n\n# Type something really slowly!\nType@500ms \"Slow down there, partner.\"",
+        "lineStart": 568,
+        "truncated": false
+      },
+      {
+        "id": "code-41",
+        "language": "tape",
+        "code": "Type `VAR=\"Escaped\"`",
+        "lineStart": 578,
+        "truncated": false
+      },
+      {
+        "id": "code-42",
+        "language": "text",
+        "code": "Key[@<time>] [count]",
+        "lineStart": 593,
+        "truncated": false
+      },
+      {
+        "id": "code-43",
+        "language": "tape",
+        "code": "Backspace 18",
+        "lineStart": 601,
+        "truncated": false
+      },
+      {
+        "id": "code-44",
+        "language": "tape",
+        "code": "Ctrl+R",
+        "lineStart": 616,
+        "truncated": false
+      },
+      {
+        "id": "code-45",
+        "language": "tape",
+        "code": "Enter 2",
+        "lineStart": 630,
+        "truncated": false
+      },
+      {
+        "id": "code-46",
+        "language": "tape",
+        "code": "Up 2\nDown 2\nLeft\nRight\nLeft\nRight\nType \"B\"\nType \"A\"",
+        "lineStart": 644,
+        "truncated": false
+      },
+      {
+        "id": "code-47",
+        "language": "tape",
+        "code": "Tab@500ms 2",
+        "lineStart": 665,
+        "truncated": false
+      },
+      {
+        "id": "code-48",
+        "language": "tape",
+        "code": "Space 10",
+        "lineStart": 679,
+        "truncated": false
+      },
+      {
+        "id": "code-49",
+        "language": "tape",
+        "code": "PageUp 3\nPageDown 5",
+        "lineStart": 693,
+        "truncated": false
+      },
+      {
+        "id": "code-50",
+        "language": "tape",
+        "code": "ScrollUp 10\nScrollDown 4\nScrollDown@100ms 12",
+        "lineStart": 704,
+        "truncated": false
+      },
+      {
+        "id": "code-51",
+        "language": "tape",
+        "code": "Wait\nWait            /World/\nWait+Screen     /World/\nWait+Line       /World/\nWait@10ms       /World/\nWait+Line@10ms  /World/",
+        "lineStart": 720,
+        "truncated": false
+      },
+      {
+        "id": "code-52",
+        "language": "tape",
+        "code": "Sleep 0.5   # 500ms\nSleep 2     # 2s\nSleep 100ms # 100ms\nSleep 1s    # 1s",
+        "lineStart": 739,
+        "truncated": false
+      },
+      {
+        "id": "code-53",
+        "language": "tape",
+        "code": "Hide",
+        "lineStart": 751,
+        "truncated": false
+      },
+      {
+        "id": "code-54",
+        "language": "tape",
+        "code": "Output example.gif\n\n# Setup\nHide\nType \"go build -o example . && clear\"\nEnter\nShow\n\n# Recording...\nType 'Running ./example'\n...\nEnter\n\n# Cleanup\nHide\nType 'rm example'\nEnter",
+        "lineStart": 759,
+        "truncated": false
+      },
+      {
+        "id": "code-55",
+        "language": "tape",
+        "code": "Hide\nType \"You won't see this being typed.\"\nShow\nType \"You will see this being typed.\"",
+        "lineStart": 784,
+        "truncated": false
+      },
+      {
+        "id": "code-56",
+        "language": "tape",
+        "code": "# At any point...\nScreenshot examples/screenshot.png",
+        "lineStart": 801,
+        "truncated": false
+      },
+      {
+        "id": "code-57",
+        "language": "tape",
+        "code": "Copy \"https://github.com/charmbracelet\"\nType \"open \"\nSleep 500ms\nPaste",
+        "lineStart": 810,
+        "truncated": false
+      },
+      {
+        "id": "code-58",
+        "language": "tape",
+        "code": "Env HELLO \"WORLD\"\n\nType \"echo $HELLO\"\nEnter\nSleep 1s",
+        "lineStart": 821,
+        "truncated": false
+      },
+      {
+        "id": "code-59",
+        "language": "tape",
+        "code": "Source config.tape",
+        "lineStart": 833,
+        "truncated": false
+      },
+      {
+        "id": "code-60",
+        "language": "tape",
+        "code": "Output golden.ascii",
+        "lineStart": 850,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

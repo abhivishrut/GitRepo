@@ -1,0 +1,587 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-nicolaka-netshoot",
+    "slug": "nicolaka-netshoot",
+    "fullName": "nicolaka/netshoot",
+    "repositoryUrl": "https://github.com/nicolaka/netshoot",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/nicolaka/netshoot/master/README.md",
+      "bytes": 9882,
+      "truncated": false,
+      "content": "## netshoot: a Docker + Kubernetes network trouble-shooting swiss-army container\n\n<p align=\"center\">\n  <img src=\"img/netshoot.jpg\" alt=\"netshoot\" width=\"320\">\n</p>\n\n## Quick Start\n\n```bash\n# Share a running container's network namespace\ndocker run -it --net container:<container_name> nicolaka/netshoot\n\n# Use the host's network namespace\ndocker run -it --net host nicolaka/netshoot\n\n# Ephemeral debug container in Kubernetes\nkubectl debug <pod> -it --image=nicolaka/netshoot\n\n# Prefer a digest in production debug sessions\ndocker run -it --rm nicolaka/netshoot@sha256:<digest>\n```\n\n## Why netshoot\n\nDocker and Kubernetes isolate every container in its own **network namespace** — its own interfaces, routes, and IP stack. netshoot exploits the fact that you can _enter_ any namespace without modifying what's running inside it.\n\n- **Debug a container** without installing tools into its image\n- **Debug a host** without installing anything on it\n- **Debug in Kubernetes** as an ephemeral container, throwaway pod, or sidecar\n\n## Launch Options\n\n### Docker\n\n```bash\n# Enter a specific container's namespace\ndocker run -it --net container:<container_name> nicolaka/netshoot\n\n# Enter the host's namespace\ndocker run -it --net host nicolaka/netshoot\n\n# Enter a Docker bridge network's namespace via nsenter\ndocker run -it --rm \\\n  -v /var/run/docker/netns:/var/run/docker/netns \\\n  --privileged \\\n  nicolaka/netshoot\n# then: nsenter --net=/var/run/docker/netns/<id> sh\n```\n\n### Docker Compose\n\nSee [`configs/netshoot-compose.yaml`](configs/netshoot-compose.yaml) for a Compose file that shares another service's network namespace and writes a pcap:\n\n```bash\ndocker compose -f configs/netshoot-compose.yaml up\n```\n\n### Kubernetes\n\n```bash\n# Ephemeral container in a running pod (non-destructive)\nkubectl debug <pod> -it --image=nicolaka/netshoot\n\n# Throwaway pod\nkubectl run tmp-shell --rm -i --tty --image nicolaka/netshoot\n\n# Throwaway pod on the host's network namespace\nkubectl run tmp-shell --rm -i --tty \\\n  --overrides='{\"spec\": {\"hostNetwork\": true}}' \\\n  --image nicolaka/netshoot\n\n# Sidecar in a Deployment\nkubectl apply -f configs/netshoot-sidecar.yaml\nkubectl exec -it <pod> -c netshoot -- zsh\n```\n\n#### kubectl plugin\n\nThe [kubectl-netshoot plugin](https://github.com/nilic/kubectl-netshoot) wraps the above into ergonomic subcommands:\n\n```bash\nkubectl netshoot run tmp-shell          # throwaway pod\nkubectl netshoot debug my-pod           # ephemeral container\nkubectl netshoot debug node/my-node     # node debug session\n```\n\n---\n\n## Troubleshooting Scenarios\n\n### DNS resolution failures\n\n_Pod can't reach a service by name, or DNS lookups are slow/timing out._\n\n```bash\n# 1. Check what DNS server the container is using\ncat /etc/resolv.conf\n\n# 2. Resolve a Kubernetes service name\ndrill kubernetes.default.svc.cluster.local\n\n# 3. Query the cluster DNS directly (bypass resolv.conf)\ndrill @10.96.0.10 kubernetes.default.svc.cluster.local\n\n# 4. Capture DNS traffic to see what's actually going over the wire\ntcpdump -i eth0 -n port 53\n\n# 5. Check for NXDOMAIN vs timeout — different root causes\ndrill -V 5 my-service.my-namespace.svc.cluster.local\n```\n\n---\n\n### Latency, packet loss, and throughput\n\n_Intermittent timeouts, high p99, or slow transfers between pods or nodes._\n\n```bash\n# Visual traceroute with latency per hop\nmtr --report --report-cycles 10 <destination>\n\n# Or use trippy for an interactive TUI traceroute\ntrip <destination>\n\n# Measure raw TCP throughput between two pods:\n# On pod A (server):\niperf3 -s\n\n# On pod B (client):\niperf3 -c <pod-A-ip> -t 30\n\n# Measure UDP throughput and jitter\niperf3 -c <pod-A-ip> -u -b 1G\n```\n\n---\n\n### Service reachability and firewall rules\n\n_Can pod A reach pod B on port X? Is something blocking traffic?_\n\n```bash\n# Quick TCP connectivity check\nnc -vz <host> <port>\n\n# Scan a port range across a host\nnmap -p 8080-8090 <host>\n\n# Trace the full TCP path to a port (combines traceroute + TCP)\ntcptraceroute <host> <port>\n\n# Send a single TCP/UDP packet with custom payload\nnping --tcp -p 443 <host>\n\n# Check active connections and listening ports\nss -tulnp\n```\n\n---\n\n### Packet capture and deep inspection\n\n_Need to see the actual bytes — wrong headers, unexpected resets, TLS issues._\n\n```bash\n# Capture traffic on eth0 to a file\ntcpdump -i eth0 -w /tmp/capture.pcap\n\n# Live capture filtered by host and port\ntcpdump -i eth0 -nn host <ip> and port 80\n\n# Grep for a string in live traffic (e.g. HTTP Host headers)\nngrep -q -W byline \"Host:\" port 80\n\n# Interactive TUI for live capture or reading a pcap\ntermshark -i eth0\ntermshark -r /tmp/capture.pcap\n\n# Full protocol dissection with tshark\ntshark -i eth0 -Y \"http.request\" -T fields -e http.host -e http.request.uri\n```\n\n---\n\n### gRPC and HTTP load testing\n\n_Validate a gRPC endpoint, hammer an HTTP service, check TLS._\n\n```bash\n# List gRPC services on a server\ngrpcurl <host>:<port> list\n\n# Call a gRPC method\ngrpcurl -d '{\"key\":\"value\"}' <host>:<port> my.Service/Method\n\n# Make an HTTP request with verbose output\nhttp GET https://<host>/api/v1/items\n\n# Load test: 100 QPS for 30s\nfortio load -qps 100 -t 30s http://<host>/api/v1/items\n\n# Check TLS certificate details\nopenssl s_client -connect <host>:443 </dev/null | openssl x509 -noout -text\n```\n\n---\n\n### Routing and ARP\n\n_Wrong route selected, ARP table stale, traffic going out the wrong interface._\n\n```bash\n# Show routing table\nip route show\n\n# Show ARP/neighbour table\nip neigh show\n\n# Trace which route a packet would take\nip route get <destination-ip>\n\n# Show interface stats (drops, errors)\nip -s link show eth0\n\n# Test ICMP reachability to multiple hosts at once\nfping -a -g 10.0.0.1 10.0.0.254\n```\n\n---\n\n### SMTP testing\n\n_Validate mail relay, test TLS, confirm AUTH works._\n\n```bash\nswaks \\\n  --to user@example.com \\\n  --from probe@example.com \\\n  --server mail.example.com:587 \\\n  --tls \\\n  --auth PLAIN \\\n  --auth-user user@example.com \\\n  --auth-password s3cr3t \\\n  --header \"Subject: netshoot probe\" \\\n  --body \"SMTP connectivity test\"\n```\n\n---\n\n### Container and network performance overview\n\n```bash\n# Top-like view of container CPU, memory, net, and I/O\ndocker run -it --rm \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  nicolaka/netshoot ctop\n```\n\n---\n\n## Included Tools\n\n### Network analysis\n| Tool | Purpose |\n|---|---|\n| `tcpdump` | Packet capture |\n| `tshark` | Protocol dissection |\n| `termshark` | TUI for tshark / pcap files |\n| `ngrep` | Grep over live network traffic |\n| `wireshark` (tshark) | Deep protocol analysis |\n| `iftop` | Bandwidth by host pair |\n| `iptraf-ng` | Real-time network stats |\n| `netcat` | TCP/UDP read/write |\n| `socat` | Multipurpose relay |\n| `conntrack-tools` | Connection tracking |\n| `nftables` | nftables ruleset inspection |\n\n### DNS\n| Tool | Purpose |\n|---|---|\n| `drill` | DNS query tool |\n| `bind-tools` | dig, nslookup, host |\n\n### Performance\n| Tool | Purpose |\n|---|---|\n| `iperf` / `iperf3` | TCP/UDP throughput |\n| `mtr` | Traceroute + ping combined |\n| `trippy` | TUI traceroute |\n| `fping` | Parallel ICMP probing |\n| `iputils` | ping, arping |\n| `speedtest-cli` | Internet speed test |\n| `ethtool` | NIC settings and stats |\n\n### Security & scanning\n| Tool | Purpose |\n|---|---|\n| `nmap` | Port scanning |\n| `nmap-nping` | Packet crafting |\n| `openssl` | TLS inspection |\n| `scapy` | Python packet crafting |\n| `dhcping` | DHCP probe |\n\n### HTTP / gRPC / SMTP\n| Tool | Purpose |\n|---|---|\n| `httpie` | Human-friendly HTTP client |\n| `curl` | HTTP client |\n| `grpcurl` | gRPC client |\n| `fortio` | HTTP load testing |\n| `websocat` | WebSocket client |\n| `swaks` | SMTP testing |\n| `apache2-utils` | `ab` HTTP benchmarking |\n\n### Routing & interfaces\n| Tool | Purpose |\n|---|---|\n| `iproute2` | ip route, ip link, ip neigh |\n| `bridge-utils` | Bridge management |\n| `ipset` | IP set management |\n| `iptables` | Firewall rules |\n| `ipvsadm` | IPVS table inspection |\n| `tcptraceroute` | Traceroute over TCP |\n\n### Containers\n| Tool | Purpose |\n|---|---|\n| `ctop` | Container metrics TUI |\n\n### Debug & tracing\n| Tool | Purpose |\n|---|---|\n| `strace` | Syscall tracing |\n| `ltrace` | Library call tracing |\n| `net-snmp-tools` | SNMP queries |\n| `bird` | BGP/OSPF routing daemon |\n\n---\n\n## Images and platforms\n\nEach release publishes two multi-arch images, both for `linux/amd64` (x86_64) and `linux/arm64` (aarch64). They are on Docker Hub as `nicolaka/netshoot` and on GHCR as `ghcr.io/nicolaka/netshoot`. `linux/arm/v7`, 386, ppc64le, s390x, and Windows are not built.\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Alpine (default) | Alpine 3.24 | musl | `Dockerfile` | `:latest`, `:<version>`, `:<sha>` |\n\n```bash\ndocker pull nicolaka/netshoot:latest\n```\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Debian | Debian 13 (trixie-slim) | glibc | `Dockerfile.debian` | `:latest-debian`, `:<version>-debian`, `:<sha>-debian` |\n\n```bash\ndocker pull nicolaka/netshoot:latest-debian\n```\n\nThe Alpine image installs packages from the 3.24 `main` and `community` repositories. `trippy` and `swaks` come from a tagged `edge/testing` repo. `ctop`, `termshark`, `grpcurl`, and `fortio` are pinned GitHub release binaries.\n\nThe Debian image is the same toolset built for glibc. Those four Go tools are compiled from source with the current Go toolchain instead of the old release binaries. Package names follow Debian (`drill` is in `ldnsutils`, `nping` is part of `nmap`, the image ships `openssh-client` and no sshd). The `trippy` binary is named `trip`.\n\n## Releases and pinning\n\nImages are published when a `v*` git tag is pushed. `:latest` and `:latest-debian` track the newest tag.\n\nThis is a kitchen-sink debug image. For anything beyond a throwaway session, pin a digest rather than a floating tag. See [SECURITY.md](SECURITY.md).\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/nicolaka/netshoot/master/CONTRIBUTING.md",
+        "content": "# Contributing to netshoot\n\nPRs are welcome. The image is a network troubleshooting toolkit for Docker and Kubernetes. Keep additions focused on that job.\n\n## Adding a tool\n\n- Explain in the PR why the tool is not redundant with something already in the image.\n- Prefer an Alpine 3.24 `main` or `community` package. Add it to the `apk add` list in the `Dockerfile`.\n- If the package exists only in `edge/testing`, add it with `@testing` (see `trippy` and `swaks`) instead of enabling all of edge.\n- If the tool is a pre-built GitHub release binary, add a `get_<tool>()` function in `build/fetch_binaries.sh` with a **pinned version and SHA256**, call it at the bottom of the script, and add a matching `COPY --from=fetcher` line in the Dockerfile.\n- Add the tool to `Dockerfile.debian` as well: a Debian package goes in its `apt-get install` list (the comment above that list maps Alpine names to Debian ones), and a pre-built tool goes in its `builder` stage.\n- Add the tool to the README **Included Tools** table and a **Troubleshooting Scenarios** block with a real workflow.\n- Confirm `linux/amd64` and `linux/arm64` both work.\n- Add the binary name to `build/smoke.sh`.\n\n## Local checks\n\n```bash\nmake build-x86          # faster local iteration\nmake smoke              # build amd64 and verify advertised tools exist\nmake smoke-debian       # the same for the Debian image\nmake build-all          # multi-arch build, no push\n```\n\nCI builds both images for amd64, runs the smoke script in each, then does a multi-arch build of both without pushing. Releases are published from `v*` tags.\n",
+        "bytes": 1592,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/nicolaka/netshoot/master/SECURITY.md",
+        "content": "# Security policy\n\nnetshoot is a **throwaway network debugging image**. It is intentionally large and includes packet capture, scanners, and tracing tools. Treat it as a session, not a long-running sidecar.\n\n## How to report a vulnerability\n\nOpen a [GitHub issue](https://github.com/nicolaka/netshoot/issues) or contact the maintainer. Please include the image tag or digest, the scanner output, and whether the finding is in an Alpine package or a pinned binary.\n\n## Using the image safely\n\n- Pin by **digest**, not `:latest`. Alpine package versions can still move when the image is rebuilt.\n- Do not run netshoot as a permanent sidecar on every workload.\n- Prefer `kubectl debug` / ephemeral containers over privileged host-network sessions unless you need them.\n- The `nsenter` Docker recipe requires `--privileged` and a host path mount of `/var/run/docker/netns`. That expands what the session can reach.\n\n## What scanners will find\n\nImage scans will report CVEs. Many are expected:\n\n- The image ships nmap, tshark, Python, Perl, and other large toolchains.\n- `ctop` (v0.7.7) and `termshark` (v2.4.0) are pinned to their last upstream releases. Those projects are quiet; the binaries are kept because they are still useful for interactive debugging.\n- Other GitHub-release binaries (`grpcurl`, `fortio`) are pinned with SHA256 checksums in `build/fetch_binaries.sh`.\n\nRebuilding a git tag should fetch the same binary versions. Alpine packages come from the 3.24 repositories (plus tagged `edge/testing` for `trippy` and `swaks` only).\n",
+        "bytes": 1542,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "netshoot: a Docker + Kubernetes network trouble-shooting swiss-army container",
+        "level": 2,
+        "markdown": "<p align=\"center\">\n  <img src=\"img/netshoot.jpg\" alt=\"netshoot\" width=\"320\">\n</p>",
+        "plainText": ""
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Share a running container's network namespace",
+        "level": 1,
+        "markdown": "docker run -it --net container:<container_name> nicolaka/netshoot",
+        "plainText": "docker run -it --net container: nicolaka/netshoot"
+      },
+      {
+        "title": "Use the host's network namespace",
+        "level": 1,
+        "markdown": "docker run -it --net host nicolaka/netshoot",
+        "plainText": "docker run -it --net host nicolaka/netshoot"
+      },
+      {
+        "title": "Ephemeral debug container in Kubernetes",
+        "level": 1,
+        "markdown": "kubectl debug <pod> -it --image=nicolaka/netshoot",
+        "plainText": "kubectl debug -it --image=nicolaka/netshoot"
+      },
+      {
+        "title": "Prefer a digest in production debug sessions",
+        "level": 1,
+        "markdown": "docker run -it --rm nicolaka/netshoot@sha256:<digest>\n```\n\n## Why netshoot\n\nDocker and Kubernetes isolate every container in its own **network namespace** — its own interfaces, routes, and IP stack. netshoot exploits the fact that you can _enter_ any namespace without modifying what's running inside it.\n\n- **Debug a container** without installing tools into its image\n- **Debug a host** without installing anything on it\n- **Debug in Kubernetes** as an ephemeral container, throwaway pod, or sidecar\n\n## Launch Options\n\n### Docker\n\n```bash",
+        "plainText": "docker run -it --rm nicolaka/netshoot@sha256: ## Why netshoot Docker and Kubernetes isolate every container in its own **network namespace** — its own interfaces, routes, and IP stack. netshoot exploits the fact that you can _enter_ any namespace without modifying what's running inside it. - **Debug a container** without installing tools into its image - **Debug a host** without installing anything on it - **Debug in Kubernetes** as an ephemeral container, throwaway pod, or sidecar ## Launch Options ### Docker bash"
+      },
+      {
+        "title": "Why netshoot",
+        "level": 2,
+        "markdown": "Docker and Kubernetes isolate every container in its own **network namespace** — its own interfaces, routes, and IP stack. netshoot exploits the fact that you can _enter_ any namespace without modifying what's running inside it.\n\n- **Debug a container** without installing tools into its image\n- **Debug a host** without installing anything on it\n- **Debug in Kubernetes** as an ephemeral container, throwaway pod, or sidecar",
+        "plainText": "Docker and Kubernetes isolate every container in its own **network namespace** — its own interfaces, routes, and IP stack. netshoot exploits the fact that you can _enter_ any namespace without modifying what's running inside it. - **Debug a container** without installing tools into its image - **Debug a host** without installing anything on it - **Debug in Kubernetes** as an ephemeral container, throwaway pod, or sidecar"
+      },
+      {
+        "title": "Launch Options",
+        "level": 2,
+        "markdown": "### Docker\n\n```bash",
+        "plainText": "### Docker bash"
+      },
+      {
+        "title": "Docker",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Enter a specific container's namespace",
+        "level": 1,
+        "markdown": "docker run -it --net container:<container_name> nicolaka/netshoot",
+        "plainText": "docker run -it --net container: nicolaka/netshoot"
+      },
+      {
+        "title": "Enter the host's namespace",
+        "level": 1,
+        "markdown": "docker run -it --net host nicolaka/netshoot",
+        "plainText": "docker run -it --net host nicolaka/netshoot"
+      },
+      {
+        "title": "Enter a Docker bridge network's namespace via nsenter",
+        "level": 1,
+        "markdown": "docker run -it --rm \\\n  -v /var/run/docker/netns:/var/run/docker/netns \\\n  --privileged \\\n  nicolaka/netshoot",
+        "plainText": "docker run -it --rm \\ -v /var/run/docker/netns:/var/run/docker/netns \\ --privileged \\ nicolaka/netshoot"
+      },
+      {
+        "title": "then: nsenter --net=/var/run/docker/netns/<id> sh",
+        "level": 1,
+        "markdown": "```\n\n### Docker Compose\n\nSee [`configs/netshoot-compose.yaml`](configs/netshoot-compose.yaml) for a Compose file that shares another service's network namespace and writes a pcap:\n\n```bash\ndocker compose -f configs/netshoot-compose.yaml up\n```\n\n### Kubernetes\n\n```bash",
+        "plainText": "### Docker Compose See configs/netshoot-compose.yaml for a Compose file that shares another service's network namespace and writes a pcap: bash docker compose -f configs/netshoot-compose.yaml up ### Kubernetes bash"
+      },
+      {
+        "title": "Docker Compose",
+        "level": 3,
+        "markdown": "See [`configs/netshoot-compose.yaml`](configs/netshoot-compose.yaml) for a Compose file that shares another service's network namespace and writes a pcap:\n\n```bash\ndocker compose -f configs/netshoot-compose.yaml up\n```",
+        "plainText": "See configs/netshoot-compose.yaml for a Compose file that shares another service's network namespace and writes a pcap: bash docker compose -f configs/netshoot-compose.yaml up"
+      },
+      {
+        "title": "Kubernetes",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Ephemeral container in a running pod (non-destructive)",
+        "level": 1,
+        "markdown": "kubectl debug <pod> -it --image=nicolaka/netshoot",
+        "plainText": "kubectl debug -it --image=nicolaka/netshoot"
+      },
+      {
+        "title": "Throwaway pod",
+        "level": 1,
+        "markdown": "kubectl run tmp-shell --rm -i --tty --image nicolaka/netshoot",
+        "plainText": "kubectl run tmp-shell --rm -i --tty --image nicolaka/netshoot"
+      },
+      {
+        "title": "Throwaway pod on the host's network namespace",
+        "level": 1,
+        "markdown": "kubectl run tmp-shell --rm -i --tty \\\n  --overrides='{\"spec\": {\"hostNetwork\": true}}' \\\n  --image nicolaka/netshoot",
+        "plainText": "kubectl run tmp-shell --rm -i --tty \\ --overrides='{\"spec\": {\"hostNetwork\": true}}' \\ --image nicolaka/netshoot"
+      },
+      {
+        "title": "Sidecar in a Deployment",
+        "level": 1,
+        "markdown": "kubectl apply -f configs/netshoot-sidecar.yaml\nkubectl exec -it <pod> -c netshoot -- zsh\n```\n\n#### kubectl plugin\n\nThe [kubectl-netshoot plugin](https://github.com/nilic/kubectl-netshoot) wraps the above into ergonomic subcommands:\n\n```bash\nkubectl netshoot run tmp-shell          # throwaway pod\nkubectl netshoot debug my-pod           # ephemeral container\nkubectl netshoot debug node/my-node     # node debug session\n```\n\n---\n\n## Troubleshooting Scenarios\n\n### DNS resolution failures\n\n_Pod can't reach a service by name, or DNS lookups are slow/timing out._\n\n```bash",
+        "plainText": "kubectl apply -f configs/netshoot-sidecar.yaml kubectl exec -it -c netshoot -- zsh #### kubectl plugin The kubectl-netshoot plugin wraps the above into ergonomic subcommands: bash kubectl netshoot run tmp-shell # throwaway pod kubectl netshoot debug my-pod # ephemeral container kubectl netshoot debug node/my-node # node debug session --- ## Troubleshooting Scenarios ### DNS resolution failures _Pod can't reach a service by name, or DNS lookups are slow/timing out._ bash"
+      },
+      {
+        "title": "kubectl plugin",
+        "level": 4,
+        "markdown": "The [kubectl-netshoot plugin](https://github.com/nilic/kubectl-netshoot) wraps the above into ergonomic subcommands:\n\n```bash\nkubectl netshoot run tmp-shell          # throwaway pod\nkubectl netshoot debug my-pod           # ephemeral container\nkubectl netshoot debug node/my-node     # node debug session\n```\n\n---",
+        "plainText": "The kubectl-netshoot plugin wraps the above into ergonomic subcommands: bash kubectl netshoot run tmp-shell # throwaway pod kubectl netshoot debug my-pod # ephemeral container kubectl netshoot debug node/my-node # node debug session ---"
+      },
+      {
+        "title": "Troubleshooting Scenarios",
+        "level": 2,
+        "markdown": "### DNS resolution failures\n\n_Pod can't reach a service by name, or DNS lookups are slow/timing out._\n\n```bash",
+        "plainText": "### DNS resolution failures _Pod can't reach a service by name, or DNS lookups are slow/timing out._ bash"
+      },
+      {
+        "title": "DNS resolution failures",
+        "level": 3,
+        "markdown": "_Pod can't reach a service by name, or DNS lookups are slow/timing out._\n\n```bash",
+        "plainText": "_Pod can't reach a service by name, or DNS lookups are slow/timing out._ bash"
+      },
+      {
+        "title": "1. Check what DNS server the container is using",
+        "level": 1,
+        "markdown": "cat /etc/resolv.conf",
+        "plainText": "cat /etc/resolv.conf"
+      },
+      {
+        "title": "2. Resolve a Kubernetes service name",
+        "level": 1,
+        "markdown": "drill kubernetes.default.svc.cluster.local",
+        "plainText": "drill kubernetes.default.svc.cluster.local"
+      },
+      {
+        "title": "3. Query the cluster DNS directly (bypass resolv.conf)",
+        "level": 1,
+        "markdown": "drill @10.96.0.10 kubernetes.default.svc.cluster.local",
+        "plainText": "drill @10.96.0.10 kubernetes.default.svc.cluster.local"
+      },
+      {
+        "title": "4. Capture DNS traffic to see what's actually going over the wire",
+        "level": 1,
+        "markdown": "tcpdump -i eth0 -n port 53",
+        "plainText": "tcpdump -i eth0 -n port 53"
+      },
+      {
+        "title": "5. Check for NXDOMAIN vs timeout — different root causes",
+        "level": 1,
+        "markdown": "drill -V 5 my-service.my-namespace.svc.cluster.local\n```\n\n---\n\n### Latency, packet loss, and throughput\n\n_Intermittent timeouts, high p99, or slow transfers between pods or nodes._\n\n```bash",
+        "plainText": "drill -V 5 my-service.my-namespace.svc.cluster.local --- ### Latency, packet loss, and throughput _Intermittent timeouts, high p99, or slow transfers between pods or nodes._ bash"
+      },
+      {
+        "title": "Latency, packet loss, and throughput",
+        "level": 3,
+        "markdown": "_Intermittent timeouts, high p99, or slow transfers between pods or nodes._\n\n```bash",
+        "plainText": "_Intermittent timeouts, high p99, or slow transfers between pods or nodes._ bash"
+      },
+      {
+        "title": "Visual traceroute with latency per hop",
+        "level": 1,
+        "markdown": "mtr --report --report-cycles 10 <destination>",
+        "plainText": "mtr --report --report-cycles 10"
+      },
+      {
+        "title": "Or use trippy for an interactive TUI traceroute",
+        "level": 1,
+        "markdown": "trip <destination>",
+        "plainText": "trip"
+      },
+      {
+        "title": "Measure raw TCP throughput between two pods:",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "On pod A (server):",
+        "level": 1,
+        "markdown": "iperf3 -s",
+        "plainText": "iperf3 -s"
+      },
+      {
+        "title": "On pod B (client):",
+        "level": 1,
+        "markdown": "iperf3 -c <pod-A-ip> -t 30",
+        "plainText": "iperf3 -c -t 30"
+      },
+      {
+        "title": "Measure UDP throughput and jitter",
+        "level": 1,
+        "markdown": "iperf3 -c <pod-A-ip> -u -b 1G\n```\n\n---\n\n### Service reachability and firewall rules\n\n_Can pod A reach pod B on port X? Is something blocking traffic?_\n\n```bash",
+        "plainText": "iperf3 -c -u -b 1G --- ### Service reachability and firewall rules _Can pod A reach pod B on port X? Is something blocking traffic?_ bash"
+      },
+      {
+        "title": "Service reachability and firewall rules",
+        "level": 3,
+        "markdown": "_Can pod A reach pod B on port X? Is something blocking traffic?_\n\n```bash",
+        "plainText": "_Can pod A reach pod B on port X? Is something blocking traffic?_ bash"
+      },
+      {
+        "title": "Quick TCP connectivity check",
+        "level": 1,
+        "markdown": "nc -vz <host> <port>",
+        "plainText": "nc -vz"
+      },
+      {
+        "title": "Scan a port range across a host",
+        "level": 1,
+        "markdown": "nmap -p 8080-8090 <host>",
+        "plainText": "nmap -p 8080-8090"
+      },
+      {
+        "title": "Trace the full TCP path to a port (combines traceroute + TCP)",
+        "level": 1,
+        "markdown": "tcptraceroute <host> <port>",
+        "plainText": "tcptraceroute"
+      },
+      {
+        "title": "Send a single TCP/UDP packet with custom payload",
+        "level": 1,
+        "markdown": "nping --tcp -p 443 <host>",
+        "plainText": "nping --tcp -p 443"
+      },
+      {
+        "title": "Check active connections and listening ports",
+        "level": 1,
+        "markdown": "ss -tulnp\n```\n\n---\n\n### Packet capture and deep inspection\n\n_Need to see the actual bytes — wrong headers, unexpected resets, TLS issues._\n\n```bash",
+        "plainText": "ss -tulnp --- ### Packet capture and deep inspection _Need to see the actual bytes — wrong headers, unexpected resets, TLS issues._ bash"
+      },
+      {
+        "title": "Packet capture and deep inspection",
+        "level": 3,
+        "markdown": "_Need to see the actual bytes — wrong headers, unexpected resets, TLS issues._\n\n```bash",
+        "plainText": "_Need to see the actual bytes — wrong headers, unexpected resets, TLS issues._ bash"
+      },
+      {
+        "title": "Capture traffic on eth0 to a file",
+        "level": 1,
+        "markdown": "tcpdump -i eth0 -w /tmp/capture.pcap",
+        "plainText": "tcpdump -i eth0 -w /tmp/capture.pcap"
+      },
+      {
+        "title": "Live capture filtered by host and port",
+        "level": 1,
+        "markdown": "tcpdump -i eth0 -nn host <ip> and port 80",
+        "plainText": "tcpdump -i eth0 -nn host and port 80"
+      },
+      {
+        "title": "Grep for a string in live traffic (e.g. HTTP Host headers)",
+        "level": 1,
+        "markdown": "ngrep -q -W byline \"Host:\" port 80",
+        "plainText": "ngrep -q -W byline \"Host:\" port 80"
+      },
+      {
+        "title": "Interactive TUI for live capture or reading a pcap",
+        "level": 1,
+        "markdown": "termshark -i eth0\ntermshark -r /tmp/capture.pcap",
+        "plainText": "termshark -i eth0 termshark -r /tmp/capture.pcap"
+      },
+      {
+        "title": "Full protocol dissection with tshark",
+        "level": 1,
+        "markdown": "tshark -i eth0 -Y \"http.request\" -T fields -e http.host -e http.request.uri\n```\n\n---\n\n### gRPC and HTTP load testing\n\n_Validate a gRPC endpoint, hammer an HTTP service, check TLS._\n\n```bash",
+        "plainText": "tshark -i eth0 -Y \"http.request\" -T fields -e http.host -e http.request.uri --- ### gRPC and HTTP load testing _Validate a gRPC endpoint, hammer an HTTP service, check TLS._ bash"
+      },
+      {
+        "title": "gRPC and HTTP load testing",
+        "level": 3,
+        "markdown": "_Validate a gRPC endpoint, hammer an HTTP service, check TLS._\n\n```bash",
+        "plainText": "_Validate a gRPC endpoint, hammer an HTTP service, check TLS._ bash"
+      },
+      {
+        "title": "List gRPC services on a server",
+        "level": 1,
+        "markdown": "grpcurl <host>:<port> list",
+        "plainText": "grpcurl : list"
+      },
+      {
+        "title": "Call a gRPC method",
+        "level": 1,
+        "markdown": "grpcurl -d '{\"key\":\"value\"}' <host>:<port> my.Service/Method",
+        "plainText": "grpcurl -d '{\"key\":\"value\"}' : my.Service/Method"
+      },
+      {
+        "title": "Make an HTTP request with verbose output",
+        "level": 1,
+        "markdown": "http GET https://<host>/api/v1/items",
+        "plainText": "http GET https:// /api/v1/items"
+      },
+      {
+        "title": "Load test: 100 QPS for 30s",
+        "level": 1,
+        "markdown": "fortio load -qps 100 -t 30s http://<host>/api/v1/items",
+        "plainText": "fortio load -qps 100 -t 30s http:// /api/v1/items"
+      },
+      {
+        "title": "Check TLS certificate details",
+        "level": 1,
+        "markdown": "openssl s_client -connect <host>:443 </dev/null | openssl x509 -noout -text\n```\n\n---\n\n### Routing and ARP\n\n_Wrong route selected, ARP table stale, traffic going out the wrong interface._\n\n```bash",
+        "plainText": "openssl s_client -connect :443 </dev/null | openssl x509 -noout -text --- ### Routing and ARP _Wrong route selected, ARP table stale, traffic going out the wrong interface._ bash"
+      },
+      {
+        "title": "Routing and ARP",
+        "level": 3,
+        "markdown": "_Wrong route selected, ARP table stale, traffic going out the wrong interface._\n\n```bash",
+        "plainText": "_Wrong route selected, ARP table stale, traffic going out the wrong interface._ bash"
+      },
+      {
+        "title": "Show routing table",
+        "level": 1,
+        "markdown": "ip route show",
+        "plainText": "ip route show"
+      },
+      {
+        "title": "Show ARP/neighbour table",
+        "level": 1,
+        "markdown": "ip neigh show",
+        "plainText": "ip neigh show"
+      },
+      {
+        "title": "Trace which route a packet would take",
+        "level": 1,
+        "markdown": "ip route get <destination-ip>",
+        "plainText": "ip route get"
+      },
+      {
+        "title": "Show interface stats (drops, errors)",
+        "level": 1,
+        "markdown": "ip -s link show eth0",
+        "plainText": "ip -s link show eth0"
+      },
+      {
+        "title": "Test ICMP reachability to multiple hosts at once",
+        "level": 1,
+        "markdown": "fping -a -g 10.0.0.1 10.0.0.254\n```\n\n---\n\n### SMTP testing\n\n_Validate mail relay, test TLS, confirm AUTH works._\n\n```bash\nswaks \\\n  --to user@example.com \\\n  --from probe@example.com \\\n  --server mail.example.com:587 \\\n  --tls \\\n  --auth PLAIN \\\n  --auth-user user@example.com \\\n  --auth-password s3cr3t \\\n  --header \"Subject: netshoot probe\" \\\n  --body \"SMTP connectivity test\"\n```\n\n---\n\n### Container and network performance overview\n\n```bash",
+        "plainText": "fping -a -g 10.0.0.1 10.0.0.254 --- ### SMTP testing _Validate mail relay, test TLS, confirm AUTH works._ bash swaks \\ --to user@example.com \\ --from probe@example.com \\ --server mail.example.com:587 \\ --tls \\ --auth PLAIN \\ --auth-user user@example.com \\ --auth-password s3cr3t \\ --header \"Subject: netshoot probe\" \\ --body \"SMTP connectivity test\" --- ### Container and network performance overview bash"
+      },
+      {
+        "title": "SMTP testing",
+        "level": 3,
+        "markdown": "_Validate mail relay, test TLS, confirm AUTH works._\n\n```bash\nswaks \\\n  --to user@example.com \\\n  --from probe@example.com \\\n  --server mail.example.com:587 \\\n  --tls \\\n  --auth PLAIN \\\n  --auth-user user@example.com \\\n  --auth-password s3cr3t \\\n  --header \"Subject: netshoot probe\" \\\n  --body \"SMTP connectivity test\"\n```\n\n---",
+        "plainText": "_Validate mail relay, test TLS, confirm AUTH works._ bash swaks \\ --to user@example.com \\ --from probe@example.com \\ --server mail.example.com:587 \\ --tls \\ --auth PLAIN \\ --auth-user user@example.com \\ --auth-password s3cr3t \\ --header \"Subject: netshoot probe\" \\ --body \"SMTP connectivity test\" ---"
+      },
+      {
+        "title": "Container and network performance overview",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Top-like view of container CPU, memory, net, and I/O",
+        "level": 1,
+        "markdown": "docker run -it --rm \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  nicolaka/netshoot ctop\n```\n\n---\n\n## Included Tools\n\n### Network analysis\n| Tool | Purpose |\n|---|---|\n| `tcpdump` | Packet capture |\n| `tshark` | Protocol dissection |\n| `termshark` | TUI for tshark / pcap files |\n| `ngrep` | Grep over live network traffic |\n| `wireshark` (tshark) | Deep protocol analysis |\n| `iftop` | Bandwidth by host pair |\n| `iptraf-ng` | Real-time network stats |\n| `netcat` | TCP/UDP read/write |\n| `socat` | Multipurpose relay |\n| `conntrack-tools` | Connection tracking |\n| `nftables` | nftables ruleset inspection |\n\n### DNS\n| Tool | Purpose |\n|---|---|\n| `drill` | DNS query tool |\n| `bind-tools` | dig, nslookup, host |\n\n### Performance\n| Tool | Purpose |\n|---|---|\n| `iperf` / `iperf3` | TCP/UDP throughput |\n| `mtr` | Traceroute + ping combined |\n| `trippy` | TUI traceroute |\n| `fping` | Parallel ICMP probing |\n| `iputils` | ping, arping |\n| `speedtest-cli` | Internet speed test |\n| `ethtool` | NIC settings and stats |\n\n### Security & scanning\n| Tool | Purpose |\n|---|---|\n| `nmap` | Port scanning |\n| `nmap-nping` | Packet crafting |\n| `openssl` | TLS inspection |\n| `scapy` | Python packet crafting |\n| `dhcping` | DHCP probe |\n\n### HTTP / gRPC / SMTP\n| Tool | Purpose |\n|---|---|\n| `httpie` | Human-friendly HTTP client |\n| `curl` | HTTP client |\n| `grpcurl` | gRPC client |\n| `fortio` | HTTP load testing |\n| `websocat` | WebSocket client |\n| `swaks` | SMTP testing |\n| `apache2-utils` | `ab` HTTP benchmarking |\n\n### Routing & interfaces\n| Tool | Purpose |\n|---|---|\n| `iproute2` | ip route, ip link, ip neigh |\n| `bridge-utils` | Bridge management |\n| `ipset` | IP set management |\n| `iptables` | Firewall rules |\n| `ipvsadm` | IPVS table inspection |\n| `tcptraceroute` | Traceroute over TCP |\n\n### Containers\n| Tool | Purpose |\n|---|---|\n| `ctop` | Container metrics TUI |\n\n### Debug & tracing\n| Tool | Purpose |\n|---|---|\n| `strace` | Syscall tracing |\n| `ltrace` | Library call tracing |\n| `net-snmp-tools` | SNMP queries |\n| `bird` | BGP/OSPF routing daemon |\n\n---\n\n## Images and platforms\n\nEach release publishes two multi-arch images, both for `linux/amd64` (x86_64) and `linux/arm64` (aarch64). They are on Docker Hub as `nicolaka/netshoot` and on GHCR as `ghcr.io/nicolaka/netshoot`. `linux/arm/v7`, 386, ppc64le, s390x, and Windows are not built.\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Alpine (default) | Alpine 3.24 | musl | `Dockerfile` | `:latest`, `:<version>`, `:<sha>` |\n\n```bash\ndocker pull nicolaka/netshoot:latest\n```\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Debian | Debian 13 (trixie-slim) | glibc | `Dockerfile.debian` | `:latest-debian`, `:<version>-debian`, `:<sha>-debian` |\n\n```bash\ndocker pull nicolaka/netshoot:latest-debian\n```\n\nThe Alpine image installs packages from the 3.24 `main` and `community` repositories. `trippy` and `swaks` come from a tagged `edge/testing` repo. `ctop`, `termshark`, `grpcurl`, and `fortio` are pinned GitHub release binaries.\n\nThe Debian image is the same toolset built for glibc. Those four Go tools are compiled from source with the current Go toolchain instead of the old release binaries. Package names follow Debian (`drill` is in `ldnsutils`, `nping` is part of `nmap`, the image ships `openssh-client` and no sshd). The `trippy` binary is named `trip`.\n\n## Releases and pinning\n\nImages are published when a `v*` git tag is pushed. `:latest` and `:latest-debian` track the newest tag.\n\nThis is a kitchen-sink debug image. For anything beyond a throwaway session, pin a digest rather than a floating tag. See [SECURITY.md](SECURITY.md).\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md).",
+        "plainText": "docker run -it --rm \\ -v /var/run/docker.sock:/var/run/docker.sock \\ nicolaka/netshoot ctop --- ## Included Tools ### Network analysis | Tool | Purpose | |---|---| | tcpdump | Packet capture | | tshark | Protocol dissection | | termshark | TUI for tshark / pcap files | | ngrep | Grep over live network traffic | | wireshark (tshark) | Deep protocol analysis | | iftop | Bandwidth by host pair | | iptraf-ng | Real-time network stats | | netcat | TCP/UDP read/write | | socat | Multipurpose relay | | conntrack-tools | Connection tracking | | nftables | nftables ruleset inspection | ### DNS | Tool | Purpose | |---|---| | drill | DNS query tool | | bind-tools | dig, nslookup, host | ### Performance | Tool | Purpose | |---|---| | iperf / iperf3 | TCP/UDP throughput | | mtr | Traceroute + ping combined | | trippy | TUI traceroute | | fping | Parallel ICMP probing | | iputils | ping, arping | | speedtest-cli | Internet speed test | | ethtool | NIC settings and stats | ### Security & scanning | Tool | Purpose | |---|---| | nmap | Port scanning | | nmap-nping | Packet crafting | | openssl | TLS inspection | | scapy | Python packet crafting | | dhcping | DHCP probe | ### HTTP / gRPC / SMTP | Tool | Purpose | |---|---| | httpie | Human-friendly HTTP client | | curl | HTTP client | | grpcurl | gRPC client | | fortio | HTTP load testing | | websocat | WebSocket client | | swaks | SMTP testing | | apache2-utils | ab HTTP benchmarking | ### Routing & interfaces | Tool | Purpose | |---|---| | iproute2 | ip route, ip link, ip neigh | | bridge-utils | Bridge management | | ipset | IP set management | | iptables | Firewall rules | | ipvsadm | IPVS table inspection | | tcptraceroute | Traceroute over TCP | ### Containers | Tool | Purpose | |---|---| | ctop | Container metrics TUI | ### Debug & tracing | Tool | Purpose | |---|---| | strace | Syscall tracing | | ltrace | Library call tracing | | net-snmp-tools | SNMP queries | | bird | BGP/OSPF routing daemon | --- ## Images and platforms Each release publishes two multi-arch images, both for linux/amd64 (x86_64) and linux/arm64 (aarch64). They are on Docker Hub as nicolaka/netshoot and on GHCR as ghcr.io/nicolaka/netshoot. linux/arm/v7, 386, ppc64le, s390x, and Windows are not built. | Image | Base | libc | Dockerfile | Tags | |---|---|---|---|---| | Alpine (default) | Alpine 3.24 | musl | Dockerfile | :latest, : , : | bash docker pull nicolaka/netshoot:latest | Image | Base | libc | Dockerfile | Tags | |---|---|---|---|---| | Debian | Debian 13 (trixie-slim) | glibc | Dockerfile.debian | :latest-debian, : -debian, : -debian | bash docker pull nicolaka/netshoot:latest-debian The Alpine image installs packages from the 3.24 main and community repositories. trippy and swaks come from a tagged edge/testing repo. ctop, termshark, grpcurl, and fortio are pinned GitHub release binaries. The Debian image is the same toolset built for glibc. Those four Go tools are compiled from source with the current Go toolchain instead of the old release binaries. Package names follow Debian (drill is in ldnsutils, nping is part of nmap, the image ships openssh-client and no sshd). The trippy binary is named trip. ## Releases and pinning Images are published when a v* git tag is pushed. :latest and :latest-debian track the newest tag. This is a kitchen-sink debug image. For anything beyond a throwaway session, pin a digest rather than a floating tag. See SECURITY.md. ## Contributing See CONTRIBUTING.md."
+      },
+      {
+        "title": "Included Tools",
+        "level": 2,
+        "markdown": "### Network analysis\n| Tool | Purpose |\n|---|---|\n| `tcpdump` | Packet capture |\n| `tshark` | Protocol dissection |\n| `termshark` | TUI for tshark / pcap files |\n| `ngrep` | Grep over live network traffic |\n| `wireshark` (tshark) | Deep protocol analysis |\n| `iftop` | Bandwidth by host pair |\n| `iptraf-ng` | Real-time network stats |\n| `netcat` | TCP/UDP read/write |\n| `socat` | Multipurpose relay |\n| `conntrack-tools` | Connection tracking |\n| `nftables` | nftables ruleset inspection |\n\n### DNS\n| Tool | Purpose |\n|---|---|\n| `drill` | DNS query tool |\n| `bind-tools` | dig, nslookup, host |\n\n### Performance\n| Tool | Purpose |\n|---|---|\n| `iperf` / `iperf3` | TCP/UDP throughput |\n| `mtr` | Traceroute + ping combined |\n| `trippy` | TUI traceroute |\n| `fping` | Parallel ICMP probing |\n| `iputils` | ping, arping |\n| `speedtest-cli` | Internet speed test |\n| `ethtool` | NIC settings and stats |\n\n### Security & scanning\n| Tool | Purpose |\n|---|---|\n| `nmap` | Port scanning |\n| `nmap-nping` | Packet crafting |\n| `openssl` | TLS inspection |\n| `scapy` | Python packet crafting |\n| `dhcping` | DHCP probe |\n\n### HTTP / gRPC / SMTP\n| Tool | Purpose |\n|---|---|\n| `httpie` | Human-friendly HTTP client |\n| `curl` | HTTP client |\n| `grpcurl` | gRPC client |\n| `fortio` | HTTP load testing |\n| `websocat` | WebSocket client |\n| `swaks` | SMTP testing |\n| `apache2-utils` | `ab` HTTP benchmarking |\n\n### Routing & interfaces\n| Tool | Purpose |\n|---|---|\n| `iproute2` | ip route, ip link, ip neigh |\n| `bridge-utils` | Bridge management |\n| `ipset` | IP set management |\n| `iptables` | Firewall rules |\n| `ipvsadm` | IPVS table inspection |\n| `tcptraceroute` | Traceroute over TCP |\n\n### Containers\n| Tool | Purpose |\n|---|---|\n| `ctop` | Container metrics TUI |\n\n### Debug & tracing\n| Tool | Purpose |\n|---|---|\n| `strace` | Syscall tracing |\n| `ltrace` | Library call tracing |\n| `net-snmp-tools` | SNMP queries |\n| `bird` | BGP/OSPF routing daemon |\n\n---",
+        "plainText": "### Network analysis | Tool | Purpose | |---|---| | tcpdump | Packet capture | | tshark | Protocol dissection | | termshark | TUI for tshark / pcap files | | ngrep | Grep over live network traffic | | wireshark (tshark) | Deep protocol analysis | | iftop | Bandwidth by host pair | | iptraf-ng | Real-time network stats | | netcat | TCP/UDP read/write | | socat | Multipurpose relay | | conntrack-tools | Connection tracking | | nftables | nftables ruleset inspection | ### DNS | Tool | Purpose | |---|---| | drill | DNS query tool | | bind-tools | dig, nslookup, host | ### Performance | Tool | Purpose | |---|---| | iperf / iperf3 | TCP/UDP throughput | | mtr | Traceroute + ping combined | | trippy | TUI traceroute | | fping | Parallel ICMP probing | | iputils | ping, arping | | speedtest-cli | Internet speed test | | ethtool | NIC settings and stats | ### Security & scanning | Tool | Purpose | |---|---| | nmap | Port scanning | | nmap-nping | Packet crafting | | openssl | TLS inspection | | scapy | Python packet crafting | | dhcping | DHCP probe | ### HTTP / gRPC / SMTP | Tool | Purpose | |---|---| | httpie | Human-friendly HTTP client | | curl | HTTP client | | grpcurl | gRPC client | | fortio | HTTP load testing | | websocat | WebSocket client | | swaks | SMTP testing | | apache2-utils | ab HTTP benchmarking | ### Routing & interfaces | Tool | Purpose | |---|---| | iproute2 | ip route, ip link, ip neigh | | bridge-utils | Bridge management | | ipset | IP set management | | iptables | Firewall rules | | ipvsadm | IPVS table inspection | | tcptraceroute | Traceroute over TCP | ### Containers | Tool | Purpose | |---|---| | ctop | Container metrics TUI | ### Debug & tracing | Tool | Purpose | |---|---| | strace | Syscall tracing | | ltrace | Library call tracing | | net-snmp-tools | SNMP queries | | bird | BGP/OSPF routing daemon | ---"
+      },
+      {
+        "title": "Network analysis",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `tcpdump` | Packet capture |\n| `tshark` | Protocol dissection |\n| `termshark` | TUI for tshark / pcap files |\n| `ngrep` | Grep over live network traffic |\n| `wireshark` (tshark) | Deep protocol analysis |\n| `iftop` | Bandwidth by host pair |\n| `iptraf-ng` | Real-time network stats |\n| `netcat` | TCP/UDP read/write |\n| `socat` | Multipurpose relay |\n| `conntrack-tools` | Connection tracking |\n| `nftables` | nftables ruleset inspection |",
+        "plainText": "| Tool | Purpose | |---|---| | tcpdump | Packet capture | | tshark | Protocol dissection | | termshark | TUI for tshark / pcap files | | ngrep | Grep over live network traffic | | wireshark (tshark) | Deep protocol analysis | | iftop | Bandwidth by host pair | | iptraf-ng | Real-time network stats | | netcat | TCP/UDP read/write | | socat | Multipurpose relay | | conntrack-tools | Connection tracking | | nftables | nftables ruleset inspection |"
+      },
+      {
+        "title": "DNS",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `drill` | DNS query tool |\n| `bind-tools` | dig, nslookup, host |",
+        "plainText": "| Tool | Purpose | |---|---| | drill | DNS query tool | | bind-tools | dig, nslookup, host |"
+      },
+      {
+        "title": "Performance",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `iperf` / `iperf3` | TCP/UDP throughput |\n| `mtr` | Traceroute + ping combined |\n| `trippy` | TUI traceroute |\n| `fping` | Parallel ICMP probing |\n| `iputils` | ping, arping |\n| `speedtest-cli` | Internet speed test |\n| `ethtool` | NIC settings and stats |",
+        "plainText": "| Tool | Purpose | |---|---| | iperf / iperf3 | TCP/UDP throughput | | mtr | Traceroute + ping combined | | trippy | TUI traceroute | | fping | Parallel ICMP probing | | iputils | ping, arping | | speedtest-cli | Internet speed test | | ethtool | NIC settings and stats |"
+      },
+      {
+        "title": "Security & scanning",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `nmap` | Port scanning |\n| `nmap-nping` | Packet crafting |\n| `openssl` | TLS inspection |\n| `scapy` | Python packet crafting |\n| `dhcping` | DHCP probe |",
+        "plainText": "| Tool | Purpose | |---|---| | nmap | Port scanning | | nmap-nping | Packet crafting | | openssl | TLS inspection | | scapy | Python packet crafting | | dhcping | DHCP probe |"
+      },
+      {
+        "title": "HTTP / gRPC / SMTP",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `httpie` | Human-friendly HTTP client |\n| `curl` | HTTP client |\n| `grpcurl` | gRPC client |\n| `fortio` | HTTP load testing |\n| `websocat` | WebSocket client |\n| `swaks` | SMTP testing |\n| `apache2-utils` | `ab` HTTP benchmarking |",
+        "plainText": "| Tool | Purpose | |---|---| | httpie | Human-friendly HTTP client | | curl | HTTP client | | grpcurl | gRPC client | | fortio | HTTP load testing | | websocat | WebSocket client | | swaks | SMTP testing | | apache2-utils | ab HTTP benchmarking |"
+      },
+      {
+        "title": "Routing & interfaces",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `iproute2` | ip route, ip link, ip neigh |\n| `bridge-utils` | Bridge management |\n| `ipset` | IP set management |\n| `iptables` | Firewall rules |\n| `ipvsadm` | IPVS table inspection |\n| `tcptraceroute` | Traceroute over TCP |",
+        "plainText": "| Tool | Purpose | |---|---| | iproute2 | ip route, ip link, ip neigh | | bridge-utils | Bridge management | | ipset | IP set management | | iptables | Firewall rules | | ipvsadm | IPVS table inspection | | tcptraceroute | Traceroute over TCP |"
+      },
+      {
+        "title": "Containers",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `ctop` | Container metrics TUI |",
+        "plainText": "| Tool | Purpose | |---|---| | ctop | Container metrics TUI |"
+      },
+      {
+        "title": "Debug & tracing",
+        "level": 3,
+        "markdown": "| Tool | Purpose |\n|---|---|\n| `strace` | Syscall tracing |\n| `ltrace` | Library call tracing |\n| `net-snmp-tools` | SNMP queries |\n| `bird` | BGP/OSPF routing daemon |\n\n---",
+        "plainText": "| Tool | Purpose | |---|---| | strace | Syscall tracing | | ltrace | Library call tracing | | net-snmp-tools | SNMP queries | | bird | BGP/OSPF routing daemon | ---"
+      },
+      {
+        "title": "Images and platforms",
+        "level": 2,
+        "markdown": "Each release publishes two multi-arch images, both for `linux/amd64` (x86_64) and `linux/arm64` (aarch64). They are on Docker Hub as `nicolaka/netshoot` and on GHCR as `ghcr.io/nicolaka/netshoot`. `linux/arm/v7`, 386, ppc64le, s390x, and Windows are not built.\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Alpine (default) | Alpine 3.24 | musl | `Dockerfile` | `:latest`, `:<version>`, `:<sha>` |\n\n```bash\ndocker pull nicolaka/netshoot:latest\n```\n\n| Image | Base | libc | Dockerfile | Tags |\n|---|---|---|---|---|\n| Debian | Debian 13 (trixie-slim) | glibc | `Dockerfile.debian` | `:latest-debian`, `:<version>-debian`, `:<sha>-debian` |\n\n```bash\ndocker pull nicolaka/netshoot:latest-debian\n```\n\nThe Alpine image installs packages from the 3.24 `main` and `community` repositories. `trippy` and `swaks` come from a tagged `edge/testing` repo. `ctop`, `termshark`, `grpcurl`, and `fortio` are pinned GitHub release binaries.\n\nThe Debian image is the same toolset built for glibc. Those four Go tools are compiled from source with the current Go toolchain instead of the old release binaries. Package names follow Debian (`drill` is in `ldnsutils`, `nping` is part of `nmap`, the image ships `openssh-client` and no sshd). The `trippy` binary is named `trip`.",
+        "plainText": "Each release publishes two multi-arch images, both for linux/amd64 (x86_64) and linux/arm64 (aarch64). They are on Docker Hub as nicolaka/netshoot and on GHCR as ghcr.io/nicolaka/netshoot. linux/arm/v7, 386, ppc64le, s390x, and Windows are not built. | Image | Base | libc | Dockerfile | Tags | |---|---|---|---|---| | Alpine (default) | Alpine 3.24 | musl | Dockerfile | :latest, : , : | bash docker pull nicolaka/netshoot:latest | Image | Base | libc | Dockerfile | Tags | |---|---|---|---|---| | Debian | Debian 13 (trixie-slim) | glibc | Dockerfile.debian | :latest-debian, : -debian, : -debian | bash docker pull nicolaka/netshoot:latest-debian The Alpine image installs packages from the 3.24 main and community repositories. trippy and swaks come from a tagged edge/testing repo. ctop, termshark, grpcurl, and fortio are pinned GitHub release binaries. The Debian image is the same toolset built for glibc. Those four Go tools are compiled from source with the current Go toolchain instead of the old release binaries. Package names follow Debian (drill is in ldnsutils, nping is part of nmap, the image ships openssh-client and no sshd). The trippy binary is named trip."
+      },
+      {
+        "title": "Releases and pinning",
+        "level": 2,
+        "markdown": "Images are published when a `v*` git tag is pushed. `:latest` and `:latest-debian` track the newest tag.\n\nThis is a kitchen-sink debug image. For anything beyond a throwaway session, pin a digest rather than a floating tag. See [SECURITY.md](SECURITY.md).",
+        "plainText": "Images are published when a v* git tag is pushed. :latest and :latest-debian track the newest tag. This is a kitchen-sink debug image. For anything beyond a throwaway session, pin a digest rather than a floating tag. See SECURITY.md."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "See [CONTRIBUTING.md](CONTRIBUTING.md).",
+        "plainText": "See CONTRIBUTING.md."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# Share a running container's network namespace\ndocker run -it --net container:<container_name> nicolaka/netshoot\n\n# Use the host's network namespace\ndocker run -it --net host nicolaka/netshoot\n\n# Ephemeral debug container in Kubernetes\nkubectl debug <pod> -it --image=nicolaka/netshoot\n\n# Prefer a digest in production debug sessions\ndocker run -it --rm nicolaka/netshoot@sha256:<digest>",
+        "lineStart": 10,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# Enter a specific container's namespace\ndocker run -it --net container:<container_name> nicolaka/netshoot\n\n# Enter the host's namespace\ndocker run -it --net host nicolaka/netshoot\n\n# Enter a Docker bridge network's namespace via nsenter\ndocker run -it --rm \\\n  -v /var/run/docker/netns:/var/run/docker/netns \\\n  --privileged \\\n  nicolaka/netshoot\n# then: nsenter --net=/var/run/docker/netns/<id> sh",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "docker compose -f configs/netshoot-compose.yaml up",
+        "lineStart": 55,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# Ephemeral container in a running pod (non-destructive)\nkubectl debug <pod> -it --image=nicolaka/netshoot\n\n# Throwaway pod\nkubectl run tmp-shell --rm -i --tty --image nicolaka/netshoot\n\n# Throwaway pod on the host's network namespace\nkubectl run tmp-shell --rm -i --tty \\\n  --overrides='{\"spec\": {\"hostNetwork\": true}}' \\\n  --image nicolaka/netshoot\n\n# Sidecar in a Deployment\nkubectl apply -f configs/netshoot-sidecar.yaml\nkubectl exec -it <pod> -c netshoot -- zsh",
+        "lineStart": 61,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "kubectl netshoot run tmp-shell          # throwaway pod\nkubectl netshoot debug my-pod           # ephemeral container\nkubectl netshoot debug node/my-node     # node debug session",
+        "lineStart": 82,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# 1. Check what DNS server the container is using\ncat /etc/resolv.conf\n\n# 2. Resolve a Kubernetes service name\ndrill kubernetes.default.svc.cluster.local\n\n# 3. Query the cluster DNS directly (bypass resolv.conf)\ndrill @10.96.0.10 kubernetes.default.svc.cluster.local\n\n# 4. Capture DNS traffic to see what's actually going over the wire\ntcpdump -i eth0 -n port 53\n\n# 5. Check for NXDOMAIN vs timeout — different root causes\ndrill -V 5 my-service.my-namespace.svc.cluster.local",
+        "lineStart": 96,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "# Visual traceroute with latency per hop\nmtr --report --report-cycles 10 <destination>\n\n# Or use trippy for an interactive TUI traceroute\ntrip <destination>\n\n# Measure raw TCP throughput between two pods:\n# On pod A (server):\niperf3 -s\n\n# On pod B (client):\niperf3 -c <pod-A-ip> -t 30\n\n# Measure UDP throughput and jitter\niperf3 -c <pod-A-ip> -u -b 1G",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "# Quick TCP connectivity check\nnc -vz <host> <port>\n\n# Scan a port range across a host\nnmap -p 8080-8090 <host>\n\n# Trace the full TCP path to a port (combines traceroute + TCP)\ntcptraceroute <host> <port>\n\n# Send a single TCP/UDP packet with custom payload\nnping --tcp -p 443 <host>\n\n# Check active connections and listening ports\nss -tulnp",
+        "lineStart": 143,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "# Capture traffic on eth0 to a file\ntcpdump -i eth0 -w /tmp/capture.pcap\n\n# Live capture filtered by host and port\ntcpdump -i eth0 -nn host <ip> and port 80\n\n# Grep for a string in live traffic (e.g. HTTP Host headers)\nngrep -q -W byline \"Host:\" port 80\n\n# Interactive TUI for live capture or reading a pcap\ntermshark -i eth0\ntermshark -r /tmp/capture.pcap\n\n# Full protocol dissection with tshark\ntshark -i eth0 -Y \"http.request\" -T fields -e http.host -e http.request.uri",
+        "lineStart": 166,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "# List gRPC services on a server\ngrpcurl <host>:<port> list\n\n# Call a gRPC method\ngrpcurl -d '{\"key\":\"value\"}' <host>:<port> my.Service/Method\n\n# Make an HTTP request with verbose output\nhttp GET https://<host>/api/v1/items\n\n# Load test: 100 QPS for 30s\nfortio load -qps 100 -t 30s http://<host>/api/v1/items\n\n# Check TLS certificate details\nopenssl s_client -connect <host>:443 </dev/null | openssl x509 -noout -text",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "# Show routing table\nip route show\n\n# Show ARP/neighbour table\nip neigh show\n\n# Trace which route a packet would take\nip route get <destination-ip>\n\n# Show interface stats (drops, errors)\nip -s link show eth0\n\n# Test ICMP reachability to multiple hosts at once\nfping -a -g 10.0.0.1 10.0.0.254",
+        "lineStart": 213,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "swaks \\\n  --to user@example.com \\\n  --from probe@example.com \\\n  --server mail.example.com:587 \\\n  --tls \\\n  --auth PLAIN \\\n  --auth-user user@example.com \\\n  --auth-password s3cr3t \\\n  --header \"Subject: netshoot probe\" \\\n  --body \"SMTP connectivity test\"",
+        "lineStart": 236,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "# Top-like view of container CPU, memory, net, and I/O\ndocker run -it --rm \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  nicolaka/netshoot ctop",
+        "lineStart": 253,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "docker pull nicolaka/netshoot:latest",
+        "lineStart": 349,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "docker pull nicolaka/netshoot:latest-debian",
+        "lineStart": 357,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

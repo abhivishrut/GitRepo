@@ -1,0 +1,533 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-rickclephas-kmp-observableviewmodel",
+    "slug": "rickclephas-kmp-observableviewmodel",
+    "name": "KMP-ObservableViewModel",
+    "owner": {
+      "name": "rickclephas",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/7353419?v=4"
+    },
+    "fullName": "rickclephas/KMP-ObservableViewModel",
+    "repositoryUrl": "https://github.com/rickclephas/KMP-ObservableViewModel",
+    "officialWebsite": null,
+    "shortDescription": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+    "fullDescription": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+    "repositoryType": "library",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "combine",
+      "ios",
+      "kmm",
+      "kmp",
+      "kotlin",
+      "kotlin-multiplatform",
+      "kotlin-multiplatform-mobile",
+      "swift",
+      "swiftui",
+      "viewmodel",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7353419?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/rickclephas/KMP-ObservableViewModel",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+      "whatItDoes": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/rickclephas/KMP-ObservableViewModel#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "A library (previously known as KMM-ViewModel) that allows you to use AndroidX/Kotlin ViewModels with SwiftUI. You can use this library in any KMP project, but not all targets support SwiftUI interop: The latest version of the library uses Kotlin version 2.5.0. Compatibility versions for older and/or preview Kotlin versions are also available: Add the library to your shared Kotlin module and opt-in to the ExperimentalForeignApi: kotlin { sourceSets { all { languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\") } commonMain { dependencies { api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\") } } } } And create your ViewModels: import com.rickclephas.kmp.observableviewmodel.ViewModel import com.rickclephas.kmp.observableviewmodel.MutableStateFlow import com.rickclephas.kmp.observableviewmodel.stateIn open class TimeTravelViewModel: ViewModel() { private val clockTime = Clock.time /** * A [StateFlow] that emits the actual time. */ val actualTime = clockTime.map { formatTime(it) } .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") private val _travelEffect = MutableStateFlow (viewModelScope, null) /** * A [StateFlow] that emits the applied [TravelEffect]. */ val travelEffect = _travelEffect.asStateFlow() } As you might notice it isn't much different from an AndroidX ViewModel. We are obviously using a different ViewModel superclass: - import androidx.lifecycle.ViewModel + import com.rickclephas.kmp.observableviewmodel.ViewModel open class TimeTravelViewModel: ViewModel() { But besides that there are only 2 minor differences. The first being a different import for stateIn: - import kotlinx.coroutines.flow.stateIn + import com.rickclephas.kmp.observableviewmodel.stateIn .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") And the second being a different MutableStateFlow constructor: - import kotlinx.coroutines.flow.MutableStateFlow + import com.rickclephas.kmp.observableviewmodel.MutableStateFlow - private val _travelEffect = MutableStateFlow (null) + private val _travelEffect = MutableStateFlow (viewModelScope, null) These minor differences will make sure that state changes are propagated to SwiftUI. > [!NOTE] > viewMo",
+        "sourceUrl": "https://raw.githubusercontent.com/rickclephas/KMP-ObservableViewModel/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Swift",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "combine",
+        "ios",
+        "kmm",
+        "kmp",
+        "kotlin",
+        "kotlin-multiplatform",
+        "kotlin-multiplatform-mobile",
+        "swift",
+        "swiftui",
+        "viewmodel",
+        "library-catalogue",
+        "android-development"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/rickclephas/KMP-ObservableViewModel/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 716,
+      "forks": 31,
+      "watchers": 716,
+      "openIssuesAndPullRequests": 6,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-12-04T08:13:02Z",
+      "createdAt": "2022-11-21T17:35:48Z",
+      "updatedAt": "2026-12-02T11:08:55Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/rickclephas/KMP-ObservableViewModel",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/rickclephas-kmp-observableviewmodel.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-12-04T08:13:02Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 6,
+      "securityAdvisoriesUrl": "https://github.com/rickclephas/KMP-ObservableViewModel/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/rickclephas/KMP-ObservableViewModel/contribute",
+      "issueReportingUrl": "https://github.com/rickclephas/KMP-ObservableViewModel/issues",
+      "pullRequestUrl": "https://github.com/rickclephas/KMP-ObservableViewModel/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/rickclephas/KMP-ObservableViewModel",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/rickclephas/KMP-ObservableViewModel/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "kotlin-multiplatform",
+      "query": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "kotlin-multiplatform",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Akotlin-multiplatform+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/rickclephas-kmp-observableviewmodel.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/rickclephas/KMP-ObservableViewModel/master/README.md",
+      "readmeBytes": 11404,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 9,
+      "codeExampleCount": 18,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "KMP-ObservableViewModel",
+      "readmeIntroduction": "A library (previously known as KMM-ViewModel) that allows you to use AndroidX/Kotlin ViewModels with SwiftUI. You can use this library in any KMP project, but not all targets support SwiftUI interop: The latest version of the library uses Kotlin version 2.5.0. Compatibility versions for older and/or preview Kotlin versions are also available: Add the library to your shared Kotlin module and opt-in to the ExperimentalForeignApi: kotlin { sourceSets { all { languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\") } commonMain { dependencies { api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\") } } } } And create your ViewModels: import com.rickclephas.kmp.observableviewmodel.ViewModel import com.rickclephas.kmp.observableviewmodel.MutableStateFlow import com.rickclephas.kmp.observableviewmodel.stateIn open class TimeTravelViewModel: ViewModel() { private val clockTime = Clock.time /** * A [StateFlow] that emits the actual time. */ val actualTime = clockTime.map { formatTime(it) } .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") private val _travelEffect = MutableStateFlow (viewModelScope, null) /** * A [StateFlow] that emits the applied [TravelEffect]. */ val travelEffect = _travelEffect.asStateFlow() } As you might notice it isn't much different from an AndroidX ViewModel. We are obviously using a different ViewModel superclass: - import androidx.lifecycle.ViewModel + import com.rickclephas.kmp.observableviewmodel.ViewModel open class TimeTravelViewModel: ViewModel() { But besides that there are only 2 minor differences. The first being a different import for stateIn: - import kotlinx.coroutines.flow.stateIn + import com.rickclephas.kmp.observableviewmodel.stateIn .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") And the second being a different MutableStateFlow constructor: - import kotlinx.coroutines.flow.MutableStateFlow + import com.rickclephas.kmp.observableviewmodel.MutableStateFlow - private val _travelEffect = MutableStateFlow (null) + private val _travelEffect = MutableStateFlow (viewModelScope, null) These minor differences will make sure that state changes are propagated to SwiftUI. > [!NOTE] > viewMo",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/rickclephas/KMP-ObservableViewModel/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/rickclephas-kmp-observableviewmodel.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "KMP-ObservableViewModel",
+          "level": 1,
+          "markdown": "A library (previously known as KMM-ViewModel) that allows you to use AndroidX/Kotlin ViewModels with SwiftUI.\n\n## Compatibility\n\nYou can use this library in any KMP project,\nbut not all targets support SwiftUI interop:\n\n| Target     | Supported | AndroidX | SwiftUI |\n|------------|:---------:|:--------:|:-------:|\n| Android    |    ✅     |    ✅    |    -    |\n| JVM        |    ✅     |    ✅    |    -    |\n| iOS        |    ✅     |    ✅    |   ✅    |\n| macOS      |    ✅     |    ✅    |   ✅    |\n| tvOS       |    ✅     |    ✅    |   ✅    |\n| watchOS    |    ✅     |    ✅    |   ✅    |\n| linuxX64   |    ✅     |    ✅    |    -    |\n| linuxArm64 |    ✅     |    ✅    |    -    |\n| mingwX64   |    ✅     |    ✅    |    -    |\n| JS         |    ✅     |    ✅    |    -    |\n| Wasm       |    ✅     |    ✅    |    -    |\n\nThe latest version of the library uses Kotlin version `2.5.0`.  \nCompatibility versions for older and/or preview Kotlin versions are also available:\n\n| Version       | Version suffix  |   Kotlin   | Coroutines | AndroidX Lifecycle |\n|---------------|-----------------|:----------:|:----------:|:------------------:|\n| **_latest_**  | **_no suffix_** | **2.5.0** | **1.10.1** |     **2.9.2**      |\n| 1.1.0         | _no suffix_     |   2.4.20    |   1.10.1   |       2.9.2        |\n| 1.0.6         | _no suffix_     |   2.4.0    |   1.10.1   |       2.8.7        |\n| 1.0.5         | _no suffix_     |   2.4.0    |   1.10.1   |       2.8.7        |\n| 1.0.4         | _no suffix_     |   2.3.21   |   1.10.1   |       2.8.7        |\n| 1.0.3         | _no suffix_     |   2.3.20   |   1.10.1   |       2.8.7        |\n| 1.0.2         | _no suffix_     |   2.3.10   |   1.10.1   |       2.8.7        |\n| 1.0.1         | _no suffix_     |   2.3.0    |   1.10.1   |       2.8.7        |\n| 1.0.0         | _no suffix_     |   2.2.21   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-13 | _no suffix_     |   2.2.10   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-12 | _no suffix_     |   2.2.0    |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-11 | _no suffix_     |   2.1.21   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-9  | _no suffix_     |   2.1.10   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-8  | _no suffix_     |   2.1.0    |   1.9.0    |       2.8.4        |\n| 1.0.0-BETA-7  | _no suffix_     |   2.0.21   |   1.9.0    |       2.8.4        |\n| 1.0.0-BETA-4  | _no suffix_     |   2.0.10   |   1.8.1    |       2.8.4        |\n| 1.0.0-BETA-3  | _no suffix_     |   2.0.0    |   1.8.1    |       2.8.0        |\n\n## Kotlin\n\nAdd the library to your shared Kotlin module and opt-in to the `ExperimentalForeignApi`:\n```kotlin\nkotlin {\n    sourceSets {\n        all {\n            languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\")\n        }\n        commonMain {\n            dependencies {\n                api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\")\n            }\n        }\n    }\n}\n```\n\nAnd create your ViewModels:\n```kotlin\nimport com.rickclephas.kmp.observableviewmodel.ViewModel\nimport com.rickclephas.kmp.observableviewmodel.MutableStateFlow\nimport com.rickclephas.kmp.observableviewmodel.stateIn\n\nopen class TimeTravelViewModel: ViewModel() {\n\n    private val clockTime = Clock.time\n\n    /**\n     * A [StateFlow] that emits the actual time.\n     */\n    val actualTime = clockTime.map { formatTime(it) }\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")\n\n    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)\n    /**\n     * A [StateFlow] that emits the applied [TravelEffect].\n     */\n    val travelEffect = _travelEffect.asStateFlow()\n}\n```\n\nAs you might notice it isn't much different from an AndroidX ViewModel.  \nWe are obviously using a different `ViewModel` superclass:\n\n```diff\n- import androidx.lifecycle.ViewModel\n+ import com.rickclephas.kmp.observableviewmodel.ViewModel\n\nopen class TimeTravelViewModel: ViewModel() {\n```\n\nBut besides that there are only 2 minor differences.  \nThe first being a different import for `stateIn`:\n\n```diff\n- import kotlinx.coroutines.flow.stateIn\n+ import com.rickclephas.kmp.observableviewmodel.stateIn\n\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")\n```\n\nAnd the second being a different `MutableStateFlow` constructor:\n\n```diff\n- import kotlinx.coroutines.flow.MutableStateFlow\n+ import com.rickclephas.kmp.observableviewmodel.MutableStateFlow\n\n-    private val _travelEffect = MutableStateFlow<TravelEffect?>(null)\n+    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)\n```\n\nThese minor differences will make sure that state changes are propagated to SwiftUI.  \n\n> [!NOTE]\n> `viewModelScope` is a wrapper around the actual `CoroutineScope` which can be accessed \n> via the `ViewModelScope.coroutineScope` property.\n\n### KMP-NativeCoroutines\n\nI highly recommend you to use the `@NativeCoroutinesState` annotation from\n[KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines)\nto turn your `StateFlow`s into properties in Swift:\n\n```kotlin\n@NativeCoroutinesState\nval travelEffect = _travelEffect.asStateFlow()\n```\n\nCheckout the KMP-NativeCoroutines [README](https://github.com/rickclephas/KMP-NativeCoroutines/blob/master/README.md)\nfor more information and installation instructions.\n\n<details><summary>Alternative</summary>\n<p>\n\nAlternatively you can create extension properties in your iOS/Apple source-set yourself:\n```kotlin\nval TimeTravelViewModel.travelEffectValue: TravelEffect?\n    get() = travelEffect.value\n```\n</p>\n</details>\n\n## Android\n\nUse the view model like you would any other AndroidX ViewModel:\n```kotlin\nclass TimeTravelFragment: Fragment(R.layout.fragment_time_travel) {\n    private val viewModel: TimeTravelViewModel by viewModels()\n}\n```\n\n## Swift\n\nAfter you have configured your `shared` Kotlin module and created a ViewModel it's time to configure your Swift project.  \nStart by adding the Swift package to your `Package.swift` file:\n```swift\ndependencies: [\n    .package(url: \"https://github.com/rickclephas/KMP-ObservableViewModel.git\", from: \"1.1.1\")\n]\n```\n\nOr add it in Xcode by going to `File` > `Add Packages...` and providing the URL:\n`https://github.com/rickclephas/KMP-ObservableViewModel.git`.\n\n<details><summary>CocoaPods</summary>\n<p>\n\nIf you like you can also use CocoaPods instead of SPM:\n```ruby\npod 'KMPObservableViewModelSwiftUI', git: 'https://github.com/rickclephas/KMP-ObservableViewModel.git', tag: 'v1.1.1'\n```\n</p>\n</details>\n\nCreate a `KMPObservableViewModel.swift` file with the following contents:\n```swift\nimport KMPObservableViewModelCore\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive ViewModel { }\n```\n\nAfter that you can use your view model almost as if it were an `ObservableObject`.   \nJust use the view model specific property wrappers and functions:\n\n| `ObservableObject`      | `ViewModel`                |\n|-------------------------|----------------------------|\n| `@StateObject`          | `@StateViewModel`          |\n| `@ObservedObject`       | `@ObservedViewModel`       |\n| `@EnvironmentObject`    | `@EnvironmentViewModel`    |\n| `environmentObject(_:)` | `environmentViewModel(_:)` |\n\nE.g. to use the `TimeTravelViewModel` as a `StateObject`:\n```swift\nimport SwiftUI\nimport KMPObservableViewModelSwiftUI\nimport shared // This should be your shared KMP module\n\nstruct ContentView: View {\n    @StateViewModel var viewModel = TimeTravelViewModel()\n}\n```\n\nIt's also possible to subclass your view model in Swift:\n```swift\nimport Combine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n    @Published var isResetDisabled: Bool = false\n}\n```\n\n### Observation support\n\nWhen using `ObservableObject`s your SwiftUI views will likely rerender a lot.\nLuckily the [Observation](https://developer.apple.com/documentation/Observation) framework brings significant \nimprovements in terms of change tracking, allowing for more efficient rerendering.\n\nTo add support for the Observation framework to all your Kotlin view models,\nsimply add the following to your `KMPObservableViewModel.swift` file:\n```swift\nimport Observation\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { }\n```\n\nAlternatively you can add the `Observable` conformance to specific Kotlin view models instead.\n\n> [!NOTE]\n> The `Observable` conformance is automatically added if you subclass your view model and use the `@Observable` macro.\n\n> [!NOTE]\n> As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions\n> regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above\n> while still supporting iOS 16 and below using `ObservableObject`s.\n\n### Child view models\n\nYou'll need some additional logic if your `ViewModel`s expose child view models.\n\nFirst make sure to use the `NativeCoroutinesRefinedState` annotation instead of the `NativeCoroutinesState` annotation:\n```kotlin\nclass MyParentViewModel: ViewModel() {\n    @NativeCoroutinesRefinedState\n    val myChildViewModel: StateFlow<MyChildViewModel?> = MutableStateFlow(null)\n}\n```\n\nAfter that you should create a Swift extension property using the `childViewModel(at:)` function: \n```swift\nextension MyParentViewModel {\n    var myChildViewModel: MyChildViewModel? {\n        childViewModel(at: \\.__myChildViewModel)\n    }\n}\n```\n\nThis will prevent your Swift view models from being deallocated too soon. \n\n> [!NOTE]\n> For lists, sets and dictionaries containing view models there is `childViewModels(at:)`.\n\n### Cancellable ViewModel\n\nWhen subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared.\n\nAn example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines:\n```swift\nimport Combine\nimport KMPNativeCoroutinesCombine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n\n    private var cancellables = Set<AnyCancellable>()\n\n    override init() {\n        super.init()\n        createPublisher(for: currentTimeFlow)\n            .assertNoFailure()\n            .sink { time in print(\"It's \\(time)\") }\n            .store(in: &cancellables)\n    }\n}\n```\n\nSince `currentTimeFlow` is a StateFlow we don't ever expect it to fail, which is why we are using the `assertNoFailure`.\nHowever, in this case you'll notice that the publisher will fail with a `JobCancellationException`.\n\nThe problem here is that before the `TimeTravelViewModel` is deinited it will already be cleared.\nMeaning the `viewModelScope` is cancelled and `onCleared` is called.\nThis results in the Combine publisher outliving the underlying StateFlow collection.\n\nTo solve such issues you should have your Swift view model conform to `Cancellable` \nand perform the required cleanup in the `cancel` function:\n```swift\nclass TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable {\n    func cancel() {\n        cancellables = []\n    }\n}\n```\n\nKMP-ObservableViewModel will make sure to call the `cancel` function before the ViewModel is being cleared.",
+          "plainText": "A library (previously known as KMM-ViewModel) that allows you to use AndroidX/Kotlin ViewModels with SwiftUI. ## Compatibility You can use this library in any KMP project, but not all targets support SwiftUI interop: | Target | Supported | AndroidX | SwiftUI | |------------|:---------:|:--------:|:-------:| | Android | ✅ | ✅ | - | | JVM | ✅ | ✅ | - | | iOS | ✅ | ✅ | ✅ | | macOS | ✅ | ✅ | ✅ | | tvOS | ✅ | ✅ | ✅ | | watchOS | ✅ | ✅ | ✅ | | linuxX64 | ✅ | ✅ | - | | linuxArm64 | ✅ | ✅ | - | | mingwX64 | ✅ | ✅ | - | | JS | ✅ | ✅ | - | | Wasm | ✅ | ✅ | - | The latest version of the library uses Kotlin version 2.5.0. Compatibility versions for older and/or preview Kotlin versions are also available: | Version | Version suffix | Kotlin | Coroutines | AndroidX Lifecycle | |---------------|-----------------|:----------:|:----------:|:------------------:| | **_latest_** | **_no suffix_** | **2.5.0** | **1.10.1** | **2.9.2** | | 1.1.0 | _no suffix_ | 2.4.20 | 1.10.1 | 2.9.2 | | 1.0.6 | _no suffix_ | 2.4.0 | 1.10.1 | 2.8.7 | | 1.0.5 | _no suffix_ | 2.4.0 | 1.10.1 | 2.8.7 | | 1.0.4 | _no suffix_ | 2.3.21 | 1.10.1 | 2.8.7 | | 1.0.3 | _no suffix_ | 2.3.20 | 1.10.1 | 2.8.7 | | 1.0.2 | _no suffix_ | 2.3.10 | 1.10.1 | 2.8.7 | | 1.0.1 | _no suffix_ | 2.3.0 | 1.10.1 | 2.8.7 | | 1.0.0 | _no suffix_ | 2.2.21 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-13 | _no suffix_ | 2.2.10 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-12 | _no suffix_ | 2.2.0 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-11 | _no suffix_ | 2.1.21 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-9 | _no suffix_ | 2.1.10 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-8 | _no suffix_ | 2.1.0 | 1.9.0 | 2.8.4 | | 1.0.0-BETA-7 | _no suffix_ | 2.0.21 | 1.9.0 | 2.8.4 | | 1.0.0-BETA-4 | _no suffix_ | 2.0.10 | 1.8.1 | 2.8.4 | | 1.0.0-BETA-3 | _no suffix_ | 2.0.0 | 1.8.1 | 2.8.0 | ## Kotlin Add the library to your shared Kotlin module and opt-in to the ExperimentalForeignApi: kotlin kotlin { sourceSets { all { languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\") } commonMain { dependencies { api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\") } } } } And create your ViewModels: kotlin import com.rickclephas.kmp.observableviewmodel.ViewModel import com.rickclephas.kmp.observableviewmodel.MutableStateFlow import com.rickclephas.kmp.observableviewmodel.stateIn open class TimeTravelViewModel: ViewModel() { private val clockTime = Clock.time /** * A [StateFlow] that emits the actual time. */ val actualTime = clockTime.map { formatTime(it) } .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") private val _travelEffect = MutableStateFlow (viewModelScope, null) /** * A [StateFlow] that emits the applied [TravelEffect]. */ val travelEffect = _travelEffect.asStateFlow() } As you might notice it isn't much different from an AndroidX ViewModel. We are obviously using a different ViewModel superclass: diff - import androidx.lifecycle.ViewModel + import com.rickclephas.kmp.observableviewmodel.ViewModel open class TimeTravelViewModel: ViewModel() { But besides that there are only 2 minor differences. The first being a different import for stateIn: diff - import kotlinx.coroutines.flow.stateIn + import com.rickclephas.kmp.observableviewmodel.stateIn .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") And the second being a different MutableStateFlow constructor: diff - import kotlinx.coroutines.flow.MutableStateFlow + import com.rickclephas.kmp.observableviewmodel.MutableStateFlow - private val _travelEffect = MutableStateFlow (null) + private val _travelEffect = MutableStateFlow (viewModelScope, null) These minor differences will make sure that state changes are propagated to SwiftUI. > [!NOTE] > viewModelScope is a wrapper around the actual CoroutineScope which can be accessed > via the ViewModelScope.coroutineScope property. ### KMP-NativeCoroutines I highly recommend you to use the @NativeCoroutinesState annotation from KMP-NativeCoroutines to turn your StateFlows into properties in Swift: kotlin @NativeCoroutinesState val travelEffect = _travelEffect.asStateFlow() Checkout the KMP-NativeCoroutines README for more information and installation instructions. Alternative Alternatively you can create extension properties in your iOS/Apple source-set yourself: kotlin val TimeTravelViewModel.travelEffectValue: TravelEffect? get() = travelEffect.value ## Android Use the view model like you would any other AndroidX ViewModel: kotlin class TimeTravelFragment: Fragment(R.layout.fragment_time_travel) { private val viewModel: TimeTravelViewModel by viewModels() } ## Swift After you have configured your shared Kotlin module and created a ViewModel it's time to configure your Swift project. Start by adding the Swift package to your Package.swift file: swift dependencies: [ .package(url: \"https://github.com/rickclephas/KMP-ObservableViewModel.git\", from: \"1.1.1\") ] Or add it in Xcode by going to File > Add Packages... and providing the URL: https://github.com/rickclephas/KMP-ObservableViewModel.git. CocoaPods If you like you can also use CocoaPods instead of SPM: ruby pod 'KMPObservableViewModelSwiftUI', git: 'https://github.com/rickclephas/KMP-ObservableViewModel.git', tag: 'v1.1.1' Create a KMPObservableViewModel.swift file with the following contents: swift import KMPObservableViewModelCore import shared // This should be your shared KMP module extension Kmp_observableviewmodel_coreViewModel: @retroactive ViewModel { } After that you can use your view model almost as if it were an ObservableObject. Just use the view model specific property wrappers and functions: | ObservableObject | ViewModel | |-------------------------|----------------------------| | @StateObject | @StateViewModel | | @ObservedObject | @ObservedViewModel | | @EnvironmentObject | @EnvironmentViewModel | | environmentObject(_:) | environmentViewModel(_:) | E.g. to use the TimeTravelViewModel as a StateObject: swift import SwiftUI import KMPObservableViewModelSwiftUI import shared // This should be your shared KMP module struct ContentView: View { @StateViewModel var viewModel = TimeTravelViewModel() } It's also possible to subclass your view model in Swift: swift import Combine import shared // This should be your shared KMP module class TimeTravelViewModel: shared.TimeTravelViewModel { @Published var isResetDisabled: Bool = false } ### Observation support When using ObservableObjects your SwiftUI views will likely rerender a lot. Luckily the Observation framework brings significant improvements in terms of change tracking, allowing for more efficient rerendering. To add support for the Observation framework to all your Kotlin view models, simply add the following to your KMPObservableViewModel.swift file: swift import Observation import shared // This should be your shared KMP module extension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { } Alternatively you can add the Observable conformance to specific Kotlin view models instead. > [!NOTE] > The Observable conformance is automatically added if you subclass your view model and use the @Observable macro. > [!NOTE] > As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions > regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above > while still supporting iOS 16 and below using ObservableObjects. ### Child view models You'll need some additional logic if your ViewModels expose child view models. First make sure to use the NativeCoroutinesRefinedState annotation instead of the NativeCoroutinesState annotation: kotlin class MyParentViewModel: ViewModel() { @NativeCoroutinesRefinedState val myChildViewModel: StateFlow = MutableStateFlow(null) } After that you should create a Swift extension property using the childViewModel(at:) function: swift extension MyParentViewModel { var myChildViewModel: MyChildViewModel? { childViewModel(at: \\.__myChildViewModel) } } This will prevent your Swift view models from being deallocated too soon. > [!NOTE] > For lists, sets and dictionaries containing view models there is childViewModels(at:). ### Cancellable ViewModel When subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared. An example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines: swift import Combine import KMPNativeCoroutinesCombine import shared // This should be your shared KMP module class TimeTravelViewModel: shared.TimeTravelViewModel { private var cancellables = Set () override init() { super.init() createPublisher(for: currentTimeFlow) .assertNoFailure() .sink { time in print(\"It's \\(time)\") } .store(in: &cancellables) } } Since currentTimeFlow is a StateFlow we don't ever expect it to fail, which is why we are using the assertNoFailure. However, in this case you'll notice that the publisher will fail with a JobCancellationException. The problem here is that before the TimeTravelViewModel is deinited it will already be cleared. Meaning the viewModelScope is cancelled and onCleared is called. This results in the Combine publisher outliving the underlying StateFlow collection. To solve such issues you should have your Swift view model conform to Cancellable and perform the required cleanup in the cancel function: swift class TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable { func cancel() { cancellables = [] } } KMP-ObservableViewModel will make sure to call the cancel function before the ViewModel is being cleared."
+        },
+        {
+          "title": "Compatibility",
+          "level": 2,
+          "markdown": "You can use this library in any KMP project,\nbut not all targets support SwiftUI interop:\n\n| Target     | Supported | AndroidX | SwiftUI |\n|------------|:---------:|:--------:|:-------:|\n| Android    |    ✅     |    ✅    |    -    |\n| JVM        |    ✅     |    ✅    |    -    |\n| iOS        |    ✅     |    ✅    |   ✅    |\n| macOS      |    ✅     |    ✅    |   ✅    |\n| tvOS       |    ✅     |    ✅    |   ✅    |\n| watchOS    |    ✅     |    ✅    |   ✅    |\n| linuxX64   |    ✅     |    ✅    |    -    |\n| linuxArm64 |    ✅     |    ✅    |    -    |\n| mingwX64   |    ✅     |    ✅    |    -    |\n| JS         |    ✅     |    ✅    |    -    |\n| Wasm       |    ✅     |    ✅    |    -    |\n\nThe latest version of the library uses Kotlin version `2.5.0`.  \nCompatibility versions for older and/or preview Kotlin versions are also available:\n\n| Version       | Version suffix  |   Kotlin   | Coroutines | AndroidX Lifecycle |\n|---------------|-----------------|:----------:|:----------:|:------------------:|\n| **_latest_**  | **_no suffix_** | **2.5.0** | **1.10.1** |     **2.9.2**      |\n| 1.1.0         | _no suffix_     |   2.4.20    |   1.10.1   |       2.9.2        |\n| 1.0.6         | _no suffix_     |   2.4.0    |   1.10.1   |       2.8.7        |\n| 1.0.5         | _no suffix_     |   2.4.0    |   1.10.1   |       2.8.7        |\n| 1.0.4         | _no suffix_     |   2.3.21   |   1.10.1   |       2.8.7        |\n| 1.0.3         | _no suffix_     |   2.3.20   |   1.10.1   |       2.8.7        |\n| 1.0.2         | _no suffix_     |   2.3.10   |   1.10.1   |       2.8.7        |\n| 1.0.1         | _no suffix_     |   2.3.0    |   1.10.1   |       2.8.7        |\n| 1.0.0         | _no suffix_     |   2.2.21   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-13 | _no suffix_     |   2.2.10   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-12 | _no suffix_     |   2.2.0    |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-11 | _no suffix_     |   2.1.21   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-9  | _no suffix_     |   2.1.10   |   1.10.1   |       2.8.7        |\n| 1.0.0-BETA-8  | _no suffix_     |   2.1.0    |   1.9.0    |       2.8.4        |\n| 1.0.0-BETA-7  | _no suffix_     |   2.0.21   |   1.9.0    |       2.8.4        |\n| 1.0.0-BETA-4  | _no suffix_     |   2.0.10   |   1.8.1    |       2.8.4        |\n| 1.0.0-BETA-3  | _no suffix_     |   2.0.0    |   1.8.1    |       2.8.0        |",
+          "plainText": "You can use this library in any KMP project, but not all targets support SwiftUI interop: | Target | Supported | AndroidX | SwiftUI | |------------|:---------:|:--------:|:-------:| | Android | ✅ | ✅ | - | | JVM | ✅ | ✅ | - | | iOS | ✅ | ✅ | ✅ | | macOS | ✅ | ✅ | ✅ | | tvOS | ✅ | ✅ | ✅ | | watchOS | ✅ | ✅ | ✅ | | linuxX64 | ✅ | ✅ | - | | linuxArm64 | ✅ | ✅ | - | | mingwX64 | ✅ | ✅ | - | | JS | ✅ | ✅ | - | | Wasm | ✅ | ✅ | - | The latest version of the library uses Kotlin version 2.5.0. Compatibility versions for older and/or preview Kotlin versions are also available: | Version | Version suffix | Kotlin | Coroutines | AndroidX Lifecycle | |---------------|-----------------|:----------:|:----------:|:------------------:| | **_latest_** | **_no suffix_** | **2.5.0** | **1.10.1** | **2.9.2** | | 1.1.0 | _no suffix_ | 2.4.20 | 1.10.1 | 2.9.2 | | 1.0.6 | _no suffix_ | 2.4.0 | 1.10.1 | 2.8.7 | | 1.0.5 | _no suffix_ | 2.4.0 | 1.10.1 | 2.8.7 | | 1.0.4 | _no suffix_ | 2.3.21 | 1.10.1 | 2.8.7 | | 1.0.3 | _no suffix_ | 2.3.20 | 1.10.1 | 2.8.7 | | 1.0.2 | _no suffix_ | 2.3.10 | 1.10.1 | 2.8.7 | | 1.0.1 | _no suffix_ | 2.3.0 | 1.10.1 | 2.8.7 | | 1.0.0 | _no suffix_ | 2.2.21 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-13 | _no suffix_ | 2.2.10 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-12 | _no suffix_ | 2.2.0 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-11 | _no suffix_ | 2.1.21 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-9 | _no suffix_ | 2.1.10 | 1.10.1 | 2.8.7 | | 1.0.0-BETA-8 | _no suffix_ | 2.1.0 | 1.9.0 | 2.8.4 | | 1.0.0-BETA-7 | _no suffix_ | 2.0.21 | 1.9.0 | 2.8.4 | | 1.0.0-BETA-4 | _no suffix_ | 2.0.10 | 1.8.1 | 2.8.4 | | 1.0.0-BETA-3 | _no suffix_ | 2.0.0 | 1.8.1 | 2.8.0 |"
+        },
+        {
+          "title": "Kotlin",
+          "level": 2,
+          "markdown": "Add the library to your shared Kotlin module and opt-in to the `ExperimentalForeignApi`:\n```kotlin\nkotlin {\n    sourceSets {\n        all {\n            languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\")\n        }\n        commonMain {\n            dependencies {\n                api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\")\n            }\n        }\n    }\n}\n```\n\nAnd create your ViewModels:\n```kotlin\nimport com.rickclephas.kmp.observableviewmodel.ViewModel\nimport com.rickclephas.kmp.observableviewmodel.MutableStateFlow\nimport com.rickclephas.kmp.observableviewmodel.stateIn\n\nopen class TimeTravelViewModel: ViewModel() {\n\n    private val clockTime = Clock.time\n\n    /**\n     * A [StateFlow] that emits the actual time.\n     */\n    val actualTime = clockTime.map { formatTime(it) }\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")\n\n    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)\n    /**\n     * A [StateFlow] that emits the applied [TravelEffect].\n     */\n    val travelEffect = _travelEffect.asStateFlow()\n}\n```\n\nAs you might notice it isn't much different from an AndroidX ViewModel.  \nWe are obviously using a different `ViewModel` superclass:\n\n```diff\n- import androidx.lifecycle.ViewModel\n+ import com.rickclephas.kmp.observableviewmodel.ViewModel\n\nopen class TimeTravelViewModel: ViewModel() {\n```\n\nBut besides that there are only 2 minor differences.  \nThe first being a different import for `stateIn`:\n\n```diff\n- import kotlinx.coroutines.flow.stateIn\n+ import com.rickclephas.kmp.observableviewmodel.stateIn\n\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")\n```\n\nAnd the second being a different `MutableStateFlow` constructor:\n\n```diff\n- import kotlinx.coroutines.flow.MutableStateFlow\n+ import com.rickclephas.kmp.observableviewmodel.MutableStateFlow\n\n-    private val _travelEffect = MutableStateFlow<TravelEffect?>(null)\n+    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)\n```\n\nThese minor differences will make sure that state changes are propagated to SwiftUI.  \n\n> [!NOTE]\n> `viewModelScope` is a wrapper around the actual `CoroutineScope` which can be accessed \n> via the `ViewModelScope.coroutineScope` property.\n\n### KMP-NativeCoroutines\n\nI highly recommend you to use the `@NativeCoroutinesState` annotation from\n[KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines)\nto turn your `StateFlow`s into properties in Swift:\n\n```kotlin\n@NativeCoroutinesState\nval travelEffect = _travelEffect.asStateFlow()\n```\n\nCheckout the KMP-NativeCoroutines [README](https://github.com/rickclephas/KMP-NativeCoroutines/blob/master/README.md)\nfor more information and installation instructions.\n\n<details><summary>Alternative</summary>\n<p>\n\nAlternatively you can create extension properties in your iOS/Apple source-set yourself:\n```kotlin\nval TimeTravelViewModel.travelEffectValue: TravelEffect?\n    get() = travelEffect.value\n```\n</p>\n</details>",
+          "plainText": "Add the library to your shared Kotlin module and opt-in to the ExperimentalForeignApi: kotlin kotlin { sourceSets { all { languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\") } commonMain { dependencies { api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\") } } } } And create your ViewModels: kotlin import com.rickclephas.kmp.observableviewmodel.ViewModel import com.rickclephas.kmp.observableviewmodel.MutableStateFlow import com.rickclephas.kmp.observableviewmodel.stateIn open class TimeTravelViewModel: ViewModel() { private val clockTime = Clock.time /** * A [StateFlow] that emits the actual time. */ val actualTime = clockTime.map { formatTime(it) } .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") private val _travelEffect = MutableStateFlow (viewModelScope, null) /** * A [StateFlow] that emits the applied [TravelEffect]. */ val travelEffect = _travelEffect.asStateFlow() } As you might notice it isn't much different from an AndroidX ViewModel. We are obviously using a different ViewModel superclass: diff - import androidx.lifecycle.ViewModel + import com.rickclephas.kmp.observableviewmodel.ViewModel open class TimeTravelViewModel: ViewModel() { But besides that there are only 2 minor differences. The first being a different import for stateIn: diff - import kotlinx.coroutines.flow.stateIn + import com.rickclephas.kmp.observableviewmodel.stateIn .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") And the second being a different MutableStateFlow constructor: diff - import kotlinx.coroutines.flow.MutableStateFlow + import com.rickclephas.kmp.observableviewmodel.MutableStateFlow - private val _travelEffect = MutableStateFlow (null) + private val _travelEffect = MutableStateFlow (viewModelScope, null) These minor differences will make sure that state changes are propagated to SwiftUI. > [!NOTE] > viewModelScope is a wrapper around the actual CoroutineScope which can be accessed > via the ViewModelScope.coroutineScope property. ### KMP-NativeCoroutines I highly recommend you to use the @NativeCoroutinesState annotation from KMP-NativeCoroutines to turn your StateFlows into properties in Swift: kotlin @NativeCoroutinesState val travelEffect = _travelEffect.asStateFlow() Checkout the KMP-NativeCoroutines README for more information and installation instructions. Alternative Alternatively you can create extension properties in your iOS/Apple source-set yourself: kotlin val TimeTravelViewModel.travelEffectValue: TravelEffect? get() = travelEffect.value"
+        },
+        {
+          "title": "KMP-NativeCoroutines",
+          "level": 3,
+          "markdown": "I highly recommend you to use the `@NativeCoroutinesState` annotation from\n[KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines)\nto turn your `StateFlow`s into properties in Swift:\n\n```kotlin\n@NativeCoroutinesState\nval travelEffect = _travelEffect.asStateFlow()\n```\n\nCheckout the KMP-NativeCoroutines [README](https://github.com/rickclephas/KMP-NativeCoroutines/blob/master/README.md)\nfor more information and installation instructions.\n\n<details><summary>Alternative</summary>\n<p>\n\nAlternatively you can create extension properties in your iOS/Apple source-set yourself:\n```kotlin\nval TimeTravelViewModel.travelEffectValue: TravelEffect?\n    get() = travelEffect.value\n```\n</p>\n</details>",
+          "plainText": "I highly recommend you to use the @NativeCoroutinesState annotation from KMP-NativeCoroutines to turn your StateFlows into properties in Swift: kotlin @NativeCoroutinesState val travelEffect = _travelEffect.asStateFlow() Checkout the KMP-NativeCoroutines README for more information and installation instructions. Alternative Alternatively you can create extension properties in your iOS/Apple source-set yourself: kotlin val TimeTravelViewModel.travelEffectValue: TravelEffect? get() = travelEffect.value"
+        },
+        {
+          "title": "Android",
+          "level": 2,
+          "markdown": "Use the view model like you would any other AndroidX ViewModel:\n```kotlin\nclass TimeTravelFragment: Fragment(R.layout.fragment_time_travel) {\n    private val viewModel: TimeTravelViewModel by viewModels()\n}\n```",
+          "plainText": "Use the view model like you would any other AndroidX ViewModel: kotlin class TimeTravelFragment: Fragment(R.layout.fragment_time_travel) { private val viewModel: TimeTravelViewModel by viewModels() }"
+        },
+        {
+          "title": "Swift",
+          "level": 2,
+          "markdown": "After you have configured your `shared` Kotlin module and created a ViewModel it's time to configure your Swift project.  \nStart by adding the Swift package to your `Package.swift` file:\n```swift\ndependencies: [\n    .package(url: \"https://github.com/rickclephas/KMP-ObservableViewModel.git\", from: \"1.1.1\")\n]\n```\n\nOr add it in Xcode by going to `File` > `Add Packages...` and providing the URL:\n`https://github.com/rickclephas/KMP-ObservableViewModel.git`.\n\n<details><summary>CocoaPods</summary>\n<p>\n\nIf you like you can also use CocoaPods instead of SPM:\n```ruby\npod 'KMPObservableViewModelSwiftUI', git: 'https://github.com/rickclephas/KMP-ObservableViewModel.git', tag: 'v1.1.1'\n```\n</p>\n</details>\n\nCreate a `KMPObservableViewModel.swift` file with the following contents:\n```swift\nimport KMPObservableViewModelCore\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive ViewModel { }\n```\n\nAfter that you can use your view model almost as if it were an `ObservableObject`.   \nJust use the view model specific property wrappers and functions:\n\n| `ObservableObject`      | `ViewModel`                |\n|-------------------------|----------------------------|\n| `@StateObject`          | `@StateViewModel`          |\n| `@ObservedObject`       | `@ObservedViewModel`       |\n| `@EnvironmentObject`    | `@EnvironmentViewModel`    |\n| `environmentObject(_:)` | `environmentViewModel(_:)` |\n\nE.g. to use the `TimeTravelViewModel` as a `StateObject`:\n```swift\nimport SwiftUI\nimport KMPObservableViewModelSwiftUI\nimport shared // This should be your shared KMP module\n\nstruct ContentView: View {\n    @StateViewModel var viewModel = TimeTravelViewModel()\n}\n```\n\nIt's also possible to subclass your view model in Swift:\n```swift\nimport Combine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n    @Published var isResetDisabled: Bool = false\n}\n```\n\n### Observation support\n\nWhen using `ObservableObject`s your SwiftUI views will likely rerender a lot.\nLuckily the [Observation](https://developer.apple.com/documentation/Observation) framework brings significant \nimprovements in terms of change tracking, allowing for more efficient rerendering.\n\nTo add support for the Observation framework to all your Kotlin view models,\nsimply add the following to your `KMPObservableViewModel.swift` file:\n```swift\nimport Observation\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { }\n```\n\nAlternatively you can add the `Observable` conformance to specific Kotlin view models instead.\n\n> [!NOTE]\n> The `Observable` conformance is automatically added if you subclass your view model and use the `@Observable` macro.\n\n> [!NOTE]\n> As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions\n> regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above\n> while still supporting iOS 16 and below using `ObservableObject`s.\n\n### Child view models\n\nYou'll need some additional logic if your `ViewModel`s expose child view models.\n\nFirst make sure to use the `NativeCoroutinesRefinedState` annotation instead of the `NativeCoroutinesState` annotation:\n```kotlin\nclass MyParentViewModel: ViewModel() {\n    @NativeCoroutinesRefinedState\n    val myChildViewModel: StateFlow<MyChildViewModel?> = MutableStateFlow(null)\n}\n```\n\nAfter that you should create a Swift extension property using the `childViewModel(at:)` function: \n```swift\nextension MyParentViewModel {\n    var myChildViewModel: MyChildViewModel? {\n        childViewModel(at: \\.__myChildViewModel)\n    }\n}\n```\n\nThis will prevent your Swift view models from being deallocated too soon. \n\n> [!NOTE]\n> For lists, sets and dictionaries containing view models there is `childViewModels(at:)`.\n\n### Cancellable ViewModel\n\nWhen subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared.\n\nAn example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines:\n```swift\nimport Combine\nimport KMPNativeCoroutinesCombine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n\n    private var cancellables = Set<AnyCancellable>()\n\n    override init() {\n        super.init()\n        createPublisher(for: currentTimeFlow)\n            .assertNoFailure()\n            .sink { time in print(\"It's \\(time)\") }\n            .store(in: &cancellables)\n    }\n}\n```\n\nSince `currentTimeFlow` is a StateFlow we don't ever expect it to fail, which is why we are using the `assertNoFailure`.\nHowever, in this case you'll notice that the publisher will fail with a `JobCancellationException`.\n\nThe problem here is that before the `TimeTravelViewModel` is deinited it will already be cleared.\nMeaning the `viewModelScope` is cancelled and `onCleared` is called.\nThis results in the Combine publisher outliving the underlying StateFlow collection.\n\nTo solve such issues you should have your Swift view model conform to `Cancellable` \nand perform the required cleanup in the `cancel` function:\n```swift\nclass TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable {\n    func cancel() {\n        cancellables = []\n    }\n}\n```\n\nKMP-ObservableViewModel will make sure to call the `cancel` function before the ViewModel is being cleared.",
+          "plainText": "After you have configured your shared Kotlin module and created a ViewModel it's time to configure your Swift project. Start by adding the Swift package to your Package.swift file: swift dependencies: [ .package(url: \"https://github.com/rickclephas/KMP-ObservableViewModel.git\", from: \"1.1.1\") ] Or add it in Xcode by going to File > Add Packages... and providing the URL: https://github.com/rickclephas/KMP-ObservableViewModel.git. CocoaPods If you like you can also use CocoaPods instead of SPM: ruby pod 'KMPObservableViewModelSwiftUI', git: 'https://github.com/rickclephas/KMP-ObservableViewModel.git', tag: 'v1.1.1' Create a KMPObservableViewModel.swift file with the following contents: swift import KMPObservableViewModelCore import shared // This should be your shared KMP module extension Kmp_observableviewmodel_coreViewModel: @retroactive ViewModel { } After that you can use your view model almost as if it were an ObservableObject. Just use the view model specific property wrappers and functions: | ObservableObject | ViewModel | |-------------------------|----------------------------| | @StateObject | @StateViewModel | | @ObservedObject | @ObservedViewModel | | @EnvironmentObject | @EnvironmentViewModel | | environmentObject(_:) | environmentViewModel(_:) | E.g. to use the TimeTravelViewModel as a StateObject: swift import SwiftUI import KMPObservableViewModelSwiftUI import shared // This should be your shared KMP module struct ContentView: View { @StateViewModel var viewModel = TimeTravelViewModel() } It's also possible to subclass your view model in Swift: swift import Combine import shared // This should be your shared KMP module class TimeTravelViewModel: shared.TimeTravelViewModel { @Published var isResetDisabled: Bool = false } ### Observation support When using ObservableObjects your SwiftUI views will likely rerender a lot. Luckily the Observation framework brings significant improvements in terms of change tracking, allowing for more efficient rerendering. To add support for the Observation framework to all your Kotlin view models, simply add the following to your KMPObservableViewModel.swift file: swift import Observation import shared // This should be your shared KMP module extension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { } Alternatively you can add the Observable conformance to specific Kotlin view models instead. > [!NOTE] > The Observable conformance is automatically added if you subclass your view model and use the @Observable macro. > [!NOTE] > As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions > regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above > while still supporting iOS 16 and below using ObservableObjects. ### Child view models You'll need some additional logic if your ViewModels expose child view models. First make sure to use the NativeCoroutinesRefinedState annotation instead of the NativeCoroutinesState annotation: kotlin class MyParentViewModel: ViewModel() { @NativeCoroutinesRefinedState val myChildViewModel: StateFlow = MutableStateFlow(null) } After that you should create a Swift extension property using the childViewModel(at:) function: swift extension MyParentViewModel { var myChildViewModel: MyChildViewModel? { childViewModel(at: \\.__myChildViewModel) } } This will prevent your Swift view models from being deallocated too soon. > [!NOTE] > For lists, sets and dictionaries containing view models there is childViewModels(at:). ### Cancellable ViewModel When subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared. An example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines: swift import Combine import KMPNativeCoroutinesCombine import shared // This should be your shared KMP module class TimeTravelViewModel: shared.TimeTravelViewModel { private var cancellables = Set () override init() { super.init() createPublisher(for: currentTimeFlow) .assertNoFailure() .sink { time in print(\"It's \\(time)\") } .store(in: &cancellables) } } Since currentTimeFlow is a StateFlow we don't ever expect it to fail, which is why we are using the assertNoFailure. However, in this case you'll notice that the publisher will fail with a JobCancellationException. The problem here is that before the TimeTravelViewModel is deinited it will already be cleared. Meaning the viewModelScope is cancelled and onCleared is called. This results in the Combine publisher outliving the underlying StateFlow collection. To solve such issues you should have your Swift view model conform to Cancellable and perform the required cleanup in the cancel function: swift class TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable { func cancel() { cancellables = [] } } KMP-ObservableViewModel will make sure to call the cancel function before the ViewModel is being cleared."
+        },
+        {
+          "title": "Observation support",
+          "level": 3,
+          "markdown": "When using `ObservableObject`s your SwiftUI views will likely rerender a lot.\nLuckily the [Observation](https://developer.apple.com/documentation/Observation) framework brings significant \nimprovements in terms of change tracking, allowing for more efficient rerendering.\n\nTo add support for the Observation framework to all your Kotlin view models,\nsimply add the following to your `KMPObservableViewModel.swift` file:\n```swift\nimport Observation\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { }\n```\n\nAlternatively you can add the `Observable` conformance to specific Kotlin view models instead.\n\n> [!NOTE]\n> The `Observable` conformance is automatically added if you subclass your view model and use the `@Observable` macro.\n\n> [!NOTE]\n> As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions\n> regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above\n> while still supporting iOS 16 and below using `ObservableObject`s.",
+          "plainText": "When using ObservableObjects your SwiftUI views will likely rerender a lot. Luckily the Observation framework brings significant improvements in terms of change tracking, allowing for more efficient rerendering. To add support for the Observation framework to all your Kotlin view models, simply add the following to your KMPObservableViewModel.swift file: swift import Observation import shared // This should be your shared KMP module extension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { } Alternatively you can add the Observable conformance to specific Kotlin view models instead. > [!NOTE] > The Observable conformance is automatically added if you subclass your view model and use the @Observable macro. > [!NOTE] > As an added bonus your Kotlin view models will benefit from the Observable framework on supported OS versions > regardless of your app's deployment target. E.g. you can benefit from Observation support on iOS 17 and above > while still supporting iOS 16 and below using ObservableObjects."
+        },
+        {
+          "title": "Child view models",
+          "level": 3,
+          "markdown": "You'll need some additional logic if your `ViewModel`s expose child view models.\n\nFirst make sure to use the `NativeCoroutinesRefinedState` annotation instead of the `NativeCoroutinesState` annotation:\n```kotlin\nclass MyParentViewModel: ViewModel() {\n    @NativeCoroutinesRefinedState\n    val myChildViewModel: StateFlow<MyChildViewModel?> = MutableStateFlow(null)\n}\n```\n\nAfter that you should create a Swift extension property using the `childViewModel(at:)` function: \n```swift\nextension MyParentViewModel {\n    var myChildViewModel: MyChildViewModel? {\n        childViewModel(at: \\.__myChildViewModel)\n    }\n}\n```\n\nThis will prevent your Swift view models from being deallocated too soon. \n\n> [!NOTE]\n> For lists, sets and dictionaries containing view models there is `childViewModels(at:)`.",
+          "plainText": "You'll need some additional logic if your ViewModels expose child view models. First make sure to use the NativeCoroutinesRefinedState annotation instead of the NativeCoroutinesState annotation: kotlin class MyParentViewModel: ViewModel() { @NativeCoroutinesRefinedState val myChildViewModel: StateFlow = MutableStateFlow(null) } After that you should create a Swift extension property using the childViewModel(at:) function: swift extension MyParentViewModel { var myChildViewModel: MyChildViewModel? { childViewModel(at: \\.__myChildViewModel) } } This will prevent your Swift view models from being deallocated too soon. > [!NOTE] > For lists, sets and dictionaries containing view models there is childViewModels(at:)."
+        },
+        {
+          "title": "Cancellable ViewModel",
+          "level": 3,
+          "markdown": "When subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared.\n\nAn example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines:\n```swift\nimport Combine\nimport KMPNativeCoroutinesCombine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n\n    private var cancellables = Set<AnyCancellable>()\n\n    override init() {\n        super.init()\n        createPublisher(for: currentTimeFlow)\n            .assertNoFailure()\n            .sink { time in print(\"It's \\(time)\") }\n            .store(in: &cancellables)\n    }\n}\n```\n\nSince `currentTimeFlow` is a StateFlow we don't ever expect it to fail, which is why we are using the `assertNoFailure`.\nHowever, in this case you'll notice that the publisher will fail with a `JobCancellationException`.\n\nThe problem here is that before the `TimeTravelViewModel` is deinited it will already be cleared.\nMeaning the `viewModelScope` is cancelled and `onCleared` is called.\nThis results in the Combine publisher outliving the underlying StateFlow collection.\n\nTo solve such issues you should have your Swift view model conform to `Cancellable` \nand perform the required cleanup in the `cancel` function:\n```swift\nclass TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable {\n    func cancel() {\n        cancellables = []\n    }\n}\n```\n\nKMP-ObservableViewModel will make sure to call the `cancel` function before the ViewModel is being cleared.",
+          "plainText": "When subclassing your Kotlin ViewModel in Swift you might experience some issues in the way those view models are cleared. An example of such an issue is when you are using a Combine publisher to observe a Flow through KMP-NativeCoroutines: swift import Combine import KMPNativeCoroutinesCombine import shared // This should be your shared KMP module class TimeTravelViewModel: shared.TimeTravelViewModel { private var cancellables = Set () override init() { super.init() createPublisher(for: currentTimeFlow) .assertNoFailure() .sink { time in print(\"It's \\(time)\") } .store(in: &cancellables) } } Since currentTimeFlow is a StateFlow we don't ever expect it to fail, which is why we are using the assertNoFailure. However, in this case you'll notice that the publisher will fail with a JobCancellationException. The problem here is that before the TimeTravelViewModel is deinited it will already be cleared. Meaning the viewModelScope is cancelled and onCleared is called. This results in the Combine publisher outliving the underlying StateFlow collection. To solve such issues you should have your Swift view model conform to Cancellable and perform the required cleanup in the cancel function: swift class TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable { func cancel() { cancellables = [] } } KMP-ObservableViewModel will make sure to call the cancel function before the ViewModel is being cleared."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Library to use AndroidX/Kotlin ViewModels with SwiftUI",
+      "upstreamIntroduction": "A library (previously known as KMM-ViewModel) that allows you to use AndroidX/Kotlin ViewModels with SwiftUI. You can use this library in any KMP project, but not all targets support SwiftUI interop: The latest version of the library uses Kotlin version 2.5.0. Compatibility versions for older and/or preview Kotlin versions are also available: Add the library to your shared Kotlin module and opt-in to the ExperimentalForeignApi: kotlin { sourceSets { all { languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\") } commonMain { dependencies { api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\") } } } } And create your ViewModels: import com.rickclephas.kmp.observableviewmodel.ViewModel import com.rickclephas.kmp.observableviewmodel.MutableStateFlow import com.rickclephas.kmp.observableviewmodel.stateIn open class TimeTravelViewModel: ViewModel() { private val clockTime = Clock.time /** * A [StateFlow] that emits the actual time. */ val actualTime = clockTime.map { formatTime(it) } .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") private val _travelEffect = MutableStateFlow (viewModelScope, null) /** * A [StateFlow] that emits the applied [TravelEffect]. */ val travelEffect = _travelEffect.asStateFlow() } As you might notice it isn't much different from an AndroidX ViewModel. We are obviously using a different ViewModel superclass: - import androidx.lifecycle.ViewModel + import com.rickclephas.kmp.observableviewmodel.ViewModel open class TimeTravelViewModel: ViewModel() { But besides that there are only 2 minor differences. The first being a different import for stateIn: - import kotlinx.coroutines.flow.stateIn + import com.rickclephas.kmp.observableviewmodel.stateIn .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\") And the second being a different MutableStateFlow constructor: - import kotlinx.coroutines.flow.MutableStateFlow + import com.rickclephas.kmp.observableviewmodel.MutableStateFlow - private val _travelEffect = MutableStateFlow (null) + private val _travelEffect = MutableStateFlow (viewModelScope, null) These minor differences will make sure that state changes are propagated to SwiftUI. > [!NOTE] > viewMo",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/rickclephas/KMP-ObservableViewModel/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "kotlin",
+        "code": "kotlin {\n    sourceSets {\n        all {\n            languageSettings.optIn(\"kotlinx.cinterop.ExperimentalForeignApi\")\n        }\n        commonMain {\n            dependencies {\n                api(\"com.rickclephas.kmp:kmp-observableviewmodel-core:1.1.1\")\n            }\n        }\n    }\n}",
+        "source": "README",
+        "lineStart": 51,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "kotlin",
+        "code": "import com.rickclephas.kmp.observableviewmodel.ViewModel\nimport com.rickclephas.kmp.observableviewmodel.MutableStateFlow\nimport com.rickclephas.kmp.observableviewmodel.stateIn\n\nopen class TimeTravelViewModel: ViewModel() {\n\n    private val clockTime = Clock.time\n\n    /**\n     * A [StateFlow] that emits the actual time.\n     */\n    val actualTime = clockTime.map { formatTime(it) }\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")\n\n    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)\n    /**\n     * A [StateFlow] that emits the applied [TravelEffect].\n     */\n    val travelEffect = _travelEffect.asStateFlow()\n}",
+        "source": "README",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "diff",
+        "code": "- import androidx.lifecycle.ViewModel\n+ import com.rickclephas.kmp.observableviewmodel.ViewModel\n\nopen class TimeTravelViewModel: ViewModel() {",
+        "source": "README",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "diff",
+        "code": "- import kotlinx.coroutines.flow.stateIn\n+ import com.rickclephas.kmp.observableviewmodel.stateIn\n\n        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), \"N/A\")",
+        "source": "README",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "diff",
+        "code": "- import kotlinx.coroutines.flow.MutableStateFlow\n+ import com.rickclephas.kmp.observableviewmodel.MutableStateFlow\n\n-    private val _travelEffect = MutableStateFlow<TravelEffect?>(null)\n+    private val _travelEffect = MutableStateFlow<TravelEffect?>(viewModelScope, null)",
+        "source": "README",
+        "lineStart": 112,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "@NativeCoroutinesState\nval travelEffect = _travelEffect.asStateFlow()",
+        "source": "README",
+        "lineStart": 132,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "kotlin",
+        "code": "val TimeTravelViewModel.travelEffectValue: TravelEffect?\n    get() = travelEffect.value",
+        "source": "README",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "class TimeTravelFragment: Fragment(R.layout.fragment_time_travel) {\n    private val viewModel: TimeTravelViewModel by viewModels()\n}",
+        "source": "README",
+        "lineStart": 154,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "swift",
+        "code": "dependencies: [\n    .package(url: \"https://github.com/rickclephas/KMP-ObservableViewModel.git\", from: \"1.1.1\")\n]",
+        "source": "README",
+        "lineStart": 164,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "ruby",
+        "code": "pod 'KMPObservableViewModelSwiftUI', git: 'https://github.com/rickclephas/KMP-ObservableViewModel.git', tag: 'v1.1.1'",
+        "source": "README",
+        "lineStart": 177,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "swift",
+        "code": "import KMPObservableViewModelCore\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive ViewModel { }",
+        "source": "README",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "swift",
+        "code": "import SwiftUI\nimport KMPObservableViewModelSwiftUI\nimport shared // This should be your shared KMP module\n\nstruct ContentView: View {\n    @StateViewModel var viewModel = TimeTravelViewModel()\n}",
+        "source": "README",
+        "lineStart": 202,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "swift",
+        "code": "import Combine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n    @Published var isResetDisabled: Bool = false\n}",
+        "source": "README",
+        "lineStart": 213,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "swift",
+        "code": "import Observation\nimport shared // This should be your shared KMP module\n\nextension Kmp_observableviewmodel_coreViewModel: @retroactive Observable { }",
+        "source": "README",
+        "lineStart": 230,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "kotlin",
+        "code": "class MyParentViewModel: ViewModel() {\n    @NativeCoroutinesRefinedState\n    val myChildViewModel: StateFlow<MyChildViewModel?> = MutableStateFlow(null)\n}",
+        "source": "README",
+        "lineStart": 252,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "swift",
+        "code": "extension MyParentViewModel {\n    var myChildViewModel: MyChildViewModel? {\n        childViewModel(at: \\.__myChildViewModel)\n    }\n}",
+        "source": "README",
+        "lineStart": 260,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "swift",
+        "code": "import Combine\nimport KMPNativeCoroutinesCombine\nimport shared // This should be your shared KMP module\n\nclass TimeTravelViewModel: shared.TimeTravelViewModel {\n\n    private var cancellables = Set<AnyCancellable>()\n\n    override init() {\n        super.init()\n        createPublisher(for: currentTimeFlow)\n            .assertNoFailure()\n            .sink { time in print(\"It's \\(time)\") }\n            .store(in: &cancellables)\n    }\n}",
+        "source": "README",
+        "lineStart": 278,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "swift",
+        "code": "class TimeTravelViewModel: shared.TimeTravelViewModel, Cancellable {\n    func cancel() {\n        cancellables = []\n    }\n}",
+        "source": "README",
+        "lineStart": 306,
+        "truncated": false
+      }
+    ]
+  }
+}

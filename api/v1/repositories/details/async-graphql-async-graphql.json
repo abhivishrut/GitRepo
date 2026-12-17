@@ -1,0 +1,507 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-async-graphql-async-graphql",
+    "slug": "async-graphql-async-graphql",
+    "name": "async-graphql",
+    "owner": {
+      "name": "async-graphql",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/64448489?v=4"
+    },
+    "fullName": "async-graphql/async-graphql",
+    "repositoryUrl": "https://github.com/async-graphql/async-graphql",
+    "officialWebsite": "https://async-graphql.github.io/",
+    "shortDescription": "A GraphQL server library implemented in Rust",
+    "fullDescription": "A GraphQL server library implemented in Rust",
+    "repositoryType": "library",
+    "categoryId": "cat-apis-integrations",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "async-await",
+      "graphql",
+      "hacktoberfest",
+      "rust",
+      "rust-crate",
+      "rust-lang",
+      "server",
+      "library-catalogue",
+      "apis-integrations"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/64448489?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/async-graphql/async-graphql",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "A GraphQL server library implemented in Rust",
+      "whatItDoes": "A GraphQL server library implemented in Rust",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/async-graphql/async-graphql#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "**a high-performance graphql server library that's fully specification compliant** Book • 中文文档 • Docs • GitHub repository • Cargo package --- _This crate uses #![forbid(unsafe_code)] to ensure everything is implemented in 100% safe Rust._ use std::error::Error; use async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; struct Query; impl Query { async fn howdy(&self) -> &'static str { \"partner\" } } async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { // create the schema let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish(); // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } Requires the dynamic-schema feature to be enabled. use std::error::Error; use async_graphql::{dynamic::*, http::GraphiQLSource}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { let query = Object::new(\"Query\").field(Field::new( \"howdy\", TypeRef::named_nn(TypeRef::STRING), )); // create the schema let schema = Schema::build(query, None, None).register(query).finish()?; // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives - Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Cu",
+        "sourceUrl": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Rust",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "async-await",
+        "graphql",
+        "hacktoberfest",
+        "rust",
+        "rust-crate",
+        "rust-lang",
+        "server",
+        "library-catalogue",
+        "apis-integrations"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/async-graphql/async-graphql/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 3694,
+      "forks": 540,
+      "watchers": 3694,
+      "openIssuesAndPullRequests": 263,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-04-21T22:43:58Z",
+      "createdAt": "2020-03-01T10:54:40Z",
+      "updatedAt": "2026-12-12T18:52:49Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/async-graphql/async-graphql",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/async-graphql-async-graphql.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/async-graphql/async-graphql",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/async-graphql/async-graphql#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/async-graphql/async-graphql/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/async-graphql/async-graphql/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/async-graphql/async-graphql/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "maintained",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-04-21T22:43:58Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 263,
+      "securityAdvisoriesUrl": "https://github.com/async-graphql/async-graphql/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/async-graphql/async-graphql/contribute",
+      "issueReportingUrl": "https://github.com/async-graphql/async-graphql/issues",
+      "pullRequestUrl": "https://github.com/async-graphql/async-graphql/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "A GraphQL server library implemented in Rust",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/async-graphql/async-graphql",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream SECURITY.md",
+        "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/SECURITY.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-apis-integrations",
+      "githubTopic": "graphql",
+      "query": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "graphql",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Agraphql+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/async-graphql-async-graphql.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/README.md",
+      "readmeBytes": 13885,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 2,
+      "additionalDocumentPaths": [
+        "SECURITY.md",
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 15,
+      "codeExampleCount": 3,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "async-graphql",
+      "readmeIntroduction": "**a high-performance graphql server library that's fully specification compliant** Book • 中文文档 • Docs • GitHub repository • Cargo package --- _This crate uses #![forbid(unsafe_code)] to ensure everything is implemented in 100% safe Rust._ use std::error::Error; use async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; struct Query; impl Query { async fn howdy(&self) -> &'static str { \"partner\" } } async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { // create the schema let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish(); // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } Requires the dynamic-schema feature to be enabled. use std::error::Error; use async_graphql::{dynamic::*, http::GraphiQLSource}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { let query = Object::new(\"Query\").field(Field::new( \"howdy\", TypeRef::named_nn(TypeRef::STRING), )); // create the schema let schema = Schema::build(query, None, None).register(query).finish()?; // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives - Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Cu",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/async-graphql-async-graphql.json",
+      "additionalDocuments": [
+        {
+          "name": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/SECURITY.md",
+          "contentPath": "/api/v1/repositories/documentation/async-graphql-async-graphql.json",
+          "truncated": false
+        },
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/async-graphql-async-graphql.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "async-graphql",
+          "level": 1,
+          "markdown": "**a high-performance graphql server library that's fully specification compliant**\n\n</samp>\n\n[Book](https://async-graphql.github.io/async-graphql/en/index.html) • [中文文档](https://async-graphql.github.io/async-graphql/zh-CN/index.html) • [Docs](https://docs.rs/async-graphql) • [GitHub repository](https://github.com/async-graphql/async-graphql) • [Cargo package](https://crates.io/crates/async-graphql)\n\n---\n\n![ci status](https://github.com/async-graphql/async-graphql/workflows/CI/badge.svg)\n[![code coverage](https://codecov.io/gh/async-graphql/async-graphql/branch/master/graph/badge.svg)](https://codecov.io/gh/async-graphql/async-graphql/)\n[![Unsafe Rust forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)\n[![Crates.io version](https://img.shields.io/crates/v/async-graphql.svg)](https://crates.io/crates/async-graphql)\n[![docs.rs docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://docs.rs/async-graphql)\n[![downloads](https://img.shields.io/crates/d/async-graphql.svg)](https://crates.io/crates/async-graphql)\n[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/async-graphql/async-graphql/compare)\n\n_This crate uses `#![forbid(unsafe_code)]` to ensure everything is implemented in 100% safe Rust._\n\n</div>\n\n## Static schema\n\n```rs\nuse std::error::Error;\n\nuse async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\nstruct Query;\n\n#[Object]\nimpl Query {\n    async fn howdy(&self) -> &'static str {\n        \"partner\"\n    }\n}\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    // create the schema\n    let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish();\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}\n```\n\n## Dynamic schema\n\nRequires the `dynamic-schema` feature to be enabled.\n\n```rs\nuse std::error::Error;\n\nuse async_graphql::{dynamic::*, http::GraphiQLSource};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    let query = Object::new(\"Query\").field(Field::new(\n        \"howdy\",\n        TypeRef::named_nn(TypeRef::STRING),\n        |_| FieldFuture::new(async { \"partner\" }),\n    ));\n\n    // create the schema\n    let schema = Schema::build(query, None, None).register(query).finish()?;\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}\n```\n\n## ⚠️Security\n\nI strongly recommend limiting the [complexity and depth](https://async-graphql.github.io/async-graphql/en/depth_and_complexity.html?highlight=complex#limiting-query-complexity) of queries in a production environment to avoid possible DDos attacks.\n\n- [SchemaBuilder.limit_complexity](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_complexity)\n- [SchemaBuilder.limit_depth](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_depth)\n- [SchemaBuilder.limit_directives](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_directives)\n\n## Features\n\n- Static and dynamic schemas are fully supported\n- Fully supports async/await\n- Type safety\n- Rustfmt friendly (Procedural Macro)\n- Custom scalars\n- Minimal overhead\n- Easy integration ([poem](https://crates.io/crates/poem), [axum](https://crates.io/crates/axum), [actix-web](https://crates.io/crates/actix-web), [warp](https://crates.io/crates/warp), [rocket](https://crates.io/crates/rocket) ...)\n- Upload files (Multipart request)\n- Subscriptions (WebSocket transport)\n- Custom extensions\n- Error extensions\n- Limit query complexity/depth\n- Batch queries\n- Apollo Persisted Queries\n- Apollo Tracing extension\n- Apollo Federation(v2)\n\n> **Note**: Minimum supported Rust version: 1.86.0 or later\n\n## Examples\n\nAll examples are in the [sub-repository](https://github.com/async-graphql/examples), located in the examples directory.\n\n```shell\ngit submodule update # update the examples repo\ncd examples && cargo run --bin [name]\n```\n\nFor more information, see the [sub-repository](https://github.com/async-graphql/examples) README.md.\n\n## Integrations\n\nIntegrations are what glue `async-graphql` with your web server, here are provided ones, or you can build your own!\n\n- Poem [async-graphql-poem](https://crates.io/crates/async-graphql-poem)\n- Actix-web [async-graphql-actix-web](https://crates.io/crates/async-graphql-actix-web)\n- Warp [async-graphql-warp](https://crates.io/crates/async-graphql-warp)\n- Rocket [async-graphql-rocket](https://github.com/async-graphql/async-graphql/tree/master/integrations/rocket)\n- Axum [async-graphql-axum](https://github.com/async-graphql/async-graphql/tree/master/integrations/axum)\n\n## Crate features\n\nThis crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (`graphiql`): \n\n| feature                        | enables                                                                                                                                                                                       |\n| :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **`apollo_tracing`**           | Enable the [Apollo tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.ApolloTracing.html).                                                               |\n| **`apollo_persisted_queries`** | Enable the [Apollo persisted queries extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/apollo_persisted_queries/struct.ApolloPersistedQueries.html).                   |\n| **`boxed-trait`**              | Enables [`async-trait`](https://crates.io/crates/async-trait) for all traits.                                                                                                                 |\n| **`chrono`**                   | Integrate with the [`chrono` crate](https://crates.io/crates/chrono).                                                                                                                         |\n| **`chrono-tz`**                | Integrate with the [`chrono-tz` crate](https://crates.io/crates/chrono-tz).                                                                                                                   |\n| **`dataloader`**               | Support [DataLoader](dataloader/struct.DataLoader.html).                                                                                                                                      |\n| **`decimal`**                  | Integrate with the [`rust_decimal` crate](https://crates.io/crates/rust_decimal).                                                                                                             |\n| **`dynamic-schema`**           | Support dynamic schema                                                                                                                                                                        |\n| **`graphiql`**                 | Enables the [GraphiQL IDE](https://github.com/graphql/graphiql) integration                                                                                                                   |\n| **`log`**                      | Enable the [Logger extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Logger.html).                                                                              |\n| **`rawvalue`**                 | Support raw values from [`serde_json`](https://crates.io/crates/serde_json)                                                                                                                   |\n| **`secrecy`**                  | Integrate with the [`secrecy` crate](https://crates.io/crates/secrecy).                                                                                                                       |\n| **`string_number`**            | Enable the [StringNumber](types/struct.StringNumber.html).                                                                                                                                    |\n| **`time`**                     | Integrate with the [`time` crate](https://github.com/time-rs/time).                                                                                                                           |\n| **`tracing`**                  | Enable the [Tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Tracing.html).                                                                            |\n| **`tempfile`**                 | Save the uploaded content in the temporary file.                                                                                                                                              |\n| **`unblock`**                  | Support [Asynchronous reader for Upload](types/struct.Upload.html)                                                                                                                            |\n| **`uuid`**                     | Integrate with the [`uuid` crate](https://crates.io/crates/uuid).                                                                                                                             |\n| **`url`**                      | Integrate with the [`url` crate](https://crates.io/crates/url).                                                                                                                               |\n\n### Extra Extensions\n\nAdditional extensions are available in the [`async-graphql-extras`](./extras) crate. These extensions require additional dependencies and are maintained separately.\n\nSee the [extras crate README](./extras/README.md) for more information.\n\n### Observability\n\nOne of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph.\nAdd the extension crate [`async_graphql_apollo_studio_extension`](https://github.com/async-graphql/async_graphql_apollo_studio_extension) to make this available.\n\n## Who's using `async-graphql` in production?\n\n- [Vector](https://vector.dev/)\n- [DiveDB](https://divedb.net)\n- [Kairos Sports tech](https://kairostech.io/)\n- [AxieInfinity](https://axieinfinity.com/)\n- [Nando's](https://www.nandos.co.uk/)\n- [Prima.it](https://www.prima.it/)\n- [VoxJar](https://voxjar.com/)\n- [Zenly](https://zen.ly/)\n- [Brevz](https://brevz.io/)\n- [thorndyke](https://www.thorndyke.ai/)\n- [My Data My Consent](https://mydatamyconsent.com/)\n\n## Community Showcase\n\n- [rust-actix-graphql-sqlx-postgresql](https://github.com/camsjams/rust-actix-graphql-sqlx-postgresql)\n  Using GraphQL with Rust and Apollo Federation\n- [entity-rs](https://github.com/chipsenkbeil/entity-rs) A simplistic framework based on TAO, Facebook's distributed database for Social Graph.\n- [vimwiki-server](https://github.com/chipsenkbeil/vimwiki-rs/tree/master/vimwiki-server) Provides graphql server to inspect and manipulate vimwiki files.\n- [Diana](https://github.com/arctic-hen7/diana) Diana is a GraphQL system for Rust that's designed to work as simply as possible out of the box, without sacrificing configuration ability.\n- [cindythink](https://www.cindythink.com/)\n- [sudograph](https://github.com/sudograph/sudograph)\n- [grpc_graphql_gateway](https://github.com/Protocol-Lattice/grpc_graphql_gateway) is an open-source protoc plugin that generates GraphQL execution server code from your gRPC/Protocol Buffers definitions.\n\n## Blog Posts\n\n- [Async GraphQL with Rust](https://formidable.com/blog/2022/async-graphql-with-rust-1/)\n- [GraphQL in Rust](https://romankudryashov.com/blog/2020/12/graphql-rust/)\n- [How to implement a Rust micro-service using Rocket, GraphQL, PostgreSQL](https://lionkeng.medium.com/how-to-implement-a-rust-micro-service-using-rocket-graphql-postgresql-a3f455f2ae8b)\n- [Running GraphQL on Lambda with Rust](https://dylananthony.com/posts/graphql-lambda-rust)\n\n## References\n\n- [GraphQL](https://graphql.org)\n- [GraphQL Multipart Request](https://github.com/jaydenseric/graphql-multipart-request-spec)\n- [Multipart HTTP protocol for GraphQL subscriptions](https://www.apollographql.com/docs/router/executing-operations/subscription-multipart-protocol/)\n- [GraphQL Cursor Connections Specification](https://facebook.github.io/relay/graphql/connections.htm)\n- [GraphQL over WebSocket Protocol](https://github.com/apollographql/subscriptions-transport-ws/blob/master/PROTOCOL.md)\n- [Apollo Tracing](https://github.com/apollographql/apollo-tracing)\n- [Apollo Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction)\n\n## License\n\nLicensed under either of\n\n- Apache License, Version 2.0,\n  ([LICENSE-APACHE](./LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)\n- MIT license ([LICENSE-MIT](./LICENSE-MIT) or http://opensource.org/licenses/MIT)\n  at your option.",
+          "plainText": "**a high-performance graphql server library that's fully specification compliant** Book • 中文文档 • Docs • GitHub repository • Cargo package --- _This crate uses #![forbid(unsafe_code)] to ensure everything is implemented in 100% safe Rust._ ## Static schema rs use std::error::Error; use async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; struct Query; #[Object] impl Query { async fn howdy(&self) -> &'static str { \"partner\" } } #[handler] async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } #[tokio::main] async fn main() -> Result > { // create the schema let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish(); // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } ## Dynamic schema Requires the dynamic-schema feature to be enabled. rs use std::error::Error; use async_graphql::{dynamic::*, http::GraphiQLSource}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; #[handler] async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } #[tokio::main] async fn main() -> Result > { let query = Object::new(\"Query\").field(Field::new( \"howdy\", TypeRef::named_nn(TypeRef::STRING), |_| FieldFuture::new(async { \"partner\" }), )); // create the schema let schema = Schema::build(query, None, None).register(query).finish()?; // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } ## ⚠️Security I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives ## Features - Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Custom extensions - Error extensions - Limit query complexity/depth - Batch queries - Apollo Persisted Queries - Apollo Tracing extension - Apollo Federation(v2) > **Note**: Minimum supported Rust version: 1.86.0 or later ## Examples All examples are in the sub-repository, located in the examples directory. shell git submodule update # update the examples repo cd examples && cargo run --bin [name] For more information, see the sub-repository README.md. ## Integrations Integrations are what glue async-graphql with your web server, here are provided ones, or you can build your own! - Poem async-graphql-poem - Actix-web async-graphql-actix-web - Warp async-graphql-warp - Rocket async-graphql-rocket - Axum async-graphql-axum ## Crate features This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (graphiql): | feature | enables | | :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **apollo_tracing** | Enable the Apollo tracing extension. | | **apollo_persisted_queries** | Enable the Apollo persisted queries extension. | | **boxed-trait** | Enables async-trait for all traits. | | **chrono** | Integrate with the chrono crate. | | **chrono-tz** | Integrate with the chrono-tz crate. | | **dataloader** | Support DataLoader. | | **decimal** | Integrate with the rust_decimal crate. | | **dynamic-schema** | Support dynamic schema | | **graphiql** | Enables the GraphiQL IDE integration | | **log** | Enable the Logger extension. | | **rawvalue** | Support raw values from serde_json | | **secrecy** | Integrate with the secrecy crate. | | **string_number** | Enable the StringNumber. | | **time** | Integrate with the time crate. | | **tracing** | Enable the Tracing extension. | | **tempfile** | Save the uploaded content in the temporary file. | | **unblock** | Support Asynchronous reader for Upload | | **uuid** | Integrate with the uuid crate. | | **url** | Integrate with the url crate. | ### Extra Extensions Additional extensions are available in the async-graphql-extras crate. These extensions require additional dependencies and are maintained separately. See the extras crate README for more information. ### Observability One of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph. Add the extension crate async_graphql_apollo_studio_extension to make this available. ## Who's using async-graphql in production? - Vector - DiveDB - Kairos Sports tech - AxieInfinity - Nando's - Prima.it - VoxJar - Zenly - Brevz - thorndyke - My Data My Consent ## Community Showcase - rust-actix-graphql-sqlx-postgresql Using GraphQL with Rust and Apollo Federation - entity-rs A simplistic framework based on TAO, Facebook's distributed database for Social Graph. - vimwiki-server Provides graphql server to inspect and manipulate vimwiki files. - Diana Diana is a GraphQL system for Rust that's designed to work as simply as possible out of the box, without sacrificing configuration ability. - cindythink - sudograph - grpc_graphql_gateway is an open-source protoc plugin that generates GraphQL execution server code from your gRPC/Protocol Buffers definitions. ## Blog Posts - Async GraphQL with Rust - GraphQL in Rust - How to implement a Rust micro-service using Rocket, GraphQL, PostgreSQL - Running GraphQL on Lambda with Rust ## References - GraphQL - GraphQL Multipart Request - Multipart HTTP protocol for GraphQL subscriptions - GraphQL Cursor Connections Specification - GraphQL over WebSocket Protocol - Apollo Tracing - Apollo Federation ## License Licensed under either of - Apache License, Version 2.0, (LICENSE-APACHE or http://www.apache.org/licenses/LICENSE-2.0) - MIT license (LICENSE-MIT or http://opensource.org/licenses/MIT) at your option."
+        },
+        {
+          "title": "Static schema",
+          "level": 2,
+          "markdown": "```rs\nuse std::error::Error;\n\nuse async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\nstruct Query;\n\n#[Object]\nimpl Query {\n    async fn howdy(&self) -> &'static str {\n        \"partner\"\n    }\n}\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    // create the schema\n    let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish();\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}\n```",
+          "plainText": "rs use std::error::Error; use async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; struct Query; #[Object] impl Query { async fn howdy(&self) -> &'static str { \"partner\" } } #[handler] async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } #[tokio::main] async fn main() -> Result > { // create the schema let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish(); // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) }"
+        },
+        {
+          "title": "Dynamic schema",
+          "level": 2,
+          "markdown": "Requires the `dynamic-schema` feature to be enabled.\n\n```rs\nuse std::error::Error;\n\nuse async_graphql::{dynamic::*, http::GraphiQLSource};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    let query = Object::new(\"Query\").field(Field::new(\n        \"howdy\",\n        TypeRef::named_nn(TypeRef::STRING),\n        |_| FieldFuture::new(async { \"partner\" }),\n    ));\n\n    // create the schema\n    let schema = Schema::build(query, None, None).register(query).finish()?;\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}\n```",
+          "plainText": "Requires the dynamic-schema feature to be enabled. rs use std::error::Error; use async_graphql::{dynamic::*, http::GraphiQLSource}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; #[handler] async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } #[tokio::main] async fn main() -> Result > { let query = Object::new(\"Query\").field(Field::new( \"howdy\", TypeRef::named_nn(TypeRef::STRING), |_| FieldFuture::new(async { \"partner\" }), )); // create the schema let schema = Schema::build(query, None, None).register(query).finish()?; // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) }"
+        },
+        {
+          "title": "⚠️Security",
+          "level": 2,
+          "markdown": "I strongly recommend limiting the [complexity and depth](https://async-graphql.github.io/async-graphql/en/depth_and_complexity.html?highlight=complex#limiting-query-complexity) of queries in a production environment to avoid possible DDos attacks.\n\n- [SchemaBuilder.limit_complexity](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_complexity)\n- [SchemaBuilder.limit_depth](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_depth)\n- [SchemaBuilder.limit_directives](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_directives)",
+          "plainText": "I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives"
+        },
+        {
+          "title": "Features",
+          "level": 2,
+          "markdown": "- Static and dynamic schemas are fully supported\n- Fully supports async/await\n- Type safety\n- Rustfmt friendly (Procedural Macro)\n- Custom scalars\n- Minimal overhead\n- Easy integration ([poem](https://crates.io/crates/poem), [axum](https://crates.io/crates/axum), [actix-web](https://crates.io/crates/actix-web), [warp](https://crates.io/crates/warp), [rocket](https://crates.io/crates/rocket) ...)\n- Upload files (Multipart request)\n- Subscriptions (WebSocket transport)\n- Custom extensions\n- Error extensions\n- Limit query complexity/depth\n- Batch queries\n- Apollo Persisted Queries\n- Apollo Tracing extension\n- Apollo Federation(v2)\n\n> **Note**: Minimum supported Rust version: 1.86.0 or later",
+          "plainText": "- Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Custom extensions - Error extensions - Limit query complexity/depth - Batch queries - Apollo Persisted Queries - Apollo Tracing extension - Apollo Federation(v2) > **Note**: Minimum supported Rust version: 1.86.0 or later"
+        },
+        {
+          "title": "Examples",
+          "level": 2,
+          "markdown": "All examples are in the [sub-repository](https://github.com/async-graphql/examples), located in the examples directory.\n\n```shell\ngit submodule update # update the examples repo\ncd examples && cargo run --bin [name]\n```\n\nFor more information, see the [sub-repository](https://github.com/async-graphql/examples) README.md.",
+          "plainText": "All examples are in the sub-repository, located in the examples directory. shell git submodule update # update the examples repo cd examples && cargo run --bin [name] For more information, see the sub-repository README.md."
+        },
+        {
+          "title": "Integrations",
+          "level": 2,
+          "markdown": "Integrations are what glue `async-graphql` with your web server, here are provided ones, or you can build your own!\n\n- Poem [async-graphql-poem](https://crates.io/crates/async-graphql-poem)\n- Actix-web [async-graphql-actix-web](https://crates.io/crates/async-graphql-actix-web)\n- Warp [async-graphql-warp](https://crates.io/crates/async-graphql-warp)\n- Rocket [async-graphql-rocket](https://github.com/async-graphql/async-graphql/tree/master/integrations/rocket)\n- Axum [async-graphql-axum](https://github.com/async-graphql/async-graphql/tree/master/integrations/axum)",
+          "plainText": "Integrations are what glue async-graphql with your web server, here are provided ones, or you can build your own! - Poem async-graphql-poem - Actix-web async-graphql-actix-web - Warp async-graphql-warp - Rocket async-graphql-rocket - Axum async-graphql-axum"
+        },
+        {
+          "title": "Crate features",
+          "level": 2,
+          "markdown": "This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (`graphiql`): \n\n| feature                        | enables                                                                                                                                                                                       |\n| :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **`apollo_tracing`**           | Enable the [Apollo tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.ApolloTracing.html).                                                               |\n| **`apollo_persisted_queries`** | Enable the [Apollo persisted queries extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/apollo_persisted_queries/struct.ApolloPersistedQueries.html).                   |\n| **`boxed-trait`**              | Enables [`async-trait`](https://crates.io/crates/async-trait) for all traits.                                                                                                                 |\n| **`chrono`**                   | Integrate with the [`chrono` crate](https://crates.io/crates/chrono).                                                                                                                         |\n| **`chrono-tz`**                | Integrate with the [`chrono-tz` crate](https://crates.io/crates/chrono-tz).                                                                                                                   |\n| **`dataloader`**               | Support [DataLoader](dataloader/struct.DataLoader.html).                                                                                                                                      |\n| **`decimal`**                  | Integrate with the [`rust_decimal` crate](https://crates.io/crates/rust_decimal).                                                                                                             |\n| **`dynamic-schema`**           | Support dynamic schema                                                                                                                                                                        |\n| **`graphiql`**                 | Enables the [GraphiQL IDE](https://github.com/graphql/graphiql) integration                                                                                                                   |\n| **`log`**                      | Enable the [Logger extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Logger.html).                                                                              |\n| **`rawvalue`**                 | Support raw values from [`serde_json`](https://crates.io/crates/serde_json)                                                                                                                   |\n| **`secrecy`**                  | Integrate with the [`secrecy` crate](https://crates.io/crates/secrecy).                                                                                                                       |\n| **`string_number`**            | Enable the [StringNumber](types/struct.StringNumber.html).                                                                                                                                    |\n| **`time`**                     | Integrate with the [`time` crate](https://github.com/time-rs/time).                                                                                                                           |\n| **`tracing`**                  | Enable the [Tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Tracing.html).                                                                            |\n| **`tempfile`**                 | Save the uploaded content in the temporary file.                                                                                                                                              |\n| **`unblock`**                  | Support [Asynchronous reader for Upload](types/struct.Upload.html)                                                                                                                            |\n| **`uuid`**                     | Integrate with the [`uuid` crate](https://crates.io/crates/uuid).                                                                                                                             |\n| **`url`**                      | Integrate with the [`url` crate](https://crates.io/crates/url).                                                                                                                               |\n\n### Extra Extensions\n\nAdditional extensions are available in the [`async-graphql-extras`](./extras) crate. These extensions require additional dependencies and are maintained separately.\n\nSee the [extras crate README](./extras/README.md) for more information.\n\n### Observability\n\nOne of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph.\nAdd the extension crate [`async_graphql_apollo_studio_extension`](https://github.com/async-graphql/async_graphql_apollo_studio_extension) to make this available.",
+          "plainText": "This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (graphiql): | feature | enables | | :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **apollo_tracing** | Enable the Apollo tracing extension. | | **apollo_persisted_queries** | Enable the Apollo persisted queries extension. | | **boxed-trait** | Enables async-trait for all traits. | | **chrono** | Integrate with the chrono crate. | | **chrono-tz** | Integrate with the chrono-tz crate. | | **dataloader** | Support DataLoader. | | **decimal** | Integrate with the rust_decimal crate. | | **dynamic-schema** | Support dynamic schema | | **graphiql** | Enables the GraphiQL IDE integration | | **log** | Enable the Logger extension. | | **rawvalue** | Support raw values from serde_json | | **secrecy** | Integrate with the secrecy crate. | | **string_number** | Enable the StringNumber. | | **time** | Integrate with the time crate. | | **tracing** | Enable the Tracing extension. | | **tempfile** | Save the uploaded content in the temporary file. | | **unblock** | Support Asynchronous reader for Upload | | **uuid** | Integrate with the uuid crate. | | **url** | Integrate with the url crate. | ### Extra Extensions Additional extensions are available in the async-graphql-extras crate. These extensions require additional dependencies and are maintained separately. See the extras crate README for more information. ### Observability One of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph. Add the extension crate async_graphql_apollo_studio_extension to make this available."
+        },
+        {
+          "title": "Extra Extensions",
+          "level": 3,
+          "markdown": "Additional extensions are available in the [`async-graphql-extras`](./extras) crate. These extensions require additional dependencies and are maintained separately.\n\nSee the [extras crate README](./extras/README.md) for more information.",
+          "plainText": "Additional extensions are available in the async-graphql-extras crate. These extensions require additional dependencies and are maintained separately. See the extras crate README for more information."
+        },
+        {
+          "title": "Observability",
+          "level": 3,
+          "markdown": "One of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph.\nAdd the extension crate [`async_graphql_apollo_studio_extension`](https://github.com/async-graphql/async_graphql_apollo_studio_extension) to make this available.",
+          "plainText": "One of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph. Add the extension crate async_graphql_apollo_studio_extension to make this available."
+        },
+        {
+          "title": "Who's using `async-graphql` in production?",
+          "level": 2,
+          "markdown": "- [Vector](https://vector.dev/)\n- [DiveDB](https://divedb.net)\n- [Kairos Sports tech](https://kairostech.io/)\n- [AxieInfinity](https://axieinfinity.com/)\n- [Nando's](https://www.nandos.co.uk/)\n- [Prima.it](https://www.prima.it/)\n- [VoxJar](https://voxjar.com/)\n- [Zenly](https://zen.ly/)\n- [Brevz](https://brevz.io/)\n- [thorndyke](https://www.thorndyke.ai/)\n- [My Data My Consent](https://mydatamyconsent.com/)",
+          "plainText": "- Vector - DiveDB - Kairos Sports tech - AxieInfinity - Nando's - Prima.it - VoxJar - Zenly - Brevz - thorndyke - My Data My Consent"
+        },
+        {
+          "title": "Community Showcase",
+          "level": 2,
+          "markdown": "- [rust-actix-graphql-sqlx-postgresql](https://github.com/camsjams/rust-actix-graphql-sqlx-postgresql)\n  Using GraphQL with Rust and Apollo Federation\n- [entity-rs](https://github.com/chipsenkbeil/entity-rs) A simplistic framework based on TAO, Facebook's distributed database for Social Graph.\n- [vimwiki-server](https://github.com/chipsenkbeil/vimwiki-rs/tree/master/vimwiki-server) Provides graphql server to inspect and manipulate vimwiki files.\n- [Diana](https://github.com/arctic-hen7/diana) Diana is a GraphQL system for Rust that's designed to work as simply as possible out of the box, without sacrificing configuration ability.\n- [cindythink](https://www.cindythink.com/)\n- [sudograph](https://github.com/sudograph/sudograph)\n- [grpc_graphql_gateway](https://github.com/Protocol-Lattice/grpc_graphql_gateway) is an open-source protoc plugin that generates GraphQL execution server code from your gRPC/Protocol Buffers definitions.",
+          "plainText": "- rust-actix-graphql-sqlx-postgresql Using GraphQL with Rust and Apollo Federation - entity-rs A simplistic framework based on TAO, Facebook's distributed database for Social Graph. - vimwiki-server Provides graphql server to inspect and manipulate vimwiki files. - Diana Diana is a GraphQL system for Rust that's designed to work as simply as possible out of the box, without sacrificing configuration ability. - cindythink - sudograph - grpc_graphql_gateway is an open-source protoc plugin that generates GraphQL execution server code from your gRPC/Protocol Buffers definitions."
+        },
+        {
+          "title": "Blog Posts",
+          "level": 2,
+          "markdown": "- [Async GraphQL with Rust](https://formidable.com/blog/2022/async-graphql-with-rust-1/)\n- [GraphQL in Rust](https://romankudryashov.com/blog/2020/12/graphql-rust/)\n- [How to implement a Rust micro-service using Rocket, GraphQL, PostgreSQL](https://lionkeng.medium.com/how-to-implement-a-rust-micro-service-using-rocket-graphql-postgresql-a3f455f2ae8b)\n- [Running GraphQL on Lambda with Rust](https://dylananthony.com/posts/graphql-lambda-rust)",
+          "plainText": "- Async GraphQL with Rust - GraphQL in Rust - How to implement a Rust micro-service using Rocket, GraphQL, PostgreSQL - Running GraphQL on Lambda with Rust"
+        },
+        {
+          "title": "References",
+          "level": 2,
+          "markdown": "- [GraphQL](https://graphql.org)\n- [GraphQL Multipart Request](https://github.com/jaydenseric/graphql-multipart-request-spec)\n- [Multipart HTTP protocol for GraphQL subscriptions](https://www.apollographql.com/docs/router/executing-operations/subscription-multipart-protocol/)\n- [GraphQL Cursor Connections Specification](https://facebook.github.io/relay/graphql/connections.htm)\n- [GraphQL over WebSocket Protocol](https://github.com/apollographql/subscriptions-transport-ws/blob/master/PROTOCOL.md)\n- [Apollo Tracing](https://github.com/apollographql/apollo-tracing)\n- [Apollo Federation](https://www.apollographql.com/docs/apollo-server/federation/introduction)",
+          "plainText": "- GraphQL - GraphQL Multipart Request - Multipart HTTP protocol for GraphQL subscriptions - GraphQL Cursor Connections Specification - GraphQL over WebSocket Protocol - Apollo Tracing - Apollo Federation"
+        },
+        {
+          "title": "License",
+          "level": 2,
+          "markdown": "Licensed under either of\n\n- Apache License, Version 2.0,\n  ([LICENSE-APACHE](./LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)\n- MIT license ([LICENSE-MIT](./LICENSE-MIT) or http://opensource.org/licenses/MIT)\n  at your option.",
+          "plainText": "Licensed under either of - Apache License, Version 2.0, (LICENSE-APACHE or http://www.apache.org/licenses/LICENSE-2.0) - MIT license (LICENSE-MIT or http://opensource.org/licenses/MIT) at your option."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "A GraphQL server library implemented in Rust",
+      "upstreamIntroduction": "**a high-performance graphql server library that's fully specification compliant** Book • 中文文档 • Docs • GitHub repository • Cargo package --- _This crate uses #![forbid(unsafe_code)] to ensure everything is implemented in 100% safe Rust._ use std::error::Error; use async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; struct Query; impl Query { async fn howdy(&self) -> &'static str { \"partner\" } } async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { // create the schema let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish(); // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } Requires the dynamic-schema feature to be enabled. use std::error::Error; use async_graphql::{dynamic::*, http::GraphiQLSource}; use async_graphql_poem::*; use poem::{listener::TcpListener, web::Html, *}; async fn graphiql() -> impl IntoResponse { Html(GraphiQLSource::build().finish()) } async fn main() -> Result > { let query = Object::new(\"Query\").field(Field::new( \"howdy\", TypeRef::named_nn(TypeRef::STRING), )); // create the schema let schema = Schema::build(query, None, None).register(query).finish()?; // start the http server let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema))); println!(\"GraphiQL: http://localhost:8000\"); Server::new(TcpListener::bind(\"0.0.0.0:8000\")) .run(app) .await?; Ok(()) } I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives - Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Cu",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Examples",
+        "description": "All examples are in the sub-repository, located in the examples directory. shell git submodule update # update the examples repo cd examples && cargo run --bin [name] For more information, see the sub-repository README.md.",
+        "source": "README"
+      },
+      {
+        "title": "Who's using `async-graphql` in production?",
+        "description": "- Vector - DiveDB - Kairos Sports tech - AxieInfinity - Nando's - Prima.it - VoxJar - Zenly - Brevz - thorndyke - My Data My Consent",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Features",
+          "level": 2,
+          "markdown": "- Static and dynamic schemas are fully supported\n- Fully supports async/await\n- Type safety\n- Rustfmt friendly (Procedural Macro)\n- Custom scalars\n- Minimal overhead\n- Easy integration ([poem](https://crates.io/crates/poem), [axum](https://crates.io/crates/axum), [actix-web](https://crates.io/crates/actix-web), [warp](https://crates.io/crates/warp), [rocket](https://crates.io/crates/rocket) ...)\n- Upload files (Multipart request)\n- Subscriptions (WebSocket transport)\n- Custom extensions\n- Error extensions\n- Limit query complexity/depth\n- Batch queries\n- Apollo Persisted Queries\n- Apollo Tracing extension\n- Apollo Federation(v2)\n\n> **Note**: Minimum supported Rust version: 1.86.0 or later",
+          "plainText": "- Static and dynamic schemas are fully supported - Fully supports async/await - Type safety - Rustfmt friendly (Procedural Macro) - Custom scalars - Minimal overhead - Easy integration (poem, axum, actix-web, warp, rocket ...) - Upload files (Multipart request) - Subscriptions (WebSocket transport) - Custom extensions - Error extensions - Limit query complexity/depth - Batch queries - Apollo Persisted Queries - Apollo Tracing extension - Apollo Federation(v2) > **Note**: Minimum supported Rust version: 1.86.0 or later"
+        },
+        {
+          "title": "Crate features",
+          "level": 2,
+          "markdown": "This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (`graphiql`): \n\n| feature                        | enables                                                                                                                                                                                       |\n| :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **`apollo_tracing`**           | Enable the [Apollo tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.ApolloTracing.html).                                                               |\n| **`apollo_persisted_queries`** | Enable the [Apollo persisted queries extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/apollo_persisted_queries/struct.ApolloPersistedQueries.html).                   |\n| **`boxed-trait`**              | Enables [`async-trait`](https://crates.io/crates/async-trait) for all traits.                                                                                                                 |\n| **`chrono`**                   | Integrate with the [`chrono` crate](https://crates.io/crates/chrono).                                                                                                                         |\n| **`chrono-tz`**                | Integrate with the [`chrono-tz` crate](https://crates.io/crates/chrono-tz).                                                                                                                   |\n| **`dataloader`**               | Support [DataLoader](dataloader/struct.DataLoader.html).                                                                                                                                      |\n| **`decimal`**                  | Integrate with the [`rust_decimal` crate](https://crates.io/crates/rust_decimal).                                                                                                             |\n| **`dynamic-schema`**           | Support dynamic schema                                                                                                                                                                        |\n| **`graphiql`**                 | Enables the [GraphiQL IDE](https://github.com/graphql/graphiql) integration                                                                                                                   |\n| **`log`**                      | Enable the [Logger extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Logger.html).                                                                              |\n| **`rawvalue`**                 | Support raw values from [`serde_json`](https://crates.io/crates/serde_json)                                                                                                                   |\n| **`secrecy`**                  | Integrate with the [`secrecy` crate](https://crates.io/crates/secrecy).                                                                                                                       |\n| **`string_number`**            | Enable the [StringNumber](types/struct.StringNumber.html).                                                                                                                                    |\n| **`time`**                     | Integrate with the [`time` crate](https://github.com/time-rs/time).                                                                                                                           |\n| **`tracing`**                  | Enable the [Tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.Tracing.html).                                                                            |\n| **`tempfile`**                 | Save the uploaded content in the temporary file.                                                                                                                                              |\n| **`unblock`**                  | Support [Asynchronous reader for Upload](types/struct.Upload.html)                                                                                                                            |\n| **`uuid`**                     | Integrate with the [`uuid` crate](https://crates.io/crates/uuid).                                                                                                                             |\n| **`url`**                      | Integrate with the [`url` crate](https://crates.io/crates/url).                                                                                                                               |\n\n### Extra Extensions\n\nAdditional extensions are available in the [`async-graphql-extras`](./extras) crate. These extensions require additional dependencies and are maintained separately.\n\nSee the [extras crate README](./extras/README.md) for more information.\n\n### Observability\n\nOne of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph.\nAdd the extension crate [`async_graphql_apollo_studio_extension`](https://github.com/async-graphql/async_graphql_apollo_studio_extension) to make this available.",
+          "plainText": "This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (graphiql): | feature | enables | | :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **apollo_tracing** | Enable the Apollo tracing extension. | | **apollo_persisted_queries** | Enable the Apollo persisted queries extension. | | **boxed-trait** | Enables async-trait for all traits. | | **chrono** | Integrate with the chrono crate. | | **chrono-tz** | Integrate with the chrono-tz crate. | | **dataloader** | Support DataLoader. | | **decimal** | Integrate with the rust_decimal crate. | | **dynamic-schema** | Support dynamic schema | | **graphiql** | Enables the GraphiQL IDE integration | | **log** | Enable the Logger extension. | | **rawvalue** | Support raw values from serde_json | | **secrecy** | Integrate with the secrecy crate. | | **string_number** | Enable the StringNumber. | | **time** | Integrate with the time crate. | | **tracing** | Enable the Tracing extension. | | **tempfile** | Save the uploaded content in the temporary file. | | **unblock** | Support Asynchronous reader for Upload | | **uuid** | Integrate with the uuid crate. | | **url** | Integrate with the url crate. | ### Extra Extensions Additional extensions are available in the async-graphql-extras crate. These extensions require additional dependencies and are maintained separately. See the extras crate README for more information. ### Observability One of the tools used to monitor your graphql server in production is Apollo Studio. Apollo Studio is a cloud platform that helps you build, monitor, validate, and secure your organization's data graph. Add the extension crate async_graphql_apollo_studio_extension to make this available."
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "found",
+      "readmeSections": [
+        {
+          "title": "⚠️Security",
+          "level": 2,
+          "markdown": "I strongly recommend limiting the [complexity and depth](https://async-graphql.github.io/async-graphql/en/depth_and_complexity.html?highlight=complex#limiting-query-complexity) of queries in a production environment to avoid possible DDos attacks.\n\n- [SchemaBuilder.limit_complexity](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_complexity)\n- [SchemaBuilder.limit_depth](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_depth)\n- [SchemaBuilder.limit_directives](https://docs.rs/async-graphql/latest/async_graphql/struct.SchemaBuilder.html#method.limit_directives)",
+          "plainText": "I strongly recommend limiting the complexity and depth of queries in a production environment to avoid possible DDos attacks. - SchemaBuilder.limit_complexity - SchemaBuilder.limit_depth - SchemaBuilder.limit_directives"
+        }
+      ],
+      "documents": [
+        {
+          "path": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/async-graphql/async-graphql/master/SECURITY.md",
+          "content": "# Security Policy\n\n## Supported Versions\n\n| Version  | Supported          |\n|----------|--------------------|\n| >= 3.0.0 | :white_check_mark: |\n\n## Reporting a Vulnerability\n\n\nIf you discover a vulnerability, please do the following:\n\n- E-mail your findings to scott_s829 [at] 163 [dot] com.\n- Do not take advantage of the vulnerability or problem you have discovered, for example by downloading more data than necessary to demonstrate the vulnerability or deleting or modifying other people's data.\n- Do not reveal the problem to others until it has been resolved.\n- Do not use attacks on physical security, social engineering, distributed denial of service, spam or applications of third parties.\n- Do provide sufficient information to reproduce the problem, so we will be able to resolve it as quickly as possible. Complex vulnerabilities may require further explanation!\n",
+          "truncated": false
+        }
+      ]
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "rs",
+        "code": "use std::error::Error;\n\nuse async_graphql::{http::GraphiQLSource, EmptyMutation, EmptySubscription, Object, Schema};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\nstruct Query;\n\n#[Object]\nimpl Query {\n    async fn howdy(&self) -> &'static str {\n        \"partner\"\n    }\n}\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    // create the schema\n    let schema = Schema::build(Query, EmptyMutation, EmptySubscription).finish();\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}",
+        "source": "README",
+        "lineStart": 29,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "rs",
+        "code": "use std::error::Error;\n\nuse async_graphql::{dynamic::*, http::GraphiQLSource};\nuse async_graphql_poem::*;\nuse poem::{listener::TcpListener, web::Html, *};\n\n#[handler]\nasync fn graphiql() -> impl IntoResponse {\n    Html(GraphiQLSource::build().finish())\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    let query = Object::new(\"Query\").field(Field::new(\n        \"howdy\",\n        TypeRef::named_nn(TypeRef::STRING),\n        |_| FieldFuture::new(async { \"partner\" }),\n    ));\n\n    // create the schema\n    let schema = Schema::build(query, None, None).register(query).finish()?;\n\n    // start the http server\n    let app = Route::new().at(\"/\", get(graphiql).post(GraphQL::new(schema)));\n    println!(\"GraphiQL: http://localhost:8000\");\n    Server::new(TcpListener::bind(\"0.0.0.0:8000\"))\n        .run(app)\n        .await?;\n    Ok(())\n}",
+        "source": "README",
+        "lineStart": 69,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "shell",
+        "code": "git submodule update # update the examples repo\ncd examples && cargo run --bin [name]",
+        "source": "README",
+        "lineStart": 135,
+        "truncated": false
+      }
+    ]
+  }
+}

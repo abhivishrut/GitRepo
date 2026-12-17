@@ -1,0 +1,49 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-eltonlaw-impyute",
+    "slug": "eltonlaw-impyute",
+    "fullName": "eltonlaw/impyute",
+    "repositoryUrl": "https://github.com/eltonlaw/impyute",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.rst",
+      "url": "https://raw.githubusercontent.com/eltonlaw/impyute/master/README.rst",
+      "bytes": 2519,
+      "truncated": false,
+      "content": ".. image:: https://travis-ci.org/eltonlaw/impyute.svg?branch=master\n    :target: https://travis-ci.org/eltonlaw/impyute\n\n.. image:: https://img.shields.io/pypi/v/impyute.svg\n    :target: https://pypi.python.org/pypi/impyute\n\nImpyute\n========\n\nImpyute is a library of missing data imputation algorithms. This library was designed to be super lightweight, here's a sneak peak at what impyute can do. \n\n.. code-block:: python\n\n    >>> n = 5\n    >>> arr = np.random.uniform(high=6, size=(n, n))\n    >>> for _ in range(3):\n    >>>    arr[np.random.randint(n), np.random.randint(n)] = np.nan\n    >>> print(arr)\n    array([[0.25288643, 1.8149261 , 4.79943748, 0.54464834, np.nan],\n           [4.44798362, 0.93518716, 3.24430922, 2.50915032, 5.75956805],\n           [0.79802036, np.nan, 0.51729349, 5.06533123, 3.70669172],\n           [1.30848217, 2.08386584, 2.29894541, np.nan, 3.38661392],\n           [2.70989501, 3.13116687, 0.25851597, 4.24064355, 1.99607231]])\n    >>> import impyute as impy\n    >>> print(impy.mean(arr))\n    array([[0.25288643, 1.8149261 , 4.79943748, 0.54464834, 3.7122365],\n           [4.44798362, 0.93518716, 3.24430922, 2.50915032, 5.75956805],\n           [0.79802036, 1.99128649, 0.51729349, 5.06533123, 3.70669172],\n           [1.30848217, 2.08386584, 2.29894541, 3.08994336, 3.38661392],\n           [2.70989501, 3.13116687, 0.25851597, 4.24064355, 1.99607231]])\n\nFeature Support\n---------------\n\n* Imputation of Cross Sectional Data\n    * K-Nearest Neighbours\n    * Multivariate Imputation by Chained Equations\n    * Expectation Maximization\n    * Mean Imputation\n    * Mode Imputation\n    * Median Imputation\n    * Random Imputation\n* Imputation of Time Series Data\n    * Last Observation Carried Forward\n    * Moving Window\n    * Autoregressive Integrated Moving Average (WIP)\n* Diagnostic Tools\n    * Loggers\n    * Distribution of Null Values\n    * Comparison of imputations\n    * Little's MCAR Test (WIP)\n\nVersions\n--------\n\nCurrently tested on 2.7, 3.4, 3.5, 3.6 and 3.7\n\nInstallation\n------------\n\nTo install impyute, run the following:\n\n.. code-block:: bash\n\n    $ pip install impyute\n\nOr to get the most current version:\n\n.. code-block:: bash\n    \n    $ git clone https://github.com/eltonlaw/impyute\n    $ cd impyute\n    $ python setup.py install\n\nDocumentation\n-------------\n\nDocumentation is available here: http://impyute.readthedocs.io/\n\n\nHow to Contribute\n-----------------\n\nCheck out CONTRIBUTING_\n\n.. _CONTRIBUTING: https://github.com/eltonlaw/impyute/blob/master/CONTRIBUTING.md\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/eltonlaw/impyute/master/CONTRIBUTING.md",
+        "content": "# Contributing\n\nHey thanks for deciding to contribute!\n\nThe following is a set of guidelines for contributing to the imputations library, impyute, which is hosted [here](https://github.com/eltonlaw/impyute) \n\n1. Check for open [issues](https://github.com/eltonlaw/impyute/issues) or create a new one to discuss new features or bugs.\n2. Fork the repo on [github](https://github.com/eltonlaw/impyute) and make the changes. Make sure you follow the guidelines below.\n3. Write a unit test to show that the bug was fixed/feature works \n4. Submit your pull request and reference the issue (and add yourself to [AUTHORS](https://github.com/eltonlaw/impyute/blob/master/AUTHORS.rst)!)\n\n### Development\n\nTo run unit tests, just run `pytest` from root. To test all other supported Python versions you will need [Docker](https://docs.docker.com/install/). The unit testing framework used is the built-in one, [`unittest`](https://docs.python.org/3.6/library/unittest.html). Put unit tests in the `test` directory in root. The testing environment works like this: 1) Build a docker image with multiple python versions 2) Run the container with pytest for each python version.\n\n    $ make test\n\nUsing [Sphinx's autodoc](http://www.sphinx-doc.org/en/stable/ext/autodoc.html) module, docstrings are used as the documentation. Make sure that all docstrings are formatted according to the [NumPy/SciPy Docstring Standard](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt#docstring-standard)\n\nUse [.pylintrc](https://github.com/eltonlaw/impyute/blob/master/.pylintrc) to lint files in accordance (mostly) with [PEP8](https://www.python.org/dev/peps/pep-0008/). You will first need [pylint installed](https://www.pylint.org/#install). I recommend [integrating it with your editor](https://docs.pylint.org/en/1.6.0/ide-integration.html) or you can call it from bash with: \n\n    $ pylint --rcfile=.pylintrc impyute/\n    $ pylint --rcfile=.pylintrc test/\n\nFix all warnings raised, if you feel that the warning isn't justified/serves no purpose, then feel free to [disable the specific message](http://pylint.pycqa.org/en/latest/user_guide/message-control.html) for whatever blocks are causing it.\n\n### Suggesting Enhancements\n\nThis project was created to cover everything required in the step of your pipeline where you move from data with missing values to data without missing values. Simple enough right? Any enhancements that brings value with that in mind are welcome.\n\n### Code of Conduct\n\nThis project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.\n\n",
+        "bytes": 2640,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/eltonlaw/impyute/master/CHANGELOG.md",
+        "content": "## CHANGELOG\n\n### v0.0.7\n\n- `fast_knn`: Add parameters that can be passed to `scipy.spatial.KDTree` (`leafsize`) and `scipy.spatial.KDTree.query` (`eps`, `p`, `distance_upper_bound`). Add example usage for `fast_knn`. [(PR#38)](https://github.com/eltonlaw/impyute/pull/38)\n- Support for Pandas DataFrame objects [(#PR36)](https://github.com/eltonlaw/impyute/pull/36)\n- Support for python3.7 [(PR#34)](https://github.com/eltonlaw/impyute/pull/34)\n- New time series imputation - Moving window imputation: `impyute.moving_window` [(PR#28)](https://github.com/eltonlaw/impyute/pull/28)\n- Renamed some files/functions [(PR#23)](https://github.com/eltonlaw/impyute/pull/23)\n    * `random_uniform` -> `randu`\n    * `random_normal` -> `randn`\n    * `impyute.deletions` -> `impyute.deletion`\n    * `impyute.datasets` -> `impyute.dataset`\n    * `impyute.imputations` -> `impyute.imputation`\n    * `impyute.utils` -> `impyute.util`\n- All imputations used to run on a pointer to the original array, changing the original. Changed behaviour run on a copy with the option of running on the original (`inplace=True`). Implementation of this is still buggy, because `inplace=True` only works if what's getting passed in truly is a pointer.  [(PR#22)](https://github.com/eltonlaw/impyute/pull/22)\n",
+        "bytes": 1280,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/eltonlaw/impyute/master/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Code of Conduct\n\nAs contributors and maintainers of this project, we pledge to respect all people who contribute through reporting issues, posting feature requests, updating documentation, submitting pull requests or patches, and other activities.\n\nWe are committed to making participation in this project a harassment-free experience for everyone, regardless of level of experience, gender, gender identity and expression, sexual orientation, disability, personal appearance, body size, race, ethnicity, age, or religion.\n\nExamples of unacceptable behavior by participants include the use of sexual language or imagery, derogatory comments or personal attacks, trolling, public or private harassment, insults, or other unprofessional conduct.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct. Project maintainers who do not follow the Code of Conduct may be removed from the project team.\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be reported by opening an issue or contacting one or more of the project maintainers.\n\nThis Code of Conduct is adapted from the Contributor Covenant, version 1.0.0, available from http://contributor-covenant.org/version/1/0/0/\n",
+        "bytes": 1351,
+        "truncated": false
+      }
+    ],
+    "sections": [],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

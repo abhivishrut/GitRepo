@@ -1,0 +1,113 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-nocompiler-dev-h5i",
+    "slug": "nocompiler-dev-h5i",
+    "fullName": "nocompiler-dev/h5i",
+    "repositoryUrl": "https://github.com/nocompiler-dev/h5i",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/nocompiler-dev/h5i/main/README.md",
+      "bytes": 3286,
+      "truncated": false,
+      "content": "# h5i\n\n<p align=\"left\">\n  <a href=\"https://github.com/nocompiler-dev/h5i/actions/workflows/test.yaml\"><img alt=\"tests\" src=\"https://github.com/nocompiler-dev/h5i/actions/workflows/test.yaml/badge.svg\"></a>\n  <a href=\"https://github.com/nocompiler-dev/h5i/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/nocompiler-dev/h5i?style=social\"></a>\n  <a href=\"https://github.com/nocompiler-dev/h5i/releases\"><img alt=\"release\" src=\"https://img.shields.io/github/v/release/nocompiler-dev/h5i?label=release\"></a>\n</p>\n\n**h5i** (pronounced *high-five*) is a Rust framework for building formally verified applications with Lean 4. It is compatible with Axum for web applications and Embassy for embedded firmware.\n\n> While h5i focuses on source-level formal verification, our sibling project [NoCompiler](https://github.com/nocompiler-dev/NoCompiler) enables formal verification directly at the binary level. Check it out as well!\n\n---\n\n## 1. Install\n\n```bash\n# Add the Rust application framework\ncargo add h5i-app\n\n# Install the h5i CLI\ncurl -fsSL https://h5i.dev/install.sh | sh\n\n# AI agent integration (optional)\nnpx skills add nocompiler-dev/h5i\n```\n\n---\n\n## 2. Verifiable Application Framework\n\nh5i is a composable Rust application framework built around formally verifiable application kernels.\n\n- **Embedded firmware**: Compatible with [Embassy](https://github.com/embassy-rs/embassy).\n  - `no_std` kernel and engine abstractions.\n  - Shared kernel state across asynchronous tasks.\n  - Flash-backed persistent state management.\n  - Optional heap-free HTTP/1.1 server.\n- **Web applications**: Compatible with [Axum](https://github.com/tokio-rs/axum).\n  - Tokio-based asynchronous execution.\n  - PostgreSQL and in-memory storage engines.\n  - Transaction management and schema generation.\n  - Deployable to Axum-compatible platforms, including Cloudflare Workers, Vercel, and Fly.io.\n- **Formal verification**: Formally verify application logic and system-level behavior in Lean 4.\n  - **Functional correctness**: Translate Rust application logic into Lean 4 using [Aeneas](https://github.com/AeneasVerif/aeneas) and prove its properties.\n  - **Temporal logic and model checking**: Verify safety, liveness, and fairness-dependent properties using [Veil](https://github.com/verse-lab/veil).\n  - **Automatic specification generation**: Generate Lean 4 specifications for common application patterns.\n\n```toml\n[dependencies]\nh5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] }\n```\n\n<p align=\"center\">\n  <img src=\"./docs/_static/calculator-rust-lean-proof.svg\" alt=\"A Rust kernel and the Lean proof about it\" width=\"99%\" />\n</p>\n\n## 3. CLI\n\n```bash\nh5i app new counter && cd counter            # Scaffold a new project\nh5i app extract                              # Extract Lean 4 models from Rust\nh5i app prove                                # Verify properties with Lean 4\nh5i app mutate                               # Test proof sensitivity with mutations\nh5i app report                               # What each route is proven to do, and what it assumes\nh5i ui                                       # Review guarantees, changes and mutants in the browser\n```\n\n---\n\n## 4. License\n\nh5i is licensed under the Apache License 2.0. See [LICENSE](LICENSE).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/nocompiler-dev/h5i/main/CONTRIBUTING.md",
+        "content": "# Contributing to h5i\n\nh5i is a Rust framework for building applications and firmware whose kernels\nare formally verified in Lean 4. Contributions to the framework, its proofs,\nthe embedded and server stacks, GPU adapters, and the CLI are welcome.\n\nCheck the [roadmap](docs/ROADMAP.md) before proposing a new feature. The root\nCargo workspace contains the CLI and libraries in `crates/`; application\nexamples live in the separate `examples/app` workspace. See the\n[framework guide](crates/h5i-app/README.md), [GPU guide](docs/design/design-app-executors.md), and\n[manual](docs/MANUAL.md) for details.\n\n## Build and test\n\nInstall stable Rust and Clippy. The default CLI build also needs Node for the\nweb console. Lean 4, Charon, Aeneas, and PostgreSQL are needed for the relevant\napplication proofs and integration tests; `h5i app doctor` checks the proof\ntoolchain. GPU backend work has separate requirements in the GPU guide.\n\nRun the checks relevant to your change:\n\n```bash\ncargo clippy --locked --workspace --all-targets -- -D warnings\ncargo build --locked --workspace --all-targets\ncargo test --locked --workspace\n```\n\nUse `--workspace` so the checks include the crates under `crates/`. For\nframework or proof changes, also run the relevant `cargo app` checks; CI checks\nthe Lean proofs and extracted code. For console changes, build the `web/`\npackage and verify the embedded UI. If your host cannot run a relevant check,\nsay so in the pull request.\n\n## Make a focused change\n\n- Keep the Rust implementation, Lean proofs, tests, and docs in sync when an\n  application guarantee changes. State clearly which properties are proved,\n  tested, or assumed; use [the trust model](docs/design/design-app-trust.md) as the reference.\n- Keep GPU execution optional. Compare its results with the CPU path and keep\n  application state changes on the established kernel path.\n- For security-sensitive code, follow [SECURITY.md](SECURITY.md). Test\n  rejection paths, and treat network and device input as untrusted.\n- Update the manual when CLI behavior changes. Regenerate its published forms\n  with `./scripts/gen_man.sh` and `python3 scripts/gen_manual.py`.\n- Use fake credentials and redacted artifacts in tests, docs, and pull requests.\n\n## Pull requests\n\nKeep the change narrow. Describe what changed, the checks you ran, and any\nplatform or toolchain you could not test. Call out changes to proof assumptions,\nsecurity boundaries, or user-visible behavior. Add screenshots for visible UI\nchanges.\n",
+        "bytes": 2496,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/nocompiler-dev/h5i/main/SECURITY.md",
+        "content": "# Security policy\n\nh5i is a Rust framework for building applications and firmware whose kernels\nare formally verified in Lean 4. Security reports may concern the framework,\nits proof claims, or the CLI.\n\n## Supported versions\n\nSecurity fixes land on `main` first and may ship in a patch release. Older\nreleases are not maintained automatically. Use `main` or the latest release.\n\n## Report a vulnerability\n\nUse [GitHub's private vulnerability reporting](https://github.com/nocompiler-dev/h5i/security/advisories/new).\nIf that is unavailable, open a public issue requesting a private contact path\nwithout including exploit details.\n\nPlease include the affected version or commit, build features, platform, steps\nto reproduce with fake credentials, the expected security boundary, and the\nobserved behavior. Do not attach real secrets or private source.\n\nMaintainers will triage the report, prepare a fix, and disclose it once users\nhave an upgrade path. A regression test may follow the release if publishing it\nearlier would expose a working exploit.\n\n## Security boundaries\n\nThe proofs cover the extracted kernel and the framework's extracted components\n(HTTP/1.1 parsing, SQL compilation, the reply JSON writer, bearer tokens).\nThe rest is trusted and listed as assumptions in\n[`docs/design/design-app-trust.md`](docs/design/design-app-trust.md). A\nmismatch between a proof's claim and what the code does is a security issue.\n\nThe optional GPU adapters are checked through shared semantics and\ndifferential tests; GPU execution is not formally proved. Keep validation and\nstate changes on the verified application path. See\n[GPU design](docs/design/design-app-executors.md).\n\nChanges to these boundaries should test both allowed behavior and rejection of\nmalformed or unauthorized input. Document any change to a proof assumption or\nuser-visible guarantee in the same pull request.\n\n`h5i ui` binds loopback, answers only GETs, and requires a random token\ncarried in the printed URL; the page trades it for a `SameSite=Strict`\ncookie. A way to read the console without the token, or to make it change\nanything, is a security issue.\n\n`h5i app` runs Charon, Aeneas, Lake and Cargo on the project you point it at,\nwith your privileges. Running it on an untrusted project runs that project's\nbuild scripts.\n",
+        "bytes": 2304,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "h5i",
+        "level": 1,
+        "markdown": "<p align=\"left\">\n  <a href=\"https://github.com/nocompiler-dev/h5i/actions/workflows/test.yaml\"><img alt=\"tests\" src=\"https://github.com/nocompiler-dev/h5i/actions/workflows/test.yaml/badge.svg\"></a>\n  <a href=\"https://github.com/nocompiler-dev/h5i/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/nocompiler-dev/h5i?style=social\"></a>\n  <a href=\"https://github.com/nocompiler-dev/h5i/releases\"><img alt=\"release\" src=\"https://img.shields.io/github/v/release/nocompiler-dev/h5i?label=release\"></a>\n</p>\n\n**h5i** (pronounced *high-five*) is a Rust framework for building formally verified applications with Lean 4. It is compatible with Axum for web applications and Embassy for embedded firmware.\n\n> While h5i focuses on source-level formal verification, our sibling project [NoCompiler](https://github.com/nocompiler-dev/NoCompiler) enables formal verification directly at the binary level. Check it out as well!\n\n---\n\n## 1. Install\n\n```bash",
+        "plainText": "**h5i** (pronounced *high-five*) is a Rust framework for building formally verified applications with Lean 4. It is compatible with Axum for web applications and Embassy for embedded firmware. > While h5i focuses on source-level formal verification, our sibling project NoCompiler enables formal verification directly at the binary level. Check it out as well! --- ## 1. Install bash"
+      },
+      {
+        "title": "1. Install",
+        "level": 2,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Add the Rust application framework",
+        "level": 1,
+        "markdown": "cargo add h5i-app",
+        "plainText": "cargo add h5i-app"
+      },
+      {
+        "title": "Install the h5i CLI",
+        "level": 1,
+        "markdown": "curl -fsSL https://h5i.dev/install.sh | sh",
+        "plainText": "curl -fsSL https://h5i.dev/install.sh | sh"
+      },
+      {
+        "title": "AI agent integration (optional)",
+        "level": 1,
+        "markdown": "npx skills add nocompiler-dev/h5i\n```\n\n---\n\n## 2. Verifiable Application Framework\n\nh5i is a composable Rust application framework built around formally verifiable application kernels.\n\n- **Embedded firmware**: Compatible with [Embassy](https://github.com/embassy-rs/embassy).\n  - `no_std` kernel and engine abstractions.\n  - Shared kernel state across asynchronous tasks.\n  - Flash-backed persistent state management.\n  - Optional heap-free HTTP/1.1 server.\n- **Web applications**: Compatible with [Axum](https://github.com/tokio-rs/axum).\n  - Tokio-based asynchronous execution.\n  - PostgreSQL and in-memory storage engines.\n  - Transaction management and schema generation.\n  - Deployable to Axum-compatible platforms, including Cloudflare Workers, Vercel, and Fly.io.\n- **Formal verification**: Formally verify application logic and system-level behavior in Lean 4.\n  - **Functional correctness**: Translate Rust application logic into Lean 4 using [Aeneas](https://github.com/AeneasVerif/aeneas) and prove its properties.\n  - **Temporal logic and model checking**: Verify safety, liveness, and fairness-dependent properties using [Veil](https://github.com/verse-lab/veil).\n  - **Automatic specification generation**: Generate Lean 4 specifications for common application patterns.\n\n```toml\n[dependencies]\nh5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] }\n```\n\n<p align=\"center\">\n  <img src=\"./docs/_static/calculator-rust-lean-proof.svg\" alt=\"A Rust kernel and the Lean proof about it\" width=\"99%\" />\n</p>\n\n## 3. CLI\n\n```bash\nh5i app new counter && cd counter            # Scaffold a new project\nh5i app extract                              # Extract Lean 4 models from Rust\nh5i app prove                                # Verify properties with Lean 4\nh5i app mutate                               # Test proof sensitivity with mutations\nh5i app report                               # What each route is proven to do, and what it assumes\nh5i ui                                       # Review guarantees, changes and mutants in the browser\n```\n\n---\n\n## 4. License\n\nh5i is licensed under the Apache License 2.0. See [LICENSE](LICENSE).",
+        "plainText": "npx skills add nocompiler-dev/h5i --- ## 2. Verifiable Application Framework h5i is a composable Rust application framework built around formally verifiable application kernels. - **Embedded firmware**: Compatible with Embassy. - no_std kernel and engine abstractions. - Shared kernel state across asynchronous tasks. - Flash-backed persistent state management. - Optional heap-free HTTP/1.1 server. - **Web applications**: Compatible with Axum. - Tokio-based asynchronous execution. - PostgreSQL and in-memory storage engines. - Transaction management and schema generation. - Deployable to Axum-compatible platforms, including Cloudflare Workers, Vercel, and Fly.io. - **Formal verification**: Formally verify application logic and system-level behavior in Lean 4. - **Functional correctness**: Translate Rust application logic into Lean 4 using Aeneas and prove its properties. - **Temporal logic and model checking**: Verify safety, liveness, and fairness-dependent properties using Veil. - **Automatic specification generation**: Generate Lean 4 specifications for common application patterns. toml [dependencies] h5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] } ## 3. CLI bash h5i app new counter && cd counter # Scaffold a new project h5i app extract # Extract Lean 4 models from Rust h5i app prove # Verify properties with Lean 4 h5i app mutate # Test proof sensitivity with mutations h5i app report # What each route is proven to do, and what it assumes h5i ui # Review guarantees, changes and mutants in the browser --- ## 4. License h5i is licensed under the Apache License 2.0. See LICENSE."
+      },
+      {
+        "title": "2. Verifiable Application Framework",
+        "level": 2,
+        "markdown": "h5i is a composable Rust application framework built around formally verifiable application kernels.\n\n- **Embedded firmware**: Compatible with [Embassy](https://github.com/embassy-rs/embassy).\n  - `no_std` kernel and engine abstractions.\n  - Shared kernel state across asynchronous tasks.\n  - Flash-backed persistent state management.\n  - Optional heap-free HTTP/1.1 server.\n- **Web applications**: Compatible with [Axum](https://github.com/tokio-rs/axum).\n  - Tokio-based asynchronous execution.\n  - PostgreSQL and in-memory storage engines.\n  - Transaction management and schema generation.\n  - Deployable to Axum-compatible platforms, including Cloudflare Workers, Vercel, and Fly.io.\n- **Formal verification**: Formally verify application logic and system-level behavior in Lean 4.\n  - **Functional correctness**: Translate Rust application logic into Lean 4 using [Aeneas](https://github.com/AeneasVerif/aeneas) and prove its properties.\n  - **Temporal logic and model checking**: Verify safety, liveness, and fairness-dependent properties using [Veil](https://github.com/verse-lab/veil).\n  - **Automatic specification generation**: Generate Lean 4 specifications for common application patterns.\n\n```toml\n[dependencies]\nh5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] }\n```\n\n<p align=\"center\">\n  <img src=\"./docs/_static/calculator-rust-lean-proof.svg\" alt=\"A Rust kernel and the Lean proof about it\" width=\"99%\" />\n</p>",
+        "plainText": "h5i is a composable Rust application framework built around formally verifiable application kernels. - **Embedded firmware**: Compatible with Embassy. - no_std kernel and engine abstractions. - Shared kernel state across asynchronous tasks. - Flash-backed persistent state management. - Optional heap-free HTTP/1.1 server. - **Web applications**: Compatible with Axum. - Tokio-based asynchronous execution. - PostgreSQL and in-memory storage engines. - Transaction management and schema generation. - Deployable to Axum-compatible platforms, including Cloudflare Workers, Vercel, and Fly.io. - **Formal verification**: Formally verify application logic and system-level behavior in Lean 4. - **Functional correctness**: Translate Rust application logic into Lean 4 using Aeneas and prove its properties. - **Temporal logic and model checking**: Verify safety, liveness, and fairness-dependent properties using Veil. - **Automatic specification generation**: Generate Lean 4 specifications for common application patterns. toml [dependencies] h5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] }"
+      },
+      {
+        "title": "3. CLI",
+        "level": 2,
+        "markdown": "```bash\nh5i app new counter && cd counter            # Scaffold a new project\nh5i app extract                              # Extract Lean 4 models from Rust\nh5i app prove                                # Verify properties with Lean 4\nh5i app mutate                               # Test proof sensitivity with mutations\nh5i app report                               # What each route is proven to do, and what it assumes\nh5i ui                                       # Review guarantees, changes and mutants in the browser\n```\n\n---",
+        "plainText": "bash h5i app new counter && cd counter # Scaffold a new project h5i app extract # Extract Lean 4 models from Rust h5i app prove # Verify properties with Lean 4 h5i app mutate # Test proof sensitivity with mutations h5i app report # What each route is proven to do, and what it assumes h5i ui # Review guarantees, changes and mutants in the browser ---"
+      },
+      {
+        "title": "4. License",
+        "level": 2,
+        "markdown": "h5i is licensed under the Apache License 2.0. See [LICENSE](LICENSE).",
+        "plainText": "h5i is licensed under the Apache License 2.0. See LICENSE."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# Add the Rust application framework\ncargo add h5i-app\n\n# Install the h5i CLI\ncurl -fsSL https://h5i.dev/install.sh | sh\n\n# AI agent integration (optional)\nnpx skills add nocompiler-dev/h5i",
+        "lineStart": 18,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "toml",
+        "code": "[dependencies]\nh5i-app = { version = \"0.5.8\", features = [\"http\", \"postgres\"] }",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "h5i app new counter && cd counter            # Scaffold a new project\nh5i app extract                              # Extract Lean 4 models from Rust\nh5i app prove                                # Verify properties with Lean 4\nh5i app mutate                               # Test proof sensitivity with mutations\nh5i app report                               # What each route is proven to do, and what it assumes\nh5i ui                                       # Review guarantees, changes and mutants in the browser",
+        "lineStart": 61,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

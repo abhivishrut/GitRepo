@@ -1,0 +1,118 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-okankurtuluss-fridabypasskit",
+    "slug": "okankurtuluss-fridabypasskit",
+    "fullName": "okankurtuluss/FridaBypassKit",
+    "repositoryUrl": "https://github.com/okankurtuluss/FridaBypassKit",
+    "defaultBranch": "okankurtuluss/main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/okankurtuluss/FridaBypassKit/okankurtuluss%2Fmain/README.md",
+      "bytes": 2434,
+      "truncated": false,
+      "content": "## Frida Bypass Kit\nA powerful Frida script that bypasses common Android security detections and restrictions.\n\n## Features\nRoot Detection Bypass - Hides root/su binaries, Magisk, and root management apps\nSSL Pinning Bypass - Intercepts and bypasses SSL certificate pinning\nEmulator Detection Bypass - Spoofs device properties to appear as real device\nDebug Detection Bypass - Prevents apps from detecting debugging tools\n\n## Requirements\n- Rooted Android device or emulator\n- Frida installed on your computer\n- Frida-server running on the Android device\n- Python 3.x (for Frida installation)\n\n## 1. Install Frida on your computer:\npip install frida-tools\n\n## 2. Download and install frida-server on Android:\nCheck your device architecture\n\nadb shell getprop ro.product.cpu.abi\n\n## Download the correct frida-server from:\nhttps://github.com/frida/frida/releases\n\n## Push frida-server to device\nadb push frida-server /data/local/tmp/\n\nadb shell chmod 755 /data/local/tmp/frida-server\n\n## Run frida-server as root\nadb shell su -c /data/local/tmp/frida-server &\n\n# Usage\n\nSpawn and hook application\n\nfrida -U -f com.example.app -l FridaBypassKit.js\n\n## Tested Applications\nThis script has been tested and works with many applications that implement:\n\n- Root detection (RootBeer, SafetyNet, custom implementations)\n- SSL pinning (OkHttp, custom TrustManagers)\n- Emulator detection\n- Anti-debugging techniques\n\n## Root Detection Bypass\n- Hooks File.exists() to hide su binaries\n- Intercepts Runtime.exec() calls for root checks\n- Hides root-related packages from PackageManager\n- Modifies system properties to appear unrooted\n\n## SSL Pinning Bypass\n- Hooks TrustManagerImpl.verifyChain() method\n- Hooks TrustManagerImpl.checkTrustedRecursive() method\n- Bypasses certificate chain verification\n- Returns empty certificate chains to avoid validation\n- Works with most Android SSL implementations including OkHttp, Retrofit, and custom implementations\n\n## Emulator Detection Bypass\n- Spoofs telephony manager values\n- Returns fake phone numbers and operator names\n- Modifies build properties\n\n## Debug Detection Bypass\n- Hooks Debug.isDebuggerConnected()\n- Prevents debugger detection\n- Bypasses anti-debugging checks\n\n## Disclaimer\nThis tool is for educational and research purposes only. Users are responsible for complying with applicable laws and regulations. The authors are not responsible for any misuse or damage caused by this tool.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Frida Bypass Kit",
+        "level": 2,
+        "markdown": "A powerful Frida script that bypasses common Android security detections and restrictions.",
+        "plainText": "A powerful Frida script that bypasses common Android security detections and restrictions."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "Root Detection Bypass - Hides root/su binaries, Magisk, and root management apps\nSSL Pinning Bypass - Intercepts and bypasses SSL certificate pinning\nEmulator Detection Bypass - Spoofs device properties to appear as real device\nDebug Detection Bypass - Prevents apps from detecting debugging tools",
+        "plainText": "Root Detection Bypass - Hides root/su binaries, Magisk, and root management apps SSL Pinning Bypass - Intercepts and bypasses SSL certificate pinning Emulator Detection Bypass - Spoofs device properties to appear as real device Debug Detection Bypass - Prevents apps from detecting debugging tools"
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "- Rooted Android device or emulator\n- Frida installed on your computer\n- Frida-server running on the Android device\n- Python 3.x (for Frida installation)",
+        "plainText": "- Rooted Android device or emulator - Frida installed on your computer - Frida-server running on the Android device - Python 3.x (for Frida installation)"
+      },
+      {
+        "title": "1. Install Frida on your computer:",
+        "level": 2,
+        "markdown": "pip install frida-tools",
+        "plainText": "pip install frida-tools"
+      },
+      {
+        "title": "2. Download and install frida-server on Android:",
+        "level": 2,
+        "markdown": "Check your device architecture\n\nadb shell getprop ro.product.cpu.abi",
+        "plainText": "Check your device architecture adb shell getprop ro.product.cpu.abi"
+      },
+      {
+        "title": "Download the correct frida-server from:",
+        "level": 2,
+        "markdown": "https://github.com/frida/frida/releases",
+        "plainText": "https://github.com/frida/frida/releases"
+      },
+      {
+        "title": "Push frida-server to device",
+        "level": 2,
+        "markdown": "adb push frida-server /data/local/tmp/\n\nadb shell chmod 755 /data/local/tmp/frida-server",
+        "plainText": "adb push frida-server /data/local/tmp/ adb shell chmod 755 /data/local/tmp/frida-server"
+      },
+      {
+        "title": "Run frida-server as root",
+        "level": 2,
+        "markdown": "adb shell su -c /data/local/tmp/frida-server &",
+        "plainText": "adb shell su -c /data/local/tmp/frida-server &"
+      },
+      {
+        "title": "Usage",
+        "level": 1,
+        "markdown": "Spawn and hook application\n\nfrida -U -f com.example.app -l FridaBypassKit.js\n\n## Tested Applications\nThis script has been tested and works with many applications that implement:\n\n- Root detection (RootBeer, SafetyNet, custom implementations)\n- SSL pinning (OkHttp, custom TrustManagers)\n- Emulator detection\n- Anti-debugging techniques\n\n## Root Detection Bypass\n- Hooks File.exists() to hide su binaries\n- Intercepts Runtime.exec() calls for root checks\n- Hides root-related packages from PackageManager\n- Modifies system properties to appear unrooted\n\n## SSL Pinning Bypass\n- Hooks TrustManagerImpl.verifyChain() method\n- Hooks TrustManagerImpl.checkTrustedRecursive() method\n- Bypasses certificate chain verification\n- Returns empty certificate chains to avoid validation\n- Works with most Android SSL implementations including OkHttp, Retrofit, and custom implementations\n\n## Emulator Detection Bypass\n- Spoofs telephony manager values\n- Returns fake phone numbers and operator names\n- Modifies build properties\n\n## Debug Detection Bypass\n- Hooks Debug.isDebuggerConnected()\n- Prevents debugger detection\n- Bypasses anti-debugging checks\n\n## Disclaimer\nThis tool is for educational and research purposes only. Users are responsible for complying with applicable laws and regulations. The authors are not responsible for any misuse or damage caused by this tool.",
+        "plainText": "Spawn and hook application frida -U -f com.example.app -l FridaBypassKit.js ## Tested Applications This script has been tested and works with many applications that implement: - Root detection (RootBeer, SafetyNet, custom implementations) - SSL pinning (OkHttp, custom TrustManagers) - Emulator detection - Anti-debugging techniques ## Root Detection Bypass - Hooks File.exists() to hide su binaries - Intercepts Runtime.exec() calls for root checks - Hides root-related packages from PackageManager - Modifies system properties to appear unrooted ## SSL Pinning Bypass - Hooks TrustManagerImpl.verifyChain() method - Hooks TrustManagerImpl.checkTrustedRecursive() method - Bypasses certificate chain verification - Returns empty certificate chains to avoid validation - Works with most Android SSL implementations including OkHttp, Retrofit, and custom implementations ## Emulator Detection Bypass - Spoofs telephony manager values - Returns fake phone numbers and operator names - Modifies build properties ## Debug Detection Bypass - Hooks Debug.isDebuggerConnected() - Prevents debugger detection - Bypasses anti-debugging checks ## Disclaimer This tool is for educational and research purposes only. Users are responsible for complying with applicable laws and regulations. The authors are not responsible for any misuse or damage caused by this tool."
+      },
+      {
+        "title": "Tested Applications",
+        "level": 2,
+        "markdown": "This script has been tested and works with many applications that implement:\n\n- Root detection (RootBeer, SafetyNet, custom implementations)\n- SSL pinning (OkHttp, custom TrustManagers)\n- Emulator detection\n- Anti-debugging techniques",
+        "plainText": "This script has been tested and works with many applications that implement: - Root detection (RootBeer, SafetyNet, custom implementations) - SSL pinning (OkHttp, custom TrustManagers) - Emulator detection - Anti-debugging techniques"
+      },
+      {
+        "title": "Root Detection Bypass",
+        "level": 2,
+        "markdown": "- Hooks File.exists() to hide su binaries\n- Intercepts Runtime.exec() calls for root checks\n- Hides root-related packages from PackageManager\n- Modifies system properties to appear unrooted",
+        "plainText": "- Hooks File.exists() to hide su binaries - Intercepts Runtime.exec() calls for root checks - Hides root-related packages from PackageManager - Modifies system properties to appear unrooted"
+      },
+      {
+        "title": "SSL Pinning Bypass",
+        "level": 2,
+        "markdown": "- Hooks TrustManagerImpl.verifyChain() method\n- Hooks TrustManagerImpl.checkTrustedRecursive() method\n- Bypasses certificate chain verification\n- Returns empty certificate chains to avoid validation\n- Works with most Android SSL implementations including OkHttp, Retrofit, and custom implementations",
+        "plainText": "- Hooks TrustManagerImpl.verifyChain() method - Hooks TrustManagerImpl.checkTrustedRecursive() method - Bypasses certificate chain verification - Returns empty certificate chains to avoid validation - Works with most Android SSL implementations including OkHttp, Retrofit, and custom implementations"
+      },
+      {
+        "title": "Emulator Detection Bypass",
+        "level": 2,
+        "markdown": "- Spoofs telephony manager values\n- Returns fake phone numbers and operator names\n- Modifies build properties",
+        "plainText": "- Spoofs telephony manager values - Returns fake phone numbers and operator names - Modifies build properties"
+      },
+      {
+        "title": "Debug Detection Bypass",
+        "level": 2,
+        "markdown": "- Hooks Debug.isDebuggerConnected()\n- Prevents debugger detection\n- Bypasses anti-debugging checks",
+        "plainText": "- Hooks Debug.isDebuggerConnected() - Prevents debugger detection - Bypasses anti-debugging checks"
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "This tool is for educational and research purposes only. Users are responsible for complying with applicable laws and regulations. The authors are not responsible for any misuse or damage caused by this tool.",
+        "plainText": "This tool is for educational and research purposes only. Users are responsible for complying with applicable laws and regulations. The authors are not responsible for any misuse or damage caused by this tool."
+      }
+    ],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

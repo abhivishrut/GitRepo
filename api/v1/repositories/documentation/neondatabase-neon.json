@@ -1,0 +1,443 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-neondatabase-neon",
+    "slug": "neondatabase-neon",
+    "fullName": "neondatabase/neon",
+    "repositoryUrl": "https://github.com/neondatabase/neon",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/neondatabase/neon/main/README.md",
+      "bytes": 13839,
+      "truncated": false,
+      "content": "[![Neon](https://github.com/user-attachments/assets/fd91da5f-44a9-41c7-9075-36a5b5608083)](https://neon.com)\n\n\n\n# Neon\n\nNeon is an open-source serverless Postgres database platform. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.\n\n## Quick start\nTry the [Neon Free Tier](https://neon.com/signup) to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor/). See [Connect from any application](https://neon.com/docs/connect/connect-from-any-app/) for connection instructions.\n\nAlternatively, compile and run the project [locally](#running-local-installation).\n\n## Architecture overview\n\nA Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine.\n\nThe Neon storage engine consists of two major components:\n- Pageserver: Scalable storage backend for the compute nodes.\n- Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage.\n\nSee developer documentation in [SUMMARY.md](/docs/SUMMARY.md) for more information.\n\n## Running a local development environment\n\nNeon can be run on a workstation for small experiments and to test code changes, by\nfollowing these instructions.\n\n#### Installing dependencies on Linux\n1. Install build dependencies and other applicable packages\n\n* On Ubuntu or Debian, this set of packages should be sufficient to build the code:\n```bash\napt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\\nlibssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\\nlibprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev\n```\n* On Fedora, these packages are needed:\n```bash\ndnf install flex bison readline-devel zlib-devel openssl-devel \\\n  libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\\n  protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\\n  libffi-devel\n```\n* On Arch based systems, these packages are needed:\n```bash\npacman -S base-devel readline zlib libseccomp openssl clang \\\npostgresql-libs cmake postgresql protobuf curl lsof\n```\n\nBuilding Neon requires 3.15+ version of `protoc` (protobuf-compiler). If your distribution provides an older version, you can install a newer version from [here](https://github.com/protocolbuffers/protobuf/releases).\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```\n# recommended approach from https://www.rust-lang.org/tools/install\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n```\n\n#### Installing dependencies on macOS (12.3.1)\n1. Install XCode and dependencies\n```\nxcode-select --install\nbrew install protobuf openssl flex bison icu4c pkg-config m4\n\n# add openssl to PATH, required for ed25519 keys generation in neon_local\necho 'export PATH=\"$(brew --prefix openssl)/bin:$PATH\"' >> ~/.zshrc\n```\n\nIf you get errors about missing `m4` you may have to install it manually:\n```\nbrew install m4\nbrew link --force m4\n```\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```\n# recommended approach from https://www.rust-lang.org/tools/install\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n```\n\n3. Install PostgreSQL Client\n```\n# from https://stackoverflow.com/questions/44654216/correct-way-to-install-psql-without-full-postgres-on-macos\nbrew install libpq\nbrew link --force libpq\n```\n\n#### Rustc version\n\nThe project uses [rust toolchain file](./rust-toolchain.toml) to define the version it's built with in CI for testing and local builds.\n\nThis file is automatically picked up by [`rustup`](https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file) that installs (if absent) and uses the toolchain version pinned in the file.\n\nrustup users who want to build with another toolchain can use the [`rustup override`](https://rust-lang.github.io/rustup/overrides.html#directory-overrides) command to set a specific toolchain for the project's directory.\n\nnon-rustup users most probably are not getting the same toolchain automatically from the file, so are responsible to manually verify that their toolchain matches the version in the file.\nNewer rustc versions most probably will work fine, yet older ones might not be supported due to some new features used by the project or the crates.\n\n#### Building on Linux\n\n1. Build neon and patched postgres\n```\n# Note: The path to the neon sources can not contain a space.\n\ngit clone --recursive https://github.com/neondatabase/neon.git\ncd neon\n\n# The preferred and default is to make a debug build. This will create a\n# demonstrably slower build than a release build. For a release build,\n# use \"BUILD_TYPE=release make -j`nproc` -s\"\n# Remove -s for the verbose build log\n\nmake -j`nproc` -s\n```\n\n#### Building on OSX\n\n1. Build neon and patched postgres\n```\n# Note: The path to the neon sources can not contain a space.\n\ngit clone --recursive https://github.com/neondatabase/neon.git\ncd neon\n\n# The preferred and default is to make a debug build. This will create a\n# demonstrably slower build than a release build. For a release build,\n# use \"BUILD_TYPE=release make -j`sysctl -n hw.logicalcpu` -s\"\n# Remove -s for the verbose build log\n\nmake -j`sysctl -n hw.logicalcpu` -s\n```\n\n#### Dependency installation notes\nTo run the `psql` client, install the `postgresql-client` package or modify `PATH` and `LD_LIBRARY_PATH` to include `pg_install/bin` and `pg_install/lib`, respectively.\n\nTo run the integration tests or Python scripts (not required to use the code), install\nPython (3.11 or higher), and install the python3 packages using `./scripts/pysync` (requires [poetry>=1.8](https://python-poetry.org/)) in the project directory.\n\n\n#### Running neon database\n1. Start pageserver and postgres on top of it (should be called from repo root):\n```sh\n# Create repository in .neon with proper paths to binaries and data\n# Later that would be responsibility of a package install script\n> cargo neon init\nInitializing pageserver node 1 at '127.0.0.1:64000' in \".neon\"\n\n# start pageserver, safekeeper, and broker for their intercommunication\n> cargo neon start\nStarting neon broker at 127.0.0.1:50051.\nstorage_broker started, pid: 2918372\nStarting pageserver node 1 at '127.0.0.1:64000' in \".neon\".\npageserver started, pid: 2918386\nStarting safekeeper at '127.0.0.1:5454' in '.neon/safekeepers/sk1'.\nsafekeeper 1 started, pid: 2918437\n\n# create initial tenant and use it as a default for every future neon_local invocation\n> cargo neon tenant create --set-default\ntenant 9ef87a5bf0d92544f6fafeeb3239695c successfully created on the pageserver\nCreated an initial timeline 'de200bd42b49cc1814412c7e592dd6e9' at Lsn 0/16B5A50 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c\nSetting tenant 9ef87a5bf0d92544f6fafeeb3239695c as a default one\n\n# create postgres compute node\n> cargo neon endpoint create main\n\n# start postgres compute node\n> cargo neon endpoint start main\nStarting new endpoint main (PostgreSQL v14) on timeline de200bd42b49cc1814412c7e592dd6e9 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55432/postgres'\n\n# check list of running postgres instances\n> cargo neon endpoint list\n ENDPOINT  ADDRESS          TIMELINE                          BRANCH NAME  LSN        STATUS\n main      127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main         0/16B5BA8  running\n```\n\n2. Now, it is possible to connect to postgres and run some queries:\n```text\n> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# CREATE TABLE t(key int primary key, value text);\nCREATE TABLE\npostgres=# insert into t values(1,1);\nINSERT 0 1\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n```\n\n3. And create branches and run postgres on them:\n```sh\n# create branch named migration_check\n> cargo neon timeline branch --branch-name migration_check\nCreated timeline 'b3b863fa45fa9e57e615f9f2d944e601' at Lsn 0/16F9A00 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c. Ancestor timeline: 'main'\n\n# check branches tree\n> cargo neon timeline list\n(L) main [de200bd42b49cc1814412c7e592dd6e9]\n(L) ┗━ @0/16F9A00: migration_check [b3b863fa45fa9e57e615f9f2d944e601]\n\n# create postgres on that branch\n> cargo neon endpoint create migration_check --branch-name migration_check\n\n# start postgres on that branch\n> cargo neon endpoint start migration_check\nStarting new endpoint migration_check (PostgreSQL v14) on timeline b3b863fa45fa9e57e615f9f2d944e601 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55434/postgres'\n\n# check the new list of running postgres instances\n> cargo neon endpoint list\n ENDPOINT         ADDRESS          TIMELINE                          BRANCH NAME      LSN        STATUS\n main             127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main             0/16F9A38  running\n migration_check  127.0.0.1:55434  b3b863fa45fa9e57e615f9f2d944e601  migration_check  0/16F9A70  running\n\n# this new postgres instance will have all the data from 'main' postgres,\n# but all modifications would not affect data in original postgres\n> psql -p 55434 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n\npostgres=# insert into t values(2,2);\nINSERT 0 1\n\n# check that the new change doesn't affect the 'main' postgres\n> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n```\n\n4. If you want to run tests afterwards (see below), you must stop all the running pageserver, safekeeper, and postgres instances\n   you have just started. You can terminate them all with one command:\n```sh\n> cargo neon stop\n```\n\nMore advanced usages can be found at [Local Development Control Plane (`neon_local`))](./control_plane/README.md).\n\n#### Handling build failures\n\nIf you encounter errors during setting up the initial tenant, it's best to stop everything (`cargo neon stop`) and remove the `.neon` directory. Then fix the problems, and start the setup again.\n\n## Running tests\n\n### Rust unit tests\n\nWe are using [`cargo-nextest`](https://nexte.st/) to run the tests in Github Workflows.\nSome crates do not support running plain `cargo test` anymore, prefer `cargo nextest run` instead.\nYou can install `cargo-nextest` with `cargo install cargo-nextest`.\n\n### Integration tests\n\nEnsure your dependencies are installed as described [here](https://github.com/neondatabase/neon#dependency-installation-notes).\n\n```sh\ngit clone --recursive https://github.com/neondatabase/neon.git\n\nCARGO_BUILD_FLAGS=\"--features=testing\" make\n\n./scripts/pytest\n```\n\nBy default, this runs both debug and release modes, and all supported postgres versions. When\ntesting locally, it is convenient to run just one set of permutations, like this:\n\n```sh\nDEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest\n```\n\n## Flamegraphs\n\nYou may find yourself in need of flamegraphs for software in this repository.\nYou can use [`flamegraph-rs`](https://github.com/flamegraph-rs/flamegraph) or the original [`flamegraph.pl`](https://github.com/brendangregg/FlameGraph). Your choice!\n\n>[!IMPORTANT]\n> If you're using `lld` or `mold`, you need the `--no-rosegment` linker argument.\n> It's a [general thing with Rust / lld / mold](https://crbug.com/919499#c16), not specific to this repository.\n> See [this PR for further instructions](https://github.com/neondatabase/neon/pull/6764).\n\n## Cleanup\n\nFor cleaning up the source tree from build artifacts, run `make clean` in the source directory.\n\nFor removing every artifact from build and configure steps, run `make distclean`, and also consider removing the cargo binaries in the `target` directory, as well as the database in the `.neon` directory. Note that removing the `.neon` directory will remove your database, with all data in it. You have been warned!\n\n## Documentation\n\n[docs](/docs) Contains a top-level overview of all available markdown documentation.\n\n- [sourcetree.md](/docs/sourcetree.md) contains overview of source tree layout.\n\nTo view your `rustdoc` documentation in a browser, try running `cargo doc --no-deps --open`\n\nSee also README files in some source directories, and `rustdoc` style documentation comments.\n\nOther resources:\n\n- [SELECT 'Hello, World'](https://neon.com/blog/hello-world/): Blog post by Nikita Shamgunov on the high level architecture\n- [Architecture decisions in Neon](https://neon.com/blog/architecture-decisions-in-neon/): Blog post by Heikki Linnakangas\n- [Neon: Serverless PostgreSQL!](https://www.youtube.com/watch?v=rES0yzeERns): Presentation on storage system by Heikki Linnakangas in the CMU Database Group seminar series\n\n### Postgres-specific terms\n\nDue to Neon's very close relation with PostgreSQL internals, numerous specific terms are used.\nThe same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use.\n\nTo get more familiar with this aspect, refer to:\n\n- [Neon glossary](/docs/glossary.md)\n- [PostgreSQL glossary](https://www.postgresql.org/docs/14/glossary.html)\n- Other PostgreSQL documentation and sources (Neon fork sources can be found [here](https://github.com/neondatabase/postgres))\n\n## Join the development\n\n- Read [CONTRIBUTING.md](/CONTRIBUTING.md) to learn about project code style and practices.\n- To get familiar with a source tree layout, use [sourcetree.md](/docs/sourcetree.md).\n- To learn more about PostgreSQL internals, check http://www.interdb.jp/pg/index.html\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/neondatabase/neon/main/CONTRIBUTING.md",
+        "content": "# How to contribute\n\nHowdy! Usual good software engineering practices apply. Write\ntests. Write comments. Follow standard Rust coding practices where\npossible. Use `cargo fmt` and `cargo clippy` to tidy up formatting.\n\nThere are soft spots in the code, which could use cleanup,\nrefactoring, additional comments, and so forth. Let's try to raise the\nbar, and clean things up as we go. Try to leave code in a better shape\nthan it was before.\n\n## Pre-commit hook\n\nWe have a sample pre-commit hook in `pre-commit.py`.\nTo set it up, run:\n\n```bash\nln -s ../../pre-commit.py .git/hooks/pre-commit\n```\n\nThis will run following checks on staged files before each commit:\n- `rustfmt`\n- checks for Python files, see [obligatory checks](/docs/sourcetree.md#obligatory-checks).\n\nThere is also a separate script `./run_clippy.sh` that runs `cargo clippy` on the whole project\nand `./scripts/reformat` that runs all formatting tools to ensure the project is up to date.\n\nIf you want to skip the hook, run `git commit` with `--no-verify` option.\n\n## Submitting changes\n\n1. Get at least one +1 on your PR before you push.\n\n   For simple patches, it will only take a minute for someone to review\nit.\n\n2. Don't force push small changes after making the PR ready for review.\nDoing so will force readers to re-read your entire PR, which will delay\nthe review process.\n\n3. Always keep the CI green.\n\n   Do not push, if the CI failed on your PR. Even if you think it's not\nyour patch's fault. Help to fix the root cause if something else has\nbroken the CI, before pushing.\n\n*Happy Hacking!*\n\n# How to run a CI pipeline on Pull Requests from external contributors\n_An instruction for maintainers_\n\n## TL;DR:\n- Review the PR\n- If and only if it looks **safe** (i.e. it doesn't contain any malicious code which could expose secrets or harm the CI), then:\n    - Press the \"Approve and run\" button in GitHub UI\n    - Add the `approved-for-ci-run` label to the PR\n    - Currently draft PR will skip e2e test (only for internal contributors). After turning the PR 'Ready to Review' CI will trigger e2e test\n      - Add `run-e2e-tests-in-draft` label to run e2e test in draft PR (override above behaviour)\n      - The `approved-for-ci-run` workflow will add `run-e2e-tests-in-draft` automatically to run e2e test for external contributors\n\nRepeat all steps after any change to the PR.\n- When the changes are ready to get merged — merge the original PR (not the internal one)\n\n## Longer version:\n\nGitHub Actions triggered by the `pull_request` event don't share repository secrets with the forks (for security reasons).\nSo, passing the CI pipeline on Pull Requests from external contributors is impossible.\n\nWe're using the following approach to make it work:\n- After the review, assign the `approved-for-ci-run` label to the PR if changes look safe\n- A GitHub Action will create an internal branch and a new PR with the same changes (for example, for a PR `#1234`, it'll be a branch `ci-run/pr-1234`)\n- Because the PR is created from the internal branch, it is able to access repository secrets (that's why it's crucial to make sure that the PR doesn't contain any malicious code that could expose our secrets or intentionally harm the CI)\n- The label gets removed automatically, so to run CI again with new changes, the label should be added again (after the review)\n\nFor details see [`approved-for-ci-run.yml`](.github/workflows/approved-for-ci-run.yml)\n\n## How do I make build-tools image \"pinned\"\n\nIt's possible to update the `pinned` tag of the `build-tools` image using the `pin-build-tools-image.yml` workflow.\n\n```bash\ngh workflow -R neondatabase/neon run pin-build-tools-image.yml \\\n            -f from-tag=cc98d9b00d670f182c507ae3783342bd7e64c31e\n```\n",
+        "bytes": 3732,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Neon",
+        "level": 1,
+        "markdown": "Neon is an open-source serverless Postgres database platform. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.\n\n## Quick start\nTry the [Neon Free Tier](https://neon.com/signup) to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor/). See [Connect from any application](https://neon.com/docs/connect/connect-from-any-app/) for connection instructions.\n\nAlternatively, compile and run the project [locally](#running-local-installation).\n\n## Architecture overview\n\nA Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine.\n\nThe Neon storage engine consists of two major components:\n- Pageserver: Scalable storage backend for the compute nodes.\n- Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage.\n\nSee developer documentation in [SUMMARY.md](/docs/SUMMARY.md) for more information.\n\n## Running a local development environment\n\nNeon can be run on a workstation for small experiments and to test code changes, by\nfollowing these instructions.\n\n#### Installing dependencies on Linux\n1. Install build dependencies and other applicable packages\n\n* On Ubuntu or Debian, this set of packages should be sufficient to build the code:\n```bash\napt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\\nlibssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\\nlibprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev\n```\n* On Fedora, these packages are needed:\n```bash\ndnf install flex bison readline-devel zlib-devel openssl-devel \\\n  libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\\n  protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\\n  libffi-devel\n```\n* On Arch based systems, these packages are needed:\n```bash\npacman -S base-devel readline zlib libseccomp openssl clang \\\npostgresql-libs cmake postgresql protobuf curl lsof\n```\n\nBuilding Neon requires 3.15+ version of `protoc` (protobuf-compiler). If your distribution provides an older version, you can install a newer version from [here](https://github.com/protocolbuffers/protobuf/releases).\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```",
+        "plainText": "Neon is an open-source serverless Postgres database platform. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes. ## Quick start Try the Neon Free Tier to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online SQL Editor. See Connect from any application for connection instructions. Alternatively, compile and run the project locally. ## Architecture overview A Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine. The Neon storage engine consists of two major components: - Pageserver: Scalable storage backend for the compute nodes. - Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage. See developer documentation in SUMMARY.md for more information. ## Running a local development environment Neon can be run on a workstation for small experiments and to test code changes, by following these instructions. #### Installing dependencies on Linux 1. Install build dependencies and other applicable packages * On Ubuntu or Debian, this set of packages should be sufficient to build the code: bash apt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\ libssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\ libprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev * On Fedora, these packages are needed: bash dnf install flex bison readline-devel zlib-devel openssl-devel \\ libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\ protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\ libffi-devel * On Arch based systems, these packages are needed: bash pacman -S base-devel readline zlib libseccomp openssl clang \\ postgresql-libs cmake postgresql protobuf curl lsof Building Neon requires 3.15+ version of protoc (protobuf-compiler). If your distribution provides an older version, you can install a newer version from here. 2. Install Rust"
+      },
+      {
+        "title": "Quick start",
+        "level": 2,
+        "markdown": "Try the [Neon Free Tier](https://neon.com/signup) to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online [SQL Editor](https://neon.com/docs/get-started-with-neon/query-with-neon-sql-editor/). See [Connect from any application](https://neon.com/docs/connect/connect-from-any-app/) for connection instructions.\n\nAlternatively, compile and run the project [locally](#running-local-installation).",
+        "plainText": "Try the Neon Free Tier to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online SQL Editor. See Connect from any application for connection instructions. Alternatively, compile and run the project locally."
+      },
+      {
+        "title": "Architecture overview",
+        "level": 2,
+        "markdown": "A Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine.\n\nThe Neon storage engine consists of two major components:\n- Pageserver: Scalable storage backend for the compute nodes.\n- Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage.\n\nSee developer documentation in [SUMMARY.md](/docs/SUMMARY.md) for more information.",
+        "plainText": "A Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine. The Neon storage engine consists of two major components: - Pageserver: Scalable storage backend for the compute nodes. - Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage. See developer documentation in SUMMARY.md for more information."
+      },
+      {
+        "title": "Running a local development environment",
+        "level": 2,
+        "markdown": "Neon can be run on a workstation for small experiments and to test code changes, by\nfollowing these instructions.\n\n#### Installing dependencies on Linux\n1. Install build dependencies and other applicable packages\n\n* On Ubuntu or Debian, this set of packages should be sufficient to build the code:\n```bash\napt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\\nlibssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\\nlibprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev\n```\n* On Fedora, these packages are needed:\n```bash\ndnf install flex bison readline-devel zlib-devel openssl-devel \\\n  libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\\n  protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\\n  libffi-devel\n```\n* On Arch based systems, these packages are needed:\n```bash\npacman -S base-devel readline zlib libseccomp openssl clang \\\npostgresql-libs cmake postgresql protobuf curl lsof\n```\n\nBuilding Neon requires 3.15+ version of `protoc` (protobuf-compiler). If your distribution provides an older version, you can install a newer version from [here](https://github.com/protocolbuffers/protobuf/releases).\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```",
+        "plainText": "Neon can be run on a workstation for small experiments and to test code changes, by following these instructions. #### Installing dependencies on Linux 1. Install build dependencies and other applicable packages * On Ubuntu or Debian, this set of packages should be sufficient to build the code: bash apt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\ libssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\ libprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev * On Fedora, these packages are needed: bash dnf install flex bison readline-devel zlib-devel openssl-devel \\ libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\ protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\ libffi-devel * On Arch based systems, these packages are needed: bash pacman -S base-devel readline zlib libseccomp openssl clang \\ postgresql-libs cmake postgresql protobuf curl lsof Building Neon requires 3.15+ version of protoc (protobuf-compiler). If your distribution provides an older version, you can install a newer version from here. 2. Install Rust"
+      },
+      {
+        "title": "Installing dependencies on Linux",
+        "level": 4,
+        "markdown": "1. Install build dependencies and other applicable packages\n\n* On Ubuntu or Debian, this set of packages should be sufficient to build the code:\n```bash\napt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\\nlibssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\\nlibprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev\n```\n* On Fedora, these packages are needed:\n```bash\ndnf install flex bison readline-devel zlib-devel openssl-devel \\\n  libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\\n  protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\\n  libffi-devel\n```\n* On Arch based systems, these packages are needed:\n```bash\npacman -S base-devel readline zlib libseccomp openssl clang \\\npostgresql-libs cmake postgresql protobuf curl lsof\n```\n\nBuilding Neon requires 3.15+ version of `protoc` (protobuf-compiler). If your distribution provides an older version, you can install a newer version from [here](https://github.com/protocolbuffers/protobuf/releases).\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```",
+        "plainText": "1. Install build dependencies and other applicable packages * On Ubuntu or Debian, this set of packages should be sufficient to build the code: bash apt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\ libssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\ libprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev * On Fedora, these packages are needed: bash dnf install flex bison readline-devel zlib-devel openssl-devel \\ libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\ protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\ libffi-devel * On Arch based systems, these packages are needed: bash pacman -S base-devel readline zlib libseccomp openssl clang \\ postgresql-libs cmake postgresql protobuf curl lsof Building Neon requires 3.15+ version of protoc (protobuf-compiler). If your distribution provides an older version, you can install a newer version from here. 2. Install Rust"
+      },
+      {
+        "title": "recommended approach from https://www.rust-lang.org/tools/install",
+        "level": 1,
+        "markdown": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n```\n\n#### Installing dependencies on macOS (12.3.1)\n1. Install XCode and dependencies\n```\nxcode-select --install\nbrew install protobuf openssl flex bison icu4c pkg-config m4",
+        "plainText": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh #### Installing dependencies on macOS (12.3.1) 1. Install XCode and dependencies xcode-select --install brew install protobuf openssl flex bison icu4c pkg-config m4"
+      },
+      {
+        "title": "Installing dependencies on macOS (12.3.1)",
+        "level": 4,
+        "markdown": "1. Install XCode and dependencies\n```\nxcode-select --install\nbrew install protobuf openssl flex bison icu4c pkg-config m4",
+        "plainText": "1. Install XCode and dependencies xcode-select --install brew install protobuf openssl flex bison icu4c pkg-config m4"
+      },
+      {
+        "title": "add openssl to PATH, required for ed25519 keys generation in neon_local",
+        "level": 1,
+        "markdown": "echo 'export PATH=\"$(brew --prefix openssl)/bin:$PATH\"' >> ~/.zshrc\n```\n\nIf you get errors about missing `m4` you may have to install it manually:\n```\nbrew install m4\nbrew link --force m4\n```\n\n2. [Install Rust](https://www.rust-lang.org/tools/install)\n```",
+        "plainText": "echo 'export PATH=\"$(brew --prefix openssl)/bin:$PATH\"' >> ~/.zshrc If you get errors about missing m4 you may have to install it manually: brew install m4 brew link --force m4 2. Install Rust"
+      },
+      {
+        "title": "recommended approach from https://www.rust-lang.org/tools/install",
+        "level": 1,
+        "markdown": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n```\n\n3. Install PostgreSQL Client\n```",
+        "plainText": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 3. Install PostgreSQL Client"
+      },
+      {
+        "title": "from https://stackoverflow.com/questions/44654216/correct-way-to-install-psql-without-full-postgres-on-macos",
+        "level": 1,
+        "markdown": "brew install libpq\nbrew link --force libpq\n```\n\n#### Rustc version\n\nThe project uses [rust toolchain file](./rust-toolchain.toml) to define the version it's built with in CI for testing and local builds.\n\nThis file is automatically picked up by [`rustup`](https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file) that installs (if absent) and uses the toolchain version pinned in the file.\n\nrustup users who want to build with another toolchain can use the [`rustup override`](https://rust-lang.github.io/rustup/overrides.html#directory-overrides) command to set a specific toolchain for the project's directory.\n\nnon-rustup users most probably are not getting the same toolchain automatically from the file, so are responsible to manually verify that their toolchain matches the version in the file.\nNewer rustc versions most probably will work fine, yet older ones might not be supported due to some new features used by the project or the crates.\n\n#### Building on Linux\n\n1. Build neon and patched postgres\n```",
+        "plainText": "brew install libpq brew link --force libpq #### Rustc version The project uses rust toolchain file to define the version it's built with in CI for testing and local builds. This file is automatically picked up by rustup that installs (if absent) and uses the toolchain version pinned in the file. rustup users who want to build with another toolchain can use the rustup override command to set a specific toolchain for the project's directory. non-rustup users most probably are not getting the same toolchain automatically from the file, so are responsible to manually verify that their toolchain matches the version in the file. Newer rustc versions most probably will work fine, yet older ones might not be supported due to some new features used by the project or the crates. #### Building on Linux 1. Build neon and patched postgres"
+      },
+      {
+        "title": "Rustc version",
+        "level": 4,
+        "markdown": "The project uses [rust toolchain file](./rust-toolchain.toml) to define the version it's built with in CI for testing and local builds.\n\nThis file is automatically picked up by [`rustup`](https://rust-lang.github.io/rustup/overrides.html#the-toolchain-file) that installs (if absent) and uses the toolchain version pinned in the file.\n\nrustup users who want to build with another toolchain can use the [`rustup override`](https://rust-lang.github.io/rustup/overrides.html#directory-overrides) command to set a specific toolchain for the project's directory.\n\nnon-rustup users most probably are not getting the same toolchain automatically from the file, so are responsible to manually verify that their toolchain matches the version in the file.\nNewer rustc versions most probably will work fine, yet older ones might not be supported due to some new features used by the project or the crates.",
+        "plainText": "The project uses rust toolchain file to define the version it's built with in CI for testing and local builds. This file is automatically picked up by rustup that installs (if absent) and uses the toolchain version pinned in the file. rustup users who want to build with another toolchain can use the rustup override command to set a specific toolchain for the project's directory. non-rustup users most probably are not getting the same toolchain automatically from the file, so are responsible to manually verify that their toolchain matches the version in the file. Newer rustc versions most probably will work fine, yet older ones might not be supported due to some new features used by the project or the crates."
+      },
+      {
+        "title": "Building on Linux",
+        "level": 4,
+        "markdown": "1. Build neon and patched postgres\n```",
+        "plainText": "1. Build neon and patched postgres"
+      },
+      {
+        "title": "Note: The path to the neon sources can not contain a space.",
+        "level": 1,
+        "markdown": "git clone --recursive https://github.com/neondatabase/neon.git\ncd neon",
+        "plainText": "git clone --recursive https://github.com/neondatabase/neon.git cd neon"
+      },
+      {
+        "title": "The preferred and default is to make a debug build. This will create a",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "demonstrably slower build than a release build. For a release build,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "use \"BUILD_TYPE=release make -j`nproc` -s\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Remove -s for the verbose build log",
+        "level": 1,
+        "markdown": "make -j`nproc` -s\n```\n\n#### Building on OSX\n\n1. Build neon and patched postgres\n```",
+        "plainText": "make -jnproc -s #### Building on OSX 1. Build neon and patched postgres"
+      },
+      {
+        "title": "Building on OSX",
+        "level": 4,
+        "markdown": "1. Build neon and patched postgres\n```",
+        "plainText": "1. Build neon and patched postgres"
+      },
+      {
+        "title": "Note: The path to the neon sources can not contain a space.",
+        "level": 1,
+        "markdown": "git clone --recursive https://github.com/neondatabase/neon.git\ncd neon",
+        "plainText": "git clone --recursive https://github.com/neondatabase/neon.git cd neon"
+      },
+      {
+        "title": "The preferred and default is to make a debug build. This will create a",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "demonstrably slower build than a release build. For a release build,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "use \"BUILD_TYPE=release make -j`sysctl -n hw.logicalcpu` -s\"",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Remove -s for the verbose build log",
+        "level": 1,
+        "markdown": "make -j`sysctl -n hw.logicalcpu` -s\n```\n\n#### Dependency installation notes\nTo run the `psql` client, install the `postgresql-client` package or modify `PATH` and `LD_LIBRARY_PATH` to include `pg_install/bin` and `pg_install/lib`, respectively.\n\nTo run the integration tests or Python scripts (not required to use the code), install\nPython (3.11 or higher), and install the python3 packages using `./scripts/pysync` (requires [poetry>=1.8](https://python-poetry.org/)) in the project directory.\n\n\n#### Running neon database\n1. Start pageserver and postgres on top of it (should be called from repo root):\n```sh",
+        "plainText": "make -jsysctl -n hw.logicalcpu -s #### Dependency installation notes To run the psql client, install the postgresql-client package or modify PATH and LD_LIBRARY_PATH to include pg_install/bin and pg_install/lib, respectively. To run the integration tests or Python scripts (not required to use the code), install Python (3.11 or higher), and install the python3 packages using ./scripts/pysync (requires poetry>=1.8) in the project directory. #### Running neon database 1. Start pageserver and postgres on top of it (should be called from repo root): sh"
+      },
+      {
+        "title": "Dependency installation notes",
+        "level": 4,
+        "markdown": "To run the `psql` client, install the `postgresql-client` package or modify `PATH` and `LD_LIBRARY_PATH` to include `pg_install/bin` and `pg_install/lib`, respectively.\n\nTo run the integration tests or Python scripts (not required to use the code), install\nPython (3.11 or higher), and install the python3 packages using `./scripts/pysync` (requires [poetry>=1.8](https://python-poetry.org/)) in the project directory.",
+        "plainText": "To run the psql client, install the postgresql-client package or modify PATH and LD_LIBRARY_PATH to include pg_install/bin and pg_install/lib, respectively. To run the integration tests or Python scripts (not required to use the code), install Python (3.11 or higher), and install the python3 packages using ./scripts/pysync (requires poetry>=1.8) in the project directory."
+      },
+      {
+        "title": "Running neon database",
+        "level": 4,
+        "markdown": "1. Start pageserver and postgres on top of it (should be called from repo root):\n```sh",
+        "plainText": "1. Start pageserver and postgres on top of it (should be called from repo root): sh"
+      },
+      {
+        "title": "Create repository in .neon with proper paths to binaries and data",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Later that would be responsibility of a package install script",
+        "level": 1,
+        "markdown": "> cargo neon init\nInitializing pageserver node 1 at '127.0.0.1:64000' in \".neon\"",
+        "plainText": "> cargo neon init Initializing pageserver node 1 at '127.0.0.1:64000' in \".neon\""
+      },
+      {
+        "title": "start pageserver, safekeeper, and broker for their intercommunication",
+        "level": 1,
+        "markdown": "> cargo neon start\nStarting neon broker at 127.0.0.1:50051.\nstorage_broker started, pid: 2918372\nStarting pageserver node 1 at '127.0.0.1:64000' in \".neon\".\npageserver started, pid: 2918386\nStarting safekeeper at '127.0.0.1:5454' in '.neon/safekeepers/sk1'.\nsafekeeper 1 started, pid: 2918437",
+        "plainText": "> cargo neon start Starting neon broker at 127.0.0.1:50051. storage_broker started, pid: 2918372 Starting pageserver node 1 at '127.0.0.1:64000' in \".neon\". pageserver started, pid: 2918386 Starting safekeeper at '127.0.0.1:5454' in '.neon/safekeepers/sk1'. safekeeper 1 started, pid: 2918437"
+      },
+      {
+        "title": "create initial tenant and use it as a default for every future neon_local invocation",
+        "level": 1,
+        "markdown": "> cargo neon tenant create --set-default\ntenant 9ef87a5bf0d92544f6fafeeb3239695c successfully created on the pageserver\nCreated an initial timeline 'de200bd42b49cc1814412c7e592dd6e9' at Lsn 0/16B5A50 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c\nSetting tenant 9ef87a5bf0d92544f6fafeeb3239695c as a default one",
+        "plainText": "> cargo neon tenant create --set-default tenant 9ef87a5bf0d92544f6fafeeb3239695c successfully created on the pageserver Created an initial timeline 'de200bd42b49cc1814412c7e592dd6e9' at Lsn 0/16B5A50 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c Setting tenant 9ef87a5bf0d92544f6fafeeb3239695c as a default one"
+      },
+      {
+        "title": "create postgres compute node",
+        "level": 1,
+        "markdown": "> cargo neon endpoint create main",
+        "plainText": "> cargo neon endpoint create main"
+      },
+      {
+        "title": "start postgres compute node",
+        "level": 1,
+        "markdown": "> cargo neon endpoint start main\nStarting new endpoint main (PostgreSQL v14) on timeline de200bd42b49cc1814412c7e592dd6e9 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55432/postgres'",
+        "plainText": "> cargo neon endpoint start main Starting new endpoint main (PostgreSQL v14) on timeline de200bd42b49cc1814412c7e592dd6e9 ... Starting postgres at 'postgresql://cloud_admin@127.0.0.1:55432/postgres'"
+      },
+      {
+        "title": "check list of running postgres instances",
+        "level": 1,
+        "markdown": "> cargo neon endpoint list\n ENDPOINT  ADDRESS          TIMELINE                          BRANCH NAME  LSN        STATUS\n main      127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main         0/16B5BA8  running\n```\n\n2. Now, it is possible to connect to postgres and run some queries:\n```text\n> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# CREATE TABLE t(key int primary key, value text);\nCREATE TABLE\npostgres=# insert into t values(1,1);\nINSERT 0 1\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n```\n\n3. And create branches and run postgres on them:\n```sh",
+        "plainText": "> cargo neon endpoint list ENDPOINT ADDRESS TIMELINE BRANCH NAME LSN STATUS main 127.0.0.1:55432 de200bd42b49cc1814412c7e592dd6e9 main 0/16B5BA8 running 2. Now, it is possible to connect to postgres and run some queries: text > psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres postgres=# CREATE TABLE t(key int primary key, value text); CREATE TABLE postgres=# insert into t values(1,1); INSERT 0 1 postgres=# select * from t; key | value -----+------- 1 | 1 (1 row) 3. And create branches and run postgres on them: sh"
+      },
+      {
+        "title": "create branch named migration_check",
+        "level": 1,
+        "markdown": "> cargo neon timeline branch --branch-name migration_check\nCreated timeline 'b3b863fa45fa9e57e615f9f2d944e601' at Lsn 0/16F9A00 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c. Ancestor timeline: 'main'",
+        "plainText": "> cargo neon timeline branch --branch-name migration_check Created timeline 'b3b863fa45fa9e57e615f9f2d944e601' at Lsn 0/16F9A00 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c. Ancestor timeline: 'main'"
+      },
+      {
+        "title": "check branches tree",
+        "level": 1,
+        "markdown": "> cargo neon timeline list\n(L) main [de200bd42b49cc1814412c7e592dd6e9]\n(L) ┗━ @0/16F9A00: migration_check [b3b863fa45fa9e57e615f9f2d944e601]",
+        "plainText": "> cargo neon timeline list (L) main [de200bd42b49cc1814412c7e592dd6e9] (L) ┗━ @0/16F9A00: migration_check [b3b863fa45fa9e57e615f9f2d944e601]"
+      },
+      {
+        "title": "create postgres on that branch",
+        "level": 1,
+        "markdown": "> cargo neon endpoint create migration_check --branch-name migration_check",
+        "plainText": "> cargo neon endpoint create migration_check --branch-name migration_check"
+      },
+      {
+        "title": "start postgres on that branch",
+        "level": 1,
+        "markdown": "> cargo neon endpoint start migration_check\nStarting new endpoint migration_check (PostgreSQL v14) on timeline b3b863fa45fa9e57e615f9f2d944e601 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55434/postgres'",
+        "plainText": "> cargo neon endpoint start migration_check Starting new endpoint migration_check (PostgreSQL v14) on timeline b3b863fa45fa9e57e615f9f2d944e601 ... Starting postgres at 'postgresql://cloud_admin@127.0.0.1:55434/postgres'"
+      },
+      {
+        "title": "check the new list of running postgres instances",
+        "level": 1,
+        "markdown": "> cargo neon endpoint list\n ENDPOINT         ADDRESS          TIMELINE                          BRANCH NAME      LSN        STATUS\n main             127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main             0/16F9A38  running\n migration_check  127.0.0.1:55434  b3b863fa45fa9e57e615f9f2d944e601  migration_check  0/16F9A70  running",
+        "plainText": "> cargo neon endpoint list ENDPOINT ADDRESS TIMELINE BRANCH NAME LSN STATUS main 127.0.0.1:55432 de200bd42b49cc1814412c7e592dd6e9 main 0/16F9A38 running migration_check 127.0.0.1:55434 b3b863fa45fa9e57e615f9f2d944e601 migration_check 0/16F9A70 running"
+      },
+      {
+        "title": "this new postgres instance will have all the data from 'main' postgres,",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "but all modifications would not affect data in original postgres",
+        "level": 1,
+        "markdown": "> psql -p 55434 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n\npostgres=# insert into t values(2,2);\nINSERT 0 1",
+        "plainText": "> psql -p 55434 -h 127.0.0.1 -U cloud_admin postgres postgres=# select * from t; key | value -----+------- 1 | 1 (1 row) postgres=# insert into t values(2,2); INSERT 0 1"
+      },
+      {
+        "title": "check that the new change doesn't affect the 'main' postgres",
+        "level": 1,
+        "markdown": "> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n```\n\n4. If you want to run tests afterwards (see below), you must stop all the running pageserver, safekeeper, and postgres instances\n   you have just started. You can terminate them all with one command:\n```sh\n> cargo neon stop\n```\n\nMore advanced usages can be found at [Local Development Control Plane (`neon_local`))](./control_plane/README.md).\n\n#### Handling build failures\n\nIf you encounter errors during setting up the initial tenant, it's best to stop everything (`cargo neon stop`) and remove the `.neon` directory. Then fix the problems, and start the setup again.\n\n## Running tests\n\n### Rust unit tests\n\nWe are using [`cargo-nextest`](https://nexte.st/) to run the tests in Github Workflows.\nSome crates do not support running plain `cargo test` anymore, prefer `cargo nextest run` instead.\nYou can install `cargo-nextest` with `cargo install cargo-nextest`.\n\n### Integration tests\n\nEnsure your dependencies are installed as described [here](https://github.com/neondatabase/neon#dependency-installation-notes).\n\n```sh\ngit clone --recursive https://github.com/neondatabase/neon.git\n\nCARGO_BUILD_FLAGS=\"--features=testing\" make\n\n./scripts/pytest\n```\n\nBy default, this runs both debug and release modes, and all supported postgres versions. When\ntesting locally, it is convenient to run just one set of permutations, like this:\n\n```sh\nDEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest\n```\n\n## Flamegraphs\n\nYou may find yourself in need of flamegraphs for software in this repository.\nYou can use [`flamegraph-rs`](https://github.com/flamegraph-rs/flamegraph) or the original [`flamegraph.pl`](https://github.com/brendangregg/FlameGraph). Your choice!\n\n>[!IMPORTANT]\n> If you're using `lld` or `mold`, you need the `--no-rosegment` linker argument.\n> It's a [general thing with Rust / lld / mold](https://crbug.com/919499#c16), not specific to this repository.\n> See [this PR for further instructions](https://github.com/neondatabase/neon/pull/6764).\n\n## Cleanup\n\nFor cleaning up the source tree from build artifacts, run `make clean` in the source directory.\n\nFor removing every artifact from build and configure steps, run `make distclean`, and also consider removing the cargo binaries in the `target` directory, as well as the database in the `.neon` directory. Note that removing the `.neon` directory will remove your database, with all data in it. You have been warned!\n\n## Documentation\n\n[docs](/docs) Contains a top-level overview of all available markdown documentation.\n\n- [sourcetree.md](/docs/sourcetree.md) contains overview of source tree layout.\n\nTo view your `rustdoc` documentation in a browser, try running `cargo doc --no-deps --open`\n\nSee also README files in some source directories, and `rustdoc` style documentation comments.\n\nOther resources:\n\n- [SELECT 'Hello, World'](https://neon.com/blog/hello-world/): Blog post by Nikita Shamgunov on the high level architecture\n- [Architecture decisions in Neon](https://neon.com/blog/architecture-decisions-in-neon/): Blog post by Heikki Linnakangas\n- [Neon: Serverless PostgreSQL!](https://www.youtube.com/watch?v=rES0yzeERns): Presentation on storage system by Heikki Linnakangas in the CMU Database Group seminar series\n\n### Postgres-specific terms\n\nDue to Neon's very close relation with PostgreSQL internals, numerous specific terms are used.\nThe same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use.\n\nTo get more familiar with this aspect, refer to:\n\n- [Neon glossary](/docs/glossary.md)\n- [PostgreSQL glossary](https://www.postgresql.org/docs/14/glossary.html)\n- Other PostgreSQL documentation and sources (Neon fork sources can be found [here](https://github.com/neondatabase/postgres))\n\n## Join the development\n\n- Read [CONTRIBUTING.md](/CONTRIBUTING.md) to learn about project code style and practices.\n- To get familiar with a source tree layout, use [sourcetree.md](/docs/sourcetree.md).\n- To learn more about PostgreSQL internals, check http://www.interdb.jp/pg/index.html",
+        "plainText": "> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres postgres=# select * from t; key | value -----+------- 1 | 1 (1 row) 4. If you want to run tests afterwards (see below), you must stop all the running pageserver, safekeeper, and postgres instances you have just started. You can terminate them all with one command: sh > cargo neon stop More advanced usages can be found at Local Development Control Plane (neon_local)). #### Handling build failures If you encounter errors during setting up the initial tenant, it's best to stop everything (cargo neon stop) and remove the .neon directory. Then fix the problems, and start the setup again. ## Running tests ### Rust unit tests We are using cargo-nextest to run the tests in Github Workflows. Some crates do not support running plain cargo test anymore, prefer cargo nextest run instead. You can install cargo-nextest with cargo install cargo-nextest. ### Integration tests Ensure your dependencies are installed as described here. sh git clone --recursive https://github.com/neondatabase/neon.git CARGO_BUILD_FLAGS=\"--features=testing\" make ./scripts/pytest By default, this runs both debug and release modes, and all supported postgres versions. When testing locally, it is convenient to run just one set of permutations, like this: sh DEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest ## Flamegraphs You may find yourself in need of flamegraphs for software in this repository. You can use flamegraph-rs or the original flamegraph.pl. Your choice! >[!IMPORTANT] > If you're using lld or mold, you need the --no-rosegment linker argument. > It's a general thing with Rust / lld / mold, not specific to this repository. > See this PR for further instructions. ## Cleanup For cleaning up the source tree from build artifacts, run make clean in the source directory. For removing every artifact from build and configure steps, run make distclean, and also consider removing the cargo binaries in the target directory, as well as the database in the .neon directory. Note that removing the .neon directory will remove your database, with all data in it. You have been warned! ## Documentation docs Contains a top-level overview of all available markdown documentation. - sourcetree.md contains overview of source tree layout. To view your rustdoc documentation in a browser, try running cargo doc --no-deps --open See also README files in some source directories, and rustdoc style documentation comments. Other resources: - SELECT 'Hello, World': Blog post by Nikita Shamgunov on the high level architecture - Architecture decisions in Neon: Blog post by Heikki Linnakangas - Neon: Serverless PostgreSQL!: Presentation on storage system by Heikki Linnakangas in the CMU Database Group seminar series ### Postgres-specific terms Due to Neon's very close relation with PostgreSQL internals, numerous specific terms are used. The same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use. To get more familiar with this aspect, refer to: - Neon glossary - PostgreSQL glossary - Other PostgreSQL documentation and sources (Neon fork sources can be found here) ## Join the development - Read CONTRIBUTING.md to learn about project code style and practices. - To get familiar with a source tree layout, use sourcetree.md. - To learn more about PostgreSQL internals, check http://www.interdb.jp/pg/index.html"
+      },
+      {
+        "title": "Handling build failures",
+        "level": 4,
+        "markdown": "If you encounter errors during setting up the initial tenant, it's best to stop everything (`cargo neon stop`) and remove the `.neon` directory. Then fix the problems, and start the setup again.",
+        "plainText": "If you encounter errors during setting up the initial tenant, it's best to stop everything (cargo neon stop) and remove the .neon directory. Then fix the problems, and start the setup again."
+      },
+      {
+        "title": "Running tests",
+        "level": 2,
+        "markdown": "### Rust unit tests\n\nWe are using [`cargo-nextest`](https://nexte.st/) to run the tests in Github Workflows.\nSome crates do not support running plain `cargo test` anymore, prefer `cargo nextest run` instead.\nYou can install `cargo-nextest` with `cargo install cargo-nextest`.\n\n### Integration tests\n\nEnsure your dependencies are installed as described [here](https://github.com/neondatabase/neon#dependency-installation-notes).\n\n```sh\ngit clone --recursive https://github.com/neondatabase/neon.git\n\nCARGO_BUILD_FLAGS=\"--features=testing\" make\n\n./scripts/pytest\n```\n\nBy default, this runs both debug and release modes, and all supported postgres versions. When\ntesting locally, it is convenient to run just one set of permutations, like this:\n\n```sh\nDEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest\n```",
+        "plainText": "### Rust unit tests We are using cargo-nextest to run the tests in Github Workflows. Some crates do not support running plain cargo test anymore, prefer cargo nextest run instead. You can install cargo-nextest with cargo install cargo-nextest. ### Integration tests Ensure your dependencies are installed as described here. sh git clone --recursive https://github.com/neondatabase/neon.git CARGO_BUILD_FLAGS=\"--features=testing\" make ./scripts/pytest By default, this runs both debug and release modes, and all supported postgres versions. When testing locally, it is convenient to run just one set of permutations, like this: sh DEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest"
+      },
+      {
+        "title": "Rust unit tests",
+        "level": 3,
+        "markdown": "We are using [`cargo-nextest`](https://nexte.st/) to run the tests in Github Workflows.\nSome crates do not support running plain `cargo test` anymore, prefer `cargo nextest run` instead.\nYou can install `cargo-nextest` with `cargo install cargo-nextest`.",
+        "plainText": "We are using cargo-nextest to run the tests in Github Workflows. Some crates do not support running plain cargo test anymore, prefer cargo nextest run instead. You can install cargo-nextest with cargo install cargo-nextest."
+      },
+      {
+        "title": "Integration tests",
+        "level": 3,
+        "markdown": "Ensure your dependencies are installed as described [here](https://github.com/neondatabase/neon#dependency-installation-notes).\n\n```sh\ngit clone --recursive https://github.com/neondatabase/neon.git\n\nCARGO_BUILD_FLAGS=\"--features=testing\" make\n\n./scripts/pytest\n```\n\nBy default, this runs both debug and release modes, and all supported postgres versions. When\ntesting locally, it is convenient to run just one set of permutations, like this:\n\n```sh\nDEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest\n```",
+        "plainText": "Ensure your dependencies are installed as described here. sh git clone --recursive https://github.com/neondatabase/neon.git CARGO_BUILD_FLAGS=\"--features=testing\" make ./scripts/pytest By default, this runs both debug and release modes, and all supported postgres versions. When testing locally, it is convenient to run just one set of permutations, like this: sh DEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest"
+      },
+      {
+        "title": "Flamegraphs",
+        "level": 2,
+        "markdown": "You may find yourself in need of flamegraphs for software in this repository.\nYou can use [`flamegraph-rs`](https://github.com/flamegraph-rs/flamegraph) or the original [`flamegraph.pl`](https://github.com/brendangregg/FlameGraph). Your choice!\n\n>[!IMPORTANT]\n> If you're using `lld` or `mold`, you need the `--no-rosegment` linker argument.\n> It's a [general thing with Rust / lld / mold](https://crbug.com/919499#c16), not specific to this repository.\n> See [this PR for further instructions](https://github.com/neondatabase/neon/pull/6764).",
+        "plainText": "You may find yourself in need of flamegraphs for software in this repository. You can use flamegraph-rs or the original flamegraph.pl. Your choice! >[!IMPORTANT] > If you're using lld or mold, you need the --no-rosegment linker argument. > It's a general thing with Rust / lld / mold, not specific to this repository. > See this PR for further instructions."
+      },
+      {
+        "title": "Cleanup",
+        "level": 2,
+        "markdown": "For cleaning up the source tree from build artifacts, run `make clean` in the source directory.\n\nFor removing every artifact from build and configure steps, run `make distclean`, and also consider removing the cargo binaries in the `target` directory, as well as the database in the `.neon` directory. Note that removing the `.neon` directory will remove your database, with all data in it. You have been warned!",
+        "plainText": "For cleaning up the source tree from build artifacts, run make clean in the source directory. For removing every artifact from build and configure steps, run make distclean, and also consider removing the cargo binaries in the target directory, as well as the database in the .neon directory. Note that removing the .neon directory will remove your database, with all data in it. You have been warned!"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "[docs](/docs) Contains a top-level overview of all available markdown documentation.\n\n- [sourcetree.md](/docs/sourcetree.md) contains overview of source tree layout.\n\nTo view your `rustdoc` documentation in a browser, try running `cargo doc --no-deps --open`\n\nSee also README files in some source directories, and `rustdoc` style documentation comments.\n\nOther resources:\n\n- [SELECT 'Hello, World'](https://neon.com/blog/hello-world/): Blog post by Nikita Shamgunov on the high level architecture\n- [Architecture decisions in Neon](https://neon.com/blog/architecture-decisions-in-neon/): Blog post by Heikki Linnakangas\n- [Neon: Serverless PostgreSQL!](https://www.youtube.com/watch?v=rES0yzeERns): Presentation on storage system by Heikki Linnakangas in the CMU Database Group seminar series\n\n### Postgres-specific terms\n\nDue to Neon's very close relation with PostgreSQL internals, numerous specific terms are used.\nThe same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use.\n\nTo get more familiar with this aspect, refer to:\n\n- [Neon glossary](/docs/glossary.md)\n- [PostgreSQL glossary](https://www.postgresql.org/docs/14/glossary.html)\n- Other PostgreSQL documentation and sources (Neon fork sources can be found [here](https://github.com/neondatabase/postgres))",
+        "plainText": "docs Contains a top-level overview of all available markdown documentation. - sourcetree.md contains overview of source tree layout. To view your rustdoc documentation in a browser, try running cargo doc --no-deps --open See also README files in some source directories, and rustdoc style documentation comments. Other resources: - SELECT 'Hello, World': Blog post by Nikita Shamgunov on the high level architecture - Architecture decisions in Neon: Blog post by Heikki Linnakangas - Neon: Serverless PostgreSQL!: Presentation on storage system by Heikki Linnakangas in the CMU Database Group seminar series ### Postgres-specific terms Due to Neon's very close relation with PostgreSQL internals, numerous specific terms are used. The same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use. To get more familiar with this aspect, refer to: - Neon glossary - PostgreSQL glossary - Other PostgreSQL documentation and sources (Neon fork sources can be found here)"
+      },
+      {
+        "title": "Postgres-specific terms",
+        "level": 3,
+        "markdown": "Due to Neon's very close relation with PostgreSQL internals, numerous specific terms are used.\nThe same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use.\n\nTo get more familiar with this aspect, refer to:\n\n- [Neon glossary](/docs/glossary.md)\n- [PostgreSQL glossary](https://www.postgresql.org/docs/14/glossary.html)\n- Other PostgreSQL documentation and sources (Neon fork sources can be found [here](https://github.com/neondatabase/postgres))",
+        "plainText": "Due to Neon's very close relation with PostgreSQL internals, numerous specific terms are used. The same applies to certain spelling: i.e. we use MB to denote 1024 * 1024 bytes, while MiB would be technically more correct, it's inconsistent with what PostgreSQL code and its documentation use. To get more familiar with this aspect, refer to: - Neon glossary - PostgreSQL glossary - Other PostgreSQL documentation and sources (Neon fork sources can be found here)"
+      },
+      {
+        "title": "Join the development",
+        "level": 2,
+        "markdown": "- Read [CONTRIBUTING.md](/CONTRIBUTING.md) to learn about project code style and practices.\n- To get familiar with a source tree layout, use [sourcetree.md](/docs/sourcetree.md).\n- To learn more about PostgreSQL internals, check http://www.interdb.jp/pg/index.html",
+        "plainText": "- Read CONTRIBUTING.md to learn about project code style and practices. - To get familiar with a source tree layout, use sourcetree.md. - To learn more about PostgreSQL internals, check http://www.interdb.jp/pg/index.html"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "apt install build-essential libtool libreadline-dev zlib1g-dev flex bison libseccomp-dev \\\nlibssl-dev clang pkg-config libpq-dev cmake postgresql-client protobuf-compiler \\\nlibprotobuf-dev libcurl4-openssl-dev openssl python3-poetry lsof libicu-dev",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "dnf install flex bison readline-devel zlib-devel openssl-devel \\\n  libseccomp-devel perl clang cmake postgresql postgresql-contrib protobuf-compiler \\\n  protobuf-devel libcurl-devel openssl poetry lsof libicu-devel libpq-devel python3-devel \\\n  libffi-devel",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "pacman -S base-devel readline zlib libseccomp openssl clang \\\npostgresql-libs cmake postgresql protobuf curl lsof",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "# recommended approach from https://www.rust-lang.org/tools/install\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+        "lineStart": 55,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "xcode-select --install\nbrew install protobuf openssl flex bison icu4c pkg-config m4\n\n# add openssl to PATH, required for ed25519 keys generation in neon_local\necho 'export PATH=\"$(brew --prefix openssl)/bin:$PATH\"' >> ~/.zshrc",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "brew install m4\nbrew link --force m4",
+        "lineStart": 71,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "# recommended approach from https://www.rust-lang.org/tools/install\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "# from https://stackoverflow.com/questions/44654216/correct-way-to-install-psql-without-full-postgres-on-macos\nbrew install libpq\nbrew link --force libpq",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "# Note: The path to the neon sources can not contain a space.\n\ngit clone --recursive https://github.com/neondatabase/neon.git\ncd neon\n\n# The preferred and default is to make a debug build. This will create a\n# demonstrably slower build than a release build. For a release build,\n# use \"BUILD_TYPE=release make -j`nproc` -s\"\n# Remove -s for the verbose build log\n\nmake -j`nproc` -s",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "# Note: The path to the neon sources can not contain a space.\n\ngit clone --recursive https://github.com/neondatabase/neon.git\ncd neon\n\n# The preferred and default is to make a debug build. This will create a\n# demonstrably slower build than a release build. For a release build,\n# use \"BUILD_TYPE=release make -j`sysctl -n hw.logicalcpu` -s\"\n# Remove -s for the verbose build log\n\nmake -j`sysctl -n hw.logicalcpu` -s",
+        "lineStart": 120,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "# Create repository in .neon with proper paths to binaries and data\n# Later that would be responsibility of a package install script\n> cargo neon init\nInitializing pageserver node 1 at '127.0.0.1:64000' in \".neon\"\n\n# start pageserver, safekeeper, and broker for their intercommunication\n> cargo neon start\nStarting neon broker at 127.0.0.1:50051.\nstorage_broker started, pid: 2918372\nStarting pageserver node 1 at '127.0.0.1:64000' in \".neon\".\npageserver started, pid: 2918386\nStarting safekeeper at '127.0.0.1:5454' in '.neon/safekeepers/sk1'.\nsafekeeper 1 started, pid: 2918437\n\n# create initial tenant and use it as a default for every future neon_local invocation\n> cargo neon tenant create --set-default\ntenant 9ef87a5bf0d92544f6fafeeb3239695c successfully created on the pageserver\nCreated an initial timeline 'de200bd42b49cc1814412c7e592dd6e9' at Lsn 0/16B5A50 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c\nSetting tenant 9ef87a5bf0d92544f6fafeeb3239695c as a default one\n\n# create postgres compute node\n> cargo neon endpoint create main\n\n# start postgres compute node\n> cargo neon endpoint start main\nStarting new endpoint main (PostgreSQL v14) on timeline de200bd42b49cc1814412c7e592dd6e9 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55432/postgres'\n\n# check list of running postgres instances\n> cargo neon endpoint list\n ENDPOINT  ADDRESS          TIMELINE                          BRANCH NAME  LSN        STATUS\n main      127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main         0/16B5BA8  running",
+        "lineStart": 143,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# CREATE TABLE t(key int primary key, value text);\nCREATE TABLE\npostgres=# insert into t values(1,1);\nINSERT 0 1\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)",
+        "lineStart": 179,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "sh",
+        "code": "# create branch named migration_check\n> cargo neon timeline branch --branch-name migration_check\nCreated timeline 'b3b863fa45fa9e57e615f9f2d944e601' at Lsn 0/16F9A00 for tenant: 9ef87a5bf0d92544f6fafeeb3239695c. Ancestor timeline: 'main'\n\n# check branches tree\n> cargo neon timeline list\n(L) main [de200bd42b49cc1814412c7e592dd6e9]\n(L) ┗━ @0/16F9A00: migration_check [b3b863fa45fa9e57e615f9f2d944e601]\n\n# create postgres on that branch\n> cargo neon endpoint create migration_check --branch-name migration_check\n\n# start postgres on that branch\n> cargo neon endpoint start migration_check\nStarting new endpoint migration_check (PostgreSQL v14) on timeline b3b863fa45fa9e57e615f9f2d944e601 ...\nStarting postgres at 'postgresql://cloud_admin@127.0.0.1:55434/postgres'\n\n# check the new list of running postgres instances\n> cargo neon endpoint list\n ENDPOINT         ADDRESS          TIMELINE                          BRANCH NAME      LSN        STATUS\n main             127.0.0.1:55432  de200bd42b49cc1814412c7e592dd6e9  main             0/16F9A38  running\n migration_check  127.0.0.1:55434  b3b863fa45fa9e57e615f9f2d944e601  migration_check  0/16F9A70  running\n\n# this new postgres instance will have all the data from 'main' postgres,\n# but all modifications would not affect data in original postgres\n> psql -p 55434 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)\n\npostgres=# insert into t values(2,2);\nINSERT 0 1\n\n# check that the new change doesn't affect the 'main' postgres\n> psql -p 55432 -h 127.0.0.1 -U cloud_admin postgres\npostgres=# select * from t;\n key | value\n-----+-------\n   1 | 1\n(1 row)",
+        "lineStart": 193,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "sh",
+        "code": "> cargo neon stop",
+        "lineStart": 240,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "sh",
+        "code": "git clone --recursive https://github.com/neondatabase/neon.git\n\nCARGO_BUILD_FLAGS=\"--features=testing\" make\n\n./scripts/pytest",
+        "lineStart": 262,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "sh",
+        "code": "DEFAULT_PG_VERSION=17 BUILD_TYPE=release ./scripts/pytest",
+        "lineStart": 273,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

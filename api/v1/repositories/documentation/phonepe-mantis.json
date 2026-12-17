@@ -1,0 +1,313 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-phonepe-mantis",
+    "slug": "phonepe-mantis",
+    "fullName": "PhonePe/mantis",
+    "repositoryUrl": "https://github.com/PhonePe/mantis",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/PhonePe/mantis/main/README.md",
+      "bytes": 9374,
+      "truncated": false,
+      "content": "<img src=\"./images/mantis.png\" align=\"middle\">\n\n<p align=\"center\">\n  <a href=\"#features-rocket\">Features</a> •\n  <a href=\"#modules-\">Modules</a> •\n  <a href=\"#installation-%EF%B8%8F\">Installation</a> •\n  <a href=\"#command-line-options-%EF%B8%8F\">Command Line Options</a> •\n  <a href=\"https://phonepe.github.io/mantis/\">Documentation</a> •\n  <a href=\"#contributors\">Contributors</a> •\n  <a href=\"https://discord.gg/uJV8Y3uSGu\">Join Discord</a>\n</p>\n\n> We are in the beta phase of the tool and would like to know if you are facing any installation issues with our framework. If so, please post your issues on our [discord](https://discord.gg/uJV8Y3uSGu).\n\n## Summary\n\nMantis is a command-line framework designed to automate the workflow of asset discovery, reconnaissance, and scanning. It takes the top-level domains as input, then seamlessly progresses to discovering corresponding assets, including subdomains and certificates. The tool performs reconnaissance on active assets and concludes with a comprehensive scan for vulnerabilities, secrets, misconfigurations and phishing domains - all powered by a blend of open-source and custom tools.\n\n\n## Features :rocket:\n\n- Automated Discovery, Recon & Scan\n- Distributed Scanning (split a single scan across multiple machines)\n- Super-Easy Scan Customisation\n- Dashboard Support\n- Vulnerability Management\n- Advanced Alerting\n- DNS Service Integration\n- Integrate new tool (existing and custom) in minutes\n\n[Click here](https://phonepe.github.io/mantis/features/features.html) to know more about the features in detail. \n\n\n## Modules 🧰\n\n- Discovery\n    - Subdomains\n    - Certificates\n- Recon\n    - Open Ports\n    - Technologies\n    - CDN\n    - WAF\n    - Web Server\n    - IP\n    - ASN Information\n    - Location\n- Scan\n    - Domain Level Vulnerabilities and Misconfigurations\n    - Secrets Scanning\n    - Phishing Domains\n\n## Installation ⚙️\n\nMantis supports multiple installation types. Installing Mantis via Docker would be a good start to get a hang of the framework.\n\nConsidering that Mantis also includes MongoDB and AppSmith, we have provided a shell script that installs all the components.\n\n### Minimum System Requirements (Single Machine Scan) 🖥️\n- Supported OS: Ubuntu, macOS\n- RAM - 4GB\n- Cores - 2\n- Storage - 16GB\n\n> Warning 🚨 - The framework combines a number of open source and custom tools and runs them in parallel, hence the framework is CPU intensive and is recommended to run the framework on a dedicated VM.  \n> The ``-tc`` option controls the parallel processing. If you run it from a machine with low configuration, set the -tc to 1 or 2. If you have a machine with a higher configuration, you can increase the -tc count. \n\n### Docker \n\nSetup Video - [Click Here](https://www.youtube.com/watch?v=3PCRIJEOTWo)\n\nClone the Mantis repository \n\n```\ngit clone https://github.com/PhonePe/mantis.git\n```\n\ncd into the Mantis directory    \n\n```\ncd mantis/setup/docker\n```\n\nRun the respective docker setup file based on your OS\n\n```\n./docker-setup-macos.sh\n\n./docker-setup-ubuntu.sh\n```\n\nFor uninstalling Mantis (remove all the resources created by installation), run the following command in the same directory\n\n```\ndocker compose down\n```\n\n## Dashboard Setup 📊\n\nOnce the docker setup is complete, please run a scan and follow the below instructions to setup the dashboard.\n\n> Warning 🚨 - Run atleast one scan before setting up dashboard using the command\n\n```shell\nmantis onboard -o org_name -t example.in   \n```\n\n- The dashboard will be accessible at http://mantis.dashboard:1337\n- Once you access this dashboard URL, you should be prompted to create an AppSmith account.\n- Remember/bookmark this base [url](http://mantis.dashboard:1337) as AppSmith uses a multi-application construct with \"My first application\" as the default.  We will be importing the appropriate Application and Pages in the following steps.\n- Navigate to [Applications](http://localhost:1337/applications) with the \"a_\" icon on the upper left or using the link included.\n- In the upper right of the Applications page, there is an orange button \"Create new\" as well as 3 dots, click the orange \"Create new\" button to expand a drop-down.\n- The drop-down menu has 3 items: \"Application\", \"Templates\", and \"Import\" ... select \"Import\" by clicking it.\n- From there, import the template JSON file.  It is located in the cloned repo: in the dashboard_templates folder. (`mantis\\dashboard_templates\\Mantis Dashboard.json`)\n- You will be asked to enter db information for the included MongoDB that was created. Enter the following:\n    - host - mantis.db\n    - port - 27017\n    - default db - mantis\n- By default this places you in \"edit mode\" for the application layout.  To view the application and your results from the previous scan, in the upper right of the screen click the \"Deploy\" button.  It has a small rocket icon next to it.  This should launch a new tab/window where you can navigate through the results of your scan(s).\n\n### Assets \n\n<img src=\"./images/Assets.png\">\n\n### Vulnerabilities\n\n<img src=\"./images/Vulnerabilities.png\">\n\n## Command Line Options 🖥️\n\n```\n\n  usage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.org\n        mantis onboard -o example_org -f file.txt\n\n        SCAN:\n\n        mantis scan -o example_org\n        mantis scan -o example_org -a example_app\n            \n\noptions:\n  -h, --help      list command line options\n\nsubparser:\n  {onboard,scan}\n    onboard       Onboard a target\n    scan          Scan an org\n```\n\n```\nusage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.tld\n        mantis onboard -o example_org -f file.txt\n\n            \n\noptions:\n  -h, --help            show this help message and exit\n  -t HOST, --host HOST  top level domain to scan\n  -f FILE_NAME, --file_input FILE_NAME\n                        path to file containing any combination of TLD, subdomain, IP-range, IP-CIDR\n  -w WORKFLOW, --workflow WORKFLOW\n                        workflow to be executed as specified in config file\n  -o ORG, --org ORG     name of the organisation\n  -a APP, --app APP     scan only subdomains that belong to an app\n  -p, --passive         run passive port scan\n  -s, --stale           mark domains as stale (domains purchased but not in use)\n  -i, --ignore_stale    ignore stale domains during scan\n  -tc THREAD_COUNT, --thread_count THREAD_COUNT\n                        thread count, default 10\n  -r, --use_ray         use ray framework for distributed scans\n  -n NUM_ACTORS, --num_actors NUM_ACTORS\n                        number of ray actors, default 10\n  -d, --delete_logs     delete logs of previous scans\n  -v, --verbose         print debug logs\n  -aws AWS_PROFILES, --aws_profiles AWS_PROFILES\n                        List of comma separated aws profiles for Route53\n  --sub                 Subdomain to onboard and scan\n\n```\n\n## Run a scan 🔍\n\nYou want to onboard an org with its TLDs/IPs/IP-CIDRs/IP Range for the first time, use the onboard mode. This runs the scan on the default workflow.\n\n#### TLD\n\n```shell\nmantis onboard -o org_name -t example.in   \n```\n#### IP\n\n```shell\nmantis onboard -o org_name -t 10.123.123.12\n```\n\n#### IP-Range\n\n```shell\nmantis onboard -o org_name -t 203.0.113.0-10\n```\n\n#### IP-CIDR\n\n```shell\nmantis onboard -o org_name -t 203.0.113.0/24\n```\n\n### Onboard Known Assets and Scan\n```shell\nmantis onboard -o org_name -f input.txt\n```\n\n### Add a new subdomain to existing org\n```shell\nmantis onboard -o org_name -t subdomain.example.in --sub\n```\n\n### Scan on all assets belonging to an organisation\n\nNow that you have onboarded, you just need to run scheduled scans for an org, you can just use the scan mode\n\n```shell\nmantis scan -o org_name\n```\n\n### Scan on all assets belonging to an organisation and app\n\n```shell\n mantis scan -o org_name -a app_name\n```\n\n### Scan an existing subdomain for an org\n\n```shell\nmantis scan -o org_name --sub subdomain.example.in\n```\n\n## How to contribute ?\n\nIf you want to contribute to this project:\n\n* Submit an issue if you found a bug, or a have a feature request.\n* Make a Pull Request from dev branch if you want to improve the code.\n\n## Need Help ? 🙋‍♂️\n    \n* Take a look at our [documentation](https://phonepe.github.io/mantis/)\n* Please use [Mantis Discussions](https://github.com/PhonePe/mantis/discussions) forum for all your queries\n* Please join our [discord channel](https://discord.gg/uJV8Y3uSGu)\n\n## Credits 🎖\n\n**Development** - Prateek Thakare  \n**Recon Tools Design/Launch scripts** - Bharath Kumar  \n**Secret Scanning** - Hitesh Kumar, Saddam Hussain  \n**Dashboard** - Saddam Hussain  \n**Design Suggestions** - Dhruv Shekhawat, Santanu Sinha  \n**Framework Design** - Praveen Kanniah  \n\n**Special Thanks** - Ankur Bhargava\n\n## Contributors\n\n<p align=\"left\">\n<a href=\"https://github.com/phonepe/mantis/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=phonepe/mantis&max=500\">\n</a>\n</p>\n\n## Disclaimer\n\nUsage of this program for attacking targets without consent is illegal. It is the user's responsibility to obey all applicable laws. The developer assumes no liability and is not responsible for any misuse or damage caused by this program. Please use responsibly.\n\nThe material contained in this repository is licensed under Apache2.\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/PhonePe/mantis/main/CONTRIBUTING.md",
+        "content": "# How to contribute to Mantis?\n\nIf you want to contribute to Mantis:\n\n- Submit an issue if you found a bug, or a have a feature request\n- Make a Pull Request from dev branch if you want to improve the code\n- Use [Mantis Discussions - Contributions](https://github.com/PhonePe/mantis/discussions/categories/contribution) forum to seek help regarding contributions\n",
+        "bytes": 363,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/PhonePe/mantis/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Reporting a Vulnerability\n\nPlease report (suspected) security vulnerabilities at https://www.phonepe.com/report-vulnerability/report/. You will receive a response from us within 48 hours. If the issue is confirmed, we will release a patch as soon as possible depending on complexity but historically within a few days.\n",
+        "bytes": 341,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/PhonePe/mantis/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement.\n\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5199,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Summary",
+        "level": 2,
+        "markdown": "Mantis is a command-line framework designed to automate the workflow of asset discovery, reconnaissance, and scanning. It takes the top-level domains as input, then seamlessly progresses to discovering corresponding assets, including subdomains and certificates. The tool performs reconnaissance on active assets and concludes with a comprehensive scan for vulnerabilities, secrets, misconfigurations and phishing domains - all powered by a blend of open-source and custom tools.",
+        "plainText": "Mantis is a command-line framework designed to automate the workflow of asset discovery, reconnaissance, and scanning. It takes the top-level domains as input, then seamlessly progresses to discovering corresponding assets, including subdomains and certificates. The tool performs reconnaissance on active assets and concludes with a comprehensive scan for vulnerabilities, secrets, misconfigurations and phishing domains - all powered by a blend of open-source and custom tools."
+      },
+      {
+        "title": "Features :rocket:",
+        "level": 2,
+        "markdown": "- Automated Discovery, Recon & Scan\n- Distributed Scanning (split a single scan across multiple machines)\n- Super-Easy Scan Customisation\n- Dashboard Support\n- Vulnerability Management\n- Advanced Alerting\n- DNS Service Integration\n- Integrate new tool (existing and custom) in minutes\n\n[Click here](https://phonepe.github.io/mantis/features/features.html) to know more about the features in detail.",
+        "plainText": "- Automated Discovery, Recon & Scan - Distributed Scanning (split a single scan across multiple machines) - Super-Easy Scan Customisation - Dashboard Support - Vulnerability Management - Advanced Alerting - DNS Service Integration - Integrate new tool (existing and custom) in minutes Click here to know more about the features in detail."
+      },
+      {
+        "title": "Modules 🧰",
+        "level": 2,
+        "markdown": "- Discovery\n    - Subdomains\n    - Certificates\n- Recon\n    - Open Ports\n    - Technologies\n    - CDN\n    - WAF\n    - Web Server\n    - IP\n    - ASN Information\n    - Location\n- Scan\n    - Domain Level Vulnerabilities and Misconfigurations\n    - Secrets Scanning\n    - Phishing Domains",
+        "plainText": "- Discovery - Subdomains - Certificates - Recon - Open Ports - Technologies - CDN - WAF - Web Server - IP - ASN Information - Location - Scan - Domain Level Vulnerabilities and Misconfigurations - Secrets Scanning - Phishing Domains"
+      },
+      {
+        "title": "Installation ⚙️",
+        "level": 2,
+        "markdown": "Mantis supports multiple installation types. Installing Mantis via Docker would be a good start to get a hang of the framework.\n\nConsidering that Mantis also includes MongoDB and AppSmith, we have provided a shell script that installs all the components.\n\n### Minimum System Requirements (Single Machine Scan) 🖥️\n- Supported OS: Ubuntu, macOS\n- RAM - 4GB\n- Cores - 2\n- Storage - 16GB\n\n> Warning 🚨 - The framework combines a number of open source and custom tools and runs them in parallel, hence the framework is CPU intensive and is recommended to run the framework on a dedicated VM.  \n> The ``-tc`` option controls the parallel processing. If you run it from a machine with low configuration, set the -tc to 1 or 2. If you have a machine with a higher configuration, you can increase the -tc count. \n\n### Docker \n\nSetup Video - [Click Here](https://www.youtube.com/watch?v=3PCRIJEOTWo)\n\nClone the Mantis repository \n\n```\ngit clone https://github.com/PhonePe/mantis.git\n```\n\ncd into the Mantis directory    \n\n```\ncd mantis/setup/docker\n```\n\nRun the respective docker setup file based on your OS\n\n```\n./docker-setup-macos.sh\n\n./docker-setup-ubuntu.sh\n```\n\nFor uninstalling Mantis (remove all the resources created by installation), run the following command in the same directory\n\n```\ndocker compose down\n```",
+        "plainText": "Mantis supports multiple installation types. Installing Mantis via Docker would be a good start to get a hang of the framework. Considering that Mantis also includes MongoDB and AppSmith, we have provided a shell script that installs all the components. ### Minimum System Requirements (Single Machine Scan) 🖥️ - Supported OS: Ubuntu, macOS - RAM - 4GB - Cores - 2 - Storage - 16GB > Warning 🚨 - The framework combines a number of open source and custom tools and runs them in parallel, hence the framework is CPU intensive and is recommended to run the framework on a dedicated VM. > The -tc option controls the parallel processing. If you run it from a machine with low configuration, set the -tc to 1 or 2. If you have a machine with a higher configuration, you can increase the -tc count. ### Docker Setup Video - Click Here Clone the Mantis repository git clone https://github.com/PhonePe/mantis.git cd into the Mantis directory cd mantis/setup/docker Run the respective docker setup file based on your OS ./docker-setup-macos.sh ./docker-setup-ubuntu.sh For uninstalling Mantis (remove all the resources created by installation), run the following command in the same directory docker compose down"
+      },
+      {
+        "title": "Minimum System Requirements (Single Machine Scan) 🖥️",
+        "level": 3,
+        "markdown": "- Supported OS: Ubuntu, macOS\n- RAM - 4GB\n- Cores - 2\n- Storage - 16GB\n\n> Warning 🚨 - The framework combines a number of open source and custom tools and runs them in parallel, hence the framework is CPU intensive and is recommended to run the framework on a dedicated VM.  \n> The ``-tc`` option controls the parallel processing. If you run it from a machine with low configuration, set the -tc to 1 or 2. If you have a machine with a higher configuration, you can increase the -tc count.",
+        "plainText": "- Supported OS: Ubuntu, macOS - RAM - 4GB - Cores - 2 - Storage - 16GB > Warning 🚨 - The framework combines a number of open source and custom tools and runs them in parallel, hence the framework is CPU intensive and is recommended to run the framework on a dedicated VM. > The -tc option controls the parallel processing. If you run it from a machine with low configuration, set the -tc to 1 or 2. If you have a machine with a higher configuration, you can increase the -tc count."
+      },
+      {
+        "title": "Docker",
+        "level": 3,
+        "markdown": "Setup Video - [Click Here](https://www.youtube.com/watch?v=3PCRIJEOTWo)\n\nClone the Mantis repository \n\n```\ngit clone https://github.com/PhonePe/mantis.git\n```\n\ncd into the Mantis directory    \n\n```\ncd mantis/setup/docker\n```\n\nRun the respective docker setup file based on your OS\n\n```\n./docker-setup-macos.sh\n\n./docker-setup-ubuntu.sh\n```\n\nFor uninstalling Mantis (remove all the resources created by installation), run the following command in the same directory\n\n```\ndocker compose down\n```",
+        "plainText": "Setup Video - Click Here Clone the Mantis repository git clone https://github.com/PhonePe/mantis.git cd into the Mantis directory cd mantis/setup/docker Run the respective docker setup file based on your OS ./docker-setup-macos.sh ./docker-setup-ubuntu.sh For uninstalling Mantis (remove all the resources created by installation), run the following command in the same directory docker compose down"
+      },
+      {
+        "title": "Dashboard Setup 📊",
+        "level": 2,
+        "markdown": "Once the docker setup is complete, please run a scan and follow the below instructions to setup the dashboard.\n\n> Warning 🚨 - Run atleast one scan before setting up dashboard using the command\n\n```shell\nmantis onboard -o org_name -t example.in   \n```\n\n- The dashboard will be accessible at http://mantis.dashboard:1337\n- Once you access this dashboard URL, you should be prompted to create an AppSmith account.\n- Remember/bookmark this base [url](http://mantis.dashboard:1337) as AppSmith uses a multi-application construct with \"My first application\" as the default.  We will be importing the appropriate Application and Pages in the following steps.\n- Navigate to [Applications](http://localhost:1337/applications) with the \"a_\" icon on the upper left or using the link included.\n- In the upper right of the Applications page, there is an orange button \"Create new\" as well as 3 dots, click the orange \"Create new\" button to expand a drop-down.\n- The drop-down menu has 3 items: \"Application\", \"Templates\", and \"Import\" ... select \"Import\" by clicking it.\n- From there, import the template JSON file.  It is located in the cloned repo: in the dashboard_templates folder. (`mantis\\dashboard_templates\\Mantis Dashboard.json`)\n- You will be asked to enter db information for the included MongoDB that was created. Enter the following:\n    - host - mantis.db\n    - port - 27017\n    - default db - mantis\n- By default this places you in \"edit mode\" for the application layout.  To view the application and your results from the previous scan, in the upper right of the screen click the \"Deploy\" button.  It has a small rocket icon next to it.  This should launch a new tab/window where you can navigate through the results of your scan(s).\n\n### Assets \n\n<img src=\"./images/Assets.png\">\n\n### Vulnerabilities\n\n<img src=\"./images/Vulnerabilities.png\">",
+        "plainText": "Once the docker setup is complete, please run a scan and follow the below instructions to setup the dashboard. > Warning 🚨 - Run atleast one scan before setting up dashboard using the command shell mantis onboard -o org_name -t example.in - The dashboard will be accessible at http://mantis.dashboard:1337 - Once you access this dashboard URL, you should be prompted to create an AppSmith account. - Remember/bookmark this base url as AppSmith uses a multi-application construct with \"My first application\" as the default. We will be importing the appropriate Application and Pages in the following steps. - Navigate to Applications with the \"a_\" icon on the upper left or using the link included. - In the upper right of the Applications page, there is an orange button \"Create new\" as well as 3 dots, click the orange \"Create new\" button to expand a drop-down. - The drop-down menu has 3 items: \"Application\", \"Templates\", and \"Import\" ... select \"Import\" by clicking it. - From there, import the template JSON file. It is located in the cloned repo: in the dashboard_templates folder. (mantis\\dashboard_templates\\Mantis Dashboard.json) - You will be asked to enter db information for the included MongoDB that was created. Enter the following: - host - mantis.db - port - 27017 - default db - mantis - By default this places you in \"edit mode\" for the application layout. To view the application and your results from the previous scan, in the upper right of the screen click the \"Deploy\" button. It has a small rocket icon next to it. This should launch a new tab/window where you can navigate through the results of your scan(s). ### Assets ### Vulnerabilities"
+      },
+      {
+        "title": "Assets",
+        "level": 3,
+        "markdown": "<img src=\"./images/Assets.png\">",
+        "plainText": ""
+      },
+      {
+        "title": "Vulnerabilities",
+        "level": 3,
+        "markdown": "<img src=\"./images/Vulnerabilities.png\">",
+        "plainText": ""
+      },
+      {
+        "title": "Command Line Options 🖥️",
+        "level": 2,
+        "markdown": "```\n\n  usage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.org\n        mantis onboard -o example_org -f file.txt\n\n        SCAN:\n\n        mantis scan -o example_org\n        mantis scan -o example_org -a example_app\n            \n\noptions:\n  -h, --help      list command line options\n\nsubparser:\n  {onboard,scan}\n    onboard       Onboard a target\n    scan          Scan an org\n```\n\n```\nusage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.tld\n        mantis onboard -o example_org -f file.txt\n\n            \n\noptions:\n  -h, --help            show this help message and exit\n  -t HOST, --host HOST  top level domain to scan\n  -f FILE_NAME, --file_input FILE_NAME\n                        path to file containing any combination of TLD, subdomain, IP-range, IP-CIDR\n  -w WORKFLOW, --workflow WORKFLOW\n                        workflow to be executed as specified in config file\n  -o ORG, --org ORG     name of the organisation\n  -a APP, --app APP     scan only subdomains that belong to an app\n  -p, --passive         run passive port scan\n  -s, --stale           mark domains as stale (domains purchased but not in use)\n  -i, --ignore_stale    ignore stale domains during scan\n  -tc THREAD_COUNT, --thread_count THREAD_COUNT\n                        thread count, default 10\n  -r, --use_ray         use ray framework for distributed scans\n  -n NUM_ACTORS, --num_actors NUM_ACTORS\n                        number of ray actors, default 10\n  -d, --delete_logs     delete logs of previous scans\n  -v, --verbose         print debug logs\n  -aws AWS_PROFILES, --aws_profiles AWS_PROFILES\n                        List of comma separated aws profiles for Route53\n  --sub                 Subdomain to onboard and scan\n\n```",
+        "plainText": "usage: ONBOARD: (First time scan, Run this !!) mantis onboard -o example_org -t example.org mantis onboard -o example_org -f file.txt SCAN: mantis scan -o example_org mantis scan -o example_org -a example_app options: -h, --help list command line options subparser: {onboard,scan} onboard Onboard a target scan Scan an org usage: ONBOARD: (First time scan, Run this !!) mantis onboard -o example_org -t example.tld mantis onboard -o example_org -f file.txt options: -h, --help show this help message and exit -t HOST, --host HOST top level domain to scan -f FILE_NAME, --file_input FILE_NAME path to file containing any combination of TLD, subdomain, IP-range, IP-CIDR -w WORKFLOW, --workflow WORKFLOW workflow to be executed as specified in config file -o ORG, --org ORG name of the organisation -a APP, --app APP scan only subdomains that belong to an app -p, --passive run passive port scan -s, --stale mark domains as stale (domains purchased but not in use) -i, --ignore_stale ignore stale domains during scan -tc THREAD_COUNT, --thread_count THREAD_COUNT thread count, default 10 -r, --use_ray use ray framework for distributed scans -n NUM_ACTORS, --num_actors NUM_ACTORS number of ray actors, default 10 -d, --delete_logs delete logs of previous scans -v, --verbose print debug logs -aws AWS_PROFILES, --aws_profiles AWS_PROFILES List of comma separated aws profiles for Route53 --sub Subdomain to onboard and scan"
+      },
+      {
+        "title": "Run a scan 🔍",
+        "level": 2,
+        "markdown": "You want to onboard an org with its TLDs/IPs/IP-CIDRs/IP Range for the first time, use the onboard mode. This runs the scan on the default workflow.\n\n#### TLD\n\n```shell\nmantis onboard -o org_name -t example.in   \n```\n#### IP\n\n```shell\nmantis onboard -o org_name -t 10.123.123.12\n```\n\n#### IP-Range\n\n```shell\nmantis onboard -o org_name -t 203.0.113.0-10\n```\n\n#### IP-CIDR\n\n```shell\nmantis onboard -o org_name -t 203.0.113.0/24\n```\n\n### Onboard Known Assets and Scan\n```shell\nmantis onboard -o org_name -f input.txt\n```\n\n### Add a new subdomain to existing org\n```shell\nmantis onboard -o org_name -t subdomain.example.in --sub\n```\n\n### Scan on all assets belonging to an organisation\n\nNow that you have onboarded, you just need to run scheduled scans for an org, you can just use the scan mode\n\n```shell\nmantis scan -o org_name\n```\n\n### Scan on all assets belonging to an organisation and app\n\n```shell\n mantis scan -o org_name -a app_name\n```\n\n### Scan an existing subdomain for an org\n\n```shell\nmantis scan -o org_name --sub subdomain.example.in\n```",
+        "plainText": "You want to onboard an org with its TLDs/IPs/IP-CIDRs/IP Range for the first time, use the onboard mode. This runs the scan on the default workflow. #### TLD shell mantis onboard -o org_name -t example.in #### IP shell mantis onboard -o org_name -t 10.123.123.12 #### IP-Range shell mantis onboard -o org_name -t 203.0.113.0-10 #### IP-CIDR shell mantis onboard -o org_name -t 203.0.113.0/24 ### Onboard Known Assets and Scan shell mantis onboard -o org_name -f input.txt ### Add a new subdomain to existing org shell mantis onboard -o org_name -t subdomain.example.in --sub ### Scan on all assets belonging to an organisation Now that you have onboarded, you just need to run scheduled scans for an org, you can just use the scan mode shell mantis scan -o org_name ### Scan on all assets belonging to an organisation and app shell mantis scan -o org_name -a app_name ### Scan an existing subdomain for an org shell mantis scan -o org_name --sub subdomain.example.in"
+      },
+      {
+        "title": "TLD",
+        "level": 4,
+        "markdown": "```shell\nmantis onboard -o org_name -t example.in   \n```",
+        "plainText": "shell mantis onboard -o org_name -t example.in"
+      },
+      {
+        "title": "IP",
+        "level": 4,
+        "markdown": "```shell\nmantis onboard -o org_name -t 10.123.123.12\n```",
+        "plainText": "shell mantis onboard -o org_name -t 10.123.123.12"
+      },
+      {
+        "title": "IP-Range",
+        "level": 4,
+        "markdown": "```shell\nmantis onboard -o org_name -t 203.0.113.0-10\n```",
+        "plainText": "shell mantis onboard -o org_name -t 203.0.113.0-10"
+      },
+      {
+        "title": "IP-CIDR",
+        "level": 4,
+        "markdown": "```shell\nmantis onboard -o org_name -t 203.0.113.0/24\n```",
+        "plainText": "shell mantis onboard -o org_name -t 203.0.113.0/24"
+      },
+      {
+        "title": "Onboard Known Assets and Scan",
+        "level": 3,
+        "markdown": "```shell\nmantis onboard -o org_name -f input.txt\n```",
+        "plainText": "shell mantis onboard -o org_name -f input.txt"
+      },
+      {
+        "title": "Add a new subdomain to existing org",
+        "level": 3,
+        "markdown": "```shell\nmantis onboard -o org_name -t subdomain.example.in --sub\n```",
+        "plainText": "shell mantis onboard -o org_name -t subdomain.example.in --sub"
+      },
+      {
+        "title": "Scan on all assets belonging to an organisation",
+        "level": 3,
+        "markdown": "Now that you have onboarded, you just need to run scheduled scans for an org, you can just use the scan mode\n\n```shell\nmantis scan -o org_name\n```",
+        "plainText": "Now that you have onboarded, you just need to run scheduled scans for an org, you can just use the scan mode shell mantis scan -o org_name"
+      },
+      {
+        "title": "Scan on all assets belonging to an organisation and app",
+        "level": 3,
+        "markdown": "```shell\n mantis scan -o org_name -a app_name\n```",
+        "plainText": "shell mantis scan -o org_name -a app_name"
+      },
+      {
+        "title": "Scan an existing subdomain for an org",
+        "level": 3,
+        "markdown": "```shell\nmantis scan -o org_name --sub subdomain.example.in\n```",
+        "plainText": "shell mantis scan -o org_name --sub subdomain.example.in"
+      },
+      {
+        "title": "How to contribute ?",
+        "level": 2,
+        "markdown": "If you want to contribute to this project:\n\n* Submit an issue if you found a bug, or a have a feature request.\n* Make a Pull Request from dev branch if you want to improve the code.",
+        "plainText": "If you want to contribute to this project: * Submit an issue if you found a bug, or a have a feature request. * Make a Pull Request from dev branch if you want to improve the code."
+      },
+      {
+        "title": "Need Help ? 🙋‍♂️",
+        "level": 2,
+        "markdown": "* Take a look at our [documentation](https://phonepe.github.io/mantis/)\n* Please use [Mantis Discussions](https://github.com/PhonePe/mantis/discussions) forum for all your queries\n* Please join our [discord channel](https://discord.gg/uJV8Y3uSGu)",
+        "plainText": "* Take a look at our documentation * Please use Mantis Discussions forum for all your queries * Please join our discord channel"
+      },
+      {
+        "title": "Credits 🎖",
+        "level": 2,
+        "markdown": "**Development** - Prateek Thakare  \n**Recon Tools Design/Launch scripts** - Bharath Kumar  \n**Secret Scanning** - Hitesh Kumar, Saddam Hussain  \n**Dashboard** - Saddam Hussain  \n**Design Suggestions** - Dhruv Shekhawat, Santanu Sinha  \n**Framework Design** - Praveen Kanniah  \n\n**Special Thanks** - Ankur Bhargava",
+        "plainText": "**Development** - Prateek Thakare **Recon Tools Design/Launch scripts** - Bharath Kumar **Secret Scanning** - Hitesh Kumar, Saddam Hussain **Dashboard** - Saddam Hussain **Design Suggestions** - Dhruv Shekhawat, Santanu Sinha **Framework Design** - Praveen Kanniah **Special Thanks** - Ankur Bhargava"
+      },
+      {
+        "title": "Contributors",
+        "level": 2,
+        "markdown": "<p align=\"left\">\n<a href=\"https://github.com/phonepe/mantis/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=phonepe/mantis&max=500\">\n</a>\n</p>",
+        "plainText": ""
+      },
+      {
+        "title": "Disclaimer",
+        "level": 2,
+        "markdown": "Usage of this program for attacking targets without consent is illegal. It is the user's responsibility to obey all applicable laws. The developer assumes no liability and is not responsible for any misuse or damage caused by this program. Please use responsibly.\n\nThe material contained in this repository is licensed under Apache2.",
+        "plainText": "Usage of this program for attacking targets without consent is illegal. It is the user's responsibility to obey all applicable laws. The developer assumes no liability and is not responsible for any misuse or damage caused by this program. Please use responsibly. The material contained in this repository is licensed under Apache2."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "git clone https://github.com/PhonePe/mantis.git",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "cd mantis/setup/docker",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "./docker-setup-macos.sh\n\n./docker-setup-ubuntu.sh",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "docker compose down",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t example.in   ",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "\n  usage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.org\n        mantis onboard -o example_org -f file.txt\n\n        SCAN:\n\n        mantis scan -o example_org\n        mantis scan -o example_org -a example_app\n            \n\noptions:\n  -h, --help      list command line options\n\nsubparser:\n  {onboard,scan}\n    onboard       Onboard a target\n    scan          Scan an org",
+        "lineStart": 132,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "usage: \n        ONBOARD: (First time scan, Run this !!)\n\n        mantis onboard -o example_org -t example.tld\n        mantis onboard -o example_org -f file.txt\n\n            \n\noptions:\n  -h, --help            show this help message and exit\n  -t HOST, --host HOST  top level domain to scan\n  -f FILE_NAME, --file_input FILE_NAME\n                        path to file containing any combination of TLD, subdomain, IP-range, IP-CIDR\n  -w WORKFLOW, --workflow WORKFLOW\n                        workflow to be executed as specified in config file\n  -o ORG, --org ORG     name of the organisation\n  -a APP, --app APP     scan only subdomains that belong to an app\n  -p, --passive         run passive port scan\n  -s, --stale           mark domains as stale (domains purchased but not in use)\n  -i, --ignore_stale    ignore stale domains during scan\n  -tc THREAD_COUNT, --thread_count THREAD_COUNT\n                        thread count, default 10\n  -r, --use_ray         use ray framework for distributed scans\n  -n NUM_ACTORS, --num_actors NUM_ACTORS\n                        number of ray actors, default 10\n  -d, --delete_logs     delete logs of previous scans\n  -v, --verbose         print debug logs\n  -aws AWS_PROFILES, --aws_profiles AWS_PROFILES\n                        List of comma separated aws profiles for Route53\n  --sub                 Subdomain to onboard and scan\n",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t example.in   ",
+        "lineStart": 195,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t 10.123.123.12",
+        "lineStart": 200,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t 203.0.113.0-10",
+        "lineStart": 206,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t 203.0.113.0/24",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -f input.txt",
+        "lineStart": 217,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "shell",
+        "code": "mantis onboard -o org_name -t subdomain.example.in --sub",
+        "lineStart": 222,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "shell",
+        "code": "mantis scan -o org_name",
+        "lineStart": 230,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "shell",
+        "code": " mantis scan -o org_name -a app_name",
+        "lineStart": 236,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "shell",
+        "code": "mantis scan -o org_name --sub subdomain.example.in",
+        "lineStart": 242,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

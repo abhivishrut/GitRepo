@@ -1,0 +1,744 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-wechatpay-apiv3-wechatpay-go",
+    "slug": "wechatpay-apiv3-wechatpay-go",
+    "name": "wechatpay-go",
+    "owner": {
+      "name": "wechatpay-apiv3",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/51189857?v=4"
+    },
+    "fullName": "wechatpay-apiv3/wechatpay-go",
+    "repositoryUrl": "https://github.com/wechatpay-apiv3/wechatpay-go",
+    "officialWebsite": "https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/pages/index.shtml",
+    "shortDescription": "微信支付 APIv3 的官方 Go Library",
+    "fullDescription": "微信支付 APIv3 的官方 Go Library",
+    "repositoryType": "library",
+    "categoryId": "cat-apis-integrations",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "api-client",
+      "api-sdk",
+      "go",
+      "golang",
+      "library",
+      "sdk",
+      "wechatpay",
+      "wechatpay-apiv3",
+      "library-catalogue",
+      "apis-integrations"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/51189857?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/wechatpay-apiv3/wechatpay-go",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "微信支付 APIv3 的官方 Go Library",
+      "whatItDoes": "微信支付 APIv3 的官方 Go Library",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/wechatpay-apiv3/wechatpay-go#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "微信支付 APIv3 官方Go语言客户端代码库。 1. 接口 SDK。详见 接口介绍。 2. HTTP 客户端 core.Client，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。 3. 回调通知处理库 core/notify，支持微信支付回调通知的验签和解密。详见 回调通知验签与解密。 4. 证书下载、敏感信息加解密 等辅助能力。 当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 <= v0.2.2，升级前请参考 升级指南。 如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： go mod init go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。 先初始化一个 core.Client 实例，再向微信支付发送请求。 package main import ( \"context\" \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" \"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\" \"github.com/wechatpay-apiv3/wechatpay-go/utils\" ) func main() { var ( mchID string = \"190000****\" // 商户号 mchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\" // 商户证书序列号 mchAPIv3Key string = \"2ab9****************************\" // 商户APIv3密钥 ) // 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名 mchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\") if err != nil { log.Fatal(\"load merchant private key error\") } ctx := context.Background() // 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) if err != nil { log.Fatalf(\"new wechat pay client err:%s\", err) } // 发送请求，以下载微信支付平台证书为例 // https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml svc := certificates.CertificatesApiService{Client: client} resp, result, err := svc.DownloadCertificates(ctx) log.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp) } resp 是反序列化（UnmarshalJSON）后的应答。上例中是 services/certificates 包中的 *certificates.Certificate。 result 是 *core.APIResult 实例，包含了完整的请求报文 *http.Request 和应答报文 *http.Response。 + **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **",
+        "sourceUrl": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Go",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "api-client",
+        "api-sdk",
+        "go",
+        "golang",
+        "library",
+        "sdk",
+        "wechatpay",
+        "wechatpay-apiv3",
+        "library-catalogue",
+        "apis-integrations"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/wechatpay-apiv3/wechatpay-go/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 1289,
+      "forks": 151,
+      "watchers": 1289,
+      "openIssuesAndPullRequests": 33,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2025-07-07T08:16:46Z",
+      "createdAt": "2021-02-26T06:37:41Z",
+      "updatedAt": "2026-12-13T16:12:05Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/wechatpay-apiv3/wechatpay-go",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2025-07-07T08:16:46Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 33,
+      "securityAdvisoriesUrl": "https://github.com/wechatpay-apiv3/wechatpay-go/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/wechatpay-apiv3/wechatpay-go/contribute",
+      "issueReportingUrl": "https://github.com/wechatpay-apiv3/wechatpay-go/issues",
+      "pullRequestUrl": "https://github.com/wechatpay-apiv3/wechatpay-go/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "微信支付 APIv3 的官方 Go Library",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/wechatpay-apiv3/wechatpay-go",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream SECURITY.md",
+        "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/SECURITY.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/CODE_OF_CONDUCT.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-apis-integrations",
+      "githubTopic": "api-client",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "library",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "api-client",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aapi-client+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/README.md",
+      "readmeBytes": 20106,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 3,
+      "additionalDocumentPaths": [
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "CODE_OF_CONDUCT.md"
+      ],
+      "sectionCount": 32,
+      "codeExampleCount": 22,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "微信支付 API v3 Go SDK",
+      "readmeIntroduction": "微信支付 APIv3 官方Go语言客户端代码库。 1. 接口 SDK。详见 接口介绍。 2. HTTP 客户端 core.Client，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。 3. 回调通知处理库 core/notify，支持微信支付回调通知的验签和解密。详见 回调通知验签与解密。 4. 证书下载、敏感信息加解密 等辅助能力。 当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 <= v0.2.2，升级前请参考 升级指南。 如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： go mod init go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。 先初始化一个 core.Client 实例，再向微信支付发送请求。 package main import ( \"context\" \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" \"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\" \"github.com/wechatpay-apiv3/wechatpay-go/utils\" ) func main() { var ( mchID string = \"190000****\" // 商户号 mchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\" // 商户证书序列号 mchAPIv3Key string = \"2ab9****************************\" // 商户APIv3密钥 ) // 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名 mchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\") if err != nil { log.Fatal(\"load merchant private key error\") } ctx := context.Background() // 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) if err != nil { log.Fatalf(\"new wechat pay client err:%s\", err) } // 发送请求，以下载微信支付平台证书为例 // https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml svc := certificates.CertificatesApiService{Client: client} resp, result, err := svc.DownloadCertificates(ctx) log.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp) } resp 是反序列化（UnmarshalJSON）后的应答。上例中是 services/certificates 包中的 *certificates.Certificate。 result 是 *core.APIResult 实例，包含了完整的请求报文 *http.Request 和应答报文 *http.Response。 + **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+      "additionalDocuments": [
+        {
+          "name": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/SECURITY.md",
+          "contentPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+          "truncated": false
+        },
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+          "truncated": false
+        },
+        {
+          "name": "CODE_OF_CONDUCT.md",
+          "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/CODE_OF_CONDUCT.md",
+          "contentPath": "/api/v1/repositories/documentation/wechatpay-apiv3-wechatpay-go.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "微信支付 API v3 Go SDK",
+          "level": 1,
+          "markdown": "[![GoDoc](http://img.shields.io/badge/godoc-reference-blue.svg)](https://pkg.go.dev/github.com/wechatpay-apiv3/wechatpay-go)\n[![licence](https://badgen.net/github/license/wechatpay-apiv3/wechatpay-go)](https://github.com/wechatpay-apiv3/wechatpay-go/blob/main/LICENSE)\n\n[微信支付 APIv3](https://wechatpay-api.gitbook.io/wechatpay-api-v3/) 官方Go语言客户端代码库。\n\n## 功能介绍\n\n1. 接口 SDK。详见 [接口介绍](services)。\n2. HTTP 客户端 `core.Client`，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。\n3. 回调通知处理库 `core/notify`，支持微信支付回调通知的验签和解密。详见 [回调通知验签与解密](#回调通知的验签与解密)。\n4. 证书下载、[敏感信息加解密](#敏感信息加解密) 等辅助能力。\n\n### 兼容性\n\n当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 `<= v0.2.2`，升级前请参考 [升级指南](UPGRADING.md)。\n\n## 快速开始\n\n### 安装\n\n#### 1、使用 Go Modules 管理你的项目\n\n如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行：\n\n```shell\ngo mod init\n```\n\n#### 2、无需 clone 仓库中的代码，直接在项目目录中执行\n\n```shell\ngo get -u github.com/wechatpay-apiv3/wechatpay-go\n```\n\n来添加依赖，完成 `go.mod` 修改与 SDK 下载。\n\n### 发送请求\n\n先初始化一个 `core.Client` 实例，再向微信支付发送请求。\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"log\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/utils\"\n)\n\nfunc main() {\n\tvar (\n\t\tmchID                      string = \"190000****\"                                // 商户号\n\t\tmchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\"  // 商户证书序列号\n\t\tmchAPIv3Key                string = \"2ab9****************************\"          // 商户APIv3密钥\n\t)\n\n\t// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名\n\tmchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\")\n\tif err != nil {\n\t\tlog.Fatal(\"load merchant private key error\")\n\t}\n\n\tctx := context.Background()\n\t// 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\n\topts := []core.ClientOption{\n\t\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n\t}\n\tclient, err := core.NewClient(ctx, opts...)\n\tif err != nil {\n\t\tlog.Fatalf(\"new wechat pay client err:%s\", err)\n\t}\n\t\n\t// 发送请求，以下载微信支付平台证书为例\n\t// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml\n\tsvc := certificates.CertificatesApiService{Client: client}\n\tresp, result, err := svc.DownloadCertificates(ctx)\n\tlog.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp)\n}\n```\n\n`resp` 是反序列化（UnmarshalJSON）后的应答。上例中是 `services/certificates` 包中的 `*certificates.Certificate`。\n\n`result` 是 `*core.APIResult` 实例，包含了完整的请求报文 `*http.Request` 和应答报文 `*http.Response`。\n\n#### 名词解释\n\n+ **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 [商户 API 证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#shang-hu-api-zheng-shu) 。\n\n+ **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。\n\n> :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。\n\n+ **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 [获取平台证书列表](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#ping-tai-zheng-shu) 接口下载。\n+ **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 [如何查看证书序列号](https://wechatpay-api.gitbook.io/wechatpay-api-v3/chang-jian-wen-ti/zheng-shu-xiang-guan#ru-he-cha-kan-zheng-shu-xu-lie-hao) 。\n+ **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 `AES-256-GCM` 加密时使用的对称加密密钥。\n\n## 更多示例\n\n### 以 [JSAPI下单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_1.shtml) 为例\n\n```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n// 得到prepay_id，以及调起支付所需的参数和签名\nresp, result, err := svc.PrepayWithRequestPayment(ctx,\n\tjsapi.PrepayRequest{\n\t\tAppid:       core.String(\"wxd678efh567hg6787\"),\n\t\tMchid:       core.String(\"1900009191\"),\n\t\tDescription: core.String(\"Image形象店-深圳腾大-QQ公仔\"),\n\t\tOutTradeNo:  core.String(\"1217752501201407033233368018\"),\n\t\tAttach:      core.String(\"自定义数据说明\"),\n\t\tNotifyUrl:   core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"),\n\t\tAmount: &jsapi.Amount{\n\t\t\tTotal: core.Int64(100),\n\t\t},\n\t\tPayer: &jsapi.Payer{\n\t\t\tOpenid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"),\n\t\t},\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n```\n\n### 以 [查询订单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_2.shtml) 为例\n\n```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n\nresp, result, err := svc.QueryOrderById(ctx,\n\tjsapi.QueryOrderByIdRequest{\n\t\tTransactionId: core.String(\"4200000985202103031441826014\"),\n\t\tMchid:         core.String(\"1900009191\"),\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n\n```\n\n### 以 [图片上传API](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter2_1_1.shtml) 为例\n\n```go\nimport (\n\t\"os\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/consts\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\"\n)\n\nfile, err := os.Open(\"resource/demo.jpg\")\ndefer file.Close()\nif err != nil {\n\treturn err\n}\n\nsvc := fileuploader.ImageUploader{Client: client}\nresp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG)\n\n```\n\n### 示例程序\n\n为了方便开发者快速上手，微信支付给每个服务生成了示例代码 `api_xx_example_test.go`。请按需查阅。例如：\n\n+ [api_jsapi_example_test.go](services/payments/jsapi/api_jsapi_example_test.go)\n+ [api_refunds_example_test.go](services/refunddomestic/api_refunds_example_test.go)\n\n## 发送 HTTP 请求\n\n如果 SDK 还未支持你需要的接口，使用 `core.Client` 的 `GET`、`POST` 等方法发送 HTTP 请求，而不用关注签名、验签等逻辑。\n\n以 [下载微信支付平台证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/jie-kou-wen-dang/ping-tai-zheng-shu) 为例：\n\n```go\nresult, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")\n```\n\n使用 `core.Client` 发送 HTTP 请求后会得到 `*core.APIResult` 实例。\n\n## 错误处理\n\n以下情况，SDK 发送请求会返回 `error`：\n\n+ HTTP 网络错误，如应答接收超时或网络连接失败\n+ 客户端失败，如生成签名失败\n+ 服务器端返回了**非** `2xx` HTTP 状态码\n+ 应答签名验证失败\n\n为了方便使用，SDK 将服务器返回的 `4xx` 和 `5xx` 错误，转换成了 `APIError`。\n\n```go\n// 错误处理示例\nresult, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")\nif err != nil {\n\tif core.IsAPIError(err, \"INVALID_REQUEST\") { \n\t\t// 处理无效请求 \n\t}\n\t// 处理的其他错误\n}\n```\n\n## 回调通知的验签与解密\n\n1. 使用微信支付平台证书（验签）和商户 APIv3 密钥（解密）初始化 `notify.Handler`\n2. 调用 `handler.ParseNotifyRequest` 验签，并解密报文。\n\n### 初始化\n\n+ 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。\n\n适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。\n\n```go\nctx := context.Background()\n// 1. 使用 `RegisterDownloaderWithPrivateKey` 注册下载器\nerr := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key)\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n+ 方法二：像 [发送请求](#发送请求) 那样使用 `WithWechatPayAutoAuthCipher` 初始化 `core.Client`，然后再用client进行接口调用。\n\n适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。\n\n```go\nctx := context.Background()\n// 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\nopts := []core.ClientOption{\n\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n}\nclient, err := core.NewClient(ctx, opts...)\t\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n// 4. 使用client进行接口调用\n// ...\n```\n\n+ 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 `Handler`。\n\n适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。\n\n```go\n// 1. 初始化商户API v3 Key及微信支付平台证书\nmchAPIv3Key := \"<your apiv3 key>\"\nwechatPayCert, err := utils.LoadCertificate(\"<your wechat pay certificate>\")\n// 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器\ncertificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert})\n// 3. 使用apiv3 key、证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n建议：为了正确使用平台证书下载管理器，你应阅读并理解 [如何使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器)。\n\n### 验签与解密\n\n将支付回调通知中的内容，解析为 `payments.Transaction`。\n\n```go\ntransaction := new(payments.Transaction)\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(transaction.TransactionId)\n```\n\n将 SDK 未支持的回调消息体，解析至 `map[string]interface{}`。\n\n```go\ncontent := make(map[string]interface{})\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(content)\n```\n\n## 敏感信息加解密\n\n为了保证通信过程中敏感信息字段（如用户的住址、银行卡号、手机号码等）的机密性，\n\n+ 微信支付要求加密上行的敏感信息\n+ 微信支付会加密下行的敏感信息\n\n详见 [接口规则 - 敏感信息加解密](https://wechatpay-api.gitbook.io/wechatpay-api-v3/qian-ming-zhi-nan-1/min-gan-xin-xi-jia-mi)。\n\n### （推荐）使用敏感信息加解密器\n\n敏感信息加解密器 `cipher.Cipher` 能根据 API 契约自动处理敏感信息：\n\n+ 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 `Wechatpay-Serial` 请求头\n+ 收到应答时，解密器自动解密敏感信息，开发者得到原文\n\n使用敏感信息加解密器，只需通过 `option.WithWechatPayCipher` 为 `core.Client` 添加加解密器：\n\n```go\nclient, err := core.NewClient(\n    context.Background(),\n// 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书\n    option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n    option.WithWechatPayCipher(\n        encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)),\n        decryptors.NewWechatPayDecryptor(mchPrivateKey),\n    ),\n)\n```\n\n### 使用加解密算法工具包\n\n#### 步骤一：获取微信支付平台证书\n\n请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 [使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器) 获取微信支付平台证书，或者 [下载平台证书](FAQ.md#如何下载微信支付平台证书)。\n\n#### 步骤二：加解密\n\n使用工具包 [utils](utils) 中的函数，手动对敏感信息加解密。\n\n```go\npackage utils\n\n// EncryptOAEPWithPublicKey 使用公钥加密\nfunc EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error)\n// EncryptOAEPWithCertificate 使用证书中的公钥加密\nfunc EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error)\n\n// DecryptOAEP 使用私钥解密\nfunc DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error)\n```\n\n[rsa_crypto_test.go](utils/rsa_crypto_test.go) 中演示了如何使用以上函数做敏感信息加解密。\n\n#### 步骤三：设置 `Wechatpay-Serial` 请求头\n\n请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 `Wechatpay-Serial`。该序列号用于告知微信支付加密使用的证书。\n\n使用 `core.Client` 的 `Request` 方法来传输自定义 HTTPHeader。\n\n```go\n// Request 向微信支付发送请求\n//\n// 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容\n// 特别地，如果需要为当前请求设置 Header，应使用本方法\nfunc (client *Client) Request(\n\tctx context.Context,\n\tmethod, requestPath string,\n\theaderParams http.Header,\n\tqueryParams url.Values,\n\tpostBody interface{},\n\tcontentType string,\n) (result *APIResult, err error)\n\n// 示例代码\n// 微信支付平台证书序列号，对应加密使用的私钥\nheader.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\")\nresult, err := client.Request(\n\tctx,\n\t\"POST\",\n\t\"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\",\n\theader,\n\tnil,\n\tbody,\n\t\"application/json\")\n\n```\n\n## 自定义签名生成器与验证器\n\n当默认的本地签名和验签方式不适合你的系统时，实现 `Signer` 或者 `Verifier` 来定制签名和验签。\n\n比如，你把商户私钥集中存储，业务系统通过远程调用获得请求签名。\n\n```golang\n// 签名器\ntype CustomSigner struct {\n}\n\nfunc (s *CustomSigner) Sign(ctx context.Context, message string) (*auth.SignatureResult, error) {\n    // TODO: 远程调用获取签名信息\n    return &auth.SignatureResult{MchID: \"xxx\", MchCertificateSerialNo: \"xxx\", Signature: \"xxx\"}, nil\n}\n\n// 校验器\ntype CustomVerifier struct {\n}\n\nfunc (v *CustomVerifier) Verify(ctx context.Context, serial, message, signature string) error {\n    // TODO: 远程调用验签\n    return nil\n}\n```\n\n当你需要使用自定的签名器和校验器时，这样创建客户端\n\n```golang\npackage core_test\n\nimport (\n\t\"context\"\n\n\t\"path/to/your/custom_signer\"\n\t\"path/to/your/custom_verifier\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/credentials\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/validators\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n)\n\nfunc NewCustomClient(ctx context.Context, mchID string) (*core.Client, error) {\n\tsigner := &custom_signer.CustomSigner{\n\t\t// ... \n\t}\n\tverifier := &custom_verifier.CustomVerifier{\n\t\t// ...\n\t}\n\n\topts := []core.ClientOption{\n\t\toption.WithSigner(signer),\n\t\toption.WithVerifier(verifier),\n\t}\n\n\treturn core.NewClient(ctx, opts...)\n}\n```\n\n### 使用公钥验证微信支付签名\n\n如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。\n\n```go\nvar (\n\twechatpayPublicKeyID       string = \"00000000000000000000000000000000\"          // 微信支付公钥ID\n)\n\nwechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\")\nif err != nil {\n\tpanic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error()))\n}\n    \n// 初始化 Client\nopts := []core.ClientOption{\n\toption.WithWechatPayPublicKeyAuthCipher(\n\t\tmchID,\n\t\tmchCertificateSerialNumber, mchPrivateKey,\n\t\twechatpayPublicKeyID, wechatpayPublicKey),\n}\nclient, err := core.NewClient(ctx, opts...)\n\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key, \n\tverifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey))\n```\n\n如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。\n在切换期间，回调要同时支持使用平台证书和公钥的验签。 \n\n请参考下文，使用微信平台证书访问器和公钥一起初始化 `NotifyHandler`。\n\n```go\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key,\n\tverifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))\n```\n\n## 常见问题\n\n常见问题请见 [FAQ.md](FAQ.md)。\n\n## 如何参与开发\n\n微信支付欢迎来自社区的开发者贡献你们的想法和代码。请你在提交 PR 之前，先提一个对应的 issue 说明以下内容：\n\n+ 背景（如，遇到的问题）和目的\n+ **着重**说明你的想法\n+ 通过代码或者其他方式，简要的说明是如何实现的，或者它会是如何使用\n+ 是否影响现有的接口\n\n[#35](https://github.com/wechatpay-apiv3/wechatpay-go/issues/35) 是一个很好的参考。\n\n### 测试\n\n开发者提交的代码，应能通过本 SDK 所有的测试用例。\n\nSDK 在单元测试中使用了 [agiledragon/gomonkey](https://github.com/agiledragon/gomonkey) 和 [stretchr/testify](https://github.com/stretchr/testify)，测试前请确认相关的依赖。使用以下命令获取所有的依赖。\n\n```bash\ngo get -t -v\n```\n\n由于 `gomonkey` 的原因，在执行测试用例时需要携带参数 `-gcflags=all=-l`。使用以下命令发起测试。\n\n```bash\ngo test -gcflags=all=-l ./...\n```\n\n## 联系微信支付\n\n如果你发现了 BUG，或者需要的功能还未支持，或者有任何疑问、建议，欢迎通过 [issue](https://github.com/wechatpay-apiv3/wechatpay-go/issues) 反馈。\n\n也欢迎访问微信支付的 [开发者社区](https://developers.weixin.qq.com/community/pay)。\n\n### 帮助微信支付改进 SDK\n\n为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。\n您的反馈将对改进 SDK 大有帮助，[点击参与问卷调查](https://wj.qq.com/s2/8774719/ef10/)。",
+          "plainText": "微信支付 APIv3 官方Go语言客户端代码库。 ## 功能介绍 1. 接口 SDK。详见 接口介绍。 2. HTTP 客户端 core.Client，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。 3. 回调通知处理库 core/notify，支持微信支付回调通知的验签和解密。详见 回调通知验签与解密。 4. 证书下载、敏感信息加解密 等辅助能力。 ### 兼容性 当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 如何查看证书序列号 。 + **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 AES-256-GCM 加密时使用的对称加密密钥。 ## 更多示例 ### 以 JSAPI下单 为例 go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} // 得到prepay_id，以及调起支付所需的参数和签名 resp, result, err := svc.PrepayWithRequestPayment(ctx, jsapi.PrepayRequest{ Appid: core.String(\"wxd678efh567hg6787\"), Mchid: core.String(\"1900009191\"), Description: core.String(\"Image形象店-深圳腾大-QQ公仔\"), OutTradeNo: core.String(\"1217752501201407033233368018\"), Attach: core.String(\"自定义数据说明\"), NotifyUrl: core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"), Amount: &jsapi.Amount{ Total: core.Int64(100), }, Payer: &jsapi.Payer{ Openid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"), }, }, ) if err == nil { log.Println(resp) } else { log.Println(err) } ### 以 查询订单 为例 go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} resp, result, err := svc.QueryOrderById(ctx, jsapi.QueryOrderByIdRequest{ TransactionId: core.String(\"4200000985202103031441826014\"), Mchid: core.String(\"1900009191\"), }, ) if err == nil { log.Println(resp) } else { log.Println(err) } ### 以 图片上传API 为例 go import ( \"os\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/consts\" \"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\" ) file, err := os.Open(\"resource/demo.jpg\") defer file.Close() if err != nil { return err } svc := fileuploader.ImageUploader{Client: client} resp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG) ### 示例程序 为了方便开发者快速上手，微信支付给每个服务生成了示例代码 api_xx_example_test.go。请按需查阅。例如： + api_jsapi_example_test.go + api_refunds_example_test.go ## 发送 HTTP 请求 如果 SDK 还未支持你需要的接口，使用 core.Client 的 GET、POST 等方法发送 HTTP 请求，而不用关注签名、验签等逻辑。 以 下载微信支付平台证书 为例： go result, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\") 使用 core.Client 发送 HTTP 请求后会得到 *core.APIResult 实例。 ## 错误处理 以下情况，SDK 发送请求会返回 error： + HTTP 网络错误，如应答接收超时或网络连接失败 + 客户端失败，如生成签名失败 + 服务器端返回了**非** 2xx HTTP 状态码 + 应答签名验证失败 为了方便使用，SDK 将服务器返回的 4xx 和 5xx 错误，转换成了 APIError。 go // 错误处理示例 result, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\") if err != nil { if core.IsAPIError(err, \"INVALID_REQUEST\") { // 处理无效请求 } // 处理的其他错误 } ## 回调通知的验签与解密 1. 使用微信支付平台证书（验签）和商户 APIv3 密钥（解密）初始化 notify.Handler 2. 调用 handler.ParseNotifyRequest 验签，并解密报文。 ### 初始化 + 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。 适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。 go ctx := context.Background() // 1. 使用 RegisterDownloaderWithPrivateKey 注册下载器 err := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) + 方法二：像 发送请求 那样使用 WithWechatPayAutoAuthCipher 初始化 core.Client，然后再用client进行接口调用。 适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。 go ctx := context.Background() // 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) // 4. 使用client进行接口调用 // ... + 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 Handler。 适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。 go // 1. 初始化商户API v3 Key及微信支付平台证书 mchAPIv3Key := \" \" wechatPayCert, err := utils.LoadCertificate(\" \") // 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器 certificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert}) // 3. 使用apiv3 key、证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) 建议：为了正确使用平台证书下载管理器，你应阅读并理解 如何使用平台证书下载管理器。 ### 验签与解密 将支付回调通知中的内容，解析为 payments.Transaction。 go transaction := new(payments.Transaction) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(transaction.TransactionId) 将 SDK 未支持的回调消息体，解析至 map[string]interface{}。 go content := make(map[string]interface{}) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(content) ## 敏感信息加解密 为了保证通信过程中敏感信息字段（如用户的住址、银行卡号、手机号码等）的机密性， + 微信支付要求加密上行的敏感信息 + 微信支付会加密下行的敏感信息 详见 接口规则 - 敏感信息加解密。 ### （推荐）使用敏感信息加解密器 敏感信息加解密器 cipher.Cipher 能根据 API 契约自动处理敏感信息： + 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 Wechatpay-Serial 请求头 + 收到应答时，解密器自动解密敏感信息，开发者得到原文 使用敏感信息加解密器，只需通过 option.WithWechatPayCipher 为 core.Client 添加加解密器： go client, err := core.NewClient( context.Background(), // 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书 option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), option.WithWechatPayCipher( encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)), decryptors.NewWechatPayDecryptor(mchPrivateKey), ), ) ### 使用加解密算法工具包 #### 步骤一：获取微信支付平台证书 请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 使用平台证书下载管理器 获取微信支付平台证书，或者 下载平台证书。 #### 步骤二：加解密 使用工具包 utils 中的函数，手动对敏感信息加解密。 go package utils // EncryptOAEPWithPublicKey 使用公钥加密 func EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error) // EncryptOAEPWithCertificate 使用证书中的公钥加密 func EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error) // DecryptOAEP 使用私钥解密 func DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error) rsa_crypto_test.go 中演示了如何使用以上函数做敏感信息加解密。 #### 步骤三：设置 Wechatpay-Serial 请求头 请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 Wechatpay-Serial。该序列号用于告知微信支付加密使用的证书。 使用 core.Client 的 Request 方法来传输自定义 HTTPHeader。 go // Request 向微信支付发送请求 // // 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容 // 特别地，如果需要为当前请求设置 Header，应使用本方法 func (client *Client) Request( ctx context.Context, method, requestPath string, headerParams http.Header, queryParams url.Values, postBody interface{}, contentType string, ) (result *APIResult, err error) // 示例代码 // 微信支付平台证书序列号，对应加密使用的私钥 header.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\") result, err := client.Request( ctx, \"POST\", \"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\", header, nil, body, \"application/json\") ## 自定义签名生成器与验证器 当默认的本地签名和验签方式不适合你的系统时，实现 Signer 或者 Verifier 来定制签名和验签。 比如，你把商户私钥集中存储，业务系统通过远程调用获得请求签名。 golang // 签名器 type CustomSigner struct { } func (s *CustomSigner) Sign(ctx context.Context, message string) (*auth.SignatureResult, error) { // TODO: 远程调用获取签名信息 return &auth.SignatureResult{MchID: \"xxx\", MchCertificateSerialNo: \"xxx\", Signature: \"xxx\"}, nil } // 校验器 type CustomVerifier struct { } func (v *CustomVerifier) Verify(ctx context.Context, serial, message, signature string) error { // TODO: 远程调用验签 return nil } 当你需要使用自定的签名器和校验器时，这样创建客户端 golang package core_test import ( \"context\" \"path/to/your/custom_signer\" \"path/to/your/custom_verifier\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/auth/credentials\" \"github.com/wechatpay-apiv3/wechatpay-go/core/auth/validators\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" ) func NewCustomClient(ctx context.Context, mchID string) (*core.Client, error) { signer := &custom_signer.CustomSigner{ // ... } verifier := &custom_verifier.CustomVerifier{ // ... } opts := []core.ClientOption{ option.WithSigner(signer), option.WithVerifier(verifier), } return core.NewClient(ctx, opts...) } ### 使用公钥验证微信支付签名 如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。 go var ( wechatpayPublicKeyID string = \"00000000000000000000000000000000\" // 微信支付公钥ID ) wechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\") if err != nil { panic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error())) } // 初始化 Client opts := []core.ClientOption{ option.WithWechatPayPublicKeyAuthCipher( mchID, mchCertificateSerialNumber, mchPrivateKey, wechatpayPublicKeyID, wechatpayPublicKey), } client, err := core.NewClient(ctx, opts...) // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey)) 如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。 在切换期间，回调要同时支持使用平台证书和公钥的验签。 请参考下文，使用微信平台证书访问器和公钥一起初始化 NotifyHandler。 go // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey)) ## 常见问题 常见问题请见 FAQ.md。 ## 如何参与开发 微信支付欢迎来自社区的开发者贡献你们的想法和代码。请你在提交 PR 之前，先提一个对应的 issue 说明以下内容： + 背景（如，遇到的问题）和目的 + **着重**说明你的想法 + 通过代码或者其他方式，简要的说明是如何实现的，或者它会是如何使用 + 是否影响现有的接口 #35 是一个很好的参考。 ### 测试 开发者提交的代码，应能通过本 SDK 所有的测试用例。 SDK 在单元测试中使用了 agiledragon/gomonkey 和 stretchr/testify，测试前请确认相关的依赖。使用以下命令获取所有的依赖。 bash go get -t -v 由于 gomonkey 的原因，在执行测试用例时需要携带参数 -gcflags=all=-l。使用以下命令发起测试。 bash go test -gcflags=all=-l ./... ## 联系微信支付 如果你发现了 BUG，或者需要的功能还未支持，或者有任何疑问、建议，欢迎通过 issue 反馈。 也欢迎访问微信支付的 开发者社区。 ### 帮助微信支付改进 SDK 为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。 您的反馈将对改进 SDK 大有帮助，点击参与问卷调查。"
+        },
+        {
+          "title": "功能介绍",
+          "level": 2,
+          "markdown": "1. 接口 SDK。详见 [接口介绍](services)。\n2. HTTP 客户端 `core.Client`，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。\n3. 回调通知处理库 `core/notify`，支持微信支付回调通知的验签和解密。详见 [回调通知验签与解密](#回调通知的验签与解密)。\n4. 证书下载、[敏感信息加解密](#敏感信息加解密) 等辅助能力。\n\n### 兼容性\n\n当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 `<= v0.2.2`，升级前请参考 [升级指南](UPGRADING.md)。",
+          "plainText": "1. 接口 SDK。详见 接口介绍。 2. HTTP 客户端 core.Client，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。 3. 回调通知处理库 core/notify，支持微信支付回调通知的验签和解密。详见 回调通知验签与解密。 4. 证书下载、敏感信息加解密 等辅助能力。 ### 兼容性 当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 <= v0.2.2，升级前请参考 升级指南。"
+        },
+        {
+          "title": "兼容性",
+          "level": 3,
+          "markdown": "当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 `<= v0.2.2`，升级前请参考 [升级指南](UPGRADING.md)。",
+          "plainText": "当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 <= v0.2.2，升级前请参考 升级指南。"
+        },
+        {
+          "title": "快速开始",
+          "level": 2,
+          "markdown": "### 安装\n\n#### 1、使用 Go Modules 管理你的项目\n\n如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行：\n\n```shell\ngo mod init\n```\n\n#### 2、无需 clone 仓库中的代码，直接在项目目录中执行\n\n```shell\ngo get -u github.com/wechatpay-apiv3/wechatpay-go\n```\n\n来添加依赖，完成 `go.mod` 修改与 SDK 下载。\n\n### 发送请求\n\n先初始化一个 `core.Client` 实例，再向微信支付发送请求。\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"log\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/utils\"\n)\n\nfunc main() {\n\tvar (\n\t\tmchID                      string = \"190000****\"                                // 商户号\n\t\tmchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\"  // 商户证书序列号\n\t\tmchAPIv3Key                string = \"2ab9****************************\"          // 商户APIv3密钥\n\t)\n\n\t// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名\n\tmchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\")\n\tif err != nil {\n\t\tlog.Fatal(\"load merchant private key error\")\n\t}\n\n\tctx := context.Background()\n\t// 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\n\topts := []core.ClientOption{\n\t\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n\t}\n\tclient, err := core.NewClient(ctx, opts...)\n\tif err != nil {\n\t\tlog.Fatalf(\"new wechat pay client err:%s\", err)\n\t}\n\t\n\t// 发送请求，以下载微信支付平台证书为例\n\t// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml\n\tsvc := certificates.CertificatesApiService{Client: client}\n\tresp, result, err := svc.DownloadCertificates(ctx)\n\tlog.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp)\n}\n```\n\n`resp` 是反序列化（UnmarshalJSON）后的应答。上例中是 `services/certificates` 包中的 `*certificates.Certificate`。\n\n`result` 是 `*core.APIResult` 实例，包含了完整的请求报文 `*http.Request` 和应答报文 `*http.Response`。\n\n#### 名词解释\n\n+ **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 [商户 API 证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#shang-hu-api-zheng-shu) 。\n\n+ **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。\n\n> :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。\n\n+ **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 [获取平台证书列表](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#ping-tai-zheng-shu) 接口下载。\n+ **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 [如何查看证书序列号](https://wechatpay-api.gitbook.io/wechatpay-api-v3/chang-jian-wen-ti/zheng-shu-xiang-guan#ru-he-cha-kan-zheng-shu-xu-lie-hao) 。\n+ **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 `AES-256-GCM` 加密时使用的对称加密密钥。",
+          "plainText": "### 安装 #### 1、使用 Go Modules 管理你的项目 如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： shell go mod init #### 2、无需 clone 仓库中的代码，直接在项目目录中执行 shell go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。 ### 发送请求 先初始化一个 core.Client 实例，再向微信支付发送请求。 go package main import ( \"context\" \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" \"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\" \"github.com/wechatpay-apiv3/wechatpay-go/utils\" ) func main() { var ( mchID string = \"190000****\" // 商户号 mchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\" // 商户证书序列号 mchAPIv3Key string = \"2ab9****************************\" // 商户APIv3密钥 ) // 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名 mchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\") if err != nil { log.Fatal(\"load merchant private key error\") } ctx := context.Background() // 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) if err != nil { log.Fatalf(\"new wechat pay client err:%s\", err) } // 发送请求，以下载微信支付平台证书为例 // https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml svc := certificates.CertificatesApiService{Client: client} resp, result, err := svc.DownloadCertificates(ctx) log.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp) } resp 是反序列化（UnmarshalJSON）后的应答。上例中是 services/certificates 包中的 *certificates.Certificate。 result 是 *core.APIResult 实例，包含了完整的请求报文 *http.Request 和应答报文 *http.Response。 #### 名词解释 + **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 如何查看证书序列号 。 + **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 AES-256-GCM 加密时使用的对称加密密钥。"
+        },
+        {
+          "title": "安装",
+          "level": 3,
+          "markdown": "#### 1、使用 Go Modules 管理你的项目\n\n如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行：\n\n```shell\ngo mod init\n```\n\n#### 2、无需 clone 仓库中的代码，直接在项目目录中执行\n\n```shell\ngo get -u github.com/wechatpay-apiv3/wechatpay-go\n```\n\n来添加依赖，完成 `go.mod` 修改与 SDK 下载。",
+          "plainText": "#### 1、使用 Go Modules 管理你的项目 如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： shell go mod init #### 2、无需 clone 仓库中的代码，直接在项目目录中执行 shell go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。"
+        },
+        {
+          "title": "1、使用 Go Modules 管理你的项目",
+          "level": 4,
+          "markdown": "如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行：\n\n```shell\ngo mod init\n```",
+          "plainText": "如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： shell go mod init"
+        },
+        {
+          "title": "2、无需 clone 仓库中的代码，直接在项目目录中执行",
+          "level": 4,
+          "markdown": "```shell\ngo get -u github.com/wechatpay-apiv3/wechatpay-go\n```\n\n来添加依赖，完成 `go.mod` 修改与 SDK 下载。",
+          "plainText": "shell go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。"
+        },
+        {
+          "title": "发送请求",
+          "level": 3,
+          "markdown": "先初始化一个 `core.Client` 实例，再向微信支付发送请求。\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"log\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/utils\"\n)\n\nfunc main() {\n\tvar (\n\t\tmchID                      string = \"190000****\"                                // 商户号\n\t\tmchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\"  // 商户证书序列号\n\t\tmchAPIv3Key                string = \"2ab9****************************\"          // 商户APIv3密钥\n\t)\n\n\t// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名\n\tmchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\")\n\tif err != nil {\n\t\tlog.Fatal(\"load merchant private key error\")\n\t}\n\n\tctx := context.Background()\n\t// 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\n\topts := []core.ClientOption{\n\t\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n\t}\n\tclient, err := core.NewClient(ctx, opts...)\n\tif err != nil {\n\t\tlog.Fatalf(\"new wechat pay client err:%s\", err)\n\t}\n\t\n\t// 发送请求，以下载微信支付平台证书为例\n\t// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml\n\tsvc := certificates.CertificatesApiService{Client: client}\n\tresp, result, err := svc.DownloadCertificates(ctx)\n\tlog.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp)\n}\n```\n\n`resp` 是反序列化（UnmarshalJSON）后的应答。上例中是 `services/certificates` 包中的 `*certificates.Certificate`。\n\n`result` 是 `*core.APIResult` 实例，包含了完整的请求报文 `*http.Request` 和应答报文 `*http.Response`。\n\n#### 名词解释\n\n+ **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 [商户 API 证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#shang-hu-api-zheng-shu) 。\n\n+ **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。\n\n> :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。\n\n+ **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 [获取平台证书列表](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#ping-tai-zheng-shu) 接口下载。\n+ **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 [如何查看证书序列号](https://wechatpay-api.gitbook.io/wechatpay-api-v3/chang-jian-wen-ti/zheng-shu-xiang-guan#ru-he-cha-kan-zheng-shu-xu-lie-hao) 。\n+ **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 `AES-256-GCM` 加密时使用的对称加密密钥。",
+          "plainText": "先初始化一个 core.Client 实例，再向微信支付发送请求。 go package main import ( \"context\" \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" \"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\" \"github.com/wechatpay-apiv3/wechatpay-go/utils\" ) func main() { var ( mchID string = \"190000****\" // 商户号 mchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\" // 商户证书序列号 mchAPIv3Key string = \"2ab9****************************\" // 商户APIv3密钥 ) // 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名 mchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\") if err != nil { log.Fatal(\"load merchant private key error\") } ctx := context.Background() // 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) if err != nil { log.Fatalf(\"new wechat pay client err:%s\", err) } // 发送请求，以下载微信支付平台证书为例 // https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml svc := certificates.CertificatesApiService{Client: client} resp, result, err := svc.DownloadCertificates(ctx) log.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp) } resp 是反序列化（UnmarshalJSON）后的应答。上例中是 services/certificates 包中的 *certificates.Certificate。 result 是 *core.APIResult 实例，包含了完整的请求报文 *http.Request 和应答报文 *http.Response。 #### 名词解释 + **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 如何查看证书序列号 。 + **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 AES-256-GCM 加密时使用的对称加密密钥。"
+        },
+        {
+          "title": "名词解释",
+          "level": 4,
+          "markdown": "+ **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 [商户 API 证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#shang-hu-api-zheng-shu) 。\n\n+ **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。\n\n> :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。\n\n+ **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 [获取平台证书列表](https://wechatpay-api.gitbook.io/wechatpay-api-v3/ren-zheng/zheng-shu#ping-tai-zheng-shu) 接口下载。\n+ **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 [如何查看证书序列号](https://wechatpay-api.gitbook.io/wechatpay-api-v3/chang-jian-wen-ti/zheng-shu-xiang-guan#ru-he-cha-kan-zheng-shu-xu-lie-hao) 。\n+ **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 `AES-256-GCM` 加密时使用的对称加密密钥。",
+          "plainText": "+ **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **证书序列号**。每个证书都有一个由 CA 颁发的唯一编号，即证书序列号。扩展阅读 如何查看证书序列号 。 + **微信支付 APIv3 密钥**，是在回调通知和微信支付平台证书下载接口中，为加强数据安全，对关键信息 AES-256-GCM 加密时使用的对称加密密钥。"
+        },
+        {
+          "title": "更多示例",
+          "level": 2,
+          "markdown": "### 以 [JSAPI下单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_1.shtml) 为例\n\n```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n// 得到prepay_id，以及调起支付所需的参数和签名\nresp, result, err := svc.PrepayWithRequestPayment(ctx,\n\tjsapi.PrepayRequest{\n\t\tAppid:       core.String(\"wxd678efh567hg6787\"),\n\t\tMchid:       core.String(\"1900009191\"),\n\t\tDescription: core.String(\"Image形象店-深圳腾大-QQ公仔\"),\n\t\tOutTradeNo:  core.String(\"1217752501201407033233368018\"),\n\t\tAttach:      core.String(\"自定义数据说明\"),\n\t\tNotifyUrl:   core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"),\n\t\tAmount: &jsapi.Amount{\n\t\t\tTotal: core.Int64(100),\n\t\t},\n\t\tPayer: &jsapi.Payer{\n\t\t\tOpenid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"),\n\t\t},\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n```\n\n### 以 [查询订单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_2.shtml) 为例\n\n```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n\nresp, result, err := svc.QueryOrderById(ctx,\n\tjsapi.QueryOrderByIdRequest{\n\t\tTransactionId: core.String(\"4200000985202103031441826014\"),\n\t\tMchid:         core.String(\"1900009191\"),\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n\n```\n\n### 以 [图片上传API](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter2_1_1.shtml) 为例\n\n```go\nimport (\n\t\"os\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/consts\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\"\n)\n\nfile, err := os.Open(\"resource/demo.jpg\")\ndefer file.Close()\nif err != nil {\n\treturn err\n}\n\nsvc := fileuploader.ImageUploader{Client: client}\nresp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG)\n\n```\n\n### 示例程序\n\n为了方便开发者快速上手，微信支付给每个服务生成了示例代码 `api_xx_example_test.go`。请按需查阅。例如：\n\n+ [api_jsapi_example_test.go](services/payments/jsapi/api_jsapi_example_test.go)\n+ [api_refunds_example_test.go](services/refunddomestic/api_refunds_example_test.go)",
+          "plainText": "### 以 JSAPI下单 为例 go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} // 得到prepay_id，以及调起支付所需的参数和签名 resp, result, err := svc.PrepayWithRequestPayment(ctx, jsapi.PrepayRequest{ Appid: core.String(\"wxd678efh567hg6787\"), Mchid: core.String(\"1900009191\"), Description: core.String(\"Image形象店-深圳腾大-QQ公仔\"), OutTradeNo: core.String(\"1217752501201407033233368018\"), Attach: core.String(\"自定义数据说明\"), NotifyUrl: core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"), Amount: &jsapi.Amount{ Total: core.Int64(100), }, Payer: &jsapi.Payer{ Openid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"), }, }, ) if err == nil { log.Println(resp) } else { log.Println(err) } ### 以 查询订单 为例 go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} resp, result, err := svc.QueryOrderById(ctx, jsapi.QueryOrderByIdRequest{ TransactionId: core.String(\"4200000985202103031441826014\"), Mchid: core.String(\"1900009191\"), }, ) if err == nil { log.Println(resp) } else { log.Println(err) } ### 以 图片上传API 为例 go import ( \"os\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/consts\" \"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\" ) file, err := os.Open(\"resource/demo.jpg\") defer file.Close() if err != nil { return err } svc := fileuploader.ImageUploader{Client: client} resp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG) ### 示例程序 为了方便开发者快速上手，微信支付给每个服务生成了示例代码 api_xx_example_test.go。请按需查阅。例如： + api_jsapi_example_test.go + api_refunds_example_test.go"
+        },
+        {
+          "title": "以 [JSAPI下单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_1.shtml) 为例",
+          "level": 3,
+          "markdown": "```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n// 得到prepay_id，以及调起支付所需的参数和签名\nresp, result, err := svc.PrepayWithRequestPayment(ctx,\n\tjsapi.PrepayRequest{\n\t\tAppid:       core.String(\"wxd678efh567hg6787\"),\n\t\tMchid:       core.String(\"1900009191\"),\n\t\tDescription: core.String(\"Image形象店-深圳腾大-QQ公仔\"),\n\t\tOutTradeNo:  core.String(\"1217752501201407033233368018\"),\n\t\tAttach:      core.String(\"自定义数据说明\"),\n\t\tNotifyUrl:   core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"),\n\t\tAmount: &jsapi.Amount{\n\t\t\tTotal: core.Int64(100),\n\t\t},\n\t\tPayer: &jsapi.Payer{\n\t\t\tOpenid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"),\n\t\t},\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n```",
+          "plainText": "go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} // 得到prepay_id，以及调起支付所需的参数和签名 resp, result, err := svc.PrepayWithRequestPayment(ctx, jsapi.PrepayRequest{ Appid: core.String(\"wxd678efh567hg6787\"), Mchid: core.String(\"1900009191\"), Description: core.String(\"Image形象店-深圳腾大-QQ公仔\"), OutTradeNo: core.String(\"1217752501201407033233368018\"), Attach: core.String(\"自定义数据说明\"), NotifyUrl: core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"), Amount: &jsapi.Amount{ Total: core.Int64(100), }, Payer: &jsapi.Payer{ Openid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"), }, }, ) if err == nil { log.Println(resp) } else { log.Println(err) }"
+        },
+        {
+          "title": "以 [查询订单](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter3_1_2.shtml) 为例",
+          "level": 3,
+          "markdown": "```go\nimport (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n\nresp, result, err := svc.QueryOrderById(ctx,\n\tjsapi.QueryOrderByIdRequest{\n\t\tTransactionId: core.String(\"4200000985202103031441826014\"),\n\t\tMchid:         core.String(\"1900009191\"),\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n\n```",
+          "plainText": "go import ( \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\" ) svc := jsapi.JsapiApiService{Client: client} resp, result, err := svc.QueryOrderById(ctx, jsapi.QueryOrderByIdRequest{ TransactionId: core.String(\"4200000985202103031441826014\"), Mchid: core.String(\"1900009191\"), }, ) if err == nil { log.Println(resp) } else { log.Println(err) }"
+        },
+        {
+          "title": "以 [图片上传API](https://pay.weixin.qq.com/wiki/doc/apiv3/apis/chapter2_1_1.shtml) 为例",
+          "level": 3,
+          "markdown": "```go\nimport (\n\t\"os\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/consts\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\"\n)\n\nfile, err := os.Open(\"resource/demo.jpg\")\ndefer file.Close()\nif err != nil {\n\treturn err\n}\n\nsvc := fileuploader.ImageUploader{Client: client}\nresp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG)\n\n```",
+          "plainText": "go import ( \"os\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/consts\" \"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\" ) file, err := os.Open(\"resource/demo.jpg\") defer file.Close() if err != nil { return err } svc := fileuploader.ImageUploader{Client: client} resp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG)"
+        },
+        {
+          "title": "示例程序",
+          "level": 3,
+          "markdown": "为了方便开发者快速上手，微信支付给每个服务生成了示例代码 `api_xx_example_test.go`。请按需查阅。例如：\n\n+ [api_jsapi_example_test.go](services/payments/jsapi/api_jsapi_example_test.go)\n+ [api_refunds_example_test.go](services/refunddomestic/api_refunds_example_test.go)",
+          "plainText": "为了方便开发者快速上手，微信支付给每个服务生成了示例代码 api_xx_example_test.go。请按需查阅。例如： + api_jsapi_example_test.go + api_refunds_example_test.go"
+        },
+        {
+          "title": "发送 HTTP 请求",
+          "level": 2,
+          "markdown": "如果 SDK 还未支持你需要的接口，使用 `core.Client` 的 `GET`、`POST` 等方法发送 HTTP 请求，而不用关注签名、验签等逻辑。\n\n以 [下载微信支付平台证书](https://wechatpay-api.gitbook.io/wechatpay-api-v3/jie-kou-wen-dang/ping-tai-zheng-shu) 为例：\n\n```go\nresult, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")\n```\n\n使用 `core.Client` 发送 HTTP 请求后会得到 `*core.APIResult` 实例。",
+          "plainText": "如果 SDK 还未支持你需要的接口，使用 core.Client 的 GET、POST 等方法发送 HTTP 请求，而不用关注签名、验签等逻辑。 以 下载微信支付平台证书 为例： go result, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\") 使用 core.Client 发送 HTTP 请求后会得到 *core.APIResult 实例。"
+        },
+        {
+          "title": "错误处理",
+          "level": 2,
+          "markdown": "以下情况，SDK 发送请求会返回 `error`：\n\n+ HTTP 网络错误，如应答接收超时或网络连接失败\n+ 客户端失败，如生成签名失败\n+ 服务器端返回了**非** `2xx` HTTP 状态码\n+ 应答签名验证失败\n\n为了方便使用，SDK 将服务器返回的 `4xx` 和 `5xx` 错误，转换成了 `APIError`。\n\n```go\n// 错误处理示例\nresult, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")\nif err != nil {\n\tif core.IsAPIError(err, \"INVALID_REQUEST\") { \n\t\t// 处理无效请求 \n\t}\n\t// 处理的其他错误\n}\n```",
+          "plainText": "以下情况，SDK 发送请求会返回 error： + HTTP 网络错误，如应答接收超时或网络连接失败 + 客户端失败，如生成签名失败 + 服务器端返回了**非** 2xx HTTP 状态码 + 应答签名验证失败 为了方便使用，SDK 将服务器返回的 4xx 和 5xx 错误，转换成了 APIError。 go // 错误处理示例 result, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\") if err != nil { if core.IsAPIError(err, \"INVALID_REQUEST\") { // 处理无效请求 } // 处理的其他错误 }"
+        },
+        {
+          "title": "回调通知的验签与解密",
+          "level": 2,
+          "markdown": "1. 使用微信支付平台证书（验签）和商户 APIv3 密钥（解密）初始化 `notify.Handler`\n2. 调用 `handler.ParseNotifyRequest` 验签，并解密报文。\n\n### 初始化\n\n+ 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。\n\n适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。\n\n```go\nctx := context.Background()\n// 1. 使用 `RegisterDownloaderWithPrivateKey` 注册下载器\nerr := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key)\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n+ 方法二：像 [发送请求](#发送请求) 那样使用 `WithWechatPayAutoAuthCipher` 初始化 `core.Client`，然后再用client进行接口调用。\n\n适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。\n\n```go\nctx := context.Background()\n// 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\nopts := []core.ClientOption{\n\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n}\nclient, err := core.NewClient(ctx, opts...)\t\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n// 4. 使用client进行接口调用\n// ...\n```\n\n+ 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 `Handler`。\n\n适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。\n\n```go\n// 1. 初始化商户API v3 Key及微信支付平台证书\nmchAPIv3Key := \"<your apiv3 key>\"\nwechatPayCert, err := utils.LoadCertificate(\"<your wechat pay certificate>\")\n// 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器\ncertificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert})\n// 3. 使用apiv3 key、证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n建议：为了正确使用平台证书下载管理器，你应阅读并理解 [如何使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器)。\n\n### 验签与解密\n\n将支付回调通知中的内容，解析为 `payments.Transaction`。\n\n```go\ntransaction := new(payments.Transaction)\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(transaction.TransactionId)\n```\n\n将 SDK 未支持的回调消息体，解析至 `map[string]interface{}`。\n\n```go\ncontent := make(map[string]interface{})\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(content)\n```",
+          "plainText": "1. 使用微信支付平台证书（验签）和商户 APIv3 密钥（解密）初始化 notify.Handler 2. 调用 handler.ParseNotifyRequest 验签，并解密报文。 ### 初始化 + 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。 适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。 go ctx := context.Background() // 1. 使用 RegisterDownloaderWithPrivateKey 注册下载器 err := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) + 方法二：像 发送请求 那样使用 WithWechatPayAutoAuthCipher 初始化 core.Client，然后再用client进行接口调用。 适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。 go ctx := context.Background() // 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) // 4. 使用client进行接口调用 // ... + 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 Handler。 适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。 go // 1. 初始化商户API v3 Key及微信支付平台证书 mchAPIv3Key := \" \" wechatPayCert, err := utils.LoadCertificate(\" \") // 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器 certificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert}) // 3. 使用apiv3 key、证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) 建议：为了正确使用平台证书下载管理器，你应阅读并理解 如何使用平台证书下载管理器。 ### 验签与解密 将支付回调通知中的内容，解析为 payments.Transaction。 go transaction := new(payments.Transaction) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(transaction.TransactionId) 将 SDK 未支持的回调消息体，解析至 map[string]interface{}。 go content := make(map[string]interface{}) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(content)"
+        },
+        {
+          "title": "初始化",
+          "level": 3,
+          "markdown": "+ 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。\n\n适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。\n\n```go\nctx := context.Background()\n// 1. 使用 `RegisterDownloaderWithPrivateKey` 注册下载器\nerr := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key)\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n+ 方法二：像 [发送请求](#发送请求) 那样使用 `WithWechatPayAutoAuthCipher` 初始化 `core.Client`，然后再用client进行接口调用。\n\n适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。\n\n```go\nctx := context.Background()\n// 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\nopts := []core.ClientOption{\n\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n}\nclient, err := core.NewClient(ctx, opts...)\t\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n// 4. 使用client进行接口调用\n// ...\n```\n\n+ 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 `Handler`。\n\n适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。\n\n```go\n// 1. 初始化商户API v3 Key及微信支付平台证书\nmchAPIv3Key := \"<your apiv3 key>\"\nwechatPayCert, err := utils.LoadCertificate(\"<your wechat pay certificate>\")\n// 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器\ncertificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert})\n// 3. 使用apiv3 key、证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n```\n\n建议：为了正确使用平台证书下载管理器，你应阅读并理解 [如何使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器)。",
+          "plainText": "+ 方法一（大多数场景）：先手动注册下载器，再获取微信平台证书访问器。 适用场景： 仅需要对回调通知验证签名并解密的场景。例如，基础支付的回调通知。 go ctx := context.Background() // 1. 使用 RegisterDownloaderWithPrivateKey 注册下载器 err := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) + 方法二：像 发送请求 那样使用 WithWechatPayAutoAuthCipher 初始化 core.Client，然后再用client进行接口调用。 适用场景：需要对回调通知验证签名并解密，并且后续需要使用 Client 的场景。例如，电子发票的回调通知，验签与解密后还需要通过 Client 调用用户填写抬头接口。 go ctx := context.Background() // 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) // 2. 获取商户号对应的微信支付平台证书访问器 certificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID) // 3. 使用证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) // 4. 使用client进行接口调用 // ... + 方法三：使用本地的微信支付平台证书和商户 APIv3 密钥初始化 Handler。 适用场景：首次通过工具下载平台证书到本地，后续使用本地管理的平台证书进行验签与解密。 go // 1. 初始化商户API v3 Key及微信支付平台证书 mchAPIv3Key := \" \" wechatPayCert, err := utils.LoadCertificate(\" \") // 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器 certificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert}) // 3. 使用apiv3 key、证书访问器初始化 notify.Handler handler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor)) 建议：为了正确使用平台证书下载管理器，你应阅读并理解 如何使用平台证书下载管理器。"
+        },
+        {
+          "title": "验签与解密",
+          "level": 3,
+          "markdown": "将支付回调通知中的内容，解析为 `payments.Transaction`。\n\n```go\ntransaction := new(payments.Transaction)\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(transaction.TransactionId)\n```\n\n将 SDK 未支持的回调消息体，解析至 `map[string]interface{}`。\n\n```go\ncontent := make(map[string]interface{})\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(content)\n```",
+          "plainText": "将支付回调通知中的内容，解析为 payments.Transaction。 go transaction := new(payments.Transaction) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(transaction.TransactionId) 将 SDK 未支持的回调消息体，解析至 map[string]interface{}。 go content := make(map[string]interface{}) notifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content) // 如果验签未通过，或者解密失败 if err != nil { fmt.Println(err) return } // 处理通知内容 fmt.Println(notifyReq.Summary) fmt.Println(content)"
+        },
+        {
+          "title": "敏感信息加解密",
+          "level": 2,
+          "markdown": "为了保证通信过程中敏感信息字段（如用户的住址、银行卡号、手机号码等）的机密性，\n\n+ 微信支付要求加密上行的敏感信息\n+ 微信支付会加密下行的敏感信息\n\n详见 [接口规则 - 敏感信息加解密](https://wechatpay-api.gitbook.io/wechatpay-api-v3/qian-ming-zhi-nan-1/min-gan-xin-xi-jia-mi)。\n\n### （推荐）使用敏感信息加解密器\n\n敏感信息加解密器 `cipher.Cipher` 能根据 API 契约自动处理敏感信息：\n\n+ 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 `Wechatpay-Serial` 请求头\n+ 收到应答时，解密器自动解密敏感信息，开发者得到原文\n\n使用敏感信息加解密器，只需通过 `option.WithWechatPayCipher` 为 `core.Client` 添加加解密器：\n\n```go\nclient, err := core.NewClient(\n    context.Background(),\n// 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书\n    option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n    option.WithWechatPayCipher(\n        encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)),\n        decryptors.NewWechatPayDecryptor(mchPrivateKey),\n    ),\n)\n```\n\n### 使用加解密算法工具包\n\n#### 步骤一：获取微信支付平台证书\n\n请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 [使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器) 获取微信支付平台证书，或者 [下载平台证书](FAQ.md#如何下载微信支付平台证书)。\n\n#### 步骤二：加解密\n\n使用工具包 [utils](utils) 中的函数，手动对敏感信息加解密。\n\n```go\npackage utils\n\n// EncryptOAEPWithPublicKey 使用公钥加密\nfunc EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error)\n// EncryptOAEPWithCertificate 使用证书中的公钥加密\nfunc EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error)\n\n// DecryptOAEP 使用私钥解密\nfunc DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error)\n```\n\n[rsa_crypto_test.go](utils/rsa_crypto_test.go) 中演示了如何使用以上函数做敏感信息加解密。\n\n#### 步骤三：设置 `Wechatpay-Serial` 请求头\n\n请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 `Wechatpay-Serial`。该序列号用于告知微信支付加密使用的证书。\n\n使用 `core.Client` 的 `Request` 方法来传输自定义 HTTPHeader。\n\n```go\n// Request 向微信支付发送请求\n//\n// 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容\n// 特别地，如果需要为当前请求设置 Header，应使用本方法\nfunc (client *Client) Request(\n\tctx context.Context,\n\tmethod, requestPath string,\n\theaderParams http.Header,\n\tqueryParams url.Values,\n\tpostBody interface{},\n\tcontentType string,\n) (result *APIResult, err error)\n\n// 示例代码\n// 微信支付平台证书序列号，对应加密使用的私钥\nheader.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\")\nresult, err := client.Request(\n\tctx,\n\t\"POST\",\n\t\"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\",\n\theader,\n\tnil,\n\tbody,\n\t\"application/json\")\n\n```",
+          "plainText": "为了保证通信过程中敏感信息字段（如用户的住址、银行卡号、手机号码等）的机密性， + 微信支付要求加密上行的敏感信息 + 微信支付会加密下行的敏感信息 详见 接口规则 - 敏感信息加解密。 ### （推荐）使用敏感信息加解密器 敏感信息加解密器 cipher.Cipher 能根据 API 契约自动处理敏感信息： + 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 Wechatpay-Serial 请求头 + 收到应答时，解密器自动解密敏感信息，开发者得到原文 使用敏感信息加解密器，只需通过 option.WithWechatPayCipher 为 core.Client 添加加解密器： go client, err := core.NewClient( context.Background(), // 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书 option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), option.WithWechatPayCipher( encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)), decryptors.NewWechatPayDecryptor(mchPrivateKey), ), ) ### 使用加解密算法工具包 #### 步骤一：获取微信支付平台证书 请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 使用平台证书下载管理器 获取微信支付平台证书，或者 下载平台证书。 #### 步骤二：加解密 使用工具包 utils 中的函数，手动对敏感信息加解密。 go package utils // EncryptOAEPWithPublicKey 使用公钥加密 func EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error) // EncryptOAEPWithCertificate 使用证书中的公钥加密 func EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error) // DecryptOAEP 使用私钥解密 func DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error) rsa_crypto_test.go 中演示了如何使用以上函数做敏感信息加解密。 #### 步骤三：设置 Wechatpay-Serial 请求头 请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 Wechatpay-Serial。该序列号用于告知微信支付加密使用的证书。 使用 core.Client 的 Request 方法来传输自定义 HTTPHeader。 go // Request 向微信支付发送请求 // // 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容 // 特别地，如果需要为当前请求设置 Header，应使用本方法 func (client *Client) Request( ctx context.Context, method, requestPath string, headerParams http.Header, queryParams url.Values, postBody interface{}, contentType string, ) (result *APIResult, err error) // 示例代码 // 微信支付平台证书序列号，对应加密使用的私钥 header.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\") result, err := client.Request( ctx, \"POST\", \"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\", header, nil, body, \"application/json\")"
+        },
+        {
+          "title": "（推荐）使用敏感信息加解密器",
+          "level": 3,
+          "markdown": "敏感信息加解密器 `cipher.Cipher` 能根据 API 契约自动处理敏感信息：\n\n+ 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 `Wechatpay-Serial` 请求头\n+ 收到应答时，解密器自动解密敏感信息，开发者得到原文\n\n使用敏感信息加解密器，只需通过 `option.WithWechatPayCipher` 为 `core.Client` 添加加解密器：\n\n```go\nclient, err := core.NewClient(\n    context.Background(),\n// 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书\n    option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n    option.WithWechatPayCipher(\n        encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)),\n        decryptors.NewWechatPayDecryptor(mchPrivateKey),\n    ),\n)\n```",
+          "plainText": "敏感信息加解密器 cipher.Cipher 能根据 API 契约自动处理敏感信息： + 发起请求时，开发者设置原文，加密器自动加密敏感信息，并设置 Wechatpay-Serial 请求头 + 收到应答时，解密器自动解密敏感信息，开发者得到原文 使用敏感信息加解密器，只需通过 option.WithWechatPayCipher 为 core.Client 添加加解密器： go client, err := core.NewClient( context.Background(), // 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书 option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), option.WithWechatPayCipher( encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)), decryptors.NewWechatPayDecryptor(mchPrivateKey), ), )"
+        },
+        {
+          "title": "使用加解密算法工具包",
+          "level": 3,
+          "markdown": "#### 步骤一：获取微信支付平台证书\n\n请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 [使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器) 获取微信支付平台证书，或者 [下载平台证书](FAQ.md#如何下载微信支付平台证书)。\n\n#### 步骤二：加解密\n\n使用工具包 [utils](utils) 中的函数，手动对敏感信息加解密。\n\n```go\npackage utils\n\n// EncryptOAEPWithPublicKey 使用公钥加密\nfunc EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error)\n// EncryptOAEPWithCertificate 使用证书中的公钥加密\nfunc EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error)\n\n// DecryptOAEP 使用私钥解密\nfunc DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error)\n```\n\n[rsa_crypto_test.go](utils/rsa_crypto_test.go) 中演示了如何使用以上函数做敏感信息加解密。\n\n#### 步骤三：设置 `Wechatpay-Serial` 请求头\n\n请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 `Wechatpay-Serial`。该序列号用于告知微信支付加密使用的证书。\n\n使用 `core.Client` 的 `Request` 方法来传输自定义 HTTPHeader。\n\n```go\n// Request 向微信支付发送请求\n//\n// 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容\n// 特别地，如果需要为当前请求设置 Header，应使用本方法\nfunc (client *Client) Request(\n\tctx context.Context,\n\tmethod, requestPath string,\n\theaderParams http.Header,\n\tqueryParams url.Values,\n\tpostBody interface{},\n\tcontentType string,\n) (result *APIResult, err error)\n\n// 示例代码\n// 微信支付平台证书序列号，对应加密使用的私钥\nheader.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\")\nresult, err := client.Request(\n\tctx,\n\t\"POST\",\n\t\"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\",\n\theader,\n\tnil,\n\tbody,\n\t\"application/json\")\n\n```",
+          "plainText": "#### 步骤一：获取微信支付平台证书 请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 使用平台证书下载管理器 获取微信支付平台证书，或者 下载平台证书。 #### 步骤二：加解密 使用工具包 utils 中的函数，手动对敏感信息加解密。 go package utils // EncryptOAEPWithPublicKey 使用公钥加密 func EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error) // EncryptOAEPWithCertificate 使用证书中的公钥加密 func EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error) // DecryptOAEP 使用私钥解密 func DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error) rsa_crypto_test.go 中演示了如何使用以上函数做敏感信息加解密。 #### 步骤三：设置 Wechatpay-Serial 请求头 请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 Wechatpay-Serial。该序列号用于告知微信支付加密使用的证书。 使用 core.Client 的 Request 方法来传输自定义 HTTPHeader。 go // Request 向微信支付发送请求 // // 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容 // 特别地，如果需要为当前请求设置 Header，应使用本方法 func (client *Client) Request( ctx context.Context, method, requestPath string, headerParams http.Header, queryParams url.Values, postBody interface{}, contentType string, ) (result *APIResult, err error) // 示例代码 // 微信支付平台证书序列号，对应加密使用的私钥 header.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\") result, err := client.Request( ctx, \"POST\", \"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\", header, nil, body, \"application/json\")"
+        },
+        {
+          "title": "步骤一：获取微信支付平台证书",
+          "level": 4,
+          "markdown": "请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 [使用平台证书下载管理器](FAQ.md#如何使用平台证书下载管理器) 获取微信支付平台证书，或者 [下载平台证书](FAQ.md#如何下载微信支付平台证书)。",
+          "plainText": "请求的敏感信息，使用微信支付平台证书中的公钥加密。推荐 使用平台证书下载管理器 获取微信支付平台证书，或者 下载平台证书。"
+        },
+        {
+          "title": "步骤二：加解密",
+          "level": 4,
+          "markdown": "使用工具包 [utils](utils) 中的函数，手动对敏感信息加解密。\n\n```go\npackage utils\n\n// EncryptOAEPWithPublicKey 使用公钥加密\nfunc EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error)\n// EncryptOAEPWithCertificate 使用证书中的公钥加密\nfunc EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error)\n\n// DecryptOAEP 使用私钥解密\nfunc DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error)\n```\n\n[rsa_crypto_test.go](utils/rsa_crypto_test.go) 中演示了如何使用以上函数做敏感信息加解密。",
+          "plainText": "使用工具包 utils 中的函数，手动对敏感信息加解密。 go package utils // EncryptOAEPWithPublicKey 使用公钥加密 func EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error) // EncryptOAEPWithCertificate 使用证书中的公钥加密 func EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error) // DecryptOAEP 使用私钥解密 func DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error) rsa_crypto_test.go 中演示了如何使用以上函数做敏感信息加解密。"
+        },
+        {
+          "title": "步骤三：设置 `Wechatpay-Serial` 请求头",
+          "level": 4,
+          "markdown": "请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 `Wechatpay-Serial`。该序列号用于告知微信支付加密使用的证书。\n\n使用 `core.Client` 的 `Request` 方法来传输自定义 HTTPHeader。\n\n```go\n// Request 向微信支付发送请求\n//\n// 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容\n// 特别地，如果需要为当前请求设置 Header，应使用本方法\nfunc (client *Client) Request(\n\tctx context.Context,\n\tmethod, requestPath string,\n\theaderParams http.Header,\n\tqueryParams url.Values,\n\tpostBody interface{},\n\tcontentType string,\n) (result *APIResult, err error)\n\n// 示例代码\n// 微信支付平台证书序列号，对应加密使用的私钥\nheader.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\")\nresult, err := client.Request(\n\tctx,\n\t\"POST\",\n\t\"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\",\n\theader,\n\tnil,\n\tbody,\n\t\"application/json\")\n\n```",
+          "plainText": "请求的敏感信息加密后，在 HTTP 请求头中添加微信支付平台证书序列号 Wechatpay-Serial。该序列号用于告知微信支付加密使用的证书。 使用 core.Client 的 Request 方法来传输自定义 HTTPHeader。 go // Request 向微信支付发送请求 // // 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容 // 特别地，如果需要为当前请求设置 Header，应使用本方法 func (client *Client) Request( ctx context.Context, method, requestPath string, headerParams http.Header, queryParams url.Values, postBody interface{}, contentType string, ) (result *APIResult, err error) // 示例代码 // 微信支付平台证书序列号，对应加密使用的私钥 header.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\") result, err := client.Request( ctx, \"POST\", \"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\", header, nil, body, \"application/json\")"
+        },
+        {
+          "title": "自定义签名生成器与验证器",
+          "level": 2,
+          "markdown": "当默认的本地签名和验签方式不适合你的系统时，实现 `Signer` 或者 `Verifier` 来定制签名和验签。\n\n比如，你把商户私钥集中存储，业务系统通过远程调用获得请求签名。\n\n```golang\n// 签名器\ntype CustomSigner struct {\n}\n\nfunc (s *CustomSigner) Sign(ctx context.Context, message string) (*auth.SignatureResult, error) {\n    // TODO: 远程调用获取签名信息\n    return &auth.SignatureResult{MchID: \"xxx\", MchCertificateSerialNo: \"xxx\", Signature: \"xxx\"}, nil\n}\n\n// 校验器\ntype CustomVerifier struct {\n}\n\nfunc (v *CustomVerifier) Verify(ctx context.Context, serial, message, signature string) error {\n    // TODO: 远程调用验签\n    return nil\n}\n```\n\n当你需要使用自定的签名器和校验器时，这样创建客户端\n\n```golang\npackage core_test\n\nimport (\n\t\"context\"\n\n\t\"path/to/your/custom_signer\"\n\t\"path/to/your/custom_verifier\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/credentials\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/validators\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n)\n\nfunc NewCustomClient(ctx context.Context, mchID string) (*core.Client, error) {\n\tsigner := &custom_signer.CustomSigner{\n\t\t// ... \n\t}\n\tverifier := &custom_verifier.CustomVerifier{\n\t\t// ...\n\t}\n\n\topts := []core.ClientOption{\n\t\toption.WithSigner(signer),\n\t\toption.WithVerifier(verifier),\n\t}\n\n\treturn core.NewClient(ctx, opts...)\n}\n```\n\n### 使用公钥验证微信支付签名\n\n如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。\n\n```go\nvar (\n\twechatpayPublicKeyID       string = \"00000000000000000000000000000000\"          // 微信支付公钥ID\n)\n\nwechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\")\nif err != nil {\n\tpanic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error()))\n}\n    \n// 初始化 Client\nopts := []core.ClientOption{\n\toption.WithWechatPayPublicKeyAuthCipher(\n\t\tmchID,\n\t\tmchCertificateSerialNumber, mchPrivateKey,\n\t\twechatpayPublicKeyID, wechatpayPublicKey),\n}\nclient, err := core.NewClient(ctx, opts...)\n\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key, \n\tverifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey))\n```\n\n如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。\n在切换期间，回调要同时支持使用平台证书和公钥的验签。 \n\n请参考下文，使用微信平台证书访问器和公钥一起初始化 `NotifyHandler`。\n\n```go\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key,\n\tverifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))\n```",
+          "plainText": "当默认的本地签名和验签方式不适合你的系统时，实现 Signer 或者 Verifier 来定制签名和验签。 比如，你把商户私钥集中存储，业务系统通过远程调用获得请求签名。 golang // 签名器 type CustomSigner struct { } func (s *CustomSigner) Sign(ctx context.Context, message string) (*auth.SignatureResult, error) { // TODO: 远程调用获取签名信息 return &auth.SignatureResult{MchID: \"xxx\", MchCertificateSerialNo: \"xxx\", Signature: \"xxx\"}, nil } // 校验器 type CustomVerifier struct { } func (v *CustomVerifier) Verify(ctx context.Context, serial, message, signature string) error { // TODO: 远程调用验签 return nil } 当你需要使用自定的签名器和校验器时，这样创建客户端 golang package core_test import ( \"context\" \"path/to/your/custom_signer\" \"path/to/your/custom_verifier\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/auth/credentials\" \"github.com/wechatpay-apiv3/wechatpay-go/core/auth/validators\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" ) func NewCustomClient(ctx context.Context, mchID string) (*core.Client, error) { signer := &custom_signer.CustomSigner{ // ... } verifier := &custom_verifier.CustomVerifier{ // ... } opts := []core.ClientOption{ option.WithSigner(signer), option.WithVerifier(verifier), } return core.NewClient(ctx, opts...) } ### 使用公钥验证微信支付签名 如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。 go var ( wechatpayPublicKeyID string = \"00000000000000000000000000000000\" // 微信支付公钥ID ) wechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\") if err != nil { panic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error())) } // 初始化 Client opts := []core.ClientOption{ option.WithWechatPayPublicKeyAuthCipher( mchID, mchCertificateSerialNumber, mchPrivateKey, wechatpayPublicKeyID, wechatpayPublicKey), } client, err := core.NewClient(ctx, opts...) // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey)) 如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。 在切换期间，回调要同时支持使用平台证书和公钥的验签。 请参考下文，使用微信平台证书访问器和公钥一起初始化 NotifyHandler。 go // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))"
+        },
+        {
+          "title": "使用公钥验证微信支付签名",
+          "level": 3,
+          "markdown": "如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。\n\n```go\nvar (\n\twechatpayPublicKeyID       string = \"00000000000000000000000000000000\"          // 微信支付公钥ID\n)\n\nwechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\")\nif err != nil {\n\tpanic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error()))\n}\n    \n// 初始化 Client\nopts := []core.ClientOption{\n\toption.WithWechatPayPublicKeyAuthCipher(\n\t\tmchID,\n\t\tmchCertificateSerialNumber, mchPrivateKey,\n\t\twechatpayPublicKeyID, wechatpayPublicKey),\n}\nclient, err := core.NewClient(ctx, opts...)\n\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key, \n\tverifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey))\n```\n\n如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。\n在切换期间，回调要同时支持使用平台证书和公钥的验签。 \n\n请参考下文，使用微信平台证书访问器和公钥一起初始化 `NotifyHandler`。\n\n```go\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key,\n\tverifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))\n```",
+          "plainText": "如果你的商户是全新入驻，且仅可使用微信支付的公钥验证应答和回调的签名，请使用微信支付公钥和公钥 ID 初始化。 go var ( wechatpayPublicKeyID string = \"00000000000000000000000000000000\" // 微信支付公钥ID ) wechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\") if err != nil { panic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error())) } // 初始化 Client opts := []core.ClientOption{ option.WithWechatPayPublicKeyAuthCipher( mchID, mchCertificateSerialNumber, mchPrivateKey, wechatpayPublicKeyID, wechatpayPublicKey), } client, err := core.NewClient(ctx, opts...) // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey)) 如果你既有微信支付平台证书，又有公钥。那么，你可以在商户平台自助地从微信支付平台证书切换到公私钥，或者反过来。 在切换期间，回调要同时支持使用平台证书和公钥的验签。 请参考下文，使用微信平台证书访问器和公钥一起初始化 NotifyHandler。 go // 初始化 notify.Handler handler := notify.NewNotifyHandler( mchAPIv3Key, verifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))"
+        },
+        {
+          "title": "常见问题",
+          "level": 2,
+          "markdown": "常见问题请见 [FAQ.md](FAQ.md)。",
+          "plainText": "常见问题请见 FAQ.md。"
+        },
+        {
+          "title": "如何参与开发",
+          "level": 2,
+          "markdown": "微信支付欢迎来自社区的开发者贡献你们的想法和代码。请你在提交 PR 之前，先提一个对应的 issue 说明以下内容：\n\n+ 背景（如，遇到的问题）和目的\n+ **着重**说明你的想法\n+ 通过代码或者其他方式，简要的说明是如何实现的，或者它会是如何使用\n+ 是否影响现有的接口\n\n[#35](https://github.com/wechatpay-apiv3/wechatpay-go/issues/35) 是一个很好的参考。\n\n### 测试\n\n开发者提交的代码，应能通过本 SDK 所有的测试用例。\n\nSDK 在单元测试中使用了 [agiledragon/gomonkey](https://github.com/agiledragon/gomonkey) 和 [stretchr/testify](https://github.com/stretchr/testify)，测试前请确认相关的依赖。使用以下命令获取所有的依赖。\n\n```bash\ngo get -t -v\n```\n\n由于 `gomonkey` 的原因，在执行测试用例时需要携带参数 `-gcflags=all=-l`。使用以下命令发起测试。\n\n```bash\ngo test -gcflags=all=-l ./...\n```",
+          "plainText": "微信支付欢迎来自社区的开发者贡献你们的想法和代码。请你在提交 PR 之前，先提一个对应的 issue 说明以下内容： + 背景（如，遇到的问题）和目的 + **着重**说明你的想法 + 通过代码或者其他方式，简要的说明是如何实现的，或者它会是如何使用 + 是否影响现有的接口 #35 是一个很好的参考。 ### 测试 开发者提交的代码，应能通过本 SDK 所有的测试用例。 SDK 在单元测试中使用了 agiledragon/gomonkey 和 stretchr/testify，测试前请确认相关的依赖。使用以下命令获取所有的依赖。 bash go get -t -v 由于 gomonkey 的原因，在执行测试用例时需要携带参数 -gcflags=all=-l。使用以下命令发起测试。 bash go test -gcflags=all=-l ./..."
+        },
+        {
+          "title": "测试",
+          "level": 3,
+          "markdown": "开发者提交的代码，应能通过本 SDK 所有的测试用例。\n\nSDK 在单元测试中使用了 [agiledragon/gomonkey](https://github.com/agiledragon/gomonkey) 和 [stretchr/testify](https://github.com/stretchr/testify)，测试前请确认相关的依赖。使用以下命令获取所有的依赖。\n\n```bash\ngo get -t -v\n```\n\n由于 `gomonkey` 的原因，在执行测试用例时需要携带参数 `-gcflags=all=-l`。使用以下命令发起测试。\n\n```bash\ngo test -gcflags=all=-l ./...\n```",
+          "plainText": "开发者提交的代码，应能通过本 SDK 所有的测试用例。 SDK 在单元测试中使用了 agiledragon/gomonkey 和 stretchr/testify，测试前请确认相关的依赖。使用以下命令获取所有的依赖。 bash go get -t -v 由于 gomonkey 的原因，在执行测试用例时需要携带参数 -gcflags=all=-l。使用以下命令发起测试。 bash go test -gcflags=all=-l ./..."
+        },
+        {
+          "title": "联系微信支付",
+          "level": 2,
+          "markdown": "如果你发现了 BUG，或者需要的功能还未支持，或者有任何疑问、建议，欢迎通过 [issue](https://github.com/wechatpay-apiv3/wechatpay-go/issues) 反馈。\n\n也欢迎访问微信支付的 [开发者社区](https://developers.weixin.qq.com/community/pay)。\n\n### 帮助微信支付改进 SDK\n\n为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。\n您的反馈将对改进 SDK 大有帮助，[点击参与问卷调查](https://wj.qq.com/s2/8774719/ef10/)。",
+          "plainText": "如果你发现了 BUG，或者需要的功能还未支持，或者有任何疑问、建议，欢迎通过 issue 反馈。 也欢迎访问微信支付的 开发者社区。 ### 帮助微信支付改进 SDK 为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。 您的反馈将对改进 SDK 大有帮助，点击参与问卷调查。"
+        },
+        {
+          "title": "帮助微信支付改进 SDK",
+          "level": 3,
+          "markdown": "为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。\n您的反馈将对改进 SDK 大有帮助，[点击参与问卷调查](https://wj.qq.com/s2/8774719/ef10/)。",
+          "plainText": "为了向广大开发者提供更好的使用体验，微信支付诚挚邀请您反馈使用微信支付 APIv3 SDK中的感受。 您的反馈将对改进 SDK 大有帮助，点击参与问卷调查。"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "微信支付 APIv3 的官方 Go Library",
+      "upstreamIntroduction": "微信支付 APIv3 官方Go语言客户端代码库。 1. 接口 SDK。详见 接口介绍。 2. HTTP 客户端 core.Client，支持请求签名和应答验签。如果 SDK 未支持你需要的接口，请用此客户端发起请求。 3. 回调通知处理库 core/notify，支持微信支付回调通知的验签和解密。详见 回调通知验签与解密。 4. 证书下载、敏感信息加解密 等辅助能力。 当前版本为测试版本，微信支付会尽量保持向后兼容。但可能因为可用性或易用性，同历史版本存在不兼容。如果你使用版本 <= v0.2.2，升级前请参考 升级指南。 如果你的项目还不是使用 Go Modules 做依赖管理，在项目根目录下执行： go mod init go get -u github.com/wechatpay-apiv3/wechatpay-go 来添加依赖，完成 go.mod 修改与 SDK 下载。 先初始化一个 core.Client 实例，再向微信支付发送请求。 package main import ( \"context\" \"log\" \"github.com/wechatpay-apiv3/wechatpay-go/core\" \"github.com/wechatpay-apiv3/wechatpay-go/core/option\" \"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\" \"github.com/wechatpay-apiv3/wechatpay-go/utils\" ) func main() { var ( mchID string = \"190000****\" // 商户号 mchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\" // 商户证书序列号 mchAPIv3Key string = \"2ab9****************************\" // 商户APIv3密钥 ) // 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名 mchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\") if err != nil { log.Fatal(\"load merchant private key error\") } ctx := context.Background() // 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力 opts := []core.ClientOption{ option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key), } client, err := core.NewClient(ctx, opts...) if err != nil { log.Fatalf(\"new wechat pay client err:%s\", err) } // 发送请求，以下载微信支付平台证书为例 // https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml svc := certificates.CertificatesApiService{Client: client} resp, result, err := svc.DownloadCertificates(ctx) log.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp) } resp 是反序列化（UnmarshalJSON）后的应答。上例中是 services/certificates 包中的 *certificates.Certificate。 result 是 *core.APIResult 实例，包含了完整的请求报文 *http.Request 和应答报文 *http.Response。 + **商户 API 证书**，是用来证实商户身份的。证书中包含商户号、证书序列号、证书有效期等信息，由证书授权机构（Certificate Authority ，简称 CA）签发，以防证书被伪造或篡改。如何获取请见 商户 API 证书 。 + **商户 API 私钥**。商户申请商户 API 证书时，会生成商户私钥，并保存在本地证书文件夹的文件 apiclient_key.pem 中。 > :warning: 不要把私钥文件暴露在公共场合，如上传到 Github，写在客户端代码等。 + **微信支付平台证书**。微信支付平台证书是指由微信支付负责申请的，包含微信支付平台标识、公钥信息的证书。商户使用微信支付平台证书中的公钥验证应答签名。获取微信支付平台证书需通过 获取平台证书列表 接口下载。 + **",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "found",
+      "readmeSections": [],
+      "documents": [
+        {
+          "path": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/wechatpay-apiv3/wechatpay-go/main/SECURITY.md",
+          "content": "# Security Policy\n\n## Supported Versions\n\n| Version | Supported          |\n| ------- | ------------------ |\n| 0.2.x   | :white_check_mark: |\n| 0.1.x   | :x:                |\n\n## Reporting a Vulnerability\n\nPlease do not open GitHub issues or pull requests - this makes the problem immediately visible to everyone, including malicious actors.\n\nSecurity issues in this open source project can be safely reported to wepayTS(at)tencent.com.\n\n## 报告漏洞\n\n请不要使用 GitHub issues 或 pull request —— 这会让漏洞立即暴露给所有人，包括恶意人员。\n\n请将本开源项目的安全问题报告给 wepayTS(at)tencent.com.\n",
+          "truncated": false
+        }
+      ]
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "shell",
+        "code": "go mod init",
+        "source": "README",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "shell",
+        "code": "go get -u github.com/wechatpay-apiv3/wechatpay-go",
+        "source": "README",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"context\"\n\t\"log\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/certificates\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/utils\"\n)\n\nfunc main() {\n\tvar (\n\t\tmchID                      string = \"190000****\"                                // 商户号\n\t\tmchCertificateSerialNumber string = \"3775B6A45ACD588826D15E583A95F5DD********\"  // 商户证书序列号\n\t\tmchAPIv3Key                string = \"2ab9****************************\"          // 商户APIv3密钥\n\t)\n\n\t// 使用 utils 提供的函数从本地文件中加载商户私钥，商户私钥会用来生成请求的签名\n\tmchPrivateKey, err := utils.LoadPrivateKeyWithPath(\"/path/to/merchant/apiclient_key.pem\")\n\tif err != nil {\n\t\tlog.Fatal(\"load merchant private key error\")\n\t}\n\n\tctx := context.Background()\n\t// 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\n\topts := []core.ClientOption{\n\t\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n\t}\n\tclient, err := core.NewClient(ctx, opts...)\n\tif err != nil {\n\t\tlog.Fatalf(\"new wechat pay client err:%s\", err)\n\t}\n\t\n\t// 发送请求，以下载微信支付平台证书为例\n\t// https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay5_1.shtml\n\tsvc := certificates.CertificatesApiService{Client: client}\n\tresp, result, err := svc.DownloadCertificates(ctx)\n\tlog.Printf(\"status=%d resp=%s\", result.Response.StatusCode, resp)\n}",
+        "source": "README",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "go",
+        "code": "import (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n// 得到prepay_id，以及调起支付所需的参数和签名\nresp, result, err := svc.PrepayWithRequestPayment(ctx,\n\tjsapi.PrepayRequest{\n\t\tAppid:       core.String(\"wxd678efh567hg6787\"),\n\t\tMchid:       core.String(\"1900009191\"),\n\t\tDescription: core.String(\"Image形象店-深圳腾大-QQ公仔\"),\n\t\tOutTradeNo:  core.String(\"1217752501201407033233368018\"),\n\t\tAttach:      core.String(\"自定义数据说明\"),\n\t\tNotifyUrl:   core.String(\"https://www.weixin.qq.com/wxpay/pay.php\"),\n\t\tAmount: &jsapi.Amount{\n\t\t\tTotal: core.Int64(100),\n\t\t},\n\t\tPayer: &jsapi.Payer{\n\t\t\tOpenid: core.String(\"oUpF8uMuAJO_M2pxb1Q9zNjWeS6o\"),\n\t\t},\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}",
+        "source": "README",
+        "lineStart": 108,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "go",
+        "code": "import (\n\t\"log\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/payments/jsapi\"\n)\n\nsvc := jsapi.JsapiApiService{Client: client}\n\nresp, result, err := svc.QueryOrderById(ctx,\n\tjsapi.QueryOrderByIdRequest{\n\t\tTransactionId: core.String(\"4200000985202103031441826014\"),\n\t\tMchid:         core.String(\"1900009191\"),\n\t},\n)\n\nif err == nil {\n\tlog.Println(resp)\n} else {\n\tlog.Println(err)\n}\n",
+        "source": "README",
+        "lineStart": 142,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "go",
+        "code": "import (\n\t\"os\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/consts\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/services/fileuploader\"\n)\n\nfile, err := os.Open(\"resource/demo.jpg\")\ndefer file.Close()\nif err != nil {\n\treturn err\n}\n\nsvc := fileuploader.ImageUploader{Client: client}\nresp, result, err := svc.Upload(ctx, file, \"demo.jpg\", consts.ImageJPG)\n",
+        "source": "README",
+        "lineStart": 167,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "go",
+        "code": "result, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")",
+        "source": "README",
+        "lineStart": 199,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "go",
+        "code": "// 错误处理示例\nresult, err := client.Get(ctx, \"https://api.mch.weixin.qq.com/v3/certificates\")\nif err != nil {\n\tif core.IsAPIError(err, \"INVALID_REQUEST\") { \n\t\t// 处理无效请求 \n\t}\n\t// 处理的其他错误\n}",
+        "source": "README",
+        "lineStart": 216,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "go",
+        "code": "ctx := context.Background()\n// 1. 使用 `RegisterDownloaderWithPrivateKey` 注册下载器\nerr := downloader.MgrInstance().RegisterDownloaderWithPrivateKey(ctx, mchPrivateKey, mchCertificateSerialNumber, mchID, mchAPIV3Key)\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))",
+        "source": "README",
+        "lineStart": 238,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "go",
+        "code": "ctx := context.Background()\n// 1. 使用商户私钥等初始化 client，并使它具有自动定时获取微信支付平台证书的能力\nopts := []core.ClientOption{\n\toption.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n}\nclient, err := core.NewClient(ctx, opts...)\t\n// 2. 获取商户号对应的微信支付平台证书访问器\ncertificateVisitor := downloader.MgrInstance().GetCertificateVisitor(mchID)\n// 3. 使用证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))\n// 4. 使用client进行接口调用\n// ...",
+        "source": "README",
+        "lineStart": 252,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "go",
+        "code": "// 1. 初始化商户API v3 Key及微信支付平台证书\nmchAPIv3Key := \"<your apiv3 key>\"\nwechatPayCert, err := utils.LoadCertificate(\"<your wechat pay certificate>\")\n// 2. 使用本地管理的微信支付平台证书获取微信支付平台证书访问器\ncertificateVisitor := core.NewCertificateMapWithList([]*x509.Certificate{wechatPayCert})\n// 3. 使用apiv3 key、证书访问器初始化 `notify.Handler`\nhandler := notify.NewNotifyHandler(mchAPIv3Key, verifiers.NewSHA256WithRSAVerifier(certificateVisitor))",
+        "source": "README",
+        "lineStart": 271,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "go",
+        "code": "transaction := new(payments.Transaction)\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, transaction)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(transaction.TransactionId)",
+        "source": "README",
+        "lineStart": 287,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "go",
+        "code": "content := make(map[string]interface{})\nnotifyReq, err := handler.ParseNotifyRequest(context.Background(), request, &content)\n// 如果验签未通过，或者解密失败\nif err != nil {\n\tfmt.Println(err)\n\treturn\n}\n// 处理通知内容\nfmt.Println(notifyReq.Summary)\nfmt.Println(content)",
+        "source": "README",
+        "lineStart": 302,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "go",
+        "code": "client, err := core.NewClient(\n    context.Background(),\n// 一次性设置 签名/验签/敏感字段加解密，并注册 平台证书下载器，自动定时获取最新的平台证书\n    option.WithWechatPayAutoAuthCipher(mchID, mchCertificateSerialNumber, mchPrivateKey, mchAPIv3Key),\n    option.WithWechatPayCipher(\n        encryptors.NewWechatPayEncryptor(downloader.MgrInstance().GetCertificateVisitor(mchID)),\n        decryptors.NewWechatPayDecryptor(mchPrivateKey),\n    ),\n)",
+        "source": "README",
+        "lineStart": 333,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "go",
+        "code": "package utils\n\n// EncryptOAEPWithPublicKey 使用公钥加密\nfunc EncryptOAEPWithPublicKey(message string, publicKey *rsa.PublicKey) (ciphertext string, err error)\n// EncryptOAEPWithCertificate 使用证书中的公钥加密\nfunc EncryptOAEPWithCertificate(message string, certificate *x509.Certificate) (ciphertext string, err error)\n\n// DecryptOAEP 使用私钥解密\nfunc DecryptOAEP(ciphertext string, privateKey *rsa.PrivateKey) (message string, err error)",
+        "source": "README",
+        "lineStart": 355,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "go",
+        "code": "// Request 向微信支付发送请求\n//\n// 相比于 Get / Post / Put / Patch / Delete 方法，本方法支持设置更多内容\n// 特别地，如果需要为当前请求设置 Header，应使用本方法\nfunc (client *Client) Request(\n\tctx context.Context,\n\tmethod, requestPath string,\n\theaderParams http.Header,\n\tqueryParams url.Values,\n\tpostBody interface{},\n\tcontentType string,\n) (result *APIResult, err error)\n\n// 示例代码\n// 微信支付平台证书序列号，对应加密使用的私钥\nheader.Add(\"Wechatpay-Serial\", \"5157F09EFDC096DE15EBE81A47057A72*******\")\nresult, err := client.Request(\n\tctx,\n\t\"POST\",\n\t\"https://api.mch.weixin.qq.com/v3/profitsharing/receivers/add\",\n\theader,\n\tnil,\n\tbody,\n\t\"application/json\")\n",
+        "source": "README",
+        "lineStart": 375,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "golang",
+        "code": "// 签名器\ntype CustomSigner struct {\n}\n\nfunc (s *CustomSigner) Sign(ctx context.Context, message string) (*auth.SignatureResult, error) {\n    // TODO: 远程调用获取签名信息\n    return &auth.SignatureResult{MchID: \"xxx\", MchCertificateSerialNo: \"xxx\", Signature: \"xxx\"}, nil\n}\n\n// 校验器\ntype CustomVerifier struct {\n}\n\nfunc (v *CustomVerifier) Verify(ctx context.Context, serial, message, signature string) error {\n    // TODO: 远程调用验签\n    return nil\n}",
+        "source": "README",
+        "lineStart": 409,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "golang",
+        "code": "package core_test\n\nimport (\n\t\"context\"\n\n\t\"path/to/your/custom_signer\"\n\t\"path/to/your/custom_verifier\"\n\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/credentials\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/auth/validators\"\n\t\"github.com/wechatpay-apiv3/wechatpay-go/core/option\"\n)\n\nfunc NewCustomClient(ctx context.Context, mchID string) (*core.Client, error) {\n\tsigner := &custom_signer.CustomSigner{\n\t\t// ... \n\t}\n\tverifier := &custom_verifier.CustomVerifier{\n\t\t// ...\n\t}\n\n\topts := []core.ClientOption{\n\t\toption.WithSigner(signer),\n\t\toption.WithVerifier(verifier),\n\t}\n\n\treturn core.NewClient(ctx, opts...)\n}",
+        "source": "README",
+        "lineStart": 431,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "go",
+        "code": "var (\n\twechatpayPublicKeyID       string = \"00000000000000000000000000000000\"          // 微信支付公钥ID\n)\n\nwechatpayPublicKey, err = utils.LoadPublicKeyWithPath(\"/path/to/wechatpay/pub_key.pem\")\nif err != nil {\n\tpanic(fmt.Errorf(\"load wechatpay public key err:%s\", err.Error()))\n}\n    \n// 初始化 Client\nopts := []core.ClientOption{\n\toption.WithWechatPayPublicKeyAuthCipher(\n\t\tmchID,\n\t\tmchCertificateSerialNumber, mchPrivateKey,\n\t\twechatpayPublicKeyID, wechatpayPublicKey),\n}\nclient, err := core.NewClient(ctx, opts...)\n\n// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key, \n\tverifiers.NewSHA256WithRSAPubkeyVerifier(wechatpayPublicKeyID, *wechatPayPublicKey))",
+        "source": "README",
+        "lineStart": 467,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "go",
+        "code": "// 初始化 notify.Handler\nhandler := notify.NewNotifyHandler(\n\tmchAPIv3Key,\n\tverifiers.NewSHA256WithRSACombinedVerifier(certificateVisitor, wechatpayPublicKeyID, *wechatPayPublicKey))",
+        "source": "README",
+        "lineStart": 497,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "bash",
+        "code": "go get -t -v",
+        "source": "README",
+        "lineStart": 525,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "bash",
+        "code": "go test -gcflags=all=-l ./...",
+        "source": "README",
+        "lineStart": 531,
+        "truncated": false
+      }
+    ]
+  }
+}

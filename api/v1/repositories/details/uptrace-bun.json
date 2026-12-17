@@ -1,0 +1,601 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-uptrace-bun",
+    "slug": "uptrace-bun",
+    "name": "bun",
+    "owner": {
+      "name": "uptrace",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/64948717?v=4"
+    },
+    "fullName": "uptrace/bun",
+    "repositoryUrl": "https://github.com/uptrace/bun",
+    "officialWebsite": "https://bun.uptrace.dev",
+    "shortDescription": "SQL-first Golang ORM",
+    "fullDescription": "SQL-first Golang ORM",
+    "repositoryType": "application",
+    "categoryId": "cat-databases-storage",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "database",
+      "go",
+      "golang",
+      "mssql",
+      "mysql",
+      "oracle",
+      "orm",
+      "postgresql",
+      "sql",
+      "sqlite",
+      "sqlite3",
+      "library-catalogue",
+      "databases-storage"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/64948717?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/uptrace/bun",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "SQL-first Golang ORM",
+      "whatItDoes": "SQL-first Golang ORM",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/uptrace/bun#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the databases-storage category after a public GitHub topic search (topic:orm), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "**Lightweight, SQL-first Golang ORM for PostgreSQL, MySQL, MSSQL, SQLite, and Oracle** Bun is a modern ORM that embraces SQL rather than hiding it. Write complex queries in Go with type safety, powerful scanning capabilities, and database-agnostic code that works across multiple SQL databases. - **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support go get github.com/uptrace/bun package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) } Write sophisticated queries that remain readable and maintainable: regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", reg",
+        "sourceUrl": "https://raw.githubusercontent.com/uptrace/bun/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Go",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "database",
+        "go",
+        "golang",
+        "mssql",
+        "mysql",
+        "oracle",
+        "orm",
+        "postgresql",
+        "sql",
+        "sqlite",
+        "sqlite3",
+        "library-catalogue",
+        "databases-storage"
+      ]
+    },
+    "license": {
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "spdxId": "BSD-2-Clause",
+      "url": "https://api.github.com/licenses/bsd-2-clause",
+      "fileUrl": "https://github.com/uptrace/bun/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 5017,
+      "forks": 324,
+      "watchers": 5017,
+      "openIssuesAndPullRequests": 38,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2026-11-27T15:10:28Z",
+      "createdAt": "2021-05-03T11:40:52Z",
+      "updatedAt": "2026-12-15T21:52:35Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/uptrace/bun",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/uptrace-bun.json",
+      "upstreamSections": [
+        {
+          "title": "🚀 Quick Start",
+          "level": 2,
+          "markdown": "```bash\ngo get github.com/uptrace/bun\n```\n\n### Basic Example\n\n```go\npackage main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}\n```",
+          "plainText": "bash go get github.com/uptrace/bun ### Basic Example go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/uptrace/bun",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/uptrace/bun#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/uptrace/bun/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/uptrace/bun/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/uptrace/bun/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "active",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2026-11-27T15:10:28Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 38,
+      "securityAdvisoriesUrl": "https://github.com/uptrace/bun/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/uptrace/bun/contribute",
+      "issueReportingUrl": "https://github.com/uptrace/bun/issues",
+      "pullRequestUrl": "https://github.com/uptrace/bun/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "SQL-first Golang ORM",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/uptrace/bun",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/uptrace/bun/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/uptrace/bun/master/CONTRIBUTING.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/uptrace/bun/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-databases-storage",
+      "githubTopic": "orm",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "application",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "orm",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aorm+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/uptrace-bun.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/uptrace/bun/master/README.md",
+      "readmeBytes": 8479,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 2,
+      "additionalDocumentPaths": [
+        "CONTRIBUTING.md",
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 18,
+      "codeExampleCount": 9,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Bun: SQL-first Golang ORM",
+      "readmeIntroduction": "**Lightweight, SQL-first Golang ORM for PostgreSQL, MySQL, MSSQL, SQLite, and Oracle** Bun is a modern ORM that embraces SQL rather than hiding it. Write complex queries in Go with type safety, powerful scanning capabilities, and database-agnostic code that works across multiple SQL databases. - **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support go get github.com/uptrace/bun package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) } Write sophisticated queries that remain readable and maintainable: regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", reg",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/uptrace/bun/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/uptrace-bun.json",
+      "additionalDocuments": [
+        {
+          "name": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/uptrace/bun/master/CONTRIBUTING.md",
+          "contentPath": "/api/v1/repositories/documentation/uptrace-bun.json",
+          "truncated": false
+        },
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/uptrace/bun/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/uptrace-bun.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "Bun: SQL-first Golang ORM",
+          "level": 1,
+          "markdown": "[![build workflow](https://github.com/uptrace/bun/actions/workflows/build.yml/badge.svg)](https://github.com/uptrace/bun/actions)\n[![PkgGoDev](https://pkg.go.dev/badge/github.com/uptrace/bun)](https://pkg.go.dev/github.com/uptrace/bun)\n[![Documentation](https://img.shields.io/badge/bun-documentation-informational)](https://bun.uptrace.dev/)\n[![Chat](https://discordapp.com/api/guilds/752070105847955518/widget.png)](https://discord.gg/rWtp5Aj)\n[![Gurubase](https://img.shields.io/badge/Gurubase-Ask%20Bun%20Guru-006BFF)](https://gurubase.io/g/bun)\n\n**Lightweight, SQL-first Golang ORM for PostgreSQL, MySQL, MSSQL, SQLite, and Oracle**\n\nBun is a modern ORM that embraces SQL rather than hiding it. Write complex queries in Go with type\nsafety, powerful scanning capabilities, and database-agnostic code that works across multiple SQL\ndatabases.\n\n## ✨ Key Features\n\n- **SQL-first approach** - Write elegant, readable queries that feel like SQL\n- **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle\n- **Type-safe operations** - Leverage Go's static typing for compile-time safety\n- **Flexible scanning** - Query results into structs, maps, scalars, or slices\n- **Performance optimized** - Built on `database/sql` with minimal overhead\n- **Rich relationships** - Define complex table relationships with struct tags\n- **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support\n\n## 🚀 Quick Start\n\n```bash\ngo get github.com/uptrace/bun\n```\n\n### Basic Example\n\n```go\npackage main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}\n```\n\n## 🎯 Why Choose Bun?\n\n### Elegant Complex Queries\n\nWrite sophisticated queries that remain readable and maintainable:\n\n```go\nregionalSales := db.NewSelect().\n    ColumnExpr(\"region\").\n    ColumnExpr(\"SUM(amount) AS total_sales\").\n    TableExpr(\"orders\").\n    GroupExpr(\"region\")\n\ntopRegions := db.NewSelect().\n    ColumnExpr(\"region\").\n    TableExpr(\"regional_sales\").\n    Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\")\n\nvar results []struct {\n    Region       string `bun:\"region\"`\n    Product      string `bun:\"product\"`\n    ProductUnits int    `bun:\"product_units\"`\n    ProductSales int    `bun:\"product_sales\"`\n}\n\nerr := db.NewSelect().\n    With(\"regional_sales\", regionalSales).\n    With(\"top_regions\", topRegions).\n    ColumnExpr(\"region, product\").\n    ColumnExpr(\"SUM(quantity) AS product_units\").\n    ColumnExpr(\"SUM(amount) AS product_sales\").\n    TableExpr(\"orders\").\n    Where(\"region IN (SELECT region FROM top_regions)\").\n    GroupExpr(\"region, product\").\n    Scan(ctx, &results)\n```\n\n### Flexible Result Scanning\n\nScan query results into various Go types:\n\n```go\n// Into structs\nvar users []User\ndb.NewSelect().Model(&users).Scan(ctx)\n\n// Into maps\nvar userMaps []map[string]interface{}\ndb.NewSelect().Table(\"users\").Scan(ctx, &userMaps)\n\n// Into scalars\nvar count int\ndb.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count)\n\n// Into individual variables\nvar id int64\nvar name string\ndb.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)\n```\n\n## 📊 Database Support\n\n| Database      | Driver                                     | Dialect               |\n| ------------- | ------------------------------------------ | --------------------- |\n| PostgreSQL    | `github.com/uptrace/bun/driver/pgdriver`   | `pgdialect.New()`     |\n| MySQL/MariaDB | `github.com/go-sql-driver/mysql`           | `mysqldialect.New()`  |\n| SQLite        | `github.com/uptrace/bun/driver/sqliteshim` | `sqlitedialect.New()` |\n| SQL Server    | `github.com/denisenkom/go-mssqldb`         | `mssqldialect.New()`  |\n| Oracle        | `github.com/sijms/go-ora/v2`               | `oracledialect.New()` |\n\n## 🔧 Advanced Features\n\n### Table Relationships\n\nDefine complex relationships with struct tags:\n\n```go\ntype User struct {\n    ID      int64   `bun:\",pk,autoincrement\"`\n    Name    string  `bun:\",notnull\"`\n    Posts   []Post  `bun:\"rel:has-many,join:id=user_id\"`\n    Profile Profile `bun:\"rel:has-one,join:id=user_id\"`\n}\n\ntype Post struct {\n    ID     int64 `bun:\",pk,autoincrement\"`\n    Title  string\n    UserID int64\n    User   *User `bun:\"rel:belongs-to,join:user_id=id\"`\n}\n\n// Load users with their posts\nvar users []User\nerr := db.NewSelect().\n    Model(&users).\n    Relation(\"Posts\").\n    Scan(ctx)\n```\n\n### Bulk Operations\n\nEfficient bulk operations for large datasets:\n\n```go\n// Bulk insert\nusers := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}}\n_, err := db.NewInsert().Model(&users).Exec(ctx)\n\n// Bulk update with CTE\n_, err = db.NewUpdate().\n    Model(&users).\n    Set(\"updated_at = NOW()\").\n    Where(\"active = ?\", true).\n    Exec(ctx)\n\n// Bulk delete\n_, err = db.NewDelete().\n    Model((*User)(nil)).\n    Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)).\n    Exec(ctx)\n```\n\n### Migrations\n\nVersion your database schema:\n\n```go\nimport \"github.com/uptrace/bun/migrate\"\n\nmigrations := migrate.NewMigrations()\n\nmigrations.MustRegister(func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n    return err\n}, func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx)\n    return err\n})\n\nmigrator := migrate.NewMigrator(db, migrations)\nerr := migrator.Init(ctx)\nerr = migrator.Up(ctx)\n```\n\n## 📈 Monitoring & Observability\n\n### Debug Queries\n\nEnable query logging for development:\n\n```go\nimport \"github.com/uptrace/bun/extra/bundebug\"\n\ndb.AddQueryHook(bundebug.NewQueryHook(\n    bundebug.WithVerbose(true),\n))\n```\n\n### OpenTelemetry Integration\n\nProduction-ready observability with distributed tracing:\n\n```go\nimport \"github.com/uptrace/bun/extra/bunotel\"\n\ndb.AddQueryHook(bunotel.NewQueryHook(\n    bunotel.WithDBName(\"myapp\"),\n))\n```\n\n> **Monitoring made easy**: Bun is brought to you by ⭐\n> [**uptrace/uptrace**](https://github.com/uptrace/uptrace). Uptrace is an open-source APM tool that\n> supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up\n> automatic alerts to receive notifications via email, Slack, Telegram, and others.\n>\n> See [OpenTelemetry example](example/opentelemetry) which demonstrates how you can use Uptrace to\n> monitor Bun.\n\n## 📚 Documentation & Resources\n\n- **[Getting Started Guide](https://bun.uptrace.dev/guide/golang-orm.html)** - Comprehensive\n  tutorial\n- **[API Reference](https://pkg.go.dev/github.com/uptrace/bun)** - Complete package documentation\n- **[Examples](https://github.com/uptrace/bun/tree/master/example)** - Working code samples\n- **[Starter Kit](https://github.com/go-bun/bun-starter-kit)** - Production-ready template\n- **[Community Discussions](https://github.com/uptrace/bun/discussions)** - Get help and share ideas\n\n## 🤝 Contributing\n\nWe welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on how to\nget started.\n\n**Thanks to all our contributors:**\n\n<a href=\"https://github.com/uptrace/bun/graphs/contributors\">\n  <img src=\"https://contributors-img.web.app/image?repo=uptrace/bun\" alt=\"Contributors\" />\n</a>\n\n## 🔗 Related Projects\n\n- **[Golang HTTP router](https://github.com/uptrace/bunrouter)** - Fast and flexible HTTP router\n- **[Golang msgpack](https://github.com/vmihailenco/msgpack)** - High-performance MessagePack\n  serialization\n\n---\n\n<div align=\"center\">\n  <strong>Star ⭐ this repo if you find Bun useful!</strong><br>\n  <sub>Join our community on <a href=\"https://discord.gg/rWtp5Aj\">Discord</a> • Follow updates on <a href=\"https://github.com/uptrace/bun\">GitHub</a></sub>\n</div>",
+          "plainText": "**Lightweight, SQL-first Golang ORM for PostgreSQL, MySQL, MSSQL, SQLite, and Oracle** Bun is a modern ORM that embraces SQL rather than hiding it. Write complex queries in Go with type safety, powerful scanning capabilities, and database-agnostic code that works across multiple SQL databases. ## ✨ Key Features - **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support ## 🚀 Quick Start bash go get github.com/uptrace/bun ### Basic Example go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) } ## 🎯 Why Choose Bun? ### Elegant Complex Queries Write sophisticated queries that remain readable and maintainable: go regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", regionalSales). With(\"top_regions\", topRegions). ColumnExpr(\"region, product\"). ColumnExpr(\"SUM(quantity) AS product_units\"). ColumnExpr(\"SUM(amount) AS product_sales\"). TableExpr(\"orders\"). Where(\"region IN (SELECT region FROM top_regions)\"). GroupExpr(\"region, product\"). Scan(ctx, &results) ### Flexible Result Scanning Scan query results into various Go types: go // Into structs var users []User db.NewSelect().Model(&users).Scan(ctx) // Into maps var userMaps []map[string]interface{} db.NewSelect().Table(\"users\").Scan(ctx, &userMaps) // Into scalars var count int db.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count) // Into individual variables var id int64 var name string db.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name) ## 📊 Database Support | Database | Driver | Dialect | | ------------- | ------------------------------------------ | --------------------- | | PostgreSQL | github.com/uptrace/bun/driver/pgdriver | pgdialect.New() | | MySQL/MariaDB | github.com/go-sql-driver/mysql | mysqldialect.New() | | SQLite | github.com/uptrace/bun/driver/sqliteshim | sqlitedialect.New() | | SQL Server | github.com/denisenkom/go-mssqldb | mssqldialect.New() | | Oracle | github.com/sijms/go-ora/v2 | oracledialect.New() | ## 🔧 Advanced Features ### Table Relationships Define complex relationships with struct tags: go type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" Posts []Post bun:\"rel:has-many,join:id=user_id\" Profile Profile bun:\"rel:has-one,join:id=user_id\" } type Post struct { ID int64 bun:\",pk,autoincrement\" Title string UserID int64 User *User bun:\"rel:belongs-to,join:user_id=id\" } // Load users with their posts var users []User err := db.NewSelect(). Model(&users). Relation(\"Posts\"). Scan(ctx) ### Bulk Operations Efficient bulk operations for large datasets: go // Bulk insert users := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}} _, err := db.NewInsert().Model(&users).Exec(ctx) // Bulk update with CTE _, err = db.NewUpdate(). Model(&users). Set(\"updated_at = NOW()\"). Where(\"active = ?\", true). Exec(ctx) // Bulk delete _, err = db.NewDelete(). Model((*User)(nil)). Where(\"created_at **Monitoring made easy**: Bun is brought to you by ⭐ > **uptrace/uptrace**. Uptrace is an open-source APM tool that > supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up > automatic alerts to receive notifications via email, Slack, Telegram, and others. > > See OpenTelemetry example which demonstrates how you can use Uptrace to > monitor Bun. ## 📚 Documentation & Resources - **Getting Started Guide** - Comprehensive tutorial - **API Reference** - Complete package documentation - **Examples** - Working code samples - **Starter Kit** - Production-ready template - **Community Discussions** - Get help and share ideas ## 🤝 Contributing We welcome contributions! Please see our Contributing Guide for details on how to get started. **Thanks to all our contributors:** ## 🔗 Related Projects - **Golang HTTP router** - Fast and flexible HTTP router - **Golang msgpack** - High-performance MessagePack serialization --- Star ⭐ this repo if you find Bun useful! Join our community on Discord • Follow updates on GitHub"
+        },
+        {
+          "title": "✨ Key Features",
+          "level": 2,
+          "markdown": "- **SQL-first approach** - Write elegant, readable queries that feel like SQL\n- **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle\n- **Type-safe operations** - Leverage Go's static typing for compile-time safety\n- **Flexible scanning** - Query results into structs, maps, scalars, or slices\n- **Performance optimized** - Built on `database/sql` with minimal overhead\n- **Rich relationships** - Define complex table relationships with struct tags\n- **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support",
+          "plainText": "- **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support"
+        },
+        {
+          "title": "🚀 Quick Start",
+          "level": 2,
+          "markdown": "```bash\ngo get github.com/uptrace/bun\n```\n\n### Basic Example\n\n```go\npackage main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}\n```",
+          "plainText": "bash go get github.com/uptrace/bun ### Basic Example go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }"
+        },
+        {
+          "title": "Basic Example",
+          "level": 3,
+          "markdown": "```go\npackage main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}\n```",
+          "plainText": "go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }"
+        },
+        {
+          "title": "🎯 Why Choose Bun?",
+          "level": 2,
+          "markdown": "### Elegant Complex Queries\n\nWrite sophisticated queries that remain readable and maintainable:\n\n```go\nregionalSales := db.NewSelect().\n    ColumnExpr(\"region\").\n    ColumnExpr(\"SUM(amount) AS total_sales\").\n    TableExpr(\"orders\").\n    GroupExpr(\"region\")\n\ntopRegions := db.NewSelect().\n    ColumnExpr(\"region\").\n    TableExpr(\"regional_sales\").\n    Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\")\n\nvar results []struct {\n    Region       string `bun:\"region\"`\n    Product      string `bun:\"product\"`\n    ProductUnits int    `bun:\"product_units\"`\n    ProductSales int    `bun:\"product_sales\"`\n}\n\nerr := db.NewSelect().\n    With(\"regional_sales\", regionalSales).\n    With(\"top_regions\", topRegions).\n    ColumnExpr(\"region, product\").\n    ColumnExpr(\"SUM(quantity) AS product_units\").\n    ColumnExpr(\"SUM(amount) AS product_sales\").\n    TableExpr(\"orders\").\n    Where(\"region IN (SELECT region FROM top_regions)\").\n    GroupExpr(\"region, product\").\n    Scan(ctx, &results)\n```\n\n### Flexible Result Scanning\n\nScan query results into various Go types:\n\n```go\n// Into structs\nvar users []User\ndb.NewSelect().Model(&users).Scan(ctx)\n\n// Into maps\nvar userMaps []map[string]interface{}\ndb.NewSelect().Table(\"users\").Scan(ctx, &userMaps)\n\n// Into scalars\nvar count int\ndb.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count)\n\n// Into individual variables\nvar id int64\nvar name string\ndb.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)\n```",
+          "plainText": "### Elegant Complex Queries Write sophisticated queries that remain readable and maintainable: go regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", regionalSales). With(\"top_regions\", topRegions). ColumnExpr(\"region, product\"). ColumnExpr(\"SUM(quantity) AS product_units\"). ColumnExpr(\"SUM(amount) AS product_sales\"). TableExpr(\"orders\"). Where(\"region IN (SELECT region FROM top_regions)\"). GroupExpr(\"region, product\"). Scan(ctx, &results) ### Flexible Result Scanning Scan query results into various Go types: go // Into structs var users []User db.NewSelect().Model(&users).Scan(ctx) // Into maps var userMaps []map[string]interface{} db.NewSelect().Table(\"users\").Scan(ctx, &userMaps) // Into scalars var count int db.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count) // Into individual variables var id int64 var name string db.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)"
+        },
+        {
+          "title": "Elegant Complex Queries",
+          "level": 3,
+          "markdown": "Write sophisticated queries that remain readable and maintainable:\n\n```go\nregionalSales := db.NewSelect().\n    ColumnExpr(\"region\").\n    ColumnExpr(\"SUM(amount) AS total_sales\").\n    TableExpr(\"orders\").\n    GroupExpr(\"region\")\n\ntopRegions := db.NewSelect().\n    ColumnExpr(\"region\").\n    TableExpr(\"regional_sales\").\n    Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\")\n\nvar results []struct {\n    Region       string `bun:\"region\"`\n    Product      string `bun:\"product\"`\n    ProductUnits int    `bun:\"product_units\"`\n    ProductSales int    `bun:\"product_sales\"`\n}\n\nerr := db.NewSelect().\n    With(\"regional_sales\", regionalSales).\n    With(\"top_regions\", topRegions).\n    ColumnExpr(\"region, product\").\n    ColumnExpr(\"SUM(quantity) AS product_units\").\n    ColumnExpr(\"SUM(amount) AS product_sales\").\n    TableExpr(\"orders\").\n    Where(\"region IN (SELECT region FROM top_regions)\").\n    GroupExpr(\"region, product\").\n    Scan(ctx, &results)\n```",
+          "plainText": "Write sophisticated queries that remain readable and maintainable: go regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", regionalSales). With(\"top_regions\", topRegions). ColumnExpr(\"region, product\"). ColumnExpr(\"SUM(quantity) AS product_units\"). ColumnExpr(\"SUM(amount) AS product_sales\"). TableExpr(\"orders\"). Where(\"region IN (SELECT region FROM top_regions)\"). GroupExpr(\"region, product\"). Scan(ctx, &results)"
+        },
+        {
+          "title": "Flexible Result Scanning",
+          "level": 3,
+          "markdown": "Scan query results into various Go types:\n\n```go\n// Into structs\nvar users []User\ndb.NewSelect().Model(&users).Scan(ctx)\n\n// Into maps\nvar userMaps []map[string]interface{}\ndb.NewSelect().Table(\"users\").Scan(ctx, &userMaps)\n\n// Into scalars\nvar count int\ndb.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count)\n\n// Into individual variables\nvar id int64\nvar name string\ndb.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)\n```",
+          "plainText": "Scan query results into various Go types: go // Into structs var users []User db.NewSelect().Model(&users).Scan(ctx) // Into maps var userMaps []map[string]interface{} db.NewSelect().Table(\"users\").Scan(ctx, &userMaps) // Into scalars var count int db.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count) // Into individual variables var id int64 var name string db.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)"
+        },
+        {
+          "title": "📊 Database Support",
+          "level": 2,
+          "markdown": "| Database      | Driver                                     | Dialect               |\n| ------------- | ------------------------------------------ | --------------------- |\n| PostgreSQL    | `github.com/uptrace/bun/driver/pgdriver`   | `pgdialect.New()`     |\n| MySQL/MariaDB | `github.com/go-sql-driver/mysql`           | `mysqldialect.New()`  |\n| SQLite        | `github.com/uptrace/bun/driver/sqliteshim` | `sqlitedialect.New()` |\n| SQL Server    | `github.com/denisenkom/go-mssqldb`         | `mssqldialect.New()`  |\n| Oracle        | `github.com/sijms/go-ora/v2`               | `oracledialect.New()` |",
+          "plainText": "| Database | Driver | Dialect | | ------------- | ------------------------------------------ | --------------------- | | PostgreSQL | github.com/uptrace/bun/driver/pgdriver | pgdialect.New() | | MySQL/MariaDB | github.com/go-sql-driver/mysql | mysqldialect.New() | | SQLite | github.com/uptrace/bun/driver/sqliteshim | sqlitedialect.New() | | SQL Server | github.com/denisenkom/go-mssqldb | mssqldialect.New() | | Oracle | github.com/sijms/go-ora/v2 | oracledialect.New() |"
+        },
+        {
+          "title": "🔧 Advanced Features",
+          "level": 2,
+          "markdown": "### Table Relationships\n\nDefine complex relationships with struct tags:\n\n```go\ntype User struct {\n    ID      int64   `bun:\",pk,autoincrement\"`\n    Name    string  `bun:\",notnull\"`\n    Posts   []Post  `bun:\"rel:has-many,join:id=user_id\"`\n    Profile Profile `bun:\"rel:has-one,join:id=user_id\"`\n}\n\ntype Post struct {\n    ID     int64 `bun:\",pk,autoincrement\"`\n    Title  string\n    UserID int64\n    User   *User `bun:\"rel:belongs-to,join:user_id=id\"`\n}\n\n// Load users with their posts\nvar users []User\nerr := db.NewSelect().\n    Model(&users).\n    Relation(\"Posts\").\n    Scan(ctx)\n```\n\n### Bulk Operations\n\nEfficient bulk operations for large datasets:\n\n```go\n// Bulk insert\nusers := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}}\n_, err := db.NewInsert().Model(&users).Exec(ctx)\n\n// Bulk update with CTE\n_, err = db.NewUpdate().\n    Model(&users).\n    Set(\"updated_at = NOW()\").\n    Where(\"active = ?\", true).\n    Exec(ctx)\n\n// Bulk delete\n_, err = db.NewDelete().\n    Model((*User)(nil)).\n    Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)).\n    Exec(ctx)\n```\n\n### Migrations\n\nVersion your database schema:\n\n```go\nimport \"github.com/uptrace/bun/migrate\"\n\nmigrations := migrate.NewMigrations()\n\nmigrations.MustRegister(func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n    return err\n}, func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx)\n    return err\n})\n\nmigrator := migrate.NewMigrator(db, migrations)\nerr := migrator.Init(ctx)\nerr = migrator.Up(ctx)\n```",
+          "plainText": "### Table Relationships Define complex relationships with struct tags: go type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" Posts []Post bun:\"rel:has-many,join:id=user_id\" Profile Profile bun:\"rel:has-one,join:id=user_id\" } type Post struct { ID int64 bun:\",pk,autoincrement\" Title string UserID int64 User *User bun:\"rel:belongs-to,join:user_id=id\" } // Load users with their posts var users []User err := db.NewSelect(). Model(&users). Relation(\"Posts\"). Scan(ctx) ### Bulk Operations Efficient bulk operations for large datasets: go // Bulk insert users := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}} _, err := db.NewInsert().Model(&users).Exec(ctx) // Bulk update with CTE _, err = db.NewUpdate(). Model(&users). Set(\"updated_at = NOW()\"). Where(\"active = ?\", true). Exec(ctx) // Bulk delete _, err = db.NewDelete(). Model((*User)(nil)). Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)). Exec(ctx) ### Migrations Version your database schema: go import \"github.com/uptrace/bun/migrate\" migrations := migrate.NewMigrations() migrations.MustRegister(func(ctx context.Context, db *bun.DB) error { _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx) return err }, func(ctx context.Context, db *bun.DB) error { _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx) return err }) migrator := migrate.NewMigrator(db, migrations) err := migrator.Init(ctx) err = migrator.Up(ctx)"
+        },
+        {
+          "title": "Table Relationships",
+          "level": 3,
+          "markdown": "Define complex relationships with struct tags:\n\n```go\ntype User struct {\n    ID      int64   `bun:\",pk,autoincrement\"`\n    Name    string  `bun:\",notnull\"`\n    Posts   []Post  `bun:\"rel:has-many,join:id=user_id\"`\n    Profile Profile `bun:\"rel:has-one,join:id=user_id\"`\n}\n\ntype Post struct {\n    ID     int64 `bun:\",pk,autoincrement\"`\n    Title  string\n    UserID int64\n    User   *User `bun:\"rel:belongs-to,join:user_id=id\"`\n}\n\n// Load users with their posts\nvar users []User\nerr := db.NewSelect().\n    Model(&users).\n    Relation(\"Posts\").\n    Scan(ctx)\n```",
+          "plainText": "Define complex relationships with struct tags: go type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" Posts []Post bun:\"rel:has-many,join:id=user_id\" Profile Profile bun:\"rel:has-one,join:id=user_id\" } type Post struct { ID int64 bun:\",pk,autoincrement\" Title string UserID int64 User *User bun:\"rel:belongs-to,join:user_id=id\" } // Load users with their posts var users []User err := db.NewSelect(). Model(&users). Relation(\"Posts\"). Scan(ctx)"
+        },
+        {
+          "title": "Bulk Operations",
+          "level": 3,
+          "markdown": "Efficient bulk operations for large datasets:\n\n```go\n// Bulk insert\nusers := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}}\n_, err := db.NewInsert().Model(&users).Exec(ctx)\n\n// Bulk update with CTE\n_, err = db.NewUpdate().\n    Model(&users).\n    Set(\"updated_at = NOW()\").\n    Where(\"active = ?\", true).\n    Exec(ctx)\n\n// Bulk delete\n_, err = db.NewDelete().\n    Model((*User)(nil)).\n    Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)).\n    Exec(ctx)\n```",
+          "plainText": "Efficient bulk operations for large datasets: go // Bulk insert users := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}} _, err := db.NewInsert().Model(&users).Exec(ctx) // Bulk update with CTE _, err = db.NewUpdate(). Model(&users). Set(\"updated_at = NOW()\"). Where(\"active = ?\", true). Exec(ctx) // Bulk delete _, err = db.NewDelete(). Model((*User)(nil)). Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)). Exec(ctx)"
+        },
+        {
+          "title": "Migrations",
+          "level": 3,
+          "markdown": "Version your database schema:\n\n```go\nimport \"github.com/uptrace/bun/migrate\"\n\nmigrations := migrate.NewMigrations()\n\nmigrations.MustRegister(func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n    return err\n}, func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx)\n    return err\n})\n\nmigrator := migrate.NewMigrator(db, migrations)\nerr := migrator.Init(ctx)\nerr = migrator.Up(ctx)\n```",
+          "plainText": "Version your database schema: go import \"github.com/uptrace/bun/migrate\" migrations := migrate.NewMigrations() migrations.MustRegister(func(ctx context.Context, db *bun.DB) error { _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx) return err }, func(ctx context.Context, db *bun.DB) error { _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx) return err }) migrator := migrate.NewMigrator(db, migrations) err := migrator.Init(ctx) err = migrator.Up(ctx)"
+        },
+        {
+          "title": "📈 Monitoring & Observability",
+          "level": 2,
+          "markdown": "### Debug Queries\n\nEnable query logging for development:\n\n```go\nimport \"github.com/uptrace/bun/extra/bundebug\"\n\ndb.AddQueryHook(bundebug.NewQueryHook(\n    bundebug.WithVerbose(true),\n))\n```\n\n### OpenTelemetry Integration\n\nProduction-ready observability with distributed tracing:\n\n```go\nimport \"github.com/uptrace/bun/extra/bunotel\"\n\ndb.AddQueryHook(bunotel.NewQueryHook(\n    bunotel.WithDBName(\"myapp\"),\n))\n```\n\n> **Monitoring made easy**: Bun is brought to you by ⭐\n> [**uptrace/uptrace**](https://github.com/uptrace/uptrace). Uptrace is an open-source APM tool that\n> supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up\n> automatic alerts to receive notifications via email, Slack, Telegram, and others.\n>\n> See [OpenTelemetry example](example/opentelemetry) which demonstrates how you can use Uptrace to\n> monitor Bun.",
+          "plainText": "### Debug Queries Enable query logging for development: go import \"github.com/uptrace/bun/extra/bundebug\" db.AddQueryHook(bundebug.NewQueryHook( bundebug.WithVerbose(true), )) ### OpenTelemetry Integration Production-ready observability with distributed tracing: go import \"github.com/uptrace/bun/extra/bunotel\" db.AddQueryHook(bunotel.NewQueryHook( bunotel.WithDBName(\"myapp\"), )) > **Monitoring made easy**: Bun is brought to you by ⭐ > **uptrace/uptrace**. Uptrace is an open-source APM tool that > supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up > automatic alerts to receive notifications via email, Slack, Telegram, and others. > > See OpenTelemetry example which demonstrates how you can use Uptrace to > monitor Bun."
+        },
+        {
+          "title": "Debug Queries",
+          "level": 3,
+          "markdown": "Enable query logging for development:\n\n```go\nimport \"github.com/uptrace/bun/extra/bundebug\"\n\ndb.AddQueryHook(bundebug.NewQueryHook(\n    bundebug.WithVerbose(true),\n))\n```",
+          "plainText": "Enable query logging for development: go import \"github.com/uptrace/bun/extra/bundebug\" db.AddQueryHook(bundebug.NewQueryHook( bundebug.WithVerbose(true), ))"
+        },
+        {
+          "title": "OpenTelemetry Integration",
+          "level": 3,
+          "markdown": "Production-ready observability with distributed tracing:\n\n```go\nimport \"github.com/uptrace/bun/extra/bunotel\"\n\ndb.AddQueryHook(bunotel.NewQueryHook(\n    bunotel.WithDBName(\"myapp\"),\n))\n```\n\n> **Monitoring made easy**: Bun is brought to you by ⭐\n> [**uptrace/uptrace**](https://github.com/uptrace/uptrace). Uptrace is an open-source APM tool that\n> supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up\n> automatic alerts to receive notifications via email, Slack, Telegram, and others.\n>\n> See [OpenTelemetry example](example/opentelemetry) which demonstrates how you can use Uptrace to\n> monitor Bun.",
+          "plainText": "Production-ready observability with distributed tracing: go import \"github.com/uptrace/bun/extra/bunotel\" db.AddQueryHook(bunotel.NewQueryHook( bunotel.WithDBName(\"myapp\"), )) > **Monitoring made easy**: Bun is brought to you by ⭐ > **uptrace/uptrace**. Uptrace is an open-source APM tool that > supports distributed tracing, metrics, and logs. You can use it to monitor applications and set up > automatic alerts to receive notifications via email, Slack, Telegram, and others. > > See OpenTelemetry example which demonstrates how you can use Uptrace to > monitor Bun."
+        },
+        {
+          "title": "📚 Documentation & Resources",
+          "level": 2,
+          "markdown": "- **[Getting Started Guide](https://bun.uptrace.dev/guide/golang-orm.html)** - Comprehensive\n  tutorial\n- **[API Reference](https://pkg.go.dev/github.com/uptrace/bun)** - Complete package documentation\n- **[Examples](https://github.com/uptrace/bun/tree/master/example)** - Working code samples\n- **[Starter Kit](https://github.com/go-bun/bun-starter-kit)** - Production-ready template\n- **[Community Discussions](https://github.com/uptrace/bun/discussions)** - Get help and share ideas",
+          "plainText": "- **Getting Started Guide** - Comprehensive tutorial - **API Reference** - Complete package documentation - **Examples** - Working code samples - **Starter Kit** - Production-ready template - **Community Discussions** - Get help and share ideas"
+        },
+        {
+          "title": "🤝 Contributing",
+          "level": 2,
+          "markdown": "We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on how to\nget started.\n\n**Thanks to all our contributors:**\n\n<a href=\"https://github.com/uptrace/bun/graphs/contributors\">\n  <img src=\"https://contributors-img.web.app/image?repo=uptrace/bun\" alt=\"Contributors\" />\n</a>",
+          "plainText": "We welcome contributions! Please see our Contributing Guide for details on how to get started. **Thanks to all our contributors:**"
+        },
+        {
+          "title": "🔗 Related Projects",
+          "level": 2,
+          "markdown": "- **[Golang HTTP router](https://github.com/uptrace/bunrouter)** - Fast and flexible HTTP router\n- **[Golang msgpack](https://github.com/vmihailenco/msgpack)** - High-performance MessagePack\n  serialization\n\n---\n\n<div align=\"center\">\n  <strong>Star ⭐ this repo if you find Bun useful!</strong><br>\n  <sub>Join our community on <a href=\"https://discord.gg/rWtp5Aj\">Discord</a> • Follow updates on <a href=\"https://github.com/uptrace/bun\">GitHub</a></sub>\n</div>",
+          "plainText": "- **Golang HTTP router** - Fast and flexible HTTP router - **Golang msgpack** - High-performance MessagePack serialization --- Star ⭐ this repo if you find Bun useful! Join our community on Discord • Follow updates on GitHub"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "SQL-first Golang ORM",
+      "upstreamIntroduction": "**Lightweight, SQL-first Golang ORM for PostgreSQL, MySQL, MSSQL, SQLite, and Oracle** Bun is a modern ORM that embraces SQL rather than hiding it. Write complex queries in Go with type safety, powerful scanning capabilities, and database-agnostic code that works across multiple SQL databases. - **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support go get github.com/uptrace/bun package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) } Write sophisticated queries that remain readable and maintainable: regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", reg",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/uptrace/bun/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "🚀 Quick Start",
+        "description": "bash go get github.com/uptrace/bun ### Basic Example go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }",
+        "source": "README"
+      },
+      {
+        "title": "Basic Example",
+        "description": "go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "🚀 Quick Start",
+          "level": 2,
+          "markdown": "```bash\ngo get github.com/uptrace/bun\n```\n\n### Basic Example\n\n```go\npackage main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}\n```",
+          "plainText": "bash go get github.com/uptrace/bun ### Basic Example go package main import ( \"context\" \"database/sql\" \"fmt\" \"github.com/uptrace/bun\" \"github.com/uptrace/bun/dialect/sqlitedialect\" \"github.com/uptrace/bun/driver/sqliteshim\" ) func main() { ctx := context.Background() // Open database sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\") if err != nil { panic(err) } // Create Bun instance db := bun.NewDB(sqldb, sqlitedialect.New()) // Define model type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" } // Create table db.NewCreateTable().Model((*User)(nil)).Exec(ctx) // Insert user user := &User{Name: \"John Doe\"} db.NewInsert().Model(user).Exec(ctx) // Query user err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx) fmt.Printf(\"User: %+v\\n\", user) }"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "✨ Key Features",
+          "level": 2,
+          "markdown": "- **SQL-first approach** - Write elegant, readable queries that feel like SQL\n- **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle\n- **Type-safe operations** - Leverage Go's static typing for compile-time safety\n- **Flexible scanning** - Query results into structs, maps, scalars, or slices\n- **Performance optimized** - Built on `database/sql` with minimal overhead\n- **Rich relationships** - Define complex table relationships with struct tags\n- **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support",
+          "plainText": "- **SQL-first approach** - Write elegant, readable queries that feel like SQL - **Multi-database support** - PostgreSQL, MySQL/MariaDB, MSSQL, SQLite, and Oracle - **Type-safe operations** - Leverage Go's static typing for compile-time safety - **Flexible scanning** - Query results into structs, maps, scalars, or slices - **Performance optimized** - Built on database/sql with minimal overhead - **Rich relationships** - Define complex table relationships with struct tags - **Production ready** - Migrations, fixtures, soft deletes, and OpenTelemetry support"
+        },
+        {
+          "title": "🎯 Why Choose Bun?",
+          "level": 2,
+          "markdown": "### Elegant Complex Queries\n\nWrite sophisticated queries that remain readable and maintainable:\n\n```go\nregionalSales := db.NewSelect().\n    ColumnExpr(\"region\").\n    ColumnExpr(\"SUM(amount) AS total_sales\").\n    TableExpr(\"orders\").\n    GroupExpr(\"region\")\n\ntopRegions := db.NewSelect().\n    ColumnExpr(\"region\").\n    TableExpr(\"regional_sales\").\n    Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\")\n\nvar results []struct {\n    Region       string `bun:\"region\"`\n    Product      string `bun:\"product\"`\n    ProductUnits int    `bun:\"product_units\"`\n    ProductSales int    `bun:\"product_sales\"`\n}\n\nerr := db.NewSelect().\n    With(\"regional_sales\", regionalSales).\n    With(\"top_regions\", topRegions).\n    ColumnExpr(\"region, product\").\n    ColumnExpr(\"SUM(quantity) AS product_units\").\n    ColumnExpr(\"SUM(amount) AS product_sales\").\n    TableExpr(\"orders\").\n    Where(\"region IN (SELECT region FROM top_regions)\").\n    GroupExpr(\"region, product\").\n    Scan(ctx, &results)\n```\n\n### Flexible Result Scanning\n\nScan query results into various Go types:\n\n```go\n// Into structs\nvar users []User\ndb.NewSelect().Model(&users).Scan(ctx)\n\n// Into maps\nvar userMaps []map[string]interface{}\ndb.NewSelect().Table(\"users\").Scan(ctx, &userMaps)\n\n// Into scalars\nvar count int\ndb.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count)\n\n// Into individual variables\nvar id int64\nvar name string\ndb.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)\n```",
+          "plainText": "### Elegant Complex Queries Write sophisticated queries that remain readable and maintainable: go regionalSales := db.NewSelect(). ColumnExpr(\"region\"). ColumnExpr(\"SUM(amount) AS total_sales\"). TableExpr(\"orders\"). GroupExpr(\"region\") topRegions := db.NewSelect(). ColumnExpr(\"region\"). TableExpr(\"regional_sales\"). Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\") var results []struct { Region string bun:\"region\" Product string bun:\"product\" ProductUnits int bun:\"product_units\" ProductSales int bun:\"product_sales\" } err := db.NewSelect(). With(\"regional_sales\", regionalSales). With(\"top_regions\", topRegions). ColumnExpr(\"region, product\"). ColumnExpr(\"SUM(quantity) AS product_units\"). ColumnExpr(\"SUM(amount) AS product_sales\"). TableExpr(\"orders\"). Where(\"region IN (SELECT region FROM top_regions)\"). GroupExpr(\"region, product\"). Scan(ctx, &results) ### Flexible Result Scanning Scan query results into various Go types: go // Into structs var users []User db.NewSelect().Model(&users).Scan(ctx) // Into maps var userMaps []map[string]interface{} db.NewSelect().Table(\"users\").Scan(ctx, &userMaps) // Into scalars var count int db.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count) // Into individual variables var id int64 var name string db.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)"
+        },
+        {
+          "title": "🔧 Advanced Features",
+          "level": 2,
+          "markdown": "### Table Relationships\n\nDefine complex relationships with struct tags:\n\n```go\ntype User struct {\n    ID      int64   `bun:\",pk,autoincrement\"`\n    Name    string  `bun:\",notnull\"`\n    Posts   []Post  `bun:\"rel:has-many,join:id=user_id\"`\n    Profile Profile `bun:\"rel:has-one,join:id=user_id\"`\n}\n\ntype Post struct {\n    ID     int64 `bun:\",pk,autoincrement\"`\n    Title  string\n    UserID int64\n    User   *User `bun:\"rel:belongs-to,join:user_id=id\"`\n}\n\n// Load users with their posts\nvar users []User\nerr := db.NewSelect().\n    Model(&users).\n    Relation(\"Posts\").\n    Scan(ctx)\n```\n\n### Bulk Operations\n\nEfficient bulk operations for large datasets:\n\n```go\n// Bulk insert\nusers := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}}\n_, err := db.NewInsert().Model(&users).Exec(ctx)\n\n// Bulk update with CTE\n_, err = db.NewUpdate().\n    Model(&users).\n    Set(\"updated_at = NOW()\").\n    Where(\"active = ?\", true).\n    Exec(ctx)\n\n// Bulk delete\n_, err = db.NewDelete().\n    Model((*User)(nil)).\n    Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)).\n    Exec(ctx)\n```\n\n### Migrations\n\nVersion your database schema:\n\n```go\nimport \"github.com/uptrace/bun/migrate\"\n\nmigrations := migrate.NewMigrations()\n\nmigrations.MustRegister(func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n    return err\n}, func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx)\n    return err\n})\n\nmigrator := migrate.NewMigrator(db, migrations)\nerr := migrator.Init(ctx)\nerr = migrator.Up(ctx)\n```",
+          "plainText": "### Table Relationships Define complex relationships with struct tags: go type User struct { ID int64 bun:\",pk,autoincrement\" Name string bun:\",notnull\" Posts []Post bun:\"rel:has-many,join:id=user_id\" Profile Profile bun:\"rel:has-one,join:id=user_id\" } type Post struct { ID int64 bun:\",pk,autoincrement\" Title string UserID int64 User *User bun:\"rel:belongs-to,join:user_id=id\" } // Load users with their posts var users []User err := db.NewSelect(). Model(&users). Relation(\"Posts\"). Scan(ctx) ### Bulk Operations Efficient bulk operations for large datasets: go // Bulk insert users := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}} _, err := db.NewInsert().Model(&users).Exec(ctx) // Bulk update with CTE _, err = db.NewUpdate(). Model(&users). Set(\"updated_at = NOW()\"). Where(\"active = ?\", true). Exec(ctx) // Bulk delete _, err = db.NewDelete(). Model((*User)(nil)). Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)). Exec(ctx) ### Migrations Version your database schema: go import \"github.com/uptrace/bun/migrate\" migrations := migrate.NewMigrations() migrations.MustRegister(func(ctx context.Context, db *bun.DB) error { _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx) return err }, func(ctx context.Context, db *bun.DB) error { _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx) return err }) migrator := migrate.NewMigrator(db, migrations) err := migrator.Init(ctx) err = migrator.Up(ctx)"
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "found",
+      "readmeSections": [
+        {
+          "title": "🤝 Contributing",
+          "level": 2,
+          "markdown": "We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on how to\nget started.\n\n**Thanks to all our contributors:**\n\n<a href=\"https://github.com/uptrace/bun/graphs/contributors\">\n  <img src=\"https://contributors-img.web.app/image?repo=uptrace/bun\" alt=\"Contributors\" />\n</a>",
+          "plainText": "We welcome contributions! Please see our Contributing Guide for details on how to get started. **Thanks to all our contributors:**"
+        }
+      ],
+      "documents": [
+        {
+          "path": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/uptrace/bun/master/CONTRIBUTING.md",
+          "content": "## Running tests\n\nTo run tests, you need Docker which starts PostgreSQL and MySQL servers:\n\n```shell\ncd internal/dbtest\n./test.sh\n```\n\nTo ease debugging, you can run tests and print all executed queries:\n\n```shell\nBUNDEBUG=2 TZ= go test -run=TestName\n```\n\n## Releasing\n\nThe release script generates `CHANGELOG.md` with `npx`, which requires Node.js 22 or later.\n\n1. Run `release.sh` script which updates versions in go.mod files and pushes a new branch to GitHub:\n\n```shell\nTAG=v1.0.0 ./scripts/release.sh\n```\n\n2. Open a pull request and wait for the build to finish.\n\n3. Merge the pull request and run `tag.sh` to create tags for packages:\n\n```shell\nTAG=v1.0.0 ./scripts/tag.sh\n```\n\n## Documentation\n\nTo contribute to the docs visit https://github.com/uptrace/bun-docs\n",
+          "truncated": false
+        }
+      ]
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "go get github.com/uptrace/bun",
+        "source": "README",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "go",
+        "code": "package main\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"fmt\"\n\n    \"github.com/uptrace/bun\"\n    \"github.com/uptrace/bun/dialect/sqlitedialect\"\n    \"github.com/uptrace/bun/driver/sqliteshim\"\n)\n\nfunc main() {\n    ctx := context.Background()\n\n    // Open database\n    sqldb, err := sql.Open(sqliteshim.ShimName, \"file::memory:\")\n    if err != nil {\n        panic(err)\n    }\n\n    // Create Bun instance\n    db := bun.NewDB(sqldb, sqlitedialect.New())\n\n    // Define model\n    type User struct {\n        ID   int64  `bun:\",pk,autoincrement\"`\n        Name string `bun:\",notnull\"`\n    }\n\n    // Create table\n    db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n\n    // Insert user\n    user := &User{Name: \"John Doe\"}\n    db.NewInsert().Model(user).Exec(ctx)\n\n    // Query user\n    err = db.NewSelect().Model(user).Where(\"id = ?\", user.ID).Scan(ctx)\n    fmt.Printf(\"User: %+v\\n\", user)\n}",
+        "source": "README",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "go",
+        "code": "regionalSales := db.NewSelect().\n    ColumnExpr(\"region\").\n    ColumnExpr(\"SUM(amount) AS total_sales\").\n    TableExpr(\"orders\").\n    GroupExpr(\"region\")\n\ntopRegions := db.NewSelect().\n    ColumnExpr(\"region\").\n    TableExpr(\"regional_sales\").\n    Where(\"total_sales > (SELECT SUM(total_sales) / 10 FROM regional_sales)\")\n\nvar results []struct {\n    Region       string `bun:\"region\"`\n    Product      string `bun:\"product\"`\n    ProductUnits int    `bun:\"product_units\"`\n    ProductSales int    `bun:\"product_sales\"`\n}\n\nerr := db.NewSelect().\n    With(\"regional_sales\", regionalSales).\n    With(\"top_regions\", topRegions).\n    ColumnExpr(\"region, product\").\n    ColumnExpr(\"SUM(quantity) AS product_units\").\n    ColumnExpr(\"SUM(amount) AS product_sales\").\n    TableExpr(\"orders\").\n    Where(\"region IN (SELECT region FROM top_regions)\").\n    GroupExpr(\"region, product\").\n    Scan(ctx, &results)",
+        "source": "README",
+        "lineStart": 84,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "go",
+        "code": "// Into structs\nvar users []User\ndb.NewSelect().Model(&users).Scan(ctx)\n\n// Into maps\nvar userMaps []map[string]interface{}\ndb.NewSelect().Table(\"users\").Scan(ctx, &userMaps)\n\n// Into scalars\nvar count int\ndb.NewSelect().Table(\"users\").ColumnExpr(\"COUNT(*)\").Scan(ctx, &count)\n\n// Into individual variables\nvar id int64\nvar name string\ndb.NewSelect().Table(\"users\").Column(\"id\", \"name\").Limit(1).Scan(ctx, &id, &name)",
+        "source": "README",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "go",
+        "code": "type User struct {\n    ID      int64   `bun:\",pk,autoincrement\"`\n    Name    string  `bun:\",notnull\"`\n    Posts   []Post  `bun:\"rel:has-many,join:id=user_id\"`\n    Profile Profile `bun:\"rel:has-one,join:id=user_id\"`\n}\n\ntype Post struct {\n    ID     int64 `bun:\",pk,autoincrement\"`\n    Title  string\n    UserID int64\n    User   *User `bun:\"rel:belongs-to,join:user_id=id\"`\n}\n\n// Load users with their posts\nvar users []User\nerr := db.NewSelect().\n    Model(&users).\n    Relation(\"Posts\").\n    Scan(ctx)",
+        "source": "README",
+        "lineStart": 154,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "go",
+        "code": "// Bulk insert\nusers := []User{{Name: \"John\"}, {Name: \"Jane\"}, {Name: \"Bob\"}}\n_, err := db.NewInsert().Model(&users).Exec(ctx)\n\n// Bulk update with CTE\n_, err = db.NewUpdate().\n    Model(&users).\n    Set(\"updated_at = NOW()\").\n    Where(\"active = ?\", true).\n    Exec(ctx)\n\n// Bulk delete\n_, err = db.NewDelete().\n    Model((*User)(nil)).\n    Where(\"created_at < ?\", time.Now().AddDate(-1, 0, 0)).\n    Exec(ctx)",
+        "source": "README",
+        "lineStart": 181,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "go",
+        "code": "import \"github.com/uptrace/bun/migrate\"\n\nmigrations := migrate.NewMigrations()\n\nmigrations.MustRegister(func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewCreateTable().Model((*User)(nil)).Exec(ctx)\n    return err\n}, func(ctx context.Context, db *bun.DB) error {\n    _, err := db.NewDropTable().Model((*User)(nil)).Exec(ctx)\n    return err\n})\n\nmigrator := migrate.NewMigrator(db, migrations)\nerr := migrator.Init(ctx)\nerr = migrator.Up(ctx)",
+        "source": "README",
+        "lineStart": 204,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "go",
+        "code": "import \"github.com/uptrace/bun/extra/bundebug\"\n\ndb.AddQueryHook(bundebug.NewQueryHook(\n    bundebug.WithVerbose(true),\n))",
+        "source": "README",
+        "lineStart": 228,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "go",
+        "code": "import \"github.com/uptrace/bun/extra/bunotel\"\n\ndb.AddQueryHook(bunotel.NewQueryHook(\n    bunotel.WithDBName(\"myapp\"),\n))",
+        "source": "README",
+        "lineStart": 240,
+        "truncated": false
+      }
+    ]
+  }
+}

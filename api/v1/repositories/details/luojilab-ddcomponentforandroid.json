@@ -1,0 +1,628 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-luojilab-ddcomponentforandroid",
+    "slug": "luojilab-ddcomponentforandroid",
+    "name": "DDComponentForAndroid",
+    "owner": {
+      "name": "luojilab",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/17980529?v=4"
+    },
+    "fullName": "luojilab/DDComponentForAndroid",
+    "repositoryUrl": "https://github.com/luojilab/DDComponentForAndroid",
+    "officialWebsite": null,
+    "shortDescription": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+    "fullDescription": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+    "repositoryType": "application",
+    "categoryId": "cat-android-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "android",
+      "android-application",
+      "android-architecture",
+      "android-component",
+      "library-catalogue",
+      "android-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T08:21:54Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/17980529?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/luojilab/DDComponentForAndroid",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T08:21:54Z"
+    },
+    "overview": {
+      "whatIsIt": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+      "whatItDoes": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/luojilab/DDComponentForAndroid#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Included in the android-development category after a public GitHub topic search (topic:android-architecture), sorted by stars.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 在根目录的gradle.properties文件中，增加属性： mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 compile 'com.luojilab.ddcomponent:componentlib:1.3.0' 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 在组件和host的build.gradle都增加配置： apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 在混淆文件中增加如下配置 -keep interface * { } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Java",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "android",
+        "android-application",
+        "android-architecture",
+        "android-component"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T08:21:54Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation.",
+      "upstreamLicenseText": {
+        "path": "LICENSE.md",
+        "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/LICENSE.md",
+        "content": "Copyright (c) 2018 Beijing logicreation Information & Technology Co., Ltd\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        "truncated": false,
+        "checkedAt": "2026-12-16T08:43:10Z"
+      },
+      "sourceReference": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/LICENSE.md"
+    },
+    "githubStatistics": {
+      "stars": 3307,
+      "forks": 559,
+      "watchers": 3307,
+      "openIssuesAndPullRequests": 25,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2020-08-05T03:14:22Z",
+      "createdAt": "2017-09-07T05:48:44Z",
+      "updatedAt": "2026-12-07T07:22:49Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/luojilab/DDComponentForAndroid",
+      "checkedAt": "2026-12-16T08:21:54Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/luojilab/DDComponentForAndroid",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/luojilab/DDComponentForAndroid#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/luojilab/DDComponentForAndroid/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/luojilab/DDComponentForAndroid/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2020-08-05T03:14:22Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 25,
+      "securityAdvisoriesUrl": "https://github.com/luojilab/DDComponentForAndroid/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T08:21:54Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/luojilab/DDComponentForAndroid/contribute",
+      "issueReportingUrl": "https://github.com/luojilab/DDComponentForAndroid/issues",
+      "pullRequestUrl": "https://github.com/luojilab/DDComponentForAndroid/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T08:21:54Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=30",
+        "checkedAt": "2026-12-16T08:21:54Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/luojilab/DDComponentForAndroid",
+        "checkedAt": "2026-12-16T08:21:54Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "checkedAt": "2026-12-16T08:36:43Z"
+      },
+      {
+        "type": "Upstream LICENSE.md",
+        "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/LICENSE.md",
+        "checkedAt": "2026-12-16T08:43:10Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-android-development",
+      "githubTopic": "android-architecture",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=30",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T08:21:54Z"
+    },
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+      "readmeBytes": 2871,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "sectionCount": 8,
+      "codeExampleCount": 7,
+      "checkedAt": "2026-12-16T08:43:10Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "",
+      "readmeIntroduction": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 在根目录的gradle.properties文件中，增加属性： mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 compile 'com.luojilab.ddcomponent:componentlib:1.3.0' 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 在组件和host的build.gradle都增加配置： apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 在混淆文件中增加如下配置 -keep interface * { } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+      "additionalDocuments": [
+        {
+          "name": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/LICENSE.md",
+          "contentPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "DDComponent",
+          "level": 2,
+          "markdown": "[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/luojilab/DDComponentForAndroid/pulls)\n[![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE) \n\n### 实现功能：\n- 组件可以单独调试\n- 杜绝组件之前相互耦合，代码完全隔离，彻底解耦\n- 组件之间通过接口+实现的方式进行数据传输\n- 使用scheme和host路由的方式进行activity之间的跳转\n- 自动生成路由跳转路由表\n- 任意组件可以充当host，集成其他组件进行集成调试\n- 可以动态对已集成的组件进行加载和卸载\n- 支持kotlin组件\n\n### 使用指南\n#### 1、主项目引用编译脚本\n在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```\n\n#### 2、拆分组件为module工程\n在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章\n\n#### 3、应用组件化编译脚本\n在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章\n\n#### 4、混淆\n在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)\n\n\n### License\n\nDDComponentForAndroid 使用的 MIT 协议，详细请参考 [LICENSE](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE.md)。",
+          "plainText": "### 实现功能： - 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 ### 使用指南 #### 1、主项目引用编译脚本 在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0' #### 2、拆分组件为module工程 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 #### 3、应用组件化编译脚本 在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 #### 4、混淆 在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki ### License DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "实现功能：",
+          "level": 3,
+          "markdown": "- 组件可以单独调试\n- 杜绝组件之前相互耦合，代码完全隔离，彻底解耦\n- 组件之间通过接口+实现的方式进行数据传输\n- 使用scheme和host路由的方式进行activity之间的跳转\n- 自动生成路由跳转路由表\n- 任意组件可以充当host，集成其他组件进行集成调试\n- 可以动态对已集成的组件进行加载和卸载\n- 支持kotlin组件",
+          "plainText": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "使用指南",
+          "level": 3,
+          "markdown": "#### 1、主项目引用编译脚本\n在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```\n\n#### 2、拆分组件为module工程\n在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章\n\n#### 3、应用组件化编译脚本\n在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章\n\n#### 4、混淆\n在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)",
+          "plainText": "#### 1、主项目引用编译脚本 在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0' #### 2、拆分组件为module工程 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 #### 3、应用组件化编译脚本 在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 #### 4、混淆 在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "1、主项目引用编译脚本",
+          "level": 4,
+          "markdown": "在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```",
+          "plainText": "在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0'",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "2、拆分组件为module工程",
+          "level": 4,
+          "markdown": "在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章",
+          "plainText": "在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "3、应用组件化编译脚本",
+          "level": 4,
+          "markdown": "在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章",
+          "plainText": "在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "4、混淆",
+          "level": 4,
+          "markdown": "在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)",
+          "plainText": "在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "License",
+          "level": 3,
+          "markdown": "DDComponentForAndroid 使用的 MIT 协议，详细请参考 [LICENSE](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE.md)。",
+          "plainText": "DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+      "upstreamIntroduction": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 在根目录的gradle.properties文件中，增加属性： mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 compile 'com.luojilab.ddcomponent:componentlib:1.3.0' 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 在组件和host的build.gradle都增加配置： apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 在混淆文件中增加如下配置 -keep interface * { } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections extracted from the README and fetched upstream guide files. Verify commands and version compatibility before use."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "sections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "sections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "ini",
+        "code": "mainmodulename=app",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 21,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "gradle",
+        "code": "buildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "gradle",
+        "code": "compile 'com.luojilab.ddcomponent:componentlib:1.3.0'",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 38,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "ini",
+        "code": "isRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "gradle",
+        "code": "apply plugin: 'com.dd.comgradle'",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 55,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "gradle",
+        "code": "combuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 63,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}",
+        "source": "upstream-documentation",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+        "lineStart": 73,
+        "truncated": false
+      }
+    ],
+    "fullDescriptionFromUpstream": {
+      "openingDescription": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 在根目录的gradle.properties文件中，增加属性： mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 compile 'com.luojilab.ddcomponent:componentlib:1.3.0' 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 在组件和host的build.gradle都增加配置： apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 在混淆文件中增加如下配置 -keep interface * { } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+      "completeMarkdownContentPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md",
+      "readmePath": "README.md",
+      "additionalDocuments": [
+        {
+          "name": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/LICENSE.md",
+          "contentPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+          "truncated": false
+        }
+      ],
+      "descriptionScope": "Complete fetched upstream README plus additional available Markdown guide files are stored in the linked documentation JSON."
+    },
+    "repositoryPageContent": {
+      "repositoryDescription": "一套完整有效的android组件化方案，支持组件的组件完全隔离、单独调试、集成调试、组件交互、UI跳转、动态加载卸载等功能",
+      "readmeTitle": "",
+      "readmeIntroduction": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 在根目录的gradle.properties文件中，增加属性： mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 compile 'com.luojilab.ddcomponent:componentlib:1.3.0' 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 在组件和host的build.gradle都增加配置： apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 在混淆文件中增加如下配置 -keep interface * { } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+      "documentationPath": "/api/v1/repositories/documentation/luojilab-ddcomponentforandroid.json",
+      "upstreamMarkdownSections": [
+        {
+          "title": "DDComponent",
+          "level": 2,
+          "markdown": "[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/luojilab/DDComponentForAndroid/pulls)\n[![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE) \n\n### 实现功能：\n- 组件可以单独调试\n- 杜绝组件之前相互耦合，代码完全隔离，彻底解耦\n- 组件之间通过接口+实现的方式进行数据传输\n- 使用scheme和host路由的方式进行activity之间的跳转\n- 自动生成路由跳转路由表\n- 任意组件可以充当host，集成其他组件进行集成调试\n- 可以动态对已集成的组件进行加载和卸载\n- 支持kotlin组件\n\n### 使用指南\n#### 1、主项目引用编译脚本\n在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```\n\n#### 2、拆分组件为module工程\n在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章\n\n#### 3、应用组件化编译脚本\n在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章\n\n#### 4、混淆\n在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)\n\n\n### License\n\nDDComponentForAndroid 使用的 MIT 协议，详细请参考 [LICENSE](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE.md)。",
+          "plainText": "### 实现功能： - 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件 ### 使用指南 #### 1、主项目引用编译脚本 在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0' #### 2、拆分组件为module工程 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 #### 3、应用组件化编译脚本 在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 #### 4、混淆 在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki ### License DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "实现功能：",
+          "level": 3,
+          "markdown": "- 组件可以单独调试\n- 杜绝组件之前相互耦合，代码完全隔离，彻底解耦\n- 组件之间通过接口+实现的方式进行数据传输\n- 使用scheme和host路由的方式进行activity之间的跳转\n- 自动生成路由跳转路由表\n- 任意组件可以充当host，集成其他组件进行集成调试\n- 可以动态对已集成的组件进行加载和卸载\n- 支持kotlin组件",
+          "plainText": "- 组件可以单独调试 - 杜绝组件之前相互耦合，代码完全隔离，彻底解耦 - 组件之间通过接口+实现的方式进行数据传输 - 使用scheme和host路由的方式进行activity之间的跳转 - 自动生成路由跳转路由表 - 任意组件可以充当host，集成其他组件进行集成调试 - 可以动态对已集成的组件进行加载和卸载 - 支持kotlin组件",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "使用指南",
+          "level": 3,
+          "markdown": "#### 1、主项目引用编译脚本\n在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```\n\n#### 2、拆分组件为module工程\n在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章\n\n#### 3、应用组件化编译脚本\n在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章\n\n#### 4、混淆\n在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)",
+          "plainText": "#### 1、主项目引用编译脚本 在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0' #### 2、拆分组件为module工程 在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章 #### 3、应用组件化编译脚本 在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章 #### 4、混淆 在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "1、主项目引用编译脚本",
+          "level": 4,
+          "markdown": "在根目录的gradle.properties文件中，增加属性：\n\n```ini\nmainmodulename=app\n```\n其中mainmodulename是项目中的host工程，一般为app\n\n在根目录的build.gradle中增加配置\n\n```gradle\nbuildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}\n```\n\n为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入\n\n```gradle\ncompile 'com.luojilab.ddcomponent:componentlib:1.3.0'\n```",
+          "plainText": "在根目录的gradle.properties文件中，增加属性： ini mainmodulename=app 其中mainmodulename是项目中的host工程，一般为app 在根目录的build.gradle中增加配置 gradle buildscript { dependencies { classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0' } } 为每个组件引入依赖库，如果项目中存在basiclib等基础库，可以统一交给basiclib引入 gradle compile 'com.luojilab.ddcomponent:componentlib:1.3.0'",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "2、拆分组件为module工程",
+          "level": 4,
+          "markdown": "在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置：\n\n```ini\nisRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent\n```\n上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章",
+          "plainText": "在每个组件的工程目录下新建文件gradle.properties文件，增加以下配置： ini isRunAlone=true debugComponent=sharecomponent compileComponent=sharecomponent 上面三个属性分别对应是否单独调试、debug模式下依赖的组件，release模式下依赖的组件。具体使用方式请解释请参见上文第二篇文章",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "3、应用组件化编译脚本",
+          "level": 4,
+          "markdown": "在组件和host的build.gradle都增加配置：\n\n```gradle\napply plugin: 'com.dd.comgradle'\n```\n\n注意：不需要在引用com.android.application或者com.android.library\n\n同时增加以下extension配置：\n\n```gradle\ncombuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}\n```\n组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章",
+          "plainText": "在组件和host的build.gradle都增加配置： gradle apply plugin: 'com.dd.comgradle' 注意：不需要在引用com.android.application或者com.android.library 同时增加以下extension配置： gradle combuild { applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication' isRegisterCompoAuto = true } 组件注册还支持反射的方式，有关isRegisterCompoAuto的解释请参见上文第二篇文章",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "4、混淆",
+          "level": 4,
+          "markdown": "在混淆文件中增加如下配置\n```\n-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}\n```\n\n关于如何进行组件之间数据交互和UI跳转，请参看 [Wiki](https://github.com/luojilab/DDComponentForAndroid/wiki)",
+          "plainText": "在混淆文件中增加如下配置 -keep interface * { ; } -keep class com.luojilab.component.componentlib.** {*;} -keep class com.luojilab.router.** {*;} -keep class com.luojilab.gen.** {*;} -keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;} -keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;} 关于如何进行组件之间数据交互和UI跳转，请参看 Wiki",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "title": "License",
+          "level": 3,
+          "markdown": "DDComponentForAndroid 使用的 MIT 协议，详细请参考 [LICENSE](https://github.com/luojilab/DDComponentForAndroid/blob/master/LICENSE.md)。",
+          "plainText": "DDComponentForAndroid 使用的 MIT 协议，详细请参考 LICENSE。",
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        }
+      ],
+      "codeExamples": [
+        {
+          "id": "code-1",
+          "language": "ini",
+          "code": "mainmodulename=app",
+          "lineStart": 21,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-2",
+          "language": "gradle",
+          "code": "buildscript {\n    dependencies {\n        classpath 'com.luojilab.ddcomponent:build-gradle:1.2.0'\n    }\n}",
+          "lineStart": 28,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-3",
+          "language": "gradle",
+          "code": "compile 'com.luojilab.ddcomponent:componentlib:1.3.0'",
+          "lineStart": 38,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-4",
+          "language": "ini",
+          "code": "isRunAlone=true\ndebugComponent=sharecomponent\ncompileComponent=sharecomponent",
+          "lineStart": 45,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-5",
+          "language": "gradle",
+          "code": "apply plugin: 'com.dd.comgradle'",
+          "lineStart": 55,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-6",
+          "language": "gradle",
+          "code": "combuild {\n    applicationName = 'com.luojilab.reader.runalone.application.ReaderApplication'\n    isRegisterCompoAuto = true\n}",
+          "lineStart": 63,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        },
+        {
+          "id": "code-7",
+          "language": "text",
+          "code": "-keep interface * {\n  <methods>;\n}\n-keep class com.luojilab.component.componentlib.** {*;}\n-keep class com.luojilab.router.** {*;}\n-keep class com.luojilab.gen.** {*;}\n-keep class * implements com.luojilab.component.componentlib.router.ISyringe {*;}\n-keep class * implements com.luojilab.component.componentlib.applicationlike.IApplicationLike {*;}",
+          "lineStart": 73,
+          "truncated": false,
+          "sourceFile": "README",
+          "sourceUrl": "https://raw.githubusercontent.com/luojilab/DDComponentForAndroid/master/README.md"
+        }
+      ],
+      "installationSections": [],
+      "usageSections": [],
+      "configurationSections": [],
+      "featureSections": [],
+      "useCaseSections": [],
+      "contributionSections": [],
+      "securitySections": [],
+      "troubleshootingSections": []
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "android-architecture",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aandroid-architecture+stars%3A%3E25+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ]
+  }
+}

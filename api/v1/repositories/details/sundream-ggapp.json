@@ -1,0 +1,569 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-sundream-ggapp",
+    "slug": "sundream-ggapp",
+    "name": "ggApp",
+    "owner": {
+      "name": "sundream",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8027536?v=4"
+    },
+    "fullName": "sundream/ggApp",
+    "repositoryUrl": "https://github.com/sundream/ggApp",
+    "officialWebsite": null,
+    "shortDescription": " A game server example,base on gg+skynet",
+    "fullDescription": " A game server example,base on gg+skynet",
+    "repositoryType": "framework",
+    "categoryId": "cat-game-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "game",
+      "game-framework",
+      "game-server",
+      "gg",
+      "ggapp",
+      "lua",
+      "skynet",
+      "library-catalogue",
+      "game-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/8027536?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/sundream/ggApp",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": " A game server example,base on gg+skynet",
+      "whatItDoes": " A game server example,base on gg+skynet",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/sundream/ggApp#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "ggApp ===== ggApp是一个基于gg的游戏服务器示例, 引擎使用skynet,上层使用Lua开发。 Table of Contents ================= * 名字 * 状态 * 特点 * 服务器 * 客户端 * 压测工具 * 服务器结构 * 目录结构 * 开发环境 * 文档 * 一键部署 * 社区 * 证书 状态 === stable(Make it better) 特点 ==== * 对skynet引擎无任何修改 * 结构简单,易于使用 服务器 ====== * 检出 cd ~ && git clone https://github.com/sundream/ggApp --recursive * 依赖项 * 工具/库 * ubuntu18.04 sudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev * centos sudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel * 其他工具(非必要安装) * lua-5.3.5 * python-2.7.16 curl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz tar -zxvf Python-2.7.16.tgz cd Python-2.7.16 ./configure make sudo make install * luarocks for lua5.3 git clone https://github.com/luarocks/luarocks cd luarocks ./configure --lua-version=5.3 --with-lua-include=/usr/local/include make build sudo make install * 安装DB(框架默认使用mongodb) * 安装mongodb * 安装redis * 启动mongodb * 启动redis * 编译loginserver cd ~/ggApp/loginserver make linux * 编译gameserver cd ~/ggApp/gameserver make linux * 运行loginserver * 首次启动准备工作 cd ~/ggApp mkdir -p loginserver/log * 直接启动 cd ~/ggApp/loginserver ./skynet src/app/config/loginserver.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/loginserver/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh restart.sh # 重启 sh kill.sh # 强制关闭 * 导入app python tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\" * 导入服务器列表 python tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\" * 生成服务器配置文件 python tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config * 运行gameserver * 首次启动准备工作 cd ~/ggApp ln -s gameserver gameserver_1 mkdir -p gameserver_1/log * 直接启动 cd ~/ggApp/gameserver_1 ./skynet src/app/config/gameserver_1.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/gameserver_1/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh ",
+        "sourceUrl": "https://raw.githubusercontent.com/sundream/ggApp/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Lua",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "game",
+        "game-framework",
+        "game-server",
+        "gg",
+        "ggapp",
+        "lua",
+        "skynet",
+        "library-catalogue",
+        "game-development"
+      ]
+    },
+    "license": {
+      "name": "MIT License",
+      "spdxId": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "fileUrl": "https://github.com/sundream/ggApp/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 120,
+      "forks": 44,
+      "watchers": 120,
+      "openIssuesAndPullRequests": 5,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2019-08-26T11:38:35Z",
+      "createdAt": "2019-01-04T10:28:24Z",
+      "updatedAt": "2026-08-13T08:11:17Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/sundream/ggApp",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/sundream-ggapp.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/sundream/ggApp",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/sundream/ggApp#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/sundream/ggApp/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/sundream/ggApp/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/sundream/ggApp/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2019-08-26T11:38:35Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 5,
+      "securityAdvisoriesUrl": "https://github.com/sundream/ggApp/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/sundream/ggApp/contribute",
+      "issueReportingUrl": "https://github.com/sundream/ggApp/issues",
+      "pullRequestUrl": "https://github.com/sundream/ggApp/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": " A game server example,base on gg+skynet",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/sundream/ggApp",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/sundream/ggApp/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/sundream/ggApp/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-game-development",
+      "githubTopic": "game-framework",
+      "query": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "game-framework",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Agame-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/sundream-ggapp.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/sundream/ggApp/master/README.md",
+      "readmeBytes": 8006,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 1,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 7,
+      "codeExampleCount": 23,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "in ubuntu 16.04,you need change readline-dev to libreadline-dev",
+      "readmeIntroduction": "ggApp ===== ggApp是一个基于gg的游戏服务器示例, 引擎使用skynet,上层使用Lua开发。 Table of Contents ================= * 名字 * 状态 * 特点 * 服务器 * 客户端 * 压测工具 * 服务器结构 * 目录结构 * 开发环境 * 文档 * 一键部署 * 社区 * 证书 状态 === stable(Make it better) 特点 ==== * 对skynet引擎无任何修改 * 结构简单,易于使用 服务器 ====== * 检出 cd ~ && git clone https://github.com/sundream/ggApp --recursive * 依赖项 * 工具/库 * ubuntu18.04 sudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev * centos sudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel * 其他工具(非必要安装) * lua-5.3.5 * python-2.7.16 curl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz tar -zxvf Python-2.7.16.tgz cd Python-2.7.16 ./configure make sudo make install * luarocks for lua5.3 git clone https://github.com/luarocks/luarocks cd luarocks ./configure --lua-version=5.3 --with-lua-include=/usr/local/include make build sudo make install * 安装DB(框架默认使用mongodb) * 安装mongodb * 安装redis * 启动mongodb * 启动redis * 编译loginserver cd ~/ggApp/loginserver make linux * 编译gameserver cd ~/ggApp/gameserver make linux * 运行loginserver * 首次启动准备工作 cd ~/ggApp mkdir -p loginserver/log * 直接启动 cd ~/ggApp/loginserver ./skynet src/app/config/loginserver.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/loginserver/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh restart.sh # 重启 sh kill.sh # 强制关闭 * 导入app python tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\" * 导入服务器列表 python tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\" * 生成服务器配置文件 python tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config * 运行gameserver * 首次启动准备工作 cd ~/ggApp ln -s gameserver gameserver_1 mkdir -p gameserver_1/log * 直接启动 cd ~/ggApp/gameserver_1 ./skynet src/app/config/gameserver_1.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/gameserver_1/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh ",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/sundream/ggApp/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/sundream-ggapp.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/sundream/ggApp/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/sundream-ggapp.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "in ubuntu 16.04,you need change readline-dev to libreadline-dev",
+          "level": 1,
+          "markdown": "sudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev\n\t\t```\n\t  * centos\n\t\t```\n\t\tsudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel\n\t\t```\n\n\t* 其他工具(非必要安装)\n\t\t* [lua-5.3.5](https://www.lua.org/download.html)\n\t\t* python-2.7.16\n\t\t\t```\n\t\t\tcurl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz\n\t\t\ttar -zxvf Python-2.7.16.tgz\n\t\t\tcd Python-2.7.16\n\t\t\t./configure\n\t\t\tmake\n\t\t\tsudo make install\n\t\t\t```\n\t\t* luarocks for lua5.3\n\t\t\t```\n\t\t\tgit clone https://github.com/luarocks/luarocks\n\t\t\tcd luarocks\n\t\t\t./configure --lua-version=5.3 --with-lua-include=/usr/local/include\n\t\t\tmake build\n\t\t\tsudo make install\n\t\t\t```\n\n* 安装DB(框架默认使用mongodb)\n\t* [安装mongodb](https://github.com/sundream/ggApp/blob/master/tools/db/mongodb/README.md)\n\t* [安装redis](https://github.com/sundream/ggApp/blob/master/tools/db/redis/README.md)\n\t* [启动mongodb](https://github.com/sundream/ggApp/blob/master/tools/db/mongodb/README.md)\n    * [启动redis](https://github.com/sundream/ggApp/blob/master/tools/db/redis/README.md)\n\n* 编译loginserver\n\t```\n\tcd ~/ggApp/loginserver\n\tmake linux",
+          "plainText": "sudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev * centos sudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel * 其他工具(非必要安装) * lua-5.3.5 * python-2.7.16 curl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz tar -zxvf Python-2.7.16.tgz cd Python-2.7.16 ./configure make sudo make install * luarocks for lua5.3 git clone https://github.com/luarocks/luarocks cd luarocks ./configure --lua-version=5.3 --with-lua-include=/usr/local/include make build sudo make install * 安装DB(框架默认使用mongodb) * 安装mongodb * 安装redis * 启动mongodb * 启动redis * 编译loginserver cd ~/ggApp/loginserver make linux"
+        },
+        {
+          "title": "make macosx",
+          "level": 1,
+          "markdown": "```\n\n* 编译gameserver\n\t```\n\tcd ~/ggApp/gameserver\n\tmake linux",
+          "plainText": "* 编译gameserver cd ~/ggApp/gameserver make linux"
+        },
+        {
+          "title": "make macosx",
+          "level": 1,
+          "markdown": "```\n\n* 运行loginserver\n\t* 首次启动准备工作\n\t\t```\n\t\tcd ~/ggApp\n\t\tmkdir -p loginserver/log\n\t\t```\n\t* 直接启动\n\t\t```\n\t\tcd ~/ggApp/loginserver\n\t\t./skynet src/app/config/loginserver.config\n\t\t// 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志\n\t\t// 你也可以在控制台中执行任何lua代码\n\t\t```\n\n\t* shell管理\n\t\t```\n\t\tcd ~/ggApp/loginserver/shell\n\t\tsh status.sh\t# 查看状态\n\t\tsh start.sh\t\t# 启动\n\t\tsh stop.sh\t\t# 关闭\n\t\tsh restart.sh\t# 重启\n\t\tsh kill.sh\t\t# 强制关闭\n\t\t```\n* 导入app\n    ```",
+          "plainText": "* 运行loginserver * 首次启动准备工作 cd ~/ggApp mkdir -p loginserver/log * 直接启动 cd ~/ggApp/loginserver ./skynet src/app/config/loginserver.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/loginserver/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh restart.sh # 重启 sh kill.sh # 强制关闭 * 导入app"
+        },
+        {
+          "title": "首次启动/app有变动时执行",
+          "level": 1,
+          "markdown": "python tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\"\n    ```\n\n* 导入服务器列表\n\t```",
+          "plainText": "python tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\" * 导入服务器列表"
+        },
+        {
+          "title": "首次启动/服务器配置有变动时执行",
+          "level": 1,
+          "markdown": "python tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\"\n\t```\n\n* 生成服务器配置文件\n\t```",
+          "plainText": "python tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\" * 生成服务器配置文件"
+        },
+        {
+          "title": "服务器配置有变动时执行",
+          "level": 1,
+          "markdown": "python tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config\n\t```\n\n* 运行gameserver\n\t* 首次启动准备工作\n\t\t```\n\t\tcd ~/ggApp",
+          "plainText": "python tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config * 运行gameserver * 首次启动准备工作 cd ~/ggApp"
+        },
+        {
+          "title": "gameserver_1为服务器名",
+          "level": 1,
+          "markdown": "ln -s gameserver gameserver_1\n\t\tmkdir -p gameserver_1/log\n\t\t```\n\t* 直接启动\n\t\t```\n\t\tcd ~/ggApp/gameserver_1\n\t\t./skynet src/app/config/gameserver_1.config\n\t\t// 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志\n\t\t// 你也可以在控制台中执行任何lua代码\n\t\t```\n\n\t* shell管理\n\t\t```\n\t\tcd ~/ggApp/gameserver_1/shell\n\t\tsh status.sh\t# 查看状态\n\t\tsh start.sh\t\t# 启动\n\t\tsh stop.sh\t\t# 关闭\n\t\tsh restart.sh\t# 重启\n\t\tsh kill.sh\t\t# 强制关闭\n\t\t```\n\n\t* 执行gm指令\n\t\t```\n\t\tcd ~/ggApp/gameserver_1/shell\n\t\tsh gm.sh #提示用法\n\t\tsh gm.sh 0 help help\n\t\tsh gm.sh 0 exec 'print(\\\"hello\\\")'\n\t\tcurl 'http://127.0.0.1:18888/call/8 \"gm\",\"0 exec print(\\\"hello\\\")\"'\n\t\t```\n\n\n[Back to TOC](#table-of-contents)\n\n客户端\n======\nsee [client/README.md](https://github.com/sundream/ggApp/blob/master/client/README.md)\n\n[Back to TOC](#table-of-contents)\n\n压测工具\n========\nsee [robot/README.md](https://github.com/sundream/ggApp/blob/master/robot/README.md)\n\n[Back to TOC](#table-of-contents)\n\n服务器结构\n==========\n* 节点结构  \n![节点结构](node_structure.png)\n\t```\n\t登录服: 负责账密验证，充值回调验证等\n\t游戏服: 负责游戏玩法逻辑(根据不同需求可划分成不同功能服)\n\tDB: 示例使用mongodb,你也可以使用redis集群/mongo集群\n\t```\n* 内部结构  \n![内部结构](node_inner_structure.png)\n\t```\n\t说明: 这里的结构并不包括skynet本身启动的服务\n\t网关服务: 管理客户端连接,协议编码,协议加解密等。目前支持tcp,kcp,websocket网关,可选择使用/混合使用\n\t主服务: 负责游戏主要玩法逻辑,我们推荐大部分玩法在主服务实现,特定玩法可自定义服务实现\n\tLogger服务: 日志处理\n\t```\n\n[Back to TOC](#table-of-contents)\n\n目录结构\n========\n* 大致目录结构\n```\n+~/ggApp  \n    +gg                         // 公共代码\n\t+loginserver\t\t\t\t// 登陆服\n\t+gameserver\t\t\t\t\t// 游戏服\n\t\t+src\n\t\t\t+gg\t\t\t\t\t// -> ../../gg\n\t\t\t+app\t\t\t\t// 游戏逻辑\n\t\t\t+proto\t\t\t\t// 协议\n\t\t+shell\t\t\t\t\t// 启服/关服等脚本\n\t+client\t\t\t\t\t\t// 简易客户端(如可用来给服务器发送协议,快速登录等)\n\t+robot\t\t\t\t\t\t// 压测工具\n\t+tools\t\t\t\t\t\t// 其他工具\n        +db                     // db配置示例\n\t\t+script\t\t\t\t\t// 部分管理脚本\n+~/db\t\t\t\t\t\t\t// db(包含示例配置)\n\t+redis\t\t\t\t\t// redis数据库\n\t+mongodb\t\t\t\t// mongo数据库\n```\n\n[Back to TOC](#table-of-contents)\n\n开发环境\n========\n* centos运行服务器+window开发  \n```\n\t1. 安装samba\n\t\tsudo yum install -y samba samba-client\n\n\t2. 在/etc/samba/smb.conf下增加以下配置\n\t#$USER为你的用户名\n\t[$USER]\n\t\tcomment = samba share folder\n\t\tpath = /home/$USER\n\t\tavailable = yes\n\t\tbrowseable = yes\n\t\tpublic = yes\n\t\twritable = yes\n\t\tforce user = $USER\n\t\tforce group = $USER\n\t\tcreate mask = 0664\n\t\tdirectory mask = 0775\n\n\t3. 增加samba账户\n\t\tsudo touch /etc/samba/smbpasswd\n\t\tsudo smbpasswd -a $USER\n\t\t执行上面命令后会提示输入密码,输入两次密码创建samba账户\n\n\t4. 重启samba服务\n\t\tsudo systemctl restart smb nmb\n\n\t5. window下连接samba\n\t\t在资源管理器地址栏输入: \\\\$IP即可看到共享文件$USER\n\t\t右键$USER文件夹,点击<映射为网络驱动>,以便以后方便访问\n```\n\n文档\n====\n* 生成文档\n\t```\n\t如果没有安装ldoc,可用以下指令安装\n\tsudo luarocks install ldoc\n\t// sudo apt install lua-doc\t\t# ubuntu下也可以用这种方式安装\n\t目前loginserver和gameserver进行了文档注释,可以用ldoc工具导出html文档,如:\n\tcd loginserver\n\tldoc .\n\t执行后将会生成doc目录,用浏览器打开doc/index.html即可查看文档\n\t```\n* 查看[Wiki](https://github.com/sundream/ggApp/wiki)来了解更多细节\n\n* 静态代码检查\n\t```\n\t提前安装luacheck\n\tsudo luarocks install luacheck\n\t// sudo apt install lua-check\t# ubuntu下也可以用这种方式安装\n\t目前loginserver和gameserver配置了luacheck静态检查规则,可以用luacheck进行检查,如:\n\tcd gameserver\n\tluacheck . | tee /tmp/luacheck.out\n\t```\n\t\n\n[Back to TOC](#table-of-contents)\n\n一键部署\n========\n使用[ggApp-ansible](https://github.com/sundream/ggApp-ansible)一键部署，他会自动帮我们\n安装必要软件,安装依赖,生成db配置文件等.\n\n社区\n====\n\n[Back to TOC](#table-of-contents)\n\n\n证书\n====\nggApp is licensed under the MIT License,Version 0.3.0. See [LICENSE](https://github.com/sundream/ggApp/blob/master/LICENSE) for the full license text.\n\n[Back to TOC](#table-of-contents)",
+          "plainText": "ln -s gameserver gameserver_1 mkdir -p gameserver_1/log * 直接启动 cd ~/ggApp/gameserver_1 ./skynet src/app/config/gameserver_1.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/gameserver_1/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh restart.sh # 重启 sh kill.sh # 强制关闭 * 执行gm指令 cd ~/ggApp/gameserver_1/shell sh gm.sh #提示用法 sh gm.sh 0 help help sh gm.sh 0 exec 'print(\\\"hello\\\")' curl 'http://127.0.0.1:18888/call/8 \"gm\",\"0 exec print(\\\"hello\\\")\"' Back to TOC 客户端 ====== see client/README.md Back to TOC 压测工具 ======== see robot/README.md Back to TOC 服务器结构 ========== * 节点结构 登录服: 负责账密验证，充值回调验证等 游戏服: 负责游戏玩法逻辑(根据不同需求可划分成不同功能服) DB: 示例使用mongodb,你也可以使用redis集群/mongo集群 * 内部结构 说明: 这里的结构并不包括skynet本身启动的服务 网关服务: 管理客户端连接,协议编码,协议加解密等。目前支持tcp,kcp,websocket网关,可选择使用/混合使用 主服务: 负责游戏主要玩法逻辑,我们推荐大部分玩法在主服务实现,特定玩法可自定义服务实现 Logger服务: 日志处理 Back to TOC 目录结构 ======== * 大致目录结构 +~/ggApp +gg // 公共代码 +loginserver // 登陆服 +gameserver // 游戏服 +src +gg // -> ../../gg +app // 游戏逻辑 +proto // 协议 +shell // 启服/关服等脚本 +client // 简易客户端(如可用来给服务器发送协议,快速登录等) +robot // 压测工具 +tools // 其他工具 +db // db配置示例 +script // 部分管理脚本 +~/db // db(包含示例配置) +redis // redis数据库 +mongodb // mongo数据库 Back to TOC 开发环境 ======== * centos运行服务器+window开发 1. 安装samba sudo yum install -y samba samba-client 2. 在/etc/samba/smb.conf下增加以下配置 #$USER为你的用户名 [$USER] comment = samba share folder path = /home/$USER available = yes browseable = yes public = yes writable = yes force user = $USER force group = $USER create mask = 0664 directory mask = 0775 3. 增加samba账户 sudo touch /etc/samba/smbpasswd sudo smbpasswd -a $USER 执行上面命令后会提示输入密码,输入两次密码创建samba账户 4. 重启samba服务 sudo systemctl restart smb nmb 5. window下连接samba 在资源管理器地址栏输入: \\\\$IP即可看到共享文件$USER 右键$USER文件夹,点击 ,以便以后方便访问 文档 ==== * 生成文档 如果没有安装ldoc,可用以下指令安装 sudo luarocks install ldoc // sudo apt install lua-doc # ubuntu下也可以用这种方式安装 目前loginserver和gameserver进行了文档注释,可以用ldoc工具导出html文档,如: cd loginserver ldoc . 执行后将会生成doc目录,用浏览器打开doc/index.html即可查看文档 * 查看Wiki来了解更多细节 * 静态代码检查 提前安装luacheck sudo luarocks install luacheck // sudo apt install lua-check # ubuntu下也可以用这种方式安装 目前loginserver和gameserver配置了luacheck静态检查规则,可以用luacheck进行检查,如: cd gameserver luacheck . | tee /tmp/luacheck.out Back to TOC 一键部署 ======== 使用ggApp-ansible一键部署，他会自动帮我们 安装必要软件,安装依赖,生成db配置文件等. 社区 ==== Back to TOC 证书 ==== ggApp is licensed under the MIT License,Version 0.3.0. See LICENSE for the full license text. Back to TOC"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": " A game server example,base on gg+skynet",
+      "upstreamIntroduction": "ggApp ===== ggApp是一个基于gg的游戏服务器示例, 引擎使用skynet,上层使用Lua开发。 Table of Contents ================= * 名字 * 状态 * 特点 * 服务器 * 客户端 * 压测工具 * 服务器结构 * 目录结构 * 开发环境 * 文档 * 一键部署 * 社区 * 证书 状态 === stable(Make it better) 特点 ==== * 对skynet引擎无任何修改 * 结构简单,易于使用 服务器 ====== * 检出 cd ~ && git clone https://github.com/sundream/ggApp --recursive * 依赖项 * 工具/库 * ubuntu18.04 sudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev * centos sudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel * 其他工具(非必要安装) * lua-5.3.5 * python-2.7.16 curl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz tar -zxvf Python-2.7.16.tgz cd Python-2.7.16 ./configure make sudo make install * luarocks for lua5.3 git clone https://github.com/luarocks/luarocks cd luarocks ./configure --lua-version=5.3 --with-lua-include=/usr/local/include make build sudo make install * 安装DB(框架默认使用mongodb) * 安装mongodb * 安装redis * 启动mongodb * 启动redis * 编译loginserver cd ~/ggApp/loginserver make linux * 编译gameserver cd ~/ggApp/gameserver make linux * 运行loginserver * 首次启动准备工作 cd ~/ggApp mkdir -p loginserver/log * 直接启动 cd ~/ggApp/loginserver ./skynet src/app/config/loginserver.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/loginserver/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh restart.sh # 重启 sh kill.sh # 强制关闭 * 导入app python tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\" * 导入服务器列表 python tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\" * 生成服务器配置文件 python tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config * 运行gameserver * 首次启动准备工作 cd ~/ggApp ln -s gameserver gameserver_1 mkdir -p gameserver_1/log * 直接启动 cd ~/ggApp/gameserver_1 ./skynet src/app/config/gameserver_1.config // 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志 // 你也可以在控制台中执行任何lua代码 * shell管理 cd ~/ggApp/gameserver_1/shell sh status.sh # 查看状态 sh start.sh # 启动 sh stop.sh # 关闭 sh ",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/sundream/ggApp/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "\tcd ~ && git clone https://github.com/sundream/ggApp --recursive",
+        "source": "README",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "\t\t# in ubuntu 16.04,you need change readline-dev to libreadline-dev\n\t\tsudo apt install -y protobuf-compiler protobuf-c-compiler readline-dev autoconf git subversion telnet netcat libcurl4-openssl-dev",
+        "source": "README",
+        "lineStart": 42,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "\t\tsudo yum install -y protobuf-compiler protobuf-c-compiler readline-devel autoconf git subversion telnet nc libcurl-devel",
+        "source": "README",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "\t\t\tcurl -R -O https://www.python.org/ftp/python/2.7.15/Python-2.7.16.tgz\n\t\t\ttar -zxvf Python-2.7.16.tgz\n\t\t\tcd Python-2.7.16\n\t\t\t./configure\n\t\t\tmake\n\t\t\tsudo make install",
+        "source": "README",
+        "lineStart": 54,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "\t\t\tgit clone https://github.com/luarocks/luarocks\n\t\t\tcd luarocks\n\t\t\t./configure --lua-version=5.3 --with-lua-include=/usr/local/include\n\t\t\tmake build\n\t\t\tsudo make install",
+        "source": "README",
+        "lineStart": 63,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "\tcd ~/ggApp/loginserver\n\tmake linux\n\t# make macosx",
+        "source": "README",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "\tcd ~/ggApp/gameserver\n\tmake linux\n\t# make macosx",
+        "source": "README",
+        "lineStart": 85,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp\n\t\tmkdir -p loginserver/log",
+        "source": "README",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp/loginserver\n\t\t./skynet src/app/config/loginserver.config\n\t\t// 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志\n\t\t// 你也可以在控制台中执行任何lua代码",
+        "source": "README",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp/loginserver/shell\n\t\tsh status.sh\t# 查看状态\n\t\tsh start.sh\t\t# 启动\n\t\tsh stop.sh\t\t# 关闭\n\t\tsh restart.sh\t# 重启\n\t\tsh kill.sh\t\t# 强制关闭",
+        "source": "README",
+        "lineStart": 106,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "\t# 首次启动/app有变动时执行\n\tpython tools/script/add_app.py --app=tools/script/app.config --loginserver=\"127.0.0.1:8885\"",
+        "source": "README",
+        "lineStart": 115,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "\t# 首次启动/服务器配置有变动时执行\n\tpython tools/script/import_servers.py --appid=appid --config=tools/script/servers.dev.config --loginserver=\"127.0.0.1:8885\"",
+        "source": "README",
+        "lineStart": 121,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "text",
+        "code": "\t# 服务器配置有变动时执行\n\tpython tools/script/generate_gameserver_config.py --config=tools/script/servers.dev.config --out=~/ggApp/gameserver/src/app/config",
+        "source": "README",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp\n\t\t# gameserver_1为服务器名\n\t\tln -s gameserver gameserver_1\n\t\tmkdir -p gameserver_1/log",
+        "source": "README",
+        "lineStart": 134,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp/gameserver_1\n\t\t./skynet src/app/config/gameserver_1.config\n\t\t// 启动后成功后控制台会提示start,另外log/game/game$DATE.log会记录启服/关服日志\n\t\t// 你也可以在控制台中执行任何lua代码",
+        "source": "README",
+        "lineStart": 141,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp/gameserver_1/shell\n\t\tsh status.sh\t# 查看状态\n\t\tsh start.sh\t\t# 启动\n\t\tsh stop.sh\t\t# 关闭\n\t\tsh restart.sh\t# 重启\n\t\tsh kill.sh\t\t# 强制关闭",
+        "source": "README",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "text",
+        "code": "\t\tcd ~/ggApp/gameserver_1/shell\n\t\tsh gm.sh #提示用法\n\t\tsh gm.sh 0 help help\n\t\tsh gm.sh 0 exec 'print(\\\"hello\\\")'\n\t\tcurl 'http://127.0.0.1:18888/call/8 \"gm\",\"0 exec print(\\\"hello\\\")\"'",
+        "source": "README",
+        "lineStart": 159,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "text",
+        "code": "\t登录服: 负责账密验证，充值回调验证等\n\t游戏服: 负责游戏玩法逻辑(根据不同需求可划分成不同功能服)\n\tDB: 示例使用mongodb,你也可以使用redis集群/mongo集群",
+        "source": "README",
+        "lineStart": 186,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "text",
+        "code": "\t说明: 这里的结构并不包括skynet本身启动的服务\n\t网关服务: 管理客户端连接,协议编码,协议加解密等。目前支持tcp,kcp,websocket网关,可选择使用/混合使用\n\t主服务: 负责游戏主要玩法逻辑,我们推荐大部分玩法在主服务实现,特定玩法可自定义服务实现\n\tLogger服务: 日志处理",
+        "source": "README",
+        "lineStart": 193,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "text",
+        "code": "+~/ggApp  \n    +gg                         // 公共代码\n\t+loginserver\t\t\t\t// 登陆服\n\t+gameserver\t\t\t\t\t// 游戏服\n\t\t+src\n\t\t\t+gg\t\t\t\t\t// -> ../../gg\n\t\t\t+app\t\t\t\t// 游戏逻辑\n\t\t\t+proto\t\t\t\t// 协议\n\t\t+shell\t\t\t\t\t// 启服/关服等脚本\n\t+client\t\t\t\t\t\t// 简易客户端(如可用来给服务器发送协议,快速登录等)\n\t+robot\t\t\t\t\t\t// 压测工具\n\t+tools\t\t\t\t\t\t// 其他工具\n        +db                     // db配置示例\n\t\t+script\t\t\t\t\t// 部分管理脚本\n+~/db\t\t\t\t\t\t\t// db(包含示例配置)\n\t+redis\t\t\t\t\t// redis数据库\n\t+mongodb\t\t\t\t// mongo数据库",
+        "source": "README",
+        "lineStart": 205,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "text",
+        "code": "\t1. 安装samba\n\t\tsudo yum install -y samba samba-client\n\n\t2. 在/etc/samba/smb.conf下增加以下配置\n\t#$USER为你的用户名\n\t[$USER]\n\t\tcomment = samba share folder\n\t\tpath = /home/$USER\n\t\tavailable = yes\n\t\tbrowseable = yes\n\t\tpublic = yes\n\t\twritable = yes\n\t\tforce user = $USER\n\t\tforce group = $USER\n\t\tcreate mask = 0664\n\t\tdirectory mask = 0775\n\n\t3. 增加samba账户\n\t\tsudo touch /etc/samba/smbpasswd\n\t\tsudo smbpasswd -a $USER\n\t\t执行上面命令后会提示输入密码,输入两次密码创建samba账户\n\n\t4. 重启samba服务\n\t\tsudo systemctl restart smb nmb\n\n\t5. window下连接samba\n\t\t在资源管理器地址栏输入: \\\\$IP即可看到共享文件$USER\n\t\t右键$USER文件夹,点击<映射为网络驱动>,以便以后方便访问",
+        "source": "README",
+        "lineStart": 230,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "text",
+        "code": "\t如果没有安装ldoc,可用以下指令安装\n\tsudo luarocks install ldoc\n\t// sudo apt install lua-doc\t\t# ubuntu下也可以用这种方式安装\n\t目前loginserver和gameserver进行了文档注释,可以用ldoc工具导出html文档,如:\n\tcd loginserver\n\tldoc .\n\t执行后将会生成doc目录,用浏览器打开doc/index.html即可查看文档",
+        "source": "README",
+        "lineStart": 264,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "text",
+        "code": "\t提前安装luacheck\n\tsudo luarocks install luacheck\n\t// sudo apt install lua-check\t# ubuntu下也可以用这种方式安装\n\t目前loginserver和gameserver配置了luacheck静态检查规则,可以用luacheck进行检查,如:\n\tcd gameserver\n\tluacheck . | tee /tmp/luacheck.out",
+        "source": "README",
+        "lineStart": 276,
+        "truncated": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-numba-numba",
+    "slug": "numba-numba",
+    "fullName": "numba/numba",
+    "repositoryUrl": "https://github.com/numba/numba",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.rst",
+      "url": "https://raw.githubusercontent.com/numba/numba/main/README.rst",
+      "bytes": 1686,
+      "truncated": false,
+      "content": "*****\nNumba\n*****\n\n.. image:: https://img.shields.io/badge/discuss-on%20discourse-blue\n   :target: https://numba.discourse.group/\n   :alt: Discourse\n\n.. image:: https://zenodo.org/badge/doi/10.5281/zenodo.4343230.svg\n   :target: https://doi.org/10.5281/zenodo.4343230\n   :alt: Zenodo\n\n.. image:: https://img.shields.io/pypi/v/numba.svg\n   :target: https://pypi.python.org/pypi/numba/\n   :alt: PyPI\n\n.. image:: https://dev.azure.com/numba/numba/_apis/build/status/numba.numba?branchName=main\n    :target: https://dev.azure.com/numba/numba/_build/latest?definitionId=1?branchName=main\n    :alt: Azure Pipelines\n\nA Just-In-Time Compiler for Numerical Functions in Python\n#########################################################\n\nNumba is an open source, NumPy-aware optimizing compiler for Python sponsored\nby Anaconda, Inc.  It uses the LLVM compiler project to generate machine code\nfrom Python syntax.\n\nNumba can compile a large subset of numerically-focused Python, including many\nNumPy functions.  Additionally, Numba has support for automatic\nparallelization of loops, generation of GPU-accelerated code, and creation of\nufuncs and C callbacks.\n\nFor more information about Numba, see the Numba homepage:\nhttps://numba.pydata.org and the online documentation:\nhttps://numba.readthedocs.io/en/stable/index.html\n\nInstallation\n============\n\nPlease follow the instructions:\n\nhttps://numba.readthedocs.io/en/stable/user/installing.html\n\nDemo\n====\n\nPlease have a look and the demo notebooks via the mybinder service:\n\nhttps://mybinder.org/v2/gh/numba/numba-examples/master?filepath=notebooks\n\nContact\n=======\n\nNumba has a discourse forum for discussions:\n\n* https://numba.discourse.group\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/numba/numba/main/CONTRIBUTING.md",
+        "content": "\nWe welcome people who want to make contributions to Numba, big or small!\nEven simple documentation improvements are encouraged.\n\n# Asking questions\n\nNumba has a [discourse forum](https://numba.discourse.group/) for questions.\n\n# Ways to help:\n\nThere's lots of ways to help improve Numba, some of these require creating code\nchanges, see **contributing patches** below.\n\n## Quick things:\n\n* Answer a question asked on [discourse](https://numba.discourse.group/).\n* Review a page of documentation, check it makes sense, that it's clear and\n  still relevant, that the examples are present, good and working. Fix anything\n  that needs updating in a pull request.\n\n## More involved things:\n\n* Review a pull request, you don't need to be a compiler engineer to do an\n  initial review of a pull request. It's incredibly helpful to have pull\n  requests go through a review to just make sure the code change is well formed,\n  documented, efficient and clear. Further, if the code is fixing a bug, making\n  sure that tests are present demonstrating it is fixed! Look out for PRs with\n  the [`needs initial review`](https://github.com/numba/numba/labels/needs%20initial%20review)\n  label. There are also time boxed tasks available on the\n  [contributor self-service board](https://github.com/orgs/numba/projects/7).\n* Work on fixing or implementing something in the code base, there are a lot of\n  [`good first issue's`](https://github.com/numba/numba/labels/good%20first%20issue)\n  and [`good second issue's`](https://github.com/numba/numba/labels/good%20second%20issue).\n  For implementing new features/functionality, the extension API is the best\n  thing to use and a guide to using `@overload` in particular is\n  [here](https://numba.readthedocs.io/en/latest/extending/overloading-guide.html)\n  and the API documentation is [here](https://numba.readthedocs.io/en/latest/extending/high-level.html#implementing-functions).\n\n## Contributing patches\n\nPlease fork the Numba repository on Github, and create a new branch\ncontaining your work.  When you are done, open a pull request.\n\n# Further reading\n\nPlease read the [contributing guide](\nhttps://numba.readthedocs.io/en/latest/developer/contributing.html).\n",
+        "bytes": 2199,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/numba/numba/main/SECURITY.md",
+        "content": "# Numba Security Policy\n\n## Reporting Security Issues\n\nIf you believe you have found a security vulnerability in Numba, please open a security advisory here: https://github.com/numba/numba/security/advisories/new\n\nWe will respond promptly to security issues, and if we do not believe it is a security issue, we may ask you to open a public issue instead.\n\n## Numba Security Assumptions\n\nNumba is a just-in-time compiler which can generate arbitrary LLVM IR, compile it, and load it immediately into the running process. As a result, the compiler _should not_ be used with untrusted inputs. This includes both the function being compiled, but also arguments to the compiler decorators (`@jit`, `@vectorize`, etc) that control code generation. Additionally, Numba-compiled code, like C and FORTRAN, is not intended to be memory-safe.\n\n### On-Disk Function Cache\n\nNumba's on-disk function cache (see `numba/core/caching.py` and the [caching docs](https://numba.readthedocs.io/en/stable/developer/caching.html#cache-security)) uses Python's [`pickle`](https://docs.python.org/3/library/pickle.html) module to serialize and deserialize compiled artifacts. Deserializing data with `pickle` can execute arbitrary code, so a Numba cache directory must be treated with the same level of trust as the code you execute. Do not point `NUMBA_CACHE_DIR` at shared, world-writable, or otherwise untrusted locations, and do not use cache contents from untrusted sources.\n",
+        "bytes": 1455,
+        "truncated": false
+      }
+    ],
+    "sections": [],
+    "codeExamples": []
+  },
+  "pagination": null,
+  "metadata": {}
+}

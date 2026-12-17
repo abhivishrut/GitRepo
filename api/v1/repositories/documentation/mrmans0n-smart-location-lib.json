@@ -1,0 +1,264 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-mrmans0n-smart-location-lib",
+    "slug": "mrmans0n-smart-location-lib",
+    "fullName": "mrmans0n/smart-location-lib",
+    "repositoryUrl": "https://github.com/mrmans0n/smart-location-lib",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/mrmans0n/smart-location-lib/master/README.md",
+      "bytes": 11169,
+      "truncated": false,
+      "content": "Smart Location Library\n======================\n\n[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-Smart%20Location%20Library-brightgreen.svg?style=flat)](https://android-arsenal.com/details/1/1321) [![Build Status](https://travis-ci.org/mrmans0n/smart-location-lib.svg?branch=master)](https://travis-ci.org/mrmans0n/smart-location-lib)\n\nAndroid library project that intends to simplify the usage of location providers and activity recognition with a nice fluid API.\n\n**Supported Android versions**: Android 4.0+\n\nAdding to your project\n----------------------\n\nYou should add this to your dependencies:\n\n```groovy\nimplement 'io.nlopez.smartlocation:library:3.3.3'\n```\n\nGoogle Play Services compatible version: 11.4.2\n\nIf you want the rxjava wrappers, these are now in a separate dependency. Just add this new dependency as well:\n\n```groovy\nimplement 'io.nlopez.smartlocation:rx:3.3.3'\n```\n\nIf you got any problem compiling, please check the Common Issues section at the bottom of this document.\n\n## Location\n\n### Starting\n\nFor starting the location service:\n\n````java\nSmartLocation.with(context).location()\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\nIf you just want to get a single location (not periodic) you can just use the oneFix modifier. Example:\n\n````java\nSmartLocation.with(context).location()\n    .oneFix()\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\n### Stopping\n\nFor stopping the location just use the stop method.\n\n````java\nSmartLocation.with(context).location().stop();\n````\n\n### Status\n\nYou can get some information about the current status of location providers to know if you will be able to use the location providers.\n\n````java\n// Check if the location services are enabled\nSmartLocation.with(context).location().state().locationServicesEnabled();\n\n// Check if any provider (network or gps) is enabled\nSmartLocation.with(context).location().state().isAnyProviderAvailable();\n\n// Check if GPS is available\nSmartLocation.with(context).location().state().isGpsAvailable();\n\n// Check if Network is available\nSmartLocation.with(context).location().state().isNetworkAvailable();\n\n// Check if the passive provider is available\nSmartLocation.with(context).location().state().isPassiveAvailable();\n\n// Check if the location is mocked\nSmartLocation.with(context).location().state().isMockSettingEnabled();\n````\n\n### Location strategy\n\nThere are three presets for location parameters:\n\n* `LocationParams.BEST_EFFORT` (default)\n* `LocationParams.NAVIGATION`\n* `LocationParams.LAZY`\n\nYou can change it (if you want one other than the default one) by using the `config(locationParams)` modifier.\n\nIf you want to add some custom parameters for the distances or times involved in the location strategy, you can create your own LocationParams class.\n\n### Changing providers\n\nThere are some providers shipped with the library.\n\n* `LocationGooglePlayServicesWithFallbackProvider` (default). This one will use the Fused Location Provider if it's present, or the LocationManager as fallback if it's not.\n* `LocationGooglePlayServicesProvider` This will use the Fused Location Provider.\n* `LocationManagerProvider` This is the legacy implementation that uses LocationManager.\n* `LocationBasedOnActivityProvider` This allows you to use the activity recognition system to modify the location strategy depending on the activity changes (if the user is walking, running, on a car, a bike...).\n* `MultiFallbackLocationProvider` This lets you create your own \"fallback provider\" if the underlying location service is not available. See \"Multiple Fallback Provider\" below for details.\n\nYou can implement your own if you want. That's ideal if you wanted to use a mock one for testing or something like that, or add support to another possible provider.\n\nExample:\n\n````java\nSmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback))\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\n### Multiple Fallback Provider\n\nThe `MultiFallbackProvider` lets you create your own provider that utilizes multiple underlying location services.\nThe provider will use the location services in the order in which they are added to its `Builder`, which has convenience methods for setting up the Google Play Services provider and the default `LocationManager` provider.\nProviders must implement the `ServiceLocationProvider` interface to enable the fallback behavior.\nExample:\n\n````java\nLocationProvider myProvider = new MyLocationProvider();\nLocationProvider fallbackProvider = new MultiFallbackProvider.Builder()\n    .withGooglePlayServicesProvider().withProvider(myProvider).build();\n````\n\n## Activity\n\n### Starting\n\nFor starting the activity recognition service, you should run:\n\n````java\nSmartLocation.with(context).activityRecognition()\n    .start(new OnActivityUpdatedListener() { ... });\n````\n\n### Stopping\n\nFor stopping the activity recognition you could use the stop method.\n\n````java\nSmartLocation.with(context).activityRecognition().stop();\n````\n\n## Geofencing\n\nWe can add geofences and receive the information when we enter, exit or dwell in a Geofence. The geofences are defined by a GeofenceModel, and you should use the requestId as a identifier.\n\nWe can add and remove geofences with a similar syntax as all the others.\n\n````java\nGeofenceModel mestalla = new GeofenceModel.Builder(\"id_mestalla\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_ENTER)\n    .setLatitude(39.47453120000001)\n    .setLongitude(-0.358065799999963)\n    .setRadius(500)\n    .build();\n\nGeofenceModel cuenca = new GeofenceModel.Builder(\"id_cuenca\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_EXIT)\n    .setLatitude(40.0703925)\n    .setLongitude(-2.1374161999999615)\n    .setRadius(2000)\n    .build();\n\nSmartLocation.with(context).geofencing()\n    .add(mestalla)\n    .add(cuenca)\n    .remove(\"already_existing_geofence_id\")\n    .start(new OnGeofencingTransitionListener() { ... });\n````\n\nIf you want to capture the Geofence transitions without the app running, you can hook up a BroadcastReceiver to the intent action stored in the `GeofencingGooglePlayServicesProvider.BROADCAST_INTENT_ACTION` constant. The intent will come with the geofence, the location and the type of transition within the bundle.\n\n## Geocoding\n\nThe library has support for direct geocoding (aka getting a Location object based on a String) and reverse geocoding (getting the Street name based on a Location object).\n\nThere are pretty basic calls in the API for both operations separatedly.\n\n### Direct geocoding\n````java\nSmartLocation.with(context).geocoding()\n    .direct(\"Estadi de Mestalla\", new OnGeocodingListener() {\n        @Override\n        public void onLocationResolved(String name, List<LocationAddress> results) {\n            // name is the same you introduced in the parameters of the call\n            // results could come empty if there is no match, so please add some checks around that\n            // LocationAddress is a wrapper class for Address that has a Location based on its data\n            if (results.size() > 0) {\n            \tLocation mestallaLocation = results.get(0).getLocation();\n            \t// [...] Do your thing! :D\n            }\n        }\n    });\n````\n\n### Reverse geocoding\n````java\nSmartLocation.with(context).geocoding()\n    .reverse(location, new OnReverseGeocodingListener() {\n        @Override\n        public onAddressResolved(Location original, List<Address> results) {\n            // ...\n        }\n    });\n````\n\n### Mixing things up\n\nBut we can mix and batch those requests, if needed. Also, you can provide the number of maximum possible matches you want to receive for each one of the lookups separatedly.\n\n````java\nLocation myLocation1 = new Location(...);\n\nSmartLocation.with(context).geocoding()\n    .add(\"Estadi de Mestalla\", 5)\n    .add(\"Big Ben\", 2)\n    .add(myLocation1, 4)\n    .start(directGeocodingListener, reverseGeocodingListener);\n````\n\nThis will launch a new call to the callbacks everytime one of the geofence lookups is resolved.\n\n### Stopping\n\nYou should invoke the stop method whenever the calling activity/fragment or whatever is going to be destroyed, for cleanup purposes.\n\n## RxJava / RxAndroid support\n\nThe wrappers to rxjava2 are located in this package.\n\n```groovy\nimplement 'io.nlopez.smartlocation:rx:3.3.1'\n```\n\nYou can wrap the calls with ObservableFactory methods to retrieve an Observable object. You won't need to call start, just subscribe to the observable to get the updates.\n\nFor example, for location:\n\n```java\nObservable<Location> locationObservable = ObservableFactory.from(SmartLocation.with(context).location());\nlocationObservable.subscribe(new Action1<Location>() {\n    @Override\n    public void call(Location location) {\n        // Do your stuff here :)\n    }\n});\n```\n\nCommon issues\n-------------\n\nIf you are already using Google Play Services in your project and have problems compiling, you can try setting the transitive property to false:\n\n```groovy\nimplement ('io.nlopez.smartlocation:library:3.3.3') {\n\ttransitive = false\n}\n```\n\nIf you got an error in the manifest merging, like this one: \n\n```\n> Manifest merger failed : Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:44:13\n    is also present at io.nlopez.smartlocation:library:3.0.5:28:13 value=(6587000)\n    Suggestion: add 'tools:replace=\"android:value\"' to <meta-data> element at AndroidManifest.xml:42:9 to override\n\n\n    Error:(46, 13) Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:46:13\n```\n\nIf you follow the suggestion provided, you can get rid of it easily. Just change in your manifest the meta-data tag with the google play services version, like this:\n\n```xml\n<meta-data tools:replace=\"android:value\" android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />\n```\n\nContributing\n------------\nForks, patches and other feedback are welcome.\n\nCreators\n--------\n\nNacho López @mrmans0n\n\nLicense\n-------\n\nThe MIT License (MIT)\n\nCopyright (c) 2013-2017 Nacho Lopez\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Location",
+        "level": 2,
+        "markdown": "### Starting\n\nFor starting the location service:\n\n````java\nSmartLocation.with(context).location()\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\nIf you just want to get a single location (not periodic) you can just use the oneFix modifier. Example:\n\n````java\nSmartLocation.with(context).location()\n    .oneFix()\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\n### Stopping\n\nFor stopping the location just use the stop method.\n\n````java\nSmartLocation.with(context).location().stop();\n````\n\n### Status\n\nYou can get some information about the current status of location providers to know if you will be able to use the location providers.\n\n````java\n// Check if the location services are enabled\nSmartLocation.with(context).location().state().locationServicesEnabled();\n\n// Check if any provider (network or gps) is enabled\nSmartLocation.with(context).location().state().isAnyProviderAvailable();\n\n// Check if GPS is available\nSmartLocation.with(context).location().state().isGpsAvailable();\n\n// Check if Network is available\nSmartLocation.with(context).location().state().isNetworkAvailable();\n\n// Check if the passive provider is available\nSmartLocation.with(context).location().state().isPassiveAvailable();\n\n// Check if the location is mocked\nSmartLocation.with(context).location().state().isMockSettingEnabled();\n````\n\n### Location strategy\n\nThere are three presets for location parameters:\n\n* `LocationParams.BEST_EFFORT` (default)\n* `LocationParams.NAVIGATION`\n* `LocationParams.LAZY`\n\nYou can change it (if you want one other than the default one) by using the `config(locationParams)` modifier.\n\nIf you want to add some custom parameters for the distances or times involved in the location strategy, you can create your own LocationParams class.\n\n### Changing providers\n\nThere are some providers shipped with the library.\n\n* `LocationGooglePlayServicesWithFallbackProvider` (default). This one will use the Fused Location Provider if it's present, or the LocationManager as fallback if it's not.\n* `LocationGooglePlayServicesProvider` This will use the Fused Location Provider.\n* `LocationManagerProvider` This is the legacy implementation that uses LocationManager.\n* `LocationBasedOnActivityProvider` This allows you to use the activity recognition system to modify the location strategy depending on the activity changes (if the user is walking, running, on a car, a bike...).\n* `MultiFallbackLocationProvider` This lets you create your own \"fallback provider\" if the underlying location service is not available. See \"Multiple Fallback Provider\" below for details.\n\nYou can implement your own if you want. That's ideal if you wanted to use a mock one for testing or something like that, or add support to another possible provider.\n\nExample:\n\n````java\nSmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback))\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\n### Multiple Fallback Provider\n\nThe `MultiFallbackProvider` lets you create your own provider that utilizes multiple underlying location services.\nThe provider will use the location services in the order in which they are added to its `Builder`, which has convenience methods for setting up the Google Play Services provider and the default `LocationManager` provider.\nProviders must implement the `ServiceLocationProvider` interface to enable the fallback behavior.\nExample:\n\n````java\nLocationProvider myProvider = new MyLocationProvider();\nLocationProvider fallbackProvider = new MultiFallbackProvider.Builder()\n    .withGooglePlayServicesProvider().withProvider(myProvider).build();\n````",
+        "plainText": "### Starting For starting the location service: java SmartLocation.with(context).location() .start(new OnLocationUpdatedListener() { ... }); If you just want to get a single location (not periodic) you can just use the oneFix modifier. Example: java SmartLocation.with(context).location() .oneFix() .start(new OnLocationUpdatedListener() { ... }); ### Stopping For stopping the location just use the stop method. java SmartLocation.with(context).location().stop(); ### Status You can get some information about the current status of location providers to know if you will be able to use the location providers. java // Check if the location services are enabled SmartLocation.with(context).location().state().locationServicesEnabled(); // Check if any provider (network or gps) is enabled SmartLocation.with(context).location().state().isAnyProviderAvailable(); // Check if GPS is available SmartLocation.with(context).location().state().isGpsAvailable(); // Check if Network is available SmartLocation.with(context).location().state().isNetworkAvailable(); // Check if the passive provider is available SmartLocation.with(context).location().state().isPassiveAvailable(); // Check if the location is mocked SmartLocation.with(context).location().state().isMockSettingEnabled(); ### Location strategy There are three presets for location parameters: * LocationParams.BEST_EFFORT (default) * LocationParams.NAVIGATION * LocationParams.LAZY You can change it (if you want one other than the default one) by using the config(locationParams) modifier. If you want to add some custom parameters for the distances or times involved in the location strategy, you can create your own LocationParams class. ### Changing providers There are some providers shipped with the library. * LocationGooglePlayServicesWithFallbackProvider (default). This one will use the Fused Location Provider if it's present, or the LocationManager as fallback if it's not. * LocationGooglePlayServicesProvider This will use the Fused Location Provider. * LocationManagerProvider This is the legacy implementation that uses LocationManager. * LocationBasedOnActivityProvider This allows you to use the activity recognition system to modify the location strategy depending on the activity changes (if the user is walking, running, on a car, a bike...). * MultiFallbackLocationProvider This lets you create your own \"fallback provider\" if the underlying location service is not available. See \"Multiple Fallback Provider\" below for details. You can implement your own if you want. That's ideal if you wanted to use a mock one for testing or something like that, or add support to another possible provider. Example: java SmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback)) .start(new OnLocationUpdatedListener() { ... }); ### Multiple Fallback Provider The MultiFallbackProvider lets you create your own provider that utilizes multiple underlying location services. The provider will use the location services in the order in which they are added to its Builder, which has convenience methods for setting up the Google Play Services provider and the default LocationManager provider. Providers must implement the ServiceLocationProvider interface to enable the fallback behavior. Example: java LocationProvider myProvider = new MyLocationProvider(); LocationProvider fallbackProvider = new MultiFallbackProvider.Builder() .withGooglePlayServicesProvider().withProvider(myProvider).build();"
+      },
+      {
+        "title": "Starting",
+        "level": 3,
+        "markdown": "For starting the location service:\n\n````java\nSmartLocation.with(context).location()\n    .start(new OnLocationUpdatedListener() { ... });\n````\n\nIf you just want to get a single location (not periodic) you can just use the oneFix modifier. Example:\n\n````java\nSmartLocation.with(context).location()\n    .oneFix()\n    .start(new OnLocationUpdatedListener() { ... });\n````",
+        "plainText": "For starting the location service: java SmartLocation.with(context).location() .start(new OnLocationUpdatedListener() { ... }); If you just want to get a single location (not periodic) you can just use the oneFix modifier. Example: java SmartLocation.with(context).location() .oneFix() .start(new OnLocationUpdatedListener() { ... });"
+      },
+      {
+        "title": "Stopping",
+        "level": 3,
+        "markdown": "For stopping the location just use the stop method.\n\n````java\nSmartLocation.with(context).location().stop();\n````",
+        "plainText": "For stopping the location just use the stop method. java SmartLocation.with(context).location().stop();"
+      },
+      {
+        "title": "Status",
+        "level": 3,
+        "markdown": "You can get some information about the current status of location providers to know if you will be able to use the location providers.\n\n````java\n// Check if the location services are enabled\nSmartLocation.with(context).location().state().locationServicesEnabled();\n\n// Check if any provider (network or gps) is enabled\nSmartLocation.with(context).location().state().isAnyProviderAvailable();\n\n// Check if GPS is available\nSmartLocation.with(context).location().state().isGpsAvailable();\n\n// Check if Network is available\nSmartLocation.with(context).location().state().isNetworkAvailable();\n\n// Check if the passive provider is available\nSmartLocation.with(context).location().state().isPassiveAvailable();\n\n// Check if the location is mocked\nSmartLocation.with(context).location().state().isMockSettingEnabled();\n````",
+        "plainText": "You can get some information about the current status of location providers to know if you will be able to use the location providers. java // Check if the location services are enabled SmartLocation.with(context).location().state().locationServicesEnabled(); // Check if any provider (network or gps) is enabled SmartLocation.with(context).location().state().isAnyProviderAvailable(); // Check if GPS is available SmartLocation.with(context).location().state().isGpsAvailable(); // Check if Network is available SmartLocation.with(context).location().state().isNetworkAvailable(); // Check if the passive provider is available SmartLocation.with(context).location().state().isPassiveAvailable(); // Check if the location is mocked SmartLocation.with(context).location().state().isMockSettingEnabled();"
+      },
+      {
+        "title": "Location strategy",
+        "level": 3,
+        "markdown": "There are three presets for location parameters:\n\n* `LocationParams.BEST_EFFORT` (default)\n* `LocationParams.NAVIGATION`\n* `LocationParams.LAZY`\n\nYou can change it (if you want one other than the default one) by using the `config(locationParams)` modifier.\n\nIf you want to add some custom parameters for the distances or times involved in the location strategy, you can create your own LocationParams class.",
+        "plainText": "There are three presets for location parameters: * LocationParams.BEST_EFFORT (default) * LocationParams.NAVIGATION * LocationParams.LAZY You can change it (if you want one other than the default one) by using the config(locationParams) modifier. If you want to add some custom parameters for the distances or times involved in the location strategy, you can create your own LocationParams class."
+      },
+      {
+        "title": "Changing providers",
+        "level": 3,
+        "markdown": "There are some providers shipped with the library.\n\n* `LocationGooglePlayServicesWithFallbackProvider` (default). This one will use the Fused Location Provider if it's present, or the LocationManager as fallback if it's not.\n* `LocationGooglePlayServicesProvider` This will use the Fused Location Provider.\n* `LocationManagerProvider` This is the legacy implementation that uses LocationManager.\n* `LocationBasedOnActivityProvider` This allows you to use the activity recognition system to modify the location strategy depending on the activity changes (if the user is walking, running, on a car, a bike...).\n* `MultiFallbackLocationProvider` This lets you create your own \"fallback provider\" if the underlying location service is not available. See \"Multiple Fallback Provider\" below for details.\n\nYou can implement your own if you want. That's ideal if you wanted to use a mock one for testing or something like that, or add support to another possible provider.\n\nExample:\n\n````java\nSmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback))\n    .start(new OnLocationUpdatedListener() { ... });\n````",
+        "plainText": "There are some providers shipped with the library. * LocationGooglePlayServicesWithFallbackProvider (default). This one will use the Fused Location Provider if it's present, or the LocationManager as fallback if it's not. * LocationGooglePlayServicesProvider This will use the Fused Location Provider. * LocationManagerProvider This is the legacy implementation that uses LocationManager. * LocationBasedOnActivityProvider This allows you to use the activity recognition system to modify the location strategy depending on the activity changes (if the user is walking, running, on a car, a bike...). * MultiFallbackLocationProvider This lets you create your own \"fallback provider\" if the underlying location service is not available. See \"Multiple Fallback Provider\" below for details. You can implement your own if you want. That's ideal if you wanted to use a mock one for testing or something like that, or add support to another possible provider. Example: java SmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback)) .start(new OnLocationUpdatedListener() { ... });"
+      },
+      {
+        "title": "Multiple Fallback Provider",
+        "level": 3,
+        "markdown": "The `MultiFallbackProvider` lets you create your own provider that utilizes multiple underlying location services.\nThe provider will use the location services in the order in which they are added to its `Builder`, which has convenience methods for setting up the Google Play Services provider and the default `LocationManager` provider.\nProviders must implement the `ServiceLocationProvider` interface to enable the fallback behavior.\nExample:\n\n````java\nLocationProvider myProvider = new MyLocationProvider();\nLocationProvider fallbackProvider = new MultiFallbackProvider.Builder()\n    .withGooglePlayServicesProvider().withProvider(myProvider).build();\n````",
+        "plainText": "The MultiFallbackProvider lets you create your own provider that utilizes multiple underlying location services. The provider will use the location services in the order in which they are added to its Builder, which has convenience methods for setting up the Google Play Services provider and the default LocationManager provider. Providers must implement the ServiceLocationProvider interface to enable the fallback behavior. Example: java LocationProvider myProvider = new MyLocationProvider(); LocationProvider fallbackProvider = new MultiFallbackProvider.Builder() .withGooglePlayServicesProvider().withProvider(myProvider).build();"
+      },
+      {
+        "title": "Activity",
+        "level": 2,
+        "markdown": "### Starting\n\nFor starting the activity recognition service, you should run:\n\n````java\nSmartLocation.with(context).activityRecognition()\n    .start(new OnActivityUpdatedListener() { ... });\n````\n\n### Stopping\n\nFor stopping the activity recognition you could use the stop method.\n\n````java\nSmartLocation.with(context).activityRecognition().stop();\n````",
+        "plainText": "### Starting For starting the activity recognition service, you should run: java SmartLocation.with(context).activityRecognition() .start(new OnActivityUpdatedListener() { ... }); ### Stopping For stopping the activity recognition you could use the stop method. java SmartLocation.with(context).activityRecognition().stop();"
+      },
+      {
+        "title": "Starting",
+        "level": 3,
+        "markdown": "For starting the activity recognition service, you should run:\n\n````java\nSmartLocation.with(context).activityRecognition()\n    .start(new OnActivityUpdatedListener() { ... });\n````",
+        "plainText": "For starting the activity recognition service, you should run: java SmartLocation.with(context).activityRecognition() .start(new OnActivityUpdatedListener() { ... });"
+      },
+      {
+        "title": "Stopping",
+        "level": 3,
+        "markdown": "For stopping the activity recognition you could use the stop method.\n\n````java\nSmartLocation.with(context).activityRecognition().stop();\n````",
+        "plainText": "For stopping the activity recognition you could use the stop method. java SmartLocation.with(context).activityRecognition().stop();"
+      },
+      {
+        "title": "Geofencing",
+        "level": 2,
+        "markdown": "We can add geofences and receive the information when we enter, exit or dwell in a Geofence. The geofences are defined by a GeofenceModel, and you should use the requestId as a identifier.\n\nWe can add and remove geofences with a similar syntax as all the others.\n\n````java\nGeofenceModel mestalla = new GeofenceModel.Builder(\"id_mestalla\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_ENTER)\n    .setLatitude(39.47453120000001)\n    .setLongitude(-0.358065799999963)\n    .setRadius(500)\n    .build();\n\nGeofenceModel cuenca = new GeofenceModel.Builder(\"id_cuenca\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_EXIT)\n    .setLatitude(40.0703925)\n    .setLongitude(-2.1374161999999615)\n    .setRadius(2000)\n    .build();\n\nSmartLocation.with(context).geofencing()\n    .add(mestalla)\n    .add(cuenca)\n    .remove(\"already_existing_geofence_id\")\n    .start(new OnGeofencingTransitionListener() { ... });\n````\n\nIf you want to capture the Geofence transitions without the app running, you can hook up a BroadcastReceiver to the intent action stored in the `GeofencingGooglePlayServicesProvider.BROADCAST_INTENT_ACTION` constant. The intent will come with the geofence, the location and the type of transition within the bundle.",
+        "plainText": "We can add geofences and receive the information when we enter, exit or dwell in a Geofence. The geofences are defined by a GeofenceModel, and you should use the requestId as a identifier. We can add and remove geofences with a similar syntax as all the others. java GeofenceModel mestalla = new GeofenceModel.Builder(\"id_mestalla\") .setTransition(Geofence.GEOFENCE_TRANSITION_ENTER) .setLatitude(39.47453120000001) .setLongitude(-0.358065799999963) .setRadius(500) .build(); GeofenceModel cuenca = new GeofenceModel.Builder(\"id_cuenca\") .setTransition(Geofence.GEOFENCE_TRANSITION_EXIT) .setLatitude(40.0703925) .setLongitude(-2.1374161999999615) .setRadius(2000) .build(); SmartLocation.with(context).geofencing() .add(mestalla) .add(cuenca) .remove(\"already_existing_geofence_id\") .start(new OnGeofencingTransitionListener() { ... }); If you want to capture the Geofence transitions without the app running, you can hook up a BroadcastReceiver to the intent action stored in the GeofencingGooglePlayServicesProvider.BROADCAST_INTENT_ACTION constant. The intent will come with the geofence, the location and the type of transition within the bundle."
+      },
+      {
+        "title": "Geocoding",
+        "level": 2,
+        "markdown": "The library has support for direct geocoding (aka getting a Location object based on a String) and reverse geocoding (getting the Street name based on a Location object).\n\nThere are pretty basic calls in the API for both operations separatedly.\n\n### Direct geocoding\n````java\nSmartLocation.with(context).geocoding()\n    .direct(\"Estadi de Mestalla\", new OnGeocodingListener() {\n        @Override\n        public void onLocationResolved(String name, List<LocationAddress> results) {\n            // name is the same you introduced in the parameters of the call\n            // results could come empty if there is no match, so please add some checks around that\n            // LocationAddress is a wrapper class for Address that has a Location based on its data\n            if (results.size() > 0) {\n            \tLocation mestallaLocation = results.get(0).getLocation();\n            \t// [...] Do your thing! :D\n            }\n        }\n    });\n````\n\n### Reverse geocoding\n````java\nSmartLocation.with(context).geocoding()\n    .reverse(location, new OnReverseGeocodingListener() {\n        @Override\n        public onAddressResolved(Location original, List<Address> results) {\n            // ...\n        }\n    });\n````\n\n### Mixing things up\n\nBut we can mix and batch those requests, if needed. Also, you can provide the number of maximum possible matches you want to receive for each one of the lookups separatedly.\n\n````java\nLocation myLocation1 = new Location(...);\n\nSmartLocation.with(context).geocoding()\n    .add(\"Estadi de Mestalla\", 5)\n    .add(\"Big Ben\", 2)\n    .add(myLocation1, 4)\n    .start(directGeocodingListener, reverseGeocodingListener);\n````\n\nThis will launch a new call to the callbacks everytime one of the geofence lookups is resolved.\n\n### Stopping\n\nYou should invoke the stop method whenever the calling activity/fragment or whatever is going to be destroyed, for cleanup purposes.",
+        "plainText": "The library has support for direct geocoding (aka getting a Location object based on a String) and reverse geocoding (getting the Street name based on a Location object). There are pretty basic calls in the API for both operations separatedly. ### Direct geocoding java SmartLocation.with(context).geocoding() .direct(\"Estadi de Mestalla\", new OnGeocodingListener() { @Override public void onLocationResolved(String name, List results) { // name is the same you introduced in the parameters of the call // results could come empty if there is no match, so please add some checks around that // LocationAddress is a wrapper class for Address that has a Location based on its data if (results.size() > 0) { Location mestallaLocation = results.get(0).getLocation(); // [...] Do your thing! :D } } }); ### Reverse geocoding java SmartLocation.with(context).geocoding() .reverse(location, new OnReverseGeocodingListener() { @Override public onAddressResolved(Location original, List results) { // ... } }); ### Mixing things up But we can mix and batch those requests, if needed. Also, you can provide the number of maximum possible matches you want to receive for each one of the lookups separatedly. java Location myLocation1 = new Location(...); SmartLocation.with(context).geocoding() .add(\"Estadi de Mestalla\", 5) .add(\"Big Ben\", 2) .add(myLocation1, 4) .start(directGeocodingListener, reverseGeocodingListener); This will launch a new call to the callbacks everytime one of the geofence lookups is resolved. ### Stopping You should invoke the stop method whenever the calling activity/fragment or whatever is going to be destroyed, for cleanup purposes."
+      },
+      {
+        "title": "Direct geocoding",
+        "level": 3,
+        "markdown": "````java\nSmartLocation.with(context).geocoding()\n    .direct(\"Estadi de Mestalla\", new OnGeocodingListener() {\n        @Override\n        public void onLocationResolved(String name, List<LocationAddress> results) {\n            // name is the same you introduced in the parameters of the call\n            // results could come empty if there is no match, so please add some checks around that\n            // LocationAddress is a wrapper class for Address that has a Location based on its data\n            if (results.size() > 0) {\n            \tLocation mestallaLocation = results.get(0).getLocation();\n            \t// [...] Do your thing! :D\n            }\n        }\n    });\n````",
+        "plainText": "java SmartLocation.with(context).geocoding() .direct(\"Estadi de Mestalla\", new OnGeocodingListener() { @Override public void onLocationResolved(String name, List results) { // name is the same you introduced in the parameters of the call // results could come empty if there is no match, so please add some checks around that // LocationAddress is a wrapper class for Address that has a Location based on its data if (results.size() > 0) { Location mestallaLocation = results.get(0).getLocation(); // [...] Do your thing! :D } } });"
+      },
+      {
+        "title": "Reverse geocoding",
+        "level": 3,
+        "markdown": "````java\nSmartLocation.with(context).geocoding()\n    .reverse(location, new OnReverseGeocodingListener() {\n        @Override\n        public onAddressResolved(Location original, List<Address> results) {\n            // ...\n        }\n    });\n````",
+        "plainText": "java SmartLocation.with(context).geocoding() .reverse(location, new OnReverseGeocodingListener() { @Override public onAddressResolved(Location original, List results) { // ... } });"
+      },
+      {
+        "title": "Mixing things up",
+        "level": 3,
+        "markdown": "But we can mix and batch those requests, if needed. Also, you can provide the number of maximum possible matches you want to receive for each one of the lookups separatedly.\n\n````java\nLocation myLocation1 = new Location(...);\n\nSmartLocation.with(context).geocoding()\n    .add(\"Estadi de Mestalla\", 5)\n    .add(\"Big Ben\", 2)\n    .add(myLocation1, 4)\n    .start(directGeocodingListener, reverseGeocodingListener);\n````\n\nThis will launch a new call to the callbacks everytime one of the geofence lookups is resolved.",
+        "plainText": "But we can mix and batch those requests, if needed. Also, you can provide the number of maximum possible matches you want to receive for each one of the lookups separatedly. java Location myLocation1 = new Location(...); SmartLocation.with(context).geocoding() .add(\"Estadi de Mestalla\", 5) .add(\"Big Ben\", 2) .add(myLocation1, 4) .start(directGeocodingListener, reverseGeocodingListener); This will launch a new call to the callbacks everytime one of the geofence lookups is resolved."
+      },
+      {
+        "title": "Stopping",
+        "level": 3,
+        "markdown": "You should invoke the stop method whenever the calling activity/fragment or whatever is going to be destroyed, for cleanup purposes.",
+        "plainText": "You should invoke the stop method whenever the calling activity/fragment or whatever is going to be destroyed, for cleanup purposes."
+      },
+      {
+        "title": "RxJava / RxAndroid support",
+        "level": 2,
+        "markdown": "The wrappers to rxjava2 are located in this package.\n\n```groovy\nimplement 'io.nlopez.smartlocation:rx:3.3.1'\n```\n\nYou can wrap the calls with ObservableFactory methods to retrieve an Observable object. You won't need to call start, just subscribe to the observable to get the updates.\n\nFor example, for location:\n\n```java\nObservable<Location> locationObservable = ObservableFactory.from(SmartLocation.with(context).location());\nlocationObservable.subscribe(new Action1<Location>() {\n    @Override\n    public void call(Location location) {\n        // Do your stuff here :)\n    }\n});\n```\n\nCommon issues\n-------------\n\nIf you are already using Google Play Services in your project and have problems compiling, you can try setting the transitive property to false:\n\n```groovy\nimplement ('io.nlopez.smartlocation:library:3.3.3') {\n\ttransitive = false\n}\n```\n\nIf you got an error in the manifest merging, like this one: \n\n```\n> Manifest merger failed : Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:44:13\n    is also present at io.nlopez.smartlocation:library:3.0.5:28:13 value=(6587000)\n    Suggestion: add 'tools:replace=\"android:value\"' to <meta-data> element at AndroidManifest.xml:42:9 to override\n\n\n    Error:(46, 13) Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:46:13\n```\n\nIf you follow the suggestion provided, you can get rid of it easily. Just change in your manifest the meta-data tag with the google play services version, like this:\n\n```xml\n<meta-data tools:replace=\"android:value\" android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />\n```\n\nContributing\n------------\nForks, patches and other feedback are welcome.\n\nCreators\n--------\n\nNacho López @mrmans0n\n\nLicense\n-------\n\nThe MIT License (MIT)\n\nCopyright (c) 2013-2017 Nacho Lopez\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.",
+        "plainText": "The wrappers to rxjava2 are located in this package. groovy implement 'io.nlopez.smartlocation:rx:3.3.1' You can wrap the calls with ObservableFactory methods to retrieve an Observable object. You won't need to call start, just subscribe to the observable to get the updates. For example, for location: java Observable locationObservable = ObservableFactory.from(SmartLocation.with(context).location()); locationObservable.subscribe(new Action1 () { @Override public void call(Location location) { // Do your stuff here :) } }); Common issues ------------- If you are already using Google Play Services in your project and have problems compiling, you can try setting the transitive property to false: groovy implement ('io.nlopez.smartlocation:library:3.3.3') { transitive = false } If you got an error in the manifest merging, like this one: > Manifest merger failed : Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:44:13 is also present at io.nlopez.smartlocation:library:3.0.5:28:13 value=(6587000) Suggestion: add 'tools:replace=\"android:value\"' to element at AndroidManifest.xml:42:9 to override Error:(46, 13) Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:46:13 If you follow the suggestion provided, you can get rid of it easily. Just change in your manifest the meta-data tag with the google play services version, like this: xml Contributing ------------ Forks, patches and other feedback are welcome. Creators -------- Nacho López @mrmans0n License ------- The MIT License (MIT) Copyright (c) 2013-2017 Nacho Lopez Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "groovy",
+        "code": "implement 'io.nlopez.smartlocation:library:3.3.3'",
+        "lineStart": 16,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "groovy",
+        "code": "implement 'io.nlopez.smartlocation:rx:3.3.3'",
+        "lineStart": 24,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "`java",
+        "code": "SmartLocation.with(context).location()\n    .start(new OnLocationUpdatedListener() { ... });",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "`java",
+        "code": "SmartLocation.with(context).location()\n    .oneFix()\n    .start(new OnLocationUpdatedListener() { ... });",
+        "lineStart": 43,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "`java",
+        "code": "SmartLocation.with(context).location().stop();",
+        "lineStart": 53,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "`java",
+        "code": "// Check if the location services are enabled\nSmartLocation.with(context).location().state().locationServicesEnabled();\n\n// Check if any provider (network or gps) is enabled\nSmartLocation.with(context).location().state().isAnyProviderAvailable();\n\n// Check if GPS is available\nSmartLocation.with(context).location().state().isGpsAvailable();\n\n// Check if Network is available\nSmartLocation.with(context).location().state().isNetworkAvailable();\n\n// Check if the passive provider is available\nSmartLocation.with(context).location().state().isPassiveAvailable();\n\n// Check if the location is mocked\nSmartLocation.with(context).location().state().isMockSettingEnabled();",
+        "lineStart": 61,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "`java",
+        "code": "SmartLocation.with(context).location(new LocationBasedOnActivityProvider(callback))\n    .start(new OnLocationUpdatedListener() { ... });",
+        "lineStart": 107,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "`java",
+        "code": "LocationProvider myProvider = new MyLocationProvider();\nLocationProvider fallbackProvider = new MultiFallbackProvider.Builder()\n    .withGooglePlayServicesProvider().withProvider(myProvider).build();",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "`java",
+        "code": "SmartLocation.with(context).activityRecognition()\n    .start(new OnActivityUpdatedListener() { ... });",
+        "lineStart": 131,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "`java",
+        "code": "SmartLocation.with(context).activityRecognition().stop();",
+        "lineStart": 140,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "`java",
+        "code": "GeofenceModel mestalla = new GeofenceModel.Builder(\"id_mestalla\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_ENTER)\n    .setLatitude(39.47453120000001)\n    .setLongitude(-0.358065799999963)\n    .setRadius(500)\n    .build();\n\nGeofenceModel cuenca = new GeofenceModel.Builder(\"id_cuenca\")\n    .setTransition(Geofence.GEOFENCE_TRANSITION_EXIT)\n    .setLatitude(40.0703925)\n    .setLongitude(-2.1374161999999615)\n    .setRadius(2000)\n    .build();\n\nSmartLocation.with(context).geofencing()\n    .add(mestalla)\n    .add(cuenca)\n    .remove(\"already_existing_geofence_id\")\n    .start(new OnGeofencingTransitionListener() { ... });",
+        "lineStart": 150,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "`java",
+        "code": "SmartLocation.with(context).geocoding()\n    .direct(\"Estadi de Mestalla\", new OnGeocodingListener() {\n        @Override\n        public void onLocationResolved(String name, List<LocationAddress> results) {\n            // name is the same you introduced in the parameters of the call\n            // results could come empty if there is no match, so please add some checks around that\n            // LocationAddress is a wrapper class for Address that has a Location based on its data\n            if (results.size() > 0) {\n            \tLocation mestallaLocation = results.get(0).getLocation();\n            \t// [...] Do your thing! :D\n            }\n        }\n    });",
+        "lineStart": 181,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "`java",
+        "code": "SmartLocation.with(context).geocoding()\n    .reverse(location, new OnReverseGeocodingListener() {\n        @Override\n        public onAddressResolved(Location original, List<Address> results) {\n            // ...\n        }\n    });",
+        "lineStart": 198,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "`java",
+        "code": "Location myLocation1 = new Location(...);\n\nSmartLocation.with(context).geocoding()\n    .add(\"Estadi de Mestalla\", 5)\n    .add(\"Big Ben\", 2)\n    .add(myLocation1, 4)\n    .start(directGeocodingListener, reverseGeocodingListener);",
+        "lineStart": 212,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "groovy",
+        "code": "implement 'io.nlopez.smartlocation:rx:3.3.1'",
+        "lineStart": 232,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "java",
+        "code": "Observable<Location> locationObservable = ObservableFactory.from(SmartLocation.with(context).location());\nlocationObservable.subscribe(new Action1<Location>() {\n    @Override\n    public void call(Location location) {\n        // Do your stuff here :)\n    }\n});",
+        "lineStart": 240,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "groovy",
+        "code": "implement ('io.nlopez.smartlocation:library:3.3.3') {\n\ttransitive = false\n}",
+        "lineStart": 255,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "text",
+        "code": "> Manifest merger failed : Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:44:13\n    is also present at io.nlopez.smartlocation:library:3.0.5:28:13 value=(6587000)\n    Suggestion: add 'tools:replace=\"android:value\"' to <meta-data> element at AndroidManifest.xml:42:9 to override\n\n\n    Error:(46, 13) Attribute meta-data#com.google.android.gms.version@value value=(@integer/google_play_services_version) from AndroidManifest.xml:46:13",
+        "lineStart": 263,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "xml",
+        "code": "<meta-data tools:replace=\"android:value\" android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />",
+        "lineStart": 274,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

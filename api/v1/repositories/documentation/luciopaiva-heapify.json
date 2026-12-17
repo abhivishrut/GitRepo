@@ -1,0 +1,265 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-luciopaiva-heapify",
+    "slug": "luciopaiva-heapify",
+    "fullName": "luciopaiva/heapify",
+    "repositoryUrl": "https://github.com/luciopaiva/heapify",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/luciopaiva/heapify/main/README.md",
+      "bytes": 8534,
+      "truncated": false,
+      "content": "\n![Heapify](https://raw.githubusercontent.com/luciopaiva/heapify/master/logo.png)\n\n![coverage](badges/coverage.svg)\n![version](badges/version.svg)\n![lines of code](badges/loc.svg)\n\n🚑 🚴 🚌 🚕 🚗 🚚 🚛\n\nA very fast JavaScript priority queue, implemented using a binary heap, which in turn is implemented using two underlying parallel [typed arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray). No dependencies whatsoever; just plain, vanilla JS.\n\n```js\nimport {MinQueue} from \"heapify\";\n// const {MinQueue} = require(\"heapify\");  // alternatively, require() also works\n\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.push(2, 5);\nqueue.pop();  // 2\nqueue.peek();  // 1\nqueue.clear();\nqueue.pop();  // undefined\n```\n\nIt's the fastest publicly available JavaScript library implementation of a priority queue. Here's a benchmark comparing Heapify to other popular libraries:\n\n<!-- BENCHMARK_TABLE_START -->\n| Operation            | Closure | FastPQ | FlatQueue | TinyQueue | Heapify |\n|----------------------|---------|--------|-----------|-----------|---------|\n| build                | 41      | 6      | -         | -         | 5       |\n| push                 | 66      | 13     | 18        | 26        | 9       |\n| pop                  | 286     | 60     | 58        | 327       | 48      |\n| push/pop batch       | 123     | 56     | 33        | 122       | 44      |\n| push/pop interleaved | 131     | 23     | 30        | 108       | 13      |\n| push/pop random      | 116     | 35     | 49        | 109       | 35      |\n\n_Generated from commit `97ff2c2` on 2026-03-04T11:46:43.158Z._\n<!-- BENCHMARK_TABLE_END -->\n\nSee the [benchmark](#benchmark) section for more details.\n\nHeapify's design strives for reliability, with strong test coverage and a focus on code readability. It should be easy to understand what the library is doing. The library is also very lean, with no dependencies and a small, concise codebase. \n\n# Table of contents\n\n- [Features](#features)\n- [How to install](#how-to-install)\n- [How to import](#how-to-import)\n- [API](#api)\n  - [constructor](#constructorcapacity--64-keys---priorities---keysbackingarraytype--uint32array-prioritiesbackingarraytype--uint32array)\n  - [capacity](#capacity)\n  - [clear()](#clear)\n  - [peek()](#peek)\n  - [peekPriority()](#peekpriority)\n  - [pop()](#pop)\n  - [push(key, priority)](#pushkey-priority)\n  - [size](#size)\n- [Benchmark](#benchmark)\n- [Contributing](#contributing)\n\n## Features\n\nSupported queue operations:\n\n- push: O(log n)\n- pop: O(log n) in the general case, O(1) if not preceded by a pop\n- peek: O(1) in the general case, O(log n) if preceded by a pop\n- peekPriority: O(1) in the general case, O(log n) if preceded by a pop\n- creation with pre-existing list of priorities: O(n)\n\nOther features:\n\n- runs on the browser and Node.js with ES5 and ES6 support\n- tiny code base (under 200 LoC)\n- no runtime dependencies\n- supports several types of priorities and keys\n\n## How to install\n\n```sh\nnpm i heapify\n```\n\nOr if you're a yarn person:\n\n```sh\nyarn add heapify\n```\n\n## How to import\n\n### Node.js\n\nYou can `import` it in your Node.js project using TypeScript:\n\n```js\nimport {MinQueue} from \"heapify\";\n```\n\nOr directly via [native ES6 module support](https://nodejs.org/api/esm.html), using the `mjs` ES6 module bundle:\n\n```js\nimport {MinQueue} from \"heapify/heapify.mjs\";\n```\n\nOr just `require()` it in your good old CommonJS project:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n### Browser\n\nIf you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n<details>\n<summary>But you can also import it from a CDN like <a href=\"https://unpkg.com\">unpkg</a> (click to expand)</summary>\n\n```html\n<script src=\"https://unpkg.com/heapify\"></script>\n<script>\n  const {MinQueue} = Heapify;\n</script>\n```\n\nFor projects using native ES6 modules:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\"\n  }\n}\n</script>\n\n<script type=\"module\">\n    import { MinQueue } from \"heapify\";\n```\n\n</details>\n\n## API\n\n### constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array)\n\nCreates a new priority queue. Parameters are:\n\n- `capacity`: the size of the underlying typed arrays backing the heap;\n- `keys`: an optional array of pre-existing keys. Provide `[]` to skip this field;\n- `priorities`: an optional array of pre-existing priorities. Must match the number of keys above. Provide `[]` to skip this field;\n- `KeysBackingArrayType`: the array type to be used for keys;\n- `PrioritiesBackingArrayType`: the array type to be used for priorities.\n\nExample:\n\n```js\nconst queue1 = new MinQueue(32);\nconst queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);\n```\n\n### capacity\n\nA read-only property that returns the maximum capacity of the queue. Example:\n\n```js\nconst queue = new MinQueue(32);\nqueue.capacity;  // 32\n```\n\n### clear()\n\nEffectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nconsole.info(queue.size);  // 1\nqueue.clear();\nconsole.info(queue.size);  // 0\n```\n\n### peek()\n\nGets the key with the smallest priority, but does not remove it from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peek();  // 1\n```\n\n### peekPriority()\n\nGets the _priority_ of the key with the smallest priority, but does not remove the item from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peekPriority();  // 10\n```\n\n### pop()\n\nRemoves the smallest priority item from the queue, returning its key. Returns `undefined` if the queue is empty.\n\nNote that Heapify's heap implementation is not [stable](https://ece.uwaterloo.ca/~dwharder/aads/Projects/4/Stable_binary_heap/#:~:text=A%20heap%20is%20said%20to,were%20placed%20into%20the%20heap.). If multiple keys have the same priority, there are no guarantees about the order in which they will be popped.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.pop();  // 1\n```\n\n### push(key, priority)\n\nAdds a new item to the queue with a given `key` and `priority`. Throws an error if the queue is already at its capacity.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.peek();  // 1\nqueue.peekPriority();  // 10\n```\n\n### size\n\nA read-only property that returns the current size of the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.size;  // 0\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.pop();\nqueue.size;  // 0\n```\n\n## Benchmark\n\nTimes are measured in milliseconds.\n\nOperations:\n\n- build - build a queue from scratch by providing a collection of keys and priorities, all at once;\n- push - insert a single element into the queue;\n- pop - remove a single element from the queue;\n- push/pop batch - performs batches of 1k pushes followed by 1k pops;\n- push/pop interleaved - starting with a partially filled queue, this test inserts a random element and then immediately removes the lowest priority value from the queue;\n- push/pop random - starting with a partially filled queue, this test runs either a push or a pop at random.\n\nEach test performs 1 million operations and is repeated 5 times. The median value is used as the result.\n\nTested libraries:\n\n- [Google Closure library](https://github.com/google/closure-library/blob/master/closure/goog/structs/heap.js) - a hugely popular library, but it is the worst implementation with respect to performance;\n- [Fast Priority Queue](https://github.com/lemire/FastPriorityQueue.js) - runs comparably fast, but doesn't support inserting keys either, so its implementation significantly limits what the user is able to achieve with it;\n- [FlatQueue](https://github.com/mourner/flatqueue) and [TinyQueue](https://github.com/mourner/tinyqueue) - two very nice queue implementations by Vladimir Agafonkin. They don't support the build method and that's why they're missing this benchmark. FlatQueue performs quite well for an implementation that is not based on typed arrays.\n\n## Contributing\n\nYou are welcome to contribute, but please take the time to read and follow [these guidelines](CONTRIBUTING.md).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/luciopaiva/heapify/main/CONTRIBUTING.md",
+        "content": "\n# Contributing\n\n- [General guidelines](#general-guidelines)\n  - [Pull requests](#pull-requests)\n  - [Commit messages](#commit-messages)\n- [Running tests](#running-tests)\n\n## General guidelines\n\nThese are the general guidelines you should follow when contributing with PRs to this project.\n\n> [!NOTE]\n> This project is intentionally kept small, focused, and fast. Contributions are very welcome, but new features and larger changes will be reviewed with a high bar for necessity, API impact, maintenance cost, and performance.\n\n### Pull requests\n\nFollow these basic rules:\n\n- one change per PR: PRs should be small and easy to read. Do not mix different subjects, do not fix different things, do not piggyback unnecessary typo fixes or unrelated npm updates. Avoid changing formatting unless you're touching the very code that needs to be re-formatted;\n\n- make sure your new logic is fully covered by unit tests;\n\n- proposing code optimizations? Prove them by adding benchmarks!\n\n- review your code first. Look for unused code, strive for proper formatting, see if everything makes sense. Act as if you were reviewing someone else's PR and criticize it. Spare the time of the final reviewer;\n\n- avoid opening PRs with simple documentation formatting or pure coding style changes. If you want to contribute to open source projects, put some effort into it. Help by fixing known bugs or improving performance;\n\n- give a great description: prove to the reviewer that you did a good job. State the problem, why it needs to be fixed and how did you do it. The PR title should be meaningful and succinct;\n\n- inline comments are welcome to explain the hard parts.\n\n### Commit messages\n\nFollow these basic rules:\n\n* be descriptive;\n* limit the subject line to 50 characters;\n* use the imperative mood in the subject line;\n* capitalize the subject line;\n* do not end the subject line with a period;\n* separate subject from body with a blank line;\n* wrap the body at 72 characters;\n* use the body to explain what and why vs. how.\n\nSome good examples:\n\n- \"Add insertion logic\"\n- \"Fix typo in introduction to user guide\"\n- \"Remove unused code\"\n- \"Improve ordering efficiency\"\n\nAnd now some **bad** ones and why they are bad:\n\n- \"WIP\" (be descriptive)\n- \"Adding insertion logic\" (\"Add\", not \"Adding\")\n- \"Fixed typo in introduction to user guide\" (\"Fix\", not \"Fixed\")\n- \"Remove unused code.\" (unwanted period at the end)\n- \"improve ordering efficiency\" (first word is not capitalized)\n\nFor more information, see [this](https://chris.beams.io/posts/git-commit/).\n\n## Running tests\n\nUse npm to run unit tests locally:\n\n    npm run test\n\nThere's also a benchmark script:\n\n    npm run bench\n",
+        "bytes": 2673,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/luciopaiva/heapify/main/CHANGELOG.md",
+        "content": "\n# CHANGELOG\n\n## 1.0.2\n\n- GitHub workflow setup\n\n## 1.0.1\n\n- GitHub workflow setup\n\n## 1.0.0\n\nThis version is a major repository infrastructure modernization to make it more robust when running tests, benchmarks and pipeline jobs, giving the project a more professional working environment. No actual library code was changed.\n\n## v0.6.1\n\n- hide internal method\n\n## v0.6.0\n\nThis version brings an important major update to Heapify. Until v0.5.x, Heapify could only be used via ES6 modules, forcing the use of `import` statements both in Node.js and the browser. Starting with v0.6, Heapify is now much more accessible, enabling `require()` and non-module script tag usages.\n\nAs [is naturally expected](https://semver.org/#spec-item-4) in v0.x versions, this new version also introduces a breaking change: the priority queue class is now called `MinQueue` and must be accessed like this:\n\n    import {MinQueue} from \"heapify\";\n\nThis change prepares the field for upcoming API additions, starting a journey that will eventually lead us to v1.0 with a useful and stable library.\n\nList of changes:\n\n- completely ported Heapify to TypeScript (with no performance penalty 🎉)\n- added Webpack as the builder, generating scripts for Node.js and the browser\n- besides `import`, Heapify can now be `require()`d in Node.js as well\n- pre-ES6 browser scripts can now use Heapify too\n- replaced Mocha/c8 with Jest for unit tests and code coverage\n- added integration tests for Node.js and the browser (the latter via puppeteer)\n\n## v0.5.0\n\n- added TypeScript typings\n\n## v0.4.1\n\n- fixed heap after bug introduced in v0.4.0 \n\n## v0.4.0\n\n- added performance improvement for successive push & pop calls\n- added more benchmarks\n\n## v0.3.0\n\n- replaced nyc with c8 for code coverage\n- added ESLint\n- added `size` and `capacity` properties\n- renamed `toString()` to `dumpRawPriorities()` to avoid confusion\n\n## v0.2.1\n\n- updated documentation\n\n## v0.2.0\n\n- build heap in linear time\n- using 1-based index for the underlying arrays\n\n## v0.1.0\n\n- first released version\n",
+        "bytes": 2049,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Table of contents",
+        "level": 1,
+        "markdown": "- [Features](#features)\n- [How to install](#how-to-install)\n- [How to import](#how-to-import)\n- [API](#api)\n  - [constructor](#constructorcapacity--64-keys---priorities---keysbackingarraytype--uint32array-prioritiesbackingarraytype--uint32array)\n  - [capacity](#capacity)\n  - [clear()](#clear)\n  - [peek()](#peek)\n  - [peekPriority()](#peekpriority)\n  - [pop()](#pop)\n  - [push(key, priority)](#pushkey-priority)\n  - [size](#size)\n- [Benchmark](#benchmark)\n- [Contributing](#contributing)\n\n## Features\n\nSupported queue operations:\n\n- push: O(log n)\n- pop: O(log n) in the general case, O(1) if not preceded by a pop\n- peek: O(1) in the general case, O(log n) if preceded by a pop\n- peekPriority: O(1) in the general case, O(log n) if preceded by a pop\n- creation with pre-existing list of priorities: O(n)\n\nOther features:\n\n- runs on the browser and Node.js with ES5 and ES6 support\n- tiny code base (under 200 LoC)\n- no runtime dependencies\n- supports several types of priorities and keys\n\n## How to install\n\n```sh\nnpm i heapify\n```\n\nOr if you're a yarn person:\n\n```sh\nyarn add heapify\n```\n\n## How to import\n\n### Node.js\n\nYou can `import` it in your Node.js project using TypeScript:\n\n```js\nimport {MinQueue} from \"heapify\";\n```\n\nOr directly via [native ES6 module support](https://nodejs.org/api/esm.html), using the `mjs` ES6 module bundle:\n\n```js\nimport {MinQueue} from \"heapify/heapify.mjs\";\n```\n\nOr just `require()` it in your good old CommonJS project:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n### Browser\n\nIf you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n<details>\n<summary>But you can also import it from a CDN like <a href=\"https://unpkg.com\">unpkg</a> (click to expand)</summary>\n\n```html\n<script src=\"https://unpkg.com/heapify\"></script>\n<script>\n  const {MinQueue} = Heapify;\n</script>\n```\n\nFor projects using native ES6 modules:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\"\n  }\n}\n</script>\n\n<script type=\"module\">\n    import { MinQueue } from \"heapify\";\n```\n\n</details>\n\n## API\n\n### constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array)\n\nCreates a new priority queue. Parameters are:\n\n- `capacity`: the size of the underlying typed arrays backing the heap;\n- `keys`: an optional array of pre-existing keys. Provide `[]` to skip this field;\n- `priorities`: an optional array of pre-existing priorities. Must match the number of keys above. Provide `[]` to skip this field;\n- `KeysBackingArrayType`: the array type to be used for keys;\n- `PrioritiesBackingArrayType`: the array type to be used for priorities.\n\nExample:\n\n```js\nconst queue1 = new MinQueue(32);\nconst queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);\n```\n\n### capacity\n\nA read-only property that returns the maximum capacity of the queue. Example:\n\n```js\nconst queue = new MinQueue(32);\nqueue.capacity;  // 32\n```\n\n### clear()\n\nEffectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nconsole.info(queue.size);  // 1\nqueue.clear();\nconsole.info(queue.size);  // 0\n```\n\n### peek()\n\nGets the key with the smallest priority, but does not remove it from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peek();  // 1\n```\n\n### peekPriority()\n\nGets the _priority_ of the key with the smallest priority, but does not remove the item from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peekPriority();  // 10\n```\n\n### pop()\n\nRemoves the smallest priority item from the queue, returning its key. Returns `undefined` if the queue is empty.\n\nNote that Heapify's heap implementation is not [stable](https://ece.uwaterloo.ca/~dwharder/aads/Projects/4/Stable_binary_heap/#:~:text=A%20heap%20is%20said%20to,were%20placed%20into%20the%20heap.). If multiple keys have the same priority, there are no guarantees about the order in which they will be popped.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.pop();  // 1\n```\n\n### push(key, priority)\n\nAdds a new item to the queue with a given `key` and `priority`. Throws an error if the queue is already at its capacity.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.peek();  // 1\nqueue.peekPriority();  // 10\n```\n\n### size\n\nA read-only property that returns the current size of the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.size;  // 0\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.pop();\nqueue.size;  // 0\n```\n\n## Benchmark\n\nTimes are measured in milliseconds.\n\nOperations:\n\n- build - build a queue from scratch by providing a collection of keys and priorities, all at once;\n- push - insert a single element into the queue;\n- pop - remove a single element from the queue;\n- push/pop batch - performs batches of 1k pushes followed by 1k pops;\n- push/pop interleaved - starting with a partially filled queue, this test inserts a random element and then immediately removes the lowest priority value from the queue;\n- push/pop random - starting with a partially filled queue, this test runs either a push or a pop at random.\n\nEach test performs 1 million operations and is repeated 5 times. The median value is used as the result.\n\nTested libraries:\n\n- [Google Closure library](https://github.com/google/closure-library/blob/master/closure/goog/structs/heap.js) - a hugely popular library, but it is the worst implementation with respect to performance;\n- [Fast Priority Queue](https://github.com/lemire/FastPriorityQueue.js) - runs comparably fast, but doesn't support inserting keys either, so its implementation significantly limits what the user is able to achieve with it;\n- [FlatQueue](https://github.com/mourner/flatqueue) and [TinyQueue](https://github.com/mourner/tinyqueue) - two very nice queue implementations by Vladimir Agafonkin. They don't support the build method and that's why they're missing this benchmark. FlatQueue performs quite well for an implementation that is not based on typed arrays.\n\n## Contributing\n\nYou are welcome to contribute, but please take the time to read and follow [these guidelines](CONTRIBUTING.md).",
+        "plainText": "- Features - How to install - How to import - API - constructor - capacity - clear() - peek() - peekPriority() - pop() - push(key, priority) - size - Benchmark - Contributing ## Features Supported queue operations: - push: O(log n) - pop: O(log n) in the general case, O(1) if not preceded by a pop - peek: O(1) in the general case, O(log n) if preceded by a pop - peekPriority: O(1) in the general case, O(log n) if preceded by a pop - creation with pre-existing list of priorities: O(n) Other features: - runs on the browser and Node.js with ES5 and ES6 support - tiny code base (under 200 LoC) - no runtime dependencies - supports several types of priorities and keys ## How to install sh npm i heapify Or if you're a yarn person: sh yarn add heapify ## How to import ### Node.js You can import it in your Node.js project using TypeScript: js import {MinQueue} from \"heapify\"; Or directly via native ES6 module support, using the mjs ES6 module bundle: js import {MinQueue} from \"heapify/heapify.mjs\"; Or just require() it in your good old CommonJS project: js const {MinQueue} = require(\"heapify\"); ### Browser If you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file: js const {MinQueue} = require(\"heapify\"); But you can also import it from a CDN like unpkg (click to expand) html const {MinQueue} = Heapify; For projects using native ES6 modules: html { \"imports\": { \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\" } } import { MinQueue } from \"heapify\"; ## API ### constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array) Creates a new priority queue. Parameters are: - capacity: the size of the underlying typed arrays backing the heap; - keys: an optional array of pre-existing keys. Provide [] to skip this field; - priorities: an optional array of pre-existing priorities. Must match the number of keys above. Provide [] to skip this field; - KeysBackingArrayType: the array type to be used for keys; - PrioritiesBackingArrayType: the array type to be used for priorities. Example: js const queue1 = new MinQueue(32); const queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array); ### capacity A read-only property that returns the maximum capacity of the queue. Example: js const queue = new MinQueue(32); queue.capacity; // 32 ### clear() Effectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation. Example: js const queue = new MinQueue(); queue.push(1, 10); console.info(queue.size); // 1 queue.clear(); console.info(queue.size); // 0 ### peek() Gets the key with the smallest priority, but does not remove it from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peek(); // 1 ### peekPriority() Gets the _priority_ of the key with the smallest priority, but does not remove the item from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peekPriority(); // 10 ### pop() Removes the smallest priority item from the queue, returning its key. Returns undefined if the queue is empty. Note that Heapify's heap implementation is not stable. If multiple keys have the same priority, there are no guarantees about the order in which they will be popped. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.pop(); // 1 ### push(key, priority) Adds a new item to the queue with a given key and priority. Throws an error if the queue is already at its capacity. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.size; // 1 queue.peek(); // 1 queue.peekPriority(); // 10 ### size A read-only property that returns the current size of the queue. Example: js const queue = new MinQueue(); queue.size; // 0 queue.push(1, 10); queue.size; // 1 queue.pop(); queue.size; // 0 ## Benchmark Times are measured in milliseconds. Operations: - build - build a queue from scratch by providing a collection of keys and priorities, all at once; - push - insert a single element into the queue; - pop - remove a single element from the queue; - push/pop batch - performs batches of 1k pushes followed by 1k pops; - push/pop interleaved - starting with a partially filled queue, this test inserts a random element and then immediately removes the lowest priority value from the queue; - push/pop random - starting with a partially filled queue, this test runs either a push or a pop at random. Each test performs 1 million operations and is repeated 5 times. The median value is used as the result. Tested libraries: - Google Closure library - a hugely popular library, but it is the worst implementation with respect to performance; - Fast Priority Queue - runs comparably fast, but doesn't support inserting keys either, so its implementation significantly limits what the user is able to achieve with it; - FlatQueue and TinyQueue - two very nice queue implementations by Vladimir Agafonkin. They don't support the build method and that's why they're missing this benchmark. FlatQueue performs quite well for an implementation that is not based on typed arrays. ## Contributing You are welcome to contribute, but please take the time to read and follow these guidelines."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "Supported queue operations:\n\n- push: O(log n)\n- pop: O(log n) in the general case, O(1) if not preceded by a pop\n- peek: O(1) in the general case, O(log n) if preceded by a pop\n- peekPriority: O(1) in the general case, O(log n) if preceded by a pop\n- creation with pre-existing list of priorities: O(n)\n\nOther features:\n\n- runs on the browser and Node.js with ES5 and ES6 support\n- tiny code base (under 200 LoC)\n- no runtime dependencies\n- supports several types of priorities and keys",
+        "plainText": "Supported queue operations: - push: O(log n) - pop: O(log n) in the general case, O(1) if not preceded by a pop - peek: O(1) in the general case, O(log n) if preceded by a pop - peekPriority: O(1) in the general case, O(log n) if preceded by a pop - creation with pre-existing list of priorities: O(n) Other features: - runs on the browser and Node.js with ES5 and ES6 support - tiny code base (under 200 LoC) - no runtime dependencies - supports several types of priorities and keys"
+      },
+      {
+        "title": "How to install",
+        "level": 2,
+        "markdown": "```sh\nnpm i heapify\n```\n\nOr if you're a yarn person:\n\n```sh\nyarn add heapify\n```",
+        "plainText": "sh npm i heapify Or if you're a yarn person: sh yarn add heapify"
+      },
+      {
+        "title": "How to import",
+        "level": 2,
+        "markdown": "### Node.js\n\nYou can `import` it in your Node.js project using TypeScript:\n\n```js\nimport {MinQueue} from \"heapify\";\n```\n\nOr directly via [native ES6 module support](https://nodejs.org/api/esm.html), using the `mjs` ES6 module bundle:\n\n```js\nimport {MinQueue} from \"heapify/heapify.mjs\";\n```\n\nOr just `require()` it in your good old CommonJS project:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n### Browser\n\nIf you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n<details>\n<summary>But you can also import it from a CDN like <a href=\"https://unpkg.com\">unpkg</a> (click to expand)</summary>\n\n```html\n<script src=\"https://unpkg.com/heapify\"></script>\n<script>\n  const {MinQueue} = Heapify;\n</script>\n```\n\nFor projects using native ES6 modules:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\"\n  }\n}\n</script>\n\n<script type=\"module\">\n    import { MinQueue } from \"heapify\";\n```\n\n</details>",
+        "plainText": "### Node.js You can import it in your Node.js project using TypeScript: js import {MinQueue} from \"heapify\"; Or directly via native ES6 module support, using the mjs ES6 module bundle: js import {MinQueue} from \"heapify/heapify.mjs\"; Or just require() it in your good old CommonJS project: js const {MinQueue} = require(\"heapify\"); ### Browser If you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file: js const {MinQueue} = require(\"heapify\"); But you can also import it from a CDN like unpkg (click to expand) html const {MinQueue} = Heapify; For projects using native ES6 modules: html { \"imports\": { \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\" } } import { MinQueue } from \"heapify\";"
+      },
+      {
+        "title": "Node.js",
+        "level": 3,
+        "markdown": "You can `import` it in your Node.js project using TypeScript:\n\n```js\nimport {MinQueue} from \"heapify\";\n```\n\nOr directly via [native ES6 module support](https://nodejs.org/api/esm.html), using the `mjs` ES6 module bundle:\n\n```js\nimport {MinQueue} from \"heapify/heapify.mjs\";\n```\n\nOr just `require()` it in your good old CommonJS project:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```",
+        "plainText": "You can import it in your Node.js project using TypeScript: js import {MinQueue} from \"heapify\"; Or directly via native ES6 module support, using the mjs ES6 module bundle: js import {MinQueue} from \"heapify/heapify.mjs\"; Or just require() it in your good old CommonJS project: js const {MinQueue} = require(\"heapify\");"
+      },
+      {
+        "title": "Browser",
+        "level": 3,
+        "markdown": "If you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file:\n\n```js\nconst {MinQueue} = require(\"heapify\");\n```\n\n<details>\n<summary>But you can also import it from a CDN like <a href=\"https://unpkg.com\">unpkg</a> (click to expand)</summary>\n\n```html\n<script src=\"https://unpkg.com/heapify\"></script>\n<script>\n  const {MinQueue} = Heapify;\n</script>\n```\n\nFor projects using native ES6 modules:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\"\n  }\n}\n</script>\n\n<script type=\"module\">\n    import { MinQueue } from \"heapify\";\n```\n\n</details>",
+        "plainText": "If you're using npm/pnpm/yarn/etc with a traditional bundler (e.g.: vite), you can just import it as usual from your JS/TS file: js const {MinQueue} = require(\"heapify\"); But you can also import it from a CDN like unpkg (click to expand) html const {MinQueue} = Heapify; For projects using native ES6 modules: html { \"imports\": { \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\" } } import { MinQueue } from \"heapify\";"
+      },
+      {
+        "title": "API",
+        "level": 2,
+        "markdown": "### constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array)\n\nCreates a new priority queue. Parameters are:\n\n- `capacity`: the size of the underlying typed arrays backing the heap;\n- `keys`: an optional array of pre-existing keys. Provide `[]` to skip this field;\n- `priorities`: an optional array of pre-existing priorities. Must match the number of keys above. Provide `[]` to skip this field;\n- `KeysBackingArrayType`: the array type to be used for keys;\n- `PrioritiesBackingArrayType`: the array type to be used for priorities.\n\nExample:\n\n```js\nconst queue1 = new MinQueue(32);\nconst queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);\n```\n\n### capacity\n\nA read-only property that returns the maximum capacity of the queue. Example:\n\n```js\nconst queue = new MinQueue(32);\nqueue.capacity;  // 32\n```\n\n### clear()\n\nEffectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nconsole.info(queue.size);  // 1\nqueue.clear();\nconsole.info(queue.size);  // 0\n```\n\n### peek()\n\nGets the key with the smallest priority, but does not remove it from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peek();  // 1\n```\n\n### peekPriority()\n\nGets the _priority_ of the key with the smallest priority, but does not remove the item from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peekPriority();  // 10\n```\n\n### pop()\n\nRemoves the smallest priority item from the queue, returning its key. Returns `undefined` if the queue is empty.\n\nNote that Heapify's heap implementation is not [stable](https://ece.uwaterloo.ca/~dwharder/aads/Projects/4/Stable_binary_heap/#:~:text=A%20heap%20is%20said%20to,were%20placed%20into%20the%20heap.). If multiple keys have the same priority, there are no guarantees about the order in which they will be popped.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.pop();  // 1\n```\n\n### push(key, priority)\n\nAdds a new item to the queue with a given `key` and `priority`. Throws an error if the queue is already at its capacity.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.peek();  // 1\nqueue.peekPriority();  // 10\n```\n\n### size\n\nA read-only property that returns the current size of the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.size;  // 0\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.pop();\nqueue.size;  // 0\n```",
+        "plainText": "### constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array) Creates a new priority queue. Parameters are: - capacity: the size of the underlying typed arrays backing the heap; - keys: an optional array of pre-existing keys. Provide [] to skip this field; - priorities: an optional array of pre-existing priorities. Must match the number of keys above. Provide [] to skip this field; - KeysBackingArrayType: the array type to be used for keys; - PrioritiesBackingArrayType: the array type to be used for priorities. Example: js const queue1 = new MinQueue(32); const queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array); ### capacity A read-only property that returns the maximum capacity of the queue. Example: js const queue = new MinQueue(32); queue.capacity; // 32 ### clear() Effectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation. Example: js const queue = new MinQueue(); queue.push(1, 10); console.info(queue.size); // 1 queue.clear(); console.info(queue.size); // 0 ### peek() Gets the key with the smallest priority, but does not remove it from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peek(); // 1 ### peekPriority() Gets the _priority_ of the key with the smallest priority, but does not remove the item from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peekPriority(); // 10 ### pop() Removes the smallest priority item from the queue, returning its key. Returns undefined if the queue is empty. Note that Heapify's heap implementation is not stable. If multiple keys have the same priority, there are no guarantees about the order in which they will be popped. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.pop(); // 1 ### push(key, priority) Adds a new item to the queue with a given key and priority. Throws an error if the queue is already at its capacity. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.size; // 1 queue.peek(); // 1 queue.peekPriority(); // 10 ### size A read-only property that returns the current size of the queue. Example: js const queue = new MinQueue(); queue.size; // 0 queue.push(1, 10); queue.size; // 1 queue.pop(); queue.size; // 0"
+      },
+      {
+        "title": "constructor(capacity = 64, keys = [], priorities = [], KeysBackingArrayType = Uint32Array, PrioritiesBackingArrayType = Uint32Array)",
+        "level": 3,
+        "markdown": "Creates a new priority queue. Parameters are:\n\n- `capacity`: the size of the underlying typed arrays backing the heap;\n- `keys`: an optional array of pre-existing keys. Provide `[]` to skip this field;\n- `priorities`: an optional array of pre-existing priorities. Must match the number of keys above. Provide `[]` to skip this field;\n- `KeysBackingArrayType`: the array type to be used for keys;\n- `PrioritiesBackingArrayType`: the array type to be used for priorities.\n\nExample:\n\n```js\nconst queue1 = new MinQueue(32);\nconst queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);\n```",
+        "plainText": "Creates a new priority queue. Parameters are: - capacity: the size of the underlying typed arrays backing the heap; - keys: an optional array of pre-existing keys. Provide [] to skip this field; - priorities: an optional array of pre-existing priorities. Must match the number of keys above. Provide [] to skip this field; - KeysBackingArrayType: the array type to be used for keys; - PrioritiesBackingArrayType: the array type to be used for priorities. Example: js const queue1 = new MinQueue(32); const queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);"
+      },
+      {
+        "title": "capacity",
+        "level": 3,
+        "markdown": "A read-only property that returns the maximum capacity of the queue. Example:\n\n```js\nconst queue = new MinQueue(32);\nqueue.capacity;  // 32\n```",
+        "plainText": "A read-only property that returns the maximum capacity of the queue. Example: js const queue = new MinQueue(32); queue.capacity; // 32"
+      },
+      {
+        "title": "clear()",
+        "level": 3,
+        "markdown": "Effectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nconsole.info(queue.size);  // 1\nqueue.clear();\nconsole.info(queue.size);  // 0\n```",
+        "plainText": "Effectively empties the queue. The heap capacity is not changed, nor are its elements erased in any way; it's just the variable that tracks the length that gets cleared to zero, so it's a very cheap operation. Example: js const queue = new MinQueue(); queue.push(1, 10); console.info(queue.size); // 1 queue.clear(); console.info(queue.size); // 0"
+      },
+      {
+        "title": "peek()",
+        "level": 3,
+        "markdown": "Gets the key with the smallest priority, but does not remove it from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peek();  // 1\n```",
+        "plainText": "Gets the key with the smallest priority, but does not remove it from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peek(); // 1"
+      },
+      {
+        "title": "peekPriority()",
+        "level": 3,
+        "markdown": "Gets the _priority_ of the key with the smallest priority, but does not remove the item from the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peekPriority();  // 10\n```",
+        "plainText": "Gets the _priority_ of the key with the smallest priority, but does not remove the item from the queue. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.peekPriority(); // 10"
+      },
+      {
+        "title": "pop()",
+        "level": 3,
+        "markdown": "Removes the smallest priority item from the queue, returning its key. Returns `undefined` if the queue is empty.\n\nNote that Heapify's heap implementation is not [stable](https://ece.uwaterloo.ca/~dwharder/aads/Projects/4/Stable_binary_heap/#:~:text=A%20heap%20is%20said%20to,were%20placed%20into%20the%20heap.). If multiple keys have the same priority, there are no guarantees about the order in which they will be popped.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.pop();  // 1\n```",
+        "plainText": "Removes the smallest priority item from the queue, returning its key. Returns undefined if the queue is empty. Note that Heapify's heap implementation is not stable. If multiple keys have the same priority, there are no guarantees about the order in which they will be popped. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.pop(); // 1"
+      },
+      {
+        "title": "push(key, priority)",
+        "level": 3,
+        "markdown": "Adds a new item to the queue with a given `key` and `priority`. Throws an error if the queue is already at its capacity.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.peek();  // 1\nqueue.peekPriority();  // 10\n```",
+        "plainText": "Adds a new item to the queue with a given key and priority. Throws an error if the queue is already at its capacity. Example: js const queue = new MinQueue(); queue.push(1, 10); queue.size; // 1 queue.peek(); // 1 queue.peekPriority(); // 10"
+      },
+      {
+        "title": "size",
+        "level": 3,
+        "markdown": "A read-only property that returns the current size of the queue.\n\nExample:\n\n```js\nconst queue = new MinQueue();\nqueue.size;  // 0\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.pop();\nqueue.size;  // 0\n```",
+        "plainText": "A read-only property that returns the current size of the queue. Example: js const queue = new MinQueue(); queue.size; // 0 queue.push(1, 10); queue.size; // 1 queue.pop(); queue.size; // 0"
+      },
+      {
+        "title": "Benchmark",
+        "level": 2,
+        "markdown": "Times are measured in milliseconds.\n\nOperations:\n\n- build - build a queue from scratch by providing a collection of keys and priorities, all at once;\n- push - insert a single element into the queue;\n- pop - remove a single element from the queue;\n- push/pop batch - performs batches of 1k pushes followed by 1k pops;\n- push/pop interleaved - starting with a partially filled queue, this test inserts a random element and then immediately removes the lowest priority value from the queue;\n- push/pop random - starting with a partially filled queue, this test runs either a push or a pop at random.\n\nEach test performs 1 million operations and is repeated 5 times. The median value is used as the result.\n\nTested libraries:\n\n- [Google Closure library](https://github.com/google/closure-library/blob/master/closure/goog/structs/heap.js) - a hugely popular library, but it is the worst implementation with respect to performance;\n- [Fast Priority Queue](https://github.com/lemire/FastPriorityQueue.js) - runs comparably fast, but doesn't support inserting keys either, so its implementation significantly limits what the user is able to achieve with it;\n- [FlatQueue](https://github.com/mourner/flatqueue) and [TinyQueue](https://github.com/mourner/tinyqueue) - two very nice queue implementations by Vladimir Agafonkin. They don't support the build method and that's why they're missing this benchmark. FlatQueue performs quite well for an implementation that is not based on typed arrays.",
+        "plainText": "Times are measured in milliseconds. Operations: - build - build a queue from scratch by providing a collection of keys and priorities, all at once; - push - insert a single element into the queue; - pop - remove a single element from the queue; - push/pop batch - performs batches of 1k pushes followed by 1k pops; - push/pop interleaved - starting with a partially filled queue, this test inserts a random element and then immediately removes the lowest priority value from the queue; - push/pop random - starting with a partially filled queue, this test runs either a push or a pop at random. Each test performs 1 million operations and is repeated 5 times. The median value is used as the result. Tested libraries: - Google Closure library - a hugely popular library, but it is the worst implementation with respect to performance; - Fast Priority Queue - runs comparably fast, but doesn't support inserting keys either, so its implementation significantly limits what the user is able to achieve with it; - FlatQueue and TinyQueue - two very nice queue implementations by Vladimir Agafonkin. They don't support the build method and that's why they're missing this benchmark. FlatQueue performs quite well for an implementation that is not based on typed arrays."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "You are welcome to contribute, but please take the time to read and follow [these guidelines](CONTRIBUTING.md).",
+        "plainText": "You are welcome to contribute, but please take the time to read and follow these guidelines."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "js",
+        "code": "import {MinQueue} from \"heapify\";\n// const {MinQueue} = require(\"heapify\");  // alternatively, require() also works\n\nconst queue = new MinQueue();\nqueue.push(1, 10);\nqueue.push(2, 5);\nqueue.pop();  // 2\nqueue.peek();  // 1\nqueue.clear();\nqueue.pop();  // undefined",
+        "lineStart": 13,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "npm i heapify",
+        "lineStart": 81,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "yarn add heapify",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "js",
+        "code": "import {MinQueue} from \"heapify\";",
+        "lineStart": 97,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "js",
+        "code": "import {MinQueue} from \"heapify/heapify.mjs\";",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "js",
+        "code": "const {MinQueue} = require(\"heapify\");",
+        "lineStart": 109,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "js",
+        "code": "const {MinQueue} = require(\"heapify\");",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "html",
+        "code": "<script src=\"https://unpkg.com/heapify\"></script>\n<script>\n  const {MinQueue} = Heapify;\n</script>",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "html",
+        "code": "<script type=\"importmap\">\n{\n  \"imports\": {\n    \"heapify\": \"https://unpkg.com/heapify/heapify.mjs\"\n  }\n}\n</script>\n\n<script type=\"module\">\n    import { MinQueue } from \"heapify\";",
+        "lineStart": 133,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "js",
+        "code": "const queue1 = new MinQueue(32);\nconst queue2 = new MinQueue(16, [], [], Uint16Array, Uint32Array);",
+        "lineStart": 162,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "js",
+        "code": "const queue = new MinQueue(32);\nqueue.capacity;  // 32",
+        "lineStart": 171,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.push(1, 10);\nconsole.info(queue.size);  // 1\nqueue.clear();\nconsole.info(queue.size);  // 0",
+        "lineStart": 182,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peek();  // 1",
+        "lineStart": 196,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.push(1, 10);\nqueue.peekPriority();  // 10",
+        "lineStart": 208,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.push(1, 10);\nqueue.pop();  // 1",
+        "lineStart": 222,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.peek();  // 1\nqueue.peekPriority();  // 10",
+        "lineStart": 234,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "js",
+        "code": "const queue = new MinQueue();\nqueue.size;  // 0\nqueue.push(1, 10);\nqueue.size;  // 1\nqueue.pop();\nqueue.size;  // 0",
+        "lineStart": 248,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

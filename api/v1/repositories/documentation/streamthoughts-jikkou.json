@@ -1,0 +1,237 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-streamthoughts-jikkou",
+    "slug": "streamthoughts-jikkou",
+    "fullName": "streamthoughts/jikkou",
+    "repositoryUrl": "https://github.com/streamthoughts/jikkou",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/streamthoughts/jikkou/main/README.md",
+      "bytes": 9726,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"./assets/jikkou-logo-title.png\" alt=\"Jikkou Logo\" width=\"400\"/>\n</p>\n\n<h3 align=\"center\">Resource as Code for Apache Kafka and beyond</h3>\n<p align=\"center\">\n  Topics, ACLs, schemas, quotas, and connectors: declared in Git, reconciled against your real clusters.<br/>\n  Kafka-first. Platform-ready.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/streamthoughts/jikkou/actions/workflows/maven-build.yml\"><img src=\"https://github.com/streamthoughts/jikkou/actions/workflows/maven-build.yml/badge.svg\" alt=\"Build Status\"/></a>\n  <a href=\"https://github.com/streamthoughts/jikkou/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/streamthoughts/jikkou\" alt=\"License\"/></a>\n  <a href=\"https://github.com/streamthoughts/jikkou/releases\"><img src=\"https://img.shields.io/github/v/release/streamthoughts/jikkou?color=blue&label=latest\" alt=\"Release\"/></a>\n  <a href=\"https://github.com/streamthoughts/jikkou/stargazers\"><img src=\"https://img.shields.io/github/stars/streamthoughts/jikkou?style=flat\" alt=\"Stars\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://sonarcloud.io/dashboard?id=streamthoughts_jikkou\"><img src=\"https://sonarcloud.io/api/project_badges/measure?project=streamthoughts_jikkou&metric=reliability_rating\" alt=\"Reliability\"/></a>\n  <a href=\"https://sonarcloud.io/dashboard?id=streamthoughts_jikkou\"><img src=\"https://sonarcloud.io/api/project_badges/measure?project=streamthoughts_jikkou&metric=sqale_rating\" alt=\"Maintainability\"/></a>\n  <a href=\"https://sonarcloud.io/dashboard?id=streamthoughts_jikkou\"><img src=\"https://sonarcloud.io/api/project_badges/measure?project=streamthoughts_jikkou&metric=coverage\" alt=\"Coverage\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://jikkou.io/\">Documentation</a> &bull;\n  <a href=\"https://jikkou.io/docs/install/\">Install</a> &bull;\n  <a href=\"https://jikkou.io/docs/tutorials/\">Tutorials</a> &bull;\n  <a href=\"https://join.slack.com/t/jikkou-io/shared_invite/zt-27c0pt61j-F10NN7d7ZEppQeMMyvy3VA\">Slack</a>\n</p>\n\n---\n\n**Your platform team runs Kafka for everyone else.** Fifty app teams, and every new topic is a ticket.\nConfigs drift between staging and production because someone \"fixed\" something by hand during an incident.\nNobody can say who changed what, or why.\n\n**Jikkou** (jikkou / 実行, *execution* in Japanese) fixes this the way `kubectl` fixed Kubernetes:\ndeclare your Kafka resources (topics, ACLs, quotas, schemas, connectors) as YAML in Git, review changes\nin pull requests, and let Jikkou reconcile the desired state against your **real clusters**. Kafka-first,\nand platform-ready: the same engine manages Schema Registry, Kafka Connect, Confluent Cloud, Aiven,\nAmazon MSK, AWS Glue, and Apache Iceberg.\n\n<p align=\"center\">\n  <img src=\"./assets/demo.gif\" alt=\"Jikkou in action\" width=\"800\"/>\n</p>\n\n## Why Jikkou?\n\n| Your problem | Jikkou's answer |\n|---|---|\n| \"Someone changed a topic by hand and nobody noticed\" | **Stateless reconciliation.** No state file; `jikkou diff` compares Git against the actual cluster, so drift is always visible |\n| \"300 topics that differ by one value\" | **Jinja templating.** One definition, per-environment values files |\n| \"Same config must land on five clusters\" | **Multi-cluster apply.** Provider groups target a whole fleet in one command |\n| \"Every change needs review and an audit trail\" | **GitOps-native.** YAML in Git, `diff` in the pull request, `apply` in CI |\n| \"We can't let a typo reach production\" | **Validations & dry-run.** Platform rules (naming, min ISR, partition limits) enforced before anything is applied |\n| \"We also run Schema Registry, Connect, Iceberg…\" | **One agnostic engine.** Pluggable providers, one resource model across your whole data platform |\n\n## How Jikkou Compares\n\n- **[Jikkou vs Terraform](https://www.jikkou.io/docs/comparisons/jikkou-vs-terraform/)**: Terraform provisions clusters; Jikkou manages what lives inside them, without a state file to drift.\n- **[Jikkou vs Strimzi Topic Operator](https://www.jikkou.io/docs/comparisons/jikkou-vs-strimzi/)**: on Strimzi, keep the Topic Operator for topics; Jikkou covers everything it can't reach.\n\n## Quick Start\n\n### Install\n\n```bash\n# Via SDKMan (recommended)\nsdk install jikkou\n\n# Or via Docker\ndocker pull streamthoughts/jikkou\n```\n\n> See the full [installation guide](https://jikkou.io/docs/install/) for native binaries, Homebrew, and more.\n\n### Define a Kafka topic\n\n```yaml\n# kafka-topics.yaml\napiVersion: 'kafka.jikkou.io/v1beta2'\nkind: 'KafkaTopic'\nmetadata:\n  name: 'my-topic'\nspec:\n  partitions: 12\n  replicas: 3\n  configs:\n    min.insync.replicas: 2\n```\n\n### Preview, then apply\n\n```bash\n# Preview the change against the real cluster, not a state file\njikkou diff --files ./kafka-topics.yaml\n\n# Apply it\njikkou apply --files ./kafka-topics.yaml\n```\n\nThat's it. Jikkou computes the diff and applies only the necessary changes:\n\n```\nTASK [CREATE] Create a new topic my-topic (partitions=12, replicas=3) - CHANGED\nEXECUTION in 2s 661ms\nok: 0, created: 1, altered: 0, deleted: 0, failed: 0\n```\n\n## One Model, Every Platform\n\nThe same declarative YAML model covers your entire streaming platform. And because the engine is\nplatform-agnostic, it extends beyond Kafka: Apache Iceberg tables, views, and namespaces are managed\nwith the exact same workflow.\n\n| Apache Kafka | Schema Registry | Kafka Connect | Apache Iceberg | Cloud Providers |\n|:---:|:---:|:---:|:---:|:---:|\n| Topics & Configs | Avro Schemas | Connectors | Tables | Aiven (ACLs, Quotas) |\n| ACLs | JSON Schemas | | Views | Confluent Cloud (RBAC) |\n| Quotas | Protobuf Schemas | | Namespaces | AWS Glue Schemas |\n| Consumer Groups | | | | |\n| Brokers & Users | | | | |\n| KTable Records | | | | |\n\n## How It Works\n\n<p align=\"center\">\n  <img src=\"./docs/content/en/docs/Overview/jikkou-architecture-overview.png\" alt=\"Architecture\" width=\"800\"/>\n</p>\n\nJikkou follows a simple reconciliation loop:\n\n1. **Read** your resource definitions from YAML files (with Jinja templating support)\n2. **Compute** the differences between desired state and actual cluster state\n3. **Apply** only the minimal set of changes needed\n4. **Report** what was created, updated, or deleted\n\n## Deployment Modes\n\n| Mode              | Description                                                                                   |\n|-------------------|-----------------------------------------------------------------------------------------------|\n| **CLI**           | Run as a command-line tool — perfect for local development and CI/CD pipelines                |\n| **API Server**    | Run as a REST API server — ideal for platform teams and automation                            |\n| **Docker**        | Available as container images on [Docker Hub](https://hub.docker.com/r/streamthoughts/jikkou) |\n| **Native Binary** | GraalVM-compiled native executables for instant startup                                       |\n\n## Use Jikkou with AI Agents\n\nJikkou ships official [Agent Skills](https://agentskills.io) so coding agents can manage\nyour Kafka resources through the CLI — with validation and dry-runs built into the workflow.\n\n**Claude Code:**\n\n```\n/plugin marketplace add streamthoughts/jikkou\n/plugin install jikkou\n```\n\n**Other agents:** copy [`skills/managing-kafka-resources`](./skills/managing-kafka-resources) into your agent's skills directory.\n\nThe skill never applies changes without showing a diff or dry-run first, and asks before\ninstalling anything.\n\n## Documentation\n\nFull documentation is available at **[jikkou.io](https://jikkou.io/)**.\n\n- [Getting Started](https://jikkou.io/docs/install/)\n- [Concepts & Architecture](https://jikkou.io/docs/concepts/)\n- [Providers Reference](https://jikkou.io/docs/providers/)\n- [Tutorials](https://jikkou.io/docs/tutorials/)\n\n## Developers\n\nFor build instructions, development setup, and contribution guidelines, see:\n\n- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — How to contribute, coding guidelines, commit conventions\n- **[AGENTS.md](./AGENTS.md)** — Detailed development guidelines, build commands, and architecture\n\n### Quick Build\n\n```bash\n# Build and run all tests\n./mvnw clean verify\n\n# Build without tests\n./mvnw clean verify -DskipTests\n\n# Apply code formatting\n./mvnw spotless:apply\n```\n\n**Requirements:** Java 25, Docker (for integration tests), GraalVM (for native builds)\n\n## Contributors\n\nJikkou is built by its community. Thank you to everyone who has contributed!\n\n<!-- CONTRIBUTORS-START -->\n<a href=\"https://github.com/streamthoughts/jikkou/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=streamthoughts/jikkou&max=100&columns=12\" alt=\"Contributors\"/>\n</a>\n<!-- CONTRIBUTORS-END -->\n\nWant to see your name here? Check out the [contribution guide](./CONTRIBUTING.md) and [open issues](https://github.com/streamthoughts/jikkou/issues).\n\n## Support the Project\n\nIf you find Jikkou useful, please consider:\n\n- **Using Jikkou in production?** Add your organization to [ADOPTERS.md](./ADOPTERS.md) or [tell us in GitHub Discussions](https://github.com/streamthoughts/jikkou/discussions): real-world usage reports help the project more than anything else\n- Giving it a **[star on GitHub](https://github.com/streamthoughts/jikkou)** to help others discover it\n- Joining the **[Slack community](https://join.slack.com/t/jikkou-io/shared_invite/zt-27c0pt61j-F10NN7d7ZEppQeMMyvy3VA)** to ask questions and share feedback\n- **[Contributing](./CONTRIBUTING.md)** code, documentation, or bug reports\n\n## License\n\nLicensed under the [Apache License, Version 2.0](./LICENSE).\n\n---\n\n<p align=\"center\">\n  Developed with &#10084; by <a href=\"https://github.com/fhussonnois\">Florian Hussonnois</a> and the Jikkou community.\n</p>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/streamthoughts/jikkou/main/CONTRIBUTING.md",
+        "content": "Contributing to Jikkou\n===========================\n\n# Found a bug ?\n\nIf you found a bug in the source code you can help us by submitting an issue or even a Pull Request to our GitHub Repository.\n\n# Got a new idea ?\n\nAny new feature propositions are always appreciated. Ideas are what keep this project working. The first step is to open an issue and describe your proposal so that it can be discussed. If you changes are small you can directlty proposed a Pull Request that will be reviewed before being merged.\n\n# Coding Guidelines\n\n * Any code changes must include some unit tests that cover the new functionality or the bugfix.\n * Frequently rebase your works to ease the Pull Request merging.\n\n\n# Commit Message Guidelines\n\nEach commit message consists of a header, a body and a footer. The header has a special format that includes a type, a scope and a subject:\n\n```\n<type>(<scope>): <subject>\n<BLANK LINE>\n<body>\n<BLANK LINE>\n<footer>\n```\n\n## Type\n\nMust be one of the following:\n\n* **build**: Changes that affect the build system or external dependencies\n* **ci**: Changes to our CI configuration files and scripts\n* **docs**: Documentation only changes\n* **feat**: A new feature\n* **fix**: A bug fix\n* **perf**: A code change that improves performance\n* **refactor**: A code change that neither fixes a bug nor adds a feature\n* **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)\n* **test**: Adding missing tests or correcting existing tests\n\n## Scope\n\nMust be one of the following:\n\n* **specs** : Changes that affect the specification definition\n* **acls** : A code change that affect the acls feature\n* **topics** : A code change that affect the topics feature\n* **reader** : A code change that affect\n* **readme** : Changes to README.md\n* **changelogs** : Changes to CHANGELOG.md\n* **contributing** : Changes to CONTRIBUTING.md\n\n## Subject\nThe subject contains a succinct description of the change:\n\n* use the imperative, present tense: \"change\" not \"changed\" nor \"changes\"\n* don't capitalize the first letter\n* no dot (.) at the end\n\n## Body\nJust as in the subject, use the imperative, present tense: \"change\" not \"changed\" nor \"changes\". The body should include the motivation for the change and contrast this with previous behavior.\n\n\n## Footer\n\nShould contain the reference to the GitHub issue that this commis **Resolves**.\n",
+        "bytes": 2402,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/streamthoughts/jikkou/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nSecurity fixes are applied to the latest minor release line.\n\n| Version | Supported |\n|---------|-----------|\n| 1.x (latest minor) | Yes |\n| Older releases | No |\n\n## Reporting a Vulnerability\n\nPlease do NOT report security vulnerabilities through public GitHub issues.\n\nInstead, report them privately using\n[GitHub Security Advisories](https://github.com/streamthoughts/jikkou/security/advisories/new).\n\nInclude as much of the following as you can:\n\n- A description of the vulnerability and its impact.\n- Steps to reproduce, or a proof of concept.\n- Affected version(s) and configuration.\n\n## What to expect\n\n- An acknowledgement within 7 days.\n- A status update once the report has been triaged, including whether it is accepted.\n- Credit in the release notes for accepted reports, unless you prefer to stay anonymous.\n\nThank you for helping keep Jikkou and its users safe.\n",
+        "bytes": 918,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/streamthoughts/jikkou/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\nflorian.hussonnois@gmail.com.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5230,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Why Jikkou?",
+        "level": 2,
+        "markdown": "| Your problem | Jikkou's answer |\n|---|---|\n| \"Someone changed a topic by hand and nobody noticed\" | **Stateless reconciliation.** No state file; `jikkou diff` compares Git against the actual cluster, so drift is always visible |\n| \"300 topics that differ by one value\" | **Jinja templating.** One definition, per-environment values files |\n| \"Same config must land on five clusters\" | **Multi-cluster apply.** Provider groups target a whole fleet in one command |\n| \"Every change needs review and an audit trail\" | **GitOps-native.** YAML in Git, `diff` in the pull request, `apply` in CI |\n| \"We can't let a typo reach production\" | **Validations & dry-run.** Platform rules (naming, min ISR, partition limits) enforced before anything is applied |\n| \"We also run Schema Registry, Connect, Iceberg…\" | **One agnostic engine.** Pluggable providers, one resource model across your whole data platform |",
+        "plainText": "| Your problem | Jikkou's answer | |---|---| | \"Someone changed a topic by hand and nobody noticed\" | **Stateless reconciliation.** No state file; jikkou diff compares Git against the actual cluster, so drift is always visible | | \"300 topics that differ by one value\" | **Jinja templating.** One definition, per-environment values files | | \"Same config must land on five clusters\" | **Multi-cluster apply.** Provider groups target a whole fleet in one command | | \"Every change needs review and an audit trail\" | **GitOps-native.** YAML in Git, diff in the pull request, apply in CI | | \"We can't let a typo reach production\" | **Validations & dry-run.** Platform rules (naming, min ISR, partition limits) enforced before anything is applied | | \"We also run Schema Registry, Connect, Iceberg…\" | **One agnostic engine.** Pluggable providers, one resource model across your whole data platform |"
+      },
+      {
+        "title": "How Jikkou Compares",
+        "level": 2,
+        "markdown": "- **[Jikkou vs Terraform](https://www.jikkou.io/docs/comparisons/jikkou-vs-terraform/)**: Terraform provisions clusters; Jikkou manages what lives inside them, without a state file to drift.\n- **[Jikkou vs Strimzi Topic Operator](https://www.jikkou.io/docs/comparisons/jikkou-vs-strimzi/)**: on Strimzi, keep the Topic Operator for topics; Jikkou covers everything it can't reach.",
+        "plainText": "- **Jikkou vs Terraform**: Terraform provisions clusters; Jikkou manages what lives inside them, without a state file to drift. - **Jikkou vs Strimzi Topic Operator**: on Strimzi, keep the Topic Operator for topics; Jikkou covers everything it can't reach."
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "### Install\n\n```bash",
+        "plainText": "### Install bash"
+      },
+      {
+        "title": "Install",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Via SDKMan (recommended)",
+        "level": 1,
+        "markdown": "sdk install jikkou",
+        "plainText": "sdk install jikkou"
+      },
+      {
+        "title": "Or via Docker",
+        "level": 1,
+        "markdown": "docker pull streamthoughts/jikkou\n```\n\n> See the full [installation guide](https://jikkou.io/docs/install/) for native binaries, Homebrew, and more.\n\n### Define a Kafka topic\n\n```yaml",
+        "plainText": "docker pull streamthoughts/jikkou > See the full installation guide for native binaries, Homebrew, and more. ### Define a Kafka topic yaml"
+      },
+      {
+        "title": "Define a Kafka topic",
+        "level": 3,
+        "markdown": "```yaml",
+        "plainText": "yaml"
+      },
+      {
+        "title": "kafka-topics.yaml",
+        "level": 1,
+        "markdown": "apiVersion: 'kafka.jikkou.io/v1beta2'\nkind: 'KafkaTopic'\nmetadata:\n  name: 'my-topic'\nspec:\n  partitions: 12\n  replicas: 3\n  configs:\n    min.insync.replicas: 2\n```\n\n### Preview, then apply\n\n```bash",
+        "plainText": "apiVersion: 'kafka.jikkou.io/v1beta2' kind: 'KafkaTopic' metadata: name: 'my-topic' spec: partitions: 12 replicas: 3 configs: min.insync.replicas: 2 ### Preview, then apply bash"
+      },
+      {
+        "title": "Preview, then apply",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Preview the change against the real cluster, not a state file",
+        "level": 1,
+        "markdown": "jikkou diff --files ./kafka-topics.yaml",
+        "plainText": "jikkou diff --files ./kafka-topics.yaml"
+      },
+      {
+        "title": "Apply it",
+        "level": 1,
+        "markdown": "jikkou apply --files ./kafka-topics.yaml\n```\n\nThat's it. Jikkou computes the diff and applies only the necessary changes:\n\n```\nTASK [CREATE] Create a new topic my-topic (partitions=12, replicas=3) - CHANGED\nEXECUTION in 2s 661ms\nok: 0, created: 1, altered: 0, deleted: 0, failed: 0\n```\n\n## One Model, Every Platform\n\nThe same declarative YAML model covers your entire streaming platform. And because the engine is\nplatform-agnostic, it extends beyond Kafka: Apache Iceberg tables, views, and namespaces are managed\nwith the exact same workflow.\n\n| Apache Kafka | Schema Registry | Kafka Connect | Apache Iceberg | Cloud Providers |\n|:---:|:---:|:---:|:---:|:---:|\n| Topics & Configs | Avro Schemas | Connectors | Tables | Aiven (ACLs, Quotas) |\n| ACLs | JSON Schemas | | Views | Confluent Cloud (RBAC) |\n| Quotas | Protobuf Schemas | | Namespaces | AWS Glue Schemas |\n| Consumer Groups | | | | |\n| Brokers & Users | | | | |\n| KTable Records | | | | |\n\n## How It Works\n\n<p align=\"center\">\n  <img src=\"./docs/content/en/docs/Overview/jikkou-architecture-overview.png\" alt=\"Architecture\" width=\"800\"/>\n</p>\n\nJikkou follows a simple reconciliation loop:\n\n1. **Read** your resource definitions from YAML files (with Jinja templating support)\n2. **Compute** the differences between desired state and actual cluster state\n3. **Apply** only the minimal set of changes needed\n4. **Report** what was created, updated, or deleted\n\n## Deployment Modes\n\n| Mode              | Description                                                                                   |\n|-------------------|-----------------------------------------------------------------------------------------------|\n| **CLI**           | Run as a command-line tool — perfect for local development and CI/CD pipelines                |\n| **API Server**    | Run as a REST API server — ideal for platform teams and automation                            |\n| **Docker**        | Available as container images on [Docker Hub](https://hub.docker.com/r/streamthoughts/jikkou) |\n| **Native Binary** | GraalVM-compiled native executables for instant startup                                       |\n\n## Use Jikkou with AI Agents\n\nJikkou ships official [Agent Skills](https://agentskills.io) so coding agents can manage\nyour Kafka resources through the CLI — with validation and dry-runs built into the workflow.\n\n**Claude Code:**\n\n```\n/plugin marketplace add streamthoughts/jikkou\n/plugin install jikkou\n```\n\n**Other agents:** copy [`skills/managing-kafka-resources`](./skills/managing-kafka-resources) into your agent's skills directory.\n\nThe skill never applies changes without showing a diff or dry-run first, and asks before\ninstalling anything.\n\n## Documentation\n\nFull documentation is available at **[jikkou.io](https://jikkou.io/)**.\n\n- [Getting Started](https://jikkou.io/docs/install/)\n- [Concepts & Architecture](https://jikkou.io/docs/concepts/)\n- [Providers Reference](https://jikkou.io/docs/providers/)\n- [Tutorials](https://jikkou.io/docs/tutorials/)\n\n## Developers\n\nFor build instructions, development setup, and contribution guidelines, see:\n\n- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — How to contribute, coding guidelines, commit conventions\n- **[AGENTS.md](./AGENTS.md)** — Detailed development guidelines, build commands, and architecture\n\n### Quick Build\n\n```bash",
+        "plainText": "jikkou apply --files ./kafka-topics.yaml That's it. Jikkou computes the diff and applies only the necessary changes: TASK [CREATE] Create a new topic my-topic (partitions=12, replicas=3) - CHANGED EXECUTION in 2s 661ms ok: 0, created: 1, altered: 0, deleted: 0, failed: 0 ## One Model, Every Platform The same declarative YAML model covers your entire streaming platform. And because the engine is platform-agnostic, it extends beyond Kafka: Apache Iceberg tables, views, and namespaces are managed with the exact same workflow. | Apache Kafka | Schema Registry | Kafka Connect | Apache Iceberg | Cloud Providers | |:---:|:---:|:---:|:---:|:---:| | Topics & Configs | Avro Schemas | Connectors | Tables | Aiven (ACLs, Quotas) | | ACLs | JSON Schemas | | Views | Confluent Cloud (RBAC) | | Quotas | Protobuf Schemas | | Namespaces | AWS Glue Schemas | | Consumer Groups | | | | | | Brokers & Users | | | | | | KTable Records | | | | | ## How It Works Jikkou follows a simple reconciliation loop: 1. **Read** your resource definitions from YAML files (with Jinja templating support) 2. **Compute** the differences between desired state and actual cluster state 3. **Apply** only the minimal set of changes needed 4. **Report** what was created, updated, or deleted ## Deployment Modes | Mode | Description | |-------------------|-----------------------------------------------------------------------------------------------| | **CLI** | Run as a command-line tool — perfect for local development and CI/CD pipelines | | **API Server** | Run as a REST API server — ideal for platform teams and automation | | **Docker** | Available as container images on Docker Hub | | **Native Binary** | GraalVM-compiled native executables for instant startup | ## Use Jikkou with AI Agents Jikkou ships official Agent Skills so coding agents can manage your Kafka resources through the CLI — with validation and dry-runs built into the workflow. **Claude Code:** /plugin marketplace add streamthoughts/jikkou /plugin install jikkou **Other agents:** copy skills/managing-kafka-resources into your agent's skills directory. The skill never applies changes without showing a diff or dry-run first, and asks before installing anything. ## Documentation Full documentation is available at **jikkou.io**. - Getting Started - Concepts & Architecture - Providers Reference - Tutorials ## Developers For build instructions, development setup, and contribution guidelines, see: - **CONTRIBUTING.md** — How to contribute, coding guidelines, commit conventions - **AGENTS.md** — Detailed development guidelines, build commands, and architecture ### Quick Build bash"
+      },
+      {
+        "title": "One Model, Every Platform",
+        "level": 2,
+        "markdown": "The same declarative YAML model covers your entire streaming platform. And because the engine is\nplatform-agnostic, it extends beyond Kafka: Apache Iceberg tables, views, and namespaces are managed\nwith the exact same workflow.\n\n| Apache Kafka | Schema Registry | Kafka Connect | Apache Iceberg | Cloud Providers |\n|:---:|:---:|:---:|:---:|:---:|\n| Topics & Configs | Avro Schemas | Connectors | Tables | Aiven (ACLs, Quotas) |\n| ACLs | JSON Schemas | | Views | Confluent Cloud (RBAC) |\n| Quotas | Protobuf Schemas | | Namespaces | AWS Glue Schemas |\n| Consumer Groups | | | | |\n| Brokers & Users | | | | |\n| KTable Records | | | | |",
+        "plainText": "The same declarative YAML model covers your entire streaming platform. And because the engine is platform-agnostic, it extends beyond Kafka: Apache Iceberg tables, views, and namespaces are managed with the exact same workflow. | Apache Kafka | Schema Registry | Kafka Connect | Apache Iceberg | Cloud Providers | |:---:|:---:|:---:|:---:|:---:| | Topics & Configs | Avro Schemas | Connectors | Tables | Aiven (ACLs, Quotas) | | ACLs | JSON Schemas | | Views | Confluent Cloud (RBAC) | | Quotas | Protobuf Schemas | | Namespaces | AWS Glue Schemas | | Consumer Groups | | | | | | Brokers & Users | | | | | | KTable Records | | | | |"
+      },
+      {
+        "title": "How It Works",
+        "level": 2,
+        "markdown": "<p align=\"center\">\n  <img src=\"./docs/content/en/docs/Overview/jikkou-architecture-overview.png\" alt=\"Architecture\" width=\"800\"/>\n</p>\n\nJikkou follows a simple reconciliation loop:\n\n1. **Read** your resource definitions from YAML files (with Jinja templating support)\n2. **Compute** the differences between desired state and actual cluster state\n3. **Apply** only the minimal set of changes needed\n4. **Report** what was created, updated, or deleted",
+        "plainText": "Jikkou follows a simple reconciliation loop: 1. **Read** your resource definitions from YAML files (with Jinja templating support) 2. **Compute** the differences between desired state and actual cluster state 3. **Apply** only the minimal set of changes needed 4. **Report** what was created, updated, or deleted"
+      },
+      {
+        "title": "Deployment Modes",
+        "level": 2,
+        "markdown": "| Mode              | Description                                                                                   |\n|-------------------|-----------------------------------------------------------------------------------------------|\n| **CLI**           | Run as a command-line tool — perfect for local development and CI/CD pipelines                |\n| **API Server**    | Run as a REST API server — ideal for platform teams and automation                            |\n| **Docker**        | Available as container images on [Docker Hub](https://hub.docker.com/r/streamthoughts/jikkou) |\n| **Native Binary** | GraalVM-compiled native executables for instant startup                                       |",
+        "plainText": "| Mode | Description | |-------------------|-----------------------------------------------------------------------------------------------| | **CLI** | Run as a command-line tool — perfect for local development and CI/CD pipelines | | **API Server** | Run as a REST API server — ideal for platform teams and automation | | **Docker** | Available as container images on Docker Hub | | **Native Binary** | GraalVM-compiled native executables for instant startup |"
+      },
+      {
+        "title": "Use Jikkou with AI Agents",
+        "level": 2,
+        "markdown": "Jikkou ships official [Agent Skills](https://agentskills.io) so coding agents can manage\nyour Kafka resources through the CLI — with validation and dry-runs built into the workflow.\n\n**Claude Code:**\n\n```\n/plugin marketplace add streamthoughts/jikkou\n/plugin install jikkou\n```\n\n**Other agents:** copy [`skills/managing-kafka-resources`](./skills/managing-kafka-resources) into your agent's skills directory.\n\nThe skill never applies changes without showing a diff or dry-run first, and asks before\ninstalling anything.",
+        "plainText": "Jikkou ships official Agent Skills so coding agents can manage your Kafka resources through the CLI — with validation and dry-runs built into the workflow. **Claude Code:** /plugin marketplace add streamthoughts/jikkou /plugin install jikkou **Other agents:** copy skills/managing-kafka-resources into your agent's skills directory. The skill never applies changes without showing a diff or dry-run first, and asks before installing anything."
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Full documentation is available at **[jikkou.io](https://jikkou.io/)**.\n\n- [Getting Started](https://jikkou.io/docs/install/)\n- [Concepts & Architecture](https://jikkou.io/docs/concepts/)\n- [Providers Reference](https://jikkou.io/docs/providers/)\n- [Tutorials](https://jikkou.io/docs/tutorials/)",
+        "plainText": "Full documentation is available at **jikkou.io**. - Getting Started - Concepts & Architecture - Providers Reference - Tutorials"
+      },
+      {
+        "title": "Developers",
+        "level": 2,
+        "markdown": "For build instructions, development setup, and contribution guidelines, see:\n\n- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — How to contribute, coding guidelines, commit conventions\n- **[AGENTS.md](./AGENTS.md)** — Detailed development guidelines, build commands, and architecture\n\n### Quick Build\n\n```bash",
+        "plainText": "For build instructions, development setup, and contribution guidelines, see: - **CONTRIBUTING.md** — How to contribute, coding guidelines, commit conventions - **AGENTS.md** — Detailed development guidelines, build commands, and architecture ### Quick Build bash"
+      },
+      {
+        "title": "Quick Build",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash"
+      },
+      {
+        "title": "Build and run all tests",
+        "level": 1,
+        "markdown": "./mvnw clean verify",
+        "plainText": "./mvnw clean verify"
+      },
+      {
+        "title": "Build without tests",
+        "level": 1,
+        "markdown": "./mvnw clean verify -DskipTests",
+        "plainText": "./mvnw clean verify -DskipTests"
+      },
+      {
+        "title": "Apply code formatting",
+        "level": 1,
+        "markdown": "./mvnw spotless:apply\n```\n\n**Requirements:** Java 25, Docker (for integration tests), GraalVM (for native builds)\n\n## Contributors\n\nJikkou is built by its community. Thank you to everyone who has contributed!\n\n<!-- CONTRIBUTORS-START -->\n<a href=\"https://github.com/streamthoughts/jikkou/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=streamthoughts/jikkou&max=100&columns=12\" alt=\"Contributors\"/>\n</a>\n<!-- CONTRIBUTORS-END -->\n\nWant to see your name here? Check out the [contribution guide](./CONTRIBUTING.md) and [open issues](https://github.com/streamthoughts/jikkou/issues).\n\n## Support the Project\n\nIf you find Jikkou useful, please consider:\n\n- **Using Jikkou in production?** Add your organization to [ADOPTERS.md](./ADOPTERS.md) or [tell us in GitHub Discussions](https://github.com/streamthoughts/jikkou/discussions): real-world usage reports help the project more than anything else\n- Giving it a **[star on GitHub](https://github.com/streamthoughts/jikkou)** to help others discover it\n- Joining the **[Slack community](https://join.slack.com/t/jikkou-io/shared_invite/zt-27c0pt61j-F10NN7d7ZEppQeMMyvy3VA)** to ask questions and share feedback\n- **[Contributing](./CONTRIBUTING.md)** code, documentation, or bug reports\n\n## License\n\nLicensed under the [Apache License, Version 2.0](./LICENSE).\n\n---\n\n<p align=\"center\">\n  Developed with &#10084; by <a href=\"https://github.com/fhussonnois\">Florian Hussonnois</a> and the Jikkou community.\n</p>",
+        "plainText": "./mvnw spotless:apply **Requirements:** Java 25, Docker (for integration tests), GraalVM (for native builds) ## Contributors Jikkou is built by its community. Thank you to everyone who has contributed! Want to see your name here? Check out the contribution guide and open issues. ## Support the Project If you find Jikkou useful, please consider: - **Using Jikkou in production?** Add your organization to ADOPTERS.md or tell us in GitHub Discussions: real-world usage reports help the project more than anything else - Giving it a **star on GitHub** to help others discover it - Joining the **Slack community** to ask questions and share feedback - **Contributing** code, documentation, or bug reports ## License Licensed under the Apache License, Version 2.0. --- Developed with ❤ by Florian Hussonnois and the Jikkou community."
+      },
+      {
+        "title": "Contributors",
+        "level": 2,
+        "markdown": "Jikkou is built by its community. Thank you to everyone who has contributed!\n\n<!-- CONTRIBUTORS-START -->\n<a href=\"https://github.com/streamthoughts/jikkou/graphs/contributors\">\n  <img src=\"https://contrib.rocks/image?repo=streamthoughts/jikkou&max=100&columns=12\" alt=\"Contributors\"/>\n</a>\n<!-- CONTRIBUTORS-END -->\n\nWant to see your name here? Check out the [contribution guide](./CONTRIBUTING.md) and [open issues](https://github.com/streamthoughts/jikkou/issues).",
+        "plainText": "Jikkou is built by its community. Thank you to everyone who has contributed! Want to see your name here? Check out the contribution guide and open issues."
+      },
+      {
+        "title": "Support the Project",
+        "level": 2,
+        "markdown": "If you find Jikkou useful, please consider:\n\n- **Using Jikkou in production?** Add your organization to [ADOPTERS.md](./ADOPTERS.md) or [tell us in GitHub Discussions](https://github.com/streamthoughts/jikkou/discussions): real-world usage reports help the project more than anything else\n- Giving it a **[star on GitHub](https://github.com/streamthoughts/jikkou)** to help others discover it\n- Joining the **[Slack community](https://join.slack.com/t/jikkou-io/shared_invite/zt-27c0pt61j-F10NN7d7ZEppQeMMyvy3VA)** to ask questions and share feedback\n- **[Contributing](./CONTRIBUTING.md)** code, documentation, or bug reports",
+        "plainText": "If you find Jikkou useful, please consider: - **Using Jikkou in production?** Add your organization to ADOPTERS.md or tell us in GitHub Discussions: real-world usage reports help the project more than anything else - Giving it a **star on GitHub** to help others discover it - Joining the **Slack community** to ask questions and share feedback - **Contributing** code, documentation, or bug reports"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Licensed under the [Apache License, Version 2.0](./LICENSE).\n\n---\n\n<p align=\"center\">\n  Developed with &#10084; by <a href=\"https://github.com/fhussonnois\">Florian Hussonnois</a> and the Jikkou community.\n</p>",
+        "plainText": "Licensed under the Apache License, Version 2.0. --- Developed with ❤ by Florian Hussonnois and the Jikkou community."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# Via SDKMan (recommended)\nsdk install jikkou\n\n# Or via Docker\ndocker pull streamthoughts/jikkou",
+        "lineStart": 68,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "yaml",
+        "code": "# kafka-topics.yaml\napiVersion: 'kafka.jikkou.io/v1beta2'\nkind: 'KafkaTopic'\nmetadata:\n  name: 'my-topic'\nspec:\n  partitions: 12\n  replicas: 3\n  configs:\n    min.insync.replicas: 2",
+        "lineStart": 80,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "# Preview the change against the real cluster, not a state file\njikkou diff --files ./kafka-topics.yaml\n\n# Apply it\njikkou apply --files ./kafka-topics.yaml",
+        "lineStart": 95,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "TASK [CREATE] Create a new topic my-topic (partitions=12, replicas=3) - CHANGED\nEXECUTION in 2s 661ms\nok: 0, created: 1, altered: 0, deleted: 0, failed: 0",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "/plugin marketplace add streamthoughts/jikkou\n/plugin install jikkou",
+        "lineStart": 155,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# Build and run all tests\n./mvnw clean verify\n\n# Build without tests\n./mvnw clean verify -DskipTests\n\n# Apply code formatting\n./mvnw spotless:apply",
+        "lineStart": 183,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

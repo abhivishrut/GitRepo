@@ -1,0 +1,107 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-elliotforbes-go-webassembly-framework",
+    "slug": "elliotforbes-go-webassembly-framework",
+    "fullName": "elliotforbes/go-webassembly-framework",
+    "repositoryUrl": "https://github.com/elliotforbes/go-webassembly-framework",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "readme.md",
+      "url": "https://raw.githubusercontent.com/elliotforbes/go-webassembly-framework/master/readme.md",
+      "bytes": 3860,
+      "truncated": false,
+      "content": "Oak - The Go WebAssembly Framework\n===================================\n\n[![Godoc Reference](https://camo.githubusercontent.com/6321d9723db4c8f80466aaa83c19d4afb9fdd208/68747470733a2f2f676f646f632e6f72672f6769746875622e636f6d2f6f616b6d6f756e642f6f616b3f7374617475732e737667)](https://godoc.org/github.com/elliotforbes/go-webassembly-framework)  [![Travis Build Status](https://api.travis-ci.org/elliotforbes/oak.svg?branch=master)](https://travis-ci.org/elliotforbes/go-webassembly-framework)  [![Go Report Card](https://goreportcard.com/badge/github.com/elliotforbes/oak)](https://goreportcard.com/report/github.com/elliotforbes/go-webassembly-framework)\n\n\n<img alt=\"Oak Framework\" width=\"100px\" height=\"100px\" src=\"logo.jpg\" /> \n\nWith the advent of Go supporting WebAssembly, I thought I'd take a crack at building a really simple Go based WebAssembly framework that allows you to build simple frontend applications in Go, without having to dive too deep into the bushes.\n\n---\n\n## Goals\n\n* Easier frontend application development using Go\n\n## Tutorial\n\nA tutorial describing Oak is avaiable here: \nhttps://tutorialedge.net/golang/writing-frontend-web-framework-webassembly-go/\n\n## CLI\n\nIf you want to easily run the example in this project, I suggest you try out the new `Oak CLI` which attempts to simplify the task of writing WebAssembly applications in Go.\n\n```s\n$ make build-cli\n$ cd examples/blog\n$ ./oak start\nStarting Server\n2019/01/06 12:00:37 listening on \":8080\"...\n```\n\n## Simple Example\n\nLet's take a look at how this framework could be used in a very simple example. We'll be create a really simple app that features on function, `mycoolfunc()`. We'll kick off our Oak framework within our `main()` function and then we'll register our `coolfunc()` function.\n\n```go\npackage main\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\nfunc mycoolfunc(i []js.Value) {\n\tprintln(\"My Awesome Function\")\n}\n\nfunc main() {\n\toak.Start()\n\toak.RegisterFunction(\"coolfunc\", mycoolfunc)\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}\n```\n\nWe can then call our `coolfunc()` function from our `index.html` like so: \n\n```html\n<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Go wasm</title>\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n    <h2>Super Simple Example</h2>\n    <button class=\"btn btn-primary btn-block\" onClick=\"coolfunc();\" id=\"subtractButton\">My Cool Func</button>\n</body>\n\n</html>\n```\n\n## Components \n\n```go\npackage components\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\ntype AboutComponent struct{}\n\nvar About AboutComponent\n\nfunc init() {\n\toak.RegisterFunction(\"coolFunc\", CoolFunc)\n}\n\nfunc CoolFunc(i []js.Value) {\n\tprintln(\"does stuff\")\n}\n\nfunc (a AboutComponent) Render() string {\n\treturn `<div>\n\t\t\t\t\t\t<h2>About Component Actually Works</h2>\n\t\t\t\t\t\t<button onClick=\"coolFunc();\">Cool Func</button>\n\t\t\t\t\t</div>`\n}\n```\n\n## Routing\n\n```go\npackage main\n\nimport (\n\t\"github.com/elliotforbes/oak\"\n\t\"github.com/elliotforbes/oak/router\"\n\n\t\"github.com/elliotforbes/oak/examples/blog/components\"\n)\n\nfunc main() {\n\t// Starts the Oak framework\n\toak.Start()\n\n\t// Starts our Router\n\trouter.NewRouter()\n\trouter.RegisterRoute(\"about\", aboutComponent)\n\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}\n```\n\n```html\n<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Blog</title>\n\t<link rel=\"stylesheet\" href=\"./static/bootstrap.css\">\n\t<link rel=\"stylesheet\" href=\"./static/style.css\">\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n\n  <div class=\"container\">\n    <h1>A Simple Blog</h1>\n\n    <div id=\"view\"></div>\n\n    <button onClick=\"Link('home')\">Home</button>\n    <button onClick=\"Link('about')\">About</button>\n\n  </div>\n</body>\n\n</html>\n```\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Goals",
+        "level": 2,
+        "markdown": "* Easier frontend application development using Go",
+        "plainText": "* Easier frontend application development using Go"
+      },
+      {
+        "title": "Tutorial",
+        "level": 2,
+        "markdown": "A tutorial describing Oak is avaiable here: \nhttps://tutorialedge.net/golang/writing-frontend-web-framework-webassembly-go/",
+        "plainText": "A tutorial describing Oak is avaiable here: https://tutorialedge.net/golang/writing-frontend-web-framework-webassembly-go/"
+      },
+      {
+        "title": "CLI",
+        "level": 2,
+        "markdown": "If you want to easily run the example in this project, I suggest you try out the new `Oak CLI` which attempts to simplify the task of writing WebAssembly applications in Go.\n\n```s\n$ make build-cli\n$ cd examples/blog\n$ ./oak start\nStarting Server\n2019/01/06 12:00:37 listening on \":8080\"...\n```",
+        "plainText": "If you want to easily run the example in this project, I suggest you try out the new Oak CLI which attempts to simplify the task of writing WebAssembly applications in Go. s $ make build-cli $ cd examples/blog $ ./oak start Starting Server 2019/01/06 12:00:37 listening on \":8080\"..."
+      },
+      {
+        "title": "Simple Example",
+        "level": 2,
+        "markdown": "Let's take a look at how this framework could be used in a very simple example. We'll be create a really simple app that features on function, `mycoolfunc()`. We'll kick off our Oak framework within our `main()` function and then we'll register our `coolfunc()` function.\n\n```go\npackage main\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\nfunc mycoolfunc(i []js.Value) {\n\tprintln(\"My Awesome Function\")\n}\n\nfunc main() {\n\toak.Start()\n\toak.RegisterFunction(\"coolfunc\", mycoolfunc)\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}\n```\n\nWe can then call our `coolfunc()` function from our `index.html` like so: \n\n```html\n<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Go wasm</title>\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n    <h2>Super Simple Example</h2>\n    <button class=\"btn btn-primary btn-block\" onClick=\"coolfunc();\" id=\"subtractButton\">My Cool Func</button>\n</body>\n\n</html>\n```",
+        "plainText": "Let's take a look at how this framework could be used in a very simple example. We'll be create a really simple app that features on function, mycoolfunc(). We'll kick off our Oak framework within our main() function and then we'll register our coolfunc() function. go package main import ( \"syscall/js\" \"github.com/elliotforbes/oak\" ) func mycoolfunc(i []js.Value) { println(\"My Awesome Function\") } func main() { oak.Start() oak.RegisterFunction(\"coolfunc\", mycoolfunc) // keeps our app running done := make(chan struct{}, 0) Go wasm Super Simple Example My Cool Func"
+      },
+      {
+        "title": "Components",
+        "level": 2,
+        "markdown": "```go\npackage components\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\ntype AboutComponent struct{}\n\nvar About AboutComponent\n\nfunc init() {\n\toak.RegisterFunction(\"coolFunc\", CoolFunc)\n}\n\nfunc CoolFunc(i []js.Value) {\n\tprintln(\"does stuff\")\n}\n\nfunc (a AboutComponent) Render() string {\n\treturn `<div>\n\t\t\t\t\t\t<h2>About Component Actually Works</h2>\n\t\t\t\t\t\t<button onClick=\"coolFunc();\">Cool Func</button>\n\t\t\t\t\t</div>`\n}\n```",
+        "plainText": "go package components import ( \"syscall/js\" \"github.com/elliotforbes/oak\" ) type AboutComponent struct{} var About AboutComponent func init() { oak.RegisterFunction(\"coolFunc\", CoolFunc) } func CoolFunc(i []js.Value) { println(\"does stuff\") } func (a AboutComponent) Render() string { return About Component Actually Works Cool Func }"
+      },
+      {
+        "title": "Routing",
+        "level": 2,
+        "markdown": "```go\npackage main\n\nimport (\n\t\"github.com/elliotforbes/oak\"\n\t\"github.com/elliotforbes/oak/router\"\n\n\t\"github.com/elliotforbes/oak/examples/blog/components\"\n)\n\nfunc main() {\n\t// Starts the Oak framework\n\toak.Start()\n\n\t// Starts our Router\n\trouter.NewRouter()\n\trouter.RegisterRoute(\"about\", aboutComponent)\n\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}\n```\n\n```html\n<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Blog</title>\n\t<link rel=\"stylesheet\" href=\"./static/bootstrap.css\">\n\t<link rel=\"stylesheet\" href=\"./static/style.css\">\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n\n  <div class=\"container\">\n    <h1>A Simple Blog</h1>\n\n    <div id=\"view\"></div>\n\n    <button onClick=\"Link('home')\">Home</button>\n    <button onClick=\"Link('about')\">About</button>\n\n  </div>\n</body>\n\n</html>\n```",
+        "plainText": "go package main import ( \"github.com/elliotforbes/oak\" \"github.com/elliotforbes/oak/router\" \"github.com/elliotforbes/oak/examples/blog/components\" ) func main() { // Starts the Oak framework oak.Start() // Starts our Router router.NewRouter() router.RegisterRoute(\"about\", aboutComponent) // keeps our app running done := make(chan struct{}, 0) Blog A Simple Blog Home About"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "s",
+        "code": "$ make build-cli\n$ cd examples/blog\n$ ./oak start\nStarting Server\n2019/01/06 12:00:37 listening on \":8080\"...",
+        "lineStart": 27,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\nfunc mycoolfunc(i []js.Value) {\n\tprintln(\"My Awesome Function\")\n}\n\nfunc main() {\n\toak.Start()\n\toak.RegisterFunction(\"coolfunc\", mycoolfunc)\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "html",
+        "code": "<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Go wasm</title>\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n    <h2>Super Simple Example</h2>\n    <button class=\"btn btn-primary btn-block\" onClick=\"coolfunc();\" id=\"subtractButton\">My Cool Func</button>\n</body>\n\n</html>",
+        "lineStart": 63,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "go",
+        "code": "package components\n\nimport (\n\t\"syscall/js\"\n\n\t\"github.com/elliotforbes/oak\"\n)\n\ntype AboutComponent struct{}\n\nvar About AboutComponent\n\nfunc init() {\n\toak.RegisterFunction(\"coolFunc\", CoolFunc)\n}\n\nfunc CoolFunc(i []js.Value) {\n\tprintln(\"does stuff\")\n}\n\nfunc (a AboutComponent) Render() string {\n\treturn `<div>\n\t\t\t\t\t\t<h2>About Component Actually Works</h2>\n\t\t\t\t\t\t<button onClick=\"coolFunc();\">Cool Func</button>\n\t\t\t\t\t</div>`\n}",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"github.com/elliotforbes/oak\"\n\t\"github.com/elliotforbes/oak/router\"\n\n\t\"github.com/elliotforbes/oak/examples/blog/components\"\n)\n\nfunc main() {\n\t// Starts the Oak framework\n\toak.Start()\n\n\t// Starts our Router\n\trouter.NewRouter()\n\trouter.RegisterRoute(\"about\", aboutComponent)\n\n\t// keeps our app running\n\tdone := make(chan struct{}, 0)\n\t<-done\n}",
+        "lineStart": 114,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "html",
+        "code": "<!doctype html>\n<html>\n\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>Blog</title>\n\t<link rel=\"stylesheet\" href=\"./static/bootstrap.css\">\n\t<link rel=\"stylesheet\" href=\"./static/style.css\">\n\t<script src=\"./static/wasm_exec.js\"></script>\n\t<script src=\"./static/entrypoint.js\"></script>\n</head>\n<body>\t\n\n  <div class=\"container\">\n    <h1>A Simple Blog</h1>\n\n    <div id=\"view\"></div>\n\n    <button onClick=\"Link('home')\">Home</button>\n    <button onClick=\"Link('about')\">About</button>\n\n  </div>\n</body>\n\n</html>",
+        "lineStart": 138,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

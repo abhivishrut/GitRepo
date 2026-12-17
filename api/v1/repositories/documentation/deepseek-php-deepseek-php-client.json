@@ -1,0 +1,233 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-deepseek-php-deepseek-php-client",
+    "slug": "deepseek-php-deepseek-php-client",
+    "fullName": "deepseek-php/deepseek-php-client",
+    "repositoryUrl": "https://github.com/deepseek-php/deepseek-php-client",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/deepseek-php/deepseek-php-client/master/README.md",
+      "bytes": 7621,
+      "truncated": false,
+      "content": "<p align=\"center\">\n<h1 align=\"center\">DeepSeek PHP Client</h1>\n<p align=\"center\">⚡️ A community-driven, open-source PHP client for DeepSeek AI, officially listed in the DeepSeek API documentation and built for expressive, production-ready AI integrations.</p>\n\n  <p align=\"center\">\n    <a href=\"https://packagist.org/packages/deepseek-php/deepseek-php-client\">\n      <img src=\"https://img.shields.io/packagist/v/deepseek-php/deepseek-php-client\" alt=\"Latest Version\">\n    </a>\n    <a href=\"https://packagist.org/packages/deepseek-php/deepseek-php-client\">\n      <img src=\"https://img.shields.io/packagist/dt/deepseek-php/deepseek-php-client\" alt=\"Total Downloads\">\n    </a>\n    <a href=\"https://php.net\">\n      <img src=\"https://img.shields.io/badge/PHP-8.1%2B-blue\" alt=\"PHP Version\">\n    </a>\n    <a href=\"LICENSE.md\">\n      <img src=\"https://img.shields.io/badge/license-MIT-brightgreen\" alt=\"License\">\n    </a>\n    <a href=\"https://github.com/deepseek-php/deepseek-php-client/stargazers\">\n      <img src=\"https://img.shields.io/github/stars/deepseek-php/deepseek-php-client?style=social\" alt=\"GitHub Stars\">\n    </a>\n  </p>\n\n[AR](README-AR.md) | [CN](README-CN.md)\n\n## Table of Contents\n- [✨ Features](#-features)\n- [📦 Installation](#-installation)\n- [🚀 Quick Start](#-quick-start)\n  - [Basic Usage](#basic-usage)\n  - [Advanced Configuration](#advanced-configuration)\n  - [important warning with json mode](#-deepseek-json-mode-requirement)\n  - [Use with Symfony HttpClient](#use-with-symfony-httpclient)\n  - [Get Models List](#get-models-list)\n  - [Function Calling](#function-calling)\n  - [Framework Integration](#-framework-integration)\n- [🆕 Migration Guide](#-migration-guide)\n- [📝 Changelog](#-changelog)\n- [🧪 Testing](#-testing)\n- [🔒 Security](#-security)\n- [📄 License](#-license)\n\n---\n\n## ✨ Features\n\n- **Seamless API Integration**: PHP-first interface for DeepSeek's AI capabilities.\n- **Fluent Builder Pattern**: Chainable methods for intuitive request building.\n- **Enterprise Ready**: PSR-18 compliant HTTP client integration.\n- **Latest DeepSeek V4 Models**: First-class support for `deepseek-v4-pro` and `deepseek-v4-flash` with 1M-token context windows and thinking / non-thinking modes.\n- **Streaming Ready**: Built-in support for real-time response handling.\n- **Many Http Clients**: easy to use `Guzzle http client` (default) , or `symfony http client`.\n- **Framework Friendly**: Laravel & Symfony packages available.\n\n> **Supported Models**\n>\n> - `Models::V4_PRO` — flagship 1.6T/49B-active model, max 384K output tokens.\n> - `Models::V4_FLASH` — fast, economical 284B/13B-active model, max 384K output tokens.\n>\n> Legacy `Models::CHAT`, `Models::CODER`, `Models::R1`, and `Models::R1Zero` are deprecated and will be removed in v3.0.0. The `deepseek-chat` and `deepseek-reasoner` aliases retire from the DeepSeek API on **2026-07-24**.\n\n---\n\n## 📦 Installation\n\nRequire the package via Composer:\n\n```bash\ncomposer require deepseek-php/deepseek-php-client\n```\n\n**Requirements**:\n- PHP 8.1+\n\n---\n\n## 🚀 Quick Start\n\n### Basic Usage\n\nGet started with just two lines of code:\n\n```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho $response;\n```\n\n📌 Defaults used:\n- Model: API default (no `model` field sent unless you call `withModel()`)\n- Temperature: 1.3 (`TemperatureValues::GENERAL_CONVERSATION`)\n- Max tokens: 4096\n- Response format: `text`\n\n### Advanced Configuration\n\n```php\nuse DeepSeek\\DeepSeekClient;\nuse DeepSeek\\Enums\\Models;\n\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle');\n\n$response = $client\n    ->withModel(Models::V4_PRO->value)\n    ->withStream()\n    ->setTemperature(1.2)\n    ->setMaxTokens(8192)\n    ->setResponseFormat('text') // or \"json_object\"  with careful .\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho 'API Response:'.$response;\n```\n\n## ⚠️ DeepSeek JSON Mode Requirement\n\nWhen using:\n\n```php\n->setResponseFormat('json_object')\n```\n\nYour prompt **must contain the word `\"json\"`** in some form. Otherwise, the API will reject the request with the following error:\n\n> `\"Prompt must contain the word 'json' in some form to use 'response_format' of type 'json_object'\"`\n\n---\n\n### 🚫 Incorrect Usage\n\n```php\n->setResponseFormat('json_object')\n->query('Explain quantum computing in simple terms')\n```\n\n### ✅ Correct Usage\n\n```php\n->setResponseFormat('json_object')\n->query('Respond in valid JSON format. Explain quantum computing in simple terms.')\n```\n\n> ✅ **Tip**: For best results, also provide a JSON example or explicitly say:\n> *\"Respond only in valid JSON.\"*\n\n\n---\n\n### Use with Symfony HttpClient\nthe package already built with `symfony Http client`,  if you need to use package with `symfony` Http Client , it is easy to achieve that, just pass `clientType:'symfony'` with `build` function.\n \nex with symfony:\n\n```php\n//  with defaults baseUrl and timeout\n$client = DeepSeekClient::build('your-api-key', clientType:'symfony')\n// with customization\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony');\n\n$client->query('Explain quantum computing in simple terms')\n       ->run();\n```\n\n### Get Models List\n\n```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->getModelsList()\n    ->run();\n\necho $response;\n// {\n//   \"object\": \"list\",\n//   \"data\": [\n//     {\"id\": \"deepseek-v4-pro\",   \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-chat\",     \"object\": \"model\", \"owned_by\": \"deepseek\"},     // deprecated, retires 2026-07-24\n//     {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"}      // deprecated, retires 2026-07-24\n//   ]\n// }\n```\n\n\n### Function Calling\n\nFunction Calling allows the model to call external tools to enhance its capabilities.[[1]](https://api-docs.deepseek.com/guides/function_calling)\n\nYou Can check the documentation for function calling in [FUNCTION-CALLING.md](docs/FUNCTION-CALLING.md)\n\n\n### 🛠 Framework Integration\n\n### [Laravel Deepseek Package](https://github.com/deepseek-php/deepseek-laravel)\n\n---\n\n## 🚧 Migration Guide\n\nUpgrading from v1.x? Check our comprehensive [Migration Guide](MIGRATION.md) for breaking changes and upgrade instructions.\n\n---\n\n## 📝 Changelog\n\nDetailed release notes available in [CHANGELOG.md](CHANGELOG.md)\n\n---\n\n## 🧪 Testing\n\n```bash\n./vendor/bin/pest\n```\n\nTest coverage coming in v2.1.\n\n---\n<div>\n\n# 🐘✨ **DeepSeek PHP Community** ✨🐘\n\nClick the button bellow or [join here](https://t.me/deepseek_php_community) to be part of our growing community!\n\n[![Join Telegram](https://img.shields.io/badge/Join-Telegram-blue?style=for-the-badge&logo=telegram)](https://t.me/deepseek_php_community)\n\n\n### **Channel Structure** 🏗️\n- 🗨️ **General** - Daily chatter\n- 💡 **Ideas & Suggestions** - Shape the community's future\n- 📢 **Announcements & News** - Official updates & news\n- 🚀 **Releases & Updates** - Version tracking & migration support\n- 🐞 **Issues & Bug Reports** - Collective problem-solving\n- 🤝 **Pull Requests** - Code collaboration & reviews\n\n</div>\n\n---\n\n## 🔒 Security\n\n**Report Vulnerabilities**: to [omaralwi2010@gmail.com](mailto:omaralwi2010@gmail.com)   \n\n---\n\n## 📄 License\n\nThis package is open-source software licensed under the [MIT License](LICENSE.md).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/deepseek-php/deepseek-php-client/master/CONTRIBUTING.md",
+        "content": "# Contributing\n\nContributions are **welcome** and will be fully **credited**.\n\nPlease read and understand the contribution guide before creating an issue or pull request.\n\n## Etiquette\n\nThis project is open source, and as such, the maintainers give their free time to build and maintain the source code\nheld within. They make the code freely available in the hope that it will be of use to other developers. It would be\nextremely unfair for them to suffer abuse or anger for their hard work.\n\nPlease be considerate towards maintainers when raising issues or presenting pull requests. Let's show the\nworld that developers are civilized and selfless people.\n\nIt's the duty of the maintainer to ensure that all submissions to the project are of sufficient\nquality to benefit the project. Many developers have different skillsets, strengths, and weaknesses. Respect the maintainer's decision, and do not be upset or abusive if your submission is not used.\n\n## Viability\n\nWhen requesting or submitting new features, first consider whether it might be useful to others. Open\nsource projects are used by many developers, who may have entirely different needs to your own. Think about\nwhether or not your feature is likely to be used by other users of the project.\n\n## Procedure\n\nBefore filing an issue:\n\n- Attempt to replicate the problem, to ensure that it wasn't a coincidental incident.\n- Check to make sure your feature suggestion isn't already present within the project.\n- Check the pull requests tab to ensure that the bug doesn't have a fix in progress.\n- Check the pull requests tab to ensure that the feature isn't already in progress.\n\nBefore submitting a pull request:\n\n- Check the codebase to ensure that your feature doesn't already exist.\n- Check the pull requests to ensure that another person hasn't already submitted the feature or fix.\n\n## Requirements\n\nIf the project maintainer has any additional requirements, you will find them listed here.\n\n- **[PSR-2 Coding Standard](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md)** - The easiest way to apply the conventions is to install [PHP Code Sniffer](https://pear.php.net/package/PHP_CodeSniffer).\n\n- **Add tests!** - Your patch won't be accepted if it doesn't have tests.\n\n- **Document any change in behaviour** - Make sure the `README.md` and any other relevant documentation are kept up-to-date.\n\n- **Consider our release cycle** - We try to follow [SemVer v2.0.0](https://semver.org/). Randomly breaking public APIs is not an option.\n\n- **One pull request per feature** - If you want to do more than one thing, send multiple pull requests.\n\n- **Send coherent history** - Make sure each individual commit in your pull request is meaningful. If you had to make multiple intermediate commits while developing, please [squash them](https://www.git-scm.com/book/en/v2/Git-Tools-Rewriting-History#Changing-Multiple-Commit-Messages) before submitting.\n\n**Happy coding**!\n",
+        "bytes": 2972,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/deepseek-php/deepseek-php-client/master/CHANGELOG.md",
+        "content": "# Changelog\n\nAll notable changes to `deepseek-php-client` are documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n---\n\n## Backward Compatibility Commitment\n\nThis package is used in 100k+ production installs. We take backward compatibility seriously and follow semantic versioning strictly within the `v2.x` line.\n\n**Our commitments for the entire `v2.x` line:**\n\n- No public method, class, trait, enum case, or constant will be **removed** or **renamed**.\n- No public method's **return type** will change.\n- No public method's existing **parameters** will change type or be removed (new optional parameters with defaults may be added).\n- No published interface ([`ClientContract`](src/Contracts/ClientContract.php), `ResourceContract`, `ResultContract`, `ApiFactoryContract`) will gain new required methods. New methods on the client implementation will be exposed via separate, additive interfaces.\n- Default behavior of existing methods will not silently change in ways that affect cost, output, or correctness (e.g. raising default `max_tokens`).\n\n**What's coming in `v2.1.x`:** Every new DeepSeek API feature (V4 models, thinking mode, FIM completion, Anthropic format, user balance, `stop` / `top_p` / `tool_choice` / `logprobs` / `user_id`, chat prefix completion, etc.) will be delivered as **additive** new methods, optional parameters, and enum cases. Bug fixes (`/v3` base URL, ignored params in `chat()` / `code()`, keep-alive line stripping) are also in scope.\n\n**What's reserved for `v3.0.0`:** Removing deprecated `Models::CODER` / `Models::R1` / `Models::R1Zero`, removing the `Coder` class and `HasCoder` trait, raising default `max_tokens`, retyping `run()` to return a structured DTO, expanding `ClientContract` to match the implementation. All of these will be announced via `@deprecated` notices throughout `v2.x` and shipped with a complete migration guide in [MIGRATION.md](MIGRATION.md).\n\nSee [TODO.md](TODO.md) for the full feature gap analysis with per-item BC classification.\n\n---\n\n## [Unreleased] - v2.2.0 (planned)\n\n> Additive only. Zero breaking changes from v2.x. See [TODO.md](TODO.md) for the source list.\n\n### Generation parameters and DX\n- Thinking mode setters: `setThinking(array $config)` and `setReasoningEffort(string $effort)`.\n- New sampling / generation parameter setters: `setStop()`, `setTopP()`, `setToolChoice()`, `setLogprobs()`, `setTopLogprobs()`, `setUserId()`.\n- Optional `?string $name` parameter on `query()` and `buildQuery()` for the OpenAI message `name` field.\n- `setSystemMessage(string $content)` convenience method.\n- Tool `strict` mode helper for function definitions.\n- Response introspection accessors on `SuccessResult`: `getMessage()`, `getUsage()`, `getReasoningContent()`, `getToolCalls()`, `getFinishReason()`, `getCacheHitTokens()` — `run()` continues to return `string`.\n- `getQueries()`, `getConfig()`, `reset()` introspection helpers.\n- `DefaultConfigs::MAX_TOKENS` and `DefaultConfigs::RESPONSE_FORMAT_TYPE` cases (`TemperatureValues::MAX_TOKENS` / `RESPONSE_FORMAT_TYPE` deprecated).\n- Additive `ExtendedClientContract` interface (preserves the existing `ClientContract`).\n\n## [Unreleased] - v2.3.0 (planned)\n\n- Real streaming via new `runStreamed(callable $onChunk): void` method (existing `->withStream()->run()` string-returning behavior preserved).\n- `stream_options.include_usage` exposure.\n- Chat Prefix Completion (Beta): `queryAssistantPrefix(string $content)` and `/beta` base URL opt-in.\n- `getUserBalance()` method, `EndpointSuffixes::USER_BALANCE` enum case, and `UserBalanceResult` DTO.\n- FIM Completion (Beta): new resource class for `POST /completions` (Fill-In-the-Middle).\n- Rate-limit handling: new `RateLimitResult` class with parsed `Retry-After` header for HTTP 429 responses.\n\n> Note: Anthropic API format support is intentionally not on the v2.x roadmap. It may be reintroduced in a later release if there is sufficient community demand.\n\n---\n\n## [2.1.0] - 2026-05-22\n\n> Foundation + Bug Fixes. Zero breaking changes from `v2.0.x`. All deprecated symbols remain fully functional throughout the `v2.x` line.\n\n### Added\n- New `Models::V4_PRO` (`deepseek-v4-pro`) and `Models::V4_FLASH` (`deepseek-v4-flash`) enum cases. Both models support DeepSeek's 1M-token context window and dual thinking / non-thinking modes (per the [V4 Preview announcement](https://api-docs.deepseek.com/news/news260424)).\n\n### Fixed\n- **Default `baseUrl` corrected** from `https://api.deepseek.com/v3` to `https://api.deepseek.com`. The `/v3` path was never a valid DeepSeek API endpoint. Users who passed an explicit `baseUrl` to `DeepSeekClient::build()` are unaffected.\n- **`chat()` and `code()` shortcuts** now honor `temperature`, `maxTokens`, `tools`, and `responseFormat` set on the client. Previously these settings were silently dropped from the request body when using the shortcut methods; the request body now matches what `run()` sends.\n- **Keep-Alive padding stripped from responses.** The DeepSeek API may send empty lines (non-streaming) or `: keep-alive` SSE comments (streaming) while waiting for inference to start. These are now removed before the response content is exposed to user code. See the [DeepSeek Rate Limit docs](https://api-docs.deepseek.com/quick_start/rate_limit#request-keep-alive-mechanism) for details.\n\n### Deprecated\nThe following symbols are deprecated and will be removed in `v3.0.0`. They remain fully functional throughout the `v2.x` line — only IDE `@deprecated` notices are emitted (no `trigger_error()`).\n\n- `Models::CHAT` — the `deepseek-chat` alias retires from the DeepSeek API on 2026-07-24. Use `Models::V4_FLASH` (with `setThinking(['type' => 'disabled'])` in v2.2.0+ for non-thinking mode).\n- `Models::CODER` — `deepseek-coder` no longer exists in the DeepSeek API. Use `Models::V4_PRO` or `Models::V4_FLASH`.\n- `Models::R1` — the `DeepSeek-R1` alias retires from the DeepSeek API on 2026-07-24. Use `Models::V4_FLASH` (with `setThinking(['type' => 'enabled'])` in v2.2.0+ for thinking mode).\n- `Models::R1Zero` — `DeepSeek-R1-Zero` was never a valid DeepSeek API model id.\n\n### Documentation\n- README refreshed: default temperature corrected (1.3, not 0.8); `baseUrl` example updated; advanced-configuration example now uses `Models::V4_PRO`; `getModelsList()` example output updated to include V4 models; new \"Supported Models\" callout under Features.\n- `docs/FUNCTION-CALLING.md` updated: JSON examples use `deepseek-v4-pro`; new \"Thinking-mode caveat\" section explaining that `reasoning_content` must be echoed back on tool turns to avoid HTTP 400 from the API.\n\n### Internal\n- New test file: `tests/Feature/V210ChangesTest.php` covering V4 enum cases, default base URL, Keep-Alive stripping (both non-streaming and streaming), and `chat()` / `code()` request body completeness.\n\n---\n\n## [2.0.6] - 2025\n\nCurrent published baseline prior to v2.1.0. No breaking changes from `2.0.0`.\n\nPatch-level fixes and documentation updates rolled up since `2.0.0`. This release marks the point from which the [Backward Compatibility Commitment](#backward-compatibility-commitment) above applies.\n\n---\n\n## [2.0.0] - 2025-02-01\n\n### Changed (Breaking)\n- **Namespace renamed** from `DeepseekPhp` to `DeepSeek`. All imports in user code must be updated. See [MIGRATION.md](MIGRATION.md) for details.\n\n  Replace:\n  ```php\n  use DeepseekPhp\\SomeClass;\n  ```\n  With:\n  ```php\n  use DeepSeek\\SomeClass;\n  ```\n\n---\n\n## [Roadmap] - v3.0.0 (no ETA)\n\n> Breaking changes only. Will ship with a complete migration guide in [MIGRATION.md](MIGRATION.md). Users will get at least one full `v2.1.x` release with `@deprecated` notices before any of these land.\n\n### Removed\n- Deprecated `Models` enum cases: `CHAT`, `CODER`, `R1`, `R1Zero` (per the 2026-07-24 DeepSeek API retirement of the `deepseek-chat` and `deepseek-reasoner` aliases).\n- `Resources\\Coder` class and `Traits\\Resources\\HasCoder` trait (including `code()`).\n- `Enums\\Configs\\TemperatureValues::MAX_TOKENS` and `RESPONSE_FORMAT_TYPE` cases.\n\n### Changed (Breaking)\n- `run()` will return a structured `ChatCompletionResult` DTO instead of a raw JSON `string`. The current string-returning behavior moves to a new method (`runRaw()` or equivalent).\n- Default `MAX_TOKENS` raised from 4096 to a V4-appropriate value (V4 models support 384K output tokens — current default is ~1% of capacity).\n- `ClientContract` expanded to declare all methods the implementation provides: `resetQueries()`, `setTemperature()`, `setMaxTokens()`, `setResponseFormat()`, `setResult()`, `getResult()`, and the 4-arg `build()` signature including `?string $clientType`.\n- Default `baseUrl` no longer accepts the legacy `/v3` suffix (already removed in `v2.1.x` as a fix; v3.0.0 removes the back-compat shim).\n\n---\n\n## [1.0.0] - 201X-XX-XX\n\n- Initial release.\n",
+        "bytes": 8958,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Table of Contents",
+        "level": 2,
+        "markdown": "- [✨ Features](#-features)\n- [📦 Installation](#-installation)\n- [🚀 Quick Start](#-quick-start)\n  - [Basic Usage](#basic-usage)\n  - [Advanced Configuration](#advanced-configuration)\n  - [important warning with json mode](#-deepseek-json-mode-requirement)\n  - [Use with Symfony HttpClient](#use-with-symfony-httpclient)\n  - [Get Models List](#get-models-list)\n  - [Function Calling](#function-calling)\n  - [Framework Integration](#-framework-integration)\n- [🆕 Migration Guide](#-migration-guide)\n- [📝 Changelog](#-changelog)\n- [🧪 Testing](#-testing)\n- [🔒 Security](#-security)\n- [📄 License](#-license)\n\n---",
+        "plainText": "- ✨ Features - 📦 Installation - 🚀 Quick Start - Basic Usage - Advanced Configuration - important warning with json mode - Use with Symfony HttpClient - Get Models List - Function Calling - Framework Integration - 🆕 Migration Guide - 📝 Changelog - 🧪 Testing - 🔒 Security - 📄 License ---"
+      },
+      {
+        "title": "✨ Features",
+        "level": 2,
+        "markdown": "- **Seamless API Integration**: PHP-first interface for DeepSeek's AI capabilities.\n- **Fluent Builder Pattern**: Chainable methods for intuitive request building.\n- **Enterprise Ready**: PSR-18 compliant HTTP client integration.\n- **Latest DeepSeek V4 Models**: First-class support for `deepseek-v4-pro` and `deepseek-v4-flash` with 1M-token context windows and thinking / non-thinking modes.\n- **Streaming Ready**: Built-in support for real-time response handling.\n- **Many Http Clients**: easy to use `Guzzle http client` (default) , or `symfony http client`.\n- **Framework Friendly**: Laravel & Symfony packages available.\n\n> **Supported Models**\n>\n> - `Models::V4_PRO` — flagship 1.6T/49B-active model, max 384K output tokens.\n> - `Models::V4_FLASH` — fast, economical 284B/13B-active model, max 384K output tokens.\n>\n> Legacy `Models::CHAT`, `Models::CODER`, `Models::R1`, and `Models::R1Zero` are deprecated and will be removed in v3.0.0. The `deepseek-chat` and `deepseek-reasoner` aliases retire from the DeepSeek API on **2026-07-24**.\n\n---",
+        "plainText": "- **Seamless API Integration**: PHP-first interface for DeepSeek's AI capabilities. - **Fluent Builder Pattern**: Chainable methods for intuitive request building. - **Enterprise Ready**: PSR-18 compliant HTTP client integration. - **Latest DeepSeek V4 Models**: First-class support for deepseek-v4-pro and deepseek-v4-flash with 1M-token context windows and thinking / non-thinking modes. - **Streaming Ready**: Built-in support for real-time response handling. - **Many Http Clients**: easy to use Guzzle http client (default) , or symfony http client. - **Framework Friendly**: Laravel & Symfony packages available. > **Supported Models** > > - Models::V4_PRO — flagship 1.6T/49B-active model, max 384K output tokens. > - Models::V4_FLASH — fast, economical 284B/13B-active model, max 384K output tokens. > > Legacy Models::CHAT, Models::CODER, Models::R1, and Models::R1Zero are deprecated and will be removed in v3.0.0. The deepseek-chat and deepseek-reasoner aliases retire from the DeepSeek API on **2026-07-24**. ---"
+      },
+      {
+        "title": "📦 Installation",
+        "level": 2,
+        "markdown": "Require the package via Composer:\n\n```bash\ncomposer require deepseek-php/deepseek-php-client\n```\n\n**Requirements**:\n- PHP 8.1+\n\n---",
+        "plainText": "Require the package via Composer: bash composer require deepseek-php/deepseek-php-client **Requirements**: - PHP 8.1+ ---"
+      },
+      {
+        "title": "🚀 Quick Start",
+        "level": 2,
+        "markdown": "### Basic Usage\n\nGet started with just two lines of code:\n\n```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho $response;\n```\n\n📌 Defaults used:\n- Model: API default (no `model` field sent unless you call `withModel()`)\n- Temperature: 1.3 (`TemperatureValues::GENERAL_CONVERSATION`)\n- Max tokens: 4096\n- Response format: `text`\n\n### Advanced Configuration\n\n```php\nuse DeepSeek\\DeepSeekClient;\nuse DeepSeek\\Enums\\Models;\n\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle');\n\n$response = $client\n    ->withModel(Models::V4_PRO->value)\n    ->withStream()\n    ->setTemperature(1.2)\n    ->setMaxTokens(8192)\n    ->setResponseFormat('text') // or \"json_object\"  with careful .\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho 'API Response:'.$response;\n```",
+        "plainText": "### Basic Usage Get started with just two lines of code: php use DeepSeek\\DeepSeekClient; $response = DeepSeekClient::build('your-api-key') ->query('Explain quantum computing in simple terms') ->run(); echo $response; 📌 Defaults used: - Model: API default (no model field sent unless you call withModel()) - Temperature: 1.3 (TemperatureValues::GENERAL_CONVERSATION) - Max tokens: 4096 - Response format: text ### Advanced Configuration php use DeepSeek\\DeepSeekClient; use DeepSeek\\Enums\\Models; $client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle'); $response = $client ->withModel(Models::V4_PRO->value) ->withStream() ->setTemperature(1.2) ->setMaxTokens(8192) ->setResponseFormat('text') // or \"json_object\" with careful . ->query('Explain quantum computing in simple terms') ->run(); echo 'API Response:'.$response;"
+      },
+      {
+        "title": "Basic Usage",
+        "level": 3,
+        "markdown": "Get started with just two lines of code:\n\n```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho $response;\n```\n\n📌 Defaults used:\n- Model: API default (no `model` field sent unless you call `withModel()`)\n- Temperature: 1.3 (`TemperatureValues::GENERAL_CONVERSATION`)\n- Max tokens: 4096\n- Response format: `text`",
+        "plainText": "Get started with just two lines of code: php use DeepSeek\\DeepSeekClient; $response = DeepSeekClient::build('your-api-key') ->query('Explain quantum computing in simple terms') ->run(); echo $response; 📌 Defaults used: - Model: API default (no model field sent unless you call withModel()) - Temperature: 1.3 (TemperatureValues::GENERAL_CONVERSATION) - Max tokens: 4096 - Response format: text"
+      },
+      {
+        "title": "Advanced Configuration",
+        "level": 3,
+        "markdown": "```php\nuse DeepSeek\\DeepSeekClient;\nuse DeepSeek\\Enums\\Models;\n\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle');\n\n$response = $client\n    ->withModel(Models::V4_PRO->value)\n    ->withStream()\n    ->setTemperature(1.2)\n    ->setMaxTokens(8192)\n    ->setResponseFormat('text') // or \"json_object\"  with careful .\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho 'API Response:'.$response;\n```",
+        "plainText": "php use DeepSeek\\DeepSeekClient; use DeepSeek\\Enums\\Models; $client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle'); $response = $client ->withModel(Models::V4_PRO->value) ->withStream() ->setTemperature(1.2) ->setMaxTokens(8192) ->setResponseFormat('text') // or \"json_object\" with careful . ->query('Explain quantum computing in simple terms') ->run(); echo 'API Response:'.$response;"
+      },
+      {
+        "title": "⚠️ DeepSeek JSON Mode Requirement",
+        "level": 2,
+        "markdown": "When using:\n\n```php\n->setResponseFormat('json_object')\n```\n\nYour prompt **must contain the word `\"json\"`** in some form. Otherwise, the API will reject the request with the following error:\n\n> `\"Prompt must contain the word 'json' in some form to use 'response_format' of type 'json_object'\"`\n\n---\n\n### 🚫 Incorrect Usage\n\n```php\n->setResponseFormat('json_object')\n->query('Explain quantum computing in simple terms')\n```\n\n### ✅ Correct Usage\n\n```php\n->setResponseFormat('json_object')\n->query('Respond in valid JSON format. Explain quantum computing in simple terms.')\n```\n\n> ✅ **Tip**: For best results, also provide a JSON example or explicitly say:\n> *\"Respond only in valid JSON.\"*\n\n\n---\n\n### Use with Symfony HttpClient\nthe package already built with `symfony Http client`,  if you need to use package with `symfony` Http Client , it is easy to achieve that, just pass `clientType:'symfony'` with `build` function.\n \nex with symfony:\n\n```php\n//  with defaults baseUrl and timeout\n$client = DeepSeekClient::build('your-api-key', clientType:'symfony')\n// with customization\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony');\n\n$client->query('Explain quantum computing in simple terms')\n       ->run();\n```\n\n### Get Models List\n\n```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->getModelsList()\n    ->run();\n\necho $response;\n// {\n//   \"object\": \"list\",\n//   \"data\": [\n//     {\"id\": \"deepseek-v4-pro\",   \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-chat\",     \"object\": \"model\", \"owned_by\": \"deepseek\"},     // deprecated, retires 2026-07-24\n//     {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"}      // deprecated, retires 2026-07-24\n//   ]\n// }\n```\n\n\n### Function Calling\n\nFunction Calling allows the model to call external tools to enhance its capabilities.[[1]](https://api-docs.deepseek.com/guides/function_calling)\n\nYou Can check the documentation for function calling in [FUNCTION-CALLING.md](docs/FUNCTION-CALLING.md)\n\n\n### 🛠 Framework Integration\n\n### [Laravel Deepseek Package](https://github.com/deepseek-php/deepseek-laravel)\n\n---",
+        "plainText": "When using: php ->setResponseFormat('json_object') Your prompt **must contain the word \"json\"** in some form. Otherwise, the API will reject the request with the following error: > \"Prompt must contain the word 'json' in some form to use 'response_format' of type 'json_object'\" --- ### 🚫 Incorrect Usage php ->setResponseFormat('json_object') ->query('Explain quantum computing in simple terms') ### ✅ Correct Usage php ->setResponseFormat('json_object') ->query('Respond in valid JSON format. Explain quantum computing in simple terms.') > ✅ **Tip**: For best results, also provide a JSON example or explicitly say: > *\"Respond only in valid JSON.\"* --- ### Use with Symfony HttpClient the package already built with symfony Http client, if you need to use package with symfony Http Client , it is easy to achieve that, just pass clientType:'symfony' with build function. ex with symfony: php // with defaults baseUrl and timeout $client = DeepSeekClient::build('your-api-key', clientType:'symfony') // with customization $client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony'); $client->query('Explain quantum computing in simple terms') ->run(); ### Get Models List php use DeepSeek\\DeepSeekClient; $response = DeepSeekClient::build('your-api-key') ->getModelsList() ->run(); echo $response; // { // \"object\": \"list\", // \"data\": [ // {\"id\": \"deepseek-v4-pro\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // {\"id\": \"deepseek-chat\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // deprecated, retires 2026-07-24 // {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"} // deprecated, retires 2026-07-24 // ] // } ### Function Calling Function Calling allows the model to call external tools to enhance its capabilities.[[1]](https://api-docs.deepseek.com/guides/function_calling) You Can check the documentation for function calling in FUNCTION-CALLING.md ### 🛠 Framework Integration ### Laravel Deepseek Package ---"
+      },
+      {
+        "title": "🚫 Incorrect Usage",
+        "level": 3,
+        "markdown": "```php\n->setResponseFormat('json_object')\n->query('Explain quantum computing in simple terms')\n```",
+        "plainText": "php ->setResponseFormat('json_object') ->query('Explain quantum computing in simple terms')"
+      },
+      {
+        "title": "✅ Correct Usage",
+        "level": 3,
+        "markdown": "```php\n->setResponseFormat('json_object')\n->query('Respond in valid JSON format. Explain quantum computing in simple terms.')\n```\n\n> ✅ **Tip**: For best results, also provide a JSON example or explicitly say:\n> *\"Respond only in valid JSON.\"*\n\n\n---",
+        "plainText": "php ->setResponseFormat('json_object') ->query('Respond in valid JSON format. Explain quantum computing in simple terms.') > ✅ **Tip**: For best results, also provide a JSON example or explicitly say: > *\"Respond only in valid JSON.\"* ---"
+      },
+      {
+        "title": "Use with Symfony HttpClient",
+        "level": 3,
+        "markdown": "the package already built with `symfony Http client`,  if you need to use package with `symfony` Http Client , it is easy to achieve that, just pass `clientType:'symfony'` with `build` function.\n \nex with symfony:\n\n```php\n//  with defaults baseUrl and timeout\n$client = DeepSeekClient::build('your-api-key', clientType:'symfony')\n// with customization\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony');\n\n$client->query('Explain quantum computing in simple terms')\n       ->run();\n```",
+        "plainText": "the package already built with symfony Http client, if you need to use package with symfony Http Client , it is easy to achieve that, just pass clientType:'symfony' with build function. ex with symfony: php // with defaults baseUrl and timeout $client = DeepSeekClient::build('your-api-key', clientType:'symfony') // with customization $client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony'); $client->query('Explain quantum computing in simple terms') ->run();"
+      },
+      {
+        "title": "Get Models List",
+        "level": 3,
+        "markdown": "```php\nuse DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->getModelsList()\n    ->run();\n\necho $response;\n// {\n//   \"object\": \"list\",\n//   \"data\": [\n//     {\"id\": \"deepseek-v4-pro\",   \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-chat\",     \"object\": \"model\", \"owned_by\": \"deepseek\"},     // deprecated, retires 2026-07-24\n//     {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"}      // deprecated, retires 2026-07-24\n//   ]\n// }\n```",
+        "plainText": "php use DeepSeek\\DeepSeekClient; $response = DeepSeekClient::build('your-api-key') ->getModelsList() ->run(); echo $response; // { // \"object\": \"list\", // \"data\": [ // {\"id\": \"deepseek-v4-pro\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // {\"id\": \"deepseek-chat\", \"object\": \"model\", \"owned_by\": \"deepseek\"}, // deprecated, retires 2026-07-24 // {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"} // deprecated, retires 2026-07-24 // ] // }"
+      },
+      {
+        "title": "Function Calling",
+        "level": 3,
+        "markdown": "Function Calling allows the model to call external tools to enhance its capabilities.[[1]](https://api-docs.deepseek.com/guides/function_calling)\n\nYou Can check the documentation for function calling in [FUNCTION-CALLING.md](docs/FUNCTION-CALLING.md)",
+        "plainText": "Function Calling allows the model to call external tools to enhance its capabilities.[[1]](https://api-docs.deepseek.com/guides/function_calling) You Can check the documentation for function calling in FUNCTION-CALLING.md"
+      },
+      {
+        "title": "🛠 Framework Integration",
+        "level": 3,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Laravel Deepseek Package](https://github.com/deepseek-php/deepseek-laravel)",
+        "level": 3,
+        "markdown": "---",
+        "plainText": "---"
+      },
+      {
+        "title": "🚧 Migration Guide",
+        "level": 2,
+        "markdown": "Upgrading from v1.x? Check our comprehensive [Migration Guide](MIGRATION.md) for breaking changes and upgrade instructions.\n\n---",
+        "plainText": "Upgrading from v1.x? Check our comprehensive Migration Guide for breaking changes and upgrade instructions. ---"
+      },
+      {
+        "title": "📝 Changelog",
+        "level": 2,
+        "markdown": "Detailed release notes available in [CHANGELOG.md](CHANGELOG.md)\n\n---",
+        "plainText": "Detailed release notes available in CHANGELOG.md ---"
+      },
+      {
+        "title": "🧪 Testing",
+        "level": 2,
+        "markdown": "```bash\n./vendor/bin/pest\n```\n\nTest coverage coming in v2.1.\n\n---\n<div>",
+        "plainText": "bash ./vendor/bin/pest Test coverage coming in v2.1. ---"
+      },
+      {
+        "title": "🐘✨ **DeepSeek PHP Community** ✨🐘",
+        "level": 1,
+        "markdown": "Click the button bellow or [join here](https://t.me/deepseek_php_community) to be part of our growing community!\n\n[![Join Telegram](https://img.shields.io/badge/Join-Telegram-blue?style=for-the-badge&logo=telegram)](https://t.me/deepseek_php_community)\n\n\n### **Channel Structure** 🏗️\n- 🗨️ **General** - Daily chatter\n- 💡 **Ideas & Suggestions** - Shape the community's future\n- 📢 **Announcements & News** - Official updates & news\n- 🚀 **Releases & Updates** - Version tracking & migration support\n- 🐞 **Issues & Bug Reports** - Collective problem-solving\n- 🤝 **Pull Requests** - Code collaboration & reviews\n\n</div>\n\n---\n\n## 🔒 Security\n\n**Report Vulnerabilities**: to [omaralwi2010@gmail.com](mailto:omaralwi2010@gmail.com)   \n\n---\n\n## 📄 License\n\nThis package is open-source software licensed under the [MIT License](LICENSE.md).",
+        "plainText": "Click the button bellow or join here to be part of our growing community! ### **Channel Structure** 🏗️ - 🗨️ **General** - Daily chatter - 💡 **Ideas & Suggestions** - Shape the community's future - 📢 **Announcements & News** - Official updates & news - 🚀 **Releases & Updates** - Version tracking & migration support - 🐞 **Issues & Bug Reports** - Collective problem-solving - 🤝 **Pull Requests** - Code collaboration & reviews --- ## 🔒 Security **Report Vulnerabilities**: to omaralwi2010@gmail.com --- ## 📄 License This package is open-source software licensed under the MIT License."
+      },
+      {
+        "title": "**Channel Structure** 🏗️",
+        "level": 3,
+        "markdown": "- 🗨️ **General** - Daily chatter\n- 💡 **Ideas & Suggestions** - Shape the community's future\n- 📢 **Announcements & News** - Official updates & news\n- 🚀 **Releases & Updates** - Version tracking & migration support\n- 🐞 **Issues & Bug Reports** - Collective problem-solving\n- 🤝 **Pull Requests** - Code collaboration & reviews\n\n</div>\n\n---",
+        "plainText": "- 🗨️ **General** - Daily chatter - 💡 **Ideas & Suggestions** - Shape the community's future - 📢 **Announcements & News** - Official updates & news - 🚀 **Releases & Updates** - Version tracking & migration support - 🐞 **Issues & Bug Reports** - Collective problem-solving - 🤝 **Pull Requests** - Code collaboration & reviews ---"
+      },
+      {
+        "title": "🔒 Security",
+        "level": 2,
+        "markdown": "**Report Vulnerabilities**: to [omaralwi2010@gmail.com](mailto:omaralwi2010@gmail.com)   \n\n---",
+        "plainText": "**Report Vulnerabilities**: to omaralwi2010@gmail.com ---"
+      },
+      {
+        "title": "📄 License",
+        "level": 2,
+        "markdown": "This package is open-source software licensed under the [MIT License](LICENSE.md).",
+        "plainText": "This package is open-source software licensed under the MIT License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "composer require deepseek-php/deepseek-php-client",
+        "lineStart": 68,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "php",
+        "code": "use DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho $response;",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "php",
+        "code": "use DeepSeek\\DeepSeekClient;\nuse DeepSeek\\Enums\\Models;\n\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'guzzle');\n\n$response = $client\n    ->withModel(Models::V4_PRO->value)\n    ->withStream()\n    ->setTemperature(1.2)\n    ->setMaxTokens(8192)\n    ->setResponseFormat('text') // or \"json_object\"  with careful .\n    ->query('Explain quantum computing in simple terms')\n    ->run();\n\necho 'API Response:'.$response;",
+        "lineStart": 101,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "php",
+        "code": "->setResponseFormat('json_object')",
+        "lineStart": 123,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "php",
+        "code": "->setResponseFormat('json_object')\n->query('Explain quantum computing in simple terms')",
+        "lineStart": 135,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "php",
+        "code": "->setResponseFormat('json_object')\n->query('Respond in valid JSON format. Explain quantum computing in simple terms.')",
+        "lineStart": 142,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "php",
+        "code": "//  with defaults baseUrl and timeout\n$client = DeepSeekClient::build('your-api-key', clientType:'symfony')\n// with customization\n$client = DeepSeekClient::build(apiKey:'your-api-key', baseUrl:'https://api.deepseek.com', timeout:30, clientType:'symfony');\n\n$client->query('Explain quantum computing in simple terms')\n       ->run();",
+        "lineStart": 158,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "php",
+        "code": "use DeepSeek\\DeepSeekClient;\n\n$response = DeepSeekClient::build('your-api-key')\n    ->getModelsList()\n    ->run();\n\necho $response;\n// {\n//   \"object\": \"list\",\n//   \"data\": [\n//     {\"id\": \"deepseek-v4-pro\",   \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-v4-flash\", \"object\": \"model\", \"owned_by\": \"deepseek\"},\n//     {\"id\": \"deepseek-chat\",     \"object\": \"model\", \"owned_by\": \"deepseek\"},     // deprecated, retires 2026-07-24\n//     {\"id\": \"deepseek-reasoner\", \"object\": \"model\", \"owned_by\": \"deepseek\"}      // deprecated, retires 2026-07-24\n//   ]\n// }",
+        "lineStart": 170,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "./vendor/bin/pest",
+        "lineStart": 217,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

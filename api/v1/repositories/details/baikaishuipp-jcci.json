@@ -1,0 +1,441 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-baikaishuipp-jcci",
+    "slug": "baikaishuipp-jcci",
+    "name": "jcci",
+    "owner": {
+      "name": "baikaishuipp",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/16160694?v=4"
+    },
+    "fullName": "baikaishuipp/jcci",
+    "repositoryUrl": "https://github.com/baikaishuipp/jcci",
+    "officialWebsite": null,
+    "shortDescription": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+    "fullDescription": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+    "repositoryType": "framework",
+    "categoryId": "cat-testing-quality-assurance",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "api-testing",
+      "change-impact-analyis",
+      "static-code-analysis",
+      "test-automation",
+      "testing-tools",
+      "library-catalogue",
+      "testing-quality-assurance"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/16160694?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/baikaishuipp/jcci",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+      "whatItDoes": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/baikaishuipp/jcci#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。 PYPI: jcci （会落后github几个版本） 大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层 代码主要由python编写，主要涉及2个库： * javalang java文件语法解析库 * unidiff git diff信息解析库 通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息 通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num) 然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层 通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。 要求python >= 3.9 , sqlite3 >= 3.38 项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci from path.to.jcci.src.jcci.analyze import JCCI commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2') class_analyze = JCCI('git@xxxx.git', 'username1') class_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81') branch_analyze = JCCI('git@xxxx.git', 'username1') branch_analyze.analyze_two_branch('branch_new','branch_old') dependents = [ { 'git_url': 'git@xxxx.git', 'branch': 'master', # default master when empty 'commit_id': 'HEAD' # default HEAD when empty } ] commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents) * project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git * username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数 运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载jcci-result.html ，选择分析结果的.cci文件，即可可通过视图显示。 项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。 如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：登记链接 （按登记顺序排列） 扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群 感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后 zouchengli",
+        "sourceUrl": "https://raw.githubusercontent.com/baikaishuipp/jcci/main/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "api-testing",
+        "change-impact-analyis",
+        "static-code-analysis",
+        "test-automation",
+        "testing-tools",
+        "library-catalogue",
+        "testing-quality-assurance"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/baikaishuipp/jcci/blob/main/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 347,
+      "forks": 61,
+      "watchers": 347,
+      "openIssuesAndPullRequests": 11,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2024-12-05T08:42:19Z",
+      "createdAt": "2023-06-25T09:58:54Z",
+      "updatedAt": "2026-11-23T06:07:59Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/baikaishuipp/jcci",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/baikaishuipp-jcci.json",
+      "upstreamSections": [],
+      "instructionsFromUpstream": false
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/baikaishuipp/jcci",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/baikaishuipp/jcci#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/baikaishuipp/jcci/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/baikaishuipp/jcci/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/baikaishuipp/jcci/blob/main/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2024-12-05T08:42:19Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 11,
+      "securityAdvisoriesUrl": "https://github.com/baikaishuipp/jcci/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/baikaishuipp/jcci/contribute",
+      "issueReportingUrl": "https://github.com/baikaishuipp/jcci/issues",
+      "pullRequestUrl": "https://github.com/baikaishuipp/jcci/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Atest-automation+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/baikaishuipp/jcci",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/baikaishuipp/jcci/main/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-testing-quality-assurance",
+      "githubTopic": "test-automation",
+      "query": "https://api.github.com/search/repositories?q=topic%3Atest-automation+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Atest-automation+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "test-automation",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Atest-automation+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/baikaishuipp-jcci.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/baikaishuipp/jcci/main/README.md",
+      "readmeBytes": 4785,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 0,
+      "additionalDocumentPaths": [],
+      "sectionCount": 18,
+      "codeExampleCount": 1,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "jcci",
+      "readmeIntroduction": "Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。 PYPI: jcci （会落后github几个版本） 大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层 代码主要由python编写，主要涉及2个库： * javalang java文件语法解析库 * unidiff git diff信息解析库 通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息 通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num) 然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层 通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。 要求python >= 3.9 , sqlite3 >= 3.38 项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci from path.to.jcci.src.jcci.analyze import JCCI commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2') class_analyze = JCCI('git@xxxx.git', 'username1') class_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81') branch_analyze = JCCI('git@xxxx.git', 'username1') branch_analyze.analyze_two_branch('branch_new','branch_old') dependents = [ { 'git_url': 'git@xxxx.git', 'branch': 'master', # default master when empty 'commit_id': 'HEAD' # default HEAD when empty } ] commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents) * project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git * username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数 运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载jcci-result.html ，选择分析结果的.cci文件，即可可通过视图显示。 项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。 如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：登记链接 （按登记顺序排列） 扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群 感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后 zouchengli",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/baikaishuipp/jcci/main/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/baikaishuipp-jcci.json",
+      "additionalDocuments": [],
+      "allMarkdownSections": [
+        {
+          "title": "[English Doc](https://github.com/baikaishuipp/jcci/blob/main/README.en.md)",
+          "level": 3,
+          "markdown": "",
+          "plainText": ""
+        },
+        {
+          "title": "jcci",
+          "level": 1,
+          "markdown": "### 介绍\nJava代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。\n\nPYPI: [jcci](https://pypi.org/project/jcci/) （会落后github几个版本）\n\n### 实现效果\n![效果图](./images/cii-result-tree.png)\n\n### 软件架构\n大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层\n\n代码主要由python编写，主要涉及2个库：\n\n* javalang java文件语法解析库\n* unidiff git diff信息解析库\n\n通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息\n\n通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num)\n\n然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层\n\n通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。\n\n### 安装教程\n要求python >= 3.9 , sqlite3 >= 3.38\n\n### 使用说明\n项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci\n```\nfrom path.to.jcci.src.jcci.analyze import JCCI",
+          "plainText": "### 介绍 Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。 PYPI: jcci （会落后github几个版本） ### 实现效果 ### 软件架构 大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层 代码主要由python编写，主要涉及2个库： * javalang java文件语法解析库 * unidiff git diff信息解析库 通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息 通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num) 然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层 通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。 ### 安装教程 要求python >= 3.9 , sqlite3 >= 3.38 ### 使用说明 项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci from path.to.jcci.src.jcci.analyze import JCCI"
+        },
+        {
+          "title": "介绍",
+          "level": 3,
+          "markdown": "Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。\n\nPYPI: [jcci](https://pypi.org/project/jcci/) （会落后github几个版本）",
+          "plainText": "Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。 PYPI: jcci （会落后github几个版本）"
+        },
+        {
+          "title": "实现效果",
+          "level": 3,
+          "markdown": "![效果图](./images/cii-result-tree.png)",
+          "plainText": ""
+        },
+        {
+          "title": "软件架构",
+          "level": 3,
+          "markdown": "大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层\n\n代码主要由python编写，主要涉及2个库：\n\n* javalang java文件语法解析库\n* unidiff git diff信息解析库\n\n通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息\n\n通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num)\n\n然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层\n\n通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。",
+          "plainText": "大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层 代码主要由python编写，主要涉及2个库： * javalang java文件语法解析库 * unidiff git diff信息解析库 通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息 通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num) 然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层 通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。"
+        },
+        {
+          "title": "安装教程",
+          "level": 3,
+          "markdown": "要求python >= 3.9 , sqlite3 >= 3.38",
+          "plainText": "要求python >= 3.9 , sqlite3 >= 3.38"
+        },
+        {
+          "title": "使用说明",
+          "level": 3,
+          "markdown": "项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci\n```\nfrom path.to.jcci.src.jcci.analyze import JCCI",
+          "plainText": "项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci from path.to.jcci.src.jcci.analyze import JCCI"
+        },
+        {
+          "title": "同一分支不同commit分析",
+          "level": 1,
+          "markdown": "commit_analyze = JCCI('git@xxxx.git', 'username1')\ncommit_analyze.analyze_two_commit('master','commit_id1','commit_id2')",
+          "plainText": "commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2')"
+        },
+        {
+          "title": "分析一个类的方法影响, analyze_class_method方法最后参数为方法所在行数，不同方法行数用逗号分割，不填则分析完整类影响",
+          "level": 1,
+          "markdown": "class_analyze = JCCI('git@xxxx.git', 'username1')\nclass_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81')",
+          "plainText": "class_analyze = JCCI('git@xxxx.git', 'username1') class_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81')"
+        },
+        {
+          "title": "不同分支分析",
+          "level": 1,
+          "markdown": "branch_analyze = JCCI('git@xxxx.git', 'username1')\nbranch_analyze.analyze_two_branch('branch_new','branch_old')",
+          "plainText": "branch_analyze = JCCI('git@xxxx.git', 'username1') branch_analyze.analyze_two_branch('branch_new','branch_old')"
+        },
+        {
+          "title": "多项目联合分析，上述三种方法都支持，以analyze_two_commit方法举例",
+          "level": 1,
+          "markdown": "dependents = [\n    {\n        'git_url': 'git@xxxx.git',\n        'branch': 'master',  # default master when empty\n        'commit_id': 'HEAD'  # default HEAD when empty\n    }\n]\ncommit_analyze = JCCI('git@xxxx.git', 'username1')\ncommit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents)\n\n```\n#### 参数说明：\n* project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git\n* username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数\n\n运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载[jcci-result.html](https://github.com/baikaishuipp/jcci/blob/main/jcci-result.html) ，选择分析结果的.cci文件，即可可通过视图显示。\n\n### 安全性\n项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。\n\n### 开源不易，如本工具对您有帮助，请点一下右上角 star ⭐\n\n### 谁在使用\n如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：[登记链接](#33) （按登记顺序排列）\n<table>\n<tr>\n<td>\n    <a href=\"https://www.hand-china.com/\">\n    <img src=\"https://www.hand-china.com/static/img/logos.png\" alt=\"Hand-china\" width=\"200\" height=\"100\"/>\n</td>\n<td>\n    <a href=\"https://www.sf-tech.com.cn/\">\n    <img src=\"https://p6.itc.cn/q_70/images03/20220901/83f2548ac61e484ca1f7db3d30509b7b.jpeg\" alt=\"sf-tech\" width=\"200\" height=\"\"/>\n</td>\n<td>\n    <a href=\"https://www.dazhenyun.cn/\">\n    <img src=\"https://image0.lietou-static.com/bg_white_222x222/5ef17aa2f3eec46a32352c0107u.png\" alt=\"dazhenyun\" width=\"200\" height=\"\"/>\n</td>\n</tr>\n</table>\n\n### 沟通交流\n扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群\n\n![微信交流群](./images/wechat.jpg) ![钉钉交流群](./images/jcci_dingding.jpg) \n\n### 鸣谢\n感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后\n[zouchengli](https://github.com/zouchengli) \n\n### Star History\n\n[![Star History Chart](https://api.star-history.com/svg?repos=baikaishuipp/jcci&type=Date)](https://star-history.com/#baikaishuipp/jcci&Date)",
+          "plainText": "dependents = [ { 'git_url': 'git@xxxx.git', 'branch': 'master', # default master when empty 'commit_id': 'HEAD' # default HEAD when empty } ] commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents) #### 参数说明： * project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git * username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数 运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载jcci-result.html ，选择分析结果的.cci文件，即可可通过视图显示。 ### 安全性 项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。 ### 开源不易，如本工具对您有帮助，请点一下右上角 star ⭐ ### 谁在使用 如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：登记链接 （按登记顺序排列） ### 沟通交流 扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群 ### 鸣谢 感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后 zouchengli ### Star History"
+        },
+        {
+          "title": "参数说明：",
+          "level": 4,
+          "markdown": "* project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git\n* username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数\n\n运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载[jcci-result.html](https://github.com/baikaishuipp/jcci/blob/main/jcci-result.html) ，选择分析结果的.cci文件，即可可通过视图显示。",
+          "plainText": "* project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git * username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数 运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载jcci-result.html ，选择分析结果的.cci文件，即可可通过视图显示。"
+        },
+        {
+          "title": "安全性",
+          "level": 3,
+          "markdown": "项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。",
+          "plainText": "项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。"
+        },
+        {
+          "title": "开源不易，如本工具对您有帮助，请点一下右上角 star ⭐",
+          "level": 3,
+          "markdown": "",
+          "plainText": ""
+        },
+        {
+          "title": "谁在使用",
+          "level": 3,
+          "markdown": "如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：[登记链接](#33) （按登记顺序排列）\n<table>\n<tr>\n<td>\n    <a href=\"https://www.hand-china.com/\">\n    <img src=\"https://www.hand-china.com/static/img/logos.png\" alt=\"Hand-china\" width=\"200\" height=\"100\"/>\n</td>\n<td>\n    <a href=\"https://www.sf-tech.com.cn/\">\n    <img src=\"https://p6.itc.cn/q_70/images03/20220901/83f2548ac61e484ca1f7db3d30509b7b.jpeg\" alt=\"sf-tech\" width=\"200\" height=\"\"/>\n</td>\n<td>\n    <a href=\"https://www.dazhenyun.cn/\">\n    <img src=\"https://image0.lietou-static.com/bg_white_222x222/5ef17aa2f3eec46a32352c0107u.png\" alt=\"dazhenyun\" width=\"200\" height=\"\"/>\n</td>\n</tr>\n</table>",
+          "plainText": "如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：登记链接 （按登记顺序排列）"
+        },
+        {
+          "title": "沟通交流",
+          "level": 3,
+          "markdown": "扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群\n\n![微信交流群](./images/wechat.jpg) ![钉钉交流群](./images/jcci_dingding.jpg)",
+          "plainText": "扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群"
+        },
+        {
+          "title": "鸣谢",
+          "level": 3,
+          "markdown": "感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后\n[zouchengli](https://github.com/zouchengli)",
+          "plainText": "感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后 zouchengli"
+        },
+        {
+          "title": "Star History",
+          "level": 3,
+          "markdown": "[![Star History Chart](https://api.star-history.com/svg?repos=baikaishuipp/jcci&type=Date)](https://star-history.com/#baikaishuipp/jcci&Date)",
+          "plainText": ""
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Java code commit impact, java code change impact analysis，java代码改动影响范围分析工具，精准测试，回归测试范围划定",
+      "upstreamIntroduction": "Java代码提交影响分析，是一个纯python库，分析Java项目的两次git提交差异对项目的影响，并生成树形图数据。 PYPI: jcci （会落后github几个版本） 大致原理同Idea的Find Usage一致，通过代码改动定位代码影响，并不断遍历受影响的类和方法直至找到最上层的controller层 代码主要由python编写，主要涉及2个库： * javalang java文件语法解析库 * unidiff git diff信息解析库 通过javalang语法解析获取每个Java文件的import class extends implements declarators methods 等信息 通过unidiff 解析git diff信息（diff file, added_line_num, removed_lin_num) 然后根据文件增删的代码行去判断影响了哪些类和方法，不断遍历受影响的类和方法直至找到最上层的controller层 通过传入项目git地址 分支 两次的commit id，即可分析出两次commit id之间代码改动所带来的影响，并生成树图数据方便展示影响链路。 要求python >= 3.9 , sqlite3 >= 3.38 项目克隆下来后，新建python文件，引入jcci项目src目录下的jcci from path.to.jcci.src.jcci.analyze import JCCI commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2') class_analyze = JCCI('git@xxxx.git', 'username1') class_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81') branch_analyze = JCCI('git@xxxx.git', 'username1') branch_analyze.analyze_two_branch('branch_new','branch_old') dependents = [ { 'git_url': 'git@xxxx.git', 'branch': 'master', # default master when empty 'commit_id': 'HEAD' # default HEAD when empty } ] commit_analyze = JCCI('git@xxxx.git', 'username1') commit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents) * project_git_url - 项目git地址，代码使用本机git配置clone代码，确保本机git权限或通过用户名密码/token的方式拼接url来clone代码。示例：https://userName:password@github.com/xxx.git 或 https://token@github.com/xxx.git * username1 - 随便输入，为了避免并发分析同一项目导致结果错误，用户1分析项目A时，用户B需要等待，所以设置了该参数 运行时，会将项目克隆到目录中，然后进行分析，生成后缀格式为.cci的文件，其中包含分析结果生成的关系图数据，下载jcci-result.html ，选择分析结果的.cci文件，即可可通过视图显示。 项目分析都是基于本地环境执行，无任何代码收集和日志上报，源码可查，请放心使用。 如果您在使用JCCI，请让我们知道，您的使用对我们非常重要：登记链接 （按登记顺序排列） 扫码加微信，备注：JCCI微信群交流，或者扫码加入钉钉交流群 感谢一下同学请作者喝咖啡、提供意见或反馈Bug, 排名不分先后 zouchengli",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/baikaishuipp/jcci/main/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": [],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "from path.to.jcci.src.jcci.analyze import JCCI\n\n# 同一分支不同commit分析\ncommit_analyze = JCCI('git@xxxx.git', 'username1')\ncommit_analyze.analyze_two_commit('master','commit_id1','commit_id2')\n\n# 分析一个类的方法影响, analyze_class_method方法最后参数为方法所在行数，不同方法行数用逗号分割，不填则分析完整类影响\nclass_analyze = JCCI('git@xxxx.git', 'username1')\nclass_analyze.analyze_class_method('master','commit_id1', 'package\\src\\main\\java\\ClassA.java', '20,81')\n\n# 不同分支分析\nbranch_analyze = JCCI('git@xxxx.git', 'username1')\nbranch_analyze.analyze_two_branch('branch_new','branch_old')\n\n# 多项目联合分析，上述三种方法都支持，以analyze_two_commit方法举例\ndependents = [\n    {\n        'git_url': 'git@xxxx.git',\n        'branch': 'master',  # default master when empty\n        'commit_id': 'HEAD'  # default HEAD when empty\n    }\n]\ncommit_analyze = JCCI('git@xxxx.git', 'username1')\ncommit_analyze.analyze_two_commit('master','commit_id1','commit_id2', dependents=dependents)\n",
+        "source": "README",
+        "lineStart": 38,
+        "truncated": false
+      }
+    ]
+  }
+}

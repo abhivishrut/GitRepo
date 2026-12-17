@@ -1,0 +1,90 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-geldata-gel",
+    "slug": "geldata-gel",
+    "fullName": "geldata/gel",
+    "repositoryUrl": "https://github.com/geldata/gel",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/geldata/gel/master/README.md",
+      "bytes": 6589,
+      "truncated": false,
+      "content": "<!--<p align=\"center\">\n  <a href=\"https://www.geldata.com\">\n    <img src=\"https://www.geldata.com/github_banner.png\">\n  </a>\n</p>-->\n\n<div align=\"center\">\n  <h1>Gel</h1>\n  <a href=\"https://github.com/geldata/gel\" rel=\"nofollow\">\n    <img src=\"https://img.shields.io/github/stars/geldata/gel\" alt=\"Stars\">\n  </a>\n  <a href=\"https://github.com/geldata/gel/actions\">\n    <img src=\"https://github.com/geldata/gel/workflows/Tests/badge.svg?event=push&branch=master\" />\n  </a>\n  <a href=\"https://github.com/geldata/gel/blob/master/LICENSE\">\n    <img alt=\"license\" src=\"https://img.shields.io/badge/license-Apache%202.0-blue\" />\n  </a>\n  <a href=\"https://discord.gg/umUueND6ag\">\n    <img alt=\"discord\" src=\"https://img.shields.io/discord/841451783728529451?color=5865F2&label=discord&logo=discord&logoColor=8a9095\">\n  </a>\n  <br />\n  <br />\n  <a href=\"https://docs.geldata.com/learn/quickstart/overview/nextjs\">Learn: build an app with Gel</a>\n  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>\n  <a href=\"https://www.geldata.com\">Website</a>\n  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>\n  <a href=\"https://docs.geldata.com\">Docs</a>\n  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>\n  <a href=\"https://www.geldata.com/blog\">Blog</a>\n  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>\n  <a href=\"https://discord.gg/gel\">Discord</a>\n  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>\n  <a href=\"https://twitter.com/geldata\">Twitter</a>\n  <br />\n\n</div>\n\n<br />\n<br />\n\n<br/>\n<div align=\"center\">\n  <h2>What is Gel?</h2>\n  <p style=\"max-width: 450px;\">\n    Gel is a new kind of database\n    <br/>\n    that takes the best parts of\n    <br/>\n    relational databases, graph\n    <br/>\n    databases, and ORMs. We call it\n    <br/>a <b>graph-relational database</b>.\n  </p>\n</div>\n\n<br/>\n\n<br/>\n<div align=\"center\">\n  <h3>🧩 Types, not tables 🧩</h3>\n</div>\n<br/>\n\nSchema is the foundation of your application. It should be something you can\nread, write, and understand.\n\nForget foreign keys; tabular data modeling is a relic of an older age, and it\n[isn't compatible](https://en.wikipedia.org/wiki/Object%E2%80%93relational_impedance_mismatch)\nwith modern languages. Instead, Gel thinks about schema the same way you do:\nas **object types** containing **properties** connected by **links**.\n\n```esdl\ntype Person {\n  required name: str;\n}\n\ntype Movie {\n  required title: str;\n  multi actors: Person;\n}\n```\n\nThis example is intentionally simple, but Gel supports everything you'd\nexpect from your database: a strict type system, indexes, constraints, computed\nproperties, stored procedures...the list goes on. Plus it gives you some shiny\nnew features too: link properties, schema mixins, and best-in-class JSON\nsupport. Read the [schema docs](https://docs.geldata.com/reference/datamodel)\nfor details.\n\n<!-- ### Objects, not rows. ❄️ -->\n\n<br/>\n<div align=\"center\">\n  <h3>🌳 Objects, not rows 🌳</h3>\n</div>\n<br/>\n\nGel's super-powered query language EdgeQL is designed as a ground-up\nredesign of SQL. EdgeQL queries produce rich, structured objects, not flat\nlists of rows. Deeply fetching related objects is painless...bye, bye, JOINs.\n\n```esdl\nselect Movie {\n  title,\n  actors: {\n    name\n  }\n}\nfilter .title = \"The Matrix\"\n```\n\nEdgeQL queries are also _composable_; you can use one EdgeQL query as an\nexpression inside another. This property makes things like _subqueries_ and\n_nested mutations_ a breeze.\n\n```esdl\ninsert Movie {\n  title := \"The Matrix Resurrections\",\n  actors := (\n    select Person\n    filter .name in {\n      'Keanu Reeves',\n      'Carrie-Anne Moss',\n      'Laurence Fishburne'\n    }\n  )\n}\n```\n\nThere's a lot more to EdgeQL: a comprehensive standard library, computed\nproperties, polymorphic queries, `with` blocks, transactions, and much more.\nRead the [EdgeQL docs](https://docs.geldata.com/reference/edgeql) for the full\npicture.\n\n<br/>\n<div align=\"center\">\n  <h3>🦋 More than a mapper 🦋</h3>\n</div>\n<br/>\n\nWhile Gel solves the same problems as ORM libraries, it's so much more. It's\na full-fledged database with a\n[powerful and elegant query language](https://docs.geldata.com/reference/edgeql), a\n[migrations system](https://docs.geldata.com/learn/migrations), a\n[suite of client libraries](https://docs.geldata.com/reference/clients) in\ndifferent languages, a\n[command line tool](https://docs.geldata.com/learn/cli), and a managed\n[cloud service](https://geldata.com/cloud).\nThe goal is to rethink every aspect of how developers model, migrate,\nmanage, and query their database.\n\nHere's a taste-test of Gel's next-level developer experience: you can\ninstall our CLI, spin up an instance, and open an interactive EdgeQL shell with\njust three commands.\n\n```\n$ curl --proto '=https' --tlsv1.2 -sSf https://geldata.com/sh | sh\n$ edgedb project init\n$ edgedb\nedgedb> select \"Hello world!\"\n```\n\nWindows users: use this Powershell command to install the CLI.\n\n```\nPS> iwr https://geldata.com/ps1 -useb | iex\n```\n\n<br />\n\n## Get started\n\nTo start learning about Gel, check out the following resources:\n\n- **[The quickstart](https://docs.geldata.com/learn/quickstart/overview/nextjs)**. If\n  you're just starting out, the 10-minute quickstart guide is the fastest way\n  to get up and running.\n- **[Gel Cloud 🌤️](https://www.geldata.com/cloud)**. The best\n  most effortless way to host your Gel database in the cloud.\n<!--- **[The interactive tutorial](https://www.geldata.com/tutorial)**. For a\n  structured deep-dive into the EdgeQL query language, try the web-based\n  tutorial— no need to install anything.\n The e-book needs to be converted to Gel\n\n- **[The e-book](https://www.edgedb.com/easy-edgedb)**. For the most\n  comprehensive walkthrough of EdgeDB concepts, check out our illustrated\n  e-book [Easy EdgeDB](https://www.edgedb.com/easy-edgedb). It's designed to\n  walk a total beginner through EdgeDB in its entirety, from the basics through\n  advanced concepts.\n-->\n- **The docs.** Jump straight into the docs for\n  [schema modeling](https://docs.geldata.com/reference/datamodel) or\n  [EdgeQL](https://docs.geldata.com/reference/edgeql)!\n\n<br />\n\n## Contributing\n\nPRs are always welcome! To get started, follow\n[this guide](https://docs.geldata.com/resources/guides/contributing) to build Gel from\nsource on your local machine.\n\n[File an issue 👉](https://github.com/geldata/gel/issues/new/choose)\n<br />\n[Start a Discussion 👉](https://github.com/geldata/gel/discussions/new)\n<br />\n[Join the discord 👉](https://discord.gg/gel)\n\n<br />\n\n## License\n\nThe code in this repository is developed and distributed under the\nApache 2.0 license. See [LICENSE](LICENSE) for details.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/geldata/gel/master/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as\ncontributors and maintainers pledge to making participation in our project and\nour community a harassment-free experience for everyone, regardless of age, body\nsize, disability, ethnicity, sex characteristics, gender identity and expression,\nlevel of experience, education, socio-economic status, nationality, personal\nappearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment\ninclude:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or\n advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic\n address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable\nbehavior and are expected to take appropriate and fair corrective action in\nresponse to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or\nreject comments, commits, code, wiki edits, issues, and other contributions\nthat are not aligned to this Code of Conduct, or to ban temporarily or\npermanently any contributor for other behaviors that they deem inappropriate,\nthreatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces\nwhen an individual is representing the project or its community. Examples of\nrepresenting a project or community include using an official project e-mail\naddress, posting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event. Representation of a project may be\nfurther defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported by contacting the project team at coc@edgedb.com. All\ncomplaints will be reviewed and investigated and will result in a response that\nis deemed necessary and appropriate to the circumstances. The project team is\nobligated to maintain confidentiality with regard to the reporter of an incident.\nFurther details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good\nfaith may face temporary or permanent repercussions as determined by other\nmembers of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,\navailable at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see\nhttps://www.contributor-covenant.org/faq\n",
+        "bytes": 3346,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Get started",
+        "level": 2,
+        "markdown": "To start learning about Gel, check out the following resources:\n\n- **[The quickstart](https://docs.geldata.com/learn/quickstart/overview/nextjs)**. If\n  you're just starting out, the 10-minute quickstart guide is the fastest way\n  to get up and running.\n- **[Gel Cloud 🌤️](https://www.geldata.com/cloud)**. The best\n  most effortless way to host your Gel database in the cloud.\n<!--- **[The interactive tutorial](https://www.geldata.com/tutorial)**. For a\n  structured deep-dive into the EdgeQL query language, try the web-based\n  tutorial— no need to install anything.\n The e-book needs to be converted to Gel\n\n- **[The e-book](https://www.edgedb.com/easy-edgedb)**. For the most\n  comprehensive walkthrough of EdgeDB concepts, check out our illustrated\n  e-book [Easy EdgeDB](https://www.edgedb.com/easy-edgedb). It's designed to\n  walk a total beginner through EdgeDB in its entirety, from the basics through\n  advanced concepts.\n-->\n- **The docs.** Jump straight into the docs for\n  [schema modeling](https://docs.geldata.com/reference/datamodel) or\n  [EdgeQL](https://docs.geldata.com/reference/edgeql)!\n\n<br />",
+        "plainText": "To start learning about Gel, check out the following resources: - **The quickstart**. If you're just starting out, the 10-minute quickstart guide is the fastest way to get up and running. - **Gel Cloud 🌤️**. The best most effortless way to host your Gel database in the cloud. - **The docs.** Jump straight into the docs for schema modeling or EdgeQL!"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "PRs are always welcome! To get started, follow\n[this guide](https://docs.geldata.com/resources/guides/contributing) to build Gel from\nsource on your local machine.\n\n[File an issue 👉](https://github.com/geldata/gel/issues/new/choose)\n<br />\n[Start a Discussion 👉](https://github.com/geldata/gel/discussions/new)\n<br />\n[Join the discord 👉](https://discord.gg/gel)\n\n<br />",
+        "plainText": "PRs are always welcome! To get started, follow this guide to build Gel from source on your local machine. File an issue 👉 Start a Discussion 👉 Join the discord 👉"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "The code in this repository is developed and distributed under the\nApache 2.0 license. See [LICENSE](LICENSE) for details.",
+        "plainText": "The code in this repository is developed and distributed under the Apache 2.0 license. See LICENSE for details."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "esdl",
+        "code": "type Person {\n  required name: str;\n}\n\ntype Movie {\n  required title: str;\n  multi actors: Person;\n}",
+        "lineStart": 73,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "esdl",
+        "code": "select Movie {\n  title,\n  actors: {\n    name\n  }\n}\nfilter .title = \"The Matrix\"",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "esdl",
+        "code": "insert Movie {\n  title := \"The Matrix Resurrections\",\n  actors := (\n    select Person\n    filter .name in {\n      'Keanu Reeves',\n      'Carrie-Anne Moss',\n      'Laurence Fishburne'\n    }\n  )\n}",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "$ curl --proto '=https' --tlsv1.2 -sSf https://geldata.com/sh | sh\n$ edgedb project init\n$ edgedb\nedgedb> select \"Hello world!\"",
+        "lineStart": 157,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "PS> iwr https://geldata.com/ps1 -useb | iex",
+        "lineStart": 166,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

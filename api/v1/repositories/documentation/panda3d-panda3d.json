@@ -1,0 +1,106 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-panda3d-panda3d",
+    "slug": "panda3d-panda3d",
+    "fullName": "panda3d/panda3d",
+    "repositoryUrl": "https://github.com/panda3d/panda3d",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/panda3d/panda3d/master/README.md",
+      "bytes": 11229,
+      "truncated": false,
+      "content": "[![Build Status](https://github.com/panda3d/panda3d/workflows/Continuous%20Integration/badge.svg?branch=master)](https://github.com/panda3d/panda3d/actions?query=branch%3Amaster+workflow%3A%22Continuous+Integration%22)\n[![OpenCollective](https://opencollective.com/panda3d/backers/badge.svg)](https://opencollective.com/panda3d)\n[![OpenCollective](https://opencollective.com/panda3d/sponsors/badge.svg)](https://opencollective.com/panda3d)\n\nPanda3D\n=======\n\n<img src=\"https://avatars2.githubusercontent.com/u/590956?v=3&s=500\" align=\"right\" width=\"200\" />\n\nPanda3D is a game engine, a framework for 3D rendering and game development for\nPython and C++ programs.  Panda3D is open-source and free for any purpose,\nincluding commercial ventures, thanks to its\n[liberal license](https://www.panda3d.org/license/). To learn more about\nPanda3D's capabilities, visit the [gallery](https://www.panda3d.org/gallery/)\nand the [feature list](https://www.panda3d.org/features/).  To learn how to\nuse Panda3D, check the [documentation](https://www.panda3d.org/documentation/)\nresources. If you get stuck, ask for help from our active\n[community](https://discourse.panda3d.org).\n\nPanda3D is licensed under the Modified BSD License.  See the LICENSE file for\nmore details.\n\nInstalling Panda3D\n==================\n\nThe latest Panda3D SDK can be downloaded from\n[this page](https://www.panda3d.org/download/sdk-1-10-16/).\nIf you are familiar with installing Python packages, you can use\nthe following command:\n\n```bash\npip install panda3d\n```\n\nThe easiest way to install the latest development build of Panda3D\ninto an existing Python installation is using the following command:\n\n```bash\npip install --pre --extra-index-url https://archive.panda3d.org/ panda3d\n```\n\nIf this command fails, please make sure your version of pip is up-to-date.\n\nIf you prefer to install the full SDK with all tools, the latest development\nbuilds can be obtained from [this page](https://www.panda3d.org/download.php?version=devel&sdk).\n\nThese are automatically kept up-to-date with the latest GitHub version of Panda.\n\nBuilding Panda3D\n================\n\nWindows\n-------\n\nYou can build Panda3D with the Microsoft Visual C++ 2017, 2019 or 2022\ncompiler, which can be downloaded for free from the [Visual Studio site](https://visualstudio.microsoft.com/downloads/).\nYou will also need to install the [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk),\nand if you intend to target Windows Vista, you will also need the\n[Windows 8.1 SDK](https://go.microsoft.com/fwlink/p/?LinkId=323507).\n\nYou will also need the thirdparty dependency libraries available for\nthe build scripts to use.  These are available from one of these two URLs,\ndepending on whether you are on a 32-bit or 64-bit system, or you can\n[click here](https://github.com/rdb/panda3d-thirdparty) for instructions on\nbuilding them from source.\n\n- https://www.panda3d.org/download/panda3d-1.10.17/panda3d-1.10.17-tools-win64.zip\n- https://www.panda3d.org/download/panda3d-1.10.17/panda3d-1.10.17-tools-win32.zip\n\nAfter acquiring these dependencies, you can build Panda3D from the command\nprompt using the following command.  Change the `--msvc-version` option based\non your version of Visual C++; 2022 is 14.3, 2019 is 14.2, 2017 is 14.1, and\n2015 is 14.  Remove the `--windows-sdk=10` option if you need to support\nWindows Vista, which requires the Windows 8.1 SDK.\n\n```bash\nmakepanda\\makepanda.bat --everything --installer --msvc-version=14.3 --windows-sdk=10 --no-eigen --threads=2\n```\n\nWhen the build succeeds, it will produce an .exe file that you can use to\ninstall Panda3D on your system.\n\n**Note:** you may choose to remove `--no-eigen` and build with Eigen support in\norder to improve runtime performance.  However, this will cause the build to\ntake hours to complete, as Eigen is a heavily template-based library, and the\nMSVC compiler does not perform well under those circumstances.\n\nLinux\n-----\n\nBuilding Panda3D on Linux is easy.  All you need is to invoke the makepanda\nscript using the version of Python that you want Panda3D to be built against.\n\nRun makepanda.py with the --help option to see which options are available.\nUsually, you will want to specify the --everything option (which builds with\nsupport for all features for which it detects the prerequisite dependencies)\nand the --installer option (which produces an installable .deb or .rpm file\nfor you to install, depending on your distribution).\n\nThe following command illustrates how to build Panda3D with some common\noptions:\n```bash\npython3 makepanda/makepanda.py --everything --installer --no-egl --no-gles --no-gles2 --no-opencv\n```\n\nYou will probably see some warnings saying that it's unable to find several\ndependency packages.  You should determine which ones you want to include in\nyour build and install the respective development packages.  You may visit\n[this manual page](https://docs.panda3d.org/1.11/python/distribution/thirdparty-licenses)\nfor an overview of the various dependencies.\n\nIf you are on Ubuntu, this command should cover the most frequently\nused third-party packages:\n\n```bash\nsudo apt-get install build-essential pkg-config fakeroot python3-dev libpng-dev libjpeg-dev libtiff-dev zlib1g-dev libssl-dev libx11-dev libgl1-mesa-dev libxrandr-dev libxxf86dga-dev libxcursor-dev bison flex libfreetype6-dev libvorbis-dev libeigen3-dev libopenal-dev libode-dev libbullet-dev nvidia-cg-toolkit libgtk-3-dev libassimp-dev libopenexr-dev\n```\n\nOnce Panda3D has built, you can either install the .deb or .rpm package that\nis produced, depending on which Linux distribution you are using.  For example,\nto install the package on Debian or Ubuntu, use this:\n\n```bash\nsudo dpkg -i panda3d*.deb\n```\n\nIf you are not using a Linux distribution that supports .deb or .rpm packages, you\nmay have to use the installpanda.py script instead, which will directly copy the\nfiles into the appropriate locations on your computer.  You may have to run the\n`ldconfig` tool in order to update your library cache after installing Panda3D.\n\nAlternatively, you can add the `--wheel` option, which will produce a .whl\nfile that can be installed into a Python installation using `pip`.\n\nmacOS\n-----\n\nOn macOS, you will need to download a set of precompiled thirdparty packages in order to\ncompile Panda3D, which can be acquired from [here](https://www.panda3d.org/download/panda3d-1.10.16/panda3d-1.10.16-tools-mac.tar.gz).\n\nAfter placing the thirdparty directory inside the panda3d source directory,\nyou may build Panda3D using a command like the following:\n\n```bash\npython makepanda/makepanda.py --everything --installer\n```\n\nIf the build was successful, makepanda will have generated a .dmg file in\nthe source directory containing the installer.  Simply open it and run the\npackage file in order to install the SDK onto your system.\n\nFreeBSD\n-------\n\nBuilding on FreeBSD is very similar to building on Linux.  You will need to\ninstall the requisite packages using the system package manager.  To install\nthe recommended set of dependencies, you can use this command:\n\n```bash\npkg install pkgconf bison png jpeg-turbo tiff freetype2 harfbuzz eigen squish openal opusfile libvorbis libX11 mesa-libs ode bullet assimp openexr\n```\n\nYou will also need to choose which version of Python you want to use.\nInstall the appropriate package for it (such as `python37` or `python38`) and\nrun the makepanda script with your chosen Python version:\n\n```bash\npython3.11 makepanda/makepanda.py --everything --installer --no-egl --no-gles --no-gles2\n```\n\nIf successful, this will produce a .pkg file in the root of the source\ndirectory which you can install using `pkg install`.\n\nAndroid\n-------\n\nAlthough it's possible to build Panda3D on an Android device using the\n[termux](https://termux.com/) shell, the recommended route is to cross-compile\n.whl files using the SDK and NDK, which can then be used by the `build_apps`\ncommand to build a Python application into an .apk or .aab bundle.  You will\nneed to get the latest thirdparty packages, which can be obtained from here:\n\nhttps://rdb.name/thirdparty-android.tar.gz\n\nThis includes a copy of Python 3.13 compiled for Android.  You will need to\nuse Python 3.13 on the host as well.\n\nThese commands show how to compile wheels for the supported Android ABIs:\n\n```bash\nexport ANDROID_SDK_ROOT=/home/rdb/local/android\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-arm64 --arch arm64 --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-armv7a --arch arm --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-x86_64 --arch x86_64 --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-x86 --arch x86 --target android-21 --threads 6 --wheel\n```\n\nIt is now possible to use the generated wheels with `build_apps`, as explained\non this page:\n\nhttps://discourse.panda3d.org/t/deployment-for-android/28226\n\nRunning Tests\n=============\n\nInstall [PyTest](https://docs.pytest.org/en/latest/getting-started.html#installation)\nand run the `pytest` command.  If you have not installed Panda3D, you will\nneed to configure your environment by pointing the `PYTHONPATH` variable at\nthe `built` directory.  On Linux, you will also need to point the\n`LD_LIBRARY_PATH` variable at the `built/lib` directory.\n\nAs a convenience, you can alternatively pass the `--tests` option to makepanda.\n\nReporting Issues\n================\n\nIf you encounter any bugs when using Panda3D, please report them in the bug\ntracker.  This is hosted at:\n\n  https://github.com/panda3d/panda3d/issues\n\nMake sure to first use the search function to see if the bug has already been\nreported.  When filling out a bug report, make sure that you include as much\ninformation as possible to help the developers track down the issue, such as\nyour version of Panda3D, operating system, architecture, and any code and\nmodels that are necessary for the developers to reproduce the issue.\n\nIf you're unsure whether you've encountered a bug, feel free to ask in the [forums](https://discourse.panda3d.org) or the [IRC channel](https://web.libera.chat/#panda3d) before opening an issue.\n\n\nSupporting the Project\n======================\n\nIf you would like to support the project financially, visit\n[our campaign on OpenCollective](https://opencollective.com/panda3d).  Your\ncontributions help us accelerate the development of Panda3D.\n\nFor the complete list of backers, see the [BACKERS.md](BACKERS.md) file or\nvisit the [Sponsors page](https://www.panda3d.org/sponsors) on our web site.\nThank you to everyone who has donated!\n\n[<img src=\"https://www.panda3d.org/wp-content/uploads/2024/08/Route4MeLogo1185x300-2-1-1024x259.png\" alt=\"Route4Me\" height=\"48\">](https://route4me.com/)\n[<img src=\"https://www.panda3d.org/wp-content/uploads/2026/01/black-logo-1-e1768931551108.png\" alt=\"TestMu AI\" height=\"48\">](https://www.testmu.ai/?utm_source=panda3d&utm_medium=sponsor)\n\n<a href=\"https://opencollective.com/panda3d\" target=\"_blank\">\n  <img src=\"https://opencollective.com/panda3d/contribute/button@2x.png?color=blue\" width=300 />\n</a>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/panda3d/panda3d/master/CONTRIBUTING.md",
+        "content": "# Contributing to Panda3D\n\nPanda3D is an open-source, community-driven project, completely dependent on the\ncontribution of volunteers.  As such we highly welcome you to contribute code to\nthe project.  This document aims to outline some guidelines for doing so.\n\n## Before implementing a change\n\nWe highly recommend that you file a GitHub Issue before making a change.  Issues \nare used to track bugs and feature requests but also to get feedback from the \nother developers about design decisions, or a specific implementation strategy.\nNote, the [good first issue](https://github.com/panda3d/panda3d/issues?q=state%3Aopen%20label%3A%22good%20first%20issue%22) \ntag is maintained with issues that could be easily resolved, but are minor enough \nto be valuable to keep as learning/teaching tools for new contributors. If you \nwant to contribute, try starting with one of those! Please note; the value of \nsubmitting a *quality* PR for one of these issues is in the experience and skills \nyou will gain working with Panda3D. It would be pointless and use much more time \nto review these were they done with LLM agents, as the experience would be lost \nand the community would not continue to grow. Please don't contribute generated \ncode for the 'good first issue's, and take care when submitting any form of \ngenerated code that you take the time to ensure it meets all standards.\n\n## Standards\n\nIn order for a change to be accepted, it must be implemented in a way that fits\nthe general design principles of the Panda3D API, and with the general\npriorities of the team.  You *must* discuss any changes with other developers. \nYou may use GitHub Issues for this, but we invite you to visit the #development \nchannel on our Discord, where we can offer more help and guidance on \ncontributing to Panda3D.\n\nIf you haven't built Panda3D before, ensure you have an understanding of how to \nuse either [CMake](cmake/README.md) or the [makepanda](doc/INSTALL) system to \nbuild the engine. Over time, we intend to transition to using CMake as our \npreferred build system, so use that if you're not sure which to use. The \nproject [README](README.md) may offer more information, and you can always ask \nquestions in the Discord server or on the [forums](https://discourse.Panda3D.org/). \n\nWe also recommend that you familiarize yourself with the established [coding\nstyle and design patterns](doc/CODING_STYLE.md) of Panda3D, as any \ninconsistencies will need to be fixed before the changes can be accepted. To \nminimise how many changes will need to be made, you must ensure that your \ncontribution meets these standards. \n\nPlease note, if you are using any sort of code-generation, particularly \nif through an arms-reach Large Language Model, you are expected to go through \nall of the changes you suggest in detail, and have a good understanding of \nwhat sort of changes you are trying to make to the engine. We require all \nchanges to be of good quality and meet the standards above, regardless of \nthe method by which it was produced. \n\n## Submitting a change\n\nAll changes from non-core contributors are made via pull requests ('PRs').  \nSubmitting a PR requires you to:\n1) fork the Panda3D repository,\n2) create a branch for your change,\n3) push your changes to this branch,\n4) review that your changes meet the style guide, design patterns, systems,\nand the copyright standards are met (you own the rights to all code), and\nthat your code does not break existing Panda3D API uses. You should now\nestablish it is covered by the test suite where required, and run tests,\n5) then you can request that this branch is merged into the upstream branch.\nEach pull request is reviewed by a maintainer and automatically tested for\nregressions and unit test coverage.\n6) The maintainer will suggest any changes, which you can add by committing\nmore code to the same branch.  You may need to do a force push to make these\nchanges.  Once the change is in an acceptable state, the maintainer will merge\nyour change into the appropriate branch of the Panda3D repository.\n\n#### Preparing to Submit a change\n1) To make it easier for the maintainer to review your changes, prepare a clear\nand concise description of your intentions, being sure to link any issues that\nare resolved by the change).\n2) Prepare unit tests which contribute to a high level of confidence that this\nchange does not break any existing behaviours.\n3) Break up your PR into as many sub-changes as is reasonable. We recommend that\neach PR cover only one change; we rarely accept larger PRs.\n\nIf your change is still a work in progress, please mark the PR as \"draft\".  This\nwill prevent github sending an email to all other contributors every time you \npush a new change to your branch.  Setting PRs as 'draft PRs' in this way is \na good way to show others your work in progess and get feedback. If you're \nuncertain that you're going in the right direction, you should definitely mark \nthe PR as a draft.\n\nFor more information on making a contribution, please visit the\n[Get Involved](https://www.Panda3D.org/get-involved/) page on our website, or\nthe excellent [Open Source Guide](https://opensource.guide/how-to-contribute/).\n\n## Copyright Notice\n\nThe code in the Panda3D repository is copyrighted to Carnegie Mellon University\nand licensed under the Modified BSD License.  By submitting your changes, you\naccept that your code becomes placed under the same license.  Except in specific\nagreed-upon cases, we do not accept code contributions under alternate licenses.\n",
+        "bytes": 5523,
+        "truncated": false
+      }
+    ],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install panda3d",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "pip install --pre --extra-index-url https://archive.panda3d.org/ panda3d",
+        "lineStart": 39,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "makepanda\\makepanda.bat --everything --installer --msvc-version=14.3 --windows-sdk=10 --no-eigen --threads=2",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "python3 makepanda/makepanda.py --everything --installer --no-egl --no-gles --no-gles2 --no-opencv",
+        "lineStart": 103,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "sudo apt-get install build-essential pkg-config fakeroot python3-dev libpng-dev libjpeg-dev libtiff-dev zlib1g-dev libssl-dev libx11-dev libgl1-mesa-dev libxrandr-dev libxxf86dga-dev libxcursor-dev bison flex libfreetype6-dev libvorbis-dev libeigen3-dev libopenal-dev libode-dev libbullet-dev nvidia-cg-toolkit libgtk-3-dev libassimp-dev libopenexr-dev",
+        "lineStart": 116,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "sudo dpkg -i panda3d*.deb",
+        "lineStart": 124,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "python makepanda/makepanda.py --everything --installer",
+        "lineStart": 145,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "pkg install pkgconf bison png jpeg-turbo tiff freetype2 harfbuzz eigen squish openal opusfile libvorbis libX11 mesa-libs ode bullet assimp openexr",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "bash",
+        "code": "python3.11 makepanda/makepanda.py --everything --installer --no-egl --no-gles --no-gles2",
+        "lineStart": 168,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "export ANDROID_SDK_ROOT=/home/rdb/local/android\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-arm64 --arch arm64 --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-armv7a --arch arm --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-x86_64 --arch x86_64 --target android-21 --threads 6 --wheel\npython3.13 makepanda/makepanda.py --everything --outputdir built-droid-x86 --arch x86 --target android-21 --threads 6 --wheel",
+        "lineStart": 191,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

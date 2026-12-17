@@ -1,0 +1,776 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-usestrix-strix",
+    "slug": "usestrix-strix",
+    "fullName": "usestrix/strix",
+    "repositoryUrl": "https://github.com/usestrix/strix",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/usestrix/strix/main/README.md",
+      "bytes": 18622,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <a href=\"https://strix.ai/\">\n    <img src=\"https://github.com/usestrix/.github/raw/main/imgs/cover.png\" alt=\"Strix Banner\" width=\"100%\">\n  </a>\n</p>\n\n<div align=\"center\">\n\n# Strix\n\n### The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app’s vulnerabilities.\n\n<br/>\n\n\n<a href=\"https://docs.strix.ai\"><img src=\"https://img.shields.io/badge/Docs-docs.strix.ai-2b9246?style=for-the-badge&logo=gitbook&logoColor=white\" alt=\"Docs\"></a>\n<a href=\"https://strix.ai\"><img src=\"https://img.shields.io/badge/Website-strix.ai-f0f0f0?style=for-the-badge&logoColor=000000\" alt=\"Website\"></a>\n[![](https://dcbadge.limes.pink/api/server/strix-ai)](https://discord.gg/strix-ai)\n\n<a href=\"https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=badge_cloud\"><img src=\"https://img.shields.io/badge/Strix%20Cloud-app.strix.ai-2b9246?style=for-the-badge&logoColor=white\" alt=\"Strix Cloud\"></a>\n<a href=\"https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=badge_demo\"><img src=\"https://img.shields.io/badge/Try%20Strix%20Enterprise-555555?style=for-the-badge&logoColor=white\" alt=\"Try Strix Enterprise\"></a>\n\n<a href=\"https://github.com/usestrix/strix\"><img src=\"https://img.shields.io/github/stars/usestrix/strix?style=flat-square\" alt=\"GitHub Stars\"></a>\n<a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache%202.0-3b82f6?style=flat-square\" alt=\"License\"></a>\n<a href=\"https://pypi.org/project/strix-agent/\"><img src=\"https://img.shields.io/pypi/v/strix-agent?style=flat-square\" alt=\"PyPI Version\"></a>\n\n\n<a href=\"https://discord.gg/strix-ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/Discord.png\" height=\"40\" alt=\"Join Discord\"></a>\n<a href=\"https://x.com/strix_ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/X.png\" height=\"40\" alt=\"Follow on X\"></a>\n\n\n<a href=\"https://trendshift.io/repositories/15362?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15362\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15362/weekly\" alt=\"usestrix%2Fstrix | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/15362\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/15362\" alt=\"usestrix/strix | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n</div>\n\n\n> [!TIP]\n> **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - [Get started with no setup required](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=tip_ci).\n\n---\n\n\n## Strix Overview\n\nStrix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools.\n\n**Key Capabilities:**\n\n- **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box\n- **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale\n- **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners\n- **Developer‑first CLI** - actionable findings with remediation guidance\n- **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports\n\n\n<br>\n\n\n<div align=\"center\">\n  <a href=\"https://strix.ai\">\n    <img src=\".github/screenshot.png\" alt=\"Strix Demo\" width=\"1000\" style=\"border-radius: 16px;\">\n  </a>\n</div>\n\n\n## Use Cases\n\n- **Application Security Testing** - Detect and validate critical vulnerabilities in your applications\n- **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports\n- **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting\n- **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production\n\n## 🚀 Quick Start\n\n**Prerequisites:**\n- Docker (running)\n- An LLM API key from any [supported provider](https://docs.strix.ai/llm-providers/overview) (OpenAI, Anthropic, Google, etc.)\n\n### Installation & First Scan\n\n```bash\n# Install Strix\ncurl -sSL https://strix.ai/install | bash\n\n# Configure your AI provider\nexport STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway\n# export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter\nexport LLM_API_KEY=\"your-api-key\"\n\n# Run your first security assessment\nstrix --target ./app-directory\n```\n\n> [!NOTE]\n> First run automatically pulls the sandbox Docker image. Results are saved to `strix_runs/<run-name>`\n\n### Updating\n\n```bash\n# Self-update the standalone binary to the latest release\nstrix --update\n\n# ...or re-run the installer\ncurl -sSL https://strix.ai/install | bash\n```\n\nInstalled with pipx, uv, or pip? `strix --update` prints the matching upgrade command instead (`pipx upgrade strix-agent`, `uv tool upgrade strix-agent`, `pip install --upgrade strix-agent`). Strix also shows a notice with the right command when a new version is available.\n\n---\n\n## Ways to Run Strix\n\n- **Open Source** - free, runs locally with Docker and your own LLM key. [Quick Start](https://docs.strix.ai/quickstart)\n- **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. [Run a pentest →](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=table_cloud)\n- **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. [Try Strix Enterprise →](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=table_demo)\n\n---\n\n## ☁️ Strix Cloud\n\nTry the Strix full-stack penetration testing platform at **[app.strix.ai](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=cloud_heading)** - sign up for free, connect your repos and domains, and launch a pentest in minutes.\n\n- **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps\n- **One-click autofix** - AI-generated security patches as ready-to-merge pull requests\n- **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments\n- **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines\n- **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time\n\n[**Run a pentest →**](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=cloud_cta)\n\n## 🏢 Enterprise\n\nGet the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment.\n\n[**Try Strix Enterprise →**](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=enterprise_cta)\n\n---\n\n## 🤖 Use Strix from Your Coding Agent\n\nStrix is agent-ready. Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests, fix findings, and set up CI scanning:\n\n```bash\nnpx skills add usestrix/strix\n```\n\nThis installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine.\n\nSee [`AGENTS.md`](AGENTS.md) for the quick reference, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) for the CLI, and [docs.app.strix.ai](https://docs.app.strix.ai) for the API.\n\n---\n\n## ✨ Features\n\n### Agentic Pentesting Tools\n\nStrix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers:\n\n- **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido\n- **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows\n- **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation\n- **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits\n- **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting\n- **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing\n- **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification\n\n### Comprehensive Vulnerability Scanner\n\nStrix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond:\n\n- **Broken Access Control** - IDOR, privilege escalation, auth bypass\n- **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI\n- **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE\n- **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF\n- **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass\n- **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors\n- **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues\n- **API Security** - Broken authentication, mass assignment, rate limiting bypass\n\n### Graph of Agents (Multi-Agent Pentesting)\n\nAdvanced multi-agent orchestration for comprehensive automated penetration testing:\n\n- **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation\n- **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage\n- **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team\n\n---\n\n## 🖥️ Local Web Viewer\n\nEvery scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command:\n\n```bash\n# Open the most recent run\nstrix view\n\n# ...or open a specific run by name\nstrix view my-run-name\n\n# Expose the viewer on all IPv4 interfaces at a fixed port\nstrix view --host 0.0.0.0 --port 8080 --no-open\n```\n\nThe dashboard shows the findings, a live map of the agent team, and past runs. Nothing leaves your machine, and the UI ships prebuilt. `strix view` binds to `127.0.0.1` and prints a tokened link that grants access to the run, so share it carefully.\n\nSee the [viewer documentation](https://docs.strix.ai/usage/viewer) for the options and for reaching the viewer from another machine.\n\n---\n\n## Usage Examples\n\n### Basic Usage\n\n```bash\n# Scan a local codebase\nstrix --target ./app-directory\n\n# Security review of a GitHub repository\nstrix --target https://github.com/org/repo\n\n# Black-box web application assessment\nstrix --target https://your-app.com\n```\n\n### API Testing (OpenAPI / Swagger / Postman)\n\nPoint Strix at an API contract and it tests every declared endpoint instead of\nhaving to discover them by crawling. Pair the spec with the live base URL so the\nagent knows where to send traffic:\n\n```bash\n# OpenAPI / Swagger file, Postman export, or a live collection by id\nstrix --target ./openapi.yaml --target https://api.your-app.com\nstrix --target postman://<collection-uuid> --target https://api.your-app.com\n```\n\n\n### Advanced Testing Scenarios\n\n```bash\n# Grey-box authenticated testing\nstrix --target https://your-app.com --instruction \"Perform authenticated testing using credentials: user:pass\"\n\n# Multi-target testing (source code + deployed app)\nstrix -t https://github.com/org/app -t https://your-app.com\n\n# Targets from a file, one target per non-empty, non-comment line\nstrix --target-list ./targets.txt\n```\n\nSee the [CLI reference](https://docs.strix.ai/usage/cli) for every option, including scan modes, diff scope, instruction files, and budgets.\n\n### Headless Mode\n\nRun Strix programmatically without interactive UI using the `-n/--non-interactive` flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found.\n\n```bash\nstrix -n --target https://your-app.com\n```\n\n### CI/CD (GitHub Actions)\n\nStrix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow:\n\n```yaml\nname: strix-penetration-test\n\non:\n  pull_request:\n\njobs:\n  security-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Install Strix\n        run: curl -sSL https://strix.ai/install | bash\n\n      - name: Run Strix\n        env:\n          STRIX_LLM: ${{ secrets.STRIX_LLM }}\n          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}\n\n        run: strix -n -t ./ --scan-mode quick\n```\n\n> [!TIP]\n> In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the\n> checkout above fetches full history. See the\n> [CI/CD documentation](https://docs.strix.ai/integrations/github-actions) for the details.\n\n### Configuration\n\n```bash\nexport STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway\n# export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter\nexport LLM_API_KEY=\"your-api-key\"\n\n# Optional\nexport LLM_API_BASE=\"your-api-base-url\"  # if using a local model, e.g. Ollama, LMStudio\n```\n\n> [!NOTE]\n> Strix automatically saves your configuration to `~/.strix/cli-config.json`, so you don't have to re-enter it on every run.\n> See the [configuration reference](https://docs.strix.ai/advanced/configuration) for every environment variable.\n\n#### Sign in with a ChatGPT subscription\n\nInstead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription:\n\n```bash\nstrix auth login chatgpt             # sign in with your ChatGPT account\nexport STRIX_LLM=\"chatgpt/gpt-5.4\"   # chatgpt/<model> runs on the subscription\nstrix auth status                    # show the active sign-in, or logout to forget it\n```\n\n#### Use the managed platform: `strix cloud`\n\nRun scans on [app.strix.ai](https://app.strix.ai) from the terminal, without Docker or an LLM key:\n\n```bash\nstrix cloud login                                  # browser sign-in, one credential per install\nstrix cloud scans start --source . --yes --wait    # scan local code, approving the upload\nstrix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait\nstrix cloud vulns list --severity critical\n```\n\nEvery [REST API](https://docs.app.strix.ai) operation has a matching `strix cloud <resource> <verb>` command. Run `strix cloud` to list the resources, and add `help` to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass `--json`. Binary downloads are the exception: redirect the raw bytes, or combine `--output FILE --json` for download metadata.\n\nSee the [cloud CLI documentation](https://docs.strix.ai/cloud/cli) for scopes, workspaces, billing, and source-upload options.\n\n#### Connect your own MCP servers\n\nStrix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create `~/.strix/mcp-servers.json` with a JSON list of local `stdio` servers or remote `http` servers:\n\n```json\n[\n  {\n    \"name\": \"github\",\n    \"transport\": \"http\",\n    \"url\": \"https://api.githubcopilot.com/mcp/\",\n    \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" },\n    \"allowed_tools\": [\"list_issues\"]\n  }\n]\n```\n\nEach server's tools are namespaced by `name`, for example `github_list_issues`. See the [MCP documentation](https://docs.strix.ai/integrations/mcp) for the full schema, tool filtering, and `stdio` servers.\n\n**Recommended models for best results:**\n\n- [Z.ai GLM-5.3 on Vercel AI Gateway](https://vercel.com/ai-gateway/models/glm-5.3) - `vercel_ai_gateway/zai/glm-5.3` (recommended)\n- [Z.ai GLM-5.3 on OpenRouter](https://openrouter.ai/z-ai/glm-5.3) - `openrouter/z-ai/glm-5.3` (recommended)\n- [DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) - `openrouter/deepseek/deepseek-v4.1-flash-1017`\n- [OpenAI GPT-6.1 Sol](https://openai.com/api/) - `openai/gpt-6.1-sol` (needs [Daybreak](https://openai.com/daybreak/) access)\n- [Anthropic Claude Opus 5.5](https://claude.com/platform/api) - `anthropic/claude-opus-5-5` (needs [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) access)\n- [Google Gemini 4 Argon](https://cloud.google.com/vertex-ai) - `vertex_ai/gemini-4-argon` (needs [Fairwind](https://deepmind.google/fairwind-program/) access)\n- [DeepSeek V4 Pro](https://platform.deepseek.com) - `deepseek/deepseek-v4-pro`\n- [Moonshot Kimi K3.1 Pro](https://platform.kimi.ai) - `moonshot/kimi-k3.1-pro`\n\nSee the [LLM Providers documentation](https://docs.strix.ai/llm-providers/overview) for all supported providers including Vertex AI, Bedrock, Azure, and local models.\n\n## Documentation\n\nFull documentation is available at **[docs.strix.ai](https://docs.strix.ai)** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration.\n\n## Contributing\n\nWe welcome contributions of code, docs, and new skills - check out our [Contributing Guide](https://docs.strix.ai/contributing) to get started or open a [pull request](https://github.com/usestrix/strix/pulls)/[issue](https://github.com/usestrix/strix/issues).\n\n## Join Our Community\n\nHave questions? Found a bug? Want to contribute? **[Join our Discord!](https://discord.gg/strix-ai)**\n\n## Support the Project\n\n**Love Strix?** Give us a ⭐ on GitHub!\n\n## Acknowledgements\n\nStrix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm), [Caido](https://github.com/caido/caido), [Nuclei](https://github.com/projectdiscovery/nuclei), [Playwright](https://github.com/microsoft/playwright), and [Bubble Tea](https://github.com/charmbracelet/bubbletea). Huge thanks to their maintainers!\n\n\n> [!WARNING]\n> **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions.\n> You alone are responsible for obtaining authorization and complying with the law. Strix is provided \"as is\" with no warranty or liability for misuse.\n\n</div>\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md",
+        "content": "# Contributing to Strix\n\nThank you for your interest in contributing to Strix! This guide will help you get started with development and contributions.\n\n## 🚀 Development Setup\n\n### Prerequisites\n\n- Python 3.12+\n- Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts)\n- Docker (running)\n- [uv](https://docs.astral.sh/uv/) (for dependency management)\n- Git\n\n### Local Development\n\n1. **Clone the repository**\n   ```bash\n   git clone https://github.com/usestrix/strix.git\n   cd strix\n   ```\n\n2. **Install development dependencies**\n   ```bash\n   make setup-dev\n\n   # or manually:\n   uv sync\n   uv run pre-commit install\n   ```\n\n3. **Configure your LLM provider**\n   ```bash\n   export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"   # or vercel_ai_gateway/zai/glm-5.3\n   export LLM_API_KEY=\"your-api-key\"\n   ```\n\n4. **Run Strix in development mode**\n   ```bash\n   uv run strix --target https://example.com\n   ```\n\n## 📚 Contributing Skills\n\nSkills are specialized knowledge packages that enhance agent capabilities. See [strix/skills/README.md](strix/skills/README.md) for detailed guidelines.\n\n### Quick Guide\n\n1. **Choose the right category** (`/vulnerabilities`, `/frameworks`, `/technologies`, etc.)\n2. **Create a** `.md` file with your skill content\n3. **Include practical examples** - Working payloads, commands, or test cases\n4. **Provide validation methods** - How to confirm findings and avoid false positives\n5. **Submit via PR** with clear description\n\n## 🔧 Contributing Code\n\n### Pull Request Process\n\n1. **Create an issue first** - Describe the problem or feature\n2. **Fork and branch** - Work from the `main` branch\n3. **Make your changes** - Follow existing code style\n4. **Write/update tests** - Ensure coverage for new features\n5. **Run quality checks** - `make check-all` should pass\n6. **Submit PR** - Link to issue and provide context\n\n### PR Guidelines\n\n- **Clear description** - Explain what and why\n- **Small, focused changes** - One feature/fix per PR\n- **Include examples** - Show before/after behavior\n- **Update documentation** - If adding features\n- **Pass all checks** - Tests, linting, type checking\n\n### Code Style\n\n- Follow PEP 8 with 100-character line limit\n- Use type hints for all functions\n- Write docstrings for public methods\n- Keep functions focused and small\n- Use meaningful variable names\n\n## 🐛 Reporting Issues\n\nWhen reporting bugs, please include:\n\n- Python version and OS\n- Strix version\n- LLMs being used\n- Full error traceback\n- Steps to reproduce\n- Expected vs actual behavior\n\n## 💡 Feature Requests\n\nWe welcome feature ideas! Please:\n\n- Check existing issues first\n- Describe the use case clearly\n- Explain why it would benefit users\n- Consider implementation approach\n- Be open to discussion\n\n## 🖥️ Local viewer SPA\n\n`strix view` serves a prebuilt web UI whose source lives in\n`strix/interface/viewer/frontend/` (a Vite + React project) and whose built output is\ncommitted to `strix/interface/viewer/static/` and shipped in the package. End users never\nrun a JS build. If you change anything under `strix/interface/viewer/frontend/`, rebuild\nand commit the output:\n\n```bash\nmake viewer   # or: cd strix/interface/viewer/frontend && npm ci && npm run build\n```\n\nCommit both the source change and the regenerated `strix/interface/viewer/static/`.\n\n## Package builds\n\nEditable installs do not need Go; they run the TUI from source (`go run`).\n\nWheels always bundle the matching Go sidecar and are platform-specific:\n\n```bash\nmake wheel\n```\n\nThe build hook (`scripts/tui_sidecar_hook.py`) compiles the sidecar, embeds it as\n`strix/bin/strix-tui`, and assigns the current platform tag. It requires Go\n1.24.x or newer and fails rather than producing a wheel without the sidecar.\n`scripts/build.sh` and `strix.spec` are likewise strict for frozen PyInstaller\nreleases.\n\n## 🤝 Community\n\n- **Discord**: [Join our community](https://discord.gg/strix-ai)\n- **Issues**: [GitHub Issues](https://github.com/usestrix/strix/issues)\n\n## ✨ Recognition\n\nWe value all contributions! Contributors will be:\n- Listed in release notes\n- Thanked in our Discord\n- Added to contributors list (coming soon)\n\n---\n\n**Questions?** Reach out on [Discord](https://discord.gg/strix-ai) or create an issue. We're here to help!\n",
+        "bytes": 4282,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/usestrix/strix/main/docs/README.md",
+        "content": "# Strix Documentation\n\nDocumentation source files for Strix, powered by [Mintlify](https://mintlify.com).\n\n## Local Preview\n\n```bash\nnpm i -g mintlify\ncd docs && mintlify dev\n```\n",
+        "bytes": 179,
+        "truncated": false
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/usestrix/strix/main/LICENSE",
+        "content": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright 2025 OmniSecure Inc.\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n",
+        "bytes": 11345,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Strix",
+        "level": 1,
+        "markdown": "### The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app’s vulnerabilities.\n\n<br/>\n\n\n<a href=\"https://docs.strix.ai\"><img src=\"https://img.shields.io/badge/Docs-docs.strix.ai-2b9246?style=for-the-badge&logo=gitbook&logoColor=white\" alt=\"Docs\"></a>\n<a href=\"https://strix.ai\"><img src=\"https://img.shields.io/badge/Website-strix.ai-f0f0f0?style=for-the-badge&logoColor=000000\" alt=\"Website\"></a>\n[![](https://dcbadge.limes.pink/api/server/strix-ai)](https://discord.gg/strix-ai)\n\n<a href=\"https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=badge_cloud\"><img src=\"https://img.shields.io/badge/Strix%20Cloud-app.strix.ai-2b9246?style=for-the-badge&logoColor=white\" alt=\"Strix Cloud\"></a>\n<a href=\"https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=badge_demo\"><img src=\"https://img.shields.io/badge/Try%20Strix%20Enterprise-555555?style=for-the-badge&logoColor=white\" alt=\"Try Strix Enterprise\"></a>\n\n<a href=\"https://github.com/usestrix/strix\"><img src=\"https://img.shields.io/github/stars/usestrix/strix?style=flat-square\" alt=\"GitHub Stars\"></a>\n<a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache%202.0-3b82f6?style=flat-square\" alt=\"License\"></a>\n<a href=\"https://pypi.org/project/strix-agent/\"><img src=\"https://img.shields.io/pypi/v/strix-agent?style=flat-square\" alt=\"PyPI Version\"></a>\n\n\n<a href=\"https://discord.gg/strix-ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/Discord.png\" height=\"40\" alt=\"Join Discord\"></a>\n<a href=\"https://x.com/strix_ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/X.png\" height=\"40\" alt=\"Follow on X\"></a>\n\n\n<a href=\"https://trendshift.io/repositories/15362?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15362\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15362/weekly\" alt=\"usestrix%2Fstrix | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/15362\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/15362\" alt=\"usestrix/strix | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n</div>\n\n\n> [!TIP]\n> **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - [Get started with no setup required](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=tip_ci).\n\n---\n\n\n## Strix Overview\n\nStrix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools.\n\n**Key Capabilities:**\n\n- **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box\n- **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale\n- **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners\n- **Developer‑first CLI** - actionable findings with remediation guidance\n- **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports\n\n\n<br>\n\n\n<div align=\"center\">\n  <a href=\"https://strix.ai\">\n    <img src=\".github/screenshot.png\" alt=\"Strix Demo\" width=\"1000\" style=\"border-radius: 16px;\">\n  </a>\n</div>\n\n\n## Use Cases\n\n- **Application Security Testing** - Detect and validate critical vulnerabilities in your applications\n- **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports\n- **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting\n- **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production\n\n## 🚀 Quick Start\n\n**Prerequisites:**\n- Docker (running)\n- An LLM API key from any [supported provider](https://docs.strix.ai/llm-providers/overview) (OpenAI, Anthropic, Google, etc.)\n\n### Installation & First Scan\n\n```bash",
+        "plainText": "### The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app’s vulnerabilities. > [!TIP] > **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - Get started with no setup required. --- ## Strix Overview Strix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools. **Key Capabilities:** - **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box - **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale - **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners - **Developer‑first CLI** - actionable findings with remediation guidance - **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports ## Use Cases - **Application Security Testing** - Detect and validate critical vulnerabilities in your applications - **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports - **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting - **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production ## 🚀 Quick Start **Prerequisites:** - Docker (running) - An LLM API key from any supported provider (OpenAI, Anthropic, Google, etc.) ### Installation & First Scan bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app’s vulnerabilities.",
+        "level": 3,
+        "markdown": "<br/>\n\n\n<a href=\"https://docs.strix.ai\"><img src=\"https://img.shields.io/badge/Docs-docs.strix.ai-2b9246?style=for-the-badge&logo=gitbook&logoColor=white\" alt=\"Docs\"></a>\n<a href=\"https://strix.ai\"><img src=\"https://img.shields.io/badge/Website-strix.ai-f0f0f0?style=for-the-badge&logoColor=000000\" alt=\"Website\"></a>\n[![](https://dcbadge.limes.pink/api/server/strix-ai)](https://discord.gg/strix-ai)\n\n<a href=\"https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=badge_cloud\"><img src=\"https://img.shields.io/badge/Strix%20Cloud-app.strix.ai-2b9246?style=for-the-badge&logoColor=white\" alt=\"Strix Cloud\"></a>\n<a href=\"https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=badge_demo\"><img src=\"https://img.shields.io/badge/Try%20Strix%20Enterprise-555555?style=for-the-badge&logoColor=white\" alt=\"Try Strix Enterprise\"></a>\n\n<a href=\"https://github.com/usestrix/strix\"><img src=\"https://img.shields.io/github/stars/usestrix/strix?style=flat-square\" alt=\"GitHub Stars\"></a>\n<a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache%202.0-3b82f6?style=flat-square\" alt=\"License\"></a>\n<a href=\"https://pypi.org/project/strix-agent/\"><img src=\"https://img.shields.io/pypi/v/strix-agent?style=flat-square\" alt=\"PyPI Version\"></a>\n\n\n<a href=\"https://discord.gg/strix-ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/Discord.png\" height=\"40\" alt=\"Join Discord\"></a>\n<a href=\"https://x.com/strix_ai\"><img src=\"https://github.com/usestrix/.github/raw/main/imgs/X.png\" height=\"40\" alt=\"Follow on X\"></a>\n\n\n<a href=\"https://trendshift.io/repositories/15362?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15362\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15362/weekly\" alt=\"usestrix%2Fstrix | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/15362\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/15362\" alt=\"usestrix/strix | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n</div>\n\n\n> [!TIP]\n> **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - [Get started with no setup required](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=tip_ci).\n\n---",
+        "plainText": "> [!TIP] > **New!** Strix integrates seamlessly with GitHub Actions and CI/CD pipelines. Automatically scan for vulnerabilities on every pull request and block insecure code before it reaches production - Get started with no setup required. ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Strix Overview",
+        "level": 2,
+        "markdown": "Strix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools.\n\n**Key Capabilities:**\n\n- **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box\n- **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale\n- **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners\n- **Developer‑first CLI** - actionable findings with remediation guidance\n- **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports\n\n\n<br>\n\n\n<div align=\"center\">\n  <a href=\"https://strix.ai\">\n    <img src=\".github/screenshot.png\" alt=\"Strix Demo\" width=\"1000\" style=\"border-radius: 16px;\">\n  </a>\n</div>",
+        "plainText": "Strix are autonomous AI penetration testing agents that act just like real hackers - they run your code dynamically, find vulnerabilities, and validate them through actual proofs-of-concept. Built for developers and security teams who need fast, accurate security testing without the overhead of manual pentesting or the false positives of static analysis tools. **Key Capabilities:** - **Full pentesting toolkit** - reconnaissance, exploitation, and validation out of the box - **Multi-agent orchestration** - teams of AI pentesters that collaborate and scale - **Real exploit validation** - working PoCs, not false positives like legacy vulnerability scanners - **Developer‑first CLI** - actionable findings with remediation guidance - **Auto‑fix & reporting** - generate patches and compliance-ready pentest reports",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Use Cases",
+        "level": 2,
+        "markdown": "- **Application Security Testing** - Detect and validate critical vulnerabilities in your applications\n- **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports\n- **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting\n- **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production",
+        "plainText": "- **Application Security Testing** - Detect and validate critical vulnerabilities in your applications - **Rapid Penetration Testing** - Get penetration tests done in hours, not weeks, with compliance reports - **Bug Bounty Automation** - Automate bug bounty research and generate PoCs for faster reporting - **CI/CD Integration** - Run tests in CI/CD to block vulnerabilities before reaching production",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "🚀 Quick Start",
+        "level": 2,
+        "markdown": "**Prerequisites:**\n- Docker (running)\n- An LLM API key from any [supported provider](https://docs.strix.ai/llm-providers/overview) (OpenAI, Anthropic, Google, etc.)\n\n### Installation & First Scan\n\n```bash",
+        "plainText": "**Prerequisites:** - Docker (running) - An LLM API key from any supported provider (OpenAI, Anthropic, Google, etc.) ### Installation & First Scan bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Installation & First Scan",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Install Strix",
+        "level": 1,
+        "markdown": "curl -sSL https://strix.ai/install | bash",
+        "plainText": "curl -sSL https://strix.ai/install | bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Configure your AI provider",
+        "level": 1,
+        "markdown": "export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway",
+        "plainText": "export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\" # Vercel AI Gateway",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter",
+        "level": 1,
+        "markdown": "export LLM_API_KEY=\"your-api-key\"",
+        "plainText": "export LLM_API_KEY=\"your-api-key\"",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Run your first security assessment",
+        "level": 1,
+        "markdown": "strix --target ./app-directory\n```\n\n> [!NOTE]\n> First run automatically pulls the sandbox Docker image. Results are saved to `strix_runs/<run-name>`\n\n### Updating\n\n```bash",
+        "plainText": "strix --target ./app-directory > [!NOTE] > First run automatically pulls the sandbox Docker image. Results are saved to strix_runs/ ### Updating bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Updating",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Self-update the standalone binary to the latest release",
+        "level": 1,
+        "markdown": "strix --update",
+        "plainText": "strix --update",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "...or re-run the installer",
+        "level": 1,
+        "markdown": "curl -sSL https://strix.ai/install | bash\n```\n\nInstalled with pipx, uv, or pip? `strix --update` prints the matching upgrade command instead (`pipx upgrade strix-agent`, `uv tool upgrade strix-agent`, `pip install --upgrade strix-agent`). Strix also shows a notice with the right command when a new version is available.\n\n---\n\n## Ways to Run Strix\n\n- **Open Source** - free, runs locally with Docker and your own LLM key. [Quick Start](https://docs.strix.ai/quickstart)\n- **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. [Run a pentest →](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=table_cloud)\n- **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. [Try Strix Enterprise →](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=table_demo)\n\n---\n\n## ☁️ Strix Cloud\n\nTry the Strix full-stack penetration testing platform at **[app.strix.ai](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=cloud_heading)** - sign up for free, connect your repos and domains, and launch a pentest in minutes.\n\n- **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps\n- **One-click autofix** - AI-generated security patches as ready-to-merge pull requests\n- **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments\n- **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines\n- **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time\n\n[**Run a pentest →**](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=cloud_cta)\n\n## 🏢 Enterprise\n\nGet the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment.\n\n[**Try Strix Enterprise →**](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=enterprise_cta)\n\n---\n\n## 🤖 Use Strix from Your Coding Agent\n\nStrix is agent-ready. Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests, fix findings, and set up CI scanning:\n\n```bash\nnpx skills add usestrix/strix\n```\n\nThis installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine.\n\nSee [`AGENTS.md`](AGENTS.md) for the quick reference, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) for the CLI, and [docs.app.strix.ai](https://docs.app.strix.ai) for the API.\n\n---\n\n## ✨ Features\n\n### Agentic Pentesting Tools\n\nStrix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers:\n\n- **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido\n- **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows\n- **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation\n- **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits\n- **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting\n- **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing\n- **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification\n\n### Comprehensive Vulnerability Scanner\n\nStrix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond:\n\n- **Broken Access Control** - IDOR, privilege escalation, auth bypass\n- **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI\n- **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE\n- **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF\n- **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass\n- **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors\n- **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues\n- **API Security** - Broken authentication, mass assignment, rate limiting bypass\n\n### Graph of Agents (Multi-Agent Pentesting)\n\nAdvanced multi-agent orchestration for comprehensive automated penetration testing:\n\n- **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation\n- **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage\n- **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team\n\n---\n\n## 🖥️ Local Web Viewer\n\nEvery scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command:\n\n```bash",
+        "plainText": "curl -sSL https://strix.ai/install | bash Installed with pipx, uv, or pip? strix --update prints the matching upgrade command instead (pipx upgrade strix-agent, uv tool upgrade strix-agent, pip install --upgrade strix-agent). Strix also shows a notice with the right command when a new version is available. --- ## Ways to Run Strix - **Open Source** - free, runs locally with Docker and your own LLM key. Quick Start - **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. Run a pentest → - **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. Try Strix Enterprise → --- ## ☁️ Strix Cloud Try the Strix full-stack penetration testing platform at **app.strix.ai** - sign up for free, connect your repos and domains, and launch a pentest in minutes. - **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps - **One-click autofix** - AI-generated security patches as ready-to-merge pull requests - **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments - **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines - **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time **Run a pentest →** ## 🏢 Enterprise Get the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment. **Try Strix Enterprise →** --- ## 🤖 Use Strix from Your Coding Agent Strix is agent-ready. Give Claude Code, Cursor, Codex, or any SKILL.md-compatible agent the ability to run pentests, fix findings, and set up CI scanning: bash npx skills add usestrix/strix This installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine. See AGENTS.md for the quick reference, docs.strix.ai/llms.txt for the CLI, and docs.app.strix.ai for the API. --- ## ✨ Features ### Agentic Pentesting Tools Strix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers: - **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido - **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows - **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation - **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits - **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting - **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing - **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification ### Comprehensive Vulnerability Scanner Strix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond: - **Broken Access Control** - IDOR, privilege escalation, auth bypass - **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI - **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE - **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF - **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass - **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors - **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues - **API Security** - Broken authentication, mass assignment, rate limiting bypass ### Graph of Agents (Multi-Agent Pentesting) Advanced multi-agent orchestration for comprehensive automated penetration testing: - **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation - **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage - **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team --- ## 🖥️ Local Web Viewer Every scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command: bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Ways to Run Strix",
+        "level": 2,
+        "markdown": "- **Open Source** - free, runs locally with Docker and your own LLM key. [Quick Start](https://docs.strix.ai/quickstart)\n- **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. [Run a pentest →](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=table_cloud)\n- **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. [Try Strix Enterprise →](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=table_demo)\n\n---",
+        "plainText": "- **Open Source** - free, runs locally with Docker and your own LLM key. Quick Start - **Strix Cloud** - no setup, validated findings, one-click autofix, and PR reviews. Run a pentest → - **Enterprise** - SSO, compliance-ready reports, VPC or self-hosted deployment. Try Strix Enterprise → ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "☁️ Strix Cloud",
+        "level": 2,
+        "markdown": "Try the Strix full-stack penetration testing platform at **[app.strix.ai](https://app.strix.ai?utm_source=github&utm_medium=readme&utm_content=cloud_heading)** - sign up for free, connect your repos and domains, and launch a pentest in minutes.\n\n- **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps\n- **One-click autofix** - AI-generated security patches as ready-to-merge pull requests\n- **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments\n- **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines\n- **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time\n\n[**Run a pentest →**](https://app.strix.ai?intent=pentest&utm_source=github&utm_medium=readme&utm_content=cloud_cta)",
+        "plainText": "Try the Strix full-stack penetration testing platform at **app.strix.ai** - sign up for free, connect your repos and domains, and launch a pentest in minutes. - **Validated findings with PoCs** - every vulnerability includes a working proof-of-concept exploit and reproduction steps - **One-click autofix** - AI-generated security patches as ready-to-merge pull requests - **Continuous pentesting** - always-on vulnerability scanning that keeps pace with your deployments - **DevSecOps integrations** - GitHub, GitLab, Bitbucket, Slack, Jira, Linear, and CI/CD pipelines - **Continuous learning** - AI that builds on past findings, adapts to your codebase, and reduces false positives over time **Run a pentest →**",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "🏢 Enterprise",
+        "level": 2,
+        "markdown": "Get the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment.\n\n[**Try Strix Enterprise →**](https://strix.ai/demo?utm_source=github&utm_medium=readme&utm_content=enterprise_cta)\n\n---",
+        "plainText": "Get the same Strix experience with enterprise-grade controls: SSO (SAML/OIDC), custom compliance-ready penetration testing reports (SOC 2, ISO 27001, PCI DSS), dedicated support and SLA, custom deployment options (VPC or self-hosted), BYOK model support, and tailored AI pentesting agents optimized for your environment. **Try Strix Enterprise →** ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "🤖 Use Strix from Your Coding Agent",
+        "level": 2,
+        "markdown": "Strix is agent-ready. Give Claude Code, Cursor, Codex, or any [SKILL.md-compatible](https://agentskills.io) agent the ability to run pentests, fix findings, and set up CI scanning:\n\n```bash\nnpx skills add usestrix/strix\n```\n\nThis installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine.\n\nSee [`AGENTS.md`](AGENTS.md) for the quick reference, [docs.strix.ai/llms.txt](https://docs.strix.ai/llms.txt) for the CLI, and [docs.app.strix.ai](https://docs.app.strix.ai) for the API.\n\n---",
+        "plainText": "Strix is agent-ready. Give Claude Code, Cursor, Codex, or any SKILL.md-compatible agent the ability to run pentests, fix findings, and set up CI scanning: bash npx skills add usestrix/strix This installs nine skills for running pentests, fixing findings, and CI scanning, against code, web apps, APIs, and the OWASP Top 10. Agents can use the local CLI or the managed cloud with the same engine. See AGENTS.md for the quick reference, docs.strix.ai/llms.txt for the CLI, and docs.app.strix.ai for the API. ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "✨ Features",
+        "level": 2,
+        "markdown": "### Agentic Pentesting Tools\n\nStrix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers:\n\n- **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido\n- **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows\n- **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation\n- **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits\n- **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting\n- **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing\n- **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification\n\n### Comprehensive Vulnerability Scanner\n\nStrix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond:\n\n- **Broken Access Control** - IDOR, privilege escalation, auth bypass\n- **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI\n- **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE\n- **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF\n- **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass\n- **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors\n- **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues\n- **API Security** - Broken authentication, mass assignment, rate limiting bypass\n\n### Graph of Agents (Multi-Agent Pentesting)\n\nAdvanced multi-agent orchestration for comprehensive automated penetration testing:\n\n- **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation\n- **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage\n- **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team\n\n---",
+        "plainText": "### Agentic Pentesting Tools Strix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers: - **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido - **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows - **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation - **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits - **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting - **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing - **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification ### Comprehensive Vulnerability Scanner Strix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond: - **Broken Access Control** - IDOR, privilege escalation, auth bypass - **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI - **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE - **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF - **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass - **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors - **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues - **API Security** - Broken authentication, mass assignment, rate limiting bypass ### Graph of Agents (Multi-Agent Pentesting) Advanced multi-agent orchestration for comprehensive automated penetration testing: - **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation - **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage - **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Agentic Pentesting Tools",
+        "level": 3,
+        "markdown": "Strix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers:\n\n- **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido\n- **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows\n- **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation\n- **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits\n- **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting\n- **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing\n- **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification",
+        "plainText": "Strix agents come equipped with a comprehensive offensive security toolkit - the same tools used by professional penetration testers and ethical hackers: - **HTTP Interception Proxy** - Full request/response manipulation and analysis with Caido - **Browser Exploitation** - Automated browser for testing XSS, CSRF, clickjacking, and auth bypass flows - **Shell & Command Execution** - Interactive terminal for exploit development and post-exploitation - **Custom Exploit Runtime** - Python sandbox for writing and validating proof-of-concept exploits - **Reconnaissance & OSINT** - Automated attack surface mapping, subdomain enumeration, and fingerprinting - **Static & Dynamic Code Analysis** - SAST + DAST capabilities for comprehensive application security testing - **Vulnerability Knowledge Base** - Structured findings with CVSS scoring and OWASP classification",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Comprehensive Vulnerability Scanner",
+        "level": 3,
+        "markdown": "Strix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond:\n\n- **Broken Access Control** - IDOR, privilege escalation, auth bypass\n- **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI\n- **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE\n- **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF\n- **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass\n- **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors\n- **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues\n- **API Security** - Broken authentication, mass assignment, rate limiting bypass",
+        "plainText": "Strix identifies, validates, and exploits a wide range of security vulnerabilities across the OWASP Top 10 and beyond: - **Broken Access Control** - IDOR, privilege escalation, auth bypass - **Injection Attacks** - SQL injection, NoSQL injection, OS command injection, SSTI - **Server-Side Vulnerabilities** - SSRF, XXE, insecure deserialization, RCE - **Client-Side Attacks** - XSS (stored/reflected/DOM), prototype pollution, CSRF - **Business Logic Flaws** - Race conditions, payment manipulation, workflow bypass - **Authentication & Session** - JWT attacks, session fixation, credential stuffing vectors - **Infrastructure & Cloud** - Misconfigurations, exposed services, cloud security issues - **API Security** - Broken authentication, mass assignment, rate limiting bypass",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Graph of Agents (Multi-Agent Pentesting)",
+        "level": 3,
+        "markdown": "Advanced multi-agent orchestration for comprehensive automated penetration testing:\n\n- **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation\n- **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage\n- **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team\n\n---",
+        "plainText": "Advanced multi-agent orchestration for comprehensive automated penetration testing: - **Distributed Pentesting** - Specialized AI agents for recon, exploitation, and post-exploitation - **Scalable Security Testing** - Parallel execution across multiple targets for fast, comprehensive coverage - **Dynamic Coordination** - Agents share discoveries, chain vulnerabilities, and collaborate like a red team ---",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "🖥️ Local Web Viewer",
+        "level": 2,
+        "markdown": "Every scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command:\n\n```bash",
+        "plainText": "Every scan writes its results to disk as it runs. Bring them up in a local dashboard with a single command: bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Open the most recent run",
+        "level": 1,
+        "markdown": "strix view",
+        "plainText": "strix view",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "...or open a specific run by name",
+        "level": 1,
+        "markdown": "strix view my-run-name",
+        "plainText": "strix view my-run-name",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Expose the viewer on all IPv4 interfaces at a fixed port",
+        "level": 1,
+        "markdown": "strix view --host 0.0.0.0 --port 8080 --no-open\n```\n\nThe dashboard shows the findings, a live map of the agent team, and past runs. Nothing leaves your machine, and the UI ships prebuilt. `strix view` binds to `127.0.0.1` and prints a tokened link that grants access to the run, so share it carefully.\n\nSee the [viewer documentation](https://docs.strix.ai/usage/viewer) for the options and for reaching the viewer from another machine.\n\n---\n\n## Usage Examples\n\n### Basic Usage\n\n```bash",
+        "plainText": "strix view --host 0.0.0.0 --port 8080 --no-open The dashboard shows the findings, a live map of the agent team, and past runs. Nothing leaves your machine, and the UI ships prebuilt. strix view binds to 127.0.0.1 and prints a tokened link that grants access to the run, so share it carefully. See the viewer documentation for the options and for reaching the viewer from another machine. --- ## Usage Examples ### Basic Usage bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Usage Examples",
+        "level": 2,
+        "markdown": "### Basic Usage\n\n```bash",
+        "plainText": "### Basic Usage bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Basic Usage",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Scan a local codebase",
+        "level": 1,
+        "markdown": "strix --target ./app-directory",
+        "plainText": "strix --target ./app-directory",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Security review of a GitHub repository",
+        "level": 1,
+        "markdown": "strix --target https://github.com/org/repo",
+        "plainText": "strix --target https://github.com/org/repo",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Black-box web application assessment",
+        "level": 1,
+        "markdown": "strix --target https://your-app.com\n```\n\n### API Testing (OpenAPI / Swagger / Postman)\n\nPoint Strix at an API contract and it tests every declared endpoint instead of\nhaving to discover them by crawling. Pair the spec with the live base URL so the\nagent knows where to send traffic:\n\n```bash",
+        "plainText": "strix --target https://your-app.com ### API Testing (OpenAPI / Swagger / Postman) Point Strix at an API contract and it tests every declared endpoint instead of having to discover them by crawling. Pair the spec with the live base URL so the agent knows where to send traffic: bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "API Testing (OpenAPI / Swagger / Postman)",
+        "level": 3,
+        "markdown": "Point Strix at an API contract and it tests every declared endpoint instead of\nhaving to discover them by crawling. Pair the spec with the live base URL so the\nagent knows where to send traffic:\n\n```bash",
+        "plainText": "Point Strix at an API contract and it tests every declared endpoint instead of having to discover them by crawling. Pair the spec with the live base URL so the agent knows where to send traffic: bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "OpenAPI / Swagger file, Postman export, or a live collection by id",
+        "level": 1,
+        "markdown": "strix --target ./openapi.yaml --target https://api.your-app.com\nstrix --target postman://<collection-uuid> --target https://api.your-app.com\n```\n\n\n### Advanced Testing Scenarios\n\n```bash",
+        "plainText": "strix --target ./openapi.yaml --target https://api.your-app.com strix --target postman:// --target https://api.your-app.com ### Advanced Testing Scenarios bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Advanced Testing Scenarios",
+        "level": 3,
+        "markdown": "```bash",
+        "plainText": "bash",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Grey-box authenticated testing",
+        "level": 1,
+        "markdown": "strix --target https://your-app.com --instruction \"Perform authenticated testing using credentials: user:pass\"",
+        "plainText": "strix --target https://your-app.com --instruction \"Perform authenticated testing using credentials: user:pass\"",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Multi-target testing (source code + deployed app)",
+        "level": 1,
+        "markdown": "strix -t https://github.com/org/app -t https://your-app.com",
+        "plainText": "strix -t https://github.com/org/app -t https://your-app.com",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Targets from a file, one target per non-empty, non-comment line",
+        "level": 1,
+        "markdown": "strix --target-list ./targets.txt\n```\n\nSee the [CLI reference](https://docs.strix.ai/usage/cli) for every option, including scan modes, diff scope, instruction files, and budgets.\n\n### Headless Mode\n\nRun Strix programmatically without interactive UI using the `-n/--non-interactive` flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found.\n\n```bash\nstrix -n --target https://your-app.com\n```\n\n### CI/CD (GitHub Actions)\n\nStrix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow:\n\n```yaml\nname: strix-penetration-test\n\non:\n  pull_request:\n\njobs:\n  security-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Install Strix\n        run: curl -sSL https://strix.ai/install | bash\n\n      - name: Run Strix\n        env:\n          STRIX_LLM: ${{ secrets.STRIX_LLM }}\n          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}\n\n        run: strix -n -t ./ --scan-mode quick\n```\n\n> [!TIP]\n> In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the\n> checkout above fetches full history. See the\n> [CI/CD documentation](https://docs.strix.ai/integrations/github-actions) for the details.\n\n### Configuration\n\n```bash\nexport STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway",
+        "plainText": "strix --target-list ./targets.txt See the CLI reference for every option, including scan modes, diff scope, instruction files, and budgets. ### Headless Mode Run Strix programmatically without interactive UI using the -n/--non-interactive flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found. bash strix -n --target https://your-app.com ### CI/CD (GitHub Actions) Strix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow: yaml name: strix-penetration-test on: pull_request: jobs: security-scan: runs-on: ubuntu-latest steps: - uses: actions/checkout@v6 with: fetch-depth: 0 - name: Install Strix run: curl -sSL https://strix.ai/install | bash - name: Run Strix env: STRIX_LLM: ${{ secrets.STRIX_LLM }} LLM_API_KEY: ${{ secrets.LLM_API_KEY }} run: strix -n -t ./ --scan-mode quick > [!TIP] > In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the > checkout above fetches full history. See the > CI/CD documentation for the details. ### Configuration bash export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\" # Vercel AI Gateway",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Headless Mode",
+        "level": 3,
+        "markdown": "Run Strix programmatically without interactive UI using the `-n/--non-interactive` flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found.\n\n```bash\nstrix -n --target https://your-app.com\n```",
+        "plainText": "Run Strix programmatically without interactive UI using the -n/--non-interactive flag - perfect for servers and automated jobs. The CLI prints real-time vulnerability findings and the final report before exiting. Exits with non-zero code when vulnerabilities are found. bash strix -n --target https://your-app.com",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "CI/CD (GitHub Actions)",
+        "level": 3,
+        "markdown": "Strix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow:\n\n```yaml\nname: strix-penetration-test\n\non:\n  pull_request:\n\njobs:\n  security-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Install Strix\n        run: curl -sSL https://strix.ai/install | bash\n\n      - name: Run Strix\n        env:\n          STRIX_LLM: ${{ secrets.STRIX_LLM }}\n          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}\n\n        run: strix -n -t ./ --scan-mode quick\n```\n\n> [!TIP]\n> In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the\n> checkout above fetches full history. See the\n> [CI/CD documentation](https://docs.strix.ai/integrations/github-actions) for the details.",
+        "plainText": "Strix can be added to your pipeline to run a security test on pull requests with a lightweight GitHub Actions workflow: yaml name: strix-penetration-test on: pull_request: jobs: security-scan: runs-on: ubuntu-latest steps: - uses: actions/checkout@v6 with: fetch-depth: 0 - name: Install Strix run: curl -sSL https://strix.ai/install | bash - name: Run Strix env: STRIX_LLM: ${{ secrets.STRIX_LLM }} LLM_API_KEY: ${{ secrets.LLM_API_KEY }} run: strix -n -t ./ --scan-mode quick > [!TIP] > In CI pull request runs, Strix automatically scopes quick reviews to changed files, which is why the > checkout above fetches full history. See the > CI/CD documentation for the details.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Configuration",
+        "level": 3,
+        "markdown": "```bash\nexport STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway",
+        "plainText": "bash export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\" # Vercel AI Gateway",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter",
+        "level": 1,
+        "markdown": "export LLM_API_KEY=\"your-api-key\"",
+        "plainText": "export LLM_API_KEY=\"your-api-key\"",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Optional",
+        "level": 1,
+        "markdown": "export LLM_API_BASE=\"your-api-base-url\"  # if using a local model, e.g. Ollama, LMStudio\n```\n\n> [!NOTE]\n> Strix automatically saves your configuration to `~/.strix/cli-config.json`, so you don't have to re-enter it on every run.\n> See the [configuration reference](https://docs.strix.ai/advanced/configuration) for every environment variable.\n\n#### Sign in with a ChatGPT subscription\n\nInstead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription:\n\n```bash\nstrix auth login chatgpt             # sign in with your ChatGPT account\nexport STRIX_LLM=\"chatgpt/gpt-5.4\"   # chatgpt/<model> runs on the subscription\nstrix auth status                    # show the active sign-in, or logout to forget it\n```\n\n#### Use the managed platform: `strix cloud`\n\nRun scans on [app.strix.ai](https://app.strix.ai) from the terminal, without Docker or an LLM key:\n\n```bash\nstrix cloud login                                  # browser sign-in, one credential per install\nstrix cloud scans start --source . --yes --wait    # scan local code, approving the upload\nstrix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait\nstrix cloud vulns list --severity critical\n```\n\nEvery [REST API](https://docs.app.strix.ai) operation has a matching `strix cloud <resource> <verb>` command. Run `strix cloud` to list the resources, and add `help` to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass `--json`. Binary downloads are the exception: redirect the raw bytes, or combine `--output FILE --json` for download metadata.\n\nSee the [cloud CLI documentation](https://docs.strix.ai/cloud/cli) for scopes, workspaces, billing, and source-upload options.\n\n#### Connect your own MCP servers\n\nStrix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create `~/.strix/mcp-servers.json` with a JSON list of local `stdio` servers or remote `http` servers:\n\n```json\n[\n  {\n    \"name\": \"github\",\n    \"transport\": \"http\",\n    \"url\": \"https://api.githubcopilot.com/mcp/\",\n    \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" },\n    \"allowed_tools\": [\"list_issues\"]\n  }\n]\n```\n\nEach server's tools are namespaced by `name`, for example `github_list_issues`. See the [MCP documentation](https://docs.strix.ai/integrations/mcp) for the full schema, tool filtering, and `stdio` servers.\n\n**Recommended models for best results:**\n\n- [Z.ai GLM-5.3 on Vercel AI Gateway](https://vercel.com/ai-gateway/models/glm-5.3) - `vercel_ai_gateway/zai/glm-5.3` (recommended)\n- [Z.ai GLM-5.3 on OpenRouter](https://openrouter.ai/z-ai/glm-5.3) - `openrouter/z-ai/glm-5.3` (recommended)\n- [DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) - `openrouter/deepseek/deepseek-v4.1-flash-1017`\n- [OpenAI GPT-6.1 Sol](https://openai.com/api/) - `openai/gpt-6.1-sol` (needs [Daybreak](https://openai.com/daybreak/) access)\n- [Anthropic Claude Opus 5.5](https://claude.com/platform/api) - `anthropic/claude-opus-5-5` (needs [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) access)\n- [Google Gemini 4 Argon](https://cloud.google.com/vertex-ai) - `vertex_ai/gemini-4-argon` (needs [Fairwind](https://deepmind.google/fairwind-program/) access)\n- [DeepSeek V4 Pro](https://platform.deepseek.com) - `deepseek/deepseek-v4-pro`\n- [Moonshot Kimi K3.1 Pro](https://platform.kimi.ai) - `moonshot/kimi-k3.1-pro`\n\nSee the [LLM Providers documentation](https://docs.strix.ai/llm-providers/overview) for all supported providers including Vertex AI, Bedrock, Azure, and local models.\n\n## Documentation\n\nFull documentation is available at **[docs.strix.ai](https://docs.strix.ai)** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration.\n\n## Contributing\n\nWe welcome contributions of code, docs, and new skills - check out our [Contributing Guide](https://docs.strix.ai/contributing) to get started or open a [pull request](https://github.com/usestrix/strix/pulls)/[issue](https://github.com/usestrix/strix/issues).\n\n## Join Our Community\n\nHave questions? Found a bug? Want to contribute? **[Join our Discord!](https://discord.gg/strix-ai)**\n\n## Support the Project\n\n**Love Strix?** Give us a ⭐ on GitHub!\n\n## Acknowledgements\n\nStrix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm), [Caido](https://github.com/caido/caido), [Nuclei](https://github.com/projectdiscovery/nuclei), [Playwright](https://github.com/microsoft/playwright), and [Bubble Tea](https://github.com/charmbracelet/bubbletea). Huge thanks to their maintainers!\n\n\n> [!WARNING]\n> **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions.\n> You alone are responsible for obtaining authorization and complying with the law. Strix is provided \"as is\" with no warranty or liability for misuse.\n\n</div>",
+        "plainText": "export LLM_API_BASE=\"your-api-base-url\" # if using a local model, e.g. Ollama, LMStudio > [!NOTE] > Strix automatically saves your configuration to ~/.strix/cli-config.json, so you don't have to re-enter it on every run. > See the configuration reference for every environment variable. #### Sign in with a ChatGPT subscription Instead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription: bash strix auth login chatgpt # sign in with your ChatGPT account export STRIX_LLM=\"chatgpt/gpt-5.4\" # chatgpt/ runs on the subscription strix auth status # show the active sign-in, or logout to forget it #### Use the managed platform: strix cloud Run scans on app.strix.ai from the terminal, without Docker or an LLM key: bash strix cloud login # browser sign-in, one credential per install strix cloud scans start --source . --yes --wait # scan local code, approving the upload strix cloud scans start --engagement-type live_test --domain-ids --wait strix cloud vulns list --severity critical Every REST API operation has a matching strix cloud command. Run strix cloud to list the resources, and add help to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass --json. Binary downloads are the exception: redirect the raw bytes, or combine --output FILE --json for download metadata. See the cloud CLI documentation for scopes, workspaces, billing, and source-upload options. #### Connect your own MCP servers Strix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create ~/.strix/mcp-servers.json with a JSON list of local stdio servers or remote http servers: json [ { \"name\": \"github\", \"transport\": \"http\", \"url\": \"https://api.githubcopilot.com/mcp/\", \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" }, \"allowed_tools\": [\"list_issues\"] } ] Each server's tools are namespaced by name, for example github_list_issues. See the MCP documentation for the full schema, tool filtering, and stdio servers. **Recommended models for best results:** - Z.ai GLM-5.3 on Vercel AI Gateway - vercel_ai_gateway/zai/glm-5.3 (recommended) - Z.ai GLM-5.3 on OpenRouter - openrouter/z-ai/glm-5.3 (recommended) - DeepSeek V4.1 Flash on OpenRouter - openrouter/deepseek/deepseek-v4.1-flash-1017 - OpenAI GPT-6.1 Sol - openai/gpt-6.1-sol (needs Daybreak access) - Anthropic Claude Opus 5.5 - anthropic/claude-opus-5-5 (needs CVP access) - Google Gemini 4 Argon - vertex_ai/gemini-4-argon (needs Fairwind access) - DeepSeek V4 Pro - deepseek/deepseek-v4-pro - Moonshot Kimi K3.1 Pro - moonshot/kimi-k3.1-pro See the LLM Providers documentation for all supported providers including Vertex AI, Bedrock, Azure, and local models. ## Documentation Full documentation is available at **docs.strix.ai** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration. ## Contributing We welcome contributions of code, docs, and new skills - check out our Contributing Guide to get started or open a pull request/issue. ## Join Our Community Have questions? Found a bug? Want to contribute? **Join our Discord!** ## Support the Project **Love Strix?** Give us a ⭐ on GitHub! ## Acknowledgements Strix builds on the incredible work of open-source projects like LiteLLM, Caido, Nuclei, Playwright, and Bubble Tea. Huge thanks to their maintainers! > [!WARNING] > **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions. > You alone are responsible for obtaining authorization and complying with the law. Strix is provided \"as is\" with no warranty or liability for misuse.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Sign in with a ChatGPT subscription",
+        "level": 4,
+        "markdown": "Instead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription:\n\n```bash\nstrix auth login chatgpt             # sign in with your ChatGPT account\nexport STRIX_LLM=\"chatgpt/gpt-5.4\"   # chatgpt/<model> runs on the subscription\nstrix auth status                    # show the active sign-in, or logout to forget it\n```",
+        "plainText": "Instead of a metered API key, you can run Strix on your ChatGPT Plus/Pro subscription: bash strix auth login chatgpt # sign in with your ChatGPT account export STRIX_LLM=\"chatgpt/gpt-5.4\" # chatgpt/ runs on the subscription strix auth status # show the active sign-in, or logout to forget it",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Use the managed platform: `strix cloud`",
+        "level": 4,
+        "markdown": "Run scans on [app.strix.ai](https://app.strix.ai) from the terminal, without Docker or an LLM key:\n\n```bash\nstrix cloud login                                  # browser sign-in, one credential per install\nstrix cloud scans start --source . --yes --wait    # scan local code, approving the upload\nstrix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait\nstrix cloud vulns list --severity critical\n```\n\nEvery [REST API](https://docs.app.strix.ai) operation has a matching `strix cloud <resource> <verb>` command. Run `strix cloud` to list the resources, and add `help` to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass `--json`. Binary downloads are the exception: redirect the raw bytes, or combine `--output FILE --json` for download metadata.\n\nSee the [cloud CLI documentation](https://docs.strix.ai/cloud/cli) for scopes, workspaces, billing, and source-upload options.",
+        "plainText": "Run scans on app.strix.ai from the terminal, without Docker or an LLM key: bash strix cloud login # browser sign-in, one credential per install strix cloud scans start --source . --yes --wait # scan local code, approving the upload strix cloud scans start --engagement-type live_test --domain-ids --wait strix cloud vulns list --severity critical Every REST API operation has a matching strix cloud command. Run strix cloud to list the resources, and add help to a resource to list its verbs. Output is JSON when stdout is not a terminal or when you pass --json. Binary downloads are the exception: redirect the raw bytes, or combine --output FILE --json for download metadata. See the cloud CLI documentation for scopes, workspaces, billing, and source-upload options.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Connect your own MCP servers",
+        "level": 4,
+        "markdown": "Strix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create `~/.strix/mcp-servers.json` with a JSON list of local `stdio` servers or remote `http` servers:\n\n```json\n[\n  {\n    \"name\": \"github\",\n    \"transport\": \"http\",\n    \"url\": \"https://api.githubcopilot.com/mcp/\",\n    \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" },\n    \"allowed_tools\": [\"list_issues\"]\n  }\n]\n```\n\nEach server's tools are namespaced by `name`, for example `github_list_issues`. See the [MCP documentation](https://docs.strix.ai/integrations/mcp) for the full schema, tool filtering, and `stdio` servers.\n\n**Recommended models for best results:**\n\n- [Z.ai GLM-5.3 on Vercel AI Gateway](https://vercel.com/ai-gateway/models/glm-5.3) - `vercel_ai_gateway/zai/glm-5.3` (recommended)\n- [Z.ai GLM-5.3 on OpenRouter](https://openrouter.ai/z-ai/glm-5.3) - `openrouter/z-ai/glm-5.3` (recommended)\n- [DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) - `openrouter/deepseek/deepseek-v4.1-flash-1017`\n- [OpenAI GPT-6.1 Sol](https://openai.com/api/) - `openai/gpt-6.1-sol` (needs [Daybreak](https://openai.com/daybreak/) access)\n- [Anthropic Claude Opus 5.5](https://claude.com/platform/api) - `anthropic/claude-opus-5-5` (needs [CVP](https://support.claude.com/en/articles/14604842-cyber-verification-program) access)\n- [Google Gemini 4 Argon](https://cloud.google.com/vertex-ai) - `vertex_ai/gemini-4-argon` (needs [Fairwind](https://deepmind.google/fairwind-program/) access)\n- [DeepSeek V4 Pro](https://platform.deepseek.com) - `deepseek/deepseek-v4-pro`\n- [Moonshot Kimi K3.1 Pro](https://platform.kimi.ai) - `moonshot/kimi-k3.1-pro`\n\nSee the [LLM Providers documentation](https://docs.strix.ai/llm-providers/overview) for all supported providers including Vertex AI, Bedrock, Azure, and local models.",
+        "plainText": "Strix can connect to Model Context Protocol (MCP) servers you list and expose their tools to the agent during a run. Create ~/.strix/mcp-servers.json with a JSON list of local stdio servers or remote http servers: json [ { \"name\": \"github\", \"transport\": \"http\", \"url\": \"https://api.githubcopilot.com/mcp/\", \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" }, \"allowed_tools\": [\"list_issues\"] } ] Each server's tools are namespaced by name, for example github_list_issues. See the MCP documentation for the full schema, tool filtering, and stdio servers. **Recommended models for best results:** - Z.ai GLM-5.3 on Vercel AI Gateway - vercel_ai_gateway/zai/glm-5.3 (recommended) - Z.ai GLM-5.3 on OpenRouter - openrouter/z-ai/glm-5.3 (recommended) - DeepSeek V4.1 Flash on OpenRouter - openrouter/deepseek/deepseek-v4.1-flash-1017 - OpenAI GPT-6.1 Sol - openai/gpt-6.1-sol (needs Daybreak access) - Anthropic Claude Opus 5.5 - anthropic/claude-opus-5-5 (needs CVP access) - Google Gemini 4 Argon - vertex_ai/gemini-4-argon (needs Fairwind access) - DeepSeek V4 Pro - deepseek/deepseek-v4-pro - Moonshot Kimi K3.1 Pro - moonshot/kimi-k3.1-pro See the LLM Providers documentation for all supported providers including Vertex AI, Bedrock, Azure, and local models.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Full documentation is available at **[docs.strix.ai](https://docs.strix.ai)** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration.",
+        "plainText": "Full documentation is available at **docs.strix.ai** - including detailed guides for usage, CI/CD integrations, skills, and advanced configuration.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "We welcome contributions of code, docs, and new skills - check out our [Contributing Guide](https://docs.strix.ai/contributing) to get started or open a [pull request](https://github.com/usestrix/strix/pulls)/[issue](https://github.com/usestrix/strix/issues).",
+        "plainText": "We welcome contributions of code, docs, and new skills - check out our Contributing Guide to get started or open a pull request/issue.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Join Our Community",
+        "level": 2,
+        "markdown": "Have questions? Found a bug? Want to contribute? **[Join our Discord!](https://discord.gg/strix-ai)**",
+        "plainText": "Have questions? Found a bug? Want to contribute? **Join our Discord!**",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Support the Project",
+        "level": 2,
+        "markdown": "**Love Strix?** Give us a ⭐ on GitHub!",
+        "plainText": "**Love Strix?** Give us a ⭐ on GitHub!",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Acknowledgements",
+        "level": 2,
+        "markdown": "Strix builds on the incredible work of open-source projects like [LiteLLM](https://github.com/BerriAI/litellm), [Caido](https://github.com/caido/caido), [Nuclei](https://github.com/projectdiscovery/nuclei), [Playwright](https://github.com/microsoft/playwright), and [Bubble Tea](https://github.com/charmbracelet/bubbletea). Huge thanks to their maintainers!\n\n\n> [!WARNING]\n> **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions.\n> You alone are responsible for obtaining authorization and complying with the law. Strix is provided \"as is\" with no warranty or liability for misuse.\n\n</div>",
+        "plainText": "Strix builds on the incredible work of open-source projects like LiteLLM, Caido, Nuclei, Playwright, and Bubble Tea. Huge thanks to their maintainers! > [!WARNING] > **Authorized use only.** Strix actively tests the targets you point it at, so only run it against systems you own or have **explicit, written permission** to test, and stay within the agreed scope. Unauthorized testing is illegal in most jurisdictions. > You alone are responsible for obtaining authorization and complying with the law. Strix is provided \"as is\" with no warranty or liability for misuse.",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "title": "Contributing to Strix",
+        "level": 1,
+        "markdown": "Thank you for your interest in contributing to Strix! This guide will help you get started with development and contributions.\n\n## 🚀 Development Setup\n\n### Prerequisites\n\n- Python 3.12+\n- Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts)\n- Docker (running)\n- [uv](https://docs.astral.sh/uv/) (for dependency management)\n- Git\n\n### Local Development\n\n1. **Clone the repository**\n   ```bash\n   git clone https://github.com/usestrix/strix.git\n   cd strix\n   ```\n\n2. **Install development dependencies**\n   ```bash\n   make setup-dev",
+        "plainText": "Thank you for your interest in contributing to Strix! This guide will help you get started with development and contributions. ## 🚀 Development Setup ### Prerequisites - Python 3.12+ - Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts) - Docker (running) - uv (for dependency management) - Git ### Local Development 1. **Clone the repository** bash git clone https://github.com/usestrix/strix.git cd strix 2. **Install development dependencies** bash make setup-dev",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🚀 Development Setup",
+        "level": 2,
+        "markdown": "### Prerequisites\n\n- Python 3.12+\n- Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts)\n- Docker (running)\n- [uv](https://docs.astral.sh/uv/) (for dependency management)\n- Git\n\n### Local Development\n\n1. **Clone the repository**\n   ```bash\n   git clone https://github.com/usestrix/strix.git\n   cd strix\n   ```\n\n2. **Install development dependencies**\n   ```bash\n   make setup-dev",
+        "plainText": "### Prerequisites - Python 3.12+ - Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts) - Docker (running) - uv (for dependency management) - Git ### Local Development 1. **Clone the repository** bash git clone https://github.com/usestrix/strix.git cd strix 2. **Install development dependencies** bash make setup-dev",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Prerequisites",
+        "level": 3,
+        "markdown": "- Python 3.12+\n- Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts)\n- Docker (running)\n- [uv](https://docs.astral.sh/uv/) (for dependency management)\n- Git",
+        "plainText": "- Python 3.12+ - Latest Go 1.24.x patch (only for Bubble Tea TUI development and release artifacts) - Docker (running) - uv (for dependency management) - Git",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Local Development",
+        "level": 3,
+        "markdown": "1. **Clone the repository**\n   ```bash\n   git clone https://github.com/usestrix/strix.git\n   cd strix\n   ```\n\n2. **Install development dependencies**\n   ```bash\n   make setup-dev",
+        "plainText": "1. **Clone the repository** bash git clone https://github.com/usestrix/strix.git cd strix 2. **Install development dependencies** bash make setup-dev",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "or manually:",
+        "level": 1,
+        "markdown": "uv sync\n   uv run pre-commit install\n   ```\n\n3. **Configure your LLM provider**\n   ```bash\n   export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"   # or vercel_ai_gateway/zai/glm-5.3\n   export LLM_API_KEY=\"your-api-key\"\n   ```\n\n4. **Run Strix in development mode**\n   ```bash\n   uv run strix --target https://example.com\n   ```\n\n## 📚 Contributing Skills\n\nSkills are specialized knowledge packages that enhance agent capabilities. See [strix/skills/README.md](strix/skills/README.md) for detailed guidelines.\n\n### Quick Guide\n\n1. **Choose the right category** (`/vulnerabilities`, `/frameworks`, `/technologies`, etc.)\n2. **Create a** `.md` file with your skill content\n3. **Include practical examples** - Working payloads, commands, or test cases\n4. **Provide validation methods** - How to confirm findings and avoid false positives\n5. **Submit via PR** with clear description\n\n## 🔧 Contributing Code\n\n### Pull Request Process\n\n1. **Create an issue first** - Describe the problem or feature\n2. **Fork and branch** - Work from the `main` branch\n3. **Make your changes** - Follow existing code style\n4. **Write/update tests** - Ensure coverage for new features\n5. **Run quality checks** - `make check-all` should pass\n6. **Submit PR** - Link to issue and provide context\n\n### PR Guidelines\n\n- **Clear description** - Explain what and why\n- **Small, focused changes** - One feature/fix per PR\n- **Include examples** - Show before/after behavior\n- **Update documentation** - If adding features\n- **Pass all checks** - Tests, linting, type checking\n\n### Code Style\n\n- Follow PEP 8 with 100-character line limit\n- Use type hints for all functions\n- Write docstrings for public methods\n- Keep functions focused and small\n- Use meaningful variable names\n\n## 🐛 Reporting Issues\n\nWhen reporting bugs, please include:\n\n- Python version and OS\n- Strix version\n- LLMs being used\n- Full error traceback\n- Steps to reproduce\n- Expected vs actual behavior\n\n## 💡 Feature Requests\n\nWe welcome feature ideas! Please:\n\n- Check existing issues first\n- Describe the use case clearly\n- Explain why it would benefit users\n- Consider implementation approach\n- Be open to discussion\n\n## 🖥️ Local viewer SPA\n\n`strix view` serves a prebuilt web UI whose source lives in\n`strix/interface/viewer/frontend/` (a Vite + React project) and whose built output is\ncommitted to `strix/interface/viewer/static/` and shipped in the package. End users never\nrun a JS build. If you change anything under `strix/interface/viewer/frontend/`, rebuild\nand commit the output:\n\n```bash\nmake viewer   # or: cd strix/interface/viewer/frontend && npm ci && npm run build\n```\n\nCommit both the source change and the regenerated `strix/interface/viewer/static/`.\n\n## Package builds\n\nEditable installs do not need Go; they run the TUI from source (`go run`).\n\nWheels always bundle the matching Go sidecar and are platform-specific:\n\n```bash\nmake wheel\n```\n\nThe build hook (`scripts/tui_sidecar_hook.py`) compiles the sidecar, embeds it as\n`strix/bin/strix-tui`, and assigns the current platform tag. It requires Go\n1.24.x or newer and fails rather than producing a wheel without the sidecar.\n`scripts/build.sh` and `strix.spec` are likewise strict for frozen PyInstaller\nreleases.\n\n## 🤝 Community\n\n- **Discord**: [Join our community](https://discord.gg/strix-ai)\n- **Issues**: [GitHub Issues](https://github.com/usestrix/strix/issues)\n\n## ✨ Recognition\n\nWe value all contributions! Contributors will be:\n- Listed in release notes\n- Thanked in our Discord\n- Added to contributors list (coming soon)\n\n---\n\n**Questions?** Reach out on [Discord](https://discord.gg/strix-ai) or create an issue. We're here to help!",
+        "plainText": "uv sync uv run pre-commit install 3. **Configure your LLM provider** bash export STRIX_LLM=\"openrouter/z-ai/glm-5.3\" # or vercel_ai_gateway/zai/glm-5.3 export LLM_API_KEY=\"your-api-key\" 4. **Run Strix in development mode** bash uv run strix --target https://example.com ## 📚 Contributing Skills Skills are specialized knowledge packages that enhance agent capabilities. See strix/skills/README.md for detailed guidelines. ### Quick Guide 1. **Choose the right category** (/vulnerabilities, /frameworks, /technologies, etc.) 2. **Create a** .md file with your skill content 3. **Include practical examples** - Working payloads, commands, or test cases 4. **Provide validation methods** - How to confirm findings and avoid false positives 5. **Submit via PR** with clear description ## 🔧 Contributing Code ### Pull Request Process 1. **Create an issue first** - Describe the problem or feature 2. **Fork and branch** - Work from the main branch 3. **Make your changes** - Follow existing code style 4. **Write/update tests** - Ensure coverage for new features 5. **Run quality checks** - make check-all should pass 6. **Submit PR** - Link to issue and provide context ### PR Guidelines - **Clear description** - Explain what and why - **Small, focused changes** - One feature/fix per PR - **Include examples** - Show before/after behavior - **Update documentation** - If adding features - **Pass all checks** - Tests, linting, type checking ### Code Style - Follow PEP 8 with 100-character line limit - Use type hints for all functions - Write docstrings for public methods - Keep functions focused and small - Use meaningful variable names ## 🐛 Reporting Issues When reporting bugs, please include: - Python version and OS - Strix version - LLMs being used - Full error traceback - Steps to reproduce - Expected vs actual behavior ## 💡 Feature Requests We welcome feature ideas! Please: - Check existing issues first - Describe the use case clearly - Explain why it would benefit users - Consider implementation approach - Be open to discussion ## 🖥️ Local viewer SPA strix view serves a prebuilt web UI whose source lives in strix/interface/viewer/frontend/ (a Vite + React project) and whose built output is committed to strix/interface/viewer/static/ and shipped in the package. End users never run a JS build. If you change anything under strix/interface/viewer/frontend/, rebuild and commit the output: bash make viewer # or: cd strix/interface/viewer/frontend && npm ci && npm run build Commit both the source change and the regenerated strix/interface/viewer/static/. ## Package builds Editable installs do not need Go; they run the TUI from source (go run). Wheels always bundle the matching Go sidecar and are platform-specific: bash make wheel The build hook (scripts/tui_sidecar_hook.py) compiles the sidecar, embeds it as strix/bin/strix-tui, and assigns the current platform tag. It requires Go 1.24.x or newer and fails rather than producing a wheel without the sidecar. scripts/build.sh and strix.spec are likewise strict for frozen PyInstaller releases. ## 🤝 Community - **Discord**: Join our community - **Issues**: GitHub Issues ## ✨ Recognition We value all contributions! Contributors will be: - Listed in release notes - Thanked in our Discord - Added to contributors list (coming soon) --- **Questions?** Reach out on Discord or create an issue. We're here to help!",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "📚 Contributing Skills",
+        "level": 2,
+        "markdown": "Skills are specialized knowledge packages that enhance agent capabilities. See [strix/skills/README.md](strix/skills/README.md) for detailed guidelines.\n\n### Quick Guide\n\n1. **Choose the right category** (`/vulnerabilities`, `/frameworks`, `/technologies`, etc.)\n2. **Create a** `.md` file with your skill content\n3. **Include practical examples** - Working payloads, commands, or test cases\n4. **Provide validation methods** - How to confirm findings and avoid false positives\n5. **Submit via PR** with clear description",
+        "plainText": "Skills are specialized knowledge packages that enhance agent capabilities. See strix/skills/README.md for detailed guidelines. ### Quick Guide 1. **Choose the right category** (/vulnerabilities, /frameworks, /technologies, etc.) 2. **Create a** .md file with your skill content 3. **Include practical examples** - Working payloads, commands, or test cases 4. **Provide validation methods** - How to confirm findings and avoid false positives 5. **Submit via PR** with clear description",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Quick Guide",
+        "level": 3,
+        "markdown": "1. **Choose the right category** (`/vulnerabilities`, `/frameworks`, `/technologies`, etc.)\n2. **Create a** `.md` file with your skill content\n3. **Include practical examples** - Working payloads, commands, or test cases\n4. **Provide validation methods** - How to confirm findings and avoid false positives\n5. **Submit via PR** with clear description",
+        "plainText": "1. **Choose the right category** (/vulnerabilities, /frameworks, /technologies, etc.) 2. **Create a** .md file with your skill content 3. **Include practical examples** - Working payloads, commands, or test cases 4. **Provide validation methods** - How to confirm findings and avoid false positives 5. **Submit via PR** with clear description",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🔧 Contributing Code",
+        "level": 2,
+        "markdown": "### Pull Request Process\n\n1. **Create an issue first** - Describe the problem or feature\n2. **Fork and branch** - Work from the `main` branch\n3. **Make your changes** - Follow existing code style\n4. **Write/update tests** - Ensure coverage for new features\n5. **Run quality checks** - `make check-all` should pass\n6. **Submit PR** - Link to issue and provide context\n\n### PR Guidelines\n\n- **Clear description** - Explain what and why\n- **Small, focused changes** - One feature/fix per PR\n- **Include examples** - Show before/after behavior\n- **Update documentation** - If adding features\n- **Pass all checks** - Tests, linting, type checking\n\n### Code Style\n\n- Follow PEP 8 with 100-character line limit\n- Use type hints for all functions\n- Write docstrings for public methods\n- Keep functions focused and small\n- Use meaningful variable names",
+        "plainText": "### Pull Request Process 1. **Create an issue first** - Describe the problem or feature 2. **Fork and branch** - Work from the main branch 3. **Make your changes** - Follow existing code style 4. **Write/update tests** - Ensure coverage for new features 5. **Run quality checks** - make check-all should pass 6. **Submit PR** - Link to issue and provide context ### PR Guidelines - **Clear description** - Explain what and why - **Small, focused changes** - One feature/fix per PR - **Include examples** - Show before/after behavior - **Update documentation** - If adding features - **Pass all checks** - Tests, linting, type checking ### Code Style - Follow PEP 8 with 100-character line limit - Use type hints for all functions - Write docstrings for public methods - Keep functions focused and small - Use meaningful variable names",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Pull Request Process",
+        "level": 3,
+        "markdown": "1. **Create an issue first** - Describe the problem or feature\n2. **Fork and branch** - Work from the `main` branch\n3. **Make your changes** - Follow existing code style\n4. **Write/update tests** - Ensure coverage for new features\n5. **Run quality checks** - `make check-all` should pass\n6. **Submit PR** - Link to issue and provide context",
+        "plainText": "1. **Create an issue first** - Describe the problem or feature 2. **Fork and branch** - Work from the main branch 3. **Make your changes** - Follow existing code style 4. **Write/update tests** - Ensure coverage for new features 5. **Run quality checks** - make check-all should pass 6. **Submit PR** - Link to issue and provide context",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "PR Guidelines",
+        "level": 3,
+        "markdown": "- **Clear description** - Explain what and why\n- **Small, focused changes** - One feature/fix per PR\n- **Include examples** - Show before/after behavior\n- **Update documentation** - If adding features\n- **Pass all checks** - Tests, linting, type checking",
+        "plainText": "- **Clear description** - Explain what and why - **Small, focused changes** - One feature/fix per PR - **Include examples** - Show before/after behavior - **Update documentation** - If adding features - **Pass all checks** - Tests, linting, type checking",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Code Style",
+        "level": 3,
+        "markdown": "- Follow PEP 8 with 100-character line limit\n- Use type hints for all functions\n- Write docstrings for public methods\n- Keep functions focused and small\n- Use meaningful variable names",
+        "plainText": "- Follow PEP 8 with 100-character line limit - Use type hints for all functions - Write docstrings for public methods - Keep functions focused and small - Use meaningful variable names",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🐛 Reporting Issues",
+        "level": 2,
+        "markdown": "When reporting bugs, please include:\n\n- Python version and OS\n- Strix version\n- LLMs being used\n- Full error traceback\n- Steps to reproduce\n- Expected vs actual behavior",
+        "plainText": "When reporting bugs, please include: - Python version and OS - Strix version - LLMs being used - Full error traceback - Steps to reproduce - Expected vs actual behavior",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "💡 Feature Requests",
+        "level": 2,
+        "markdown": "We welcome feature ideas! Please:\n\n- Check existing issues first\n- Describe the use case clearly\n- Explain why it would benefit users\n- Consider implementation approach\n- Be open to discussion",
+        "plainText": "We welcome feature ideas! Please: - Check existing issues first - Describe the use case clearly - Explain why it would benefit users - Consider implementation approach - Be open to discussion",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🖥️ Local viewer SPA",
+        "level": 2,
+        "markdown": "`strix view` serves a prebuilt web UI whose source lives in\n`strix/interface/viewer/frontend/` (a Vite + React project) and whose built output is\ncommitted to `strix/interface/viewer/static/` and shipped in the package. End users never\nrun a JS build. If you change anything under `strix/interface/viewer/frontend/`, rebuild\nand commit the output:\n\n```bash\nmake viewer   # or: cd strix/interface/viewer/frontend && npm ci && npm run build\n```\n\nCommit both the source change and the regenerated `strix/interface/viewer/static/`.",
+        "plainText": "strix view serves a prebuilt web UI whose source lives in strix/interface/viewer/frontend/ (a Vite + React project) and whose built output is committed to strix/interface/viewer/static/ and shipped in the package. End users never run a JS build. If you change anything under strix/interface/viewer/frontend/, rebuild and commit the output: bash make viewer # or: cd strix/interface/viewer/frontend && npm ci && npm run build Commit both the source change and the regenerated strix/interface/viewer/static/.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Package builds",
+        "level": 2,
+        "markdown": "Editable installs do not need Go; they run the TUI from source (`go run`).\n\nWheels always bundle the matching Go sidecar and are platform-specific:\n\n```bash\nmake wheel\n```\n\nThe build hook (`scripts/tui_sidecar_hook.py`) compiles the sidecar, embeds it as\n`strix/bin/strix-tui`, and assigns the current platform tag. It requires Go\n1.24.x or newer and fails rather than producing a wheel without the sidecar.\n`scripts/build.sh` and `strix.spec` are likewise strict for frozen PyInstaller\nreleases.",
+        "plainText": "Editable installs do not need Go; they run the TUI from source (go run). Wheels always bundle the matching Go sidecar and are platform-specific: bash make wheel The build hook (scripts/tui_sidecar_hook.py) compiles the sidecar, embeds it as strix/bin/strix-tui, and assigns the current platform tag. It requires Go 1.24.x or newer and fails rather than producing a wheel without the sidecar. scripts/build.sh and strix.spec are likewise strict for frozen PyInstaller releases.",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "🤝 Community",
+        "level": 2,
+        "markdown": "- **Discord**: [Join our community](https://discord.gg/strix-ai)\n- **Issues**: [GitHub Issues](https://github.com/usestrix/strix/issues)",
+        "plainText": "- **Discord**: Join our community - **Issues**: GitHub Issues",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "✨ Recognition",
+        "level": 2,
+        "markdown": "We value all contributions! Contributors will be:\n- Listed in release notes\n- Thanked in our Discord\n- Added to contributors list (coming soon)\n\n---\n\n**Questions?** Reach out on [Discord](https://discord.gg/strix-ai) or create an issue. We're here to help!",
+        "plainText": "We value all contributions! Contributors will be: - Listed in release notes - Thanked in our Discord - Added to contributors list (coming soon) --- **Questions?** Reach out on Discord or create an issue. We're here to help!",
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "title": "Strix Documentation",
+        "level": 1,
+        "markdown": "Documentation source files for Strix, powered by [Mintlify](https://mintlify.com).\n\n## Local Preview\n\n```bash\nnpm i -g mintlify\ncd docs && mintlify dev\n```",
+        "plainText": "Documentation source files for Strix, powered by Mintlify. ## Local Preview bash npm i -g mintlify cd docs && mintlify dev",
+        "sourceFile": "docs/README.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/docs/README.md"
+      },
+      {
+        "title": "Local Preview",
+        "level": 2,
+        "markdown": "```bash\nnpm i -g mintlify\ncd docs && mintlify dev\n```",
+        "plainText": "bash npm i -g mintlify cd docs && mintlify dev",
+        "sourceFile": "docs/README.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/docs/README.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "# Install Strix\ncurl -sSL https://strix.ai/install | bash\n\n# Configure your AI provider\nexport STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway\n# export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter\nexport LLM_API_KEY=\"your-api-key\"\n\n# Run your first security assessment\nstrix --target ./app-directory",
+        "lineStart": 83,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "# Self-update the standalone binary to the latest release\nstrix --update\n\n# ...or re-run the installer\ncurl -sSL https://strix.ai/install | bash",
+        "lineStart": 101,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "npx skills add usestrix/strix",
+        "lineStart": 145,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "# Open the most recent run\nstrix view\n\n# ...or open a specific run by name\nstrix view my-run-name\n\n# Expose the viewer on all IPv4 interfaces at a fixed port\nstrix view --host 0.0.0.0 --port 8080 --no-open",
+        "lineStart": 196,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "# Scan a local codebase\nstrix --target ./app-directory\n\n# Security review of a GitHub repository\nstrix --target https://github.com/org/repo\n\n# Black-box web application assessment\nstrix --target https://your-app.com",
+        "lineStart": 217,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "# OpenAPI / Swagger file, Postman export, or a live collection by id\nstrix --target ./openapi.yaml --target https://api.your-app.com\nstrix --target postman://<collection-uuid> --target https://api.your-app.com",
+        "lineStart": 234,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "# Grey-box authenticated testing\nstrix --target https://your-app.com --instruction \"Perform authenticated testing using credentials: user:pass\"\n\n# Multi-target testing (source code + deployed app)\nstrix -t https://github.com/org/app -t https://your-app.com\n\n# Targets from a file, one target per non-empty, non-comment line\nstrix --target-list ./targets.txt",
+        "lineStart": 243,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "strix -n --target https://your-app.com",
+        "lineStart": 260,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-9",
+        "language": "yaml",
+        "code": "name: strix-penetration-test\n\non:\n  pull_request:\n\njobs:\n  security-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Install Strix\n        run: curl -sSL https://strix.ai/install | bash\n\n      - name: Run Strix\n        env:\n          STRIX_LLM: ${{ secrets.STRIX_LLM }}\n          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}\n\n        run: strix -n -t ./ --scan-mode quick",
+        "lineStart": 268,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"   # Vercel AI Gateway\n# export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"       # OpenRouter\nexport LLM_API_KEY=\"your-api-key\"\n\n# Optional\nexport LLM_API_BASE=\"your-api-base-url\"  # if using a local model, e.g. Ollama, LMStudio",
+        "lineStart": 300,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "strix auth login chatgpt             # sign in with your ChatGPT account\nexport STRIX_LLM=\"chatgpt/gpt-5.4\"   # chatgpt/<model> runs on the subscription\nstrix auth status                    # show the active sign-in, or logout to forget it",
+        "lineStart": 317,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "strix cloud login                                  # browser sign-in, one credential per install\nstrix cloud scans start --source . --yes --wait    # scan local code, approving the upload\nstrix cloud scans start --engagement-type live_test --domain-ids <uuid> --wait\nstrix cloud vulns list --severity critical",
+        "lineStart": 327,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-13",
+        "language": "json",
+        "code": "[\n  {\n    \"name\": \"github\",\n    \"transport\": \"http\",\n    \"url\": \"https://api.githubcopilot.com/mcp/\",\n    \"auth\": { \"kind\": \"bearer\", \"token\": \"your-token\" },\n    \"allowed_tools\": [\"list_issues\"]\n  }\n]",
+        "lineStart": 342,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/README.md"
+      },
+      {
+        "id": "code-14",
+        "language": "bash",
+        "code": "   git clone https://github.com/usestrix/strix.git\n   cd strix",
+        "lineStart": 19,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-15",
+        "language": "bash",
+        "code": "   make setup-dev\n\n   # or manually:\n   uv sync\n   uv run pre-commit install",
+        "lineStart": 25,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-16",
+        "language": "bash",
+        "code": "   export STRIX_LLM=\"openrouter/z-ai/glm-5.3\"   # or vercel_ai_gateway/zai/glm-5.3\n   export LLM_API_KEY=\"your-api-key\"",
+        "lineStart": 34,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-17",
+        "language": "bash",
+        "code": "   uv run strix --target https://example.com",
+        "lineStart": 40,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-18",
+        "language": "bash",
+        "code": "make viewer   # or: cd strix/interface/viewer/frontend && npm ci && npm run build",
+        "lineStart": 112,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-19",
+        "language": "bash",
+        "code": "make wheel",
+        "lineStart": 124,
+        "truncated": false,
+        "sourceFile": "CONTRIBUTING.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/CONTRIBUTING.md"
+      },
+      {
+        "id": "code-20",
+        "language": "bash",
+        "code": "npm i -g mintlify\ncd docs && mintlify dev",
+        "lineStart": 8,
+        "truncated": false,
+        "sourceFile": "docs/README.md",
+        "sourceUrl": "https://raw.githubusercontent.com/usestrix/strix/main/docs/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,199 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-kasketis-netfox",
+    "slug": "kasketis-netfox",
+    "fullName": "kasketis/netfox",
+    "repositoryUrl": "https://github.com/kasketis/netfox",
+    "defaultBranch": "develop",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/kasketis/netfox/develop/README.md",
+      "bytes": 7083,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"netfox-logo.svg\" />\n</p>\n\n<p align=\"center\">\n<img alt=\"Version\" src=\"https://img.shields.io/badge/version-1.21.0-green.svg?style=flat-square\" />\n<a href=\"https://travis-ci.org/kasketis/netfox\"><img alt=\"CI Status\" src=\"http://img.shields.io/travis/kasketis/netfox.svg?style=flat-square\" /></a>\n<a href=\"https://cocoapods.org/pods/netfox\"><img alt=\"Cocoapods Compatible\" src=\"https://img.shields.io/cocoapods/v/netfox.svg?style=flat-square\" /></a>\n<a href=\"https://github.com/Carthage/Carthage\"><img alt=\"Carthage Compatible\" src=\"https://img.shields.io/badge/carthage-compatible-4BC51D.svg?style=flat-square\" /></a>\n<img alt=\"Platform\" src=\"https://img.shields.io/cocoapods/p/netfox.svg?style=flat-square\" />\n<a href=\"https://opensource.org/licenses/MIT\"><img alt=\"License\" src=\"https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square\" /></a>\n</p>\n\n\nNetfox provides a quick look on all executed network requests performed by your iOS or OSX app.\nIt grabs all requests - of course yours, requests from 3rd party libraries (such as AFNetworking, Alamofire or else), UIWebViews, and more\n\nVery useful and handy for network related issues and bugs\n\nSupports Swift 5 and above - bridged also for Objective-C.\n\nFor Swift 4 support, use version [1.19.0](https://github.com/kasketis/netfox/releases/tag/1.19.0).\n\nFor Swift 3.2 support, use version [1.12.1](https://github.com/kasketis/netfox/releases/tag/1.12.1).\n\nFeel free to contribute :)\n\n### Overview\n| ![](https://raw.githubusercontent.com/kasketis/netfox/master/assets/overview1_5_3.gif)  | ![](https://cloud.githubusercontent.com/assets/1402212/12893260/78f90916-ce90-11e5-830a-d1a1b91b2ac4.png) |\n|---|---|\n\n## Installation\n\n### SPM (beta, only iOS)\n\nThe [Swift Package Manager](https://swift.org/package-manager/) is a tool for automating the distribution of Swift code and is integrated into the `swift` compiler.\n\nTo add `netfox` as a package dependency to your Xcode project, select `File > Add Packages` and enter as repository URL the `https://github.com/kasketis/netfox` (always choose the latest release)\n\nFor more info, please check [here](https://developer.apple.com/documentation/swift_packages/adding_package_dependencies_to_your_app)\n\n### CocoaPods\n\n[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. To integrate netfox into your Xcode project using CocoaPods, specify it in your `Podfile`:\n\n<pre>\nuse_frameworks!\npod 'netfox'\n</pre>\n\nTo bundle only on some build configurations specify them after pod.\n\n<pre>\nuse_frameworks!\npod 'netfox', :configurations => ['Debug', 'Test']\n</pre>\n\n### Carthage\n\n[Carthage](https://github.com/Carthage/Carthage) is a decentralized dependency manager that builds your dependencies and provides you with binary frameworks. To integrate netfox into your Xcode project using Carthage, specify it in your `Cartfile`:\n\n<pre>\ngithub \"kasketis/netfox\"\n</pre>\n### Manually\n\nIf you prefer not to use dependency managers, you can integrate netfox into your project manually.\n\nYou can do it by copying the \"netfox\" folder in your project (make sure that \"Create groups\" option is selected)\n\nThe above folder contains 3 subfolders: Core, iOS and OSX. \n\n- If you target on iOS keep only Core and iOS folders (remove OSX folder)\n- If you target on OSX keep only Core and OSX folders (remove iOS folder)\n\n## Start\n\n#### Swift\n```swift\n// AppDelegate\nimport netfox\nNFX.sharedInstance().start() // in didFinishLaunchingWithOptions:\n```\n\n</pre>\n\n#### Objective-C\n```objective-c\n// AppDelegate\n[NFX.sharedInstance start]; // in didFinishLaunchingWithOptions:\n```\n\nJust simple as that!\n\nNote: Please wrap the above line with\n```c\n#if DEBUG\n. . .\n#endif\n```\nto prevent library’s execution on your production app.\n\nYou can add the DEBUG symbol with the -DDEBUG entry. Set it in the \"Swift Compiler - Custom Flags\" section -> \"Other Swift Flags\" line in project’s \"Build Settings\"\n\n## Usage \n\nJust shake your device and check what's going right or wrong! \nShake again and go back to your app!\n![](https://raw.githubusercontent.com/kasketis/netfox/master/assets/shake.png)\n\n## Stop\n\nCall\n```swift\nNFX.sharedInstance().stop()\n```\nto stop netfox and clear all saved data. \nIf you stop netfox its view will not be displayed until you call start method again. \n\nIf you want to just enable/disable logging functionality or clear the data please use the buttons provided in the settings view\n\n## Custom gestures\n\nBy default the library registers for shake motion. If you want to open the logs with a different gesture, add the following line after the installation one\n```swift\nNFX.sharedInstance().setGesture(.custom)\n```\nThen you can use\n```swift\nNFX.sharedInstance().show()\n```\nwhen you want to show the logs and\n```swift\nNFX.sharedInstance().hide()\n```\nwhen you want to hide them.\n\n## Prevent logging for specific URLs\n\nUse the following method to prevent requests for specified URL from being logged. You can ignore as many URLs as you want\n```swift\nNFX.sharedInstance().ignoreURL(\"the_url\")\n```\nTip: You can use the url of the host (for example \"https://www.github.com\") to ignore all paths of it \n\n## Features\n\n- Search: You can easily search among requests via\n\t- Request url: github.com, .gr, or whatever you want\n\t- Request method: GET, POST, etc\n\t- Response type: Like json, xml, html, image and more \n- Sharing: You can share your log via email with backend devs or someone who can help.\n\t- Simple log option includes only request/response headers and small request/response bodies (when applicable)\n\t- Full log option includes request/response headers and request/response bodies (as attachments)\n- Filtering: Select what types of responses (JSON/XML/HTML/Image/Other) you want to see\n- Enable/disable logging within the app\n- Clear data within the app\n- Statistics: Check cool things like average response time, total response size and more for your selected types of responses\n- Info: Check your IP address, your app version and build number and other things within the app\n- More to come.. ;)\n\n## Integrations\n\n[Droar](https://github.com/myriadmobile/netfox-Droar): A modular, single-line installation debugging window.\n\n## Other\n\n- If you experience any problems with request logging please check [this](https://github.com/kasketis/netfox/blob/master/Workarounds.md). If you don't get your answer please open an [issue](https://github.com/kasketis/netfox/issues)\n- Due to the large size of request/response bodies, the library provides disk storage for low memory overhead\n\n## Sponsors\n\n<a href=\"https://www.emergetools.com\"><img alt=\"EmergeTools\" src=\"assets/sponsors/emerge-tools-black.svg\" width=\"200\" /></a>\n\n## Thanks\n\nSpecial thanks to [tbaranes](https://github.com/tbaranes) and [vincedev](https://github.com/vincedev) for their contribution on OSX library!\n\n## Licence\n\nAll source code is licensed under [MIT License](https://github.com/kasketis/netfox/blob/master/LICENSE). Which means you could do virtually anything with the code. I will appreciate it very much if you keep an attribution where appropriate.\n\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Overview",
+        "level": 3,
+        "markdown": "| ![](https://raw.githubusercontent.com/kasketis/netfox/master/assets/overview1_5_3.gif)  | ![](https://cloud.githubusercontent.com/assets/1402212/12893260/78f90916-ce90-11e5-830a-d1a1b91b2ac4.png) |\n|---|---|",
+        "plainText": "| | | |---|---|"
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### SPM (beta, only iOS)\n\nThe [Swift Package Manager](https://swift.org/package-manager/) is a tool for automating the distribution of Swift code and is integrated into the `swift` compiler.\n\nTo add `netfox` as a package dependency to your Xcode project, select `File > Add Packages` and enter as repository URL the `https://github.com/kasketis/netfox` (always choose the latest release)\n\nFor more info, please check [here](https://developer.apple.com/documentation/swift_packages/adding_package_dependencies_to_your_app)\n\n### CocoaPods\n\n[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. To integrate netfox into your Xcode project using CocoaPods, specify it in your `Podfile`:\n\n<pre>\nuse_frameworks!\npod 'netfox'\n</pre>\n\nTo bundle only on some build configurations specify them after pod.\n\n<pre>\nuse_frameworks!\npod 'netfox', :configurations => ['Debug', 'Test']\n</pre>\n\n### Carthage\n\n[Carthage](https://github.com/Carthage/Carthage) is a decentralized dependency manager that builds your dependencies and provides you with binary frameworks. To integrate netfox into your Xcode project using Carthage, specify it in your `Cartfile`:\n\n<pre>\ngithub \"kasketis/netfox\"\n</pre>\n### Manually\n\nIf you prefer not to use dependency managers, you can integrate netfox into your project manually.\n\nYou can do it by copying the \"netfox\" folder in your project (make sure that \"Create groups\" option is selected)\n\nThe above folder contains 3 subfolders: Core, iOS and OSX. \n\n- If you target on iOS keep only Core and iOS folders (remove OSX folder)\n- If you target on OSX keep only Core and OSX folders (remove iOS folder)",
+        "plainText": "### SPM (beta, only iOS) The Swift Package Manager is a tool for automating the distribution of Swift code and is integrated into the swift compiler. To add netfox as a package dependency to your Xcode project, select File > Add Packages and enter as repository URL the https://github.com/kasketis/netfox (always choose the latest release) For more info, please check here ### CocoaPods CocoaPods is a dependency manager for Cocoa projects. To integrate netfox into your Xcode project using CocoaPods, specify it in your Podfile: use_frameworks! pod 'netfox' To bundle only on some build configurations specify them after pod. use_frameworks! pod 'netfox', :configurations => ['Debug', 'Test'] ### Carthage Carthage is a decentralized dependency manager that builds your dependencies and provides you with binary frameworks. To integrate netfox into your Xcode project using Carthage, specify it in your Cartfile: github \"kasketis/netfox\" ### Manually If you prefer not to use dependency managers, you can integrate netfox into your project manually. You can do it by copying the \"netfox\" folder in your project (make sure that \"Create groups\" option is selected) The above folder contains 3 subfolders: Core, iOS and OSX. - If you target on iOS keep only Core and iOS folders (remove OSX folder) - If you target on OSX keep only Core and OSX folders (remove iOS folder)"
+      },
+      {
+        "title": "SPM (beta, only iOS)",
+        "level": 3,
+        "markdown": "The [Swift Package Manager](https://swift.org/package-manager/) is a tool for automating the distribution of Swift code and is integrated into the `swift` compiler.\n\nTo add `netfox` as a package dependency to your Xcode project, select `File > Add Packages` and enter as repository URL the `https://github.com/kasketis/netfox` (always choose the latest release)\n\nFor more info, please check [here](https://developer.apple.com/documentation/swift_packages/adding_package_dependencies_to_your_app)",
+        "plainText": "The Swift Package Manager is a tool for automating the distribution of Swift code and is integrated into the swift compiler. To add netfox as a package dependency to your Xcode project, select File > Add Packages and enter as repository URL the https://github.com/kasketis/netfox (always choose the latest release) For more info, please check here"
+      },
+      {
+        "title": "CocoaPods",
+        "level": 3,
+        "markdown": "[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. To integrate netfox into your Xcode project using CocoaPods, specify it in your `Podfile`:\n\n<pre>\nuse_frameworks!\npod 'netfox'\n</pre>\n\nTo bundle only on some build configurations specify them after pod.\n\n<pre>\nuse_frameworks!\npod 'netfox', :configurations => ['Debug', 'Test']\n</pre>",
+        "plainText": "CocoaPods is a dependency manager for Cocoa projects. To integrate netfox into your Xcode project using CocoaPods, specify it in your Podfile: use_frameworks! pod 'netfox' To bundle only on some build configurations specify them after pod. use_frameworks! pod 'netfox', :configurations => ['Debug', 'Test']"
+      },
+      {
+        "title": "Carthage",
+        "level": 3,
+        "markdown": "[Carthage](https://github.com/Carthage/Carthage) is a decentralized dependency manager that builds your dependencies and provides you with binary frameworks. To integrate netfox into your Xcode project using Carthage, specify it in your `Cartfile`:\n\n<pre>\ngithub \"kasketis/netfox\"\n</pre>",
+        "plainText": "Carthage is a decentralized dependency manager that builds your dependencies and provides you with binary frameworks. To integrate netfox into your Xcode project using Carthage, specify it in your Cartfile: github \"kasketis/netfox\""
+      },
+      {
+        "title": "Manually",
+        "level": 3,
+        "markdown": "If you prefer not to use dependency managers, you can integrate netfox into your project manually.\n\nYou can do it by copying the \"netfox\" folder in your project (make sure that \"Create groups\" option is selected)\n\nThe above folder contains 3 subfolders: Core, iOS and OSX. \n\n- If you target on iOS keep only Core and iOS folders (remove OSX folder)\n- If you target on OSX keep only Core and OSX folders (remove iOS folder)",
+        "plainText": "If you prefer not to use dependency managers, you can integrate netfox into your project manually. You can do it by copying the \"netfox\" folder in your project (make sure that \"Create groups\" option is selected) The above folder contains 3 subfolders: Core, iOS and OSX. - If you target on iOS keep only Core and iOS folders (remove OSX folder) - If you target on OSX keep only Core and OSX folders (remove iOS folder)"
+      },
+      {
+        "title": "Start",
+        "level": 2,
+        "markdown": "#### Swift\n```swift\n// AppDelegate\nimport netfox\nNFX.sharedInstance().start() // in didFinishLaunchingWithOptions:\n```\n\n</pre>\n\n#### Objective-C\n```objective-c\n// AppDelegate\n[NFX.sharedInstance start]; // in didFinishLaunchingWithOptions:\n```\n\nJust simple as that!\n\nNote: Please wrap the above line with\n```c\n#if DEBUG\n. . .\n#endif\n```\nto prevent library’s execution on your production app.\n\nYou can add the DEBUG symbol with the -DDEBUG entry. Set it in the \"Swift Compiler - Custom Flags\" section -> \"Other Swift Flags\" line in project’s \"Build Settings\"",
+        "plainText": "#### Swift swift // AppDelegate import netfox NFX.sharedInstance().start() // in didFinishLaunchingWithOptions: #### Objective-C objective-c // AppDelegate [NFX.sharedInstance start]; // in didFinishLaunchingWithOptions: Just simple as that! Note: Please wrap the above line with c #if DEBUG . . . #endif to prevent library’s execution on your production app. You can add the DEBUG symbol with the -DDEBUG entry. Set it in the \"Swift Compiler - Custom Flags\" section -> \"Other Swift Flags\" line in project’s \"Build Settings\""
+      },
+      {
+        "title": "Swift",
+        "level": 4,
+        "markdown": "```swift\n// AppDelegate\nimport netfox\nNFX.sharedInstance().start() // in didFinishLaunchingWithOptions:\n```\n\n</pre>",
+        "plainText": "swift // AppDelegate import netfox NFX.sharedInstance().start() // in didFinishLaunchingWithOptions:"
+      },
+      {
+        "title": "Objective-C",
+        "level": 4,
+        "markdown": "```objective-c\n// AppDelegate\n[NFX.sharedInstance start]; // in didFinishLaunchingWithOptions:\n```\n\nJust simple as that!\n\nNote: Please wrap the above line with\n```c\n#if DEBUG\n. . .\n#endif\n```\nto prevent library’s execution on your production app.\n\nYou can add the DEBUG symbol with the -DDEBUG entry. Set it in the \"Swift Compiler - Custom Flags\" section -> \"Other Swift Flags\" line in project’s \"Build Settings\"",
+        "plainText": "objective-c // AppDelegate [NFX.sharedInstance start]; // in didFinishLaunchingWithOptions: Just simple as that! Note: Please wrap the above line with c #if DEBUG . . . #endif to prevent library’s execution on your production app. You can add the DEBUG symbol with the -DDEBUG entry. Set it in the \"Swift Compiler - Custom Flags\" section -> \"Other Swift Flags\" line in project’s \"Build Settings\""
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Just shake your device and check what's going right or wrong! \nShake again and go back to your app!\n![](https://raw.githubusercontent.com/kasketis/netfox/master/assets/shake.png)",
+        "plainText": "Just shake your device and check what's going right or wrong! Shake again and go back to your app!"
+      },
+      {
+        "title": "Stop",
+        "level": 2,
+        "markdown": "Call\n```swift\nNFX.sharedInstance().stop()\n```\nto stop netfox and clear all saved data. \nIf you stop netfox its view will not be displayed until you call start method again. \n\nIf you want to just enable/disable logging functionality or clear the data please use the buttons provided in the settings view",
+        "plainText": "Call swift NFX.sharedInstance().stop() to stop netfox and clear all saved data. If you stop netfox its view will not be displayed until you call start method again. If you want to just enable/disable logging functionality or clear the data please use the buttons provided in the settings view"
+      },
+      {
+        "title": "Custom gestures",
+        "level": 2,
+        "markdown": "By default the library registers for shake motion. If you want to open the logs with a different gesture, add the following line after the installation one\n```swift\nNFX.sharedInstance().setGesture(.custom)\n```\nThen you can use\n```swift\nNFX.sharedInstance().show()\n```\nwhen you want to show the logs and\n```swift\nNFX.sharedInstance().hide()\n```\nwhen you want to hide them.",
+        "plainText": "By default the library registers for shake motion. If you want to open the logs with a different gesture, add the following line after the installation one swift NFX.sharedInstance().setGesture(.custom) Then you can use swift NFX.sharedInstance().show() when you want to show the logs and swift NFX.sharedInstance().hide() when you want to hide them."
+      },
+      {
+        "title": "Prevent logging for specific URLs",
+        "level": 2,
+        "markdown": "Use the following method to prevent requests for specified URL from being logged. You can ignore as many URLs as you want\n```swift\nNFX.sharedInstance().ignoreURL(\"the_url\")\n```\nTip: You can use the url of the host (for example \"https://www.github.com\") to ignore all paths of it",
+        "plainText": "Use the following method to prevent requests for specified URL from being logged. You can ignore as many URLs as you want swift NFX.sharedInstance().ignoreURL(\"the_url\") Tip: You can use the url of the host (for example \"https://www.github.com\") to ignore all paths of it"
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- Search: You can easily search among requests via\n\t- Request url: github.com, .gr, or whatever you want\n\t- Request method: GET, POST, etc\n\t- Response type: Like json, xml, html, image and more \n- Sharing: You can share your log via email with backend devs or someone who can help.\n\t- Simple log option includes only request/response headers and small request/response bodies (when applicable)\n\t- Full log option includes request/response headers and request/response bodies (as attachments)\n- Filtering: Select what types of responses (JSON/XML/HTML/Image/Other) you want to see\n- Enable/disable logging within the app\n- Clear data within the app\n- Statistics: Check cool things like average response time, total response size and more for your selected types of responses\n- Info: Check your IP address, your app version and build number and other things within the app\n- More to come.. ;)",
+        "plainText": "- Search: You can easily search among requests via - Request url: github.com, .gr, or whatever you want - Request method: GET, POST, etc - Response type: Like json, xml, html, image and more - Sharing: You can share your log via email with backend devs or someone who can help. - Simple log option includes only request/response headers and small request/response bodies (when applicable) - Full log option includes request/response headers and request/response bodies (as attachments) - Filtering: Select what types of responses (JSON/XML/HTML/Image/Other) you want to see - Enable/disable logging within the app - Clear data within the app - Statistics: Check cool things like average response time, total response size and more for your selected types of responses - Info: Check your IP address, your app version and build number and other things within the app - More to come.. ;)"
+      },
+      {
+        "title": "Integrations",
+        "level": 2,
+        "markdown": "[Droar](https://github.com/myriadmobile/netfox-Droar): A modular, single-line installation debugging window.",
+        "plainText": "Droar: A modular, single-line installation debugging window."
+      },
+      {
+        "title": "Other",
+        "level": 2,
+        "markdown": "- If you experience any problems with request logging please check [this](https://github.com/kasketis/netfox/blob/master/Workarounds.md). If you don't get your answer please open an [issue](https://github.com/kasketis/netfox/issues)\n- Due to the large size of request/response bodies, the library provides disk storage for low memory overhead",
+        "plainText": "- If you experience any problems with request logging please check this. If you don't get your answer please open an issue - Due to the large size of request/response bodies, the library provides disk storage for low memory overhead"
+      },
+      {
+        "title": "Sponsors",
+        "level": 2,
+        "markdown": "<a href=\"https://www.emergetools.com\"><img alt=\"EmergeTools\" src=\"assets/sponsors/emerge-tools-black.svg\" width=\"200\" /></a>",
+        "plainText": ""
+      },
+      {
+        "title": "Thanks",
+        "level": 2,
+        "markdown": "Special thanks to [tbaranes](https://github.com/tbaranes) and [vincedev](https://github.com/vincedev) for their contribution on OSX library!",
+        "plainText": "Special thanks to tbaranes and vincedev for their contribution on OSX library!"
+      },
+      {
+        "title": "Licence",
+        "level": 2,
+        "markdown": "All source code is licensed under [MIT License](https://github.com/kasketis/netfox/blob/master/LICENSE). Which means you could do virtually anything with the code. I will appreciate it very much if you keep an attribution where appropriate.",
+        "plainText": "All source code is licensed under MIT License. Which means you could do virtually anything with the code. I will appreciate it very much if you keep an attribution where appropriate."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "swift",
+        "code": "// AppDelegate\nimport netfox\nNFX.sharedInstance().start() // in didFinishLaunchingWithOptions:",
+        "lineStart": 80,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "objective-c",
+        "code": "// AppDelegate\n[NFX.sharedInstance start]; // in didFinishLaunchingWithOptions:",
+        "lineStart": 89,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "c",
+        "code": "#if DEBUG\n. . .\n#endif",
+        "lineStart": 97,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "swift",
+        "code": "NFX.sharedInstance().stop()",
+        "lineStart": 115,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "swift",
+        "code": "NFX.sharedInstance().setGesture(.custom)",
+        "lineStart": 126,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "swift",
+        "code": "NFX.sharedInstance().show()",
+        "lineStart": 130,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "swift",
+        "code": "NFX.sharedInstance().hide()",
+        "lineStart": 134,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "swift",
+        "code": "NFX.sharedInstance().ignoreURL(\"the_url\")",
+        "lineStart": 142,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

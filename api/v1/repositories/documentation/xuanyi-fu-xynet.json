@@ -1,0 +1,84 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-xuanyi-fu-xynet",
+    "slug": "xuanyi-fu-xynet",
+    "fullName": "xuanyi-fu/xynet",
+    "repositoryUrl": "https://github.com/xuanyi-fu/xynet",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/xuanyi-fu/xynet/master/README.md",
+      "bytes": 12135,
+      "truncated": false,
+      "content": "xynet\n=====\nExperimental C++ network library based on io_uring and coroutine. This project is developed for understanding and practice C++20 new features(ranges, coroutine) and new Linux I/O API io_uring.  \n\nFeatures\n-----\n\n- Header only\n- Based on io_uring, the new Linux asynchronous I/O API\n- Based on C++20 coroutine\n- [`file_descriptor`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/file_descriptor.h) is designed in the CRTP Mixin pattern, all operations(recv, send, listen...) are modularized and thus optional.\n- [`buffer_sequence`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/buffer.h) is designed to be compatible with C++20 [`std::span`](https://en.cppreference.com/w/cpp/header/span)\n- like C++17 [`<filesystem>`](https://en.cppreference.com/w/cpp/header/filesystem), support error handling in both `std::error_code` and exception\n- coroutine part is based on Lewis Baker's [cppcoro](https://github.com/lewissbaker/cppcoro), modified so that it could compile using gcc10.\n- Efficient:\n  - Few dynamic allocation: most of the allocations are for the coroutine stack itself.\n  - Few system calls compared with epoll based libraries: All asynchronous operations are submitted and reaped through io_uring by a single system call.\n  \nRequirements\n-----\n\n- Compiler: GCC10.0.1 (or later)\n- Linux Kernel: 5.2 (or later)\n- [Liburing](https://www.github.com/axboe/liburing): 0.5(or later)\n- OpenSSL: for the SHA-1 in websocket(will be removed later)\n\nExample\n-----\n\n- [RFC864 Character Generator Protocol](https://tools.ietf.org/html/rfc864): [chargen.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/simple/chargen.cpp)\n- [RFC867 Daytime Protocol](https://tools.ietf.org/html/rfc867): [daytime.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/simple/daytime.cpp)\n- [RFC863 Discard Protocol](https://tools.ietf.org/html/rfc863): [discard.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/simple/discard.cpp)\n- [RFC862 Echo Protocol](https://tools.ietf.org/html/rfc862): [echo.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/simple/echo.cpp)\n- [RFC868 Time Protocol](https://tools.ietf.org/html/rfc862): [time.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/simple/time.cpp)\n- boost::asio ping-pong performance test: [pingpong](https://github.com/xuanyi-fu/xynet/tree/master/example/pingpong)\n- [ttcp](https://en.wikipedia.org/wiki/Ttcp): [ttcp](https://github.com/xuanyi-fu/xynet/tree/master/example/ttcp)\n- boost::asio chatroom: [chat](https://github.com/xuanyi-fu/xynet/tree/master/example/chat)\n- websocket discard: [websocket_discard.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/websocket/websocket_discard.cpp)\n- websocket echo: [websocket_echo.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/websocket/websocket_echo.cpp)\n- [boost::beast websocket chatroom](https://www.boost.org/doc/libs/1_70_0/libs/beast/doc/html/beast/examples.html#beast.examples.chat_server): [websocket_chat.cpp](https://github.com/xuanyi-fu/xynet/blob/master/example/websocket/websocket_chat.cpp)\n\nUsage\n-----\n- `file_descriptor`\n\n  ```cpp\n  template <template <typename...> typename ... Modules>\n  class file_descriptor<detail::module_list<Modules ...>>\n    : public file_descriptor_base\n    , public Modules<file_descriptor<detail::module_list<Modules ...>>>...\n  {};\n  ```\n\n  `file_descriptor` is a handler that has unique ownership of file descriptor, like `std::unique_ptr`.\n    - move-only, \n    - RAII. [`::close()`](http://man7.org/linux/man-pages/man2/close.2.html) is called in its destructor if the underlying file descriptor is valid.\n    - Modularized: `Modules` are interfaces that are mixin'ed into the base class. `Modules` access `file_descriptor` by static polymorphism, i.e. cast `this` into the base class type.\n    - default constructor will initialize the underlying file descriptor to be an invalid one.\n    - Mixin'ed modules use `set()` and `get()` to work with the file_descriptor. \n\n- `socket_t`\n\n  ```cpp\n  using socket_t = file_descriptor\n  <\n    detail::module_list\n    <\n      socket_init,\n      address,\n      operation_shutdown,\n      operation_set_options,\n      operation_bind,\n      operation_listen,\n      operation_accept,\n      operation_connect,\n      operation_send,\n      operation_recv,\n      operation_close\n    >\n  >;\n  ```\n\n  convenient type alias that has all modules for socket. You can define you own type alias. For example, an acceptor does not need to do send or recv.\n\n  ```cpp\n  using acceptor_t = file_descriptor\n  <\n    detail::module_list\n    <\n      socket_init,\n      operation_set_options,\n      operation_bind,\n      operation_listen,\n      operation_accept\n    >\n  >;\n  ```\n\n- `buffer_sequence` and `const_buffer_sequence`\n\n  `buffer_sequence` takes a sequences of Containers which satisfy the concept [`std::ranges::contiguous_range`](https://en.cppreference.com/w/cpp/ranges/contiguous_range) then transform them into [iovec](http://man7.org/linux/man-pages/man2/readv.2.html).\n\n  `buffer_sequence` could be constructed using:\n  \n  ```cpp\n  template<typename... Containers>\n  buffer_sequence(Containers&&... containers)\n  ```\n  where `Containers` could be \n    - `std::span<std::byte, size or std::dynamic_extent>`\n    - `std::span<Ts, size or std::dynamic_extent>`\n    - contiguous ranges that are writable\n\n  or \n\n  ```cpp\n  template<typename BufferRange>\n  requires std::ranges::viewable_range<BufferRange&>\n           && std::ranges::contiguous_range<std::ranges::range_value_t<BufferRange>>\n  buffer_sequence(BufferRange& buffer_range)\n  ```\n\n  where `BufferRange` is a range of contiguous ranges. Notice that, different from the former one, `iovec`s are stored in a `std::vector` where dynamic allocation is inevitable.\n\n- Modules \n\n  All modules support error handling by \n    - `std::error_code`: by passing an lvalue reference of `std::error_code` (like C++17 [`<filesystem>`](https://en.cppreference.com/w/cpp/header/filesystem)), should there be an error, the lvalue reference passed will assign with a new error_code, otherwise, it will be [`clear()`](https://en.cppreference.com/w/cpp/error/error_code/clear).\n\n    - `exception`. An [`std::system_error`](https://en.cppreference.com/w/cpp/header/system_error) constructed by the reason encapsulated in a `std::error_code` will be throwed if there is an error.\n\n  - [`socket_init`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/socket_init.h)\n\n    - `init()`, `init(std::erro_code& error)` create a IPv4/TCP socket and set the `file_descriptor` with the file_descriptor returned form [`::socket()`](http://man7.org/linux/man-pages/man2/socket.2.html).\n  \n  - [`address`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/address.h)\n\n    the size of `file_descriptor` will increase if this module is used.\n\n    Getters and setters are provided: `set_local_address(const socket_address& address)`, `set_peer_address(const socket_address& address)`, `get_local_address()`, `get_peer_address()`.\n    Moudles like `operation_accept`, `operation_connect` , will set the `address` on success. \n\n\n  synchronous operation modules\n\n  - [`operation_shutdown`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/shutdown.h)\n\n    `shutdown(int how = SHUTWR)`, `shutdown(int how, std::error_code& error)`, `shutdown(std::error_code& error)`\n\n  - [`operation_bind`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/bind.h)\n\n    bind the socket to a given address. If module [`address`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/address.h) is used, set the local address on success. If `bind` with `socket_address{0}`, then a random port will be assigned and the local address will also be set on success.\n\n    `bind(const socket_address& address)`, `bind(const socket_address& address, std::error_code& error)` \n\n  - [`operation_set_options`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/setsockopt.h)\n\n    call `::setsockopt`.\n\n    `void setsockopt(int level, int optname, const void* optval, socklen_t optlen, std::error_code& error)`, `void setsockopt(int level, int optname, const void* optval, socklen_t optlen)`,\n    `void reuse_address(std::error_code& error)`,\n    `void reuse_address()`\n\n  - [`operation_listen`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/listen.h)\n\n    put the socket into listen state\n    `listen(int backlog = SOMAXCONN)`, `listen(int backlog, std::error_code& error)`, `listen(std::error_code& error)`.\n\n  asynchronous operation modules\n\n  all asynchronous operations provides an optional argument `duration` to impose a timeout.\n\n  - [`operation_accept`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/accept.h)\n\n  ```cpp\n  template<typename F2, typename... Args> [[nodiscard]]\n  decltype(auto) accept(F2& peer_socket, Args&&... args) noexcept\n  ```\n\n    - `peer_socket` The socket into which the new connection will be accpeted.\n\n      1. Args is void: \n      The awaiter returned by the function will throw exception to report the error.\n      A std::system_error constructed with the corresponding std::error_code will be \n      throwed if the accept operation is failed after being co_await'ed.\n      2. Args is a Duration, i.e. std::chrono::duration<Rep, Period>. \n      This duration will be treated as the timeout for the operation. If the operation \n      does not finish within the given duration, the operation will be canneled and an error_code\n        (std::errc::operation_canceled) will be returned. \n        \n      3. Args is an lvalue reference of a std::error_code\n      The awaiter returned by the function will use std::error_code to report the error.\n      Should there be an error in the operation, the std::error_code passed by lvalue reference will \n      be reset. Otherwise, it will be clear.\n    \n      4. Args are first a Duration, second an lvalue reference of a std::error_code\n      The operation will have the features described in 2 and 3.\n  \n  - [`operation_connect`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/connect.h)\n\n  ```cpp\n  template<typename... Args> [[nodiscard]]\n  decltype(auto) connect(const socket_address& address, Args&&... args) noexcept\n  ```\n\n  `address`: the address with which the connection will be established.\n  `args`: same as `args` desribed in `operation_accept`\n\n  - [`operation_close`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/close.h)\n\n  This operation will read from the socket until it reads a 0(eof). Then it will call close(2) on the socket.\n\n  ```cpp\n  template<typename... Args>\n  [[nodiscard]]\n  decltype(auto) close(Args&&... args) noexcept \n  ```\n\n  `args`: same as `args` desribed in `operation_accept`\n\n  - [`operation_recv`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/recv_all.h)\n\n    `recv([std::error_code& error], [Duration&& duration], Args&&... args)`\n    where `args` will be forwarded to the constructor of `buffer_sequence`.\n\n    - The buffers will be filled with the same order as the order they were in the lvalue reference  of a viewable range or the order they were in args. \n    - The operation will finish if there is an error(including the socket reads EOF) or all the buffers are filled. That is, it may use recvmsg(2) more than once.\n    - After the operation is co_await'ed and then finishes, it will return the bytes transferred.\n\n    `recv_some([std::error_code& error], [Duration&& duration], Args&&... args)`\n    where `args` will be forwarded to the constructor of `buffer_sequence`.\n\n    this awaiter will resume the coroutine after the first recv operation finished, regardless of whether the buffers are filled up or not.\n\n  - [`operation_send`](https://github.com/xuanyi-fu/xynet/blob/master/include/xynet/socket/impl/send_all.h)\n\n    `recv([std::error_code& error], [Duration&& duration], Args&&... args)`\n     where `args` will be forwarded to the constructor of `const_buffer_sequence`"
+    },
+    "additionalDocuments": [],
+    "sections": [],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "cpp",
+        "code": "  template <template <typename...> typename ... Modules>\n  class file_descriptor<detail::module_list<Modules ...>>\n    : public file_descriptor_base\n    , public Modules<file_descriptor<detail::module_list<Modules ...>>>...\n  {};",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "cpp",
+        "code": "  using socket_t = file_descriptor\n  <\n    detail::module_list\n    <\n      socket_init,\n      address,\n      operation_shutdown,\n      operation_set_options,\n      operation_bind,\n      operation_listen,\n      operation_accept,\n      operation_connect,\n      operation_send,\n      operation_recv,\n      operation_close\n    >\n  >;",
+        "lineStart": 64,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "cpp",
+        "code": "  using acceptor_t = file_descriptor\n  <\n    detail::module_list\n    <\n      socket_init,\n      operation_set_options,\n      operation_bind,\n      operation_listen,\n      operation_accept\n    >\n  >;",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "cpp",
+        "code": "  template<typename... Containers>\n  buffer_sequence(Containers&&... containers)",
+        "lineStart": 106,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "cpp",
+        "code": "  template<typename BufferRange>\n  requires std::ranges::viewable_range<BufferRange&>\n           && std::ranges::contiguous_range<std::ranges::range_value_t<BufferRange>>\n  buffer_sequence(BufferRange& buffer_range)",
+        "lineStart": 117,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "cpp",
+        "code": "  template<typename F2, typename... Args> [[nodiscard]]\n  decltype(auto) accept(F2& peer_socket, Args&&... args) noexcept",
+        "lineStart": 176,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "cpp",
+        "code": "  template<typename... Args> [[nodiscard]]\n  decltype(auto) connect(const socket_address& address, Args&&... args) noexcept",
+        "lineStart": 202,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "cpp",
+        "code": "  template<typename... Args>\n  [[nodiscard]]\n  decltype(auto) close(Args&&... args) noexcept ",
+        "lineStart": 214,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

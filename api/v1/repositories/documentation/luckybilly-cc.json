@@ -1,0 +1,187 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-luckybilly-cc",
+    "slug": "luckybilly-cc",
+    "fullName": "luckybilly/CC",
+    "repositoryUrl": "https://github.com/luckybilly/CC",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md",
+      "bytes": 8461,
+      "truncated": false,
+      "content": "## CC : ComponentCaller\n\n\nCC是一套Android的组件化框架，由CC核心API类库和cc-register插件组成\n\n模块|CC|cc-register\n:---:|:---:|:---:\n当前最新版本| [![Download](https://api.bintray.com/packages/hellobilly/android/cc/images/download.svg)](https://bintray.com/hellobilly/android/cc/_latestVersion)| [![Download](https://api.bintray.com/packages/hellobilly/android/cc-register/images/download.svg)](https://bintray.com/hellobilly/android/cc-register/_latestVersion)\n\n[华丽丽的文档][docs]\n\n<div align=center><img style=\"width:auto;\" src=\"https://github.com/luckybilly/CC/raw/master/image/icon.png\"/></div>\n\n### CC的特色\n- 一静一动，开发时运行2个app：\n  - 静：主App (通过跨App的方式单组件App内的组件)\n  - 动：单组件App (通过跨App的方式调用主App内的组件)\n- 支持[渐进式组件化改造][7]\n  - <font color=red>解耦只是过程，而不是前提</font>\n\n### 一句话介绍CC：\nCC是一套基于组件总线的、支持渐进式改造的、支持跨进程调用的、完整的Android组件化框架\n\n- 基于组件总线： \n    - 不同于市面上种类繁多的路由框架，CC采用了基于组件总线的架构，不依赖于路由([路由 VS 总线][1])\n- 支持渐进式改造： \n    - 接入CC后可立即用以组件的方式开发新业务，可单独运行调试开发，通过跨app的方式调用项目中原有功能\n    - 不需要修改项目中现有的代码，只需要新增一个IComponent接口的实现类（组件类）即可支持新组件的调用\n    - 模块解耦不再是前提，将陡峭的组件化改造实施曲线拉平\n- 支持跨进程调用： \n    - 支持应用内跨进程调用组件，支持跨app调用组件\n    - 调用方式与同一个进程内的调用方式完全一致\n    - 无需bindService、无需自定义AIDL，无需接口下沉\n- 完整：\n    - CC框架下组件提供的服务可以是几乎所有功能，包括但不限于页面跳转、提供服务、获取数据、数据存储等\n    - CC提供了配套插件cc-register，完成了自定义的组件类、全局拦截器类及json转换工具类的自动注册，\n    - cc-register同时还提供了代码隔离、debug代码分离、组件单独调试等各种组件化开发过程中需要的功能\n\nCC的设计灵感来源于服务端的服务化架构，将组件之间的关系拍平，不互相依赖但可以互相调用，不需要再管理复杂的依赖树。\n\n了解业界开源的一些组件化方案：[多个维度对比一些有代表性的开源android组件化开发方案](https://github.com/luckybilly/AndroidComponentizeLibs) \n\n## demo演示\n\n[demo下载(主工程,包含ComponentB之外的所有组件)](https://github.com/luckybilly/CC/raw/master/demo-debug.apk)\n\n[demo_component_b组件单独运行的App(Demo_B)下载](https://github.com/luckybilly/CC/raw/master/demo_component_b-debug.apk)\n\n以上**2个app**用来演示组件打包在主app内和**单独以app运行**时的组件调用，**都安装在手机上**之后的运行效果如下图所示\n\n<div align=center><img style=\"width:auto;\" src=\"https://github.com/luckybilly/CC/raw/master/image/CC.gif\"/></div>\n\n\n## 目录结构\n\n        - cc                            组件化框架基础库（主要）\n        - cc-register                   CC框架配套的gradle插件（主要）\n        - cc-settings-2.gradle          组件化开发构建脚本（主要）\n        - demo                          demo主程序（调用其它组件，并演示了动态组件的使用）\n        - demo_base                     demo公共库(base类、util类、公共Bean等)\n        - demo_component_a              demo组件A\n        - demo_component_b              demo组件B（上方提供下载的apk在打包时local.properties中添加了demo_component_b=true）\n        - demo_component_jsbridge       demo组件(面向组件封装的jsBridge，并演示了如何进行跨进程组件调用)\n        - demo_component_kt             demo组件(kotlin)\n        - demo_interceptors             demo全局拦截器(如果有多个app并且拦截器不同，可以创建多个module给不同app使用)\n        - cc-settings-demo.gradle       演示如何自定义配置文件，如：添加actionProcessor自动注册的配置\n        - demo-debug.apk                demo安装包(包含demo/demo_component_a/demo_component_kt)\n        - demo_component_b-debug.apk    demo组件B单独运行安装包\n\n\n## 创建组件\n\n创建一个组件很简单：只要创建一个`IComponent`接口的实现类，在onCall方法中实现组件暴露的服务即可\n\n```java\npublic class ComponentA implements IComponent {\n  @Override\n  public String getName() {\n      //指定组件的名称\n      return \"ComponentA\";\n  }\n\n  @Override\n  public boolean onCall(CC cc) {\n    //在此处将组件内部的服务暴露给外部调用\n    //组件内部的逻辑与外部完全解耦\n    String actionName = cc.getActionName();\n    switch (actionName) {\n      case \"showActivity\": //响应actionName为\"showActivity\"的组件调用\n        //跳转到页面：ActivityA\n        CCUtil.navigateTo(cc, ActivityA.class);\n        //返回处理结果给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.success());\n        break;\n      default:\n        //其它actionName当前组件暂时不能响应，可以通过如下方式返回状态码为-12的CCResult给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.errorUnsupportedActionName());\n        break;\n    }\n    return false;\n  }\n}\n\n```\n\n## 调用组件\n\nCC 使用简明的流式语法API，因此它允许你在一行代码搞定组件调用：\n\n\"CC\"也是本框架主入口API类的类名，是由ComponentCaller缩写而来，其核心职能是:**组件的调用者**。\n\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .call();\n```\n也可以这样\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsync();\n```\n或者这样\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsyncCallbackOnMainThread(new IComponentCallback() {\n        @Override\n        public void onResult(CC cc, CCResult result) {\n          String toast = result.isSuccess() ? \"success\" : \"failed\";\n          Toast.makeText(MainActivity.this, toast, Toast.LENGTH_SHORT).show();\n        }\n    });\n```\n\n## 开始使用\n\n请[看文档][docs]、[看文档][docs]、[看文档][docs]\n\n\n## 混淆配置\n\n不需要额外的混淆配置\n\n## 自动注册插件\nCC专用版：[cc-register](cc-register)，fork自[AutoRegister](https://github.com/luckybilly/AutoRegister)，在自动注册的基础上添加了一些CC专用的业务\n\n通用版：\n\n源码:[AutoRegister](https://github.com/luckybilly/AutoRegister)\n原理:[android扫描接口实现类并通过修改字节码自动生成注册表](http://blog.csdn.net/cdecde111/article/details/78074692)\n\n\n## 版本更新日志\n\n请点击：[更新日志][changelog]\n\n## 遇到问题怎么办？\n\n- 先打开CC的日志开关，看完整的调用过程日志，这往往能帮助我们找到问题\n```java\nCC.enableDebug(true);  //普通调试日志，会提示一些错误信息\nCC.enableVerboseLog(true);  //组件调用的详细过程日志，用于跟踪整个调用过程\n```\n- 看[文档][docs]\n- [看issue](https://github.com/luckybilly/CC/issues)了解开源社区上其它小伙伴提出的问题及解答过程，很可能就有你现在遇到的问题\n- [提issue](https://github.com/luckybilly/CC/issues/new),如果以上还没有解决你的问题，请[提一个issue](https://github.com/luckybilly/CC/issues/new)，这很可能是个新的问题，提issue能帮助到后面遇到相同问题的朋友\n- 加下方的QQ群提问\n\n## QQ群\n\nQQ群号：686844583  \n\n<a target=\"_blank\" href=\"http://shang.qq.com/wpa/qunwpa?idkey=5fdd1171114b5a1eb80ea0be00b392c2e3e8ab6f278f182a07e959e80d4c9409\"><img border=\"0\" src=\"http://pub.idqqimg.com/wpa/images/group.png\" alt=\"CC交流群\" title=\"CC交流群\"></a>\n\n或者扫描下方二维码加群聊\n\n![image](image/CC_QQ.png)\n\n[1]: https://luckybilly.github.io/CC-website/#/article-router_vs_bus\n[7]: https://luckybilly.github.io/CC-website/#/article-componentize-gradually\n[issue]: https://github.com/luckybilly/CC/issues/new\n[docs]: https://luckybilly.github.io/CC-website/\n[changelog]: https://luckybilly.github.io/CC-website/#/changelog\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/luckybilly/CC/master/LICENSE",
+        "content": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"{}\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright {yyyy} {name of copyright owner}\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n",
+        "bytes": 11357,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "CC : ComponentCaller",
+        "level": 2,
+        "markdown": "CC是一套Android的组件化框架，由CC核心API类库和cc-register插件组成\n\n模块|CC|cc-register\n:---:|:---:|:---:\n当前最新版本| [![Download](https://api.bintray.com/packages/hellobilly/android/cc/images/download.svg)](https://bintray.com/hellobilly/android/cc/_latestVersion)| [![Download](https://api.bintray.com/packages/hellobilly/android/cc-register/images/download.svg)](https://bintray.com/hellobilly/android/cc-register/_latestVersion)\n\n[华丽丽的文档][docs]\n\n<div align=center><img style=\"width:auto;\" src=\"https://github.com/luckybilly/CC/raw/master/image/icon.png\"/></div>\n\n### CC的特色\n- 一静一动，开发时运行2个app：\n  - 静：主App (通过跨App的方式单组件App内的组件)\n  - 动：单组件App (通过跨App的方式调用主App内的组件)\n- 支持[渐进式组件化改造][7]\n  - <font color=red>解耦只是过程，而不是前提</font>\n\n### 一句话介绍CC：\nCC是一套基于组件总线的、支持渐进式改造的、支持跨进程调用的、完整的Android组件化框架\n\n- 基于组件总线： \n    - 不同于市面上种类繁多的路由框架，CC采用了基于组件总线的架构，不依赖于路由([路由 VS 总线][1])\n- 支持渐进式改造： \n    - 接入CC后可立即用以组件的方式开发新业务，可单独运行调试开发，通过跨app的方式调用项目中原有功能\n    - 不需要修改项目中现有的代码，只需要新增一个IComponent接口的实现类（组件类）即可支持新组件的调用\n    - 模块解耦不再是前提，将陡峭的组件化改造实施曲线拉平\n- 支持跨进程调用： \n    - 支持应用内跨进程调用组件，支持跨app调用组件\n    - 调用方式与同一个进程内的调用方式完全一致\n    - 无需bindService、无需自定义AIDL，无需接口下沉\n- 完整：\n    - CC框架下组件提供的服务可以是几乎所有功能，包括但不限于页面跳转、提供服务、获取数据、数据存储等\n    - CC提供了配套插件cc-register，完成了自定义的组件类、全局拦截器类及json转换工具类的自动注册，\n    - cc-register同时还提供了代码隔离、debug代码分离、组件单独调试等各种组件化开发过程中需要的功能\n\nCC的设计灵感来源于服务端的服务化架构，将组件之间的关系拍平，不互相依赖但可以互相调用，不需要再管理复杂的依赖树。\n\n了解业界开源的一些组件化方案：[多个维度对比一些有代表性的开源android组件化开发方案](https://github.com/luckybilly/AndroidComponentizeLibs)",
+        "plainText": "CC是一套Android的组件化框架，由CC核心API类库和cc-register插件组成 模块|CC|cc-register :---:|:---:|:---: 当前最新版本| | [华丽丽的文档][docs] ### CC的特色 - 一静一动，开发时运行2个app： - 静：主App (通过跨App的方式单组件App内的组件) - 动：单组件App (通过跨App的方式调用主App内的组件) - 支持[渐进式组件化改造][7] - 解耦只是过程，而不是前提 ### 一句话介绍CC： CC是一套基于组件总线的、支持渐进式改造的、支持跨进程调用的、完整的Android组件化框架 - 基于组件总线： - 不同于市面上种类繁多的路由框架，CC采用了基于组件总线的架构，不依赖于路由([路由 VS 总线][1]) - 支持渐进式改造： - 接入CC后可立即用以组件的方式开发新业务，可单独运行调试开发，通过跨app的方式调用项目中原有功能 - 不需要修改项目中现有的代码，只需要新增一个IComponent接口的实现类（组件类）即可支持新组件的调用 - 模块解耦不再是前提，将陡峭的组件化改造实施曲线拉平 - 支持跨进程调用： - 支持应用内跨进程调用组件，支持跨app调用组件 - 调用方式与同一个进程内的调用方式完全一致 - 无需bindService、无需自定义AIDL，无需接口下沉 - 完整： - CC框架下组件提供的服务可以是几乎所有功能，包括但不限于页面跳转、提供服务、获取数据、数据存储等 - CC提供了配套插件cc-register，完成了自定义的组件类、全局拦截器类及json转换工具类的自动注册， - cc-register同时还提供了代码隔离、debug代码分离、组件单独调试等各种组件化开发过程中需要的功能 CC的设计灵感来源于服务端的服务化架构，将组件之间的关系拍平，不互相依赖但可以互相调用，不需要再管理复杂的依赖树。 了解业界开源的一些组件化方案：多个维度对比一些有代表性的开源android组件化开发方案",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "CC的特色",
+        "level": 3,
+        "markdown": "- 一静一动，开发时运行2个app：\n  - 静：主App (通过跨App的方式单组件App内的组件)\n  - 动：单组件App (通过跨App的方式调用主App内的组件)\n- 支持[渐进式组件化改造][7]\n  - <font color=red>解耦只是过程，而不是前提</font>",
+        "plainText": "- 一静一动，开发时运行2个app： - 静：主App (通过跨App的方式单组件App内的组件) - 动：单组件App (通过跨App的方式调用主App内的组件) - 支持[渐进式组件化改造][7] - 解耦只是过程，而不是前提",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "一句话介绍CC：",
+        "level": 3,
+        "markdown": "CC是一套基于组件总线的、支持渐进式改造的、支持跨进程调用的、完整的Android组件化框架\n\n- 基于组件总线： \n    - 不同于市面上种类繁多的路由框架，CC采用了基于组件总线的架构，不依赖于路由([路由 VS 总线][1])\n- 支持渐进式改造： \n    - 接入CC后可立即用以组件的方式开发新业务，可单独运行调试开发，通过跨app的方式调用项目中原有功能\n    - 不需要修改项目中现有的代码，只需要新增一个IComponent接口的实现类（组件类）即可支持新组件的调用\n    - 模块解耦不再是前提，将陡峭的组件化改造实施曲线拉平\n- 支持跨进程调用： \n    - 支持应用内跨进程调用组件，支持跨app调用组件\n    - 调用方式与同一个进程内的调用方式完全一致\n    - 无需bindService、无需自定义AIDL，无需接口下沉\n- 完整：\n    - CC框架下组件提供的服务可以是几乎所有功能，包括但不限于页面跳转、提供服务、获取数据、数据存储等\n    - CC提供了配套插件cc-register，完成了自定义的组件类、全局拦截器类及json转换工具类的自动注册，\n    - cc-register同时还提供了代码隔离、debug代码分离、组件单独调试等各种组件化开发过程中需要的功能\n\nCC的设计灵感来源于服务端的服务化架构，将组件之间的关系拍平，不互相依赖但可以互相调用，不需要再管理复杂的依赖树。\n\n了解业界开源的一些组件化方案：[多个维度对比一些有代表性的开源android组件化开发方案](https://github.com/luckybilly/AndroidComponentizeLibs)",
+        "plainText": "CC是一套基于组件总线的、支持渐进式改造的、支持跨进程调用的、完整的Android组件化框架 - 基于组件总线： - 不同于市面上种类繁多的路由框架，CC采用了基于组件总线的架构，不依赖于路由([路由 VS 总线][1]) - 支持渐进式改造： - 接入CC后可立即用以组件的方式开发新业务，可单独运行调试开发，通过跨app的方式调用项目中原有功能 - 不需要修改项目中现有的代码，只需要新增一个IComponent接口的实现类（组件类）即可支持新组件的调用 - 模块解耦不再是前提，将陡峭的组件化改造实施曲线拉平 - 支持跨进程调用： - 支持应用内跨进程调用组件，支持跨app调用组件 - 调用方式与同一个进程内的调用方式完全一致 - 无需bindService、无需自定义AIDL，无需接口下沉 - 完整： - CC框架下组件提供的服务可以是几乎所有功能，包括但不限于页面跳转、提供服务、获取数据、数据存储等 - CC提供了配套插件cc-register，完成了自定义的组件类、全局拦截器类及json转换工具类的自动注册， - cc-register同时还提供了代码隔离、debug代码分离、组件单独调试等各种组件化开发过程中需要的功能 CC的设计灵感来源于服务端的服务化架构，将组件之间的关系拍平，不互相依赖但可以互相调用，不需要再管理复杂的依赖树。 了解业界开源的一些组件化方案：多个维度对比一些有代表性的开源android组件化开发方案",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "demo演示",
+        "level": 2,
+        "markdown": "[demo下载(主工程,包含ComponentB之外的所有组件)](https://github.com/luckybilly/CC/raw/master/demo-debug.apk)\n\n[demo_component_b组件单独运行的App(Demo_B)下载](https://github.com/luckybilly/CC/raw/master/demo_component_b-debug.apk)\n\n以上**2个app**用来演示组件打包在主app内和**单独以app运行**时的组件调用，**都安装在手机上**之后的运行效果如下图所示\n\n<div align=center><img style=\"width:auto;\" src=\"https://github.com/luckybilly/CC/raw/master/image/CC.gif\"/></div>",
+        "plainText": "demo下载(主工程,包含ComponentB之外的所有组件) demo_component_b组件单独运行的App(Demo_B)下载 以上**2个app**用来演示组件打包在主app内和**单独以app运行**时的组件调用，**都安装在手机上**之后的运行效果如下图所示",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "目录结构",
+        "level": 2,
+        "markdown": "- cc                            组件化框架基础库（主要）\n        - cc-register                   CC框架配套的gradle插件（主要）\n        - cc-settings-2.gradle          组件化开发构建脚本（主要）\n        - demo                          demo主程序（调用其它组件，并演示了动态组件的使用）\n        - demo_base                     demo公共库(base类、util类、公共Bean等)\n        - demo_component_a              demo组件A\n        - demo_component_b              demo组件B（上方提供下载的apk在打包时local.properties中添加了demo_component_b=true）\n        - demo_component_jsbridge       demo组件(面向组件封装的jsBridge，并演示了如何进行跨进程组件调用)\n        - demo_component_kt             demo组件(kotlin)\n        - demo_interceptors             demo全局拦截器(如果有多个app并且拦截器不同，可以创建多个module给不同app使用)\n        - cc-settings-demo.gradle       演示如何自定义配置文件，如：添加actionProcessor自动注册的配置\n        - demo-debug.apk                demo安装包(包含demo/demo_component_a/demo_component_kt)\n        - demo_component_b-debug.apk    demo组件B单独运行安装包",
+        "plainText": "- cc 组件化框架基础库（主要） - cc-register CC框架配套的gradle插件（主要） - cc-settings-2.gradle 组件化开发构建脚本（主要） - demo demo主程序（调用其它组件，并演示了动态组件的使用） - demo_base demo公共库(base类、util类、公共Bean等) - demo_component_a demo组件A - demo_component_b demo组件B（上方提供下载的apk在打包时local.properties中添加了demo_component_b=true） - demo_component_jsbridge demo组件(面向组件封装的jsBridge，并演示了如何进行跨进程组件调用) - demo_component_kt demo组件(kotlin) - demo_interceptors demo全局拦截器(如果有多个app并且拦截器不同，可以创建多个module给不同app使用) - cc-settings-demo.gradle 演示如何自定义配置文件，如：添加actionProcessor自动注册的配置 - demo-debug.apk demo安装包(包含demo/demo_component_a/demo_component_kt) - demo_component_b-debug.apk demo组件B单独运行安装包",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "创建组件",
+        "level": 2,
+        "markdown": "创建一个组件很简单：只要创建一个`IComponent`接口的实现类，在onCall方法中实现组件暴露的服务即可\n\n```java\npublic class ComponentA implements IComponent {\n  @Override\n  public String getName() {\n      //指定组件的名称\n      return \"ComponentA\";\n  }\n\n  @Override\n  public boolean onCall(CC cc) {\n    //在此处将组件内部的服务暴露给外部调用\n    //组件内部的逻辑与外部完全解耦\n    String actionName = cc.getActionName();\n    switch (actionName) {\n      case \"showActivity\": //响应actionName为\"showActivity\"的组件调用\n        //跳转到页面：ActivityA\n        CCUtil.navigateTo(cc, ActivityA.class);\n        //返回处理结果给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.success());\n        break;\n      default:\n        //其它actionName当前组件暂时不能响应，可以通过如下方式返回状态码为-12的CCResult给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.errorUnsupportedActionName());\n        break;\n    }\n    return false;\n  }\n}\n\n```",
+        "plainText": "创建一个组件很简单：只要创建一个IComponent接口的实现类，在onCall方法中实现组件暴露的服务即可 java public class ComponentA implements IComponent { @Override public String getName() { //指定组件的名称 return \"ComponentA\"; } @Override public boolean onCall(CC cc) { //在此处将组件内部的服务暴露给外部调用 //组件内部的逻辑与外部完全解耦 String actionName = cc.getActionName(); switch (actionName) { case \"showActivity\": //响应actionName为\"showActivity\"的组件调用 //跳转到页面：ActivityA CCUtil.navigateTo(cc, ActivityA.class); //返回处理结果给调用方 CC.sendCCResult(cc.getCallId(), CCResult.success()); break; default: //其它actionName当前组件暂时不能响应，可以通过如下方式返回状态码为-12的CCResult给调用方 CC.sendCCResult(cc.getCallId(), CCResult.errorUnsupportedActionName()); break; } return false; } }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "调用组件",
+        "level": 2,
+        "markdown": "CC 使用简明的流式语法API，因此它允许你在一行代码搞定组件调用：\n\n\"CC\"也是本框架主入口API类的类名，是由ComponentCaller缩写而来，其核心职能是:**组件的调用者**。\n\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .call();\n```\n也可以这样\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsync();\n```\n或者这样\n```java\nCC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsyncCallbackOnMainThread(new IComponentCallback() {\n        @Override\n        public void onResult(CC cc, CCResult result) {\n          String toast = result.isSuccess() ? \"success\" : \"failed\";\n          Toast.makeText(MainActivity.this, toast, Toast.LENGTH_SHORT).show();\n        }\n    });\n```",
+        "plainText": "CC 使用简明的流式语法API，因此它允许你在一行代码搞定组件调用： \"CC\"也是本框架主入口API类的类名，是由ComponentCaller缩写而来，其核心职能是:**组件的调用者**。 java CC.obtainBuilder(\"ComponentA\") .setActionName(\"showActivity\") .build() .call(); 也可以这样 java CC.obtainBuilder(\"ComponentA\") .setActionName(\"showActivity\") .build() .callAsync(); 或者这样 java CC.obtainBuilder(\"ComponentA\") .setActionName(\"showActivity\") .build() .callAsyncCallbackOnMainThread(new IComponentCallback() { @Override public void onResult(CC cc, CCResult result) { String toast = result.isSuccess() ? \"success\" : \"failed\"; Toast.makeText(MainActivity.this, toast, Toast.LENGTH_SHORT).show(); } });",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "开始使用",
+        "level": 2,
+        "markdown": "请[看文档][docs]、[看文档][docs]、[看文档][docs]",
+        "plainText": "请[看文档][docs]、[看文档][docs]、[看文档][docs]",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "混淆配置",
+        "level": 2,
+        "markdown": "不需要额外的混淆配置",
+        "plainText": "不需要额外的混淆配置",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "自动注册插件",
+        "level": 2,
+        "markdown": "CC专用版：[cc-register](cc-register)，fork自[AutoRegister](https://github.com/luckybilly/AutoRegister)，在自动注册的基础上添加了一些CC专用的业务\n\n通用版：\n\n源码:[AutoRegister](https://github.com/luckybilly/AutoRegister)\n原理:[android扫描接口实现类并通过修改字节码自动生成注册表](http://blog.csdn.net/cdecde111/article/details/78074692)",
+        "plainText": "CC专用版：cc-register，fork自AutoRegister，在自动注册的基础上添加了一些CC专用的业务 通用版： 源码:AutoRegister 原理:android扫描接口实现类并通过修改字节码自动生成注册表",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "版本更新日志",
+        "level": 2,
+        "markdown": "请点击：[更新日志][changelog]",
+        "plainText": "请点击：[更新日志][changelog]",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "遇到问题怎么办？",
+        "level": 2,
+        "markdown": "- 先打开CC的日志开关，看完整的调用过程日志，这往往能帮助我们找到问题\n```java\nCC.enableDebug(true);  //普通调试日志，会提示一些错误信息\nCC.enableVerboseLog(true);  //组件调用的详细过程日志，用于跟踪整个调用过程\n```\n- 看[文档][docs]\n- [看issue](https://github.com/luckybilly/CC/issues)了解开源社区上其它小伙伴提出的问题及解答过程，很可能就有你现在遇到的问题\n- [提issue](https://github.com/luckybilly/CC/issues/new),如果以上还没有解决你的问题，请[提一个issue](https://github.com/luckybilly/CC/issues/new)，这很可能是个新的问题，提issue能帮助到后面遇到相同问题的朋友\n- 加下方的QQ群提问",
+        "plainText": "- 先打开CC的日志开关，看完整的调用过程日志，这往往能帮助我们找到问题 java CC.enableDebug(true); //普通调试日志，会提示一些错误信息 CC.enableVerboseLog(true); //组件调用的详细过程日志，用于跟踪整个调用过程 - 看[文档][docs] - 看issue了解开源社区上其它小伙伴提出的问题及解答过程，很可能就有你现在遇到的问题 - 提issue,如果以上还没有解决你的问题，请提一个issue，这很可能是个新的问题，提issue能帮助到后面遇到相同问题的朋友 - 加下方的QQ群提问",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "title": "QQ群",
+        "level": 2,
+        "markdown": "QQ群号：686844583  \n\n<a target=\"_blank\" href=\"http://shang.qq.com/wpa/qunwpa?idkey=5fdd1171114b5a1eb80ea0be00b392c2e3e8ab6f278f182a07e959e80d4c9409\"><img border=\"0\" src=\"http://pub.idqqimg.com/wpa/images/group.png\" alt=\"CC交流群\" title=\"CC交流群\"></a>\n\n或者扫描下方二维码加群聊\n\n![image](image/CC_QQ.png)\n\n[1]: https://luckybilly.github.io/CC-website/#/article-router_vs_bus\n[7]: https://luckybilly.github.io/CC-website/#/article-componentize-gradually\n[issue]: https://github.com/luckybilly/CC/issues/new\n[docs]: https://luckybilly.github.io/CC-website/\n[changelog]: https://luckybilly.github.io/CC-website/#/changelog",
+        "plainText": "QQ群号：686844583 或者扫描下方二维码加群聊 [1]: https://luckybilly.github.io/CC-website/#/article-router_vs_bus [7]: https://luckybilly.github.io/CC-website/#/article-componentize-gradually [issue]: https://github.com/luckybilly/CC/issues/new [docs]: https://luckybilly.github.io/CC-website/ [changelog]: https://luckybilly.github.io/CC-website/#/changelog",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "java",
+        "code": "public class ComponentA implements IComponent {\n  @Override\n  public String getName() {\n      //指定组件的名称\n      return \"ComponentA\";\n  }\n\n  @Override\n  public boolean onCall(CC cc) {\n    //在此处将组件内部的服务暴露给外部调用\n    //组件内部的逻辑与外部完全解耦\n    String actionName = cc.getActionName();\n    switch (actionName) {\n      case \"showActivity\": //响应actionName为\"showActivity\"的组件调用\n        //跳转到页面：ActivityA\n        CCUtil.navigateTo(cc, ActivityA.class);\n        //返回处理结果给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.success());\n        break;\n      default:\n        //其它actionName当前组件暂时不能响应，可以通过如下方式返回状态码为-12的CCResult给调用方\n        CC.sendCCResult(cc.getCallId(), CCResult.errorUnsupportedActionName());\n        break;\n    }\n    return false;\n  }\n}\n",
+        "lineStart": 76,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "java",
+        "code": "CC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .call();",
+        "lineStart": 113,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "CC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsync();",
+        "lineStart": 120,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "CC.obtainBuilder(\"ComponentA\")\n  .setActionName(\"showActivity\")\n  .build()\n  .callAsyncCallbackOnMainThread(new IComponentCallback() {\n        @Override\n        public void onResult(CC cc, CCResult result) {\n          String toast = result.isSuccess() ? \"success\" : \"failed\";\n          Toast.makeText(MainActivity.this, toast, Toast.LENGTH_SHORT).show();\n        }\n    });",
+        "lineStart": 127,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "CC.enableDebug(true);  //普通调试日志，会提示一些错误信息\nCC.enableVerboseLog(true);  //组件调用的详细过程日志，用于跟踪整个调用过程",
+        "lineStart": 165,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/luckybilly/CC/master/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

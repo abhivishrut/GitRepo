@@ -1,0 +1,285 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-paulrberg-hardhat-template",
+    "slug": "paulrberg-hardhat-template",
+    "fullName": "PaulRBerg/hardhat-template",
+    "repositoryUrl": "https://github.com/PaulRBerg/hardhat-template",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/PaulRBerg/hardhat-template/main/README.md",
+      "bytes": 6477,
+      "truncated": false,
+      "content": "# Hardhat Template [![Open in Gitpod][gitpod-badge]][gitpod] [![Github Actions][gha-badge]][gha] [![Hardhat][hardhat-badge]][hardhat] [![License: MIT][license-badge]][license]\n\n[gitpod]: https://gitpod.io/#https://github.com/paulrberg/hardhat-template\n[gitpod-badge]: https://img.shields.io/badge/Gitpod-Open%20in%20Gitpod-FFB45B?logo=gitpod\n[gha]: https://github.com/paulrberg/hardhat-template/actions\n[gha-badge]: https://github.com/paulrberg/hardhat-template/actions/workflows/ci.yml/badge.svg\n[hardhat]: https://hardhat.org/\n[hardhat-badge]: https://img.shields.io/badge/Built%20with-Hardhat-FFDB1C.svg\n[license]: https://opensource.org/licenses/MIT\n[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg\n\nA Hardhat-based template for developing Solidity smart contracts, with sensible defaults.\n\n- [Hardhat](https://github.com/NomicFoundation/hardhat): compile, run and test smart contracts\n- [TypeChain](https://github.com/ethereum-ts/TypeChain): generate TypeScript bindings for smart contracts\n- [Ethers](https://github.com/ethers-io/ethers.js/): renowned Ethereum library and wallet implementation\n- [Solhint](https://github.com/protofire/solhint): code linter\n- [Hardhat coverage](https://hardhat.org/docs/guides/testing/code-coverage): native code coverage\n- [Prettier Plugin Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity): code formatter\n\n## Getting Started\n\nClick the [`Use this template`](https://github.com/paulrberg/hardhat-template/generate) button at the top of the page to\ncreate a new repository with this repo as the initial state.\n\n## Features\n\nThis template builds upon the frameworks and libraries mentioned above, so for details about their specific features,\nplease consult their respective documentations.\n\nFor example, for Hardhat, you can refer to the [Hardhat Tutorial](https://hardhat.org/docs/tutorial) and the\n[Hardhat Docs](https://hardhat.org/docs). You might be in particular interested in reading the\n[Testing Contracts](https://hardhat.org/docs/guides/testing) section.\n\n### Sensible Defaults\n\nThis template comes with sensible default configurations in the following files:\n\n```text\n├── .editorconfig\n├── .gitignore\n├── .prettierignore\n├── .prettierrc.yml\n├── .solhint.json\n├── eslint.config.mjs\n├── hardhat.config.ts\n└── rocketh/config.ts\n```\n\n### VSCode Integration\n\nThis template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic\nFoundation's [Solidity extension](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity).\n\n### GitHub Actions\n\nThis template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull\nrequest made to the `main` branch.\n\nNote that by default, the CI uses test values for `MNEMONIC` and `INFURA_API_KEY`. If you want to use your own values,\nyou can set them as GitHub secrets.\n\nFor more information on how to set up GitHub secrets, check out the\n[docs](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions).\n\nYou can edit the CI script in [.github/workflows/ci.yml](./.github/workflows/ci.yml).\n\n## Usage\n\n### Prerequisites\n\nUse a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies:\n\n```sh\nbun install\n```\n\nLocal compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public\ntest mnemonic by default. Set `MNEMONIC` to use different local accounts.\n\nFor remote networks, provide `MNEMONIC` and, for Infura-backed networks, `INFURA_API_KEY` through environment variables\nor the [Hardhat keystore](https://hardhat.org/docs/guides/configuration-variables). For example:\n\n```sh\nbunx hardhat keystore set MNEMONIC\nbunx hardhat keystore set INFURA_API_KEY\n```\n\nSet `ETHERSCAN_API_KEY` when verifying contracts. Configuration variables resolve only when the selected operation needs\nthem.\n\nSee [AGENTS.md](./AGENTS.md) for contributor guidance and toolchain constraints.\n\n### Compile\n\nCompile the smart contracts with Hardhat:\n\n```sh\nbun run compile\n```\n\n### TypeChain\n\nCompile the smart contracts and generate TypeChain bindings:\n\n```sh\nbun run typechain\n```\n\n### Test\n\nRun the tests with Hardhat:\n\n```sh\nbun run test\n```\n\n### Lint Solidity\n\nLint the Solidity code:\n\n```sh\nbun run lint:sol\n```\n\n### Lint TypeScript\n\nLint the TypeScript code:\n\n```sh\nbun run lint:ts\n```\n\n### Coverage\n\nGenerate the native code coverage report in `coverage/html/index.html`:\n\n```sh\nbun run coverage\n```\n\n### Report Gas\n\nSee the gas usage per unit test and average gas per method call:\n\n```sh\nbun run test --gas-stats\n```\n\n### Clean\n\nClear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain\nbindings:\n\n```sh\nbun run clean\n```\n\n### Deploy\n\nDeploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh:\n\n```sh\nbun run deploy:contracts\n```\n\nNamed accounts and deployment extensions live in `rocketh/config.ts`. Deployment scripts live in `deploy/`. To persist\ncontracts on a running local node or deploy remotely, pass `--network localhost` or the configured network name.\n\n### Tasks\n\n#### Deploy Lock\n\nDeploy a new instance of the Lock contract via a task:\n\n```sh\nbun run task:deployLock --unlock 100 --value 0.1\n```\n\n#### Withdraw\n\nWithdraw from a deployed Lock after its unlock time:\n\n```sh\nbun run task:withdraw --network localhost --account 0 --address <lock-address>\n```\n\nOmit `--address` to use the saved `Lock` deployment for the selected network.\n\n### Syntax Highlighting\n\nIf you use VSCode, you can get Solidity syntax highlighting with the\n[hardhat-solidity](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) extension.\n\n## Using GitPod\n\n[GitPod](https://www.gitpod.io/) is an open-source developer platform for remote development.\n\nTo view the coverage report generated by `bun run coverage`, just click `Go Live` from the status bar to turn the server\non/off.\n\n## Local development\n\nStart a persistent Hardhat node:\n\n```sh\nbunx hardhat node\n```\n\nIn another terminal, deploy to that node:\n\n```sh\nbun run deploy:contracts --network localhost\n```\n\nUse `--network localhost` for subsequent tasks so they connect to the same chain. The default network creates a\ntemporary chain for each command.\n\n## License\n\nThis project is licensed under MIT.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Hardhat Template [![Open in Gitpod][gitpod-badge]][gitpod] [![Github Actions][gha-badge]][gha] [![Hardhat][hardhat-badge]][hardhat] [![License: MIT][license-badge]][license]",
+        "level": 1,
+        "markdown": "[gitpod]: https://gitpod.io/#https://github.com/paulrberg/hardhat-template\n[gitpod-badge]: https://img.shields.io/badge/Gitpod-Open%20in%20Gitpod-FFB45B?logo=gitpod\n[gha]: https://github.com/paulrberg/hardhat-template/actions\n[gha-badge]: https://github.com/paulrberg/hardhat-template/actions/workflows/ci.yml/badge.svg\n[hardhat]: https://hardhat.org/\n[hardhat-badge]: https://img.shields.io/badge/Built%20with-Hardhat-FFDB1C.svg\n[license]: https://opensource.org/licenses/MIT\n[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg\n\nA Hardhat-based template for developing Solidity smart contracts, with sensible defaults.\n\n- [Hardhat](https://github.com/NomicFoundation/hardhat): compile, run and test smart contracts\n- [TypeChain](https://github.com/ethereum-ts/TypeChain): generate TypeScript bindings for smart contracts\n- [Ethers](https://github.com/ethers-io/ethers.js/): renowned Ethereum library and wallet implementation\n- [Solhint](https://github.com/protofire/solhint): code linter\n- [Hardhat coverage](https://hardhat.org/docs/guides/testing/code-coverage): native code coverage\n- [Prettier Plugin Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity): code formatter\n\n## Getting Started\n\nClick the [`Use this template`](https://github.com/paulrberg/hardhat-template/generate) button at the top of the page to\ncreate a new repository with this repo as the initial state.\n\n## Features\n\nThis template builds upon the frameworks and libraries mentioned above, so for details about their specific features,\nplease consult their respective documentations.\n\nFor example, for Hardhat, you can refer to the [Hardhat Tutorial](https://hardhat.org/docs/tutorial) and the\n[Hardhat Docs](https://hardhat.org/docs). You might be in particular interested in reading the\n[Testing Contracts](https://hardhat.org/docs/guides/testing) section.\n\n### Sensible Defaults\n\nThis template comes with sensible default configurations in the following files:\n\n```text\n├── .editorconfig\n├── .gitignore\n├── .prettierignore\n├── .prettierrc.yml\n├── .solhint.json\n├── eslint.config.mjs\n├── hardhat.config.ts\n└── rocketh/config.ts\n```\n\n### VSCode Integration\n\nThis template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic\nFoundation's [Solidity extension](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity).\n\n### GitHub Actions\n\nThis template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull\nrequest made to the `main` branch.\n\nNote that by default, the CI uses test values for `MNEMONIC` and `INFURA_API_KEY`. If you want to use your own values,\nyou can set them as GitHub secrets.\n\nFor more information on how to set up GitHub secrets, check out the\n[docs](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions).\n\nYou can edit the CI script in [.github/workflows/ci.yml](./.github/workflows/ci.yml).\n\n## Usage\n\n### Prerequisites\n\nUse a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies:\n\n```sh\nbun install\n```\n\nLocal compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public\ntest mnemonic by default. Set `MNEMONIC` to use different local accounts.\n\nFor remote networks, provide `MNEMONIC` and, for Infura-backed networks, `INFURA_API_KEY` through environment variables\nor the [Hardhat keystore](https://hardhat.org/docs/guides/configuration-variables). For example:\n\n```sh\nbunx hardhat keystore set MNEMONIC\nbunx hardhat keystore set INFURA_API_KEY\n```\n\nSet `ETHERSCAN_API_KEY` when verifying contracts. Configuration variables resolve only when the selected operation needs\nthem.\n\nSee [AGENTS.md](./AGENTS.md) for contributor guidance and toolchain constraints.\n\n### Compile\n\nCompile the smart contracts with Hardhat:\n\n```sh\nbun run compile\n```\n\n### TypeChain\n\nCompile the smart contracts and generate TypeChain bindings:\n\n```sh\nbun run typechain\n```\n\n### Test\n\nRun the tests with Hardhat:\n\n```sh\nbun run test\n```\n\n### Lint Solidity\n\nLint the Solidity code:\n\n```sh\nbun run lint:sol\n```\n\n### Lint TypeScript\n\nLint the TypeScript code:\n\n```sh\nbun run lint:ts\n```\n\n### Coverage\n\nGenerate the native code coverage report in `coverage/html/index.html`:\n\n```sh\nbun run coverage\n```\n\n### Report Gas\n\nSee the gas usage per unit test and average gas per method call:\n\n```sh\nbun run test --gas-stats\n```\n\n### Clean\n\nClear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain\nbindings:\n\n```sh\nbun run clean\n```\n\n### Deploy\n\nDeploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh:\n\n```sh\nbun run deploy:contracts\n```\n\nNamed accounts and deployment extensions live in `rocketh/config.ts`. Deployment scripts live in `deploy/`. To persist\ncontracts on a running local node or deploy remotely, pass `--network localhost` or the configured network name.\n\n### Tasks\n\n#### Deploy Lock\n\nDeploy a new instance of the Lock contract via a task:\n\n```sh\nbun run task:deployLock --unlock 100 --value 0.1\n```\n\n#### Withdraw\n\nWithdraw from a deployed Lock after its unlock time:\n\n```sh\nbun run task:withdraw --network localhost --account 0 --address <lock-address>\n```\n\nOmit `--address` to use the saved `Lock` deployment for the selected network.\n\n### Syntax Highlighting\n\nIf you use VSCode, you can get Solidity syntax highlighting with the\n[hardhat-solidity](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) extension.\n\n## Using GitPod\n\n[GitPod](https://www.gitpod.io/) is an open-source developer platform for remote development.\n\nTo view the coverage report generated by `bun run coverage`, just click `Go Live` from the status bar to turn the server\non/off.\n\n## Local development\n\nStart a persistent Hardhat node:\n\n```sh\nbunx hardhat node\n```\n\nIn another terminal, deploy to that node:\n\n```sh\nbun run deploy:contracts --network localhost\n```\n\nUse `--network localhost` for subsequent tasks so they connect to the same chain. The default network creates a\ntemporary chain for each command.\n\n## License\n\nThis project is licensed under MIT.",
+        "plainText": "[gitpod]: https://gitpod.io/#https://github.com/paulrberg/hardhat-template [gitpod-badge]: https://img.shields.io/badge/Gitpod-Open%20in%20Gitpod-FFB45B?logo=gitpod [gha]: https://github.com/paulrberg/hardhat-template/actions [gha-badge]: https://github.com/paulrberg/hardhat-template/actions/workflows/ci.yml/badge.svg [hardhat]: https://hardhat.org/ [hardhat-badge]: https://img.shields.io/badge/Built%20with-Hardhat-FFDB1C.svg [license]: https://opensource.org/licenses/MIT [license-badge]: https://img.shields.io/badge/License-MIT-blue.svg A Hardhat-based template for developing Solidity smart contracts, with sensible defaults. - Hardhat: compile, run and test smart contracts - TypeChain: generate TypeScript bindings for smart contracts - Ethers: renowned Ethereum library and wallet implementation - Solhint: code linter - Hardhat coverage: native code coverage - Prettier Plugin Solidity: code formatter ## Getting Started Click the Use this template button at the top of the page to create a new repository with this repo as the initial state. ## Features This template builds upon the frameworks and libraries mentioned above, so for details about their specific features, please consult their respective documentations. For example, for Hardhat, you can refer to the Hardhat Tutorial and the Hardhat Docs. You might be in particular interested in reading the Testing Contracts section. ### Sensible Defaults This template comes with sensible default configurations in the following files: text ├── .editorconfig ├── .gitignore ├── .prettierignore ├── .prettierrc.yml ├── .solhint.json ├── eslint.config.mjs ├── hardhat.config.ts └── rocketh/config.ts ### VSCode Integration This template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic Foundation's Solidity extension. ### GitHub Actions This template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull request made to the main branch. Note that by default, the CI uses test values for MNEMONIC and INFURA_API_KEY. If you want to use your own values, you can set them as GitHub secrets. For more information on how to set up GitHub secrets, check out the docs. You can edit the CI script in .github/workflows/ci.yml. ## Usage ### Prerequisites Use a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies: sh bun install Local compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public test mnemonic by default. Set MNEMONIC to use different local accounts. For remote networks, provide MNEMONIC and, for Infura-backed networks, INFURA_API_KEY through environment variables or the Hardhat keystore. For example: sh bunx hardhat keystore set MNEMONIC bunx hardhat keystore set INFURA_API_KEY Set ETHERSCAN_API_KEY when verifying contracts. Configuration variables resolve only when the selected operation needs them. See AGENTS.md for contributor guidance and toolchain constraints. ### Compile Compile the smart contracts with Hardhat: sh bun run compile ### TypeChain Compile the smart contracts and generate TypeChain bindings: sh bun run typechain ### Test Run the tests with Hardhat: sh bun run test ### Lint Solidity Lint the Solidity code: sh bun run lint:sol ### Lint TypeScript Lint the TypeScript code: sh bun run lint:ts ### Coverage Generate the native code coverage report in coverage/html/index.html: sh bun run coverage ### Report Gas See the gas usage per unit test and average gas per method call: sh bun run test --gas-stats ### Clean Clear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain bindings: sh bun run clean ### Deploy Deploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh: sh bun run deploy:contracts Named accounts and deployment extensions live in rocketh/config.ts. Deployment scripts live in deploy/. To persist contracts on a running local node or deploy remotely, pass --network localhost or the configured network name. ### Tasks #### Deploy Lock Deploy a new instance of the Lock contract via a task: sh bun run task:deployLock --unlock 100 --value 0.1 #### Withdraw Withdraw from a deployed Lock after its unlock time: sh bun run task:withdraw --network localhost --account 0 --address Omit --address to use the saved Lock deployment for the selected network. ### Syntax Highlighting If you use VSCode, you can get Solidity syntax highlighting with the hardhat-solidity extension. ## Using GitPod GitPod is an open-source developer platform for remote development. To view the coverage report generated by bun run coverage, just click Go Live from the status bar to turn the server on/off. ## Local development Start a persistent Hardhat node: sh bunx hardhat node In another terminal, deploy to that node: sh bun run deploy:contracts --network localhost Use --network localhost for subsequent tasks so they connect to the same chain. The default network creates a temporary chain for each command. ## License This project is licensed under MIT."
+      },
+      {
+        "title": "Getting Started",
+        "level": 2,
+        "markdown": "Click the [`Use this template`](https://github.com/paulrberg/hardhat-template/generate) button at the top of the page to\ncreate a new repository with this repo as the initial state.",
+        "plainText": "Click the Use this template button at the top of the page to create a new repository with this repo as the initial state."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "This template builds upon the frameworks and libraries mentioned above, so for details about their specific features,\nplease consult their respective documentations.\n\nFor example, for Hardhat, you can refer to the [Hardhat Tutorial](https://hardhat.org/docs/tutorial) and the\n[Hardhat Docs](https://hardhat.org/docs). You might be in particular interested in reading the\n[Testing Contracts](https://hardhat.org/docs/guides/testing) section.\n\n### Sensible Defaults\n\nThis template comes with sensible default configurations in the following files:\n\n```text\n├── .editorconfig\n├── .gitignore\n├── .prettierignore\n├── .prettierrc.yml\n├── .solhint.json\n├── eslint.config.mjs\n├── hardhat.config.ts\n└── rocketh/config.ts\n```\n\n### VSCode Integration\n\nThis template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic\nFoundation's [Solidity extension](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity).\n\n### GitHub Actions\n\nThis template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull\nrequest made to the `main` branch.\n\nNote that by default, the CI uses test values for `MNEMONIC` and `INFURA_API_KEY`. If you want to use your own values,\nyou can set them as GitHub secrets.\n\nFor more information on how to set up GitHub secrets, check out the\n[docs](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions).\n\nYou can edit the CI script in [.github/workflows/ci.yml](./.github/workflows/ci.yml).",
+        "plainText": "This template builds upon the frameworks and libraries mentioned above, so for details about their specific features, please consult their respective documentations. For example, for Hardhat, you can refer to the Hardhat Tutorial and the Hardhat Docs. You might be in particular interested in reading the Testing Contracts section. ### Sensible Defaults This template comes with sensible default configurations in the following files: text ├── .editorconfig ├── .gitignore ├── .prettierignore ├── .prettierrc.yml ├── .solhint.json ├── eslint.config.mjs ├── hardhat.config.ts └── rocketh/config.ts ### VSCode Integration This template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic Foundation's Solidity extension. ### GitHub Actions This template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull request made to the main branch. Note that by default, the CI uses test values for MNEMONIC and INFURA_API_KEY. If you want to use your own values, you can set them as GitHub secrets. For more information on how to set up GitHub secrets, check out the docs. You can edit the CI script in .github/workflows/ci.yml."
+      },
+      {
+        "title": "Sensible Defaults",
+        "level": 3,
+        "markdown": "This template comes with sensible default configurations in the following files:\n\n```text\n├── .editorconfig\n├── .gitignore\n├── .prettierignore\n├── .prettierrc.yml\n├── .solhint.json\n├── eslint.config.mjs\n├── hardhat.config.ts\n└── rocketh/config.ts\n```",
+        "plainText": "This template comes with sensible default configurations in the following files: text ├── .editorconfig ├── .gitignore ├── .prettierignore ├── .prettierrc.yml ├── .solhint.json ├── eslint.config.mjs ├── hardhat.config.ts └── rocketh/config.ts"
+      },
+      {
+        "title": "VSCode Integration",
+        "level": 3,
+        "markdown": "This template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic\nFoundation's [Solidity extension](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity).",
+        "plainText": "This template is IDE agnostic, but for the best user experience, you may want to use it in VSCode alongside Nomic Foundation's Solidity extension."
+      },
+      {
+        "title": "GitHub Actions",
+        "level": 3,
+        "markdown": "This template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull\nrequest made to the `main` branch.\n\nNote that by default, the CI uses test values for `MNEMONIC` and `INFURA_API_KEY`. If you want to use your own values,\nyou can set them as GitHub secrets.\n\nFor more information on how to set up GitHub secrets, check out the\n[docs](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions).\n\nYou can edit the CI script in [.github/workflows/ci.yml](./.github/workflows/ci.yml).",
+        "plainText": "This template comes with GitHub Actions pre-configured. Your contracts will be linted and tested on every push and pull request made to the main branch. Note that by default, the CI uses test values for MNEMONIC and INFURA_API_KEY. If you want to use your own values, you can set them as GitHub secrets. For more information on how to set up GitHub secrets, check out the docs. You can edit the CI script in .github/workflows/ci.yml."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "### Prerequisites\n\nUse a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies:\n\n```sh\nbun install\n```\n\nLocal compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public\ntest mnemonic by default. Set `MNEMONIC` to use different local accounts.\n\nFor remote networks, provide `MNEMONIC` and, for Infura-backed networks, `INFURA_API_KEY` through environment variables\nor the [Hardhat keystore](https://hardhat.org/docs/guides/configuration-variables). For example:\n\n```sh\nbunx hardhat keystore set MNEMONIC\nbunx hardhat keystore set INFURA_API_KEY\n```\n\nSet `ETHERSCAN_API_KEY` when verifying contracts. Configuration variables resolve only when the selected operation needs\nthem.\n\nSee [AGENTS.md](./AGENTS.md) for contributor guidance and toolchain constraints.\n\n### Compile\n\nCompile the smart contracts with Hardhat:\n\n```sh\nbun run compile\n```\n\n### TypeChain\n\nCompile the smart contracts and generate TypeChain bindings:\n\n```sh\nbun run typechain\n```\n\n### Test\n\nRun the tests with Hardhat:\n\n```sh\nbun run test\n```\n\n### Lint Solidity\n\nLint the Solidity code:\n\n```sh\nbun run lint:sol\n```\n\n### Lint TypeScript\n\nLint the TypeScript code:\n\n```sh\nbun run lint:ts\n```\n\n### Coverage\n\nGenerate the native code coverage report in `coverage/html/index.html`:\n\n```sh\nbun run coverage\n```\n\n### Report Gas\n\nSee the gas usage per unit test and average gas per method call:\n\n```sh\nbun run test --gas-stats\n```\n\n### Clean\n\nClear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain\nbindings:\n\n```sh\nbun run clean\n```\n\n### Deploy\n\nDeploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh:\n\n```sh\nbun run deploy:contracts\n```\n\nNamed accounts and deployment extensions live in `rocketh/config.ts`. Deployment scripts live in `deploy/`. To persist\ncontracts on a running local node or deploy remotely, pass `--network localhost` or the configured network name.\n\n### Tasks\n\n#### Deploy Lock\n\nDeploy a new instance of the Lock contract via a task:\n\n```sh\nbun run task:deployLock --unlock 100 --value 0.1\n```\n\n#### Withdraw\n\nWithdraw from a deployed Lock after its unlock time:\n\n```sh\nbun run task:withdraw --network localhost --account 0 --address <lock-address>\n```\n\nOmit `--address` to use the saved `Lock` deployment for the selected network.\n\n### Syntax Highlighting\n\nIf you use VSCode, you can get Solidity syntax highlighting with the\n[hardhat-solidity](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) extension.",
+        "plainText": "### Prerequisites Use a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies: sh bun install Local compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public test mnemonic by default. Set MNEMONIC to use different local accounts. For remote networks, provide MNEMONIC and, for Infura-backed networks, INFURA_API_KEY through environment variables or the Hardhat keystore. For example: sh bunx hardhat keystore set MNEMONIC bunx hardhat keystore set INFURA_API_KEY Set ETHERSCAN_API_KEY when verifying contracts. Configuration variables resolve only when the selected operation needs them. See AGENTS.md for contributor guidance and toolchain constraints. ### Compile Compile the smart contracts with Hardhat: sh bun run compile ### TypeChain Compile the smart contracts and generate TypeChain bindings: sh bun run typechain ### Test Run the tests with Hardhat: sh bun run test ### Lint Solidity Lint the Solidity code: sh bun run lint:sol ### Lint TypeScript Lint the TypeScript code: sh bun run lint:ts ### Coverage Generate the native code coverage report in coverage/html/index.html: sh bun run coverage ### Report Gas See the gas usage per unit test and average gas per method call: sh bun run test --gas-stats ### Clean Clear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain bindings: sh bun run clean ### Deploy Deploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh: sh bun run deploy:contracts Named accounts and deployment extensions live in rocketh/config.ts. Deployment scripts live in deploy/. To persist contracts on a running local node or deploy remotely, pass --network localhost or the configured network name. ### Tasks #### Deploy Lock Deploy a new instance of the Lock contract via a task: sh bun run task:deployLock --unlock 100 --value 0.1 #### Withdraw Withdraw from a deployed Lock after its unlock time: sh bun run task:withdraw --network localhost --account 0 --address Omit --address to use the saved Lock deployment for the selected network. ### Syntax Highlighting If you use VSCode, you can get Solidity syntax highlighting with the hardhat-solidity extension."
+      },
+      {
+        "title": "Prerequisites",
+        "level": 3,
+        "markdown": "Use a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies:\n\n```sh\nbun install\n```\n\nLocal compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public\ntest mnemonic by default. Set `MNEMONIC` to use different local accounts.\n\nFor remote networks, provide `MNEMONIC` and, for Infura-backed networks, `INFURA_API_KEY` through environment variables\nor the [Hardhat keystore](https://hardhat.org/docs/guides/configuration-variables). For example:\n\n```sh\nbunx hardhat keystore set MNEMONIC\nbunx hardhat keystore set INFURA_API_KEY\n```\n\nSet `ETHERSCAN_API_KEY` when verifying contracts. Configuration variables resolve only when the selected operation needs\nthem.\n\nSee [AGENTS.md](./AGENTS.md) for contributor guidance and toolchain constraints.",
+        "plainText": "Use a supported even-numbered Node.js release, at least 22.13.0 (CI uses Node.js 24), and Bun. Install the dependencies: sh bun install Local compilation, tests and simulated deployments work without credentials. The local network uses Hardhat's public test mnemonic by default. Set MNEMONIC to use different local accounts. For remote networks, provide MNEMONIC and, for Infura-backed networks, INFURA_API_KEY through environment variables or the Hardhat keystore. For example: sh bunx hardhat keystore set MNEMONIC bunx hardhat keystore set INFURA_API_KEY Set ETHERSCAN_API_KEY when verifying contracts. Configuration variables resolve only when the selected operation needs them. See AGENTS.md for contributor guidance and toolchain constraints."
+      },
+      {
+        "title": "Compile",
+        "level": 3,
+        "markdown": "Compile the smart contracts with Hardhat:\n\n```sh\nbun run compile\n```",
+        "plainText": "Compile the smart contracts with Hardhat: sh bun run compile"
+      },
+      {
+        "title": "TypeChain",
+        "level": 3,
+        "markdown": "Compile the smart contracts and generate TypeChain bindings:\n\n```sh\nbun run typechain\n```",
+        "plainText": "Compile the smart contracts and generate TypeChain bindings: sh bun run typechain"
+      },
+      {
+        "title": "Test",
+        "level": 3,
+        "markdown": "Run the tests with Hardhat:\n\n```sh\nbun run test\n```",
+        "plainText": "Run the tests with Hardhat: sh bun run test"
+      },
+      {
+        "title": "Lint Solidity",
+        "level": 3,
+        "markdown": "Lint the Solidity code:\n\n```sh\nbun run lint:sol\n```",
+        "plainText": "Lint the Solidity code: sh bun run lint:sol"
+      },
+      {
+        "title": "Lint TypeScript",
+        "level": 3,
+        "markdown": "Lint the TypeScript code:\n\n```sh\nbun run lint:ts\n```",
+        "plainText": "Lint the TypeScript code: sh bun run lint:ts"
+      },
+      {
+        "title": "Coverage",
+        "level": 3,
+        "markdown": "Generate the native code coverage report in `coverage/html/index.html`:\n\n```sh\nbun run coverage\n```",
+        "plainText": "Generate the native code coverage report in coverage/html/index.html: sh bun run coverage"
+      },
+      {
+        "title": "Report Gas",
+        "level": 3,
+        "markdown": "See the gas usage per unit test and average gas per method call:\n\n```sh\nbun run test --gas-stats\n```",
+        "plainText": "See the gas usage per unit test and average gas per method call: sh bun run test --gas-stats"
+      },
+      {
+        "title": "Clean",
+        "level": 3,
+        "markdown": "Clear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain\nbindings:\n\n```sh\nbun run clean\n```",
+        "plainText": "Clear the smart contract artifacts, coverage reports and Hardhat cache, then rebuild the contracts and TypeChain bindings: sh bun run clean"
+      },
+      {
+        "title": "Deploy",
+        "level": 3,
+        "markdown": "Deploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh:\n\n```sh\nbun run deploy:contracts\n```\n\nNamed accounts and deployment extensions live in `rocketh/config.ts`. Deployment scripts live in `deploy/`. To persist\ncontracts on a running local node or deploy remotely, pass `--network localhost` or the configured network name.",
+        "plainText": "Deploy the contracts to the temporary simulated Hardhat network with hardhat-deploy and Rocketh: sh bun run deploy:contracts Named accounts and deployment extensions live in rocketh/config.ts. Deployment scripts live in deploy/. To persist contracts on a running local node or deploy remotely, pass --network localhost or the configured network name."
+      },
+      {
+        "title": "Tasks",
+        "level": 3,
+        "markdown": "#### Deploy Lock\n\nDeploy a new instance of the Lock contract via a task:\n\n```sh\nbun run task:deployLock --unlock 100 --value 0.1\n```\n\n#### Withdraw\n\nWithdraw from a deployed Lock after its unlock time:\n\n```sh\nbun run task:withdraw --network localhost --account 0 --address <lock-address>\n```\n\nOmit `--address` to use the saved `Lock` deployment for the selected network.",
+        "plainText": "#### Deploy Lock Deploy a new instance of the Lock contract via a task: sh bun run task:deployLock --unlock 100 --value 0.1 #### Withdraw Withdraw from a deployed Lock after its unlock time: sh bun run task:withdraw --network localhost --account 0 --address Omit --address to use the saved Lock deployment for the selected network."
+      },
+      {
+        "title": "Deploy Lock",
+        "level": 4,
+        "markdown": "Deploy a new instance of the Lock contract via a task:\n\n```sh\nbun run task:deployLock --unlock 100 --value 0.1\n```",
+        "plainText": "Deploy a new instance of the Lock contract via a task: sh bun run task:deployLock --unlock 100 --value 0.1"
+      },
+      {
+        "title": "Withdraw",
+        "level": 4,
+        "markdown": "Withdraw from a deployed Lock after its unlock time:\n\n```sh\nbun run task:withdraw --network localhost --account 0 --address <lock-address>\n```\n\nOmit `--address` to use the saved `Lock` deployment for the selected network.",
+        "plainText": "Withdraw from a deployed Lock after its unlock time: sh bun run task:withdraw --network localhost --account 0 --address Omit --address to use the saved Lock deployment for the selected network."
+      },
+      {
+        "title": "Syntax Highlighting",
+        "level": 3,
+        "markdown": "If you use VSCode, you can get Solidity syntax highlighting with the\n[hardhat-solidity](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) extension.",
+        "plainText": "If you use VSCode, you can get Solidity syntax highlighting with the hardhat-solidity extension."
+      },
+      {
+        "title": "Using GitPod",
+        "level": 2,
+        "markdown": "[GitPod](https://www.gitpod.io/) is an open-source developer platform for remote development.\n\nTo view the coverage report generated by `bun run coverage`, just click `Go Live` from the status bar to turn the server\non/off.",
+        "plainText": "GitPod is an open-source developer platform for remote development. To view the coverage report generated by bun run coverage, just click Go Live from the status bar to turn the server on/off."
+      },
+      {
+        "title": "Local development",
+        "level": 2,
+        "markdown": "Start a persistent Hardhat node:\n\n```sh\nbunx hardhat node\n```\n\nIn another terminal, deploy to that node:\n\n```sh\nbun run deploy:contracts --network localhost\n```\n\nUse `--network localhost` for subsequent tasks so they connect to the same chain. The default network creates a\ntemporary chain for each command.",
+        "plainText": "Start a persistent Hardhat node: sh bunx hardhat node In another terminal, deploy to that node: sh bun run deploy:contracts --network localhost Use --network localhost for subsequent tasks so they connect to the same chain. The default network creates a temporary chain for each command."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "This project is licensed under MIT.",
+        "plainText": "This project is licensed under MIT."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "├── .editorconfig\n├── .gitignore\n├── .prettierignore\n├── .prettierrc.yml\n├── .solhint.json\n├── eslint.config.mjs\n├── hardhat.config.ts\n└── rocketh/config.ts",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "bun install",
+        "lineStart": 75,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "bunx hardhat keystore set MNEMONIC\nbunx hardhat keystore set INFURA_API_KEY",
+        "lineStart": 85,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "sh",
+        "code": "bun run compile",
+        "lineStart": 99,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "sh",
+        "code": "bun run typechain",
+        "lineStart": 107,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "sh",
+        "code": "bun run test",
+        "lineStart": 115,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "sh",
+        "code": "bun run lint:sol",
+        "lineStart": 123,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "sh",
+        "code": "bun run lint:ts",
+        "lineStart": 131,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "sh",
+        "code": "bun run coverage",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "sh",
+        "code": "bun run test --gas-stats",
+        "lineStart": 147,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "sh",
+        "code": "bun run clean",
+        "lineStart": 156,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "sh",
+        "code": "bun run deploy:contracts",
+        "lineStart": 164,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "sh",
+        "code": "bun run task:deployLock --unlock 100 --value 0.1",
+        "lineStart": 177,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "sh",
+        "code": "bun run task:withdraw --network localhost --account 0 --address <lock-address>",
+        "lineStart": 185,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "sh",
+        "code": "bunx hardhat node",
+        "lineStart": 207,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "sh",
+        "code": "bun run deploy:contracts --network localhost",
+        "lineStart": 213,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

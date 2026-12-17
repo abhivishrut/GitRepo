@@ -1,0 +1,423 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-alexmingoia-purescript-pux",
+    "slug": "alexmingoia-purescript-pux",
+    "name": "purescript-pux",
+    "owner": {
+      "name": "alexmingoia",
+      "type": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1112718?v=4"
+    },
+    "fullName": "alexmingoia/purescript-pux",
+    "repositoryUrl": "https://github.com/alexmingoia/purescript-pux",
+    "officialWebsite": "https://www.purescript-pux.org",
+    "shortDescription": "Build type-safe web apps with PureScript.",
+    "fullDescription": "Build type-safe web apps with PureScript.",
+    "repositoryType": "framework",
+    "categoryId": "cat-backend-development",
+    "additionalCategoryIds": [],
+    "subcategoryIds": [],
+    "tags": [
+      "elm-architecture",
+      "frp-library",
+      "purescript",
+      "pux",
+      "web-framework",
+      "library-catalogue",
+      "backend-development"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1112718?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/alexmingoia/purescript-pux",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "Build type-safe web apps with PureScript.",
+      "whatItDoes": "Build type-safe web apps with PureScript.",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/alexmingoia/purescript-pux#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Pux is a PureScript library for building web applications. Interactive UI is modeled as a single state transition function, Event -> State -> (State, HTML) which is run for every event. Pux also provides tooling such as: - Isomorphic routing and rendering - Hot reloading - Render to React (or any virtual DOM library) - Time-travelling debug extension The starter app provides everything you need to get started: git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start The following chunk of code sets up a basic counter that can be incremented and decremented: module Main where import Prelude hiding (div) import Control.Monad.Eff (Eff) import Pux (CoreEffects, EffModel, start) import Pux.DOM.Events (onClick) import Pux.DOM.HTML (HTML) import Pux.Renderer.React (renderToDOM) import Text.Smolder.HTML (button, div, span) import Text.Smolder.Markup (text, (#!)) data Event = Increment | Decrement type State = Int -- | Return a new state (and effects) from each event foldp :: ∀ fx. Event -> State -> EffModel State Event fx foldp Increment n = { state: n + 1, effects: [] } foldp Decrement n = { state: n - 1, effects: [] } -- | Return markup from the state view :: State -> HTML Event view count = div do button #! onClick (const Increment) $ text \"Increment\" span $ text (show count) button #! onClick (const Decrement) $ text \"Decrement\" -- | Start and render the app main :: ∀ fx. Eff (CoreEffects fx) Unit main = do app <- start { initialState: 0 , view , foldp , inputs: [] } renderToDOM \"#app\" app.markup app.input Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React",
+        "sourceUrl": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "PureScript",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "elm-architecture",
+        "frp-library",
+        "purescript",
+        "pux",
+        "web-framework",
+        "library-catalogue",
+        "backend-development"
+      ]
+    },
+    "license": {
+      "name": "Other",
+      "spdxId": "NOASSERTION",
+      "url": null,
+      "fileUrl": "https://github.com/alexmingoia/purescript-pux/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 569,
+      "forks": 75,
+      "watchers": 569,
+      "openIssuesAndPullRequests": 19,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2023-01-12T08:23:00Z",
+      "createdAt": "2016-01-24T22:26:48Z",
+      "updatedAt": "2026-11-23T19:26:31Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/alexmingoia/purescript-pux",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/alexmingoia-purescript-pux.json",
+      "upstreamSections": [
+        {
+          "title": "Quick start",
+          "level": 3,
+          "markdown": "The [starter app](http://github.com/alexmingoia/pux-starter-app) provides\neverything you need to get started:\n\n```sh\ngit clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app\ncd my-awesome-pux-app\nnpm install\nnpm start\n```",
+          "plainText": "The starter app provides everything you need to get started: sh git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/alexmingoia/purescript-pux",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/alexmingoia/purescript-pux#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/alexmingoia/purescript-pux/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/alexmingoia/purescript-pux/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/alexmingoia/purescript-pux/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2023-01-12T08:23:00Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 19,
+      "securityAdvisoriesUrl": "https://github.com/alexmingoia/purescript-pux/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/alexmingoia/purescript-pux/contribute",
+      "issueReportingUrl": "https://github.com/alexmingoia/purescript-pux/issues",
+      "pullRequestUrl": "https://github.com/alexmingoia/purescript-pux/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "Build type-safe web apps with PureScript.",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/alexmingoia/purescript-pux",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream docs/README.md",
+        "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/docs/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-backend-development",
+      "githubTopic": "web-framework",
+      "query": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "web-framework",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Aweb-framework+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/alexmingoia-purescript-pux.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/README.md",
+      "readmeBytes": 3567,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 2,
+      "additionalDocumentPaths": [
+        "CHANGELOG.md",
+        "docs/README.md"
+      ],
+      "sectionCount": 4,
+      "codeExampleCount": 2,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "",
+      "readmeIntroduction": "Pux is a PureScript library for building web applications. Interactive UI is modeled as a single state transition function, Event -> State -> (State, HTML) which is run for every event. Pux also provides tooling such as: - Isomorphic routing and rendering - Hot reloading - Render to React (or any virtual DOM library) - Time-travelling debug extension The starter app provides everything you need to get started: git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start The following chunk of code sets up a basic counter that can be incremented and decremented: module Main where import Prelude hiding (div) import Control.Monad.Eff (Eff) import Pux (CoreEffects, EffModel, start) import Pux.DOM.Events (onClick) import Pux.DOM.HTML (HTML) import Pux.Renderer.React (renderToDOM) import Text.Smolder.HTML (button, div, span) import Text.Smolder.Markup (text, (#!)) data Event = Increment | Decrement type State = Int -- | Return a new state (and effects) from each event foldp :: ∀ fx. Event -> State -> EffModel State Event fx foldp Increment n = { state: n + 1, effects: [] } foldp Decrement n = { state: n - 1, effects: [] } -- | Return markup from the state view :: State -> HTML Event view count = div do button #! onClick (const Increment) $ text \"Increment\" span $ text (show count) button #! onClick (const Decrement) $ text \"Decrement\" -- | Start and render the app main :: ∀ fx. Eff (CoreEffects fx) Unit main = do app <- start { initialState: 0 , view , foldp , inputs: [] } renderToDOM \"#app\" app.markup app.input Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/alexmingoia-purescript-pux.json",
+      "additionalDocuments": [
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/alexmingoia-purescript-pux.json",
+          "truncated": false
+        },
+        {
+          "name": "docs/README.md",
+          "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/docs/README.md",
+          "contentPath": "/api/v1/repositories/documentation/alexmingoia-purescript-pux.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "Quick start",
+          "level": 3,
+          "markdown": "The [starter app](http://github.com/alexmingoia/pux-starter-app) provides\neverything you need to get started:\n\n```sh\ngit clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app\ncd my-awesome-pux-app\nnpm install\nnpm start\n```",
+          "plainText": "The starter app provides everything you need to get started: sh git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start"
+        },
+        {
+          "title": "Example",
+          "level": 3,
+          "markdown": "The following chunk of code sets up a basic counter that can be incremented and\ndecremented:\n\n```purescript\nmodule Main where\n\nimport Prelude hiding (div)\nimport Control.Monad.Eff (Eff)\nimport Pux (CoreEffects, EffModel, start)\nimport Pux.DOM.Events (onClick)\nimport Pux.DOM.HTML (HTML)\nimport Pux.Renderer.React (renderToDOM)\nimport Text.Smolder.HTML (button, div, span)\nimport Text.Smolder.Markup (text, (#!))\n\ndata Event = Increment | Decrement\n\ntype State = Int\n\n-- | Return a new state (and effects) from each event\nfoldp :: ∀ fx. Event -> State -> EffModel State Event fx\nfoldp Increment n = { state: n + 1, effects: [] }\nfoldp Decrement n = { state: n - 1, effects: [] }\n\n-- | Return markup from the state\nview :: State -> HTML Event\nview count =\n  div do\n    button #! onClick (const Increment) $ text \"Increment\"\n    span $ text (show count)\n    button #! onClick (const Decrement) $ text \"Decrement\"\n\n-- | Start and render the app\nmain :: ∀ fx. Eff (CoreEffects fx) Unit\nmain = do\n  app <- start\n    { initialState: 0\n    , view\n    , foldp\n    , inputs: []\n    }\n\n  renderToDOM \"#app\" app.markup app.input\n```",
+          "plainText": "The following chunk of code sets up a basic counter that can be incremented and decremented: purescript module Main where import Prelude hiding (div) import Control.Monad.Eff (Eff) import Pux (CoreEffects, EffModel, start) import Pux.DOM.Events (onClick) import Pux.DOM.HTML (HTML) import Pux.Renderer.React (renderToDOM) import Text.Smolder.HTML (button, div, span) import Text.Smolder.Markup (text, (#!)) data Event = Increment | Decrement type State = Int -- | Return a new state (and effects) from each event foldp :: ∀ fx. Event -> State -> EffModel State Event fx foldp Increment n = { state: n + 1, effects: [] } foldp Decrement n = { state: n - 1, effects: [] } -- | Return markup from the state view :: State -> HTML Event view count = div do button #! onClick (const Increment) $ text \"Increment\" span $ text (show count) button #! onClick (const Decrement) $ text \"Decrement\" -- | Start and render the app main :: ∀ fx. Eff (CoreEffects fx) Unit main = do app <- start { initialState: 0 , view , foldp , inputs: [] } renderToDOM \"#app\" app.markup app.input"
+        },
+        {
+          "title": "Benchmarks",
+          "level": 2,
+          "markdown": "![Table of benchmarks comparing rendering speed of similar libraries](https://cdn-images-1.medium.com/max/1600/1*6EjJTf1mhlTxd4QWsygCwA.png)\n\n### Why is Pux slow?\n\nPux has not focused on performance yet. The slow performance arises from\ntranslating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to\nwrite a purescript virtual DOM module for smolder, which would avoid that\ntranslation step and could be optimized for a monadic datastructure. I suspect\nthis would achieve performance on par with Halogen.\n\nBelow are the render steps for the other libraries compared, which shows that\nPux is the only one that has an intermediate virtual DOM representation (it has\nto render to React first then React has to render):\n\n- Elm = Virtual DOM -> DOM patch\n- React = Virtual DOM -> DOM patch\n- Thermite = Virtual DOM -> DOM patch\n- Halogen = Virtual DOM -> DOM patch\n- Pux = Smolder Markup -> React Virtual DOM -> DOM patch",
+          "plainText": "### Why is Pux slow? Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React = Virtual DOM -> DOM patch - Thermite = Virtual DOM -> DOM patch - Halogen = Virtual DOM -> DOM patch - Pux = Smolder Markup -> React Virtual DOM -> DOM patch"
+        },
+        {
+          "title": "Why is Pux slow?",
+          "level": 3,
+          "markdown": "Pux has not focused on performance yet. The slow performance arises from\ntranslating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to\nwrite a purescript virtual DOM module for smolder, which would avoid that\ntranslation step and could be optimized for a monadic datastructure. I suspect\nthis would achieve performance on par with Halogen.\n\nBelow are the render steps for the other libraries compared, which shows that\nPux is the only one that has an intermediate virtual DOM representation (it has\nto render to React first then React has to render):\n\n- Elm = Virtual DOM -> DOM patch\n- React = Virtual DOM -> DOM patch\n- Thermite = Virtual DOM -> DOM patch\n- Halogen = Virtual DOM -> DOM patch\n- Pux = Smolder Markup -> React Virtual DOM -> DOM patch",
+          "plainText": "Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React = Virtual DOM -> DOM patch - Thermite = Virtual DOM -> DOM patch - Halogen = Virtual DOM -> DOM patch - Pux = Smolder Markup -> React Virtual DOM -> DOM patch"
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "Build type-safe web apps with PureScript.",
+      "upstreamIntroduction": "Pux is a PureScript library for building web applications. Interactive UI is modeled as a single state transition function, Event -> State -> (State, HTML) which is run for every event. Pux also provides tooling such as: - Isomorphic routing and rendering - Hot reloading - Render to React (or any virtual DOM library) - Time-travelling debug extension The starter app provides everything you need to get started: git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start The following chunk of code sets up a basic counter that can be incremented and decremented: module Main where import Prelude hiding (div) import Control.Monad.Eff (Eff) import Pux (CoreEffects, EffModel, start) import Pux.DOM.Events (onClick) import Pux.DOM.HTML (HTML) import Pux.Renderer.React (renderToDOM) import Text.Smolder.HTML (button, div, span) import Text.Smolder.Markup (text, (#!)) data Event = Increment | Decrement type State = Int -- | Return a new state (and effects) from each event foldp :: ∀ fx. Event -> State -> EffModel State Event fx foldp Increment n = { state: n + 1, effects: [] } foldp Decrement n = { state: n - 1, effects: [] } -- | Return markup from the state view :: State -> HTML Event view count = div do button #! onClick (const Increment) $ text \"Increment\" span $ text (show count) button #! onClick (const Decrement) $ text \"Decrement\" -- | Start and render the app main :: ∀ fx. Eff (CoreEffects fx) Unit main = do app <- start { initialState: 0 , view , foldp , inputs: [] } renderToDOM \"#app\" app.markup app.input Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/alexmingoia/purescript-pux/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [
+      {
+        "title": "Quick start",
+        "description": "The starter app provides everything you need to get started: sh git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start",
+        "source": "README"
+      },
+      {
+        "title": "Example",
+        "description": "The following chunk of code sets up a basic counter that can be incremented and decremented: purescript module Main where import Prelude hiding (div) import Control.Monad.Eff (Eff) import Pux (CoreEffects, EffModel, start) import Pux.DOM.Events (onClick) import Pux.DOM.HTML (HTML) import Pux.Renderer.React (renderToDOM) import Text.Smolder.HTML (button, div, span) import Text.Smolder.Markup (text, (#!)) data Event = Increment | Decrement type State = Int -- | Return a new state (and effects) from each event foldp :: ∀ fx. Event -> State -> EffModel State Event fx foldp Increment n = { state: n + 1, effects: [] } foldp Decrement n = { state: n - 1, effects: [] } -- | Return markup from the state view :: State -> HTML Event view count = div do button #! onClick (const Increment) $ text \"Increment\" span $ text (show count) button #! onClick (const Decrement) $ text \"Decrement\" -- | Start and render the app main :: ∀ fx. Eff (CoreEffects fx) Unit main = do app <- start { initialState: 0 , view , foldp , inputs: [] } renderToDOM \"#app\" app.markup app.input",
+        "source": "README"
+      }
+    ],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Quick start",
+          "level": 3,
+          "markdown": "The [starter app](http://github.com/alexmingoia/pux-starter-app) provides\neverything you need to get started:\n\n```sh\ngit clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app\ncd my-awesome-pux-app\nnpm install\nnpm start\n```",
+          "plainText": "The starter app provides everything you need to get started: sh git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app cd my-awesome-pux-app npm install npm start"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Why is Pux slow?",
+          "level": 3,
+          "markdown": "Pux has not focused on performance yet. The slow performance arises from\ntranslating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to\nwrite a purescript virtual DOM module for smolder, which would avoid that\ntranslation step and could be optimized for a monadic datastructure. I suspect\nthis would achieve performance on par with Halogen.\n\nBelow are the render steps for the other libraries compared, which shows that\nPux is the only one that has an intermediate virtual DOM representation (it has\nto render to React first then React has to render):\n\n- Elm = Virtual DOM -> DOM patch\n- React = Virtual DOM -> DOM patch\n- Thermite = Virtual DOM -> DOM patch\n- Halogen = Virtual DOM -> DOM patch\n- Pux = Smolder Markup -> React Virtual DOM -> DOM patch",
+          "plainText": "Pux has not focused on performance yet. The slow performance arises from translating Pux's (smolder) virtual DOM to React's virtual DOM. The goal is to write a purescript virtual DOM module for smolder, which would avoid that translation step and could be optimized for a monadic datastructure. I suspect this would achieve performance on par with Halogen. Below are the render steps for the other libraries compared, which shows that Pux is the only one that has an intermediate virtual DOM representation (it has to render to React first then React has to render): - Elm = Virtual DOM -> DOM patch - React = Virtual DOM -> DOM patch - Thermite = Virtual DOM -> DOM patch - Halogen = Virtual DOM -> DOM patch - Pux = Smolder Markup -> React Virtual DOM -> DOM patch"
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "securityInformationFromUpstream": {
+      "status": "not-found",
+      "readmeSections": [],
+      "documents": []
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "git clone git://github.com/alexmingoia/pux-starter-app.git my-awesome-pux-app\ncd my-awesome-pux-app\nnpm install\nnpm start",
+        "source": "README",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "purescript",
+        "code": "module Main where\n\nimport Prelude hiding (div)\nimport Control.Monad.Eff (Eff)\nimport Pux (CoreEffects, EffModel, start)\nimport Pux.DOM.Events (onClick)\nimport Pux.DOM.HTML (HTML)\nimport Pux.Renderer.React (renderToDOM)\nimport Text.Smolder.HTML (button, div, span)\nimport Text.Smolder.Markup (text, (#!))\n\ndata Event = Increment | Decrement\n\ntype State = Int\n\n-- | Return a new state (and effects) from each event\nfoldp :: ∀ fx. Event -> State -> EffModel State Event fx\nfoldp Increment n = { state: n + 1, effects: [] }\nfoldp Decrement n = { state: n - 1, effects: [] }\n\n-- | Return markup from the state\nview :: State -> HTML Event\nview count =\n  div do\n    button #! onClick (const Increment) $ text \"Increment\"\n    span $ text (show count)\n    button #! onClick (const Decrement) $ text \"Decrement\"\n\n-- | Start and render the app\nmain :: ∀ fx. Eff (CoreEffects fx) Unit\nmain = do\n  app <- start\n    { initialState: 0\n    , view\n    , foldp\n    , inputs: []\n    }\n\n  renderToDOM \"#app\" app.markup app.input",
+        "source": "README",
+        "lineStart": 46,
+        "truncated": false
+      }
+    ]
+  }
+}

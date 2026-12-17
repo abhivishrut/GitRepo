@@ -1,0 +1,137 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-instancio-instancio",
+    "slug": "instancio-instancio",
+    "fullName": "instancio/instancio",
+    "repositoryUrl": "https://github.com/instancio/instancio",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/instancio/instancio/main/README.md",
+      "bytes": 5455,
+      "truncated": false,
+      "content": "<img src=\"https://i.imgur.com/937nevX.png\" alt=\"Instancio\" width=\"140\" align=\"left\" hspace=\"12\"/>\n\n[![Maven Central](https://img.shields.io/maven-central/v/org.instancio/instancio-core.svg)](https://central.sonatype.com/artifact/org.instancio/instancio-core)\n[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)\n[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=instancio_instancio&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=instancio_instancio)\n[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=instancio_instancio&metric=coverage)](https://sonarcloud.io/summary/new_code?id=instancio_instancio)\n[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa)](https://github.com/sponsors/instancio)\n\n[User Guide](https://www.instancio.org/user-guide) | [Javadocs](https://javadoc.io/doc/org.instancio/instancio-core/latest/) | [Quickstart project](https://github.com/instancio/instancio-quickstart)\n\n**Sponsored by** <a href=\"https://cybozu.co.jp/en/company/\" target=\"_blank\"><img src=\"https://www.instancio.org/assets/logo-cybozu.png\" height=\"18\" alt=\"Cybozu\" align=\"absmiddle\"/></a><br clear=\"left\"/>\n\n---\n\n# What is it?\n\nInstancio is a Java library that automatically creates and populates objects for your unit tests.\n\nInstead of manually setting up test data:\n\n```java\nPerson person = new Person();\nperson.setFirstName(\"first-name\");\nperson.setAge(22);\nperson.setAddress(address);\n//...\n```\n\nYou can simply do the following:\n\n```java\nPerson person = Instancio.create(Person.class);\n```\n\nThis one-liner returns a fully-populated person, including nested objects and collections.\nThe object is populated with random data that can be **reproduced** in case of test failure.\n\n## What else can Instancio do?\n\n**Create collections and streams:**\n\n```java\nList<Person> persons = Instancio.ofList(Person.class).size(10).create();\nStream<Person> stream = Instancio.stream(Person.class).limit(5);\n```\n\n**Customise generated values:**\n\n```java\nPerson person = Instancio.of(Person.class)\n    .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past())\n    .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\"))\n    .set(field(Person::getLastName), \"Simpson\")\n    .create();\n```\n\n**Reuse object templates (Models):**\n\n```java\nModel<Person> simpsons = Instancio.of(Person.class)\n    .set(field(Person::getLastName), \"Simpson\")\n    .toModel();\n\nPerson homer = Instancio.of(simpsons)\n    .set(field(Person::getFirstName), \"Homer\")\n    .create();\n```\n\n**Inject arguments with JUnit** ([video tutorial](https://www.youtube.com/watch?v=H8jT43SQis0)):\n\n```java\n@ExtendWith(InstancioExtension.class)\nclass ExampleTest {\n\n    @Test\n    void example(@Given Person person, @Given String name) {\n        //...\n    }\n\n    @RepeatedTest(100)\n    void repeated(@Given UUID id) {\n        // runs 100 times with different generated inputs\n    }\n}\n```\n\n# Installation [![Maven Central](https://img.shields.io/maven-central/v/org.instancio/instancio-junit.svg?label=Latest%20version)](https://central.sonatype.com/artifact/org.instancio/instancio-junit)\n\nAdd the dependency using the latest version shown in the Maven Central badge above. See the [documentation](https://www.instancio.org/getting-started) for other modules, including the BOM.\n\n**Maven**\n\n```xml\n<dependency>\n    <groupId>org.instancio</groupId>\n    <artifactId>instancio-junit</artifactId>\n    <version>LATEST_VERSION</version>\n    <scope>test</scope>\n</dependency>\n```\n\n**Gradle**\n\n```kotlin\ntestImplementation(\"org.instancio:instancio-junit:LATEST_VERSION\")\n```\n\n# Sponsors\n\nFind Instancio useful, or use it in a commercial product? Please consider supporting its maintenance, or ask your company to, via [GitHub Sponsors](https://github.com/sponsors/instancio) or [Open Collective](https://opencollective.com/instancio).\n\n<a href=\"https://cybozu.co.jp/en/company/\" target=\"_blank\"><img src=\"https://www.instancio.org/assets/logo-cybozu.png\" width=\"240\" alt=\"Cybozu\"/></a>\n\nThanks to [JetBrains](https://www.jetbrains.com/?from=Instancio) for supporting Instancio with their open source licenses.\n\n**Backers**\n\n- [@mevlana14](https://github.com/mevlana14)\n\n[![Backers](https://opencollective.com/instancio/tiers/backer.svg?avatarHeight=60&width=890&button=false)](https://opencollective.com/instancio)\n\n[![Sponsors](https://opencollective.com/instancio/tiers/sponsor.svg?avatarHeight=80&width=890)](https://opencollective.com/instancio)\n\n**For Enterprise**\n\nAvailable as part of the Tidelift Subscription.\n\nThe maintainers of Instancio and thousands of other packages are working with Tidelift to deliver commercial\nsupport and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk,\nand improve code health, while paying the maintainers of the exact dependencies you use.\n[Learn more.](https://tidelift.com/subscription/pkg/maven-org.instancio.instancio-core?utm_source=maven-org.instancio.instancio-core&utm_medium=referral&utm_campaign=enterprise&utm_term=repo)\n\n# Feedback\n\nFeedback and bug reports are greatly appreciated!\n\n- Please submit an [issue](https://github.com/instancio/instancio/issues) for bug reports and feature requests.\n- For general feedback or questions, please create a post in the [Discussions](https://github.com/instancio/instancio/discussions).\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/instancio/instancio/main/CONTRIBUTING.md",
+        "content": "## Thank you for your interest in contributing to Instancio!\n\nContributions can take many forms, all of which are greatly appreciated.\n\n### :computer: Contributing code\n\nPull requests for bug fixes are greatly appreciated!\nIf you'd like to add a new feature, please create an issue first\nso we can discuss the proposal before implementation. \n\nTo build the project, the following pages should get you started:\n\n- https://www.instancio.org/getting-started/\n- https://www.instancio.org/building/\n\nWhen writing code, consider the following:\n\n- Import the [format config](https://github.com/instancio/instancio/blob/main/ide/instancio-formatter.xml)\n  for IntelliJ.\n- Follow existing naming conventions.\n- Include only the necessary changes for the PR.\n- All public APIs should have a javadoc and a `@since` tag, including `package-info.java` for packages.\n  - Javadocs should include examples, if applicable.\n  - Do not include `@author` tags. Your username will appear on the Contributors page on GitHub after merge.\n- Tests should cover all relevant conditional branches whenever possible.\n- Squash all your commits into one and rebase your changes onto `main`. Do not merge `main` into your feature branch.\n- Create a descriptive commit message.\n\n#### Using AI\n\nWe are not against AI tools. However, you are responsible for every line you submit.\nTreat AI-generated output as a starting point rather than a finished solution.\nReview it thoroughly, remove anything unnecessary, and make sure it follows\nthe project's conventions and is properly tested.\n\nPRs consisting of unreviewed AI output will be closed.\n\n### :beetle: Bug reports\n\nIf you come across a bug or a documentation error, please raise an issue.\nFor bugs, a minimal reproducible sample would be very helpful for troubleshooting.\n\n### :question: Questions and feedback\n\nFeedback is also very welcome, whether positive or negative.\nIf you have a question or feedback, please create a post in\n[Discussions](https://github.com/instancio/instancio/discussions).\n\n### License\n\nInstancio is distributed under [Apache License Version 2.0](https://github.com/instancio/instancio/blob/main/LICENSE.txt).\nAny contribution you submit will be distributed under the project's license.\n",
+        "bytes": 2234,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/instancio/instancio/main/SECURITY.md",
+        "content": "## Security contact information\n\nSecurity vulnerabilities can be reported via Tidelift:\n\nhttps://tidelift.com/security\n",
+        "bytes": 119,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/instancio/instancio/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\narmandino-gh@pm.me.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5220,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "What is it?",
+        "level": 1,
+        "markdown": "Instancio is a Java library that automatically creates and populates objects for your unit tests.\n\nInstead of manually setting up test data:\n\n```java\nPerson person = new Person();\nperson.setFirstName(\"first-name\");\nperson.setAge(22);\nperson.setAddress(address);\n//...\n```\n\nYou can simply do the following:\n\n```java\nPerson person = Instancio.create(Person.class);\n```\n\nThis one-liner returns a fully-populated person, including nested objects and collections.\nThe object is populated with random data that can be **reproduced** in case of test failure.\n\n## What else can Instancio do?\n\n**Create collections and streams:**\n\n```java\nList<Person> persons = Instancio.ofList(Person.class).size(10).create();\nStream<Person> stream = Instancio.stream(Person.class).limit(5);\n```\n\n**Customise generated values:**\n\n```java\nPerson person = Instancio.of(Person.class)\n    .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past())\n    .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\"))\n    .set(field(Person::getLastName), \"Simpson\")\n    .create();\n```\n\n**Reuse object templates (Models):**\n\n```java\nModel<Person> simpsons = Instancio.of(Person.class)\n    .set(field(Person::getLastName), \"Simpson\")\n    .toModel();\n\nPerson homer = Instancio.of(simpsons)\n    .set(field(Person::getFirstName), \"Homer\")\n    .create();\n```\n\n**Inject arguments with JUnit** ([video tutorial](https://www.youtube.com/watch?v=H8jT43SQis0)):\n\n```java\n@ExtendWith(InstancioExtension.class)\nclass ExampleTest {\n\n    @Test\n    void example(@Given Person person, @Given String name) {\n        //...\n    }\n\n    @RepeatedTest(100)\n    void repeated(@Given UUID id) {\n        // runs 100 times with different generated inputs\n    }\n}\n```",
+        "plainText": "Instancio is a Java library that automatically creates and populates objects for your unit tests. Instead of manually setting up test data: java Person person = new Person(); person.setFirstName(\"first-name\"); person.setAge(22); person.setAddress(address); //... You can simply do the following: java Person person = Instancio.create(Person.class); This one-liner returns a fully-populated person, including nested objects and collections. The object is populated with random data that can be **reproduced** in case of test failure. ## What else can Instancio do? **Create collections and streams:** java List persons = Instancio.ofList(Person.class).size(10).create(); Stream stream = Instancio.stream(Person.class).limit(5); **Customise generated values:** java Person person = Instancio.of(Person.class) .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past()) .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\")) .set(field(Person::getLastName), \"Simpson\") .create(); **Reuse object templates (Models):** java Model simpsons = Instancio.of(Person.class) .set(field(Person::getLastName), \"Simpson\") .toModel(); Person homer = Instancio.of(simpsons) .set(field(Person::getFirstName), \"Homer\") .create(); **Inject arguments with JUnit** (video tutorial): java @ExtendWith(InstancioExtension.class) class ExampleTest { @Test void example(@Given Person person, @Given String name) { //... } @RepeatedTest(100) void repeated(@Given UUID id) { // runs 100 times with different generated inputs } }"
+      },
+      {
+        "title": "What else can Instancio do?",
+        "level": 2,
+        "markdown": "**Create collections and streams:**\n\n```java\nList<Person> persons = Instancio.ofList(Person.class).size(10).create();\nStream<Person> stream = Instancio.stream(Person.class).limit(5);\n```\n\n**Customise generated values:**\n\n```java\nPerson person = Instancio.of(Person.class)\n    .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past())\n    .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\"))\n    .set(field(Person::getLastName), \"Simpson\")\n    .create();\n```\n\n**Reuse object templates (Models):**\n\n```java\nModel<Person> simpsons = Instancio.of(Person.class)\n    .set(field(Person::getLastName), \"Simpson\")\n    .toModel();\n\nPerson homer = Instancio.of(simpsons)\n    .set(field(Person::getFirstName), \"Homer\")\n    .create();\n```\n\n**Inject arguments with JUnit** ([video tutorial](https://www.youtube.com/watch?v=H8jT43SQis0)):\n\n```java\n@ExtendWith(InstancioExtension.class)\nclass ExampleTest {\n\n    @Test\n    void example(@Given Person person, @Given String name) {\n        //...\n    }\n\n    @RepeatedTest(100)\n    void repeated(@Given UUID id) {\n        // runs 100 times with different generated inputs\n    }\n}\n```",
+        "plainText": "**Create collections and streams:** java List persons = Instancio.ofList(Person.class).size(10).create(); Stream stream = Instancio.stream(Person.class).limit(5); **Customise generated values:** java Person person = Instancio.of(Person.class) .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past()) .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\")) .set(field(Person::getLastName), \"Simpson\") .create(); **Reuse object templates (Models):** java Model simpsons = Instancio.of(Person.class) .set(field(Person::getLastName), \"Simpson\") .toModel(); Person homer = Instancio.of(simpsons) .set(field(Person::getFirstName), \"Homer\") .create(); **Inject arguments with JUnit** (video tutorial): java @ExtendWith(InstancioExtension.class) class ExampleTest { @Test void example(@Given Person person, @Given String name) { //... } @RepeatedTest(100) void repeated(@Given UUID id) { // runs 100 times with different generated inputs } }"
+      },
+      {
+        "title": "Installation [![Maven Central](https://img.shields.io/maven-central/v/org.instancio/instancio-junit.svg?label=Latest%20version)](https://central.sonatype.com/artifact/org.instancio/instancio-junit)",
+        "level": 1,
+        "markdown": "Add the dependency using the latest version shown in the Maven Central badge above. See the [documentation](https://www.instancio.org/getting-started) for other modules, including the BOM.\n\n**Maven**\n\n```xml\n<dependency>\n    <groupId>org.instancio</groupId>\n    <artifactId>instancio-junit</artifactId>\n    <version>LATEST_VERSION</version>\n    <scope>test</scope>\n</dependency>\n```\n\n**Gradle**\n\n```kotlin\ntestImplementation(\"org.instancio:instancio-junit:LATEST_VERSION\")\n```",
+        "plainText": "Add the dependency using the latest version shown in the Maven Central badge above. See the documentation for other modules, including the BOM. **Maven** xml org.instancio instancio-junit LATEST_VERSION test **Gradle** kotlin testImplementation(\"org.instancio:instancio-junit:LATEST_VERSION\")"
+      },
+      {
+        "title": "Sponsors",
+        "level": 1,
+        "markdown": "Find Instancio useful, or use it in a commercial product? Please consider supporting its maintenance, or ask your company to, via [GitHub Sponsors](https://github.com/sponsors/instancio) or [Open Collective](https://opencollective.com/instancio).\n\n<a href=\"https://cybozu.co.jp/en/company/\" target=\"_blank\"><img src=\"https://www.instancio.org/assets/logo-cybozu.png\" width=\"240\" alt=\"Cybozu\"/></a>\n\nThanks to [JetBrains](https://www.jetbrains.com/?from=Instancio) for supporting Instancio with their open source licenses.\n\n**Backers**\n\n- [@mevlana14](https://github.com/mevlana14)\n\n[![Backers](https://opencollective.com/instancio/tiers/backer.svg?avatarHeight=60&width=890&button=false)](https://opencollective.com/instancio)\n\n[![Sponsors](https://opencollective.com/instancio/tiers/sponsor.svg?avatarHeight=80&width=890)](https://opencollective.com/instancio)\n\n**For Enterprise**\n\nAvailable as part of the Tidelift Subscription.\n\nThe maintainers of Instancio and thousands of other packages are working with Tidelift to deliver commercial\nsupport and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk,\nand improve code health, while paying the maintainers of the exact dependencies you use.\n[Learn more.](https://tidelift.com/subscription/pkg/maven-org.instancio.instancio-core?utm_source=maven-org.instancio.instancio-core&utm_medium=referral&utm_campaign=enterprise&utm_term=repo)",
+        "plainText": "Find Instancio useful, or use it in a commercial product? Please consider supporting its maintenance, or ask your company to, via GitHub Sponsors or Open Collective. Thanks to JetBrains for supporting Instancio with their open source licenses. **Backers** - @mevlana14 **For Enterprise** Available as part of the Tidelift Subscription. The maintainers of Instancio and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use. Learn more."
+      },
+      {
+        "title": "Feedback",
+        "level": 1,
+        "markdown": "Feedback and bug reports are greatly appreciated!\n\n- Please submit an [issue](https://github.com/instancio/instancio/issues) for bug reports and feature requests.\n- For general feedback or questions, please create a post in the [Discussions](https://github.com/instancio/instancio/discussions).",
+        "plainText": "Feedback and bug reports are greatly appreciated! - Please submit an issue for bug reports and feature requests. - For general feedback or questions, please create a post in the Discussions."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "java",
+        "code": "Person person = new Person();\nperson.setFirstName(\"first-name\");\nperson.setAge(22);\nperson.setAddress(address);\n//...",
+        "lineStart": 22,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "java",
+        "code": "Person person = Instancio.create(Person.class);",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "java",
+        "code": "List<Person> persons = Instancio.ofList(Person.class).size(10).create();\nStream<Person> stream = Instancio.stream(Person.class).limit(5);",
+        "lineStart": 43,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "java",
+        "code": "Person person = Instancio.of(Person.class)\n    .generate(field(Person::getDateOfBirth), gen -> gen.temporal().localDate().past())\n    .generate(field(Phone::getNumber), gen -> gen.text().pattern(\"#d#d#d-#d#d-#d#d\"))\n    .set(field(Person::getLastName), \"Simpson\")\n    .create();",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "java",
+        "code": "Model<Person> simpsons = Instancio.of(Person.class)\n    .set(field(Person::getLastName), \"Simpson\")\n    .toModel();\n\nPerson homer = Instancio.of(simpsons)\n    .set(field(Person::getFirstName), \"Homer\")\n    .create();",
+        "lineStart": 60,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "java",
+        "code": "@ExtendWith(InstancioExtension.class)\nclass ExampleTest {\n\n    @Test\n    void example(@Given Person person, @Given String name) {\n        //...\n    }\n\n    @RepeatedTest(100)\n    void repeated(@Given UUID id) {\n        // runs 100 times with different generated inputs\n    }\n}",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "xml",
+        "code": "<dependency>\n    <groupId>org.instancio</groupId>\n    <artifactId>instancio-junit</artifactId>\n    <version>LATEST_VERSION</version>\n    <scope>test</scope>\n</dependency>",
+        "lineStart": 94,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "testImplementation(\"org.instancio:instancio-junit:LATEST_VERSION\")",
+        "lineStart": 105,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

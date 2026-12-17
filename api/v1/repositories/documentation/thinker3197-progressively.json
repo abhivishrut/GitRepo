@@ -1,0 +1,203 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-thinker3197-progressively",
+    "slug": "thinker3197-progressively",
+    "fullName": "thinker3197/progressively",
+    "repositoryUrl": "https://github.com/thinker3197/progressively",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/thinker3197/progressively/master/README.md",
+      "bytes": 6100,
+      "truncated": false,
+      "content": "# Progressively\n\n[![Travis](https://img.shields.io/travis/thinker3197/progressively.svg)](https://travis-ci.org/thinker3197/progressively)\n[![Coveralls](https://img.shields.io/coveralls/thinker3197/progressively.svg)](https://coveralls.io/github/thinker3197/progressively?branch=master)\n[![npm (scoped)](https://img.shields.io/npm/v/progressively.svg)](https://www.npmjs.com/package/progressively)\n[![David](https://img.shields.io/david/thinker3197/progressively.svg)](https://david-dm.org/thinker3197/progressively)\n[![Standard - JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/)\n\n> A JavaScript library to load images progressively\n\nIt’s written entirely in JavaScript so it doesn’t depend on 3rd-party libraries like jQuery. It's super small, < 1.2kB when minified & gzipped! It will load the full-size images only when the user browses to that part of the page, saving bandwidth & server requests. It is compatible with all modern browsers. See the [Demo](https://thinker3197.github.io/progressively).\n\n![demo-image](https://raw.githubusercontent.com/thinker3197/progressively/master/demo.gif)\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n- [API](#api)\n- [Contribute](#contribute)\n- [License](#license)\n\n## Install\n\nThis project uses [node](http://nodejs.org) and [npm](https://npmjs.com). Go check them out if you don't have them locally installed.\n\n```sh\n$ npm install --save progressively\n```\n\nAlternatively you can use [Bower](https://bower.io/).\n\n```sh\n$ bower install progressively\n```\n\nWith a module bundler like [rollup](http://rollupjs.org/) or [webpack](https://webpack.js.org/), use as you would anything else:\n\n```javascript\n// using ES6 modules\nimport progressively from 'progressively'\n\n// using CommonJS modules\nvar progressively = require('progressively')\n```\n\nThe [UMD](https://github.com/umdjs/umd) build is also available on CDN:\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.js\"></script>\n<!-- or -->\n<script src=\"https://unpkg.com/progressively/dist/progressively.min.js\"></script>\n```\nOnce loaded, you can access the library on `window.progressively`.\n\nYou also need to embed the css file at your page\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.css\">\n<!-- or -->\n<link rel=\"stylesheet\" href=\"https://unpkg.com/progressively/dist/progressively.min.css\">\n```\n\n## Usage\n\nAdd a image to your `HTML` file setting the `src` attribute containing the lower quality image (< 20kb for ideal cases) and the `data-progressive` attribute holding the path/url to the high quality image.\n\nYou can use [lowly](https://github.com/thiamsantos/lowly) to create the images in low quality. Just run `npm i -g lowly` and then `lowly image.jpg`, after that a new image `image-lowly.jpg` will be created in the same directory of source image.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\nAnd initiate the script.\n\n```js\nprogressively.init()\n```\n\nSee [demo](https://thinker3197.github.io/progressively) for examples.\n\n### Use medium quality images for mobile devices\n\nYou can add a medium resolution image via `data-progressive-sm` to reduce the filesize on mobile devices with small screens. The default breakpoint for loading `progressive-sm` image is `600` (in device independent pixels). Progressively will load the `data-progressive-sm` image when the user's device width is less than `smBreakpoint` value.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\n### Use as bg-image\n\nYou can also use progressively for background-images. Simply use `progressive__bg` instead of `progressive__img`:\n\n```html\n<div class=\"progressive__bg progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" style=\"background-image: url('img/lowQualityImg.png');\"></div>\n```\n\n## API\n\n### progressively.init(options)\n\nThe `init()` API has a few options\n\n#### throttle\nType: `Number` Default: `300`\n\nThe `throttle` is managed by an internal function that prevents performance issues from continuous firing of `window.onscroll` events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds.\n\n#### delay\nType: `Number` Default: `100` value\n\nThe `delay` function sets the timout value for images to start load asynchronously. Ideally it's value should be low.\n\n#### smBreakpoint\nType: `Number` Default: `600` value\n\nThe `loadImage` function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint).\n\n#### onLoadComplete\nType: `Function` Arguments: `None`\n\nThe `onLoadComplete` function is callback function which executes when all images have loaded. It is fired when all the image elements have the `*--is-loaded` class.\n\n#### onLoad\nType: `Function` Arguments: `HTMLElement`\n\nThe `onLoad` function is invoked whenever an image elements finishes loading. It accepts `HTMLElement` as an argument which is the current element that is loaded.\n\n```js\nprogressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});\n```\n\n### progressively.render()\n\nProgressively has a `render()` method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use `render`.\n\n## Contribute\nSee the [contributing file](CONTRIBUTING.md) for instructions.\n\n## License\n[MIT license](LICENSE) &copy; [Ashish](https://thinker3197.github.io/)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/thinker3197/progressively/master/CONTRIBUTING.md",
+        "content": "# Contributing to progressively\nFirst off, thanks for taking the time to contribute!\n\nNow, take a moment to be sure your contributions make sense to everyone else.\nThese are just guidelines, not rules.\nUse your best judgment, and feel free to propose changes to this document in a pull request.\n\n## Reporting Issues\nFound a problem? Want a new feature? First of all see if your issue or idea has [already been reported](../../issues).\nIf don't, just open a [new clear and descriptive issue](../../issues/new).\n\n## Submitting pull requests\nPull requests are the greatest contributions, so be sure they are focused in scope, and do avoid unrelated commits.\n- Fork it!\n- Clone your fork: `git clone https://github.com/<your-username>/progressively`\n- Navigate to the newly cloned directory: `cd progressively`\n- Create a new branch for the new feature: `git checkout -b my-new-feature`\n- Install the tools necessary for development: `npm install`\n- Make your changes.\n- Commit your changes: `git commit -am 'Add some feature'`\n- Push to the branch: `git push origin my-new-feature`\n- Submit a pull request with full remarks documenting your changes.\n\n## Testing\nEvery time you write a test, remember to answer all the questions:\n\n1. What are you testing?\n2. What should it do?\n3. What is the actual output?\n4. What is the expected output?\n5. How can the test be reproduced?\n\n## Code Style\nFollows the [JavaScript Standard Style](http://standardjs.com/).\n\n## Scripts\n- `npm run lint`: lint the files.\n- `npm run build:css`: minify and add vendor prefixes (if needed) the css file.\n- `npm run build:js`: uglify the js file.\n\n",
+        "bytes": 1620,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Progressively",
+        "level": 1,
+        "markdown": "[![Travis](https://img.shields.io/travis/thinker3197/progressively.svg)](https://travis-ci.org/thinker3197/progressively)\n[![Coveralls](https://img.shields.io/coveralls/thinker3197/progressively.svg)](https://coveralls.io/github/thinker3197/progressively?branch=master)\n[![npm (scoped)](https://img.shields.io/npm/v/progressively.svg)](https://www.npmjs.com/package/progressively)\n[![David](https://img.shields.io/david/thinker3197/progressively.svg)](https://david-dm.org/thinker3197/progressively)\n[![Standard - JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/)\n\n> A JavaScript library to load images progressively\n\nIt’s written entirely in JavaScript so it doesn’t depend on 3rd-party libraries like jQuery. It's super small, < 1.2kB when minified & gzipped! It will load the full-size images only when the user browses to that part of the page, saving bandwidth & server requests. It is compatible with all modern browsers. See the [Demo](https://thinker3197.github.io/progressively).\n\n![demo-image](https://raw.githubusercontent.com/thinker3197/progressively/master/demo.gif)\n\n## Table of Contents\n\n- [Install](#install)\n- [Usage](#usage)\n- [API](#api)\n- [Contribute](#contribute)\n- [License](#license)\n\n## Install\n\nThis project uses [node](http://nodejs.org) and [npm](https://npmjs.com). Go check them out if you don't have them locally installed.\n\n```sh\n$ npm install --save progressively\n```\n\nAlternatively you can use [Bower](https://bower.io/).\n\n```sh\n$ bower install progressively\n```\n\nWith a module bundler like [rollup](http://rollupjs.org/) or [webpack](https://webpack.js.org/), use as you would anything else:\n\n```javascript\n// using ES6 modules\nimport progressively from 'progressively'\n\n// using CommonJS modules\nvar progressively = require('progressively')\n```\n\nThe [UMD](https://github.com/umdjs/umd) build is also available on CDN:\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.js\"></script>\n<!-- or -->\n<script src=\"https://unpkg.com/progressively/dist/progressively.min.js\"></script>\n```\nOnce loaded, you can access the library on `window.progressively`.\n\nYou also need to embed the css file at your page\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.css\">\n<!-- or -->\n<link rel=\"stylesheet\" href=\"https://unpkg.com/progressively/dist/progressively.min.css\">\n```\n\n## Usage\n\nAdd a image to your `HTML` file setting the `src` attribute containing the lower quality image (< 20kb for ideal cases) and the `data-progressive` attribute holding the path/url to the high quality image.\n\nYou can use [lowly](https://github.com/thiamsantos/lowly) to create the images in low quality. Just run `npm i -g lowly` and then `lowly image.jpg`, after that a new image `image-lowly.jpg` will be created in the same directory of source image.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\nAnd initiate the script.\n\n```js\nprogressively.init()\n```\n\nSee [demo](https://thinker3197.github.io/progressively) for examples.\n\n### Use medium quality images for mobile devices\n\nYou can add a medium resolution image via `data-progressive-sm` to reduce the filesize on mobile devices with small screens. The default breakpoint for loading `progressive-sm` image is `600` (in device independent pixels). Progressively will load the `data-progressive-sm` image when the user's device width is less than `smBreakpoint` value.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\n### Use as bg-image\n\nYou can also use progressively for background-images. Simply use `progressive__bg` instead of `progressive__img`:\n\n```html\n<div class=\"progressive__bg progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" style=\"background-image: url('img/lowQualityImg.png');\"></div>\n```\n\n## API\n\n### progressively.init(options)\n\nThe `init()` API has a few options\n\n#### throttle\nType: `Number` Default: `300`\n\nThe `throttle` is managed by an internal function that prevents performance issues from continuous firing of `window.onscroll` events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds.\n\n#### delay\nType: `Number` Default: `100` value\n\nThe `delay` function sets the timout value for images to start load asynchronously. Ideally it's value should be low.\n\n#### smBreakpoint\nType: `Number` Default: `600` value\n\nThe `loadImage` function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint).\n\n#### onLoadComplete\nType: `Function` Arguments: `None`\n\nThe `onLoadComplete` function is callback function which executes when all images have loaded. It is fired when all the image elements have the `*--is-loaded` class.\n\n#### onLoad\nType: `Function` Arguments: `HTMLElement`\n\nThe `onLoad` function is invoked whenever an image elements finishes loading. It accepts `HTMLElement` as an argument which is the current element that is loaded.\n\n```js\nprogressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});\n```\n\n### progressively.render()\n\nProgressively has a `render()` method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use `render`.\n\n## Contribute\nSee the [contributing file](CONTRIBUTING.md) for instructions.\n\n## License\n[MIT license](LICENSE) &copy; [Ashish](https://thinker3197.github.io/)",
+        "plainText": "> A JavaScript library to load images progressively It’s written entirely in JavaScript so it doesn’t depend on 3rd-party libraries like jQuery. It's super small, Once loaded, you can access the library on window.progressively. You also need to embed the css file at your page html ## Usage Add a image to your HTML file setting the src attribute containing the lower quality image ( And initiate the script. js progressively.init() See demo for examples. ### Use medium quality images for mobile devices You can add a medium resolution image via data-progressive-sm to reduce the filesize on mobile devices with small screens. The default breakpoint for loading progressive-sm image is 600 (in device independent pixels). Progressively will load the data-progressive-sm image when the user's device width is less than smBreakpoint value. html ### Use as bg-image You can also use progressively for background-images. Simply use progressive__bg instead of progressive__img: html ## API ### progressively.init(options) The init() API has a few options #### throttle Type: Number Default: 300 The throttle is managed by an internal function that prevents performance issues from continuous firing of window.onscroll events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds. #### delay Type: Number Default: 100 value The delay function sets the timout value for images to start load asynchronously. Ideally it's value should be low. #### smBreakpoint Type: Number Default: 600 value The loadImage function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint). #### onLoadComplete Type: Function Arguments: None The onLoadComplete function is callback function which executes when all images have loaded. It is fired when all the image elements have the *--is-loaded class. #### onLoad Type: Function Arguments: HTMLElement The onLoad function is invoked whenever an image elements finishes loading. It accepts HTMLElement as an argument which is the current element that is loaded. js progressively.init({ delay: 50, throttle: 300, smBreakpoint: 600, onLoad: function(elem) { console.log(elem); }, onLoadComplete: function() { console.log('All images have finished loading!'); } }); ### progressively.render() Progressively has a render() method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use render. ## Contribute See the contributing file for instructions. ## License MIT license © Ashish"
+      },
+      {
+        "title": "Table of Contents",
+        "level": 2,
+        "markdown": "- [Install](#install)\n- [Usage](#usage)\n- [API](#api)\n- [Contribute](#contribute)\n- [License](#license)",
+        "plainText": "- Install - Usage - API - Contribute - License"
+      },
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "This project uses [node](http://nodejs.org) and [npm](https://npmjs.com). Go check them out if you don't have them locally installed.\n\n```sh\n$ npm install --save progressively\n```\n\nAlternatively you can use [Bower](https://bower.io/).\n\n```sh\n$ bower install progressively\n```\n\nWith a module bundler like [rollup](http://rollupjs.org/) or [webpack](https://webpack.js.org/), use as you would anything else:\n\n```javascript\n// using ES6 modules\nimport progressively from 'progressively'\n\n// using CommonJS modules\nvar progressively = require('progressively')\n```\n\nThe [UMD](https://github.com/umdjs/umd) build is also available on CDN:\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.js\"></script>\n<!-- or -->\n<script src=\"https://unpkg.com/progressively/dist/progressively.min.js\"></script>\n```\nOnce loaded, you can access the library on `window.progressively`.\n\nYou also need to embed the css file at your page\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.css\">\n<!-- or -->\n<link rel=\"stylesheet\" href=\"https://unpkg.com/progressively/dist/progressively.min.css\">\n```",
+        "plainText": "This project uses node and npm. Go check them out if you don't have them locally installed. sh $ npm install --save progressively Alternatively you can use Bower. sh $ bower install progressively With a module bundler like rollup or webpack, use as you would anything else: javascript // using ES6 modules import progressively from 'progressively' // using CommonJS modules var progressively = require('progressively') The UMD build is also available on CDN: html Once loaded, you can access the library on window.progressively. You also need to embed the css file at your page html"
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Add a image to your `HTML` file setting the `src` attribute containing the lower quality image (< 20kb for ideal cases) and the `data-progressive` attribute holding the path/url to the high quality image.\n\nYou can use [lowly](https://github.com/thiamsantos/lowly) to create the images in low quality. Just run `npm i -g lowly` and then `lowly image.jpg`, after that a new image `image-lowly.jpg` will be created in the same directory of source image.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\nAnd initiate the script.\n\n```js\nprogressively.init()\n```\n\nSee [demo](https://thinker3197.github.io/progressively) for examples.\n\n### Use medium quality images for mobile devices\n\nYou can add a medium resolution image via `data-progressive-sm` to reduce the filesize on mobile devices with small screens. The default breakpoint for loading `progressive-sm` image is `600` (in device independent pixels). Progressively will load the `data-progressive-sm` image when the user's device width is less than `smBreakpoint` value.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```\n\n### Use as bg-image\n\nYou can also use progressively for background-images. Simply use `progressive__bg` instead of `progressive__img`:\n\n```html\n<div class=\"progressive__bg progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" style=\"background-image: url('img/lowQualityImg.png');\"></div>\n```",
+        "plainText": "Add a image to your HTML file setting the src attribute containing the lower quality image ( And initiate the script. js progressively.init() See demo for examples. ### Use medium quality images for mobile devices You can add a medium resolution image via data-progressive-sm to reduce the filesize on mobile devices with small screens. The default breakpoint for loading progressive-sm image is 600 (in device independent pixels). Progressively will load the data-progressive-sm image when the user's device width is less than smBreakpoint value. html ### Use as bg-image You can also use progressively for background-images. Simply use progressive__bg instead of progressive__img: html"
+      },
+      {
+        "title": "Use medium quality images for mobile devices",
+        "level": 3,
+        "markdown": "You can add a medium resolution image via `data-progressive-sm` to reduce the filesize on mobile devices with small screens. The default breakpoint for loading `progressive-sm` image is `600` (in device independent pixels). Progressively will load the `data-progressive-sm` image when the user's device width is less than `smBreakpoint` value.\n\n```html\n<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>\n```",
+        "plainText": "You can add a medium resolution image via data-progressive-sm to reduce the filesize on mobile devices with small screens. The default breakpoint for loading progressive-sm image is 600 (in device independent pixels). Progressively will load the data-progressive-sm image when the user's device width is less than smBreakpoint value. html"
+      },
+      {
+        "title": "Use as bg-image",
+        "level": 3,
+        "markdown": "You can also use progressively for background-images. Simply use `progressive__bg` instead of `progressive__img`:\n\n```html\n<div class=\"progressive__bg progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" style=\"background-image: url('img/lowQualityImg.png');\"></div>\n```",
+        "plainText": "You can also use progressively for background-images. Simply use progressive__bg instead of progressive__img: html"
+      },
+      {
+        "title": "API",
+        "level": 2,
+        "markdown": "### progressively.init(options)\n\nThe `init()` API has a few options\n\n#### throttle\nType: `Number` Default: `300`\n\nThe `throttle` is managed by an internal function that prevents performance issues from continuous firing of `window.onscroll` events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds.\n\n#### delay\nType: `Number` Default: `100` value\n\nThe `delay` function sets the timout value for images to start load asynchronously. Ideally it's value should be low.\n\n#### smBreakpoint\nType: `Number` Default: `600` value\n\nThe `loadImage` function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint).\n\n#### onLoadComplete\nType: `Function` Arguments: `None`\n\nThe `onLoadComplete` function is callback function which executes when all images have loaded. It is fired when all the image elements have the `*--is-loaded` class.\n\n#### onLoad\nType: `Function` Arguments: `HTMLElement`\n\nThe `onLoad` function is invoked whenever an image elements finishes loading. It accepts `HTMLElement` as an argument which is the current element that is loaded.\n\n```js\nprogressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});\n```\n\n### progressively.render()\n\nProgressively has a `render()` method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use `render`.",
+        "plainText": "### progressively.init(options) The init() API has a few options #### throttle Type: Number Default: 300 The throttle is managed by an internal function that prevents performance issues from continuous firing of window.onscroll events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds. #### delay Type: Number Default: 100 value The delay function sets the timout value for images to start load asynchronously. Ideally it's value should be low. #### smBreakpoint Type: Number Default: 600 value The loadImage function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint). #### onLoadComplete Type: Function Arguments: None The onLoadComplete function is callback function which executes when all images have loaded. It is fired when all the image elements have the *--is-loaded class. #### onLoad Type: Function Arguments: HTMLElement The onLoad function is invoked whenever an image elements finishes loading. It accepts HTMLElement as an argument which is the current element that is loaded. js progressively.init({ delay: 50, throttle: 300, smBreakpoint: 600, onLoad: function(elem) { console.log(elem); }, onLoadComplete: function() { console.log('All images have finished loading!'); } }); ### progressively.render() Progressively has a render() method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use render."
+      },
+      {
+        "title": "progressively.init(options)",
+        "level": 3,
+        "markdown": "The `init()` API has a few options\n\n#### throttle\nType: `Number` Default: `300`\n\nThe `throttle` is managed by an internal function that prevents performance issues from continuous firing of `window.onscroll` events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds.\n\n#### delay\nType: `Number` Default: `100` value\n\nThe `delay` function sets the timout value for images to start load asynchronously. Ideally it's value should be low.\n\n#### smBreakpoint\nType: `Number` Default: `600` value\n\nThe `loadImage` function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint).\n\n#### onLoadComplete\nType: `Function` Arguments: `None`\n\nThe `onLoadComplete` function is callback function which executes when all images have loaded. It is fired when all the image elements have the `*--is-loaded` class.\n\n#### onLoad\nType: `Function` Arguments: `HTMLElement`\n\nThe `onLoad` function is invoked whenever an image elements finishes loading. It accepts `HTMLElement` as an argument which is the current element that is loaded.\n\n```js\nprogressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});\n```",
+        "plainText": "The init() API has a few options #### throttle Type: Number Default: 300 The throttle is managed by an internal function that prevents performance issues from continuous firing of window.onscroll events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds. #### delay Type: Number Default: 100 value The delay function sets the timout value for images to start load asynchronously. Ideally it's value should be low. #### smBreakpoint Type: Number Default: 600 value The loadImage function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint). #### onLoadComplete Type: Function Arguments: None The onLoadComplete function is callback function which executes when all images have loaded. It is fired when all the image elements have the *--is-loaded class. #### onLoad Type: Function Arguments: HTMLElement The onLoad function is invoked whenever an image elements finishes loading. It accepts HTMLElement as an argument which is the current element that is loaded. js progressively.init({ delay: 50, throttle: 300, smBreakpoint: 600, onLoad: function(elem) { console.log(elem); }, onLoadComplete: function() { console.log('All images have finished loading!'); } });"
+      },
+      {
+        "title": "throttle",
+        "level": 4,
+        "markdown": "Type: `Number` Default: `300`\n\nThe `throttle` is managed by an internal function that prevents performance issues from continuous firing of `window.onscroll` events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds.",
+        "plainText": "Type: Number Default: 300 The throttle is managed by an internal function that prevents performance issues from continuous firing of window.onscroll events. Using a throttle will set a small timeout when the user scrolls and will keep throttling until the user stops. The default is 300 milliseconds."
+      },
+      {
+        "title": "delay",
+        "level": 4,
+        "markdown": "Type: `Number` Default: `100` value\n\nThe `delay` function sets the timout value for images to start load asynchronously. Ideally it's value should be low.",
+        "plainText": "Type: Number Default: 100 value The delay function sets the timout value for images to start load asynchronously. Ideally it's value should be low."
+      },
+      {
+        "title": "smBreakpoint",
+        "level": 4,
+        "markdown": "Type: `Number` Default: `600` value\n\nThe `loadImage` function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint).",
+        "plainText": "Type: Number Default: 600 value The loadImage function uses this value, to load images in a medium quality (if defined and if the user's viewport is smaller than smBreakpoint)."
+      },
+      {
+        "title": "onLoadComplete",
+        "level": 4,
+        "markdown": "Type: `Function` Arguments: `None`\n\nThe `onLoadComplete` function is callback function which executes when all images have loaded. It is fired when all the image elements have the `*--is-loaded` class.",
+        "plainText": "Type: Function Arguments: None The onLoadComplete function is callback function which executes when all images have loaded. It is fired when all the image elements have the *--is-loaded class."
+      },
+      {
+        "title": "onLoad",
+        "level": 4,
+        "markdown": "Type: `Function` Arguments: `HTMLElement`\n\nThe `onLoad` function is invoked whenever an image elements finishes loading. It accepts `HTMLElement` as an argument which is the current element that is loaded.\n\n```js\nprogressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});\n```",
+        "plainText": "Type: Function Arguments: HTMLElement The onLoad function is invoked whenever an image elements finishes loading. It accepts HTMLElement as an argument which is the current element that is loaded. js progressively.init({ delay: 50, throttle: 300, smBreakpoint: 600, onLoad: function(elem) { console.log(elem); }, onLoadComplete: function() { console.log('All images have finished loading!'); } });"
+      },
+      {
+        "title": "progressively.render()",
+        "level": 3,
+        "markdown": "Progressively has a `render()` method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use `render`.",
+        "plainText": "Progressively has a render() method that can be used to make progressively poll your images when you're not scrolling. For instance in some case you want to render your images before/widthout scrolling down to the image, you can use render."
+      },
+      {
+        "title": "Contribute",
+        "level": 2,
+        "markdown": "See the [contributing file](CONTRIBUTING.md) for instructions.",
+        "plainText": "See the contributing file for instructions."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT license](LICENSE) &copy; [Ashish](https://thinker3197.github.io/)",
+        "plainText": "MIT license © Ashish"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "$ npm install --save progressively",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "$ bower install progressively",
+        "lineStart": 34,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "javascript",
+        "code": "// using ES6 modules\nimport progressively from 'progressively'\n\n// using CommonJS modules\nvar progressively = require('progressively')",
+        "lineStart": 40,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "html",
+        "code": "<script src=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.js\"></script>\n<!-- or -->\n<script src=\"https://unpkg.com/progressively/dist/progressively.min.js\"></script>",
+        "lineStart": 50,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "html",
+        "code": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/progressively/dist/progressively.min.css\">\n<!-- or -->\n<link rel=\"stylesheet\" href=\"https://unpkg.com/progressively/dist/progressively.min.css\">",
+        "lineStart": 59,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "html",
+        "code": "<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>",
+        "lineStart": 71,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "js",
+        "code": "progressively.init()",
+        "lineStart": 79,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "html",
+        "code": "<figure class=\"progressive\">\n  <img class=\"progressive__img progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" src=\"img/lowQualityImg.png\">\n</figure>",
+        "lineStart": 89,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "html",
+        "code": "<div class=\"progressive__bg progressive--not-loaded\" data-progressive=\"img/highQualityImg.png\" data-progressive-sm=\"img/mediumQualityImg.png\" style=\"background-image: url('img/lowQualityImg.png');\"></div>",
+        "lineStart": 99,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "js",
+        "code": "progressively.init({\n  delay: 50,\n  throttle: 300,\n  smBreakpoint: 600,\n  onLoad: function(elem) {\n    console.log(elem);\n  },\n  onLoadComplete: function() {\n    console.log('All images have finished loading!');\n  }\n});",
+        "lineStart": 134,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

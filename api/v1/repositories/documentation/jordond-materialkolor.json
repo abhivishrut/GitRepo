@@ -1,0 +1,174 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-jordond-materialkolor",
+    "slug": "jordond-materialkolor",
+    "fullName": "jordond/MaterialKolor",
+    "repositoryUrl": "https://github.com/jordond/MaterialKolor",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/jordond/MaterialKolor/main/README.md",
+      "bytes": 8916,
+      "truncated": false,
+      "content": "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"art/materialkolor-logo-dark.svg\">\n  <img width=\"500\" src=\"art/materialkolor-logo.svg\" alt=\"MaterialKolor\">\n</picture>\n<br />\n\n![Maven Central](https://img.shields.io/maven-central/v/com.materialkolor/material-kolor-core)\n[![Kotlin](https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)\n[![MCU](https://img.shields.io/badge/mcu-fac5217-blue)](https://github.com/material-foundation/material-color-utilities/tree/fac5217ed82f8e9674d4b23e590afd33862fcd2b)\n[![Build](https://github.com/jordond/materialkolor/actions/workflows/ci.yml/badge.svg)](https://github.com/jordond/materialkolor/actions/workflows/ci.yml)\n[![License](https://img.shields.io/github/license/jordond/MaterialKolor)](https://opensource.org/license/mit/)\n\n[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.2-blue)](https://github.com/JetBrains/compose-multiplatform)\n![badge-android](http://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)\n![badge-ios](http://img.shields.io/badge/platform-ios-CDCDCD.svg?style=flat)\n![badge-desktop](http://img.shields.io/badge/platform-desktop-DB413D.svg?style=flat)\n![badge-js](http://img.shields.io/badge/platform-js%2Fwasm-FDD835.svg?style=flat)\n\nMaterialKolor generates Material color schemes from a single seed color in Compose Multiplatform.\nIt runs Google's [material-color-utilities](https://github.com/material-foundation/material-color-utilities)\non Android, iOS, macOS, desktop JVM, JS and Wasm. There are adapters for Material 3, Compose\nUnstyled and Compose Fluent, and you can use the core module to build a theme of your own.\n\n[MaterialKolor Builder](https://materialkolor.com) lets you try seeds and styles in the browser and\nexports the theme code. While 6.0 is in beta, [next.materialkolor.com](https://next.materialkolor.com)\nruns the builder on 6.0. API docs are at [docs.materialkolor.com](https://docs.materialkolor.com).\n\n> [!NOTE]\n> Upgrading from 5.x? Read the [6.0 migration guide](docs/migration-6.0.md).\n\n## Install\n\nPick the artifact for your UI toolkit. Each adapter brings in `material-kolor-core` for you.\n\n| Artifact | Use it for |\n|---|---|\n| `material-kolor-material3` | Material 3 apps |\n| [`material-kolor-unstyled`](material-kolor-unstyled/README.md) | [Compose Unstyled](https://composeunstyled.com) apps |\n| [`material-kolor-fluent`](material-kolor-fluent/README.md) | [Compose Fluent](https://github.com/Compose-Fluent/compose-fluent-ui) apps |\n| `material-kolor-core` | Your own theme, or any app that only needs the colors |\n| [`material-kolor-palette`](material-kolor-palette/README.md) | Seed colors from images, using [kmpalette](https://github.com/jordond/kmpalette) |\n| `material-color-utilities` | The color engine on its own, without Compose |\n\n```kotlin\nkotlin {\n    sourceSets {\n        commonMain.dependencies {\n            implementation(\"com.materialkolor:material-kolor-material3:6.1.0\")\n        }\n    }\n}\n```\n\nOr with a version catalog:\n\n```toml\n[versions]\nmaterialKolor = \"6.1.0\"\n\n[libraries]\nmaterialKolor-material3 = { module = \"com.materialkolor:material-kolor-material3\", version.ref = \"materialKolor\" }\n```\n\nThe Unstyled and Fluent adapters also need the toolkit itself declared next to them. Their READMEs\ncover the details.\n\n## Material 3\n\n`DynamicMaterialTheme` wraps `MaterialTheme` and generates the color scheme from a seed:\n\n```kotlin\n@Composable\nfun AppTheme(seedColor: Color, content: @Composable () -> Unit) {\n    DynamicMaterialTheme(\n        seedColor = seedColor,\n        isDark = isSystemInDarkTheme(),\n        animate = true,\n        content = content,\n    )\n}\n```\n\nIf you'd rather call `MaterialTheme` yourself, `rememberDynamicColorScheme` returns the\n`ColorScheme`, and `dynamicColorScheme` does the same outside of composition.\n\n```kotlin\nval colorScheme = rememberDynamicColorScheme(seedColor = seedColor, isDark = isDark)\nMaterialTheme(colorScheme = colorScheme, content = content)\n```\n\nAll of them accept the same options:\n\n- `style` picks a [`PaletteStyle`](material-kolor-core/src/commonMain/kotlin/com/materialkolor/PaletteStyle.kt),\n  such as `TonalSpot` (the default), `Vibrant`, `Expressive` or `Monochrome`.\n- `primary`, `secondary`, `tertiary`, `neutral`, `neutralVariant` and `error` pin that palette to\n  an exact color. The seed still drives the rest.\n- `contrastLevel` runs from -1.0 to 1.0. `Contrast.Medium.value` and `Contrast.High.value` are\n  the standard steps.\n- `isAmoled` makes the dark background and surface pure black.\n- `specVersion` defaults to `SPEC_2025`. Pass `ColorSpec.SpecVersion.SPEC_2021` for the colors\n  MaterialKolor produced before 6.0.\n\nFor Material 3 Expressive, use `DynamicMaterialExpressiveTheme`. It defaults to\n`PaletteStyle.Expressive` and accepts a `motionScheme`.\n\n## Your own theme\n\n`material-kolor-core` doesn't depend on Material 3. `rememberDynamicScheme` generates the scheme,\nand `MaterialKolors` reads its roles as Compose colors:\n\n```kotlin\nval scheme = rememberDynamicScheme(seedColor = seedColor, isDark = isDark)\nval kolors = remember(scheme) { MaterialKolors(scheme) }\n\nval accent = kolors.primary()\nval onAccent = kolors.onPrimary()\n```\n\nThe roles are only part of what a scheme contains. Each scheme also carries the six tonal palettes\nthe roles come from, and you can read any tone from 0 to 100 off them. Use them for the colors\nMaterial has no role for, such as a pressed state, a gradient stop or a severity scale. `onTone`\ngives you a readable content color from the same palette, aiming for WCAG AA by default.\n\n```kotlin\nval pressed = scheme.primaryPalette.toneColor(30)\nval badge = scheme.tertiaryPalette.toneColor(90)\nval onBadge = scheme.tertiaryPalette.onTone(90)\n```\n\nWhen you need more accent colors than the scheme has, `rememberTonalPalette` builds a palette from\nany color. You can also shift its hue towards your seed so it fits in with the rest of the theme:\n\n```kotlin\nval success = rememberTonalPalette(seed = Color(0xFF2E7D32), harmonizeWith = seedColor)\nval successContainer = success.toneColor(90)\n```\n\n[`samples/custom-theme`](samples/custom-theme) builds a complete theme this way.\n\n## Compose Unstyled\n\n[`material-kolor-unstyled`](material-kolor-unstyled/README.md) turns a scheme into Compose Unstyled\ntheme values:\n\n```kotlin\nval AppTheme = buildThemeV2 {\n    val (light, dark) = rememberDynamicLightDarkColors(seedColor = seedColor)\n    properties[MaterialKolorTokens.colors] = light\n\n    colorScheme(ColorScheme.Dark) {\n        properties[MaterialKolorTokens.colors] = dark\n    }\n}\n```\n\n## Compose Fluent\n\n[`material-kolor-fluent`](material-kolor-fluent/README.md) generates Fluent's accent shades from a\nseed:\n\n```kotlin\nFluentTheme(colors = rememberFluentColors(seedColor = seedColor)) {\n    App()\n}\n```\n\n## Colors from an image\n\n[`material-kolor-palette`](material-kolor-palette/README.md) uses kmpalette to pick a seed color\nfrom an image:\n\n```kotlin\nval seedColor = rememberThemeColor(\n    loader = ByteArrayLoader,\n    input = imageBytes,\n    fallback = MaterialTheme.colorScheme.primary,\n)\n```\n\n> [!NOTE]\n> The `ImageBitmap` helpers in core still work, but they are deprecated and will be removed in\n> 7.0.\n\n## Color helpers\n\n`com.materialkolor.ktx` has a few extensions for working with colors directly:\n\n```kotlin\nval harmonized = Color.Blue.harmonize(brandColor)\nval alsoHarmonized = MaterialTheme.colorScheme.harmonizeWithPrimary(Color.Blue)\nval lighter = color.lighten(1.5f)\nval warm = color.isWarm()\nval readable = textColor.hasEnoughContrast(background, ContrastThreshold.WcagAaNormalText)\n```\n\n## Samples\n\n[`samples`](samples) has one small to-do app built four times, once for each UI stack. See\n[`samples/README.md`](samples/README.md) for screenshots.\n\n| Sample | Theme from | Run |\n|---|---|---|\n| [`material3`](samples/material3) | `material-kolor-material3` | `./gradlew :samples:material3:run` |\n| [`unstyled`](samples/unstyled) | `material-kolor-unstyled` | `./gradlew :samples:unstyled:run` |\n| [`fluent`](samples/fluent) | `material-kolor-fluent` | `./gradlew :samples:fluent:run` |\n| [`custom-theme`](samples/custom-theme) | `material-kolor-core` tonal palettes | `./gradlew :samples:custom-theme:run` |\n\n## How the engine is built\n\n`material-color-utilities` is generated from Google's upstream Kotlin source at the revision in\nthe MCU badge above. A source transformer adjusts it for Kotlin Multiplatform and for this\nlibrary's API. [`docs/upstream-psi.md`](docs/upstream-psi.md) describes each change it makes and\nhow upstream updates are reviewed.\n\nThe Compose ideas started from [m3color](https://github.com/Kyant0/m3color).\n\n## License\n\nMaterialKolor is MIT licensed, see [LICENSE](LICENSE). The generated `material-color-utilities`\ncode is under Google's\n[Apache 2.0 license](https://github.com/material-foundation/material-color-utilities/blob/main/LICENSE).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/jordond/MaterialKolor/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity\nand orientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n* Demonstrating empathy and kindness toward other people\n* Being respectful of differing opinions, viewpoints, and experiences\n* Giving and gracefully accepting constructive feedback\n* Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n* Focusing on what is best not just for us as individuals, but for the\n  overall community\n\nExamples of unacceptable behavior include:\n\n* The use of sexualized language or imagery, and sexual attention or\n  advances of any kind\n* Trolling, insulting or derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or email\n  address, without their explicit permission\n* Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement at\njordon.dehoog@gmail.com.\nAll complaints will be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series\nof actions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or\npermanent ban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior,  harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within\nthe community.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5225,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Install",
+        "level": 2,
+        "markdown": "Pick the artifact for your UI toolkit. Each adapter brings in `material-kolor-core` for you.\n\n| Artifact | Use it for |\n|---|---|\n| `material-kolor-material3` | Material 3 apps |\n| [`material-kolor-unstyled`](material-kolor-unstyled/README.md) | [Compose Unstyled](https://composeunstyled.com) apps |\n| [`material-kolor-fluent`](material-kolor-fluent/README.md) | [Compose Fluent](https://github.com/Compose-Fluent/compose-fluent-ui) apps |\n| `material-kolor-core` | Your own theme, or any app that only needs the colors |\n| [`material-kolor-palette`](material-kolor-palette/README.md) | Seed colors from images, using [kmpalette](https://github.com/jordond/kmpalette) |\n| `material-color-utilities` | The color engine on its own, without Compose |\n\n```kotlin\nkotlin {\n    sourceSets {\n        commonMain.dependencies {\n            implementation(\"com.materialkolor:material-kolor-material3:6.1.0\")\n        }\n    }\n}\n```\n\nOr with a version catalog:\n\n```toml\n[versions]\nmaterialKolor = \"6.1.0\"\n\n[libraries]\nmaterialKolor-material3 = { module = \"com.materialkolor:material-kolor-material3\", version.ref = \"materialKolor\" }\n```\n\nThe Unstyled and Fluent adapters also need the toolkit itself declared next to them. Their READMEs\ncover the details.",
+        "plainText": "Pick the artifact for your UI toolkit. Each adapter brings in material-kolor-core for you. | Artifact | Use it for | |---|---| | material-kolor-material3 | Material 3 apps | | material-kolor-unstyled | Compose Unstyled apps | | material-kolor-fluent | Compose Fluent apps | | material-kolor-core | Your own theme, or any app that only needs the colors | | material-kolor-palette | Seed colors from images, using kmpalette | | material-color-utilities | The color engine on its own, without Compose | kotlin kotlin { sourceSets { commonMain.dependencies { implementation(\"com.materialkolor:material-kolor-material3:6.1.0\") } } } Or with a version catalog: toml [versions] materialKolor = \"6.1.0\" [libraries] materialKolor-material3 = { module = \"com.materialkolor:material-kolor-material3\", version.ref = \"materialKolor\" } The Unstyled and Fluent adapters also need the toolkit itself declared next to them. Their READMEs cover the details."
+      },
+      {
+        "title": "Material 3",
+        "level": 2,
+        "markdown": "`DynamicMaterialTheme` wraps `MaterialTheme` and generates the color scheme from a seed:\n\n```kotlin\n@Composable\nfun AppTheme(seedColor: Color, content: @Composable () -> Unit) {\n    DynamicMaterialTheme(\n        seedColor = seedColor,\n        isDark = isSystemInDarkTheme(),\n        animate = true,\n        content = content,\n    )\n}\n```\n\nIf you'd rather call `MaterialTheme` yourself, `rememberDynamicColorScheme` returns the\n`ColorScheme`, and `dynamicColorScheme` does the same outside of composition.\n\n```kotlin\nval colorScheme = rememberDynamicColorScheme(seedColor = seedColor, isDark = isDark)\nMaterialTheme(colorScheme = colorScheme, content = content)\n```\n\nAll of them accept the same options:\n\n- `style` picks a [`PaletteStyle`](material-kolor-core/src/commonMain/kotlin/com/materialkolor/PaletteStyle.kt),\n  such as `TonalSpot` (the default), `Vibrant`, `Expressive` or `Monochrome`.\n- `primary`, `secondary`, `tertiary`, `neutral`, `neutralVariant` and `error` pin that palette to\n  an exact color. The seed still drives the rest.\n- `contrastLevel` runs from -1.0 to 1.0. `Contrast.Medium.value` and `Contrast.High.value` are\n  the standard steps.\n- `isAmoled` makes the dark background and surface pure black.\n- `specVersion` defaults to `SPEC_2025`. Pass `ColorSpec.SpecVersion.SPEC_2021` for the colors\n  MaterialKolor produced before 6.0.\n\nFor Material 3 Expressive, use `DynamicMaterialExpressiveTheme`. It defaults to\n`PaletteStyle.Expressive` and accepts a `motionScheme`.",
+        "plainText": "DynamicMaterialTheme wraps MaterialTheme and generates the color scheme from a seed: kotlin @Composable fun AppTheme(seedColor: Color, content: @Composable () -> Unit) { DynamicMaterialTheme( seedColor = seedColor, isDark = isSystemInDarkTheme(), animate = true, content = content, ) } If you'd rather call MaterialTheme yourself, rememberDynamicColorScheme returns the ColorScheme, and dynamicColorScheme does the same outside of composition. kotlin val colorScheme = rememberDynamicColorScheme(seedColor = seedColor, isDark = isDark) MaterialTheme(colorScheme = colorScheme, content = content) All of them accept the same options: - style picks a PaletteStyle, such as TonalSpot (the default), Vibrant, Expressive or Monochrome. - primary, secondary, tertiary, neutral, neutralVariant and error pin that palette to an exact color. The seed still drives the rest. - contrastLevel runs from -1.0 to 1.0. Contrast.Medium.value and Contrast.High.value are the standard steps. - isAmoled makes the dark background and surface pure black. - specVersion defaults to SPEC_2025. Pass ColorSpec.SpecVersion.SPEC_2021 for the colors MaterialKolor produced before 6.0. For Material 3 Expressive, use DynamicMaterialExpressiveTheme. It defaults to PaletteStyle.Expressive and accepts a motionScheme."
+      },
+      {
+        "title": "Your own theme",
+        "level": 2,
+        "markdown": "`material-kolor-core` doesn't depend on Material 3. `rememberDynamicScheme` generates the scheme,\nand `MaterialKolors` reads its roles as Compose colors:\n\n```kotlin\nval scheme = rememberDynamicScheme(seedColor = seedColor, isDark = isDark)\nval kolors = remember(scheme) { MaterialKolors(scheme) }\n\nval accent = kolors.primary()\nval onAccent = kolors.onPrimary()\n```\n\nThe roles are only part of what a scheme contains. Each scheme also carries the six tonal palettes\nthe roles come from, and you can read any tone from 0 to 100 off them. Use them for the colors\nMaterial has no role for, such as a pressed state, a gradient stop or a severity scale. `onTone`\ngives you a readable content color from the same palette, aiming for WCAG AA by default.\n\n```kotlin\nval pressed = scheme.primaryPalette.toneColor(30)\nval badge = scheme.tertiaryPalette.toneColor(90)\nval onBadge = scheme.tertiaryPalette.onTone(90)\n```\n\nWhen you need more accent colors than the scheme has, `rememberTonalPalette` builds a palette from\nany color. You can also shift its hue towards your seed so it fits in with the rest of the theme:\n\n```kotlin\nval success = rememberTonalPalette(seed = Color(0xFF2E7D32), harmonizeWith = seedColor)\nval successContainer = success.toneColor(90)\n```\n\n[`samples/custom-theme`](samples/custom-theme) builds a complete theme this way.",
+        "plainText": "material-kolor-core doesn't depend on Material 3. rememberDynamicScheme generates the scheme, and MaterialKolors reads its roles as Compose colors: kotlin val scheme = rememberDynamicScheme(seedColor = seedColor, isDark = isDark) val kolors = remember(scheme) { MaterialKolors(scheme) } val accent = kolors.primary() val onAccent = kolors.onPrimary() The roles are only part of what a scheme contains. Each scheme also carries the six tonal palettes the roles come from, and you can read any tone from 0 to 100 off them. Use them for the colors Material has no role for, such as a pressed state, a gradient stop or a severity scale. onTone gives you a readable content color from the same palette, aiming for WCAG AA by default. kotlin val pressed = scheme.primaryPalette.toneColor(30) val badge = scheme.tertiaryPalette.toneColor(90) val onBadge = scheme.tertiaryPalette.onTone(90) When you need more accent colors than the scheme has, rememberTonalPalette builds a palette from any color. You can also shift its hue towards your seed so it fits in with the rest of the theme: kotlin val success = rememberTonalPalette(seed = Color(0xFF2E7D32), harmonizeWith = seedColor) val successContainer = success.toneColor(90) samples/custom-theme builds a complete theme this way."
+      },
+      {
+        "title": "Compose Unstyled",
+        "level": 2,
+        "markdown": "[`material-kolor-unstyled`](material-kolor-unstyled/README.md) turns a scheme into Compose Unstyled\ntheme values:\n\n```kotlin\nval AppTheme = buildThemeV2 {\n    val (light, dark) = rememberDynamicLightDarkColors(seedColor = seedColor)\n    properties[MaterialKolorTokens.colors] = light\n\n    colorScheme(ColorScheme.Dark) {\n        properties[MaterialKolorTokens.colors] = dark\n    }\n}\n```",
+        "plainText": "material-kolor-unstyled turns a scheme into Compose Unstyled theme values: kotlin val AppTheme = buildThemeV2 { val (light, dark) = rememberDynamicLightDarkColors(seedColor = seedColor) properties[MaterialKolorTokens.colors] = light colorScheme(ColorScheme.Dark) { properties[MaterialKolorTokens.colors] = dark } }"
+      },
+      {
+        "title": "Compose Fluent",
+        "level": 2,
+        "markdown": "[`material-kolor-fluent`](material-kolor-fluent/README.md) generates Fluent's accent shades from a\nseed:\n\n```kotlin\nFluentTheme(colors = rememberFluentColors(seedColor = seedColor)) {\n    App()\n}\n```",
+        "plainText": "material-kolor-fluent generates Fluent's accent shades from a seed: kotlin FluentTheme(colors = rememberFluentColors(seedColor = seedColor)) { App() }"
+      },
+      {
+        "title": "Colors from an image",
+        "level": 2,
+        "markdown": "[`material-kolor-palette`](material-kolor-palette/README.md) uses kmpalette to pick a seed color\nfrom an image:\n\n```kotlin\nval seedColor = rememberThemeColor(\n    loader = ByteArrayLoader,\n    input = imageBytes,\n    fallback = MaterialTheme.colorScheme.primary,\n)\n```\n\n> [!NOTE]\n> The `ImageBitmap` helpers in core still work, but they are deprecated and will be removed in\n> 7.0.",
+        "plainText": "material-kolor-palette uses kmpalette to pick a seed color from an image: kotlin val seedColor = rememberThemeColor( loader = ByteArrayLoader, input = imageBytes, fallback = MaterialTheme.colorScheme.primary, ) > [!NOTE] > The ImageBitmap helpers in core still work, but they are deprecated and will be removed in > 7.0."
+      },
+      {
+        "title": "Color helpers",
+        "level": 2,
+        "markdown": "`com.materialkolor.ktx` has a few extensions for working with colors directly:\n\n```kotlin\nval harmonized = Color.Blue.harmonize(brandColor)\nval alsoHarmonized = MaterialTheme.colorScheme.harmonizeWithPrimary(Color.Blue)\nval lighter = color.lighten(1.5f)\nval warm = color.isWarm()\nval readable = textColor.hasEnoughContrast(background, ContrastThreshold.WcagAaNormalText)\n```",
+        "plainText": "com.materialkolor.ktx has a few extensions for working with colors directly: kotlin val harmonized = Color.Blue.harmonize(brandColor) val alsoHarmonized = MaterialTheme.colorScheme.harmonizeWithPrimary(Color.Blue) val lighter = color.lighten(1.5f) val warm = color.isWarm() val readable = textColor.hasEnoughContrast(background, ContrastThreshold.WcagAaNormalText)"
+      },
+      {
+        "title": "Samples",
+        "level": 2,
+        "markdown": "[`samples`](samples) has one small to-do app built four times, once for each UI stack. See\n[`samples/README.md`](samples/README.md) for screenshots.\n\n| Sample | Theme from | Run |\n|---|---|---|\n| [`material3`](samples/material3) | `material-kolor-material3` | `./gradlew :samples:material3:run` |\n| [`unstyled`](samples/unstyled) | `material-kolor-unstyled` | `./gradlew :samples:unstyled:run` |\n| [`fluent`](samples/fluent) | `material-kolor-fluent` | `./gradlew :samples:fluent:run` |\n| [`custom-theme`](samples/custom-theme) | `material-kolor-core` tonal palettes | `./gradlew :samples:custom-theme:run` |",
+        "plainText": "samples has one small to-do app built four times, once for each UI stack. See samples/README.md for screenshots. | Sample | Theme from | Run | |---|---|---| | material3 | material-kolor-material3 | ./gradlew :samples:material3:run | | unstyled | material-kolor-unstyled | ./gradlew :samples:unstyled:run | | fluent | material-kolor-fluent | ./gradlew :samples:fluent:run | | custom-theme | material-kolor-core tonal palettes | ./gradlew :samples:custom-theme:run |"
+      },
+      {
+        "title": "How the engine is built",
+        "level": 2,
+        "markdown": "`material-color-utilities` is generated from Google's upstream Kotlin source at the revision in\nthe MCU badge above. A source transformer adjusts it for Kotlin Multiplatform and for this\nlibrary's API. [`docs/upstream-psi.md`](docs/upstream-psi.md) describes each change it makes and\nhow upstream updates are reviewed.\n\nThe Compose ideas started from [m3color](https://github.com/Kyant0/m3color).",
+        "plainText": "material-color-utilities is generated from Google's upstream Kotlin source at the revision in the MCU badge above. A source transformer adjusts it for Kotlin Multiplatform and for this library's API. docs/upstream-psi.md describes each change it makes and how upstream updates are reviewed. The Compose ideas started from m3color."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "MaterialKolor is MIT licensed, see [LICENSE](LICENSE). The generated `material-color-utilities`\ncode is under Google's\n[Apache 2.0 license](https://github.com/material-foundation/material-color-utilities/blob/main/LICENSE).",
+        "plainText": "MaterialKolor is MIT licensed, see LICENSE. The generated material-color-utilities code is under Google's Apache 2.0 license."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "kotlin",
+        "code": "kotlin {\n    sourceSets {\n        commonMain.dependencies {\n            implementation(\"com.materialkolor:material-kolor-material3:6.1.0\")\n        }\n    }\n}",
+        "lineStart": 45,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "toml",
+        "code": "[versions]\nmaterialKolor = \"6.1.0\"\n\n[libraries]\nmaterialKolor-material3 = { module = \"com.materialkolor:material-kolor-material3\", version.ref = \"materialKolor\" }",
+        "lineStart": 57,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "@Composable\nfun AppTheme(seedColor: Color, content: @Composable () -> Unit) {\n    DynamicMaterialTheme(\n        seedColor = seedColor,\n        isDark = isSystemInDarkTheme(),\n        animate = true,\n        content = content,\n    )\n}",
+        "lineStart": 72,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "kotlin",
+        "code": "val colorScheme = rememberDynamicColorScheme(seedColor = seedColor, isDark = isDark)\nMaterialTheme(colorScheme = colorScheme, content = content)",
+        "lineStart": 87,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "kotlin",
+        "code": "val scheme = rememberDynamicScheme(seedColor = seedColor, isDark = isDark)\nval kolors = remember(scheme) { MaterialKolors(scheme) }\n\nval accent = kolors.primary()\nval onAccent = kolors.onPrimary()",
+        "lineStart": 112,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "kotlin",
+        "code": "val pressed = scheme.primaryPalette.toneColor(30)\nval badge = scheme.tertiaryPalette.toneColor(90)\nval onBadge = scheme.tertiaryPalette.onTone(90)",
+        "lineStart": 125,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "kotlin",
+        "code": "val success = rememberTonalPalette(seed = Color(0xFF2E7D32), harmonizeWith = seedColor)\nval successContainer = success.toneColor(90)",
+        "lineStart": 134,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "kotlin",
+        "code": "val AppTheme = buildThemeV2 {\n    val (light, dark) = rememberDynamicLightDarkColors(seedColor = seedColor)\n    properties[MaterialKolorTokens.colors] = light\n\n    colorScheme(ColorScheme.Dark) {\n        properties[MaterialKolorTokens.colors] = dark\n    }\n}",
+        "lineStart": 146,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "kotlin",
+        "code": "FluentTheme(colors = rememberFluentColors(seedColor = seedColor)) {\n    App()\n}",
+        "lineStart": 162,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "kotlin",
+        "code": "val seedColor = rememberThemeColor(\n    loader = ByteArrayLoader,\n    input = imageBytes,\n    fallback = MaterialTheme.colorScheme.primary,\n)",
+        "lineStart": 173,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "kotlin",
+        "code": "val harmonized = Color.Blue.harmonize(brandColor)\nval alsoHarmonized = MaterialTheme.colorScheme.harmonizeWithPrimary(Color.Blue)\nval lighter = color.lighten(1.5f)\nval warm = color.isWarm()\nval readable = textColor.hasEnoughContrast(background, ContrastThreshold.WcagAaNormalText)",
+        "lineStart": 189,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

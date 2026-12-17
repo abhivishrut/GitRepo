@@ -1,0 +1,104 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-cocoadebug-cocoadebug",
+    "slug": "cocoadebug-cocoadebug",
+    "fullName": "CocoaDebug/CocoaDebug",
+    "repositoryUrl": "https://github.com/CocoaDebug/CocoaDebug",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/README.md",
+      "bytes": 5252,
+      "truncated": false,
+      "content": "| <img alt=\"logo\" src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/logo.png\" width=\"250\"/> | <ul align=\"left\"><li><a href=\"#introduction\">Introduction</a><li><a href=\"#installation\">Installation</a><li><a href=\"#usage\">Usage</a><li><a href=\"#parameters\">Parameters</a></ul> |\n| -------------- | -------------- |\n| Version | [![CocoaPods Compatible](https://img.shields.io/cocoapods/v/CocoaDebug.svg)](https://img.shields.io/cocoapods/v/CocoaDebug.svg) |\n| Platform | ![Platform](https://img.shields.io/badge/platforms-iOS%2012.0+-blue.svg) |\n| Languages | ![Languages](https://img.shields.io/badge/languages-Swift%20%7C%20ObjC-blue.svg) |\n\n<span style=\"float:none\" />\n\n## Screenshot\n\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a1.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a2.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a3.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a4.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a5.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a6.png\" width=\"250\">\n\n## Introduction\n\n- [x] As similar with [Charles](https://www.charlesproxy.com/) in your App.\n\n- [x] Shake to hide or show the black bubble. (Support iPhone device and simulator)\n\n- [x] Share network details via email or copy to clipboard when you are in the *Network Details* page.\n\n- [x] Copy logs. (Long press the text, then select all or select copy)\n\n- [x] Search logs by keyword.\n\n- [x] Long press the black bubble to clean all network logs.\n\n- [x] Detect *UI Blocking*.\n\n- [x] List crash errors.\n\n- [x] List application and device informations, including: *version*, *build*, *bundle name*, *bundle id*, *screen resolution*, *device*, *iOS version*\n\n- [x] List all network requests sent by the application. (Support *JSON* and Google's *Protocol buffers*)\n\n- [x] List all sandbox folders and files, supporting to preview and edit.\n\n- [x] List all *WKWebView* consoles.\n\n- [x] List all *React Native* JavaScript consoles and Native logs.\n\n- [x] List all *print()* and *NSLog()* messages which have been written by developer in Xcode.\n\n## Installation\n\n### *CocoaPods* *(Preferred)*\n\n```ruby\ntarget 'YourTargetName' do\n    use_frameworks!\n    pod 'CocoaDebug', :configurations => ['Debug']\nend\n```\n\n### *Carthage*\n\n```ruby\ngithub  \"CocoaDebug/CocoaDebug\"\n```\n\n### *Framework*\n\n*[CocoaDebug.framework](https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/CocoaDebug.framework.zip) (Version 1.7.2)*\n\n> WARNING: Never ship a product which has been linked with the CocoaDebug framework. The [Integration Guide](https://github.com/CocoaDebug/CocoaDebug/wiki/Integration-Guide) outline a way to use build configurations to isolate linking the framework to Debug builds.\n\n## Usage\n\n- Don't need to do anything. CocoaDebug will start automatically.\n- To capture logs from Xcode with codes: (You can also set this in *CocoaDebug->App->Monitor->Applogs* without any codes.)\n```swift\nCocoaDebugSettings.shared.enableLogMonitoring = true //The default value is false\n```\n- Check [AppDelegate.m](https://github.com/CocoaDebug/CocoaDebug/blob/master/Example_Objc/Example_Objc/AppDelegate.m) OR [AppDelegate.swift](https://github.com/CocoaDebug/CocoaDebug/blob/master/Example_Swift/Example_Swift/AppDelegate.swift) for more advanced usage.\n\n## Parameters\n\nWhen you initialize CocoaDebug, you can customize the following parameter values before `CocoaDebug.enable()`.\n\n- `serverURL` - If the captured URLs contain server URL, CocoaDebug set server URL bold font to be marked. Not mark when this value is nil. Default value is **nil**.\n\n- `ignoredURLs` - Set the URLs which should not been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**.\n\n- `onlyURLs` - Set the URLs which are only been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**.\n\n- `ignoredPrefixLogs` - Set the prefix Logs which should not been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**.\n\n- `onlyPrefixLogs` - Set the prefix Logs which are only been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**.\n\n- `additionalViewController` - Add an additional UIViewController as child controller of CocoaDebug's main UITabBarController. Default value is **nil**.\n\n- `emailToRecipients` - Set the initial recipients to include in the email’s “To” field when share via email. Default value is **nil**.\n\n- `emailCcRecipients` - Set the initial recipients to include in the email’s “Cc” field when share via email. Default value is **nil**.\n\n- `mainColor` - Set CocoaDebug's main color with hexadecimal format. Default value is **#42d459**.\n\n- `protobufTransferMap` - Protobuf data transfer to JSON map. Default value is **nil**.\n\n## Reference\n\n[https://developer.apple.com/library/archive/samplecode/CustomHTTPProtocol/Introduction/Intro.html](https://developer.apple.com/library/archive/samplecode/CustomHTTPProtocol/Introduction/Intro.html)\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Screenshot",
+        "level": 2,
+        "markdown": "<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a1.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a2.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a3.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a4.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a5.png\" width=\"250\">\n<img src=\"https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/pic/a6.png\" width=\"250\">",
+        "plainText": ""
+      },
+      {
+        "title": "Introduction",
+        "level": 2,
+        "markdown": "- [x] As similar with [Charles](https://www.charlesproxy.com/) in your App.\n\n- [x] Shake to hide or show the black bubble. (Support iPhone device and simulator)\n\n- [x] Share network details via email or copy to clipboard when you are in the *Network Details* page.\n\n- [x] Copy logs. (Long press the text, then select all or select copy)\n\n- [x] Search logs by keyword.\n\n- [x] Long press the black bubble to clean all network logs.\n\n- [x] Detect *UI Blocking*.\n\n- [x] List crash errors.\n\n- [x] List application and device informations, including: *version*, *build*, *bundle name*, *bundle id*, *screen resolution*, *device*, *iOS version*\n\n- [x] List all network requests sent by the application. (Support *JSON* and Google's *Protocol buffers*)\n\n- [x] List all sandbox folders and files, supporting to preview and edit.\n\n- [x] List all *WKWebView* consoles.\n\n- [x] List all *React Native* JavaScript consoles and Native logs.\n\n- [x] List all *print()* and *NSLog()* messages which have been written by developer in Xcode.",
+        "plainText": "- [x] As similar with Charles in your App. - [x] Shake to hide or show the black bubble. (Support iPhone device and simulator) - [x] Share network details via email or copy to clipboard when you are in the *Network Details* page. - [x] Copy logs. (Long press the text, then select all or select copy) - [x] Search logs by keyword. - [x] Long press the black bubble to clean all network logs. - [x] Detect *UI Blocking*. - [x] List crash errors. - [x] List application and device informations, including: *version*, *build*, *bundle name*, *bundle id*, *screen resolution*, *device*, *iOS version* - [x] List all network requests sent by the application. (Support *JSON* and Google's *Protocol buffers*) - [x] List all sandbox folders and files, supporting to preview and edit. - [x] List all *WKWebView* consoles. - [x] List all *React Native* JavaScript consoles and Native logs. - [x] List all *print()* and *NSLog()* messages which have been written by developer in Xcode."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "### *CocoaPods* *(Preferred)*\n\n```ruby\ntarget 'YourTargetName' do\n    use_frameworks!\n    pod 'CocoaDebug', :configurations => ['Debug']\nend\n```\n\n### *Carthage*\n\n```ruby\ngithub  \"CocoaDebug/CocoaDebug\"\n```\n\n### *Framework*\n\n*[CocoaDebug.framework](https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/CocoaDebug.framework.zip) (Version 1.7.2)*\n\n> WARNING: Never ship a product which has been linked with the CocoaDebug framework. The [Integration Guide](https://github.com/CocoaDebug/CocoaDebug/wiki/Integration-Guide) outline a way to use build configurations to isolate linking the framework to Debug builds.",
+        "plainText": "### *CocoaPods* *(Preferred)* ruby target 'YourTargetName' do use_frameworks! pod 'CocoaDebug', :configurations => ['Debug'] end ### *Carthage* ruby github \"CocoaDebug/CocoaDebug\" ### *Framework* *CocoaDebug.framework (Version 1.7.2)* > WARNING: Never ship a product which has been linked with the CocoaDebug framework. The Integration Guide outline a way to use build configurations to isolate linking the framework to Debug builds."
+      },
+      {
+        "title": "*CocoaPods* *(Preferred)*",
+        "level": 3,
+        "markdown": "```ruby\ntarget 'YourTargetName' do\n    use_frameworks!\n    pod 'CocoaDebug', :configurations => ['Debug']\nend\n```",
+        "plainText": "ruby target 'YourTargetName' do use_frameworks! pod 'CocoaDebug', :configurations => ['Debug'] end"
+      },
+      {
+        "title": "*Carthage*",
+        "level": 3,
+        "markdown": "```ruby\ngithub  \"CocoaDebug/CocoaDebug\"\n```",
+        "plainText": "ruby github \"CocoaDebug/CocoaDebug\""
+      },
+      {
+        "title": "*Framework*",
+        "level": 3,
+        "markdown": "*[CocoaDebug.framework](https://raw.githubusercontent.com/CocoaDebug/CocoaDebug/master/CocoaDebug.framework.zip) (Version 1.7.2)*\n\n> WARNING: Never ship a product which has been linked with the CocoaDebug framework. The [Integration Guide](https://github.com/CocoaDebug/CocoaDebug/wiki/Integration-Guide) outline a way to use build configurations to isolate linking the framework to Debug builds.",
+        "plainText": "*CocoaDebug.framework (Version 1.7.2)* > WARNING: Never ship a product which has been linked with the CocoaDebug framework. The Integration Guide outline a way to use build configurations to isolate linking the framework to Debug builds."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "- Don't need to do anything. CocoaDebug will start automatically.\n- To capture logs from Xcode with codes: (You can also set this in *CocoaDebug->App->Monitor->Applogs* without any codes.)\n```swift\nCocoaDebugSettings.shared.enableLogMonitoring = true //The default value is false\n```\n- Check [AppDelegate.m](https://github.com/CocoaDebug/CocoaDebug/blob/master/Example_Objc/Example_Objc/AppDelegate.m) OR [AppDelegate.swift](https://github.com/CocoaDebug/CocoaDebug/blob/master/Example_Swift/Example_Swift/AppDelegate.swift) for more advanced usage.",
+        "plainText": "- Don't need to do anything. CocoaDebug will start automatically. - To capture logs from Xcode with codes: (You can also set this in *CocoaDebug->App->Monitor->Applogs* without any codes.) swift CocoaDebugSettings.shared.enableLogMonitoring = true //The default value is false - Check AppDelegate.m OR AppDelegate.swift for more advanced usage."
+      },
+      {
+        "title": "Parameters",
+        "level": 2,
+        "markdown": "When you initialize CocoaDebug, you can customize the following parameter values before `CocoaDebug.enable()`.\n\n- `serverURL` - If the captured URLs contain server URL, CocoaDebug set server URL bold font to be marked. Not mark when this value is nil. Default value is **nil**.\n\n- `ignoredURLs` - Set the URLs which should not been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**.\n\n- `onlyURLs` - Set the URLs which are only been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**.\n\n- `ignoredPrefixLogs` - Set the prefix Logs which should not been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**.\n\n- `onlyPrefixLogs` - Set the prefix Logs which are only been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**.\n\n- `additionalViewController` - Add an additional UIViewController as child controller of CocoaDebug's main UITabBarController. Default value is **nil**.\n\n- `emailToRecipients` - Set the initial recipients to include in the email’s “To” field when share via email. Default value is **nil**.\n\n- `emailCcRecipients` - Set the initial recipients to include in the email’s “Cc” field when share via email. Default value is **nil**.\n\n- `mainColor` - Set CocoaDebug's main color with hexadecimal format. Default value is **#42d459**.\n\n- `protobufTransferMap` - Protobuf data transfer to JSON map. Default value is **nil**.",
+        "plainText": "When you initialize CocoaDebug, you can customize the following parameter values before CocoaDebug.enable(). - serverURL - If the captured URLs contain server URL, CocoaDebug set server URL bold font to be marked. Not mark when this value is nil. Default value is **nil**. - ignoredURLs - Set the URLs which should not been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**. - onlyURLs - Set the URLs which are only been captured, CocoaDebug capture all URLs when the value is nil. Default value is **nil**. - ignoredPrefixLogs - Set the prefix Logs which should not been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**. - onlyPrefixLogs - Set the prefix Logs which are only been captured, CocoaDebug capture all Logs when the value is nil. Default value is **nil**. - additionalViewController - Add an additional UIViewController as child controller of CocoaDebug's main UITabBarController. Default value is **nil**. - emailToRecipients - Set the initial recipients to include in the email’s “To” field when share via email. Default value is **nil**. - emailCcRecipients - Set the initial recipients to include in the email’s “Cc” field when share via email. Default value is **nil**. - mainColor - Set CocoaDebug's main color with hexadecimal format. Default value is **#42d459**. - protobufTransferMap - Protobuf data transfer to JSON map. Default value is **nil**."
+      },
+      {
+        "title": "Reference",
+        "level": 2,
+        "markdown": "[https://developer.apple.com/library/archive/samplecode/CustomHTTPProtocol/Introduction/Intro.html](https://developer.apple.com/library/archive/samplecode/CustomHTTPProtocol/Introduction/Intro.html)",
+        "plainText": "https://developer.apple.com/library/archive/samplecode/CustomHTTPProtocol/Introduction/Intro.html"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "ruby",
+        "code": "target 'YourTargetName' do\n    use_frameworks!\n    pod 'CocoaDebug', :configurations => ['Debug']\nend",
+        "lineStart": 53,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "ruby",
+        "code": "github  \"CocoaDebug/CocoaDebug\"",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "swift",
+        "code": "CocoaDebugSettings.shared.enableLogMonitoring = true //The default value is false",
+        "lineStart": 76,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

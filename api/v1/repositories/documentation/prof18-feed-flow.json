@@ -1,0 +1,135 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-prof18-feed-flow",
+    "slug": "prof18-feed-flow",
+    "fullName": "prof18/feed-flow",
+    "repositoryUrl": "https://github.com/prof18/feed-flow",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/prof18/feed-flow/main/README.md",
+      "bytes": 6417,
+      "truncated": false,
+      "content": "<div align=\"center\">\n  <img style=\"border-radius: 50%\" src=\"assets/logo.png\" width=\"100\" alt=\"FeedFlow app icon\">\n  <h1>FeedFlow</h1>\n  <p><strong>Minimal, fast RSS reading without the clutter.</strong></p>\n  <p>\n    FeedFlow is an RSS reader project with apps for Android, iOS, macOS, Windows, and Linux.\n    It uses Kotlin Multiplatform for shared logic, Compose Multiplatform for Android and Desktop,\n    and SwiftUI for iOS-specific UI.\n  </p>\n  <p>\n    It focuses on a clean timeline, flexible reading modes, and control over sync and storage.\n  </p>\n  <p>\n    <a href=\"https://www.feedflow.dev\">Website</a>\n    ·\n    <a href=\"https://github.com/prof18/feed-flow/releases/latest\">Latest release</a>\n    ·\n    <a href=\"https://github.com/prof18/feed-flow/issues\">Issues</a>\n    ·\n    <a href=\"https://hosted.weblate.org/engage/feedflow/\">Translate</a>\n  </p>\n  <p>\n    <img alt=\"GitHub Release\" src=\"https://img.shields.io/github/v/release/prof18/feed-flow?display_name=release\">\n    <img alt=\"License\" src=\"https://img.shields.io/github/license/prof18/feed-flow\">\n    <img alt=\"Platforms\" src=\"https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-2ea44f\">\n  </p>\n</div>\n\n![FeedFlow banner](assets/banners.png)\n\n## Why FeedFlow\n\n- Read articles the way you want: Reader Mode, the in-app browser, or your preferred browser\n- Keep your library local, sync it through cloud storage, or connect directly to reader services\n- Organize a busy timeline with bookmarks, filters, and blocked words\n- Move data in and out easily with OPML feed import/export and CSV article import/export\n\n## Highlights\n\n- Dedicated apps for Android, iOS, macOS, Windows, and Linux\n- Flexible reading modes: Reader Mode, the in-app browser, or your preferred browser\n- Flexible sync and storage options: local library, Dropbox, Google Drive, iCloud, FreshRSS, Miniflux, Feedbin, and BazQux Reader\n- Offline reading by saving article content during sync\n- Timeline, read status, bookmark, source, and category filters\n- Blocked words to hide articles containing specific keywords or phrases\n- Curated feed suggestions across different topics\n- Theme modes for system, light, dark, and OLED\n- Widgets for Android and iOS\n\n## Download\n\n| Platform | Get FeedFlow |\n| --- | --- |\n| Android | [Google Play](https://play.google.com/store/apps/details?id=com.prof18.feedflow) or [F-Droid](https://f-droid.org/packages/com.prof18.feedflow) |\n| iPhone and iPad | [App Store](https://apps.apple.com/us/app/feedflow-rss-reader/id6447210518) |\n| macOS | [Mac App Store](https://apps.apple.com/us/app/feedflow-rss-reader/id6447210518), [Homebrew](https://formulae.brew.sh/cask/feedflow), or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |\n| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9N5T1RFBB6V5?mode=direct) or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |\n| Linux | [Flathub](https://flathub.org/en/apps/com.prof18.feedflow) or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |\n\n## What You Can Do With FeedFlow\n\n### Read Your Way\n\nFeedFlow does not lock you into a single article view. Open links in Reader Mode, use the in-app browser,\nor send them to your preferred browser. Reader Mode also includes extras like opening comments directly\nand sharing articles without leaving your reading flow.\n\n### Keep Control Over Sync and Storage\n\nYou can keep everything local, use storage backends like Dropbox, Google Drive, or iCloud,\nor connect directly to reader services such as FreshRSS, Miniflux, Feedbin, and BazQux Reader.\n\n### Stay on Top of a Busy Timeline\n\nUse bookmarks, read and unread states, timeline filters, source and category views, and blocked words.\nFeedFlow also supports auto-saving article content for offline reading and includes cache cleanup tools.\n\n### Discover New Feeds Faster\n\nFeed suggestions are built into the app, with curated sources across ten categories, so a fresh install\ndoes not have to start from zero.\n\n## Building From Source\n\n### Prepare Local Config\n\nAndroid:\n\n```bash\ncp config/dummy-google-services.json androidApp/src/debug/google-services.json\ncp config/dummy-google-services.json androidApp/src/release/google-services.json\n```\n\niOS:\n\n```bash\ncp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist\ncp config/dummy-google-service.plist iosApp/GoogleService-Info.plist\ncp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig\nbrew install xcodegen\ncd iosApp && ./.scripts/generate-project.sh\n```\n\nIf you want to test real iOS sync providers locally, start from `iosApp/Assets/Config.xcconfig.template`\ninstead of the dummy config and fill in your own keys.\n\nThe iOS Xcode project is generated from `iosApp/project.yml` and is not committed.\nThe generation script also creates the ignored `iosApp/Assets/Config-Debug.xcconfig`\nfrom its tracked template when it is missing.\n\nRegenerate the project whenever `iosApp/project.yml`, iOS source structure, xcconfig files,\nentitlements, or SwiftPM dependencies change.\n\nOptional local keys:\n\n- `keystore.properties` for Android/Desktop Dropbox keys\n- `desktopApp/src/jvmMain/resources/props.properties` for Desktop Dropbox keys\n- `iosApp/Assets/Config.xcconfig` for iOS Google Drive and Dropbox config\n- `iosApp/Assets/Config-Debug.xcconfig` for iOS debug Google Drive overrides\n\n## Tech Stack\n\n- Kotlin Multiplatform for shared business logic\n- Compose Multiplatform for Android and Desktop UI\n- SwiftUI for iOS-specific UI\n- SQLDelight-backed local storage\n- [RSSParser](https://github.com/prof18/RSS-Parser) for feed parsing\n\n## Translating\n\nIf you want to help translate FeedFlow, use [Weblate](https://hosted.weblate.org/engage/feedflow/)\nor open a pull request with:\n\n- a new `strings.xml` file under `i18n/src/commonMain/resources/locale/values-<language-code>/`\n- matching store copy under `assets/storecopy/<language-code>/`\n\n<div align=\"center\">\n  <a href=\"https://hosted.weblate.org/engage/feedflow/\">\n    <img src=\"https://hosted.weblate.org/widget/feedflow/287x66-grey.png\" alt=\"Translation status\">\n  </a>\n</div>\n\n## Contributing\n\nIssues and pull requests are welcome. If you are proposing a larger feature or a platform-specific change,\nopening an issue first is usually the fastest way to align on scope.\n\n## License\n\nFeedFlow is released under the [Apache 2.0 License](LICENSE).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/prof18/feed-flow/main/docs/README.md",
+        "content": "# Project documentation\n\nArchitecture, implementation, and testing guides for FeedFlow:\n\n- [Cloud sync architecture](CLOUD_SYNC_ARCHITECTURE.md): components, storage, refresh/upload flows, merge rules, provider behavior, and limits.\n- [Cloud sync regression harness](CLOUD_SYNC_TESTING.md): deterministic scenarios, platform bindings, and the `allTests` gate.\n- [Live cloud sync testing](CLOUD_SYNC_LIVE_TESTING.md): real-provider setup, device scenarios, troubleshooting, and adding a provider.\n- [Testing guide](TESTING.md): test structure, dependency injection, fakes, generators, and Flow testing.\n- [Date formatting](DATE_FORMATTING.md): explicit article date formats, settings persistence, and display rules.\n- [Desktop UI contract](DESKTOP_UI.md): Jewel typography, density, interaction, windows and native validation requirements.\n- [Timeline pagination](PAGINATION.md): keyset pagination and its interaction with changing read status.\n- [Podcast audio](PODCAST_AUDIO.md): enclosure detection, local storage, reader banners, platform handoff, and verification limits.\n- [Article notifications](NOTIFICATIONS.md): modes, per-article payloads, image limits, acknowledgement, and verification boundaries.\n- [Reader text to speech](READER_TTS.md): extraction, playback ownership, lifecycle limits, and validation.\n- [Adaptive iOS layout](IOS_ADAPTIVE_LAYOUT.md): Duo folding, window navigation, native toolbars, and validation limits.\n- [Cloudflare recovery](CLOUDFLARE_FEED_RECOVERY.md): verification flow, saved website sessions, reader integration, and regression checks.\n- [Add-feed links](ADD_FEED_LINKS.md): `feedflow://add`, `feed://` and www.feedflow.dev links, platform registration, parser rules, and association checks.\n- [Sync error codes](error-codes-sync.md): synchronization error-code reference.\n- [Local setup](SETUP.md): the gitignored config files a fresh clone or worktree needs, and the dummies to create them from.\n- [Continuous integration](CI.md): the CI jobs, runner constraints, and how the Swift tests are split between `allTests` and `ios-tests.sh`.\n- [Distribution](DISTRIBUTION.md): local Android release signing, the Play listing, macOS code signing, Flatpak, and the Microsoft Store with its MSIX package.\n- [Glossary](GLOSSARY.md): user-facing terms, where they live on Weblate and in `i18n/glossary/`, and how to change them.\n\nAgent workflows remain in [`.ai/skills`](../.ai/skills). Build and contribution instructions are in [AGENTS.md](../AGENTS.md).\n",
+        "bytes": 2492,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Why FeedFlow",
+        "level": 2,
+        "markdown": "- Read articles the way you want: Reader Mode, the in-app browser, or your preferred browser\n- Keep your library local, sync it through cloud storage, or connect directly to reader services\n- Organize a busy timeline with bookmarks, filters, and blocked words\n- Move data in and out easily with OPML feed import/export and CSV article import/export",
+        "plainText": "- Read articles the way you want: Reader Mode, the in-app browser, or your preferred browser - Keep your library local, sync it through cloud storage, or connect directly to reader services - Organize a busy timeline with bookmarks, filters, and blocked words - Move data in and out easily with OPML feed import/export and CSV article import/export"
+      },
+      {
+        "title": "Highlights",
+        "level": 2,
+        "markdown": "- Dedicated apps for Android, iOS, macOS, Windows, and Linux\n- Flexible reading modes: Reader Mode, the in-app browser, or your preferred browser\n- Flexible sync and storage options: local library, Dropbox, Google Drive, iCloud, FreshRSS, Miniflux, Feedbin, and BazQux Reader\n- Offline reading by saving article content during sync\n- Timeline, read status, bookmark, source, and category filters\n- Blocked words to hide articles containing specific keywords or phrases\n- Curated feed suggestions across different topics\n- Theme modes for system, light, dark, and OLED\n- Widgets for Android and iOS",
+        "plainText": "- Dedicated apps for Android, iOS, macOS, Windows, and Linux - Flexible reading modes: Reader Mode, the in-app browser, or your preferred browser - Flexible sync and storage options: local library, Dropbox, Google Drive, iCloud, FreshRSS, Miniflux, Feedbin, and BazQux Reader - Offline reading by saving article content during sync - Timeline, read status, bookmark, source, and category filters - Blocked words to hide articles containing specific keywords or phrases - Curated feed suggestions across different topics - Theme modes for system, light, dark, and OLED - Widgets for Android and iOS"
+      },
+      {
+        "title": "Download",
+        "level": 2,
+        "markdown": "| Platform | Get FeedFlow |\n| --- | --- |\n| Android | [Google Play](https://play.google.com/store/apps/details?id=com.prof18.feedflow) or [F-Droid](https://f-droid.org/packages/com.prof18.feedflow) |\n| iPhone and iPad | [App Store](https://apps.apple.com/us/app/feedflow-rss-reader/id6447210518) |\n| macOS | [Mac App Store](https://apps.apple.com/us/app/feedflow-rss-reader/id6447210518), [Homebrew](https://formulae.brew.sh/cask/feedflow), or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |\n| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9N5T1RFBB6V5?mode=direct) or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |\n| Linux | [Flathub](https://flathub.org/en/apps/com.prof18.feedflow) or [GitHub Releases](https://github.com/prof18/feed-flow/releases/latest) |",
+        "plainText": "| Platform | Get FeedFlow | | --- | --- | | Android | Google Play or F-Droid | | iPhone and iPad | App Store | | macOS | Mac App Store, Homebrew, or GitHub Releases | | Windows | Microsoft Store or GitHub Releases | | Linux | Flathub or GitHub Releases |"
+      },
+      {
+        "title": "What You Can Do With FeedFlow",
+        "level": 2,
+        "markdown": "### Read Your Way\n\nFeedFlow does not lock you into a single article view. Open links in Reader Mode, use the in-app browser,\nor send them to your preferred browser. Reader Mode also includes extras like opening comments directly\nand sharing articles without leaving your reading flow.\n\n### Keep Control Over Sync and Storage\n\nYou can keep everything local, use storage backends like Dropbox, Google Drive, or iCloud,\nor connect directly to reader services such as FreshRSS, Miniflux, Feedbin, and BazQux Reader.\n\n### Stay on Top of a Busy Timeline\n\nUse bookmarks, read and unread states, timeline filters, source and category views, and blocked words.\nFeedFlow also supports auto-saving article content for offline reading and includes cache cleanup tools.\n\n### Discover New Feeds Faster\n\nFeed suggestions are built into the app, with curated sources across ten categories, so a fresh install\ndoes not have to start from zero.",
+        "plainText": "### Read Your Way FeedFlow does not lock you into a single article view. Open links in Reader Mode, use the in-app browser, or send them to your preferred browser. Reader Mode also includes extras like opening comments directly and sharing articles without leaving your reading flow. ### Keep Control Over Sync and Storage You can keep everything local, use storage backends like Dropbox, Google Drive, or iCloud, or connect directly to reader services such as FreshRSS, Miniflux, Feedbin, and BazQux Reader. ### Stay on Top of a Busy Timeline Use bookmarks, read and unread states, timeline filters, source and category views, and blocked words. FeedFlow also supports auto-saving article content for offline reading and includes cache cleanup tools. ### Discover New Feeds Faster Feed suggestions are built into the app, with curated sources across ten categories, so a fresh install does not have to start from zero."
+      },
+      {
+        "title": "Read Your Way",
+        "level": 3,
+        "markdown": "FeedFlow does not lock you into a single article view. Open links in Reader Mode, use the in-app browser,\nor send them to your preferred browser. Reader Mode also includes extras like opening comments directly\nand sharing articles without leaving your reading flow.",
+        "plainText": "FeedFlow does not lock you into a single article view. Open links in Reader Mode, use the in-app browser, or send them to your preferred browser. Reader Mode also includes extras like opening comments directly and sharing articles without leaving your reading flow."
+      },
+      {
+        "title": "Keep Control Over Sync and Storage",
+        "level": 3,
+        "markdown": "You can keep everything local, use storage backends like Dropbox, Google Drive, or iCloud,\nor connect directly to reader services such as FreshRSS, Miniflux, Feedbin, and BazQux Reader.",
+        "plainText": "You can keep everything local, use storage backends like Dropbox, Google Drive, or iCloud, or connect directly to reader services such as FreshRSS, Miniflux, Feedbin, and BazQux Reader."
+      },
+      {
+        "title": "Stay on Top of a Busy Timeline",
+        "level": 3,
+        "markdown": "Use bookmarks, read and unread states, timeline filters, source and category views, and blocked words.\nFeedFlow also supports auto-saving article content for offline reading and includes cache cleanup tools.",
+        "plainText": "Use bookmarks, read and unread states, timeline filters, source and category views, and blocked words. FeedFlow also supports auto-saving article content for offline reading and includes cache cleanup tools."
+      },
+      {
+        "title": "Discover New Feeds Faster",
+        "level": 3,
+        "markdown": "Feed suggestions are built into the app, with curated sources across ten categories, so a fresh install\ndoes not have to start from zero.",
+        "plainText": "Feed suggestions are built into the app, with curated sources across ten categories, so a fresh install does not have to start from zero."
+      },
+      {
+        "title": "Building From Source",
+        "level": 2,
+        "markdown": "### Prepare Local Config\n\nAndroid:\n\n```bash\ncp config/dummy-google-services.json androidApp/src/debug/google-services.json\ncp config/dummy-google-services.json androidApp/src/release/google-services.json\n```\n\niOS:\n\n```bash\ncp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist\ncp config/dummy-google-service.plist iosApp/GoogleService-Info.plist\ncp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig\nbrew install xcodegen\ncd iosApp && ./.scripts/generate-project.sh\n```\n\nIf you want to test real iOS sync providers locally, start from `iosApp/Assets/Config.xcconfig.template`\ninstead of the dummy config and fill in your own keys.\n\nThe iOS Xcode project is generated from `iosApp/project.yml` and is not committed.\nThe generation script also creates the ignored `iosApp/Assets/Config-Debug.xcconfig`\nfrom its tracked template when it is missing.\n\nRegenerate the project whenever `iosApp/project.yml`, iOS source structure, xcconfig files,\nentitlements, or SwiftPM dependencies change.\n\nOptional local keys:\n\n- `keystore.properties` for Android/Desktop Dropbox keys\n- `desktopApp/src/jvmMain/resources/props.properties` for Desktop Dropbox keys\n- `iosApp/Assets/Config.xcconfig` for iOS Google Drive and Dropbox config\n- `iosApp/Assets/Config-Debug.xcconfig` for iOS debug Google Drive overrides",
+        "plainText": "### Prepare Local Config Android: bash cp config/dummy-google-services.json androidApp/src/debug/google-services.json cp config/dummy-google-services.json androidApp/src/release/google-services.json iOS: bash cp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist cp config/dummy-google-service.plist iosApp/GoogleService-Info.plist cp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig brew install xcodegen cd iosApp && ./.scripts/generate-project.sh If you want to test real iOS sync providers locally, start from iosApp/Assets/Config.xcconfig.template instead of the dummy config and fill in your own keys. The iOS Xcode project is generated from iosApp/project.yml and is not committed. The generation script also creates the ignored iosApp/Assets/Config-Debug.xcconfig from its tracked template when it is missing. Regenerate the project whenever iosApp/project.yml, iOS source structure, xcconfig files, entitlements, or SwiftPM dependencies change. Optional local keys: - keystore.properties for Android/Desktop Dropbox keys - desktopApp/src/jvmMain/resources/props.properties for Desktop Dropbox keys - iosApp/Assets/Config.xcconfig for iOS Google Drive and Dropbox config - iosApp/Assets/Config-Debug.xcconfig for iOS debug Google Drive overrides"
+      },
+      {
+        "title": "Prepare Local Config",
+        "level": 3,
+        "markdown": "Android:\n\n```bash\ncp config/dummy-google-services.json androidApp/src/debug/google-services.json\ncp config/dummy-google-services.json androidApp/src/release/google-services.json\n```\n\niOS:\n\n```bash\ncp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist\ncp config/dummy-google-service.plist iosApp/GoogleService-Info.plist\ncp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig\nbrew install xcodegen\ncd iosApp && ./.scripts/generate-project.sh\n```\n\nIf you want to test real iOS sync providers locally, start from `iosApp/Assets/Config.xcconfig.template`\ninstead of the dummy config and fill in your own keys.\n\nThe iOS Xcode project is generated from `iosApp/project.yml` and is not committed.\nThe generation script also creates the ignored `iosApp/Assets/Config-Debug.xcconfig`\nfrom its tracked template when it is missing.\n\nRegenerate the project whenever `iosApp/project.yml`, iOS source structure, xcconfig files,\nentitlements, or SwiftPM dependencies change.\n\nOptional local keys:\n\n- `keystore.properties` for Android/Desktop Dropbox keys\n- `desktopApp/src/jvmMain/resources/props.properties` for Desktop Dropbox keys\n- `iosApp/Assets/Config.xcconfig` for iOS Google Drive and Dropbox config\n- `iosApp/Assets/Config-Debug.xcconfig` for iOS debug Google Drive overrides",
+        "plainText": "Android: bash cp config/dummy-google-services.json androidApp/src/debug/google-services.json cp config/dummy-google-services.json androidApp/src/release/google-services.json iOS: bash cp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist cp config/dummy-google-service.plist iosApp/GoogleService-Info.plist cp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig brew install xcodegen cd iosApp && ./.scripts/generate-project.sh If you want to test real iOS sync providers locally, start from iosApp/Assets/Config.xcconfig.template instead of the dummy config and fill in your own keys. The iOS Xcode project is generated from iosApp/project.yml and is not committed. The generation script also creates the ignored iosApp/Assets/Config-Debug.xcconfig from its tracked template when it is missing. Regenerate the project whenever iosApp/project.yml, iOS source structure, xcconfig files, entitlements, or SwiftPM dependencies change. Optional local keys: - keystore.properties for Android/Desktop Dropbox keys - desktopApp/src/jvmMain/resources/props.properties for Desktop Dropbox keys - iosApp/Assets/Config.xcconfig for iOS Google Drive and Dropbox config - iosApp/Assets/Config-Debug.xcconfig for iOS debug Google Drive overrides"
+      },
+      {
+        "title": "Tech Stack",
+        "level": 2,
+        "markdown": "- Kotlin Multiplatform for shared business logic\n- Compose Multiplatform for Android and Desktop UI\n- SwiftUI for iOS-specific UI\n- SQLDelight-backed local storage\n- [RSSParser](https://github.com/prof18/RSS-Parser) for feed parsing",
+        "plainText": "- Kotlin Multiplatform for shared business logic - Compose Multiplatform for Android and Desktop UI - SwiftUI for iOS-specific UI - SQLDelight-backed local storage - RSSParser for feed parsing"
+      },
+      {
+        "title": "Translating",
+        "level": 2,
+        "markdown": "If you want to help translate FeedFlow, use [Weblate](https://hosted.weblate.org/engage/feedflow/)\nor open a pull request with:\n\n- a new `strings.xml` file under `i18n/src/commonMain/resources/locale/values-<language-code>/`\n- matching store copy under `assets/storecopy/<language-code>/`\n\n<div align=\"center\">\n  <a href=\"https://hosted.weblate.org/engage/feedflow/\">\n    <img src=\"https://hosted.weblate.org/widget/feedflow/287x66-grey.png\" alt=\"Translation status\">\n  </a>\n</div>",
+        "plainText": "If you want to help translate FeedFlow, use Weblate or open a pull request with: - a new strings.xml file under i18n/src/commonMain/resources/locale/values- / - matching store copy under assets/storecopy/ /"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Issues and pull requests are welcome. If you are proposing a larger feature or a platform-specific change,\nopening an issue first is usually the fastest way to align on scope.",
+        "plainText": "Issues and pull requests are welcome. If you are proposing a larger feature or a platform-specific change, opening an issue first is usually the fastest way to align on scope."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "FeedFlow is released under the [Apache 2.0 License](LICENSE).",
+        "plainText": "FeedFlow is released under the Apache 2.0 License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "cp config/dummy-google-services.json androidApp/src/debug/google-services.json\ncp config/dummy-google-services.json androidApp/src/release/google-services.json",
+        "lineStart": 90,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "cp config/dummy-google-service.plist iosApp/GoogleService-Info-dev.plist\ncp config/dummy-google-service.plist iosApp/GoogleService-Info.plist\ncp config/dummy-config.xcconfig iosApp/Assets/Config.xcconfig\nbrew install xcodegen\ncd iosApp && ./.scripts/generate-project.sh",
+        "lineStart": 97,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

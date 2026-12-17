@@ -1,0 +1,247 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T08:51:31Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-sandermertens-flecs",
+    "slug": "sandermertens-flecs",
+    "fullName": "SanderMertens/flecs",
+    "repositoryUrl": "https://github.com/SanderMertens/flecs",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T08:43:10Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md",
+      "bytes": 9682,
+      "truncated": false,
+      "content": "![flecs](docs/img/logo.png)\n\n[![Version](https://img.shields.io/github/v/release/sandermertens/flecs?include_prereleases&style=for-the-badge)](https://github.com/SanderMertens/flecs/releases)\n[![MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://github.com/SanderMertens/flecs/blob/master/LICENSE)\n[![Documentation](https://img.shields.io/badge/docs-flecs-blue?style=for-the-badge&color=blue)](https://www.flecs.dev/flecs/Docs.html)\n[![actions](https://img.shields.io/github/actions/workflow/status/SanderMertens/flecs/ci.yml?branch=master&style=for-the-badge)](https://github.com/SanderMertens/flecs/actions?query=workflow%3ACI)\n[![Discord Chat](https://img.shields.io/discord/633826290415435777.svg?style=for-the-badge&color=%235a64f6)](https://discord.gg/BEzP5Rgrrp)\n\nFlecs is a fast and lightweight Entity Component System that lets you build games and simulations with millions of entities ([join the Discord!](https://discord.gg/BEzP5Rgrrp)). Here are some of the framework's highlights:\n\n- Fast and [portable](#language-bindings) zero dependency [C99 API](https://www.flecs.dev/flecs/group__c.html)\n- Modern type-safe [C++17 API](https://www.flecs.dev/flecs/group__cpp.html) that doesn't use STL containers\n- First open source ECS with full support for [Entity Relationships](https://www.flecs.dev/flecs/Relationships.html)!\n- Fast native support for [hierarchies](https://www.flecs.dev/flecs/HierarchiesManual.html) and [prefabs](https://www.flecs.dev/flecs/PrefabsManual.html)\n- Code base that builds in less than 5 seconds\n- Runs [in the browser](https://flecs.dev/city) without modifications with emscripten\n- Cache friendly [archetype/SoA storage](https://ajmmertens.medium.com/building-an-ecs-2-archetypes-and-vectorization-fe21690805f9) that can process millions of entities every frame\n- Automatic component registration that works out of the box across shared libraries/DLLs\n- Write free functions with [queries](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/queries/basics) or run code automatically in [systems](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/systems/pipeline)\n- Run games on multiple CPU cores with a fast lockless scheduler\n- Verified on all major compilers and platforms with [CI](https://github.com/SanderMertens/flecs/actions) running more than 13000 tests\n- Integrated [reflection framework](https://www.flecs.dev/flecs/group__c__addons__meta.html) with [JSON serializer](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/reflection/basics_json) and support for [runtime components](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/reflection/runtime_component)\n- [Unit annotations](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/reflection/units) for components\n- Powerful [query language](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/queries) with support for [joins](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/queries/setting_variables) and [inheritance](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/queries/component_inheritance)\n- [Statistics addon](https://www.flecs.dev/flecs/group__c__addons__stats.html) for profiling ECS performance\n- A web-based UI for monitoring & controlling your apps:\n\n[![Flecs Explorer](docs/img/explorer.png)](https://flecs.dev/explorer)\n\nTo support the project, give it a star 🌟 !\n\n## What is an Entity Component System?\nECS is a way of organizing code and data that lets you build games that are larger, more complex and are easier to extend. Something is called an ECS when it:\n- Has _entities_ that uniquely identify objects in a game\n- Has _components_ which are datatypes that can be added to entities\n- Has _systems_ which are functions that run for all entities matching a component _query_\n\nFor more information, check the [ECS FAQ](https://github.com/SanderMertens/ecs-faq)!\n\n## Show me the code!\nC99 example:\n```c\ntypedef struct {\n  float x, y;\n} Position, Velocity;\n\nvoid Move(ecs_iter_t *it) {\n  Position *p = ecs_field(it, Position, 0);\n  Velocity *v = ecs_field(it, Velocity, 1);\n\n  for (int i = 0; i < it->count; i++) {\n    p[i].x += v[i].x;\n    p[i].y += v[i].y;\n  }\n}\n\nint main(int argc, char *argv[]) {\n  ecs_world_t *ecs = ecs_init();\n\n  ECS_COMPONENT(ecs, Position);\n  ECS_COMPONENT(ecs, Velocity);\n\n  ECS_SYSTEM(ecs, Move, EcsOnUpdate, Position, Velocity);\n\n  ecs_entity_t e = ecs_insert(ecs,\n    ecs_value(Position, {10, 20}),\n    ecs_value(Velocity, {1, 2}));\n\n  while (ecs_progress(ecs, 0)) { }\n}\n```\n\nSame example in C++:\n\n```cpp\nstruct Position {\n  float x, y;\n};\n\nstruct Velocity {\n  float x, y;\n};\n\nint main(int argc, char *argv[]) {\n  flecs::world ecs;\n\n  ecs.system<Position, const Velocity>()\n    .each([](Position& p, const Velocity& v) {\n      p.x += v.x;\n      p.y += v.y;\n    });\n\n  auto e = ecs.entity()\n    .insert([](Position& p, Velocity& v) {\n      p = {10, 20};\n      v = {1, 2};\n    });\n\n  while (ecs.progress()) { }\n}\n```\n\n## Projects using Flecs\nIf you have a project you'd like to share, let me know on [Discord](https://discord.gg/BEzP5Rgrrp)!\n\n### Tempest Rising\n[![Tempest Rising](docs/img/projects/tempest_rising.png)](https://store.steampowered.com/app/1486920/Tempest_Rising/)\n\n### Territory Control 2\n[![image](docs/img/projects/territory_control.png)](https://store.steampowered.com/app/690290/Territory_Control_2/)\n\n### Polyzonia\n[![image](docs/img/projects/polyzonia.png)](https://store.steampowered.com/app/4651670/Polyzonia/)\n\n### Resistance is Brutal\n[![image](docs/img/projects/resistance_is_brutal.jpg)](https://store.steampowered.com/app/3378140/Resistance_Is_Brutal/)\n\n### Appulse\n[![image](docs/img/projects/appulse.jpg)](https://store.steampowered.com/app/3498700/Appulse/)\n\n### Rescue Ops: Wildfire\n[![image](docs/img/projects/rescue_ops_wildfire.png)](https://store.steampowered.com/app/2915770/Rescue_Ops_Wildfire/)\n\n### Age of Respair\n[![image](docs/img/projects/age_of_respair.png)](https://store.steampowered.com/app/3164360/Age_of_Respair/)\n\n### FEAST\n[![image](docs/img/projects/feast.jpg)](https://store.steampowered.com/app/3823480/FEAST/)\n\n### Gloam Vault\n[![image](docs/img/projects/gloam_vault.png)](https://store.steampowered.com/app/3460840/Gloamvault/)\n\n### Antimatcher\n[![image](docs/img/projects/antimatcher.png)](https://store.steampowered.com/app/4336520/AntiMatcher/)\n\n### Writ of Battle\n[![image](docs/img/projects/writ_of_battle.jpg)](https://store.steampowered.com/app/4445990/Writ_of_Battle/)\n\n### Extermination Shock\n[![image](docs/img/projects/extermination_shock.png)](https://store.steampowered.com/app/2510820/Extermination_Shock/)\n\n### The Forge\n[![image](docs/img/projects/the_forge.jpg)](https://github.com/ConfettiFX/The-Forge)\n\n### ECS survivors\n[![image](docs/img/projects/ecs_survivors.png)](https://laurent-voisard.itch.io/ecs-survivors/)\n\n### 8402\n[![image](docs/img/projects/8402.png)](https://voidlucky.itch.io/8402)\n\n### Tome Tumble Tournament\n[![image](docs/img/projects/tome_tumble.png)](https://terzalo.itch.io/tome-tumble-tournament)\n\n### Sol Survivor\n[![image](docs/img/projects/sol_survivor.png)](https://nicok.itch.io/sol-survivor-demo)\n\n### After Sun\n[![image](docs/img/projects/after_sun.png)](https://github.com/foxnne/aftersun)\n\n## Flecs Hub\n[Flecs Hub](https://github.com/flecs-hub) is a collection of repositories that show how Flecs can be used to build game systems like input handling, hierarchical transforms and rendering.\n\nModule      | Description\n------------|------------------\n[flecs.components.cglm](https://github.com/flecs-hub/flecs-components-cglm) | Component registration for cglm (math) types\n[flecs.components.input](https://github.com/flecs-hub/flecs-components-input) | Components that describe keyboard and mouse input\n[flecs.components.transform](https://github.com/flecs-hub/flecs-components-transform) | Components that describe position, rotation and scale\n[flecs.components.physics](https://github.com/flecs-hub/flecs-components-physics) | Components that describe physics and movement\n[flecs.components.geometry](https://github.com/flecs-hub/flecs-components-geometry) | Components that describe geometry\n[flecs.components.graphics](https://github.com/flecs-hub/flecs-components-graphics) | Components used for computer graphics\n[flecs.components.gui](https://github.com/flecs-hub/flecs-components-gui) | Components used to describe GUI components\n[flecs.systems.transform](https://github.com/flecs-hub/flecs-systems-transform) | Hierarchical transforms for scene graphs\n[flecs.systems.physics](https://github.com/flecs-hub/flecs-systems-physics) | Systems for moving objects and collision detection\n[flecs.systems.sokol](https://github.com/flecs-hub/flecs-systems-sokol) | Sokol-based renderer\n[flecs.game](https://github.com/flecs-hub/flecs-game) | Generic game systems, like a camera controller\n\n## Language bindings\nThe following language bindings have been developed with Flecs! Note that these are projects built and maintained by helpful community members, and may not always be up to date with the latest commit from master!\n- C#:\n  - [BeanCheeseBurrito/Flecs.NET](https://github.com/BeanCheeseBurrito/Flecs.NET)\n- Rust:\n  - [Flecs-Rust](https://github.com/Indra-db/Flecs-Rust)\n  - [flecs-polyglot](https://github.com/flecs-hub/flecs-polyglot)\n- Zig:\n  - [zig-gamedev/zflecs](https://github.com/zig-gamedev/zflecs)\n- Lua:\n  - [sro5h/flecs-luajit](https://github.com/sro5h/flecs-luajit)\n  - [flecs-hub/flecs-lua](https://github.com/flecs-hub/flecs-lua)\n- Clojure\n  - [vybe-flecs](https://vybegame.dev/vybe-flecs)\n- Java\n  - [flecs-java](https://github.com/elebras1/flecs-java)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/SanderMertens/flecs/master/LICENSE",
+        "content": "MIT License\n\nCopyright (c) 2025 Sander Mertens\n\nPortions Copyright (c) Meta Platforms, Inc. and affiliates\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "bytes": 1131,
+        "truncated": false
+      },
+      {
+        "path": "docs/FAQ.md",
+        "url": "https://raw.githubusercontent.com/SanderMertens/flecs/master/docs/FAQ.md",
+        "content": "# FAQ\nFrequently asked questions.\n\n## What is an ECS?\nSee the [ECS FAQ](https://github.com/SanderMertens/ecs-faq)\n\n## Why is Flecs written in C?\nThere are a lot of reasons, but the main ones are:\n- Faster compile times, especially when compared with header-only C++ libraries\n- C can be called from almost any programming language\n- C is super portable and has a tiny runtime so you can run it on a toaster if you want\n- The rules and limitations of the ECS aren't dictated by any type system\n- You can create a zero-overhead C++ API on top of C, but not the other way around\n\n## Can I use Flecs with C++20 or higher?\nYou can! Even though the C++ API is C++17, you can use it with any revision at or above 17.\n\n## Can I use std::vector or other types inside components?\nYou can! Components can contain almost any C++ type.\n\n## What is an archetype?\nArchetype-based refers to the way the ECS stores components. It means that all entities with the same components are stored together in an archetype. This provides efficient CPU cache utilization and allows for things like vectorization and fast querying.\n\nOther examples of archetype implementations are Unity DOTS, Unreal Mass and Bevy ECS.\n\nFor more information, see this blog: https://ajmmertens.medium.com/building-an-ecs-2-archetypes-and-vectorization-fe21690805f9\n\n## How does Flecs compare with EnTT?\nFlecs and EnTT both are ECS libraries, but other than that they are different in almost every way, which can make comparing the two frameworks tricky. When you are comparing Flecs and EnTT, you can _generally_ expect to see the following:\n\n- Add/remove operations are faster in EnTT\n- Single component queries are faster in EnTT\n- Multi-component queries are faster in Flecs\n- Bulk-creating entities are faster in Flecs\n- Entity destruct are faster in Flecs (especially for worlds/registries with lots of components)\n- Iterating a single entity's components are faster in Flecs\n\nWhen doing a benchmark comparison don't rely on someone else's numbers, always test for your own use case!\n\n## Is Flecs used for commercial projects?\nYes, Flecs is used commercially (see the README).\n\n## Why are queries slow?\nThis is likely because queries (`flecs::query`) are created repeatedly in a loop or system. Queries are the fastest way to iterate over entities, but are expensive to create, so make sure to create them in advance:\n\n```cpp\n// GOOD\nflecs::query<Position> q = world.query<Position>();\n\nworld.system()\n    .run([=](flecs::iter& it) {\n        q.each([&](Position& p) {\n            // ...\n        });\n    });\n```\n```cpp\n// BAD\nworld.system()\n    .run([](flecs::iter& it) {\n        flecs::query<Position> q = world.query<Position>();\n        q.each([&](Position& p) {\n            // ...\n        });\n    });\n```\n\n## Why are queries taking up a lot of RAM?\nLikely because of the same reason as above. Queries are registered with the world, and unless they are deleted explicitly they will take up space. To delete a query, do:\n\n```cpp\nq.destruct();\n```\n\n## Why is my system called multiple times per frame?\nSystem functions are called for each matching archetype (see above for \"What is an archetype\"). In short, the reason for this is that it provides systems with direct access to component arrays.\n\nIf you have code that needs to run only once per frame or you want to take control over the entire iteration, take a look the `custom_runner` examples, which show how to use the `run` callback.\n\n## Can Flecs be compiled to web assembly?\nYes it can! See the [quickstart manual](Quickstart.md) for more information.\n\n## Why am I getting an “use of undeclared identifier 'FLECS_ID …’” compiler error?\nThis happens in C if the variable that holds the component id can't be found. This example shows how to fix it: https://github.com/SanderMertens/flecs/tree/master/examples/c/entities/fwd_declare_component\n\n## Why are my entity ids so large?\nWhen you inspect the integer value of an entity you may see that this value is very large, usually around 4 billion. This is not a bug, and instead means that the entity id has been recycled. This example shows when recycling happens:\n\n```cpp\nflecs::entity e1 = world.entity(); // small id\ne1.destruct(); // id is made available for recycling\n\nflecs::entity e2 = world.entity(); // recycles e1\ne1.is_alive(); // false\ne2.is_alive(); // true\n\nstd::cout << e2.id(); // large id, upper 32 bits contains liveliness count\n```\n\n## What is the difference between add & set? Why do both exist?\nAn `add` just adds a component without assigning a value to it. A `set` assigns a value to the component. Both operations ensure that the entity will have the component afterwards.\n\nAn `add` is used mostly for adding things that don't have a value, like empty types/tags and most relationships. If `add` is used with a component that has a constructor, adding the component will invoke its constructor.\n\nAdditionally you can use `emplace` to construct a component in place in the storage (similar to `std::vector::emplace`).\n\n## Can Flecs serialize components?\nYes it can! See the reflection examples:\n\n- https://github.com/SanderMertens/flecs/tree/master/examples/c/reflection\n- https://github.com/SanderMertens/flecs/tree/master/examples/cpp/reflection\n\n## Why is Flecs so large?\nIf you look at the size of the [distr/flecs.c](https://raw.githubusercontent.com/SanderMertens/flecs/master/distr/flecs.c) and [distr/flecs.h](https://raw.githubusercontent.com/SanderMertens/flecs/master/distr/flecs.c) files you might wonder why they are so large. There are a few reasons:\n\n- The files contain a _lot_ of comments and in-code documentation!\n- Flecs has a small core with a lot of addons. The [distr/flecs.c](https://raw.githubusercontent.com/SanderMertens/flecs/master/distr/flecs.c) and [distr/flecs.h](https://raw.githubusercontent.com/SanderMertens/flecs/master/distr/flecs.c) files are the full source code, including addons.\n- The [distr/flecs.h](https://raw.githubusercontent.com/SanderMertens/flecs/master/distr/flecs.c) file contains the full C++ API.\n- Flecs implements its own data structures like vectors and maps, vs. depending on something like the STL.\n- C tends to be a bit more verbose than other languages.\n\nNot all addons are useful in any project. You can customize a Flecs build to only build the things you need, which reduces executable size and improves build speed. See the quickstart on how to customize a build.\n\n## Why does the explorer not work?\nMake sure that:\n- The REST API is enabled (see the [Remote API manual](FlecsRemoteApi.md))\n- You can reach the REST API by testing http://localhost:27750/entity/flecs\n- You call `ecs_progress`/`world::progress` in your main loop\n\nIf that doesn't work, see the [README of the explorer](https://github.com/flecs-hub/explorer) for potential issues with browser security settings and how to run a local instance of the explorer.\n\n## Does the explorer collect data from my application?\nNo! The https://flecs.dev/explorer page is a 100% client side application that does not talk to a backend. When you navigate to the page it will attempt to connect to http://localhost:27750 to find a running Flecs application. The data that the explorer fetches never leaves your machine.\n\n## Why can't I see component values in the explorer?\nThe explorer can only display component values if the reflection data has been registered for the component. See the [C reflection examples](https://github.com/SanderMertens/flecs/tree/master/examples/c/reflection) and [C++ reflection examples](https://github.com/SanderMertens/flecs/tree/master/examples/cpp/reflection) for more information.\n\n## How do I detect which entities have changed?\nFlecs has builtin change detection. Additionally, you can use an `OnSet` observer to get notified of changes to component values. See the query change detection and observer examples for more information.\n\n## Are relationships just a component with an entity handle?\nNo, relationships are a deeply integrated feature that is faster in many ways than a component with an entity handle. See the [relationship manual](Relationships.md) for more information.\n\n## Can I create systems outside of the main function?\nYou can! Systems can be created from any function, except other systems.\n\n## Can I use my own scheduler implementation?\nYou can! The flecs scheduler (implemented in the pipeline addon) is fully optional and is built on top of Flecs. You can create a custom pipeline, or a custom schedule implementation that does something else entirely than what Flecs provides.\n\n## Can I use Flecs without using systems?\nYou can! Systems are an optional addon that can be disabled. You can build applications that just use Flecs queries.\n\n## Why does the lookup function not find my entity?\nThis is likely because the entity has a parent. A lookup by name requires you to provide the full path to an entity, like:\n\n```c\necs_lookup(world, \"parent.child\");\n```\n\nor in C++:\n\n```cpp\nworld.lookup(\"parent::child\");\n```\n\n## Can I add or remove components from within a system?\nPass the system iterator’s stage to ECS operations to queue changes until a sync point. In C++, entity handles returned by the system iterator already use that stage.\n\n## What does a LOCKED_STORAGE error mean?\nA LOCKED_STORAGE error means that you're trying to add or remove an entity to an archetype that is currently being accessed, usually during query iteration. An example:\n\n```cpp\nq.each([](flecs::entity e) {\n    e.destruct(); // LOCKED_STORAGE error: removes entity from table\n});\n```\n\nUse an explicit stage to queue table-changing operations, then merge it after iteration:\n\n```cpp\nauto stage = world.get_stage(0);\nq.iter(stage).each([](flecs::entity e) {\n    e.destruct();\n});\nstage.merge();\n```\n",
+        "bytes": 9753,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "What is an Entity Component System?",
+        "level": 2,
+        "markdown": "ECS is a way of organizing code and data that lets you build games that are larger, more complex and are easier to extend. Something is called an ECS when it:\n- Has _entities_ that uniquely identify objects in a game\n- Has _components_ which are datatypes that can be added to entities\n- Has _systems_ which are functions that run for all entities matching a component _query_\n\nFor more information, check the [ECS FAQ](https://github.com/SanderMertens/ecs-faq)!",
+        "plainText": "ECS is a way of organizing code and data that lets you build games that are larger, more complex and are easier to extend. Something is called an ECS when it: - Has _entities_ that uniquely identify objects in a game - Has _components_ which are datatypes that can be added to entities - Has _systems_ which are functions that run for all entities matching a component _query_ For more information, check the ECS FAQ!",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Show me the code!",
+        "level": 2,
+        "markdown": "C99 example:\n```c\ntypedef struct {\n  float x, y;\n} Position, Velocity;\n\nvoid Move(ecs_iter_t *it) {\n  Position *p = ecs_field(it, Position, 0);\n  Velocity *v = ecs_field(it, Velocity, 1);\n\n  for (int i = 0; i < it->count; i++) {\n    p[i].x += v[i].x;\n    p[i].y += v[i].y;\n  }\n}\n\nint main(int argc, char *argv[]) {\n  ecs_world_t *ecs = ecs_init();\n\n  ECS_COMPONENT(ecs, Position);\n  ECS_COMPONENT(ecs, Velocity);\n\n  ECS_SYSTEM(ecs, Move, EcsOnUpdate, Position, Velocity);\n\n  ecs_entity_t e = ecs_insert(ecs,\n    ecs_value(Position, {10, 20}),\n    ecs_value(Velocity, {1, 2}));\n\n  while (ecs_progress(ecs, 0)) { }\n}\n```\n\nSame example in C++:\n\n```cpp\nstruct Position {\n  float x, y;\n};\n\nstruct Velocity {\n  float x, y;\n};\n\nint main(int argc, char *argv[]) {\n  flecs::world ecs;\n\n  ecs.system<Position, const Velocity>()\n    .each([](Position& p, const Velocity& v) {\n      p.x += v.x;\n      p.y += v.y;\n    });\n\n  auto e = ecs.entity()\n    .insert([](Position& p, Velocity& v) {\n      p = {10, 20};\n      v = {1, 2};\n    });\n\n  while (ecs.progress()) { }\n}\n```",
+        "plainText": "C99 example: c typedef struct { float x, y; } Position, Velocity; void Move(ecs_iter_t *it) { Position *p = ecs_field(it, Position, 0); Velocity *v = ecs_field(it, Velocity, 1); for (int i = 0; i count; i++) { p[i].x += v[i].x; p[i].y += v[i].y; } } int main(int argc, char *argv[]) { ecs_world_t *ecs = ecs_init(); ECS_COMPONENT(ecs, Position); ECS_COMPONENT(ecs, Velocity); ECS_SYSTEM(ecs, Move, EcsOnUpdate, Position, Velocity); ecs_entity_t e = ecs_insert(ecs, ecs_value(Position, {10, 20}), ecs_value(Velocity, {1, 2})); while (ecs_progress(ecs, 0)) { } } Same example in C++: cpp struct Position { float x, y; }; struct Velocity { float x, y; }; int main(int argc, char *argv[]) { flecs::world ecs; ecs.system () .each([](Position& p, const Velocity& v) { p.x += v.x; p.y += v.y; }); auto e = ecs.entity() .insert([](Position& p, Velocity& v) { p = {10, 20}; v = {1, 2}; }); while (ecs.progress()) { } }",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Projects using Flecs",
+        "level": 2,
+        "markdown": "If you have a project you'd like to share, let me know on [Discord](https://discord.gg/BEzP5Rgrrp)!\n\n### Tempest Rising\n[![Tempest Rising](docs/img/projects/tempest_rising.png)](https://store.steampowered.com/app/1486920/Tempest_Rising/)\n\n### Territory Control 2\n[![image](docs/img/projects/territory_control.png)](https://store.steampowered.com/app/690290/Territory_Control_2/)\n\n### Polyzonia\n[![image](docs/img/projects/polyzonia.png)](https://store.steampowered.com/app/4651670/Polyzonia/)\n\n### Resistance is Brutal\n[![image](docs/img/projects/resistance_is_brutal.jpg)](https://store.steampowered.com/app/3378140/Resistance_Is_Brutal/)\n\n### Appulse\n[![image](docs/img/projects/appulse.jpg)](https://store.steampowered.com/app/3498700/Appulse/)\n\n### Rescue Ops: Wildfire\n[![image](docs/img/projects/rescue_ops_wildfire.png)](https://store.steampowered.com/app/2915770/Rescue_Ops_Wildfire/)\n\n### Age of Respair\n[![image](docs/img/projects/age_of_respair.png)](https://store.steampowered.com/app/3164360/Age_of_Respair/)\n\n### FEAST\n[![image](docs/img/projects/feast.jpg)](https://store.steampowered.com/app/3823480/FEAST/)\n\n### Gloam Vault\n[![image](docs/img/projects/gloam_vault.png)](https://store.steampowered.com/app/3460840/Gloamvault/)\n\n### Antimatcher\n[![image](docs/img/projects/antimatcher.png)](https://store.steampowered.com/app/4336520/AntiMatcher/)\n\n### Writ of Battle\n[![image](docs/img/projects/writ_of_battle.jpg)](https://store.steampowered.com/app/4445990/Writ_of_Battle/)\n\n### Extermination Shock\n[![image](docs/img/projects/extermination_shock.png)](https://store.steampowered.com/app/2510820/Extermination_Shock/)\n\n### The Forge\n[![image](docs/img/projects/the_forge.jpg)](https://github.com/ConfettiFX/The-Forge)\n\n### ECS survivors\n[![image](docs/img/projects/ecs_survivors.png)](https://laurent-voisard.itch.io/ecs-survivors/)\n\n### 8402\n[![image](docs/img/projects/8402.png)](https://voidlucky.itch.io/8402)\n\n### Tome Tumble Tournament\n[![image](docs/img/projects/tome_tumble.png)](https://terzalo.itch.io/tome-tumble-tournament)\n\n### Sol Survivor\n[![image](docs/img/projects/sol_survivor.png)](https://nicok.itch.io/sol-survivor-demo)\n\n### After Sun\n[![image](docs/img/projects/after_sun.png)](https://github.com/foxnne/aftersun)",
+        "plainText": "If you have a project you'd like to share, let me know on Discord! ### Tempest Rising ### Territory Control 2 ### Polyzonia ### Resistance is Brutal ### Appulse ### Rescue Ops: Wildfire ### Age of Respair ### FEAST ### Gloam Vault ### Antimatcher ### Writ of Battle ### Extermination Shock ### The Forge ### ECS survivors ### 8402 ### Tome Tumble Tournament ### Sol Survivor ### After Sun",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Tempest Rising",
+        "level": 3,
+        "markdown": "[![Tempest Rising](docs/img/projects/tempest_rising.png)](https://store.steampowered.com/app/1486920/Tempest_Rising/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Territory Control 2",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/territory_control.png)](https://store.steampowered.com/app/690290/Territory_Control_2/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Polyzonia",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/polyzonia.png)](https://store.steampowered.com/app/4651670/Polyzonia/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Resistance is Brutal",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/resistance_is_brutal.jpg)](https://store.steampowered.com/app/3378140/Resistance_Is_Brutal/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Appulse",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/appulse.jpg)](https://store.steampowered.com/app/3498700/Appulse/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Rescue Ops: Wildfire",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/rescue_ops_wildfire.png)](https://store.steampowered.com/app/2915770/Rescue_Ops_Wildfire/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Age of Respair",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/age_of_respair.png)](https://store.steampowered.com/app/3164360/Age_of_Respair/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "FEAST",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/feast.jpg)](https://store.steampowered.com/app/3823480/FEAST/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Gloam Vault",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/gloam_vault.png)](https://store.steampowered.com/app/3460840/Gloamvault/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Antimatcher",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/antimatcher.png)](https://store.steampowered.com/app/4336520/AntiMatcher/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Writ of Battle",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/writ_of_battle.jpg)](https://store.steampowered.com/app/4445990/Writ_of_Battle/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Extermination Shock",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/extermination_shock.png)](https://store.steampowered.com/app/2510820/Extermination_Shock/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "The Forge",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/the_forge.jpg)](https://github.com/ConfettiFX/The-Forge)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "ECS survivors",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/ecs_survivors.png)](https://laurent-voisard.itch.io/ecs-survivors/)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "8402",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/8402.png)](https://voidlucky.itch.io/8402)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Tome Tumble Tournament",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/tome_tumble.png)](https://terzalo.itch.io/tome-tumble-tournament)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Sol Survivor",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/sol_survivor.png)](https://nicok.itch.io/sol-survivor-demo)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "After Sun",
+        "level": 3,
+        "markdown": "[![image](docs/img/projects/after_sun.png)](https://github.com/foxnne/aftersun)",
+        "plainText": "",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Flecs Hub",
+        "level": 2,
+        "markdown": "[Flecs Hub](https://github.com/flecs-hub) is a collection of repositories that show how Flecs can be used to build game systems like input handling, hierarchical transforms and rendering.\n\nModule      | Description\n------------|------------------\n[flecs.components.cglm](https://github.com/flecs-hub/flecs-components-cglm) | Component registration for cglm (math) types\n[flecs.components.input](https://github.com/flecs-hub/flecs-components-input) | Components that describe keyboard and mouse input\n[flecs.components.transform](https://github.com/flecs-hub/flecs-components-transform) | Components that describe position, rotation and scale\n[flecs.components.physics](https://github.com/flecs-hub/flecs-components-physics) | Components that describe physics and movement\n[flecs.components.geometry](https://github.com/flecs-hub/flecs-components-geometry) | Components that describe geometry\n[flecs.components.graphics](https://github.com/flecs-hub/flecs-components-graphics) | Components used for computer graphics\n[flecs.components.gui](https://github.com/flecs-hub/flecs-components-gui) | Components used to describe GUI components\n[flecs.systems.transform](https://github.com/flecs-hub/flecs-systems-transform) | Hierarchical transforms for scene graphs\n[flecs.systems.physics](https://github.com/flecs-hub/flecs-systems-physics) | Systems for moving objects and collision detection\n[flecs.systems.sokol](https://github.com/flecs-hub/flecs-systems-sokol) | Sokol-based renderer\n[flecs.game](https://github.com/flecs-hub/flecs-game) | Generic game systems, like a camera controller",
+        "plainText": "Flecs Hub is a collection of repositories that show how Flecs can be used to build game systems like input handling, hierarchical transforms and rendering. Module | Description ------------|------------------ flecs.components.cglm | Component registration for cglm (math) types flecs.components.input | Components that describe keyboard and mouse input flecs.components.transform | Components that describe position, rotation and scale flecs.components.physics | Components that describe physics and movement flecs.components.geometry | Components that describe geometry flecs.components.graphics | Components used for computer graphics flecs.components.gui | Components used to describe GUI components flecs.systems.transform | Hierarchical transforms for scene graphs flecs.systems.physics | Systems for moving objects and collision detection flecs.systems.sokol | Sokol-based renderer flecs.game | Generic game systems, like a camera controller",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "title": "Language bindings",
+        "level": 2,
+        "markdown": "The following language bindings have been developed with Flecs! Note that these are projects built and maintained by helpful community members, and may not always be up to date with the latest commit from master!\n- C#:\n  - [BeanCheeseBurrito/Flecs.NET](https://github.com/BeanCheeseBurrito/Flecs.NET)\n- Rust:\n  - [Flecs-Rust](https://github.com/Indra-db/Flecs-Rust)\n  - [flecs-polyglot](https://github.com/flecs-hub/flecs-polyglot)\n- Zig:\n  - [zig-gamedev/zflecs](https://github.com/zig-gamedev/zflecs)\n- Lua:\n  - [sro5h/flecs-luajit](https://github.com/sro5h/flecs-luajit)\n  - [flecs-hub/flecs-lua](https://github.com/flecs-hub/flecs-lua)\n- Clojure\n  - [vybe-flecs](https://vybegame.dev/vybe-flecs)\n- Java\n  - [flecs-java](https://github.com/elebras1/flecs-java)",
+        "plainText": "The following language bindings have been developed with Flecs! Note that these are projects built and maintained by helpful community members, and may not always be up to date with the latest commit from master! - C#: - BeanCheeseBurrito/Flecs.NET - Rust: - Flecs-Rust - flecs-polyglot - Zig: - zig-gamedev/zflecs - Lua: - sro5h/flecs-luajit - flecs-hub/flecs-lua - Clojure - vybe-flecs - Java - flecs-java",
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "c",
+        "code": "typedef struct {\n  float x, y;\n} Position, Velocity;\n\nvoid Move(ecs_iter_t *it) {\n  Position *p = ecs_field(it, Position, 0);\n  Velocity *v = ecs_field(it, Velocity, 1);\n\n  for (int i = 0; i < it->count; i++) {\n    p[i].x += v[i].x;\n    p[i].y += v[i].y;\n  }\n}\n\nint main(int argc, char *argv[]) {\n  ecs_world_t *ecs = ecs_init();\n\n  ECS_COMPONENT(ecs, Position);\n  ECS_COMPONENT(ecs, Velocity);\n\n  ECS_SYSTEM(ecs, Move, EcsOnUpdate, Position, Velocity);\n\n  ecs_entity_t e = ecs_insert(ecs,\n    ecs_value(Position, {10, 20}),\n    ecs_value(Velocity, {1, 2}));\n\n  while (ecs_progress(ecs, 0)) { }\n}",
+        "lineStart": 43,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      },
+      {
+        "id": "code-2",
+        "language": "cpp",
+        "code": "struct Position {\n  float x, y;\n};\n\nstruct Velocity {\n  float x, y;\n};\n\nint main(int argc, char *argv[]) {\n  flecs::world ecs;\n\n  ecs.system<Position, const Velocity>()\n    .each([](Position& p, const Velocity& v) {\n      p.x += v.x;\n      p.y += v.y;\n    });\n\n  auto e = ecs.entity()\n    .insert([](Position& p, Velocity& v) {\n      p = {10, 20};\n      v = {1, 2};\n    });\n\n  while (ecs.progress()) { }\n}",
+        "lineStart": 76,
+        "truncated": false,
+        "sourceFile": "README",
+        "sourceUrl": "https://raw.githubusercontent.com/SanderMertens/flecs/master/README.md"
+      }
+    ],
+    "generatedAt": "2026-12-16T08:43:10Z"
+  },
+  "pagination": null,
+  "metadata": {}
+}

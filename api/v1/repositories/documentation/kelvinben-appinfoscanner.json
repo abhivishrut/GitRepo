@@ -1,0 +1,454 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-kelvinben-appinfoscanner",
+    "slug": "kelvinben-appinfoscanner",
+    "fullName": "kelvinBen/AppInfoScanner",
+    "repositoryUrl": "https://github.com/kelvinBen/AppInfoScanner",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/kelvinBen/AppInfoScanner/master/README.md",
+      "bytes": 20413,
+      "truncated": false,
+      "content": " ![License](https://img.shields.io/badge/Version-V1.0.12-red) ![Language](https://img.shields.io/badge/Language-Python3-blue) ![License](https://img.shields.io/badge/License-GPL3.0-orange) [![HitCount](https://hits.dwyl.com/kelvinBen/kelvinBen/AppInfoScanner.svg?style=flat&show=unique)](http://hits.dwyl.com/kelvinBen/kelvinBen/AppInfoScanner)\n\n\n**语言/Language**: [简体中文](README.md) | [English](README_EN.md)\n\n该项目目前仅仅是规划项目中的冰山一角，如果您对此项目感兴趣或者想参与后续项目的开发工作或者翻译工作中，请发送邮件至[blsm@vip.qq.com](mailto:blsm@vip.qq.com)说明你的能力和诉求。\n\n## AppInfoScanner\n\n一款适用于以HW行动/红队/渗透测试团队为场景的移动端(Android、iOS、WEB、H5、静态网站)信息收集扫描工具，可以帮助渗透测试工程师、攻击队成员、红队成员快速收集到移动端或者静态WEB站点中关键的资产信息并提供基本的信息输出,如：Title、Domain、CDN、状态信息等。\n\n**官网/文档站**: https://blog.52zhuanke.cn/AppInfoScanner-Site/\n\n## 前言\n- 本项目的开发者目前为个人开发者同时有自己的工作，新的功能或者需求会在闲暇时间进行开发，BUG会优先进行处理。\n- 如果在使用中遇到问题或者有新的需求，请在 [issues](https://github.com/kelvinBen/AppInfoScanner/issues) 提交BUG反馈，提交BUG前请先阅读最后的\"常见问题\"。\n- 如果您觉得这个项目对您有用，请点击本项目右上角的\"star\"按钮。\n- 如果您想持续跟进新的版本情况，请点击本项目右上角的\"Watch\"按钮。\n- 如果您想参与本项目的开发，请点击本项目右上角的\"Fork\"按钮,否则请勿点击\"Fork\"按钮。\n\n## 免责声明\n请勿将本项目技术或代码应用在恶意软件制作、软件著作权/知识产权盗取或不当牟利等**非法用途**中。实施上述行为或利用本项目对非自己著作权所有的程序进行数据嗅探将涉嫌违反《中华人民共和国刑法》第二百一十七条、第二百八十六条，《中华人民共和国网络安全法》《中华人民共和国计算机软件保护条例》等法律规定。本项目提及的技术仅可用于私人学习测试等合法场景中，任何不当利用该技术所造成的刑事、民事责任均与本项目作者无关。\n\n## 适用场景\n- 日常渗透测试中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。\n- 大型攻防演练场景中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。\n- 对WEB网站源代码进行信息采集(可以是开源代码，也可以是网页另存为的源代码)。\n- 对H5页面进行URL地址、IP地址、关键字等信息进行采集等。\n- 对某个APP进行定向信息收集等\n\n## 功能介绍:\n- [x] 支持目录级别的批量扫描\n- [x] 支持 DEX、APK、IPA、Mach-O、HTML、JS、Smali 等文件的信息收集\n- [x] 支持 APK、IPA、H5 等文件自动下载并进行一键信息收集\n- [x] 支持自定义请求头、请求报文、请求方法\n- [x] 规则自定义: 工作区 config.toml\n- [x] 支持自定义忽略资源文件\n- [x] Android 加固检测: 加固厂商统一特征库识别与检测\n- [x] CVE/RCE 组件检测: 支持 20 项 Android 应用 和 22 项 iOS 应用 CVE 和 RCE 组件的检测\n- [x] 敏感权限检测: 支持 49 项 Android 应用 和 22 项 iOS 应用高敏感权限的检测\n- [x] 敏感凭据(AK/SK)检测: 全面覆盖阿里云/腾讯云/AWS/Google/GitHub/GitLab/Slack/Stripe/JWT/私钥/URL内嵌密码等通用凭据的检测\n- [x] 个人/企业敏感信息检测: 支持 手机号/身份证/邮箱/银行卡/车牌/姓名/护照/VIN/IMEI/统一社会信用代码等敏感信息的检测\n- [x] 常见协议采集: 支持 http(s)/ws/jdbc/redis/mysql 等常用协议的采集\n- [x] 基础网络嗅探: 支持状态码/标题/Server/CDN/解析IP等基础信息的嗅探(--sniffer 显式开启，--scope 限定授权范围)\n- [x] 多输出类别文件: 支持 json、txt、xlsx 等结果文件的输出\n- [x] 国际化支持: 根据系统语言自动输出 中文/English 等语言提示\n- [x] 适配 Windows/macOS/Linux 等主流操作系统\n- [x] 支持APK文件魔数的自动修复\n- [x] 组件版本检测: 提取组件版本号，对照CVE影响范围给出受影响/安全结论\n- [x] 授权嗅探: 支持域名清单文件限定嗅探范围(--scope)\n- [x] 自动更新: 支持从 GitHub Release 检测/下载/MD5校验自动更新(update 子命令)\n- [x] 配置版本管理: config.toml 带版本号，跨版本升级自动迁移并保留用户自定义规则\n- [ ] 指纹识别模块(Web框架/CDN/WAF/CMS)\n- [ ] ELF/.so 与 Flutter(libapp.so) 解析、支持鸿蒙/澎湃OS 等安装包的解析\n- [ ] AI Agent 集成(MCP Server/--agent 模式/结构化输出契约)\n\n## 部分截图\n\n![](result.png)\n\n## 环境说明\n- Python 3.11+ 运行环境(3.14 验证通过)\n- 依赖工具链及版本(缺失时 macOS/Linux 自动安装，Windows 使用仓库自带二进制或手动安装):\n\n| 工具 | 版本 | 获取方式 |\n| --- | --- | --- |\n| Java | 11+(Zulu 11 验证) | Windows 手动安装；macOS/Linux 经 brew/apt 等自动安装 |\n| adb | platform-tools 当前版 | Windows 随仓库 tools/unpacker；macOS/Linux 触发脱壳时自动安装 |\n| frida | 17.18.0 | pip 安装，与设备端 frida-server 版本保持一致 |\n| frida-tools | 14.10.4 | pip 安装 |\n| frida-dexdump | 2.0.1 | pip 安装 |\n| apktool | 3.0.3 | 随仓库 tools/apktool.jar，工作区自动部署 |\n| baksmali | 2.5.2-dev | 随仓库 tools/baksmali.jar |\n| smali | 3.0.9-dev | apktool 内置(重建 dex 时使用) |\n\n## 目录说明\n```\nAppInfoScanner\n    |-- libs  程序的核心代码\n        |-- core\n            |-- __init__.py 全局配置与工作区/日志初始化(Bootstrapper)\n            |-- default_config.py 内置默认配置与 config.toml 生成/迁移\n            |-- parses.py 静态信息解析与提取(过滤规则/AK/PII)\n            |-- report.py 结果分类聚合与 json/txt/xlsx 报告输出\n            |-- download.py 文件自动下载\n            |-- net.py 网络嗅探\n            |-- i18n.py 多语言提示\n            |-- provision.py 工具链自动安装与 frida 版本一致性\n            |-- fix_magic.py dex/zip/AndroidManifest 魔数检测与修复\n        |-- task\n            |-- base_task.py 统一任务调度中心\n            |-- android_task.py Android 相关任务\n            |-- ios_task.py iOS 相关任务\n            |-- web_task.py Web/H5 相关任务\n            |-- net_task.py 网络嗅探任务\n            |-- download_task.py 自动下载任务\n    |-- tools 程序需要依赖的第三方工具\n        |-- apktool.jar / baksmali.jar 反编译工具\n        |-- strings.exe / strings64.exe Windows 下提取字符串\n        |-- unpacker Windows 脱壳工具(adb/aapt/frida-server)\n    |-- tests 单元测试(python3 -m unittest discover -s tests)\n    |-- app.py 主运行程序\n    |-- requirements.txt 核心依赖清单(显式版本)\n    |-- requirements-unpack.txt 脱壳依赖(frida 三件套, 仅 --unpack 需要)\n    |-- README.md / README_EN.md 使用说明(中英)\n    |-- update.md / update_EN.md 版本历史(中英)\n```\n\n## 使用说明\n\n1. 下载\n```\n    git clone https://github.com/kelvinBen/AppInfoScanner.git\n    \n    或者复制以下链接到浏览器下载最新正式版本\n    \n    https://github.com/kelvinBen/AppInfoScanner/releases/latest\n\n    国内快速下载通道:\n\n    git clone https://gitee.com/kelvin_ben/AppInfoScanner.git\n\n```\n\n2. 安装依赖库\n```\n    cd AppInfoScanner\n    python -m pip install -r requirements.txt\n    # 如需脱壳(--unpack)再安装:\n    python -m pip install -r requirements-unpack.txt\n```\n\n3. 运行(基础版)\n\n- 扫描Android应用的APK文件、DEX文件、需要下载的APK文件下载地址、保存需要扫描的文件的目录\n\n```\n    python app.py android -i <APK/DEX 文件或下载地址或目录>\n```\n\n- 扫描iOS应用的IPA文件、Mach-o文件、需要下载的IPA文件下载地址、保存需要扫描的文件目录\n\n```\n    python app.py ios -i <IPA/Mach-O 文件或下载地址或目录>\n```\n\n- 扫描Web站点的文件、目录、需要缓存的站点URL\n\n```\n    python app.py web -i <站点文件或目录或URL地址>\n```\n\n## 进阶操作指南\n\n### 基本命令格式\n```\npython app.py [TYPE] [OPTIONS] <扫描的文件或目录或URL地址>\n```\n\n### 符号信息说明\n\n```\n<> 代表需要扫描的文件或者目录或者URL地址\n| 或的关系，只能选择一个\n[] 代表需要输入的参数\n```\n\n### TYPE参数详细说明\n对应基本命令格式中的 [TYPE]，目前仅支持 android/ios/web 三种类型，必须指定其一。\n\n```\nandroid: 用于扫描Android应用相关的文件的内容\nios: 用于扫描iOS应用相关的文件内容\nweb: 用于扫描WEB站点或者H5相关的文件内容\n```\n\n支持自动根据后缀名称进行修正，即便输入的是ios，实际上-i 输入的参数的文件名为XXX.apk，则会执行android相关的扫描。\n\n\n### OPTIONS参数详细说明\n对应基本命令格式中的 [OPTIONS]，支持多个参数组合使用。\n\n```\n-i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。\n-r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。\n--sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。\n--scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。\n--unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。\n--prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。\n-n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。\n-a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。\n-t 或者 --threads: 设置线程并发数量，默认为10个线程并发。\n-o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。\n-p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。\n```\n\n### update 子命令\n\n```\npython app.py update --check    仅检测新版本，显示当前/最新版本号\npython app.py update            执行更新(从GitHub Release下载/MD5校验/自动替换)\npython app.py update --tools    检查工具链版本(apktool/baksmali)\n```\n\n### 具体使用方法\n\n#### Android相关基本操作\n- 对本地APK文件进行扫描\n```\npython app.py android -i <Your apk file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.apk\n```\n\n- 对本地Dex文件进行扫描\n```\npython app.py android -i <Your DEX file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.dex\n\n```\n- 对URL地址中包含的APK文件进行扫描\n```\npython app.py android -i <APK Download Url>  \n\n例:\n\npython app.py android -i \"https://127.0.0.1/Demo.apk\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹\n\n#### iOS相关基本操作\n- 对本地IPA文件进行扫描\n```\npython app.py ios -i <Your ipa file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" \n```\n\n- 对本地Macho文件进行扫描\n```\npython app.py ios -i <Your Mach-o file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" \n```\n\n- 对URL地址中包含的IPA文件进行扫描\n```\npython app.py ios -i <IPA Download Url>  \n\n例:\n\npython app.py ios -i \"https://127.0.0.1/Demo.ipa\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描\n\n#### Web相关基本操作\n\n- 对本地WEB站点进行扫描\n```\npython app.py web -i <Your web file>\n\n例:\n\npython app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" \n```\n- 对URL地址中包含的WEB站点文件进行扫描\n```\npython app.py web -i <Web Download Url>  \n\n例:\n\npython app.py web -i \"https://127.0.0.1/Demo.html\" \n\n```\n\n#### 具有共同性的操作\n\n以下操作均以android类型为例：\n\n- 对一个本地的目录进行扫描\n```\npython app.py android -i <Your Dir>\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo\n```\n\n- 添加临时规则或者关键字\n\n```\npython app.py android -i <Your apk> -r <the keyword | the rules>\n\n例：\n添加对百度域名的扫描\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\"\n```\n\n- 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用）\n```\npython app.py android -i <Your apk> --sniffer --scope <授权域名清单文件>\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt\n\n```\n- 忽略所有的资源文件\n```\npython app.py android -i <Your apk> -n\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n\n\n```\n\n- 开启详细输出(逐条显示命中内容)\n```\npython app.py android -i <Your apk> -a\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a\n```\n\n- 设置并发数量\n```\npython app.py android -i <Your apk> -t 20\n\n例：\n设置20个并发线程\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 \n```\n- 指定结果集和缓存文件输出目录\n```\npython app.py android -i <Your apk> -o <output path>\n\n例：\n比如输出到桌面的Temp目录\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp\n```\n\n- 对指定包名下的文件内容进行扫描，该功能仅支持android类型\n\n```\npython app.py android -i <Your apk> -p <Java package name>\n\n例：\n比如需要过滤com.baidu包名下的内容\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\"\n```\n\n## 高级版使用说明\n内置规则有限，并非所有输入都能得到理想结果；可根据需要在 config.toml 中调整规则，合理的规则配置可以显著提升检索质量。\n\n\n- 配置文件为 TOML 格式，首次运行时自动部署到用户文档目录的AppInfoScanner目录下(如 ~/Documents/AppInfoScanner/config.toml)，带中文注释说明，可直接编辑，下次运行即生效；删除该文件后重新运行即可恢复默认配置。\n- 旧版本工作区中的 config.py 会在升级后首次运行时自动迁移为 config.toml，原文件保留为 config.py.bak。\n- 规则写法说明：TOML 单引号字符串(字面量串)中反斜杠原样生效，适合正则规则，如 '.*accessKeyId.*\".*?\"'；仅当规则中包含单引号时才需要改用双引号字符串并对反斜杠双写。\n\n### 配置项说明\n```\napk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出\nios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测\nfilter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等\nios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配\nfilter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务\nfilter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1)\nfilter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀\nshell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳\nweb_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss)\nsniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效)\nheaders: 用于配置自动下载过程中需要的请求头信息\ndata: 用于配置自动下载过程中需要的请求报文体\nmethod: 用于配置自动下载过程中需要的请求方法\n```\n\n## 常见问题\n\n###  1. 信息检索垃圾数据过多？\n\n```\n方法1： 根据实际情况调整工作区config.toml中的规则信息\n方法2： 忽略资源文件\n```\n\n### 2. 出现错误：Error: This application has shell, the retrieval results may not be accurate, Please remove the shell and try again!\n\n说明需要扫描的应用存在壳，需要进行脱壳/砸壳以后才能进行扫描，目前可以结合以下工具进行脱壳/砸壳处理\n```\n    \n    Android:\n        xposed模块： dexdump\n        frida模块： FRIDA-DEXDump\n        无Root脱壳：blackdex\n    iOS:\n        frida模块：\n            windows系统使用： frida-ipa-dump\n            MacOS系统使用：frida-ios-dump\n```\n\n### 3. 出现错误: File download failed! Please download the file manually and try again.\n\n文件下载失败。\n```\n1) 请检查输入的URL地址是否正确\n2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。\n```\n### 4. 出现错误：Decompilation failed, please submit error information at https://github.com/kelvinBen/AppInfoScanner/issues\"\n\n文件反编译失败。\n\n```\n请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。\n```\n## 自定义规则添加\n\n自定义规则提交路径：\n\n[点击添加自定义规则](https://github.com/kelvinBen/AppInfoScanner/issues/7)\n\n提交格式：\n```\n1. APP自定义组件添加\n\n如： fastjson的规则如下：\nAPP组件: fastjson com.alibaba.fastjson\n\n2. 需要进行搜索的字符串\n\n如：查询阿里的AK规则如下:\n字符串: \n阿里云AK .*accessKeyId.*\".*\"\n\n3. 需要搜索的web文件后缀名\n\n如：jsp文件的规则如下：\n网站： java语言 jsp\n\n4. Android壳规则\n如： 某数字公司的壳规则如下：\n壳：某数字公司 com.stub.StubApp\n\n```\n\n## 联系作者\n\n**微信**：bromomo (添加好友请备注：GitHub)\n\n**微信群**：\n\n![image](https://user-images.githubusercontent.com/19259171/177041407-66b627d7-39b5-40e7-9858-85dca5b4f958.png)\n\n如无法加入请添加微信好友后进群。\n\n**邮箱**：[blsm@vip.qq.com](mailto:blsm@vip.qq.com)\n\n提交需求、提交BUG修复、技术交流、商务合作均可添加作者好友。\n\n## Stargazers over time\n[![Stargazers over time](https://api.star-history.com/svg?repos=kelvinBen/AppInfoScanner&type=Date)](https://star-history.com/#kelvinBen/AppInfoScanner&Date)\n\n## 404StarLink 2.0 - Galaxy\n![](https://github.com/knownsec/404StarLink-Project/raw/master/logo.png)\n\nAppInfoScanner 是 404Team [星链计划2.0](https://github.com/knownsec/404StarLink2.0-Galaxy)中的一环，如果对AppInfoScanner 有任何疑问又或是想要找小伙伴交流，可以参考星链计划的加群方式。\n\n[https://github.com/knownsec/404StarLink2.0-Galaxy#community](https://github.com/knownsec/404StarLink2.0-Galaxy#community)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/kelvinBen/AppInfoScanner/master/CODE_OF_CONDUCT.md",
+        "content": "# 行为准则 / Code of Conduct\n\n## 我们的承诺 / Our Pledge\n\n为使每个人都能友善地参与本项目，参与者承诺营造一个无骚扰、相互尊重的社区环境，不因年龄、残疾、族裔、性别认同与表达、经验水平、国籍、外貌、种族、宗教或性取向而区别对待。\n\nTo foster an open and welcoming community, everyone participating in this project pledges to keep it harassment-free and respectful, without discrimination based on age, disability, ethnicity, gender identity and expression, experience level, nationality, appearance, race, religion, or sexual orientation.\n\n## 行为标准 / Standards\n\n**应当 / Expected**\n\n- 友善、直接、就事论事地交流 / Be friendly and focus on technical issues\n- 尊重不同观点与经验 / Respect different viewpoints and experiences\n- 接受建设性批评并承认失误 / Accept constructive feedback and own your mistakes\n\n**不可 / Unacceptable**\n\n- 人身攻击、侮辱性言论与恶意揣测 / Personal attacks, insults, or hostile comments\n- 骚扰、歧视性言论或性化内容 / Harassment, discriminatory language, or sexualized content\n- 公布他人隐私信息 / Publishing others' private information\n- 与项目无关的推广及破坏性行为 / Off-topic promotion or other disruptive behavior\n\n## 适用范围 / Scope\n\n适用于本项目的所有社区空间（issues、PR、讨论区、代表项目参与的公开场合）。\n\nApplies to all community spaces of this project (issues, pull requests, discussions, and public occasions where you represent the project).\n\n## 执行 / Enforcement\n\n违反准则的行为请向 **[blsm@vip.qq.com](mailto:blsm@vip.qq.com)** 举报。维护者核实后将视情节给予提醒、警告或移除等处理。\n\nReport violations to **[blsm@vip.qq.com](mailto:blsm@vip.qq.com)**. Maintainers will verify and respond with a reminder, warning, or removal as appropriate.\n\n---\n\n本准则参考 [Contributor Covenant](https://www.contributor-covenant.org) 精简改编。/ Adapted (condensed) from the Contributor Covenant.\n",
+        "bytes": 2094,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "AppInfoScanner",
+        "level": 2,
+        "markdown": "一款适用于以HW行动/红队/渗透测试团队为场景的移动端(Android、iOS、WEB、H5、静态网站)信息收集扫描工具，可以帮助渗透测试工程师、攻击队成员、红队成员快速收集到移动端或者静态WEB站点中关键的资产信息并提供基本的信息输出,如：Title、Domain、CDN、状态信息等。\n\n**官网/文档站**: https://blog.52zhuanke.cn/AppInfoScanner-Site/",
+        "plainText": "一款适用于以HW行动/红队/渗透测试团队为场景的移动端(Android、iOS、WEB、H5、静态网站)信息收集扫描工具，可以帮助渗透测试工程师、攻击队成员、红队成员快速收集到移动端或者静态WEB站点中关键的资产信息并提供基本的信息输出,如：Title、Domain、CDN、状态信息等。 **官网/文档站**: https://blog.52zhuanke.cn/AppInfoScanner-Site/"
+      },
+      {
+        "title": "前言",
+        "level": 2,
+        "markdown": "- 本项目的开发者目前为个人开发者同时有自己的工作，新的功能或者需求会在闲暇时间进行开发，BUG会优先进行处理。\n- 如果在使用中遇到问题或者有新的需求，请在 [issues](https://github.com/kelvinBen/AppInfoScanner/issues) 提交BUG反馈，提交BUG前请先阅读最后的\"常见问题\"。\n- 如果您觉得这个项目对您有用，请点击本项目右上角的\"star\"按钮。\n- 如果您想持续跟进新的版本情况，请点击本项目右上角的\"Watch\"按钮。\n- 如果您想参与本项目的开发，请点击本项目右上角的\"Fork\"按钮,否则请勿点击\"Fork\"按钮。",
+        "plainText": "- 本项目的开发者目前为个人开发者同时有自己的工作，新的功能或者需求会在闲暇时间进行开发，BUG会优先进行处理。 - 如果在使用中遇到问题或者有新的需求，请在 issues 提交BUG反馈，提交BUG前请先阅读最后的\"常见问题\"。 - 如果您觉得这个项目对您有用，请点击本项目右上角的\"star\"按钮。 - 如果您想持续跟进新的版本情况，请点击本项目右上角的\"Watch\"按钮。 - 如果您想参与本项目的开发，请点击本项目右上角的\"Fork\"按钮,否则请勿点击\"Fork\"按钮。"
+      },
+      {
+        "title": "免责声明",
+        "level": 2,
+        "markdown": "请勿将本项目技术或代码应用在恶意软件制作、软件著作权/知识产权盗取或不当牟利等**非法用途**中。实施上述行为或利用本项目对非自己著作权所有的程序进行数据嗅探将涉嫌违反《中华人民共和国刑法》第二百一十七条、第二百八十六条，《中华人民共和国网络安全法》《中华人民共和国计算机软件保护条例》等法律规定。本项目提及的技术仅可用于私人学习测试等合法场景中，任何不当利用该技术所造成的刑事、民事责任均与本项目作者无关。",
+        "plainText": "请勿将本项目技术或代码应用在恶意软件制作、软件著作权/知识产权盗取或不当牟利等**非法用途**中。实施上述行为或利用本项目对非自己著作权所有的程序进行数据嗅探将涉嫌违反《中华人民共和国刑法》第二百一十七条、第二百八十六条，《中华人民共和国网络安全法》《中华人民共和国计算机软件保护条例》等法律规定。本项目提及的技术仅可用于私人学习测试等合法场景中，任何不当利用该技术所造成的刑事、民事责任均与本项目作者无关。"
+      },
+      {
+        "title": "适用场景",
+        "level": 2,
+        "markdown": "- 日常渗透测试中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。\n- 大型攻防演练场景中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。\n- 对WEB网站源代码进行信息采集(可以是开源代码，也可以是网页另存为的源代码)。\n- 对H5页面进行URL地址、IP地址、关键字等信息进行采集等。\n- 对某个APP进行定向信息收集等",
+        "plainText": "- 日常渗透测试中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。 - 大型攻防演练场景中对APP进行关键资产信息收集，比如URL地址、IP地址、关键字等信息的采集等。 - 对WEB网站源代码进行信息采集(可以是开源代码，也可以是网页另存为的源代码)。 - 对H5页面进行URL地址、IP地址、关键字等信息进行采集等。 - 对某个APP进行定向信息收集等"
+      },
+      {
+        "title": "功能介绍:",
+        "level": 2,
+        "markdown": "- [x] 支持目录级别的批量扫描\n- [x] 支持 DEX、APK、IPA、Mach-O、HTML、JS、Smali 等文件的信息收集\n- [x] 支持 APK、IPA、H5 等文件自动下载并进行一键信息收集\n- [x] 支持自定义请求头、请求报文、请求方法\n- [x] 规则自定义: 工作区 config.toml\n- [x] 支持自定义忽略资源文件\n- [x] Android 加固检测: 加固厂商统一特征库识别与检测\n- [x] CVE/RCE 组件检测: 支持 20 项 Android 应用 和 22 项 iOS 应用 CVE 和 RCE 组件的检测\n- [x] 敏感权限检测: 支持 49 项 Android 应用 和 22 项 iOS 应用高敏感权限的检测\n- [x] 敏感凭据(AK/SK)检测: 全面覆盖阿里云/腾讯云/AWS/Google/GitHub/GitLab/Slack/Stripe/JWT/私钥/URL内嵌密码等通用凭据的检测\n- [x] 个人/企业敏感信息检测: 支持 手机号/身份证/邮箱/银行卡/车牌/姓名/护照/VIN/IMEI/统一社会信用代码等敏感信息的检测\n- [x] 常见协议采集: 支持 http(s)/ws/jdbc/redis/mysql 等常用协议的采集\n- [x] 基础网络嗅探: 支持状态码/标题/Server/CDN/解析IP等基础信息的嗅探(--sniffer 显式开启，--scope 限定授权范围)\n- [x] 多输出类别文件: 支持 json、txt、xlsx 等结果文件的输出\n- [x] 国际化支持: 根据系统语言自动输出 中文/English 等语言提示\n- [x] 适配 Windows/macOS/Linux 等主流操作系统\n- [x] 支持APK文件魔数的自动修复\n- [x] 组件版本检测: 提取组件版本号，对照CVE影响范围给出受影响/安全结论\n- [x] 授权嗅探: 支持域名清单文件限定嗅探范围(--scope)\n- [x] 自动更新: 支持从 GitHub Release 检测/下载/MD5校验自动更新(update 子命令)\n- [x] 配置版本管理: config.toml 带版本号，跨版本升级自动迁移并保留用户自定义规则\n- [ ] 指纹识别模块(Web框架/CDN/WAF/CMS)\n- [ ] ELF/.so 与 Flutter(libapp.so) 解析、支持鸿蒙/澎湃OS 等安装包的解析\n- [ ] AI Agent 集成(MCP Server/--agent 模式/结构化输出契约)",
+        "plainText": "- [x] 支持目录级别的批量扫描 - [x] 支持 DEX、APK、IPA、Mach-O、HTML、JS、Smali 等文件的信息收集 - [x] 支持 APK、IPA、H5 等文件自动下载并进行一键信息收集 - [x] 支持自定义请求头、请求报文、请求方法 - [x] 规则自定义: 工作区 config.toml - [x] 支持自定义忽略资源文件 - [x] Android 加固检测: 加固厂商统一特征库识别与检测 - [x] CVE/RCE 组件检测: 支持 20 项 Android 应用 和 22 项 iOS 应用 CVE 和 RCE 组件的检测 - [x] 敏感权限检测: 支持 49 项 Android 应用 和 22 项 iOS 应用高敏感权限的检测 - [x] 敏感凭据(AK/SK)检测: 全面覆盖阿里云/腾讯云/AWS/Google/GitHub/GitLab/Slack/Stripe/JWT/私钥/URL内嵌密码等通用凭据的检测 - [x] 个人/企业敏感信息检测: 支持 手机号/身份证/邮箱/银行卡/车牌/姓名/护照/VIN/IMEI/统一社会信用代码等敏感信息的检测 - [x] 常见协议采集: 支持 http(s)/ws/jdbc/redis/mysql 等常用协议的采集 - [x] 基础网络嗅探: 支持状态码/标题/Server/CDN/解析IP等基础信息的嗅探(--sniffer 显式开启，--scope 限定授权范围) - [x] 多输出类别文件: 支持 json、txt、xlsx 等结果文件的输出 - [x] 国际化支持: 根据系统语言自动输出 中文/English 等语言提示 - [x] 适配 Windows/macOS/Linux 等主流操作系统 - [x] 支持APK文件魔数的自动修复 - [x] 组件版本检测: 提取组件版本号，对照CVE影响范围给出受影响/安全结论 - [x] 授权嗅探: 支持域名清单文件限定嗅探范围(--scope) - [x] 自动更新: 支持从 GitHub Release 检测/下载/MD5校验自动更新(update 子命令) - [x] 配置版本管理: config.toml 带版本号，跨版本升级自动迁移并保留用户自定义规则 - [ ] 指纹识别模块(Web框架/CDN/WAF/CMS) - [ ] ELF/.so 与 Flutter(libapp.so) 解析、支持鸿蒙/澎湃OS 等安装包的解析 - [ ] AI Agent 集成(MCP Server/--agent 模式/结构化输出契约)"
+      },
+      {
+        "title": "部分截图",
+        "level": 2,
+        "markdown": "![](result.png)",
+        "plainText": ""
+      },
+      {
+        "title": "环境说明",
+        "level": 2,
+        "markdown": "- Python 3.11+ 运行环境(3.14 验证通过)\n- 依赖工具链及版本(缺失时 macOS/Linux 自动安装，Windows 使用仓库自带二进制或手动安装):\n\n| 工具 | 版本 | 获取方式 |\n| --- | --- | --- |\n| Java | 11+(Zulu 11 验证) | Windows 手动安装；macOS/Linux 经 brew/apt 等自动安装 |\n| adb | platform-tools 当前版 | Windows 随仓库 tools/unpacker；macOS/Linux 触发脱壳时自动安装 |\n| frida | 17.18.0 | pip 安装，与设备端 frida-server 版本保持一致 |\n| frida-tools | 14.10.4 | pip 安装 |\n| frida-dexdump | 2.0.1 | pip 安装 |\n| apktool | 3.0.3 | 随仓库 tools/apktool.jar，工作区自动部署 |\n| baksmali | 2.5.2-dev | 随仓库 tools/baksmali.jar |\n| smali | 3.0.9-dev | apktool 内置(重建 dex 时使用) |",
+        "plainText": "- Python 3.11+ 运行环境(3.14 验证通过) - 依赖工具链及版本(缺失时 macOS/Linux 自动安装，Windows 使用仓库自带二进制或手动安装): | 工具 | 版本 | 获取方式 | | --- | --- | --- | | Java | 11+(Zulu 11 验证) | Windows 手动安装；macOS/Linux 经 brew/apt 等自动安装 | | adb | platform-tools 当前版 | Windows 随仓库 tools/unpacker；macOS/Linux 触发脱壳时自动安装 | | frida | 17.18.0 | pip 安装，与设备端 frida-server 版本保持一致 | | frida-tools | 14.10.4 | pip 安装 | | frida-dexdump | 2.0.1 | pip 安装 | | apktool | 3.0.3 | 随仓库 tools/apktool.jar，工作区自动部署 | | baksmali | 2.5.2-dev | 随仓库 tools/baksmali.jar | | smali | 3.0.9-dev | apktool 内置(重建 dex 时使用) |"
+      },
+      {
+        "title": "目录说明",
+        "level": 2,
+        "markdown": "```\nAppInfoScanner\n    |-- libs  程序的核心代码\n        |-- core\n            |-- __init__.py 全局配置与工作区/日志初始化(Bootstrapper)\n            |-- default_config.py 内置默认配置与 config.toml 生成/迁移\n            |-- parses.py 静态信息解析与提取(过滤规则/AK/PII)\n            |-- report.py 结果分类聚合与 json/txt/xlsx 报告输出\n            |-- download.py 文件自动下载\n            |-- net.py 网络嗅探\n            |-- i18n.py 多语言提示\n            |-- provision.py 工具链自动安装与 frida 版本一致性\n            |-- fix_magic.py dex/zip/AndroidManifest 魔数检测与修复\n        |-- task\n            |-- base_task.py 统一任务调度中心\n            |-- android_task.py Android 相关任务\n            |-- ios_task.py iOS 相关任务\n            |-- web_task.py Web/H5 相关任务\n            |-- net_task.py 网络嗅探任务\n            |-- download_task.py 自动下载任务\n    |-- tools 程序需要依赖的第三方工具\n        |-- apktool.jar / baksmali.jar 反编译工具\n        |-- strings.exe / strings64.exe Windows 下提取字符串\n        |-- unpacker Windows 脱壳工具(adb/aapt/frida-server)\n    |-- tests 单元测试(python3 -m unittest discover -s tests)\n    |-- app.py 主运行程序\n    |-- requirements.txt 核心依赖清单(显式版本)\n    |-- requirements-unpack.txt 脱壳依赖(frida 三件套, 仅 --unpack 需要)\n    |-- README.md / README_EN.md 使用说明(中英)\n    |-- update.md / update_EN.md 版本历史(中英)\n```",
+        "plainText": "AppInfoScanner |-- libs 程序的核心代码 |-- core |-- __init__.py 全局配置与工作区/日志初始化(Bootstrapper) |-- default_config.py 内置默认配置与 config.toml 生成/迁移 |-- parses.py 静态信息解析与提取(过滤规则/AK/PII) |-- report.py 结果分类聚合与 json/txt/xlsx 报告输出 |-- download.py 文件自动下载 |-- net.py 网络嗅探 |-- i18n.py 多语言提示 |-- provision.py 工具链自动安装与 frida 版本一致性 |-- fix_magic.py dex/zip/AndroidManifest 魔数检测与修复 |-- task |-- base_task.py 统一任务调度中心 |-- android_task.py Android 相关任务 |-- ios_task.py iOS 相关任务 |-- web_task.py Web/H5 相关任务 |-- net_task.py 网络嗅探任务 |-- download_task.py 自动下载任务 |-- tools 程序需要依赖的第三方工具 |-- apktool.jar / baksmali.jar 反编译工具 |-- strings.exe / strings64.exe Windows 下提取字符串 |-- unpacker Windows 脱壳工具(adb/aapt/frida-server) |-- tests 单元测试(python3 -m unittest discover -s tests) |-- app.py 主运行程序 |-- requirements.txt 核心依赖清单(显式版本) |-- requirements-unpack.txt 脱壳依赖(frida 三件套, 仅 --unpack 需要) |-- README.md / README_EN.md 使用说明(中英) |-- update.md / update_EN.md 版本历史(中英)"
+      },
+      {
+        "title": "使用说明",
+        "level": 2,
+        "markdown": "1. 下载\n```\n    git clone https://github.com/kelvinBen/AppInfoScanner.git\n    \n    或者复制以下链接到浏览器下载最新正式版本\n    \n    https://github.com/kelvinBen/AppInfoScanner/releases/latest\n\n    国内快速下载通道:\n\n    git clone https://gitee.com/kelvin_ben/AppInfoScanner.git\n\n```\n\n2. 安装依赖库\n```\n    cd AppInfoScanner\n    python -m pip install -r requirements.txt\n    # 如需脱壳(--unpack)再安装:\n    python -m pip install -r requirements-unpack.txt\n```\n\n3. 运行(基础版)\n\n- 扫描Android应用的APK文件、DEX文件、需要下载的APK文件下载地址、保存需要扫描的文件的目录\n\n```\n    python app.py android -i <APK/DEX 文件或下载地址或目录>\n```\n\n- 扫描iOS应用的IPA文件、Mach-o文件、需要下载的IPA文件下载地址、保存需要扫描的文件目录\n\n```\n    python app.py ios -i <IPA/Mach-O 文件或下载地址或目录>\n```\n\n- 扫描Web站点的文件、目录、需要缓存的站点URL\n\n```\n    python app.py web -i <站点文件或目录或URL地址>\n```",
+        "plainText": "1. 下载 git clone https://github.com/kelvinBen/AppInfoScanner.git 或者复制以下链接到浏览器下载最新正式版本 https://github.com/kelvinBen/AppInfoScanner/releases/latest 国内快速下载通道: git clone https://gitee.com/kelvin_ben/AppInfoScanner.git 2. 安装依赖库 cd AppInfoScanner python -m pip install -r requirements.txt # 如需脱壳(--unpack)再安装: python -m pip install -r requirements-unpack.txt 3. 运行(基础版) - 扫描Android应用的APK文件、DEX文件、需要下载的APK文件下载地址、保存需要扫描的文件的目录 python app.py android -i - 扫描iOS应用的IPA文件、Mach-o文件、需要下载的IPA文件下载地址、保存需要扫描的文件目录 python app.py ios -i - 扫描Web站点的文件、目录、需要缓存的站点URL python app.py web -i"
+      },
+      {
+        "title": "进阶操作指南",
+        "level": 2,
+        "markdown": "### 基本命令格式\n```\npython app.py [TYPE] [OPTIONS] <扫描的文件或目录或URL地址>\n```\n\n### 符号信息说明\n\n```\n<> 代表需要扫描的文件或者目录或者URL地址\n| 或的关系，只能选择一个\n[] 代表需要输入的参数\n```\n\n### TYPE参数详细说明\n对应基本命令格式中的 [TYPE]，目前仅支持 android/ios/web 三种类型，必须指定其一。\n\n```\nandroid: 用于扫描Android应用相关的文件的内容\nios: 用于扫描iOS应用相关的文件内容\nweb: 用于扫描WEB站点或者H5相关的文件内容\n```\n\n支持自动根据后缀名称进行修正，即便输入的是ios，实际上-i 输入的参数的文件名为XXX.apk，则会执行android相关的扫描。\n\n\n### OPTIONS参数详细说明\n对应基本命令格式中的 [OPTIONS]，支持多个参数组合使用。\n\n```\n-i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。\n-r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。\n--sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。\n--scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。\n--unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。\n--prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。\n-n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。\n-a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。\n-t 或者 --threads: 设置线程并发数量，默认为10个线程并发。\n-o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。\n-p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。\n```\n\n### update 子命令\n\n```\npython app.py update --check    仅检测新版本，显示当前/最新版本号\npython app.py update            执行更新(从GitHub Release下载/MD5校验/自动替换)\npython app.py update --tools    检查工具链版本(apktool/baksmali)\n```\n\n### 具体使用方法\n\n#### Android相关基本操作\n- 对本地APK文件进行扫描\n```\npython app.py android -i <Your apk file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.apk\n```\n\n- 对本地Dex文件进行扫描\n```\npython app.py android -i <Your DEX file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.dex\n\n```\n- 对URL地址中包含的APK文件进行扫描\n```\npython app.py android -i <APK Download Url>  \n\n例:\n\npython app.py android -i \"https://127.0.0.1/Demo.apk\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹\n\n#### iOS相关基本操作\n- 对本地IPA文件进行扫描\n```\npython app.py ios -i <Your ipa file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" \n```\n\n- 对本地Macho文件进行扫描\n```\npython app.py ios -i <Your Mach-o file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" \n```\n\n- 对URL地址中包含的IPA文件进行扫描\n```\npython app.py ios -i <IPA Download Url>  \n\n例:\n\npython app.py ios -i \"https://127.0.0.1/Demo.ipa\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描\n\n#### Web相关基本操作\n\n- 对本地WEB站点进行扫描\n```\npython app.py web -i <Your web file>\n\n例:\n\npython app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" \n```\n- 对URL地址中包含的WEB站点文件进行扫描\n```\npython app.py web -i <Web Download Url>  \n\n例:\n\npython app.py web -i \"https://127.0.0.1/Demo.html\" \n\n```\n\n#### 具有共同性的操作\n\n以下操作均以android类型为例：\n\n- 对一个本地的目录进行扫描\n```\npython app.py android -i <Your Dir>\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo\n```\n\n- 添加临时规则或者关键字\n\n```\npython app.py android -i <Your apk> -r <the keyword | the rules>\n\n例：\n添加对百度域名的扫描\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\"\n```\n\n- 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用）\n```\npython app.py android -i <Your apk> --sniffer --scope <授权域名清单文件>\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt\n\n```\n- 忽略所有的资源文件\n```\npython app.py android -i <Your apk> -n\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n\n\n```\n\n- 开启详细输出(逐条显示命中内容)\n```\npython app.py android -i <Your apk> -a\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a\n```\n\n- 设置并发数量\n```\npython app.py android -i <Your apk> -t 20\n\n例：\n设置20个并发线程\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 \n```\n- 指定结果集和缓存文件输出目录\n```\npython app.py android -i <Your apk> -o <output path>\n\n例：\n比如输出到桌面的Temp目录\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp\n```\n\n- 对指定包名下的文件内容进行扫描，该功能仅支持android类型\n\n```\npython app.py android -i <Your apk> -p <Java package name>\n\n例：\n比如需要过滤com.baidu包名下的内容\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\"\n```",
+        "plainText": "### 基本命令格式 python app.py [TYPE] [OPTIONS] ### 符号信息说明 <> 代表需要扫描的文件或者目录或者URL地址 | 或的关系，只能选择一个 [] 代表需要输入的参数 ### TYPE参数详细说明 对应基本命令格式中的 [TYPE]，目前仅支持 android/ios/web 三种类型，必须指定其一。 android: 用于扫描Android应用相关的文件的内容 ios: 用于扫描iOS应用相关的文件内容 web: 用于扫描WEB站点或者H5相关的文件内容 支持自动根据后缀名称进行修正，即便输入的是ios，实际上-i 输入的参数的文件名为XXX.apk，则会执行android相关的扫描。 ### OPTIONS参数详细说明 对应基本命令格式中的 [OPTIONS]，支持多个参数组合使用。 -i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。 -r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。 --sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。 --scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。 --unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。 --prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。 -n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。 -a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。 -t 或者 --threads: 设置线程并发数量，默认为10个线程并发。 -o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。 -p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。 ### update 子命令 python app.py update --check 仅检测新版本，显示当前/最新版本号 python app.py update 执行更新(从GitHub Release下载/MD5校验/自动替换) python app.py update --tools 检查工具链版本(apktool/baksmali) ### 具体使用方法 #### Android相关基本操作 - 对本地APK文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk - 对本地Dex文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.dex - 对URL地址中包含的APK文件进行扫描 python app.py android -i 例: python app.py android -i \"https://127.0.0.1/Demo.apk\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹 #### iOS相关基本操作 - 对本地IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" - 对本地Macho文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" - 对URL地址中包含的IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"https://127.0.0.1/Demo.ipa\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描 #### Web相关基本操作 - 对本地WEB站点进行扫描 python app.py web -i 例: python app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" - 对URL地址中包含的WEB站点文件进行扫描 python app.py web -i 例: python app.py web -i \"https://127.0.0.1/Demo.html\" #### 具有共同性的操作 以下操作均以android类型为例： - 对一个本地的目录进行扫描 python app.py android -i 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo - 添加临时规则或者关键字 python app.py android -i -r 例： 添加对百度域名的扫描 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\" - 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用） python app.py android -i --sniffer --scope 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt - 忽略所有的资源文件 python app.py android -i -n 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n - 开启详细输出(逐条显示命中内容) python app.py android -i -a 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a - 设置并发数量 python app.py android -i -t 20 例： 设置20个并发线程 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 - 指定结果集和缓存文件输出目录 python app.py android -i -o 例： 比如输出到桌面的Temp目录 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp - 对指定包名下的文件内容进行扫描，该功能仅支持android类型 python app.py android -i -p 例： 比如需要过滤com.baidu包名下的内容 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\""
+      },
+      {
+        "title": "基本命令格式",
+        "level": 3,
+        "markdown": "```\npython app.py [TYPE] [OPTIONS] <扫描的文件或目录或URL地址>\n```",
+        "plainText": "python app.py [TYPE] [OPTIONS]"
+      },
+      {
+        "title": "符号信息说明",
+        "level": 3,
+        "markdown": "```\n<> 代表需要扫描的文件或者目录或者URL地址\n| 或的关系，只能选择一个\n[] 代表需要输入的参数\n```",
+        "plainText": "<> 代表需要扫描的文件或者目录或者URL地址 | 或的关系，只能选择一个 [] 代表需要输入的参数"
+      },
+      {
+        "title": "TYPE参数详细说明",
+        "level": 3,
+        "markdown": "对应基本命令格式中的 [TYPE]，目前仅支持 android/ios/web 三种类型，必须指定其一。\n\n```\nandroid: 用于扫描Android应用相关的文件的内容\nios: 用于扫描iOS应用相关的文件内容\nweb: 用于扫描WEB站点或者H5相关的文件内容\n```\n\n支持自动根据后缀名称进行修正，即便输入的是ios，实际上-i 输入的参数的文件名为XXX.apk，则会执行android相关的扫描。",
+        "plainText": "对应基本命令格式中的 [TYPE]，目前仅支持 android/ios/web 三种类型，必须指定其一。 android: 用于扫描Android应用相关的文件的内容 ios: 用于扫描iOS应用相关的文件内容 web: 用于扫描WEB站点或者H5相关的文件内容 支持自动根据后缀名称进行修正，即便输入的是ios，实际上-i 输入的参数的文件名为XXX.apk，则会执行android相关的扫描。"
+      },
+      {
+        "title": "OPTIONS参数详细说明",
+        "level": 3,
+        "markdown": "对应基本命令格式中的 [OPTIONS]，支持多个参数组合使用。\n\n```\n-i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。\n-r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。\n--sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。\n--scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。\n--unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。\n--prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。\n-n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。\n-a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。\n-t 或者 --threads: 设置线程并发数量，默认为10个线程并发。\n-o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。\n-p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。\n```",
+        "plainText": "对应基本命令格式中的 [OPTIONS]，支持多个参数组合使用。 -i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。 -r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。 --sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。 --scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。 --unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。 --prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。 -n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。 -a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。 -t 或者 --threads: 设置线程并发数量，默认为10个线程并发。 -o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。 -p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。"
+      },
+      {
+        "title": "update 子命令",
+        "level": 3,
+        "markdown": "```\npython app.py update --check    仅检测新版本，显示当前/最新版本号\npython app.py update            执行更新(从GitHub Release下载/MD5校验/自动替换)\npython app.py update --tools    检查工具链版本(apktool/baksmali)\n```",
+        "plainText": "python app.py update --check 仅检测新版本，显示当前/最新版本号 python app.py update 执行更新(从GitHub Release下载/MD5校验/自动替换) python app.py update --tools 检查工具链版本(apktool/baksmali)"
+      },
+      {
+        "title": "具体使用方法",
+        "level": 3,
+        "markdown": "#### Android相关基本操作\n- 对本地APK文件进行扫描\n```\npython app.py android -i <Your apk file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.apk\n```\n\n- 对本地Dex文件进行扫描\n```\npython app.py android -i <Your DEX file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.dex\n\n```\n- 对URL地址中包含的APK文件进行扫描\n```\npython app.py android -i <APK Download Url>  \n\n例:\n\npython app.py android -i \"https://127.0.0.1/Demo.apk\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹\n\n#### iOS相关基本操作\n- 对本地IPA文件进行扫描\n```\npython app.py ios -i <Your ipa file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" \n```\n\n- 对本地Macho文件进行扫描\n```\npython app.py ios -i <Your Mach-o file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" \n```\n\n- 对URL地址中包含的IPA文件进行扫描\n```\npython app.py ios -i <IPA Download Url>  \n\n例:\n\npython app.py ios -i \"https://127.0.0.1/Demo.ipa\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描\n\n#### Web相关基本操作\n\n- 对本地WEB站点进行扫描\n```\npython app.py web -i <Your web file>\n\n例:\n\npython app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" \n```\n- 对URL地址中包含的WEB站点文件进行扫描\n```\npython app.py web -i <Web Download Url>  \n\n例:\n\npython app.py web -i \"https://127.0.0.1/Demo.html\" \n\n```\n\n#### 具有共同性的操作\n\n以下操作均以android类型为例：\n\n- 对一个本地的目录进行扫描\n```\npython app.py android -i <Your Dir>\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo\n```\n\n- 添加临时规则或者关键字\n\n```\npython app.py android -i <Your apk> -r <the keyword | the rules>\n\n例：\n添加对百度域名的扫描\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\"\n```\n\n- 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用）\n```\npython app.py android -i <Your apk> --sniffer --scope <授权域名清单文件>\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt\n\n```\n- 忽略所有的资源文件\n```\npython app.py android -i <Your apk> -n\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n\n\n```\n\n- 开启详细输出(逐条显示命中内容)\n```\npython app.py android -i <Your apk> -a\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a\n```\n\n- 设置并发数量\n```\npython app.py android -i <Your apk> -t 20\n\n例：\n设置20个并发线程\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 \n```\n- 指定结果集和缓存文件输出目录\n```\npython app.py android -i <Your apk> -o <output path>\n\n例：\n比如输出到桌面的Temp目录\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp\n```\n\n- 对指定包名下的文件内容进行扫描，该功能仅支持android类型\n\n```\npython app.py android -i <Your apk> -p <Java package name>\n\n例：\n比如需要过滤com.baidu包名下的内容\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\"\n```",
+        "plainText": "#### Android相关基本操作 - 对本地APK文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk - 对本地Dex文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.dex - 对URL地址中包含的APK文件进行扫描 python app.py android -i 例: python app.py android -i \"https://127.0.0.1/Demo.apk\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹 #### iOS相关基本操作 - 对本地IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" - 对本地Macho文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" - 对URL地址中包含的IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"https://127.0.0.1/Demo.ipa\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描 #### Web相关基本操作 - 对本地WEB站点进行扫描 python app.py web -i 例: python app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" - 对URL地址中包含的WEB站点文件进行扫描 python app.py web -i 例: python app.py web -i \"https://127.0.0.1/Demo.html\" #### 具有共同性的操作 以下操作均以android类型为例： - 对一个本地的目录进行扫描 python app.py android -i 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo - 添加临时规则或者关键字 python app.py android -i -r 例： 添加对百度域名的扫描 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\" - 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用） python app.py android -i --sniffer --scope 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt - 忽略所有的资源文件 python app.py android -i -n 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n - 开启详细输出(逐条显示命中内容) python app.py android -i -a 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a - 设置并发数量 python app.py android -i -t 20 例： 设置20个并发线程 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 - 指定结果集和缓存文件输出目录 python app.py android -i -o 例： 比如输出到桌面的Temp目录 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp - 对指定包名下的文件内容进行扫描，该功能仅支持android类型 python app.py android -i -p 例： 比如需要过滤com.baidu包名下的内容 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\""
+      },
+      {
+        "title": "Android相关基本操作",
+        "level": 4,
+        "markdown": "- 对本地APK文件进行扫描\n```\npython app.py android -i <Your apk file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.apk\n```\n\n- 对本地Dex文件进行扫描\n```\npython app.py android -i <Your DEX file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.dex\n\n```\n- 对URL地址中包含的APK文件进行扫描\n```\npython app.py android -i <APK Download Url>  \n\n例:\n\npython app.py android -i \"https://127.0.0.1/Demo.apk\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹",
+        "plainText": "- 对本地APK文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk - 对本地Dex文件进行扫描 python app.py android -i 例: python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.dex - 对URL地址中包含的APK文件进行扫描 python app.py android -i 例: python app.py android -i \"https://127.0.0.1/Demo.apk\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹"
+      },
+      {
+        "title": "iOS相关基本操作",
+        "level": 4,
+        "markdown": "- 对本地IPA文件进行扫描\n```\npython app.py ios -i <Your ipa file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" \n```\n\n- 对本地Macho文件进行扫描\n```\npython app.py ios -i <Your Mach-o file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" \n```\n\n- 对URL地址中包含的IPA文件进行扫描\n```\npython app.py ios -i <IPA Download Url>  \n\n例:\n\npython app.py ios -i \"https://127.0.0.1/Demo.ipa\" \n\n```\n需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描",
+        "plainText": "- 对本地IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" - 对本地Macho文件进行扫描 python app.py ios -i 例: python app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" - 对URL地址中包含的IPA文件进行扫描 python app.py ios -i 例: python app.py ios -i \"https://127.0.0.1/Demo.ipa\" 需要注意此处如果URL地址过长需要使用双引号(\")进行包裹,暂时不支持对App Store中的IPA文件进行扫描"
+      },
+      {
+        "title": "Web相关基本操作",
+        "level": 4,
+        "markdown": "- 对本地WEB站点进行扫描\n```\npython app.py web -i <Your web file>\n\n例:\n\npython app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" \n```\n- 对URL地址中包含的WEB站点文件进行扫描\n```\npython app.py web -i <Web Download Url>  \n\n例:\n\npython app.py web -i \"https://127.0.0.1/Demo.html\" \n\n```",
+        "plainText": "- 对本地WEB站点进行扫描 python app.py web -i 例: python app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" - 对URL地址中包含的WEB站点文件进行扫描 python app.py web -i 例: python app.py web -i \"https://127.0.0.1/Demo.html\""
+      },
+      {
+        "title": "具有共同性的操作",
+        "level": 4,
+        "markdown": "以下操作均以android类型为例：\n\n- 对一个本地的目录进行扫描\n```\npython app.py android -i <Your Dir>\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo\n```\n\n- 添加临时规则或者关键字\n\n```\npython app.py android -i <Your apk> -r <the keyword | the rules>\n\n例：\n添加对百度域名的扫描\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\"\n```\n\n- 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用）\n```\npython app.py android -i <Your apk> --sniffer --scope <授权域名清单文件>\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt\n\n```\n- 忽略所有的资源文件\n```\npython app.py android -i <Your apk> -n\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n\n\n```\n\n- 开启详细输出(逐条显示命中内容)\n```\npython app.py android -i <Your apk> -a\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a\n```\n\n- 设置并发数量\n```\npython app.py android -i <Your apk> -t 20\n\n例：\n设置20个并发线程\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 \n```\n- 指定结果集和缓存文件输出目录\n```\npython app.py android -i <Your apk> -o <output path>\n\n例：\n比如输出到桌面的Temp目录\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp\n```\n\n- 对指定包名下的文件内容进行扫描，该功能仅支持android类型\n\n```\npython app.py android -i <Your apk> -p <Java package name>\n\n例：\n比如需要过滤com.baidu包名下的内容\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\"\n```",
+        "plainText": "以下操作均以android类型为例： - 对一个本地的目录进行扫描 python app.py android -i 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo - 添加临时规则或者关键字 python app.py android -i -r 例： 添加对百度域名的扫描 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\" - 开启网络嗅探功能（默认关闭，红队场景建议配合 --scope 授权域名清单使用） python app.py android -i --sniffer --scope 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt - 忽略所有的资源文件 python app.py android -i -n 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n - 开启详细输出(逐条显示命中内容) python app.py android -i -a 例： python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a - 设置并发数量 python app.py android -i -t 20 例： 设置20个并发线程 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 - 指定结果集和缓存文件输出目录 python app.py android -i -o 例： 比如输出到桌面的Temp目录 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp - 对指定包名下的文件内容进行扫描，该功能仅支持android类型 python app.py android -i -p 例： 比如需要过滤com.baidu包名下的内容 python app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\""
+      },
+      {
+        "title": "高级版使用说明",
+        "level": 2,
+        "markdown": "内置规则有限，并非所有输入都能得到理想结果；可根据需要在 config.toml 中调整规则，合理的规则配置可以显著提升检索质量。\n\n\n- 配置文件为 TOML 格式，首次运行时自动部署到用户文档目录的AppInfoScanner目录下(如 ~/Documents/AppInfoScanner/config.toml)，带中文注释说明，可直接编辑，下次运行即生效；删除该文件后重新运行即可恢复默认配置。\n- 旧版本工作区中的 config.py 会在升级后首次运行时自动迁移为 config.toml，原文件保留为 config.py.bak。\n- 规则写法说明：TOML 单引号字符串(字面量串)中反斜杠原样生效，适合正则规则，如 '.*accessKeyId.*\".*?\"'；仅当规则中包含单引号时才需要改用双引号字符串并对反斜杠双写。\n\n### 配置项说明\n```\napk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出\nios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测\nfilter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等\nios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配\nfilter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务\nfilter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1)\nfilter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀\nshell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳\nweb_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss)\nsniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效)\nheaders: 用于配置自动下载过程中需要的请求头信息\ndata: 用于配置自动下载过程中需要的请求报文体\nmethod: 用于配置自动下载过程中需要的请求方法\n```",
+        "plainText": "内置规则有限，并非所有输入都能得到理想结果；可根据需要在 config.toml 中调整规则，合理的规则配置可以显著提升检索质量。 - 配置文件为 TOML 格式，首次运行时自动部署到用户文档目录的AppInfoScanner目录下(如 ~/Documents/AppInfoScanner/config.toml)，带中文注释说明，可直接编辑，下次运行即生效；删除该文件后重新运行即可恢复默认配置。 - 旧版本工作区中的 config.py 会在升级后首次运行时自动迁移为 config.toml，原文件保留为 config.py.bak。 - 规则写法说明：TOML 单引号字符串(字面量串)中反斜杠原样生效，适合正则规则，如 '.*accessKeyId.*\".*?\"'；仅当规则中包含单引号时才需要改用双引号字符串并对反斜杠双写。 ### 配置项说明 apk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出 ios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测 filter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等 ios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配 filter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务 filter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1) filter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀 shell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳 web_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss) sniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效) headers: 用于配置自动下载过程中需要的请求头信息 data: 用于配置自动下载过程中需要的请求报文体 method: 用于配置自动下载过程中需要的请求方法"
+      },
+      {
+        "title": "配置项说明",
+        "level": 3,
+        "markdown": "```\napk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出\nios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测\nfilter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等\nios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配\nfilter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务\nfilter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1)\nfilter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀\nshell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳\nweb_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss)\nsniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效)\nheaders: 用于配置自动下载过程中需要的请求头信息\ndata: 用于配置自动下载过程中需要的请求报文体\nmethod: 用于配置自动下载过程中需要的请求方法\n```",
+        "plainText": "apk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出 ios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测 filter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等 ios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配 filter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务 filter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1) filter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀 shell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳 web_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss) sniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效) headers: 用于配置自动下载过程中需要的请求头信息 data: 用于配置自动下载过程中需要的请求报文体 method: 用于配置自动下载过程中需要的请求方法"
+      },
+      {
+        "title": "常见问题",
+        "level": 2,
+        "markdown": "###  1. 信息检索垃圾数据过多？\n\n```\n方法1： 根据实际情况调整工作区config.toml中的规则信息\n方法2： 忽略资源文件\n```\n\n### 2. 出现错误：Error: This application has shell, the retrieval results may not be accurate, Please remove the shell and try again!\n\n说明需要扫描的应用存在壳，需要进行脱壳/砸壳以后才能进行扫描，目前可以结合以下工具进行脱壳/砸壳处理\n```\n    \n    Android:\n        xposed模块： dexdump\n        frida模块： FRIDA-DEXDump\n        无Root脱壳：blackdex\n    iOS:\n        frida模块：\n            windows系统使用： frida-ipa-dump\n            MacOS系统使用：frida-ios-dump\n```\n\n### 3. 出现错误: File download failed! Please download the file manually and try again.\n\n文件下载失败。\n```\n1) 请检查输入的URL地址是否正确\n2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。\n```\n### 4. 出现错误：Decompilation failed, please submit error information at https://github.com/kelvinBen/AppInfoScanner/issues\"\n\n文件反编译失败。\n\n```\n请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。\n```",
+        "plainText": "### 1. 信息检索垃圾数据过多？ 方法1： 根据实际情况调整工作区config.toml中的规则信息 方法2： 忽略资源文件 ### 2. 出现错误：Error: This application has shell, the retrieval results may not be accurate, Please remove the shell and try again! 说明需要扫描的应用存在壳，需要进行脱壳/砸壳以后才能进行扫描，目前可以结合以下工具进行脱壳/砸壳处理 Android: xposed模块： dexdump frida模块： FRIDA-DEXDump 无Root脱壳：blackdex iOS: frida模块： windows系统使用： frida-ipa-dump MacOS系统使用：frida-ios-dump ### 3. 出现错误: File download failed! Please download the file manually and try again. 文件下载失败。 1) 请检查输入的URL地址是否正确 2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。 ### 4. 出现错误：Decompilation failed, please submit error information at https://github.com/kelvinBen/AppInfoScanner/issues\" 文件反编译失败。 请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。"
+      },
+      {
+        "title": "1. 信息检索垃圾数据过多？",
+        "level": 3,
+        "markdown": "```\n方法1： 根据实际情况调整工作区config.toml中的规则信息\n方法2： 忽略资源文件\n```",
+        "plainText": "方法1： 根据实际情况调整工作区config.toml中的规则信息 方法2： 忽略资源文件"
+      },
+      {
+        "title": "2. 出现错误：Error: This application has shell, the retrieval results may not be accurate, Please remove the shell and try again!",
+        "level": 3,
+        "markdown": "说明需要扫描的应用存在壳，需要进行脱壳/砸壳以后才能进行扫描，目前可以结合以下工具进行脱壳/砸壳处理\n```\n    \n    Android:\n        xposed模块： dexdump\n        frida模块： FRIDA-DEXDump\n        无Root脱壳：blackdex\n    iOS:\n        frida模块：\n            windows系统使用： frida-ipa-dump\n            MacOS系统使用：frida-ios-dump\n```",
+        "plainText": "说明需要扫描的应用存在壳，需要进行脱壳/砸壳以后才能进行扫描，目前可以结合以下工具进行脱壳/砸壳处理 Android: xposed模块： dexdump frida模块： FRIDA-DEXDump 无Root脱壳：blackdex iOS: frida模块： windows系统使用： frida-ipa-dump MacOS系统使用：frida-ios-dump"
+      },
+      {
+        "title": "3. 出现错误: File download failed! Please download the file manually and try again.",
+        "level": 3,
+        "markdown": "文件下载失败。\n```\n1) 请检查输入的URL地址是否正确\n2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。\n```",
+        "plainText": "文件下载失败。 1) 请检查输入的URL地址是否正确 2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。"
+      },
+      {
+        "title": "4. 出现错误：Decompilation failed, please submit error information at https://github.com/kelvinBen/AppInfoScanner/issues\"",
+        "level": 3,
+        "markdown": "文件反编译失败。\n\n```\n请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。\n```",
+        "plainText": "文件反编译失败。 请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。"
+      },
+      {
+        "title": "自定义规则添加",
+        "level": 2,
+        "markdown": "自定义规则提交路径：\n\n[点击添加自定义规则](https://github.com/kelvinBen/AppInfoScanner/issues/7)\n\n提交格式：\n```\n1. APP自定义组件添加\n\n如： fastjson的规则如下：\nAPP组件: fastjson com.alibaba.fastjson\n\n2. 需要进行搜索的字符串\n\n如：查询阿里的AK规则如下:\n字符串: \n阿里云AK .*accessKeyId.*\".*\"\n\n3. 需要搜索的web文件后缀名\n\n如：jsp文件的规则如下：\n网站： java语言 jsp\n\n4. Android壳规则\n如： 某数字公司的壳规则如下：\n壳：某数字公司 com.stub.StubApp\n\n```",
+        "plainText": "自定义规则提交路径： 点击添加自定义规则 提交格式： 1. APP自定义组件添加 如： fastjson的规则如下： APP组件: fastjson com.alibaba.fastjson 2. 需要进行搜索的字符串 如：查询阿里的AK规则如下: 字符串: 阿里云AK .*accessKeyId.*\".*\" 3. 需要搜索的web文件后缀名 如：jsp文件的规则如下： 网站： java语言 jsp 4. Android壳规则 如： 某数字公司的壳规则如下： 壳：某数字公司 com.stub.StubApp"
+      },
+      {
+        "title": "联系作者",
+        "level": 2,
+        "markdown": "**微信**：bromomo (添加好友请备注：GitHub)\n\n**微信群**：\n\n![image](https://user-images.githubusercontent.com/19259171/177041407-66b627d7-39b5-40e7-9858-85dca5b4f958.png)\n\n如无法加入请添加微信好友后进群。\n\n**邮箱**：[blsm@vip.qq.com](mailto:blsm@vip.qq.com)\n\n提交需求、提交BUG修复、技术交流、商务合作均可添加作者好友。",
+        "plainText": "**微信**：bromomo (添加好友请备注：GitHub) **微信群**： 如无法加入请添加微信好友后进群。 **邮箱**：blsm@vip.qq.com 提交需求、提交BUG修复、技术交流、商务合作均可添加作者好友。"
+      },
+      {
+        "title": "Stargazers over time",
+        "level": 2,
+        "markdown": "[![Stargazers over time](https://api.star-history.com/svg?repos=kelvinBen/AppInfoScanner&type=Date)](https://star-history.com/#kelvinBen/AppInfoScanner&Date)",
+        "plainText": ""
+      },
+      {
+        "title": "404StarLink 2.0 - Galaxy",
+        "level": 2,
+        "markdown": "![](https://github.com/knownsec/404StarLink-Project/raw/master/logo.png)\n\nAppInfoScanner 是 404Team [星链计划2.0](https://github.com/knownsec/404StarLink2.0-Galaxy)中的一环，如果对AppInfoScanner 有任何疑问又或是想要找小伙伴交流，可以参考星链计划的加群方式。\n\n[https://github.com/knownsec/404StarLink2.0-Galaxy#community](https://github.com/knownsec/404StarLink2.0-Galaxy#community)",
+        "plainText": "AppInfoScanner 是 404Team 星链计划2.0中的一环，如果对AppInfoScanner 有任何疑问又或是想要找小伙伴交流，可以参考星链计划的加群方式。 https://github.com/knownsec/404StarLink2.0-Galaxy#community"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "AppInfoScanner\n    |-- libs  程序的核心代码\n        |-- core\n            |-- __init__.py 全局配置与工作区/日志初始化(Bootstrapper)\n            |-- default_config.py 内置默认配置与 config.toml 生成/迁移\n            |-- parses.py 静态信息解析与提取(过滤规则/AK/PII)\n            |-- report.py 结果分类聚合与 json/txt/xlsx 报告输出\n            |-- download.py 文件自动下载\n            |-- net.py 网络嗅探\n            |-- i18n.py 多语言提示\n            |-- provision.py 工具链自动安装与 frida 版本一致性\n            |-- fix_magic.py dex/zip/AndroidManifest 魔数检测与修复\n        |-- task\n            |-- base_task.py 统一任务调度中心\n            |-- android_task.py Android 相关任务\n            |-- ios_task.py iOS 相关任务\n            |-- web_task.py Web/H5 相关任务\n            |-- net_task.py 网络嗅探任务\n            |-- download_task.py 自动下载任务\n    |-- tools 程序需要依赖的第三方工具\n        |-- apktool.jar / baksmali.jar 反编译工具\n        |-- strings.exe / strings64.exe Windows 下提取字符串\n        |-- unpacker Windows 脱壳工具(adb/aapt/frida-server)\n    |-- tests 单元测试(python3 -m unittest discover -s tests)\n    |-- app.py 主运行程序\n    |-- requirements.txt 核心依赖清单(显式版本)\n    |-- requirements-unpack.txt 脱壳依赖(frida 三件套, 仅 --unpack 需要)\n    |-- README.md / README_EN.md 使用说明(中英)\n    |-- update.md / update_EN.md 版本历史(中英)",
+        "lineStart": 78,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "    git clone https://github.com/kelvinBen/AppInfoScanner.git\n    \n    或者复制以下链接到浏览器下载最新正式版本\n    \n    https://github.com/kelvinBen/AppInfoScanner/releases/latest\n\n    国内快速下载通道:\n\n    git clone https://gitee.com/kelvin_ben/AppInfoScanner.git\n",
+        "lineStart": 113,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "    cd AppInfoScanner\n    python -m pip install -r requirements.txt\n    # 如需脱壳(--unpack)再安装:\n    python -m pip install -r requirements-unpack.txt",
+        "lineStart": 127,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "    python app.py android -i <APK/DEX 文件或下载地址或目录>",
+        "lineStart": 138,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "    python app.py ios -i <IPA/Mach-O 文件或下载地址或目录>",
+        "lineStart": 144,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "    python app.py web -i <站点文件或目录或URL地址>",
+        "lineStart": 150,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "text",
+        "code": "python app.py [TYPE] [OPTIONS] <扫描的文件或目录或URL地址>",
+        "lineStart": 157,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "<> 代表需要扫描的文件或者目录或者URL地址\n| 或的关系，只能选择一个\n[] 代表需要输入的参数",
+        "lineStart": 163,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "text",
+        "code": "android: 用于扫描Android应用相关的文件的内容\nios: 用于扫描iOS应用相关的文件内容\nweb: 用于扫描WEB站点或者H5相关的文件内容",
+        "lineStart": 172,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "text",
+        "code": "-i 或者 --inputs: 输入需要进行扫描的文件、目录或者需要自动下载的文件URL地址，路径过长时请用双引号(\")包裹，此参数为必填项。\n-r 或者 --rules: 输入需要扫描文件内容的临时扫描规则。\n--sniffer / --no-sniffer: 开启网络嗅探功能，默认为关闭状态。红队场景下建议配合 --scope 使用。\n--scope: 指定授权域名清单文件路径(每行一个域名或后缀)，仅对名单内域名发起嗅探。\n--unpack: 显式开启脱壳(检测到加固后推送frida-server到设备)。默认仅提示不动设备，防止破坏渗透现场。此参数只能在android类型下使用。\n--prefer-dump: 指定已有脱壳产物目录直接扫描，不碰设备。此参数只能在android类型下使用。\n-n 或者 --no-resource: 忽略所有的资源文件，包含网络嗅探功能中的资源文件(需要先在工作区config.toml中配置sniffer_filter相关规则)，默认为不忽略资源。\n-a 或者 --all: 逐条输出命中的内容(详细模式)，默认仅输出汇总。\n-t 或者 --threads: 设置线程并发数量，默认为10个线程并发。\n-o 或者 --output: 指定扫描结果和扫描过程中产生的临时文件的输出目录，默认为用户文档目录下的AppInfoScanner目录。日志文件也跟随此目录。\n-p 或者 --package: 指定Android的APK文件或者DEX文件需要扫描的JAVA包名信息。此参数只能在android类型下使用。",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "text",
+        "code": "python app.py update --check    仅检测新版本，显示当前/最新版本号\npython app.py update            执行更新(从GitHub Release下载/MD5校验/自动替换)\npython app.py update --tools    检查工具链版本(apktool/baksmali)",
+        "lineStart": 200,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "text",
+        "code": "python app.py android -i <Your apk file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.apk",
+        "lineStart": 210,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "text",
+        "code": "python app.py android -i <Your DEX file>  \n\n例:\n\npython app.py android -i  C:\\Users\\Administrator\\Desktop\\Demo.dex\n",
+        "lineStart": 219,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "text",
+        "code": "python app.py android -i <APK Download Url>  \n\n例:\n\npython app.py android -i \"https://127.0.0.1/Demo.apk\" \n",
+        "lineStart": 228,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "text",
+        "code": "python app.py ios -i <Your ipa file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo.ipa\" ",
+        "lineStart": 240,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "text",
+        "code": "python app.py ios -i <Your Mach-o file>\n\n例:\n\npython app.py ios -i \"C:\\Users\\Administrator\\Desktop\\Demo\\Payload\\Demo.app\\Demo\" ",
+        "lineStart": 249,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "text",
+        "code": "python app.py ios -i <IPA Download Url>  \n\n例:\n\npython app.py ios -i \"https://127.0.0.1/Demo.ipa\" \n",
+        "lineStart": 258,
+        "truncated": false
+      },
+      {
+        "id": "code-18",
+        "language": "text",
+        "code": "python app.py web -i <Your web file>\n\n例:\n\npython app.py web -i \"C:\\Users\\Administrator\\Desktop\\Demo.html\" ",
+        "lineStart": 271,
+        "truncated": false
+      },
+      {
+        "id": "code-19",
+        "language": "text",
+        "code": "python app.py web -i <Web Download Url>  \n\n例:\n\npython app.py web -i \"https://127.0.0.1/Demo.html\" \n",
+        "lineStart": 279,
+        "truncated": false
+      },
+      {
+        "id": "code-20",
+        "language": "text",
+        "code": "python app.py android -i <Your Dir>\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo",
+        "lineStart": 293,
+        "truncated": false
+      },
+      {
+        "id": "code-21",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -r <the keyword | the rules>\n\n例：\n添加对百度域名的扫描\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -r \".*baidu.com.*\"",
+        "lineStart": 303,
+        "truncated": false
+      },
+      {
+        "id": "code-22",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> --sniffer --scope <授权域名清单文件>\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk --sniffer --scope authorized_domains.txt\n",
+        "lineStart": 313,
+        "truncated": false
+      },
+      {
+        "id": "code-23",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -n\n\n例：\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -n\n",
+        "lineStart": 321,
+        "truncated": false
+      },
+      {
+        "id": "code-24",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -a\n\n例：\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -a",
+        "lineStart": 330,
+        "truncated": false
+      },
+      {
+        "id": "code-25",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -t 20\n\n例：\n设置20个并发线程\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -t 20 ",
+        "lineStart": 339,
+        "truncated": false
+      },
+      {
+        "id": "code-26",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -o <output path>\n\n例：\n比如输出到桌面的Temp目录\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -o C:\\Users\\Administrator\\Desktop\\Temp",
+        "lineStart": 347,
+        "truncated": false
+      },
+      {
+        "id": "code-27",
+        "language": "text",
+        "code": "python app.py android -i <Your apk> -p <Java package name>\n\n例：\n比如需要过滤com.baidu包名下的内容\n\npython app.py android -i C:\\Users\\Administrator\\Desktop\\Demo.apk -p \"com.baidu\"",
+        "lineStart": 357,
+        "truncated": false
+      },
+      {
+        "id": "code-28",
+        "language": "text",
+        "code": "apk_permissions: Android敏感权限表(manifest声明 -> 中文风险说明)，命中后以 '权限 (说明)' 输出\nios_permissions: iOS隐私权限表(Info.plist声明键 -> 中文风险说明)，扫描IPA时自动解析 .app/Info.plist 检测\nfilter_components: Android组件识别表(包名片段 -> 组件与风险说明)，聚焦存在RCE/CVE的组件: fastjson/Log4j(Log4Shell)/Shiro/XStream/CommonsCollections反序列化链/Struts2/SnakeYAML/XXE系/BouncyCastle/Netty等\nios_components: iOS组件识别表(标记串 -> 组件与风险说明)，含SSZipArchive(Zip-Slip)/OpenSSL/libxml等高危组件、AFNetworking/微信/极光等常见SDK与FLEX调试工具，按二进制strings内容匹配\nfilter_strs: 提取内容规则(正则)，默认覆盖常见协议地址、IPv4/IPv6 与本地回环服务\nfilter_no: 忽略规则(正则)，默认仅含保留地址段(0.x/广播地址/文档示例网段/::1)\nfilter_no_domains: 公共域名后缀表,命中 host 或其任意父域后缀即忽略(如 w3.org 覆盖 www.w3.org;bugly.qq.com 只覆盖自身及子域,不连坐 qq.com)。新增公共域名时写裸域名即可,无需 .* 前缀\nshell_vendors: Android加固统一特征库(厂商 -> {classes: application类名, so: so文件特征, assets: assets文件特征})；三路检测：① manifest application 类名先行判断(门控)，命中厂商后用该厂商文件特征确认；② 经验规则：应用包名在 dex 包结构中缺失即疑似加固(壳加密业务dex)，此时跨厂商扫签名定位；特征确认成功触发自动脱壳\nweb_file_suffix: web扫描的文件后缀(大小写不敏感)，含html/js/ts/vue/source map/css/服务端模板/配置文件(json/yaml/env等)与小程序文件(wxml/wxss)\nsniffer_filter: 网络嗅探忽略的文件后缀(静态资源/二进制:图片/字体/音视频/文档/压缩包/安装包等,共50+类,仅 -n 时生效)\nheaders: 用于配置自动下载过程中需要的请求头信息\ndata: 用于配置自动下载过程中需要的请求报文体\nmethod: 用于配置自动下载过程中需要的请求方法",
+        "lineStart": 375,
+        "truncated": false
+      },
+      {
+        "id": "code-29",
+        "language": "text",
+        "code": "方法1： 根据实际情况调整工作区config.toml中的规则信息\n方法2： 忽略资源文件",
+        "lineStart": 395,
+        "truncated": false
+      },
+      {
+        "id": "code-30",
+        "language": "text",
+        "code": "    \n    Android:\n        xposed模块： dexdump\n        frida模块： FRIDA-DEXDump\n        无Root脱壳：blackdex\n    iOS:\n        frida模块：\n            windows系统使用： frida-ipa-dump\n            MacOS系统使用：frida-ios-dump",
+        "lineStart": 403,
+        "truncated": false
+      },
+      {
+        "id": "code-31",
+        "language": "text",
+        "code": "1) 请检查输入的URL地址是否正确\n2）请检查网络是否存在问题或者在工作区配置文件config.toml中配置请求头信息(headers)、请求报文体(data)、请求方法(method)保存后重新再执行。",
+        "lineStart": 418,
+        "truncated": false
+      },
+      {
+        "id": "code-32",
+        "language": "text",
+        "code": "请将错误截图以及对应的APK文件提交至 https://github.com/kelvinBen/AppInfoScanner/issues，作者看到后会及时进行处理。",
+        "lineStart": 426,
+        "truncated": false
+      },
+      {
+        "id": "code-33",
+        "language": "text",
+        "code": "1. APP自定义组件添加\n\n如： fastjson的规则如下：\nAPP组件: fastjson com.alibaba.fastjson\n\n2. 需要进行搜索的字符串\n\n如：查询阿里的AK规则如下:\n字符串: \n阿里云AK .*accessKeyId.*\".*\"\n\n3. 需要搜索的web文件后缀名\n\n如：jsp文件的规则如下：\n网站： java语言 jsp\n\n4. Android壳规则\n如： 某数字公司的壳规则如下：\n壳：某数字公司 com.stub.StubApp\n",
+        "lineStart": 436,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

@@ -1,0 +1,161 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-presidentbeef-brakeman",
+    "slug": "presidentbeef-brakeman",
+    "fullName": "presidentbeef/brakeman",
+    "repositoryUrl": "https://github.com/presidentbeef/brakeman",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/presidentbeef/brakeman/main/README.md",
+      "bytes": 6833,
+      "truncated": false,
+      "content": "[![Brakeman Logo](http://brakemanscanner.org/images/logo_medium.png)](http://brakemanscanner.org/)\n\n[![Build Status](https://circleci.com/gh/presidentbeef/brakeman.svg?style=svg)](https://circleci.com/gh/presidentbeef/brakeman)\n[![Code Coverage](https://qlty.sh/gh/presidentbeef/projects/brakeman/coverage.svg)](https://qlty.sh/gh/presidentbeef/projects/brakeman)\n\n# Brakeman\n\nBrakeman is a static analysis tool which checks Ruby on Rails applications for security vulnerabilities.\n\n# Installation\n\nUsing RubyGems:\n\n    gem install brakeman\n\nUsing Bundler:\n\n```ruby\ngroup :development do\n  gem 'brakeman', require: false\nend\n```\n\nUsing Docker:\n\n    docker pull presidentbeef/brakeman\n\nUsing Docker to build from source:\n\n    git clone https://github.com/presidentbeef/brakeman.git\n    cd brakeman\n    docker build . -t brakeman\n\n# Usage\n\n#### Running locally\n\nFrom a Rails application's root directory:\n\n    brakeman\n\nOutside of Rails root:\n\n    brakeman /path/to/rails/application\n\n#### Running with Docker\n\nFrom a Rails application's root directory:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman\n\nWith a little nicer color:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman --color\n\nFor an HTML report:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman -o brakeman_results.html\n\nOutside of Rails root (note that the output file is relative to path/to/rails/application):\n\n    docker run -v 'path/to/rails/application':/code presidentbeef/brakeman -o brakeman_results.html\n\n# Compatibility\n\nBrakeman should work with any version of Rails from 2.3.x to 8.x.\n\nBrakeman can analyze code written with Ruby 2.0 syntax and newer, but requires at least Ruby 3.2.0 to run.\n\n# Basic Options\n\nFor a full list of options, use `brakeman --help` or see the [OPTIONS.md](OPTIONS.md) file.\n\nTo specify an output file for the results:\n\n    brakeman -o output_file\n\nThe output format is determined by the file extension or by using the `-f` option. Current options are: `text`, `html`, `tabs`, `json`, `junit`, `markdown`, `csv`, `codeclimate`, `github`, `sarif`, and `sonar`.\n\nMultiple output files can be specified:\n\n    brakeman -o output.html -o output.json\n\nTo output to both a file and to the console, with color:\n\n    brakeman --color -o /dev/stdout -o output.json\n\nTo suppress informational warnings and just output the report:\n\n    brakeman -q\n\nNote all Brakeman output except reports are sent to stderr, making it simple to redirect stdout to a file and just get the report.\n\nTo see all kinds of debugging information:\n\n    brakeman -d\n\nSpecific checks can be skipped, if desired. The name needs to be the correct case. For example, to skip looking for default routes (`DefaultRoutes`):\n\n    brakeman -x DefaultRoutes\n\nMultiple checks should be separated by a comma:\n\n    brakeman -x DefaultRoutes,Redirect\n\nTo do the opposite and only run a certain set of tests:\n\n    brakeman -t SQL,ValidationRegex\n\nIf Brakeman is running a bit slow, try\n\n    brakeman --faster\n\nThis will disable some features, but will probably be much faster (currently it is the same as `--skip-libs --no-branching`). *WARNING*: This may cause Brakeman to miss some vulnerabilities.\n\nBy default, Brakeman will return a non-zero exit code if any security warnings are found or scanning errors are encountered. To disable this:\n\n    brakeman --no-exit-on-warn --no-exit-on-error\n\nTo skip certain files or directories that Brakeman may have trouble parsing, use:\n\n    brakeman --skip-files file1,/path1/,path2/\n\nTo compare results of a scan with a previous scan, use the JSON output option and then:\n\n    brakeman --compare old_report.json\n\nThis will output JSON with two lists: one of fixed warnings and one of new warnings.\n\nBrakeman will ignore warnings if configured to do so. By default, it looks for a configuration file in `config/brakeman.ignore`.\nTo create and manage this file, use:\n\n    brakeman -I\n\nIf you want to temporarily see the warnings you ignored without affecting the exit code, use:\n\n    brakeman --show-ignored\n\n# Warning information\n\nSee [warning\\_types](docs/warning_types) for more information on the warnings reported by this tool.\n\n# Warning context\n\nThe HTML output format provides an excerpt from the original application source where a warning was triggered. Due to the processing done while looking for vulnerabilities, the source may not resemble the reported warning and reported line numbers may be slightly off. However, the context still provides a quick look into the code which raised the warning.\n\n# Confidence levels\n\nBrakeman assigns a confidence level to each warning. This provides a rough estimate of how certain the tool is that a given warning is actually a problem. Naturally, these ratings should not be taken as absolute truth.\n\nThere are three levels of confidence:\n\n + High - Either this is a simple warning (boolean value) or user input is very likely being used in unsafe ways.\n + Medium - This generally indicates an unsafe use of a variable, but the variable may or may not be user input.\n + Weak - Typically means user input was indirectly used in a potentially unsafe manner.\n\nTo only get warnings above a given confidence level:\n\n    brakeman -w3\n\nThe `-w` switch takes a number from 1 to 3, with 1 being low (all warnings) and 3 being high (only highest confidence warnings).\n\n# Configuration files\n\nBrakeman options can be stored and read from YAML files.\n\nTo simplify the process of writing a configuration file, the `-C` option will output the currently set options:\n\n```sh\n$ brakeman -C --skip-files plugins/\n---\n:skip_files:\n- plugins/\n```\n\nOptions passed in on the commandline have priority over configuration files.\n\nThe default config locations are `./config/brakeman.yml`, `~/.brakeman/config.yml`, and `/etc/brakeman/config.yml`\n\nThe `-c` option can be used to specify a configuration file to use.\n\n# Continuous Integration\n\nThere is a [plugin available](http://brakemanscanner.org/docs/jenkins/) for Jenkins/Hudson.\n\nFor even more continuous testing, try the [Guard plugin](https://github.com/guard/guard-brakeman).\n\nThere are a couple [GitHub Actions](https://github.com/marketplace?type=actions&query=brakeman) available.\n\n# Building\n\n    git clone git://github.com/presidentbeef/brakeman.git\n    cd brakeman\n    gem build brakeman.gemspec\n    gem install brakeman*.gem\n\n# Who is Using Brakeman?\n\n* [Code Climate](https://codeclimate.com/)\n* [GitHub](https://github.com/)\n* [Groupon](http://www.groupon.com/)\n* [New Relic](http://newrelic.com)\n* [Twitter](https://twitter.com/)\n\n[..and more!](http://brakemanscanner.org/brakeman_users)\n\n# Homepage/News\n\nWebsite: http://brakemanscanner.org/\n\nTwitter: https://twitter.com/brakeman\n\nChat: https://gitter.im/presidentbeef/brakeman\n\n# License\n\nBrakeman is free for non-commercial use.\n\nSee [COPYING](COPYING.md) for details.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/presidentbeef/brakeman/main/CONTRIBUTING.md",
+        "content": "## Copyright Assignment\n\nBy opening a pull request to https://github.com/presidentbeef/brakeman,\nyou agree to assign all rights to the code to Synopsys, Inc. under the [Brakeman Public Use License](LICENSE.md).\n\n## Submitting a Pull Request\n\nPull requests are welcome!\n\nPlease follow the typical GitHub flow:\n\n* Fork Brakeman\n* Clone locally `git clone your_new_fork`\n* Create a new branch `git checkout -b fix_some_broken_stuff`\n* Install gem dependencies `bundle install`\n* Add new tests\n* Make fixes, follow coding conventions of project\n* Run tests with `ruby test/test.rb` or just `rake` \n* Push your changes `git push origin fix_some_broken_stuff`\n* Go to *your* fork, click \"Submit pull request\"\n* Provide a description of the bug and fix\n* Submit!\n\n### Code Conventions\n\nThese are some code conventions to follow so your code fits into the rest of Brakeman.\n\n* Must use typical Ruby 2 space indentation\n* Must work with Ruby 2.4.0\n* Prefer to wrap lines near 80 characters but it's not a hard rule\n\n### Preparing Tests\n\nTests are very important to ensure fixes actually work, and to make it obvious what your changes are supposed to fix. They also protect against breaking features in the future.\n\n#### Run Tests\n\nTo run Brakeman tests:\n\n    ruby test/test.rb\n\nor\n\n    rake\n\nTo check test coverage, install `simplecov` before running tests. Then open `coverage/index.html` in a browser. For a correct report, run the tests from the root directory.\n\n#### Add a Test Case\n\nBrakeman has several Rails applications in the `test/apps` directory. Choose the one that best matches your situation and modify it to reproduce the issue. It is preferable to modify the application in such a way that the fewest existing tests are broken. In particular, the tests for \"expected number of reported warnings\" will probably change, but no other tests should. Unless the tests or expected behavior are broken.\n\nIn the `test/tests` directory, each application has its own set of tests. Most of these consist of `assert_warning` or `assert_no_warning`, which test for warnings generated by Brakeman.\n\nWhen adding a test for a false positive, use `assert_no_warning` so the expected behavior is clear.\n\n#### Generating Tests\n\nWriting the `assert_warning` tests can be tedious, especially in bulk. There is a tool which will convert Brakeman reports to tests in `tests/to_test.rb`. This file takes exactly the same options as Brakeman. This makes it easy to generate a smaller set of tests (as opposed to tests for every Brakeman warning, which probably already have tests).\n\nExample:\n\n```\nruby to_test.rb apps/rails2 -t Execute\n```\n\nwill generate some boilerplate and then a set of methods:\n\n```ruby\n#...\n \n  def test_command_injection_1\n    assert_warning :type => :warning,\n      :warning_type => \"Command Injection\",\n      :line => 34,\n      :message => /^Possible\\ command\\ injection/,\n      :confidence => 0,\n      :file => /home_controller\\.rb/\n  end\n\n\n  def test_command_injection_2\n    assert_warning :type => :warning,\n      :warning_type => \"Command Injection\",\n      :line => 36,\n      :message => /^Possible\\ command\\ injection/,\n      :confidence => 0,\n      :file => /home_controller\\.rb/\n  end\n#...\n```\n\nThe boilerplate is unnecessary unless you are adding a whole new test application.\n\nWhen adding a single test or set of tests, copy the tests from here, change the names to something descriptive, and you are done!\n\nNote that when adding an `assert_no_warning` test for false positives, you can still generate the test with the false positive, then change the assertion.\n",
+        "bytes": 3578,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/presidentbeef/brakeman/main/SECURITY.md",
+        "content": "# Security Policy\n\n## Supported Versions\n\nThe following versions are supported for security updates.\n\n| Version | Supported          |\n| ------- | ------------------ |\n| >= 4.4.0 | :white_check_mark:|\n| < 4.4.0 | :x:                |\n\n## Reporting a Vulnerability\n\nTo report a vulnerability, email security@brakeman.org.\n\nWe will work as quickly as possible to investigate and address the issue, if necessary.\n\nWe do not have a vulnerability reward program.\n",
+        "bytes": 458,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/presidentbeef/brakeman/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.\n\n## Our Standards\n\nExamples of behavior that contributes to creating a positive environment include:\n\n* Using welcoming and inclusive language\n* Being respectful of differing viewpoints and experiences\n* Gracefully accepting constructive criticism\n* Focusing on what is best for the community\n* Showing empathy towards other community members\n\nExamples of unacceptable behavior by participants include:\n\n* The use of sexualized language or imagery and unwelcome sexual attention or advances\n* Trolling, insulting/derogatory comments, and personal or political attacks\n* Public or private harassment\n* Publishing others' private information, such as a physical or electronic address, without explicit permission\n* Other conduct which could reasonably be considered inappropriate in a professional setting\n\n## Our Responsibilities\n\nProject maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.\n\nProject maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful.\n\n## Scope\n\nThis Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at conduct@brakeman.org. The project team will review and investigate all complaints, and will respond in a way that it deems appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.\n\nProject maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]\n\n[homepage]: http://contributor-covenant.org\n[version]: http://contributor-covenant.org/version/1/4/\n",
+        "bytes": 3217,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Brakeman",
+        "level": 1,
+        "markdown": "Brakeman is a static analysis tool which checks Ruby on Rails applications for security vulnerabilities.",
+        "plainText": "Brakeman is a static analysis tool which checks Ruby on Rails applications for security vulnerabilities."
+      },
+      {
+        "title": "Installation",
+        "level": 1,
+        "markdown": "Using RubyGems:\n\n    gem install brakeman\n\nUsing Bundler:\n\n```ruby\ngroup :development do\n  gem 'brakeman', require: false\nend\n```\n\nUsing Docker:\n\n    docker pull presidentbeef/brakeman\n\nUsing Docker to build from source:\n\n    git clone https://github.com/presidentbeef/brakeman.git\n    cd brakeman\n    docker build . -t brakeman",
+        "plainText": "Using RubyGems: gem install brakeman Using Bundler: ruby group :development do gem 'brakeman', require: false end Using Docker: docker pull presidentbeef/brakeman Using Docker to build from source: git clone https://github.com/presidentbeef/brakeman.git cd brakeman docker build . -t brakeman"
+      },
+      {
+        "title": "Usage",
+        "level": 1,
+        "markdown": "#### Running locally\n\nFrom a Rails application's root directory:\n\n    brakeman\n\nOutside of Rails root:\n\n    brakeman /path/to/rails/application\n\n#### Running with Docker\n\nFrom a Rails application's root directory:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman\n\nWith a little nicer color:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman --color\n\nFor an HTML report:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman -o brakeman_results.html\n\nOutside of Rails root (note that the output file is relative to path/to/rails/application):\n\n    docker run -v 'path/to/rails/application':/code presidentbeef/brakeman -o brakeman_results.html",
+        "plainText": "#### Running locally From a Rails application's root directory: brakeman Outside of Rails root: brakeman /path/to/rails/application #### Running with Docker From a Rails application's root directory: docker run -v \"$(pwd)\":/code presidentbeef/brakeman With a little nicer color: docker run -v \"$(pwd)\":/code presidentbeef/brakeman --color For an HTML report: docker run -v \"$(pwd)\":/code presidentbeef/brakeman -o brakeman_results.html Outside of Rails root (note that the output file is relative to path/to/rails/application): docker run -v 'path/to/rails/application':/code presidentbeef/brakeman -o brakeman_results.html"
+      },
+      {
+        "title": "Running locally",
+        "level": 4,
+        "markdown": "From a Rails application's root directory:\n\n    brakeman\n\nOutside of Rails root:\n\n    brakeman /path/to/rails/application",
+        "plainText": "From a Rails application's root directory: brakeman Outside of Rails root: brakeman /path/to/rails/application"
+      },
+      {
+        "title": "Running with Docker",
+        "level": 4,
+        "markdown": "From a Rails application's root directory:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman\n\nWith a little nicer color:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman --color\n\nFor an HTML report:\n\n    docker run -v \"$(pwd)\":/code presidentbeef/brakeman -o brakeman_results.html\n\nOutside of Rails root (note that the output file is relative to path/to/rails/application):\n\n    docker run -v 'path/to/rails/application':/code presidentbeef/brakeman -o brakeman_results.html",
+        "plainText": "From a Rails application's root directory: docker run -v \"$(pwd)\":/code presidentbeef/brakeman With a little nicer color: docker run -v \"$(pwd)\":/code presidentbeef/brakeman --color For an HTML report: docker run -v \"$(pwd)\":/code presidentbeef/brakeman -o brakeman_results.html Outside of Rails root (note that the output file is relative to path/to/rails/application): docker run -v 'path/to/rails/application':/code presidentbeef/brakeman -o brakeman_results.html"
+      },
+      {
+        "title": "Compatibility",
+        "level": 1,
+        "markdown": "Brakeman should work with any version of Rails from 2.3.x to 8.x.\n\nBrakeman can analyze code written with Ruby 2.0 syntax and newer, but requires at least Ruby 3.2.0 to run.",
+        "plainText": "Brakeman should work with any version of Rails from 2.3.x to 8.x. Brakeman can analyze code written with Ruby 2.0 syntax and newer, but requires at least Ruby 3.2.0 to run."
+      },
+      {
+        "title": "Basic Options",
+        "level": 1,
+        "markdown": "For a full list of options, use `brakeman --help` or see the [OPTIONS.md](OPTIONS.md) file.\n\nTo specify an output file for the results:\n\n    brakeman -o output_file\n\nThe output format is determined by the file extension or by using the `-f` option. Current options are: `text`, `html`, `tabs`, `json`, `junit`, `markdown`, `csv`, `codeclimate`, `github`, `sarif`, and `sonar`.\n\nMultiple output files can be specified:\n\n    brakeman -o output.html -o output.json\n\nTo output to both a file and to the console, with color:\n\n    brakeman --color -o /dev/stdout -o output.json\n\nTo suppress informational warnings and just output the report:\n\n    brakeman -q\n\nNote all Brakeman output except reports are sent to stderr, making it simple to redirect stdout to a file and just get the report.\n\nTo see all kinds of debugging information:\n\n    brakeman -d\n\nSpecific checks can be skipped, if desired. The name needs to be the correct case. For example, to skip looking for default routes (`DefaultRoutes`):\n\n    brakeman -x DefaultRoutes\n\nMultiple checks should be separated by a comma:\n\n    brakeman -x DefaultRoutes,Redirect\n\nTo do the opposite and only run a certain set of tests:\n\n    brakeman -t SQL,ValidationRegex\n\nIf Brakeman is running a bit slow, try\n\n    brakeman --faster\n\nThis will disable some features, but will probably be much faster (currently it is the same as `--skip-libs --no-branching`). *WARNING*: This may cause Brakeman to miss some vulnerabilities.\n\nBy default, Brakeman will return a non-zero exit code if any security warnings are found or scanning errors are encountered. To disable this:\n\n    brakeman --no-exit-on-warn --no-exit-on-error\n\nTo skip certain files or directories that Brakeman may have trouble parsing, use:\n\n    brakeman --skip-files file1,/path1/,path2/\n\nTo compare results of a scan with a previous scan, use the JSON output option and then:\n\n    brakeman --compare old_report.json\n\nThis will output JSON with two lists: one of fixed warnings and one of new warnings.\n\nBrakeman will ignore warnings if configured to do so. By default, it looks for a configuration file in `config/brakeman.ignore`.\nTo create and manage this file, use:\n\n    brakeman -I\n\nIf you want to temporarily see the warnings you ignored without affecting the exit code, use:\n\n    brakeman --show-ignored",
+        "plainText": "For a full list of options, use brakeman --help or see the OPTIONS.md file. To specify an output file for the results: brakeman -o output_file The output format is determined by the file extension or by using the -f option. Current options are: text, html, tabs, json, junit, markdown, csv, codeclimate, github, sarif, and sonar. Multiple output files can be specified: brakeman -o output.html -o output.json To output to both a file and to the console, with color: brakeman --color -o /dev/stdout -o output.json To suppress informational warnings and just output the report: brakeman -q Note all Brakeman output except reports are sent to stderr, making it simple to redirect stdout to a file and just get the report. To see all kinds of debugging information: brakeman -d Specific checks can be skipped, if desired. The name needs to be the correct case. For example, to skip looking for default routes (DefaultRoutes): brakeman -x DefaultRoutes Multiple checks should be separated by a comma: brakeman -x DefaultRoutes,Redirect To do the opposite and only run a certain set of tests: brakeman -t SQL,ValidationRegex If Brakeman is running a bit slow, try brakeman --faster This will disable some features, but will probably be much faster (currently it is the same as --skip-libs --no-branching). *WARNING*: This may cause Brakeman to miss some vulnerabilities. By default, Brakeman will return a non-zero exit code if any security warnings are found or scanning errors are encountered. To disable this: brakeman --no-exit-on-warn --no-exit-on-error To skip certain files or directories that Brakeman may have trouble parsing, use: brakeman --skip-files file1,/path1/,path2/ To compare results of a scan with a previous scan, use the JSON output option and then: brakeman --compare old_report.json This will output JSON with two lists: one of fixed warnings and one of new warnings. Brakeman will ignore warnings if configured to do so. By default, it looks for a configuration file in config/brakeman.ignore. To create and manage this file, use: brakeman -I If you want to temporarily see the warnings you ignored without affecting the exit code, use: brakeman --show-ignored"
+      },
+      {
+        "title": "Warning information",
+        "level": 1,
+        "markdown": "See [warning\\_types](docs/warning_types) for more information on the warnings reported by this tool.",
+        "plainText": "See warning\\_types for more information on the warnings reported by this tool."
+      },
+      {
+        "title": "Warning context",
+        "level": 1,
+        "markdown": "The HTML output format provides an excerpt from the original application source where a warning was triggered. Due to the processing done while looking for vulnerabilities, the source may not resemble the reported warning and reported line numbers may be slightly off. However, the context still provides a quick look into the code which raised the warning.",
+        "plainText": "The HTML output format provides an excerpt from the original application source where a warning was triggered. Due to the processing done while looking for vulnerabilities, the source may not resemble the reported warning and reported line numbers may be slightly off. However, the context still provides a quick look into the code which raised the warning."
+      },
+      {
+        "title": "Confidence levels",
+        "level": 1,
+        "markdown": "Brakeman assigns a confidence level to each warning. This provides a rough estimate of how certain the tool is that a given warning is actually a problem. Naturally, these ratings should not be taken as absolute truth.\n\nThere are three levels of confidence:\n\n + High - Either this is a simple warning (boolean value) or user input is very likely being used in unsafe ways.\n + Medium - This generally indicates an unsafe use of a variable, but the variable may or may not be user input.\n + Weak - Typically means user input was indirectly used in a potentially unsafe manner.\n\nTo only get warnings above a given confidence level:\n\n    brakeman -w3\n\nThe `-w` switch takes a number from 1 to 3, with 1 being low (all warnings) and 3 being high (only highest confidence warnings).",
+        "plainText": "Brakeman assigns a confidence level to each warning. This provides a rough estimate of how certain the tool is that a given warning is actually a problem. Naturally, these ratings should not be taken as absolute truth. There are three levels of confidence: + High - Either this is a simple warning (boolean value) or user input is very likely being used in unsafe ways. + Medium - This generally indicates an unsafe use of a variable, but the variable may or may not be user input. + Weak - Typically means user input was indirectly used in a potentially unsafe manner. To only get warnings above a given confidence level: brakeman -w3 The -w switch takes a number from 1 to 3, with 1 being low (all warnings) and 3 being high (only highest confidence warnings)."
+      },
+      {
+        "title": "Configuration files",
+        "level": 1,
+        "markdown": "Brakeman options can be stored and read from YAML files.\n\nTo simplify the process of writing a configuration file, the `-C` option will output the currently set options:\n\n```sh\n$ brakeman -C --skip-files plugins/\n---\n:skip_files:\n- plugins/\n```\n\nOptions passed in on the commandline have priority over configuration files.\n\nThe default config locations are `./config/brakeman.yml`, `~/.brakeman/config.yml`, and `/etc/brakeman/config.yml`\n\nThe `-c` option can be used to specify a configuration file to use.",
+        "plainText": "Brakeman options can be stored and read from YAML files. To simplify the process of writing a configuration file, the -C option will output the currently set options: sh $ brakeman -C --skip-files plugins/ --- :skip_files: - plugins/ Options passed in on the commandline have priority over configuration files. The default config locations are ./config/brakeman.yml, ~/.brakeman/config.yml, and /etc/brakeman/config.yml The -c option can be used to specify a configuration file to use."
+      },
+      {
+        "title": "Continuous Integration",
+        "level": 1,
+        "markdown": "There is a [plugin available](http://brakemanscanner.org/docs/jenkins/) for Jenkins/Hudson.\n\nFor even more continuous testing, try the [Guard plugin](https://github.com/guard/guard-brakeman).\n\nThere are a couple [GitHub Actions](https://github.com/marketplace?type=actions&query=brakeman) available.",
+        "plainText": "There is a plugin available for Jenkins/Hudson. For even more continuous testing, try the Guard plugin. There are a couple GitHub Actions available."
+      },
+      {
+        "title": "Building",
+        "level": 1,
+        "markdown": "git clone git://github.com/presidentbeef/brakeman.git\n    cd brakeman\n    gem build brakeman.gemspec\n    gem install brakeman*.gem",
+        "plainText": "git clone git://github.com/presidentbeef/brakeman.git cd brakeman gem build brakeman.gemspec gem install brakeman*.gem"
+      },
+      {
+        "title": "Who is Using Brakeman?",
+        "level": 1,
+        "markdown": "* [Code Climate](https://codeclimate.com/)\n* [GitHub](https://github.com/)\n* [Groupon](http://www.groupon.com/)\n* [New Relic](http://newrelic.com)\n* [Twitter](https://twitter.com/)\n\n[..and more!](http://brakemanscanner.org/brakeman_users)",
+        "plainText": "* Code Climate * GitHub * Groupon * New Relic * Twitter ..and more!"
+      },
+      {
+        "title": "Homepage/News",
+        "level": 1,
+        "markdown": "Website: http://brakemanscanner.org/\n\nTwitter: https://twitter.com/brakeman\n\nChat: https://gitter.im/presidentbeef/brakeman",
+        "plainText": "Website: http://brakemanscanner.org/ Twitter: https://twitter.com/brakeman Chat: https://gitter.im/presidentbeef/brakeman"
+      },
+      {
+        "title": "License",
+        "level": 1,
+        "markdown": "Brakeman is free for non-commercial use.\n\nSee [COPYING](COPYING.md) for details.",
+        "plainText": "Brakeman is free for non-commercial use. See COPYING for details."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "ruby",
+        "code": "group :development do\n  gem 'brakeman', require: false\nend",
+        "lineStart": 19,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "$ brakeman -C --skip-files plugins/\n---\n:skip_files:\n- plugins/",
+        "lineStart": 170,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

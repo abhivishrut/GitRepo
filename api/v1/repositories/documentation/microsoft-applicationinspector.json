@@ -1,0 +1,213 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-microsoft-applicationinspector",
+    "slug": "microsoft-applicationinspector",
+    "fullName": "microsoft/ApplicationInspector",
+    "repositoryUrl": "https://github.com/microsoft/ApplicationInspector",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/microsoft/ApplicationInspector/main/README.md",
+      "bytes": 8318,
+      "truncated": false,
+      "content": "# Introduction\n\n![CodeQL](https://github.com/microsoft/ApplicationInspector/workflows/CodeQL/badge.svg) \n[![Nuget](https://img.shields.io/nuget/v/Microsoft.CST.ApplicationInspector.Cli)](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/) \n[![Nuget](https://img.shields.io/nuget/dt/Microsoft.CST.ApplicationInspector.Cli)](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/)\n\nMicrosoft Application Inspector is a software source code characterization tool that helps **identify coding features of\nfirst or third party software components** based on well-known library/API calls and is helpful in security and\nnon-security use cases. It uses hundreds of rules and regex patterns to surface interesting characteristics of source\ncode to aid in determining **what the software is** or **what it does** from what file operations it uses, encryption,\nshell operations, cloud API's, frameworks and more and has received industry attention as a new and valuable\ncontribution to OSS\non [ZDNet](https://www.zdnet.com/article/microsoft-application-inspector-is-now-open-source-so-use-it-to-test-code-security/\n), [SecurityWeek](https://www.securityweek.com/microsoft-introduces-free-source-code-analyzer)\n, [CSOOnline](https://www.csoonline.com/article/3514732/microsoft-s-offers-application-inspector-to-probe-untrusted-open-source-code.html)\n, [Linux.com/news](https://www.linux.com/news/microsoft-application-inspector-is-now-open-source-so-use-it-to-test-code-security/)\n, [HelpNetSecurity](https://www.helpnetsecurity.com/2020/01/17/microsoft-application-inspector/\n), Twitter and more and was first featured\non [Microsoft.com](https://www.microsoft.com/security/blog/2020/01/16/introducing-microsoft-application-inspector/).\n\nApplication Inspector is different from traditional static analysis tools in that it doesn't attempt to identify \"good\"\nor \"bad\" patterns; it simply reports what it finds against a set of over 400 rule patterns for feature detection\nincluding features that impact security such as the use of cryptography and more. This can be extremely helpful in\nreducing the time needed to determine what Open Source or other components do by examining the source directly rather\nthan trusting to limited documentation or recommendations.\n\nThe tool supports scanning various programming languages including C, C++, C#, Java, JavaScript, HTML, Python,\nObjective-C, Go, Ruby, PowerShell\nand [more](https://github.com/microsoft/ApplicationInspector/wiki/3.4-Applies_to-(languages)) and can scan projects with\nmixed language files. It supports generating results in HTML, JSON and text output formats with the **default being an\nHTML report** similar to the one shown here.\n\n![appinspector-Features](https://user-images.githubusercontent.com/47648296/72893326-9c82c700-3ccd-11ea-8944-9831ea17f3e0.png)\n\nBe sure to see our complete project wiki page https://Github.com/Microsoft/ApplicationInspector/wiki for additional\ninformation and help.\n\n# Quick Start\n\n## Obtain Application Inspector\n\n### .NET Tool (recommended)\n\n- Download and install the .NET 6 [SDK](https://dotnet.microsoft.com/download/)\n- Run `dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI`\n\nSee more in the [wiki](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)\n\n### Platform Dependent Binary\n\n- Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the\n  Assets section\n  of the [Releases](https://github.com/microsoft/ApplicationInspector/releases).\n\n## Run Application Inspector\n\n- Nuget Tool: `appinspector analyze -s path/to/src`.\n- Platform Specific: `applicationinspector.cli.exe analyze -s path/to/src`\n\n# Goals\n\nMicrosoft Application Inspector helps you in securing your applications from start to deployment.\n\n**Design Choices** - Enables you to choose which components meet your needs with a smaller footprint of unnecessary or\nunknowns features for keeping your application attack surface smaller as well as help to verify expected ones i.e.\nindustry standard crypto only.\n\n**Identifying Feature Deltas** - Detects changes between component versions which can be critical for detecting\ninjection of backdoors.\n\n**Automating Security Compliance Checks** - Use to identify components with features that require additional security\nscrutiny, approval or SDL compliance as part of your build pipeline or create a repository of metadata regarding all of\nyour enterprise application.\n\n# Contribute\n\nWe have a strong default starting base of Rules for feature detection. But there are many feature identification\npatterns yet to be defined and we invite you to **submit ideas** on what you want to see or take a crack at defining a\nfew. This is a chance to literally impact the open source ecosystem helping provide a tool that everyone can use. See\nthe [Rules](https://github.com/microsoft/ApplicationInspector/wiki/3.-Understanding-Rules) section of the wiki for more.\n\n# Official Releases\n\nApplication Inspector is in GENERAL AUDIENCE release status. Your feedback is important to us. If you're interested in\ncontributing, please review the CONTRIBUTING.md.\n\nApplication Inspector is available as a command line tool or NuGet package and is supported on Windows, Linux, or MacOS.\n\nPlatform specific binaries of the ApplicationInspector CLI are available on our\nGitHub [releases page](https://github.com/microsoft/ApplicationInspector/releases).\n\nThe C# library is available on NuGet\nas [Microsoft.CST.ApplicationInspector.Commands](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.Commands/)\n.\n\nThe .NET Global Tool is available on NuGet\nas [Microsoft.CST.ApplicationInspector.CLI](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/).\n\nIf you use the .NET Core version, you will need to have .NET 6.0 or later installed. See\nthe [JustRunIt.md](https://github.com/microsoft/ApplicationInspector/blob/master/JustRunIt.md)\nor [Build.md](https://github.com/microsoft/ApplicationInspector/blob/master/BUILD.md) files for more.\n\n# CLI Usage Information\n\n```\n> appinspector --help\nApplicationInspector.CLI 1.8.4-beta+976ee3cdd1\nc Microsoft Corporation. All rights reserved.\n\n  analyze        Inspect source directory/file/compressed file (.tgz|zip)\n                 against defined characteristics\n\n  tagdiff        Compares unique tag values between two source paths\n\n  exporttags     Export the list of tags associated with the specified rules.\n                 Does not scan source code.\n\n  verifyrules    Verify custom rules syntax is valid\n\n  packrules      Combine multiple rule files into one file for ease in\n                 distribution\n\n  help           Display more information on a specific command.\n\n  version        Display version information.\n```\n\n## Examples:\n\n### Command Help\n\nTo get help for a specific command run `appinspector <command> --help`.\n\n### Analyze Command\n\nThe Analyze Command is the workhorse of Application Inspector.\n\n#### Simple Default Analyze\n\nThis will produce an output.html of the analysis in the current directory using default arguments and rules.\n\n```\nappinspector analyze -s path/to/files\n```\n\n#### Output Sarif\n\n```\nappinspector analyze -s path/to/files -f sarif -o output.sarif\n```\n\n#### Output Markdown\n\nThis will create a markdown output suitable for CI environments with a summary of key features.\n\n```\nappinspector analyze -s path/to/files -f markdown -o report.md\n```\n\n#### Excluding Files using Globs\n\nThis will create a json output named data.json of the analysis in the current directory, excluding all files in `test`\nand `.git` folders using the provided glob patterns.\n\n```\nappinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**\n```\n\n### Additional Usage Information\nFor additional help on use of the console interface\nsee [CLI Usage](https://github.com/microsoft/ApplicationInspector/wiki/1.-CLI-Usage).\n\nFor help using the NuGet package\nsee [NuGet Support](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)\n\n# Build Instructions\n\nSee [build.md](https://github.com/microsoft/ApplicationInspector/blob/main/BUILD.md)\n\n## Privacy\n\nUsage of this application is governed by the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/microsoft/ApplicationInspector/main/CONTRIBUTING.md",
+        "content": "# Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to\nagree to a Contributor License Agreement (CLA) declaring that you have the right to,\nand actually do, grant us the rights to use your contribution. For details, visit\nhttps://cla.microsoft.com.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need\nto provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the\ninstructions provided by the bot. You will only need to do this once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\nFor more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)\nor contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.",
+        "bytes": 920,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/microsoft/ApplicationInspector/main/SECURITY.md",
+        "content": "## Security\r\n\r\nMicrosoft takes the security of our software products and services seriously, which includes all source code repositories managed through our GitHub organizations, which include [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), and [many more](https://opensource.microsoft.com/).\r\n\r\nIf you believe you have found a security vulnerability in any Microsoft-owned repository that meets Microsoft's [definition](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)) of a security vulnerability, please report it to us as described below.\r\n\r\n## Reporting Security Issues\r\n\r\n**Please do not report security vulnerabilities through public GitHub issues.**\r\n\r\nInstead, please report them to the Microsoft Security Response Center (MSRC) at [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).\r\n\r\nIf you prefer to submit without logging in, send email to [secure@microsoft.com](mailto:secure@microsoft.com).  If possible, encrypt your message with our PGP key; please download it from the the [Microsoft Security Response Center PGP Key page](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).\r\n\r\nYou should receive a response within 24 hours. If for some reason you do not, please follow up via email to ensure we received your original message. Additional information can be found at [microsoft.com/msrc](https://www.microsoft.com/msrc). \r\n\r\nPlease include the requested information listed below (as much as you can provide) to help us better understand the nature and scope of the possible issue:\r\n\r\n  * Type of issue (e.g. buffer overflow, SQL injection, cross-site scripting, etc.)\r\n  * Full paths of source file(s) related to the manifestation of the issue\r\n  * The location of the affected source code (tag/branch/commit or direct URL)\r\n  * Any special configuration required to reproduce the issue\r\n  * Step-by-step instructions to reproduce the issue\r\n  * Proof-of-concept or exploit code (if possible)\r\n  * Impact of the issue, including how an attacker might exploit the issue\r\n\r\nThis information will help us triage your report more quickly.\r\n\r\nIf you are reporting for a bug bounty, more complete reports can contribute to a higher bounty award. Please visit our [Microsoft Bug Bounty Program](https://microsoft.com/msrc/bounty) page for more details about our active programs.\r\n\r\n## Preferred Languages\r\n\r\nWe prefer all communications to be in English.\r\n\r\n## Policy\r\n\r\nMicrosoft follows the principle of [Coordinated Vulnerability Disclosure](https://www.microsoft.com/en-us/msrc/cvd).\r\n",
+        "bytes": 2714,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/microsoft/ApplicationInspector/main/CODE_OF_CONDUCT.md",
+        "content": "# Microsoft Open Source Code of Conduct\r\n\r\nThis project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\r\n\r\nResources:\r\n\r\n- [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)\r\n- [Microsoft Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)\r\n- Contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with questions or concerns\r\n",
+        "bytes": 453,
+        "truncated": false
+      },
+      {
+        "path": "SUPPORT.md",
+        "url": "https://raw.githubusercontent.com/microsoft/ApplicationInspector/main/SUPPORT.md",
+        "content": "## Getting Help\n\nThis project uses GitHub issues to track bugs and take feature requests. Please \nsearch for existing issues before filing new ones to avoid duplicates. To\nopen a new issue, click on [Issues](https://github.com/microsoft/ApplicationInspector/issues)\nand then [New issue](https://github.com/microsoft/ApplicationInspector/issues/new/choose).\n\nIf you need help in how to use this project, please review our [Wiki](https://github.com/microsoft/ApplicationInspector/wiki)\nbefore opening an issue.\n\n## Security Issues\n\nIf you discover a security vulnerability in this project, please see [SECURITY.md](https://github.com/Microsoft/ApplicationInspector/SECURITY.md) for information on how to report it privately.\n\n## Microsoft Support Policy\n\nSupport for this project is limited to the resources listed above.\n",
+        "bytes": 820,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "level": 1,
+        "markdown": "![CodeQL](https://github.com/microsoft/ApplicationInspector/workflows/CodeQL/badge.svg) \n[![Nuget](https://img.shields.io/nuget/v/Microsoft.CST.ApplicationInspector.Cli)](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/) \n[![Nuget](https://img.shields.io/nuget/dt/Microsoft.CST.ApplicationInspector.Cli)](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/)\n\nMicrosoft Application Inspector is a software source code characterization tool that helps **identify coding features of\nfirst or third party software components** based on well-known library/API calls and is helpful in security and\nnon-security use cases. It uses hundreds of rules and regex patterns to surface interesting characteristics of source\ncode to aid in determining **what the software is** or **what it does** from what file operations it uses, encryption,\nshell operations, cloud API's, frameworks and more and has received industry attention as a new and valuable\ncontribution to OSS\non [ZDNet](https://www.zdnet.com/article/microsoft-application-inspector-is-now-open-source-so-use-it-to-test-code-security/\n), [SecurityWeek](https://www.securityweek.com/microsoft-introduces-free-source-code-analyzer)\n, [CSOOnline](https://www.csoonline.com/article/3514732/microsoft-s-offers-application-inspector-to-probe-untrusted-open-source-code.html)\n, [Linux.com/news](https://www.linux.com/news/microsoft-application-inspector-is-now-open-source-so-use-it-to-test-code-security/)\n, [HelpNetSecurity](https://www.helpnetsecurity.com/2020/01/17/microsoft-application-inspector/\n), Twitter and more and was first featured\non [Microsoft.com](https://www.microsoft.com/security/blog/2020/01/16/introducing-microsoft-application-inspector/).\n\nApplication Inspector is different from traditional static analysis tools in that it doesn't attempt to identify \"good\"\nor \"bad\" patterns; it simply reports what it finds against a set of over 400 rule patterns for feature detection\nincluding features that impact security such as the use of cryptography and more. This can be extremely helpful in\nreducing the time needed to determine what Open Source or other components do by examining the source directly rather\nthan trusting to limited documentation or recommendations.\n\nThe tool supports scanning various programming languages including C, C++, C#, Java, JavaScript, HTML, Python,\nObjective-C, Go, Ruby, PowerShell\nand [more](https://github.com/microsoft/ApplicationInspector/wiki/3.4-Applies_to-(languages)) and can scan projects with\nmixed language files. It supports generating results in HTML, JSON and text output formats with the **default being an\nHTML report** similar to the one shown here.\n\n![appinspector-Features](https://user-images.githubusercontent.com/47648296/72893326-9c82c700-3ccd-11ea-8944-9831ea17f3e0.png)\n\nBe sure to see our complete project wiki page https://Github.com/Microsoft/ApplicationInspector/wiki for additional\ninformation and help.",
+        "plainText": "Microsoft Application Inspector is a software source code characterization tool that helps **identify coding features of first or third party software components** based on well-known library/API calls and is helpful in security and non-security use cases. It uses hundreds of rules and regex patterns to surface interesting characteristics of source code to aid in determining **what the software is** or **what it does** from what file operations it uses, encryption, shell operations, cloud API's, frameworks and more and has received industry attention as a new and valuable contribution to OSS on ZDNet, SecurityWeek , CSOOnline , Linux.com/news , HelpNetSecurity, Twitter and more and was first featured on Microsoft.com. Application Inspector is different from traditional static analysis tools in that it doesn't attempt to identify \"good\" or \"bad\" patterns; it simply reports what it finds against a set of over 400 rule patterns for feature detection including features that impact security such as the use of cryptography and more. This can be extremely helpful in reducing the time needed to determine what Open Source or other components do by examining the source directly rather than trusting to limited documentation or recommendations. The tool supports scanning various programming languages including C, C++, C#, Java, JavaScript, HTML, Python, Objective-C, Go, Ruby, PowerShell and more) and can scan projects with mixed language files. It supports generating results in HTML, JSON and text output formats with the **default being an HTML report** similar to the one shown here. Be sure to see our complete project wiki page https://Github.com/Microsoft/ApplicationInspector/wiki for additional information and help."
+      },
+      {
+        "title": "Quick Start",
+        "level": 1,
+        "markdown": "## Obtain Application Inspector\n\n### .NET Tool (recommended)\n\n- Download and install the .NET 6 [SDK](https://dotnet.microsoft.com/download/)\n- Run `dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI`\n\nSee more in the [wiki](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)\n\n### Platform Dependent Binary\n\n- Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the\n  Assets section\n  of the [Releases](https://github.com/microsoft/ApplicationInspector/releases).\n\n## Run Application Inspector\n\n- Nuget Tool: `appinspector analyze -s path/to/src`.\n- Platform Specific: `applicationinspector.cli.exe analyze -s path/to/src`",
+        "plainText": "## Obtain Application Inspector ### .NET Tool (recommended) - Download and install the .NET 6 SDK - Run dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI See more in the wiki ### Platform Dependent Binary - Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the Assets section of the Releases. ## Run Application Inspector - Nuget Tool: appinspector analyze -s path/to/src. - Platform Specific: applicationinspector.cli.exe analyze -s path/to/src"
+      },
+      {
+        "title": "Obtain Application Inspector",
+        "level": 2,
+        "markdown": "### .NET Tool (recommended)\n\n- Download and install the .NET 6 [SDK](https://dotnet.microsoft.com/download/)\n- Run `dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI`\n\nSee more in the [wiki](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)\n\n### Platform Dependent Binary\n\n- Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the\n  Assets section\n  of the [Releases](https://github.com/microsoft/ApplicationInspector/releases).",
+        "plainText": "### .NET Tool (recommended) - Download and install the .NET 6 SDK - Run dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI See more in the wiki ### Platform Dependent Binary - Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the Assets section of the Releases."
+      },
+      {
+        "title": ".NET Tool (recommended)",
+        "level": 3,
+        "markdown": "- Download and install the .NET 6 [SDK](https://dotnet.microsoft.com/download/)\n- Run `dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI`\n\nSee more in the [wiki](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)",
+        "plainText": "- Download and install the .NET 6 SDK - Run dotnet tool install --global Microsoft.CST.ApplicationInspector.CLI See more in the wiki"
+      },
+      {
+        "title": "Platform Dependent Binary",
+        "level": 3,
+        "markdown": "- Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the\n  Assets section\n  of the [Releases](https://github.com/microsoft/ApplicationInspector/releases).",
+        "plainText": "- Download Application Inspector by selecting the pre-built package for the operating system of choice shown under the Assets section of the Releases."
+      },
+      {
+        "title": "Run Application Inspector",
+        "level": 2,
+        "markdown": "- Nuget Tool: `appinspector analyze -s path/to/src`.\n- Platform Specific: `applicationinspector.cli.exe analyze -s path/to/src`",
+        "plainText": "- Nuget Tool: appinspector analyze -s path/to/src. - Platform Specific: applicationinspector.cli.exe analyze -s path/to/src"
+      },
+      {
+        "title": "Goals",
+        "level": 1,
+        "markdown": "Microsoft Application Inspector helps you in securing your applications from start to deployment.\n\n**Design Choices** - Enables you to choose which components meet your needs with a smaller footprint of unnecessary or\nunknowns features for keeping your application attack surface smaller as well as help to verify expected ones i.e.\nindustry standard crypto only.\n\n**Identifying Feature Deltas** - Detects changes between component versions which can be critical for detecting\ninjection of backdoors.\n\n**Automating Security Compliance Checks** - Use to identify components with features that require additional security\nscrutiny, approval or SDL compliance as part of your build pipeline or create a repository of metadata regarding all of\nyour enterprise application.",
+        "plainText": "Microsoft Application Inspector helps you in securing your applications from start to deployment. **Design Choices** - Enables you to choose which components meet your needs with a smaller footprint of unnecessary or unknowns features for keeping your application attack surface smaller as well as help to verify expected ones i.e. industry standard crypto only. **Identifying Feature Deltas** - Detects changes between component versions which can be critical for detecting injection of backdoors. **Automating Security Compliance Checks** - Use to identify components with features that require additional security scrutiny, approval or SDL compliance as part of your build pipeline or create a repository of metadata regarding all of your enterprise application."
+      },
+      {
+        "title": "Contribute",
+        "level": 1,
+        "markdown": "We have a strong default starting base of Rules for feature detection. But there are many feature identification\npatterns yet to be defined and we invite you to **submit ideas** on what you want to see or take a crack at defining a\nfew. This is a chance to literally impact the open source ecosystem helping provide a tool that everyone can use. See\nthe [Rules](https://github.com/microsoft/ApplicationInspector/wiki/3.-Understanding-Rules) section of the wiki for more.",
+        "plainText": "We have a strong default starting base of Rules for feature detection. But there are many feature identification patterns yet to be defined and we invite you to **submit ideas** on what you want to see or take a crack at defining a few. This is a chance to literally impact the open source ecosystem helping provide a tool that everyone can use. See the Rules section of the wiki for more."
+      },
+      {
+        "title": "Official Releases",
+        "level": 1,
+        "markdown": "Application Inspector is in GENERAL AUDIENCE release status. Your feedback is important to us. If you're interested in\ncontributing, please review the CONTRIBUTING.md.\n\nApplication Inspector is available as a command line tool or NuGet package and is supported on Windows, Linux, or MacOS.\n\nPlatform specific binaries of the ApplicationInspector CLI are available on our\nGitHub [releases page](https://github.com/microsoft/ApplicationInspector/releases).\n\nThe C# library is available on NuGet\nas [Microsoft.CST.ApplicationInspector.Commands](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.Commands/)\n.\n\nThe .NET Global Tool is available on NuGet\nas [Microsoft.CST.ApplicationInspector.CLI](https://www.nuget.org/packages/Microsoft.CST.ApplicationInspector.CLI/).\n\nIf you use the .NET Core version, you will need to have .NET 6.0 or later installed. See\nthe [JustRunIt.md](https://github.com/microsoft/ApplicationInspector/blob/master/JustRunIt.md)\nor [Build.md](https://github.com/microsoft/ApplicationInspector/blob/master/BUILD.md) files for more.",
+        "plainText": "Application Inspector is in GENERAL AUDIENCE release status. Your feedback is important to us. If you're interested in contributing, please review the CONTRIBUTING.md. Application Inspector is available as a command line tool or NuGet package and is supported on Windows, Linux, or MacOS. Platform specific binaries of the ApplicationInspector CLI are available on our GitHub releases page. The C# library is available on NuGet as Microsoft.CST.ApplicationInspector.Commands . The .NET Global Tool is available on NuGet as Microsoft.CST.ApplicationInspector.CLI. If you use the .NET Core version, you will need to have .NET 6.0 or later installed. See the JustRunIt.md or Build.md files for more."
+      },
+      {
+        "title": "CLI Usage Information",
+        "level": 1,
+        "markdown": "```\n> appinspector --help\nApplicationInspector.CLI 1.8.4-beta+976ee3cdd1\nc Microsoft Corporation. All rights reserved.\n\n  analyze        Inspect source directory/file/compressed file (.tgz|zip)\n                 against defined characteristics\n\n  tagdiff        Compares unique tag values between two source paths\n\n  exporttags     Export the list of tags associated with the specified rules.\n                 Does not scan source code.\n\n  verifyrules    Verify custom rules syntax is valid\n\n  packrules      Combine multiple rule files into one file for ease in\n                 distribution\n\n  help           Display more information on a specific command.\n\n  version        Display version information.\n```\n\n## Examples:\n\n### Command Help\n\nTo get help for a specific command run `appinspector <command> --help`.\n\n### Analyze Command\n\nThe Analyze Command is the workhorse of Application Inspector.\n\n#### Simple Default Analyze\n\nThis will produce an output.html of the analysis in the current directory using default arguments and rules.\n\n```\nappinspector analyze -s path/to/files\n```\n\n#### Output Sarif\n\n```\nappinspector analyze -s path/to/files -f sarif -o output.sarif\n```\n\n#### Output Markdown\n\nThis will create a markdown output suitable for CI environments with a summary of key features.\n\n```\nappinspector analyze -s path/to/files -f markdown -o report.md\n```\n\n#### Excluding Files using Globs\n\nThis will create a json output named data.json of the analysis in the current directory, excluding all files in `test`\nand `.git` folders using the provided glob patterns.\n\n```\nappinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**\n```\n\n### Additional Usage Information\nFor additional help on use of the console interface\nsee [CLI Usage](https://github.com/microsoft/ApplicationInspector/wiki/1.-CLI-Usage).\n\nFor help using the NuGet package\nsee [NuGet Support](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)",
+        "plainText": "> appinspector --help ApplicationInspector.CLI 1.8.4-beta+976ee3cdd1 c Microsoft Corporation. All rights reserved. analyze Inspect source directory/file/compressed file (.tgz|zip) against defined characteristics tagdiff Compares unique tag values between two source paths exporttags Export the list of tags associated with the specified rules. Does not scan source code. verifyrules Verify custom rules syntax is valid packrules Combine multiple rule files into one file for ease in distribution help Display more information on a specific command. version Display version information. ## Examples: ### Command Help To get help for a specific command run appinspector --help. ### Analyze Command The Analyze Command is the workhorse of Application Inspector. #### Simple Default Analyze This will produce an output.html of the analysis in the current directory using default arguments and rules. appinspector analyze -s path/to/files #### Output Sarif appinspector analyze -s path/to/files -f sarif -o output.sarif #### Output Markdown This will create a markdown output suitable for CI environments with a summary of key features. appinspector analyze -s path/to/files -f markdown -o report.md #### Excluding Files using Globs This will create a json output named data.json of the analysis in the current directory, excluding all files in test and .git folders using the provided glob patterns. appinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/** ### Additional Usage Information For additional help on use of the console interface see CLI Usage. For help using the NuGet package see NuGet Support"
+      },
+      {
+        "title": "Examples:",
+        "level": 2,
+        "markdown": "### Command Help\n\nTo get help for a specific command run `appinspector <command> --help`.\n\n### Analyze Command\n\nThe Analyze Command is the workhorse of Application Inspector.\n\n#### Simple Default Analyze\n\nThis will produce an output.html of the analysis in the current directory using default arguments and rules.\n\n```\nappinspector analyze -s path/to/files\n```\n\n#### Output Sarif\n\n```\nappinspector analyze -s path/to/files -f sarif -o output.sarif\n```\n\n#### Output Markdown\n\nThis will create a markdown output suitable for CI environments with a summary of key features.\n\n```\nappinspector analyze -s path/to/files -f markdown -o report.md\n```\n\n#### Excluding Files using Globs\n\nThis will create a json output named data.json of the analysis in the current directory, excluding all files in `test`\nand `.git` folders using the provided glob patterns.\n\n```\nappinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**\n```\n\n### Additional Usage Information\nFor additional help on use of the console interface\nsee [CLI Usage](https://github.com/microsoft/ApplicationInspector/wiki/1.-CLI-Usage).\n\nFor help using the NuGet package\nsee [NuGet Support](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)",
+        "plainText": "### Command Help To get help for a specific command run appinspector --help. ### Analyze Command The Analyze Command is the workhorse of Application Inspector. #### Simple Default Analyze This will produce an output.html of the analysis in the current directory using default arguments and rules. appinspector analyze -s path/to/files #### Output Sarif appinspector analyze -s path/to/files -f sarif -o output.sarif #### Output Markdown This will create a markdown output suitable for CI environments with a summary of key features. appinspector analyze -s path/to/files -f markdown -o report.md #### Excluding Files using Globs This will create a json output named data.json of the analysis in the current directory, excluding all files in test and .git folders using the provided glob patterns. appinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/** ### Additional Usage Information For additional help on use of the console interface see CLI Usage. For help using the NuGet package see NuGet Support"
+      },
+      {
+        "title": "Command Help",
+        "level": 3,
+        "markdown": "To get help for a specific command run `appinspector <command> --help`.",
+        "plainText": "To get help for a specific command run appinspector --help."
+      },
+      {
+        "title": "Analyze Command",
+        "level": 3,
+        "markdown": "The Analyze Command is the workhorse of Application Inspector.\n\n#### Simple Default Analyze\n\nThis will produce an output.html of the analysis in the current directory using default arguments and rules.\n\n```\nappinspector analyze -s path/to/files\n```\n\n#### Output Sarif\n\n```\nappinspector analyze -s path/to/files -f sarif -o output.sarif\n```\n\n#### Output Markdown\n\nThis will create a markdown output suitable for CI environments with a summary of key features.\n\n```\nappinspector analyze -s path/to/files -f markdown -o report.md\n```\n\n#### Excluding Files using Globs\n\nThis will create a json output named data.json of the analysis in the current directory, excluding all files in `test`\nand `.git` folders using the provided glob patterns.\n\n```\nappinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**\n```",
+        "plainText": "The Analyze Command is the workhorse of Application Inspector. #### Simple Default Analyze This will produce an output.html of the analysis in the current directory using default arguments and rules. appinspector analyze -s path/to/files #### Output Sarif appinspector analyze -s path/to/files -f sarif -o output.sarif #### Output Markdown This will create a markdown output suitable for CI environments with a summary of key features. appinspector analyze -s path/to/files -f markdown -o report.md #### Excluding Files using Globs This will create a json output named data.json of the analysis in the current directory, excluding all files in test and .git folders using the provided glob patterns. appinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**"
+      },
+      {
+        "title": "Simple Default Analyze",
+        "level": 4,
+        "markdown": "This will produce an output.html of the analysis in the current directory using default arguments and rules.\n\n```\nappinspector analyze -s path/to/files\n```",
+        "plainText": "This will produce an output.html of the analysis in the current directory using default arguments and rules. appinspector analyze -s path/to/files"
+      },
+      {
+        "title": "Output Sarif",
+        "level": 4,
+        "markdown": "```\nappinspector analyze -s path/to/files -f sarif -o output.sarif\n```",
+        "plainText": "appinspector analyze -s path/to/files -f sarif -o output.sarif"
+      },
+      {
+        "title": "Output Markdown",
+        "level": 4,
+        "markdown": "This will create a markdown output suitable for CI environments with a summary of key features.\n\n```\nappinspector analyze -s path/to/files -f markdown -o report.md\n```",
+        "plainText": "This will create a markdown output suitable for CI environments with a summary of key features. appinspector analyze -s path/to/files -f markdown -o report.md"
+      },
+      {
+        "title": "Excluding Files using Globs",
+        "level": 4,
+        "markdown": "This will create a json output named data.json of the analysis in the current directory, excluding all files in `test`\nand `.git` folders using the provided glob patterns.\n\n```\nappinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**\n```",
+        "plainText": "This will create a json output named data.json of the analysis in the current directory, excluding all files in test and .git folders using the provided glob patterns. appinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**"
+      },
+      {
+        "title": "Additional Usage Information",
+        "level": 3,
+        "markdown": "For additional help on use of the console interface\nsee [CLI Usage](https://github.com/microsoft/ApplicationInspector/wiki/1.-CLI-Usage).\n\nFor help using the NuGet package\nsee [NuGet Support](https://github.com/microsoft/ApplicationInspector/wiki/2.-NuGet-Support)",
+        "plainText": "For additional help on use of the console interface see CLI Usage. For help using the NuGet package see NuGet Support"
+      },
+      {
+        "title": "Build Instructions",
+        "level": 1,
+        "markdown": "See [build.md](https://github.com/microsoft/ApplicationInspector/blob/main/BUILD.md)\n\n## Privacy\n\nUsage of this application is governed by the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).",
+        "plainText": "See build.md ## Privacy Usage of this application is governed by the Microsoft Privacy Statement."
+      },
+      {
+        "title": "Privacy",
+        "level": 2,
+        "markdown": "Usage of this application is governed by the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).",
+        "plainText": "Usage of this application is governed by the Microsoft Privacy Statement."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "> appinspector --help\nApplicationInspector.CLI 1.8.4-beta+976ee3cdd1\nc Microsoft Corporation. All rights reserved.\n\n  analyze        Inspect source directory/file/compressed file (.tgz|zip)\n                 against defined characteristics\n\n  tagdiff        Compares unique tag values between two source paths\n\n  exporttags     Export the list of tags associated with the specified rules.\n                 Does not scan source code.\n\n  verifyrules    Verify custom rules syntax is valid\n\n  packrules      Combine multiple rule files into one file for ease in\n                 distribution\n\n  help           Display more information on a specific command.\n\n  version        Display version information.",
+        "lineStart": 106,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "text",
+        "code": "appinspector analyze -s path/to/files",
+        "lineStart": 143,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "text",
+        "code": "appinspector analyze -s path/to/files -f sarif -o output.sarif",
+        "lineStart": 149,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "appinspector analyze -s path/to/files -f markdown -o report.md",
+        "lineStart": 157,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "text",
+        "code": "appinspector analyze -s path/to/files -o data.json -f json -g **/tests/**,**/.git/**",
+        "lineStart": 166,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

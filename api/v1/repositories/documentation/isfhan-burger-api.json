@@ -1,0 +1,107 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-isfhan-burger-api",
+    "slug": "isfhan-burger-api",
+    "fullName": "Isfhan/burger-api",
+    "repositoryUrl": "https://github.com/Isfhan/burger-api",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Isfhan/burger-api/main/README.md",
+      "bytes": 4004,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"https://github.com/user-attachments/assets/0d9b376e-1d89-479a-aa7f-e7ee3c6b2342\" alt=\"BurgerAPI logo\"/>\n</p>\n\n<p align=\"center\">\n  <strong>AI-native. Bun-fast. Type-safe.</strong><br />\n  A file-based API framework for Bun, built for you and your coding agent.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/burger-api\"><img src=\"https://img.shields.io/npm/v/burger-api?color=orange&label=version\" alt=\"npm version\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"MIT License\" /></a>\n  <a href=\"https://bun.sh\"><img src=\"https://img.shields.io/badge/Bun-1.4.4%2B-black?logo=bun\" alt=\"Bun 1.4.4+\" /></a>\n  <a href=\"https://burger-api.com\"><img src=\"https://img.shields.io/badge/docs-burger--api.com-green.svg\" alt=\"Documentation\" /></a>\n</p>\n\n> **1.0.0-beta is a new BurgerAPI.** The framework and the CLI were rewritten\n> from the ground up: a new core, a hook-based lifecycle, plugins, Standard\n> Schema validation and more. Coming from `burger-api@0.9.7` or\n> `@burger-api/cli@0.9.9`? Read the\n> [migration guide](https://burger-api.com/docs/migration).\n\n## Quick start\n\n```bash\nbunx @burger-api/cli create my-api\ncd my-api\nbun run dev\n```\n\nOpen http://localhost:4000/docs to see your API documentation.\n\nA route is a folder with a `route.ts` file:\n\n```ts\n// src/api/users/[id]/route.ts  →  GET /api/users/:id\nimport type { BurgerContext } from 'burger-api';\n\nexport async function GET(ctx: BurgerContext) {\n    return Response.json({ id: ctx.params.id });\n}\n```\n\n## Built for coding agents\n\nEvery project is ready for coding agents from the first command:\n\n- **`AGENTS.md`:** `burger-api create` writes the project rules agents read\n  first: commands, layout and conventions.\n- **Agent skill:** installed for Claude Code, Codex, OpenCode and other tools\n  that read the agentskills.io format.\n- **Docs in the package:** `node_modules/burger-api/dist/docs/` matches the\n  version you installed, so agents stop guessing from old examples.\n- **One file, one job:** `route.ts`, `schema.ts`, `hooks.ts` and\n  `config.ts` keep each concern in a predictable place.\n- **Feedback agents can act on:** typed `ctx.validated`, startup errors that\n  say how to fix the problem, and `burger-api doctor --json` /\n  `inspect --json` for machine-readable checks.\n- **Markdown docs:** every page at [burger-api.com](https://burger-api.com) is\n  also available as Markdown, plus `llms.txt`.\n\n## Features\n\n- **File-based routing:** folders become URLs, with `[param]` and `[...]`\n  wildcard routes.\n- **Hooks:** six lifecycle points (`onRequest`, `transform`, `beforeRoute`,\n  `afterRoute`, `mapResponse`, `onError`), global or per route.\n- **Validation:** Zod, Valibot or ArkType for body, query, params, headers,\n  cookies and responses, with fully typed `ctx.validated`.\n- **OpenAPI 3.1:** generated from your routes, with Swagger UI, Scalar or Redoc\n  at `/docs`.\n- **Plugins and providers:** add features in `src/plugins.ts`, share services in\n  `src/providers.ts`.\n- **WebSockets and pages:** file-based, next to your API.\n- **Runs everywhere:** Bun, Node, Cloudflare Workers, Deno and Vercel.\n- **Fast:** every route becomes a native Bun route.\n\n## Packages\n\n| Package | Description |\n| --- | --- |\n| [`burger-api`](./packages/burger-api) | The framework |\n| [`@burger-api/cli`](./packages/cli) | Create, run, build and check projects |\n| [`@burger-api/node-server`](./packages/node-server) | Run a burger-api app on Node.js |\n| [`ecosystem/`](./ecosystem) | Official hooks and plugins, installed with `burger-api add` |\n\n## Documentation\n\nEverything is on **[burger-api.com](https://burger-api.com)**: guides, API\nreference, deployment and examples.\n\n## Contributing\n\nBug reports, ideas and pull requests are welcome. See\n[CONTRIBUTING.md](./CONTRIBUTING.md) to set up the repo and run the tests.\n\n```bash\nbun install\nbun run test:all\n```\n\n## License\n\n[MIT](./LICENSE) © [Isfhan Ahmed](https://github.com/isfhan)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/Isfhan/burger-api/main/CONTRIBUTING.md",
+        "content": "# Contributing to BurgerAPI\n\nThank you for investing your time in contributing to BurgerAPI! Any\ncontribution you make will be greatly appreciated.\n\nRead our [Code of Conduct](./CODE_OF_CONDUCT.md) to keep our community\napproachable and respectable.\n\n## Setup Local Development Environment\n\nBurgerAPI requires [Bun](https://bun.sh) (version 1.3.0 or later). Make sure\nyou have the [latest version of Bun](https://bun.sh/docs/installation)\ninstalled.\n\n1.  Clone the repository:\n\n    ```bash\n    git clone https://github.com/isfhan/burger-api.git\n    cd burger-api\n    ```\n\n2.  Install dependencies:\n\n    ```bash\n    bun install\n    ```\n\n3.  Run the development server:\n\n    ```bash\n    bun run dev\n    ```\n\n## Testing\n\nAll tests use [Bun's test runner](https://bun.sh/docs/cli/test).\n\n```bash\n# Full suite (framework + CLI + typecheck + route-sync)\nbun run test:all\n\n# Framework only\nbun run test:framework\n\n# CLI only\nbun run test:cli\n\n# Route-sync (ensures dev and production routing match)\nbun run test:route-sync\n\n# Within a specific package\ncd packages/burger-api && bun test\n```\n\nWhen changing route or path conversion logic, always run `bun run test:route-sync`\nfrom the repo root and update both the framework and CLI implementations if the\ntest fails.\n\n## Typecheck\n\n```bash\nbun run typecheck\n```\n\n## Pull Request Guidelines\n\n- Base your work on the `main` branch.\n- Verify the full test suite passes before requesting review.\n- Follow the existing code style and conventions.\n- Add tests for new features.\n- Update documentation as needed.\n- Keep PRs focused on a single concern.\n\n### Adding New Features\n\n- Provide a reason why you would like to add this feature. Open an issue first\n  to discuss with maintainers.\n- Add test cases to cover the core functionality.\n\n### Fixing Bugs\n\n- Include a link to the issue being fixed in the PR description.\n- Provide a detailed description of the bug.\n- Add appropriate test coverage.\n\n## Code Style\n\n- The project uses [Prettier](https://prettier.io/) for consistent formatting.\n- TypeScript with strict typing.\n- ESM modules only (`import`/`export`).\n- Bun-native APIs (`Bun.serve`, `Bun.write`, `Bun.file`) over Node.js\n  alternatives.\n\n\n\n## Documentation\n\n- Framework: `packages/burger-api/README.md`\n- CLI: `packages/cli/README.md`\n- Website: [burger-api.com](https://burger-api.com)\n\n## License\n\nBy contributing, you agree that your contributions will be licensed under the\n[MIT License](./LICENSE).\n",
+        "bytes": 2457,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/Isfhan/burger-api/main/CODE_OF_CONDUCT.md",
+        "content": "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, and leaders pledge to make participation in our\ncommunity a harassment-free experience for everyone, regardless of age, body\nsize, visible or invisible disability, ethnicity, sex characteristics, gender\nidentity and expression, level of experience, education, socio-economic status,\nnationality, personal appearance, race, religion, or sexual identity and\norientation.\n\nWe pledge to act and interact in ways that contribute to an open, welcoming,\ndiverse, inclusive, and healthy community.\n\n## Our Standards\n\nExamples of behavior that contributes to a positive environment for our\ncommunity include:\n\n- Demonstrating empathy and kindness toward other people\n- Being respectful of differing opinions, viewpoints, and experiences\n- Giving and gracefully accepting constructive feedback\n- Accepting responsibility and apologizing to those affected by our mistakes,\n  and learning from the experience\n- Focusing on what is best not just for us as individuals, but for the overall\n  community\n\nExamples of unacceptable behavior include:\n\n- The use of sexualized language or imagery, and sexual attention or advances of\n  any kind\n- Trolling, insulting or derogatory comments, and personal or political attacks\n- Public or private harassment\n- Publishing others' private information, such as a physical or email address,\n  without their explicit permission\n- Other conduct which could reasonably be considered inappropriate in a\n  professional setting\n\n## Enforcement Responsibilities\n\nCommunity leaders are responsible for clarifying and enforcing our standards of\nacceptable behavior and will take appropriate and fair corrective action in\nresponse to any behavior that they deem inappropriate, threatening, offensive,\nor harmful.\n\nCommunity leaders have the right and responsibility to remove, edit, or reject\ncomments, commits, code, wiki edits, issues, and other contributions that are\nnot aligned to this Code of Conduct, and will communicate reasons for moderation\ndecisions when appropriate.\n\n## Scope\n\nThis Code of Conduct applies within all community spaces, and also applies when\nan individual is officially representing the community in public spaces.\nExamples of representing our community include using an official e-mail address,\nposting via an official social media account, or acting as an appointed\nrepresentative at an online or offline event.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behavior may be\nreported to the community leaders responsible for enforcement. All complaints\nwill be reviewed and investigated promptly and fairly.\n\nAll community leaders are obligated to respect the privacy and security of the\nreporter of any incident.\n\n## Enforcement Guidelines\n\nCommunity leaders will follow these Community Impact Guidelines in determining\nthe consequences for any action they deem in violation of this Code of Conduct:\n\n### 1. Correction\n\n**Community Impact**: Use of inappropriate language or other behavior deemed\nunprofessional or unwelcome in the community.\n\n**Consequence**: A private, written warning from community leaders, providing\nclarity around the nature of the violation and an explanation of why the\nbehavior was inappropriate. A public apology may be requested.\n\n### 2. Warning\n\n**Community Impact**: A violation through a single incident or series of\nactions.\n\n**Consequence**: A warning with consequences for continued behavior. No\ninteraction with the people involved, including unsolicited interaction with\nthose enforcing the Code of Conduct, for a specified period of time. This\nincludes avoiding interactions in community spaces as well as external channels\nlike social media. Violating these terms may lead to a temporary or permanent\nban.\n\n### 3. Temporary Ban\n\n**Community Impact**: A serious violation of community standards, including\nsustained inappropriate behavior.\n\n**Consequence**: A temporary ban from any sort of interaction or public\ncommunication with the community for a specified period of time. No public or\nprivate interaction with the people involved, including unsolicited interaction\nwith those enforcing the Code of Conduct, is allowed during this period.\nViolating these terms may lead to a permanent ban.\n\n### 4. Permanent Ban\n\n**Community Impact**: Demonstrating a pattern of violation of community\nstandards, including sustained inappropriate behavior, harassment of an\nindividual, or aggression toward or disparagement of classes of individuals.\n\n**Consequence**: A permanent ban from any sort of public interaction within the\ncommunity.\n\n## Attribution\n\nThis Code of Conduct is adapted from the [Contributor Covenant][homepage],\nversion 2.0, available at\nhttps://www.contributor-covenant.org/version/2/0/code_of_conduct.html.\n\nCommunity Impact Guidelines were inspired by [Mozilla's code of conduct\nenforcement ladder](https://github.com/mozilla/diversity).\n\n[homepage]: https://www.contributor-covenant.org\n\nFor answers to common questions about this code of conduct, see the FAQ at\nhttps://www.contributor-covenant.org/faq. Translations are available at\nhttps://www.contributor-covenant.org/translations.\n",
+        "bytes": 5197,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Quick start",
+        "level": 2,
+        "markdown": "```bash\nbunx @burger-api/cli create my-api\ncd my-api\nbun run dev\n```\n\nOpen http://localhost:4000/docs to see your API documentation.\n\nA route is a folder with a `route.ts` file:\n\n```ts\n// src/api/users/[id]/route.ts  →  GET /api/users/:id\nimport type { BurgerContext } from 'burger-api';\n\nexport async function GET(ctx: BurgerContext) {\n    return Response.json({ id: ctx.params.id });\n}\n```",
+        "plainText": "bash bunx @burger-api/cli create my-api cd my-api bun run dev Open http://localhost:4000/docs to see your API documentation. A route is a folder with a route.ts file: ts // src/api/users/[id]/route.ts → GET /api/users/:id import type { BurgerContext } from 'burger-api'; export async function GET(ctx: BurgerContext) { return Response.json({ id: ctx.params.id }); }"
+      },
+      {
+        "title": "Built for coding agents",
+        "level": 2,
+        "markdown": "Every project is ready for coding agents from the first command:\n\n- **`AGENTS.md`:** `burger-api create` writes the project rules agents read\n  first: commands, layout and conventions.\n- **Agent skill:** installed for Claude Code, Codex, OpenCode and other tools\n  that read the agentskills.io format.\n- **Docs in the package:** `node_modules/burger-api/dist/docs/` matches the\n  version you installed, so agents stop guessing from old examples.\n- **One file, one job:** `route.ts`, `schema.ts`, `hooks.ts` and\n  `config.ts` keep each concern in a predictable place.\n- **Feedback agents can act on:** typed `ctx.validated`, startup errors that\n  say how to fix the problem, and `burger-api doctor --json` /\n  `inspect --json` for machine-readable checks.\n- **Markdown docs:** every page at [burger-api.com](https://burger-api.com) is\n  also available as Markdown, plus `llms.txt`.",
+        "plainText": "Every project is ready for coding agents from the first command: - **AGENTS.md:** burger-api create writes the project rules agents read first: commands, layout and conventions. - **Agent skill:** installed for Claude Code, Codex, OpenCode and other tools that read the agentskills.io format. - **Docs in the package:** node_modules/burger-api/dist/docs/ matches the version you installed, so agents stop guessing from old examples. - **One file, one job:** route.ts, schema.ts, hooks.ts and config.ts keep each concern in a predictable place. - **Feedback agents can act on:** typed ctx.validated, startup errors that say how to fix the problem, and burger-api doctor --json / inspect --json for machine-readable checks. - **Markdown docs:** every page at burger-api.com is also available as Markdown, plus llms.txt."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **File-based routing:** folders become URLs, with `[param]` and `[...]`\n  wildcard routes.\n- **Hooks:** six lifecycle points (`onRequest`, `transform`, `beforeRoute`,\n  `afterRoute`, `mapResponse`, `onError`), global or per route.\n- **Validation:** Zod, Valibot or ArkType for body, query, params, headers,\n  cookies and responses, with fully typed `ctx.validated`.\n- **OpenAPI 3.1:** generated from your routes, with Swagger UI, Scalar or Redoc\n  at `/docs`.\n- **Plugins and providers:** add features in `src/plugins.ts`, share services in\n  `src/providers.ts`.\n- **WebSockets and pages:** file-based, next to your API.\n- **Runs everywhere:** Bun, Node, Cloudflare Workers, Deno and Vercel.\n- **Fast:** every route becomes a native Bun route.",
+        "plainText": "- **File-based routing:** folders become URLs, with [param] and [...] wildcard routes. - **Hooks:** six lifecycle points (onRequest, transform, beforeRoute, afterRoute, mapResponse, onError), global or per route. - **Validation:** Zod, Valibot or ArkType for body, query, params, headers, cookies and responses, with fully typed ctx.validated. - **OpenAPI 3.1:** generated from your routes, with Swagger UI, Scalar or Redoc at /docs. - **Plugins and providers:** add features in src/plugins.ts, share services in src/providers.ts. - **WebSockets and pages:** file-based, next to your API. - **Runs everywhere:** Bun, Node, Cloudflare Workers, Deno and Vercel. - **Fast:** every route becomes a native Bun route."
+      },
+      {
+        "title": "Packages",
+        "level": 2,
+        "markdown": "| Package | Description |\n| --- | --- |\n| [`burger-api`](./packages/burger-api) | The framework |\n| [`@burger-api/cli`](./packages/cli) | Create, run, build and check projects |\n| [`@burger-api/node-server`](./packages/node-server) | Run a burger-api app on Node.js |\n| [`ecosystem/`](./ecosystem) | Official hooks and plugins, installed with `burger-api add` |",
+        "plainText": "| Package | Description | | --- | --- | | burger-api | The framework | | @burger-api/cli | Create, run, build and check projects | | @burger-api/node-server | Run a burger-api app on Node.js | | ecosystem/ | Official hooks and plugins, installed with burger-api add |"
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "Everything is on **[burger-api.com](https://burger-api.com)**: guides, API\nreference, deployment and examples.",
+        "plainText": "Everything is on **burger-api.com**: guides, API reference, deployment and examples."
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Bug reports, ideas and pull requests are welcome. See\n[CONTRIBUTING.md](./CONTRIBUTING.md) to set up the repo and run the tests.\n\n```bash\nbun install\nbun run test:all\n```",
+        "plainText": "Bug reports, ideas and pull requests are welcome. See CONTRIBUTING.md to set up the repo and run the tests. bash bun install bun run test:all"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT](./LICENSE) © [Isfhan Ahmed](https://github.com/isfhan)",
+        "plainText": "MIT © Isfhan Ahmed"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "bunx @burger-api/cli create my-api\ncd my-api\nbun run dev",
+        "lineStart": 26,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "ts",
+        "code": "// src/api/users/[id]/route.ts  →  GET /api/users/:id\nimport type { BurgerContext } from 'burger-api';\n\nexport async function GET(ctx: BurgerContext) {\n    return Response.json({ id: ctx.params.id });\n}",
+        "lineStart": 36,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "bun install\nbun run test:all",
+        "lineStart": 98,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

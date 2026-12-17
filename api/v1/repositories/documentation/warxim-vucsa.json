@@ -1,0 +1,159 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-warxim-vucsa",
+    "slug": "warxim-vucsa",
+    "fullName": "Warxim/vucsa",
+    "repositoryUrl": "https://github.com/Warxim/vucsa",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Warxim/vucsa/main/README.md",
+      "bytes": 5926,
+      "truncated": false,
+      "content": "# ![Vulnerable Client-Server Application (VuCSA)](http://vucsa.warxim.com/img/logo.png)\n# Vulnerable Client-Server Application (VuCSA)\nVulnerable client-server application (VuCSA) is made for learning/presenting\nhow to perform penetration tests of non-http client-server applications.\nIt is written in Java (with JavaFX graphical user interface).\n\nCurrently, the vulnerable application contains the following challenges:\n\n1. **Buffer Over-read (simulated)**\n2. **Command Execution**\n3. **SQL Injection**\n4. **Enumeration**\n5. **XML**\n6. **Horizontal Access Control**\n7. **Vertical Access Control**\n8. **RCE Deserialization**\n\nIf you want to know how to solve these challenges, take a look at the [PETEP website](https://petep.warxim.com/methodology/), \nwhich describes how to use the open-source tool PETEP to exploit them.\n\n**Tip 1:** Before you start hacking, do not forget to check the data structure of messages bellow. \nWhen modifying the network traffic, you will probably have to consider the structure, \nespecially payload length bytes.\n\n**Tip 2:** Most of the challenges can be exploited through modification of network traffic.\nTherefore, it is recommended to use TCP proxy or process hooks for the testing.\n\n**Tip 3:** Some challenges have input validation and restrictions in place, which is common in thick clients, \nbut it does not mean that the server uses the same validation.\n\n### Buffer Over-read (simulated) Vulnerability\nIn this challenge, your goal is to manipulate the network traffic between the client and the server in a way\nthat leads to buffer over-read.\n\n### Command Execution Vulnerability\nCommand execution challenge represents a very simple command execution vulnerability.\nThe goal is to execute malicious command on the server. \n\n### SQL Injection Vulnerability\nSQL Injection challenge contains a search input vulnerable to SQL injection, \nbut as you will soon notice, the input does not allow you to input the characters you need.\n\n### Enumeration Vulnerability\nEnumeration challenge is based on simulated login form that is not protected from enumeration.\nWill you be able to find all 5 users and guess their passwords?\n\n### XML Vulnerabilities\nIn this challenge, you can find multiple XML vulnerabilities:\n- XML External Entity Attack (XXE Injection)\n- XInclude Attack\n- XML Bomb Attack\n\n### Horizontal Access Control Vulnerability\nHorizontal Access Control challenge represents document reader that allows the user to see \nown documents and read their content. \nThe goal is to find 5 documents of other users.\n\n### Vertical Access Control Vulnerability\nVertical Access Control challenge is based on simulated user panel, which shows basic user \ninformation. The goal is to find a hidden admin functionality and check if it is possible \nto use it as a Guest user.\n\n### RCE Deserialization Vulnerability\nRCE Deserialization vulnerability uses Java deserialization/serialization for transmitting data through the network.\nThe application contains two paths that you can use to achieve remote code execution through \nthe vulnerable Java deserialization. \n\nYou can find both paths by examining the server's JAR file \nor by looking into the [source code](vucsa-server/src/main/java/com/warxim/vucsa/server/challenge/rcedeserialization).\n\nThe goal is to create exploits for both paths and execute malicious command on the server.\n\n**Tip:** You can use the server JAR as library to make the exploit creation easier.\n\n## Requirements\nYou need **Java 11** or newer version to run VuCSA.\n\n***Note:** For Mac with ARM64 architecture (M1, M2 chips), use special build for Java 17.*\n\n## How to Run\nIn order to run the vulnerable server and client, you can use one of releases on GitHub\nor run gradle assemble, which creates distribution packages (for both Windows and Unix).\nThese packages contain sh/bat scripts that will run the server and client using JVM:\n\n```shell\n# Linux / Mac\nchmod +x client.sh server.sh\n./client.sh\n./server.sh\n\n# Windows\nclient.bat\nserver.bat\n```\n\n***Note:** These run scripts contain useful variables, including path to Java executable.\nYou might need to change it if you do not have it in PATH or you use multiple Java versions.*\n\n### Run Configuration\nServer configuration is automatically created if it does not exist \nand after that it is loaded from `server.json` in the same directory where the server is running:\n```json\n{\n  \"network\": {\n    \"serverHost\": \"0.0.0.0\",\n    \"serverPort\": 8765\n  }\n}\n```\n\nClient configuration can be specified in the running application.\n\n## Project Structure\nProject is divided into three modules:\n- **vucsa-common** - common functionality for both client and server (including protocol processing utilities)\n- **vucsa-client** - vulnerable client with JavaFX GUI\n- **vucsa-server** - vulnerable server for terminal use\n\n## Data Structure\nMessages transmitted between server and client have the following simple format:\n\n    [type][target][length][payload]\n      32b    32b     32b     ???\n\nThese four parts have the following meaning:\n- **type** - type of the message (used for serialization/deserialization)\n- **target** - target handler that will receive the message (identifier)\n- **length** - length of the payload\n- **payload** - data serialized into bytes\n\nIn order to send custom payloads, you might have to update the payload length. \nOtherwise, it will not work properly. In the [tutorial](https://petep.warxim.com/methodology/analysis/), \nautomatic script is developed to auto-fix the payload length bytes.\n\n# Tutorial (Solutions)\nVulnerable client-server application (VuCSA) contains multiple vulnerabilities,\nwhich can be exploited in various ways. Official guide for exploiting these vulnerabilities\nuses open-source PEnetration TEsting Proxy (see [PETEP Methodology](https://petep.warxim.com/methodology/)).\n\nIn the PETEP methodology, the whole process of exploiting the challenges is explained,\nincluding useful payloads.\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/Warxim/vucsa/main/CHANGELOG.md",
+        "content": "# Changelog\n\nAll notable changes to this project will are documented in this changelog file.\n\n## [1.1.0] - 2023-09-09\n### Added\n- added RCE Deserialization challenge\n\n## [1.0.1] - 2023-06-02\n### Added\n- fixed macOS icon\n- updated readme\n- fixed url\n\n## [1.0.0] - 2022-01-01\n### Added\n- common functionality\n- server and client implementation\n- 7 basic challenges\n    - Buffer Over-read (simulated)\n    - Command Execution\n    - SQL Injection\n    - Enumeration\n    - XML\n    - Horizontal Access Control\n    - Vertical Access Control",
+        "bytes": 531,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "![Vulnerable Client-Server Application (VuCSA)](http://vucsa.warxim.com/img/logo.png)",
+        "level": 1,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "Vulnerable Client-Server Application (VuCSA)",
+        "level": 1,
+        "markdown": "Vulnerable client-server application (VuCSA) is made for learning/presenting\nhow to perform penetration tests of non-http client-server applications.\nIt is written in Java (with JavaFX graphical user interface).\n\nCurrently, the vulnerable application contains the following challenges:\n\n1. **Buffer Over-read (simulated)**\n2. **Command Execution**\n3. **SQL Injection**\n4. **Enumeration**\n5. **XML**\n6. **Horizontal Access Control**\n7. **Vertical Access Control**\n8. **RCE Deserialization**\n\nIf you want to know how to solve these challenges, take a look at the [PETEP website](https://petep.warxim.com/methodology/), \nwhich describes how to use the open-source tool PETEP to exploit them.\n\n**Tip 1:** Before you start hacking, do not forget to check the data structure of messages bellow. \nWhen modifying the network traffic, you will probably have to consider the structure, \nespecially payload length bytes.\n\n**Tip 2:** Most of the challenges can be exploited through modification of network traffic.\nTherefore, it is recommended to use TCP proxy or process hooks for the testing.\n\n**Tip 3:** Some challenges have input validation and restrictions in place, which is common in thick clients, \nbut it does not mean that the server uses the same validation.\n\n### Buffer Over-read (simulated) Vulnerability\nIn this challenge, your goal is to manipulate the network traffic between the client and the server in a way\nthat leads to buffer over-read.\n\n### Command Execution Vulnerability\nCommand execution challenge represents a very simple command execution vulnerability.\nThe goal is to execute malicious command on the server. \n\n### SQL Injection Vulnerability\nSQL Injection challenge contains a search input vulnerable to SQL injection, \nbut as you will soon notice, the input does not allow you to input the characters you need.\n\n### Enumeration Vulnerability\nEnumeration challenge is based on simulated login form that is not protected from enumeration.\nWill you be able to find all 5 users and guess their passwords?\n\n### XML Vulnerabilities\nIn this challenge, you can find multiple XML vulnerabilities:\n- XML External Entity Attack (XXE Injection)\n- XInclude Attack\n- XML Bomb Attack\n\n### Horizontal Access Control Vulnerability\nHorizontal Access Control challenge represents document reader that allows the user to see \nown documents and read their content. \nThe goal is to find 5 documents of other users.\n\n### Vertical Access Control Vulnerability\nVertical Access Control challenge is based on simulated user panel, which shows basic user \ninformation. The goal is to find a hidden admin functionality and check if it is possible \nto use it as a Guest user.\n\n### RCE Deserialization Vulnerability\nRCE Deserialization vulnerability uses Java deserialization/serialization for transmitting data through the network.\nThe application contains two paths that you can use to achieve remote code execution through \nthe vulnerable Java deserialization. \n\nYou can find both paths by examining the server's JAR file \nor by looking into the [source code](vucsa-server/src/main/java/com/warxim/vucsa/server/challenge/rcedeserialization).\n\nThe goal is to create exploits for both paths and execute malicious command on the server.\n\n**Tip:** You can use the server JAR as library to make the exploit creation easier.\n\n## Requirements\nYou need **Java 11** or newer version to run VuCSA.\n\n***Note:** For Mac with ARM64 architecture (M1, M2 chips), use special build for Java 17.*\n\n## How to Run\nIn order to run the vulnerable server and client, you can use one of releases on GitHub\nor run gradle assemble, which creates distribution packages (for both Windows and Unix).\nThese packages contain sh/bat scripts that will run the server and client using JVM:\n\n```shell",
+        "plainText": "Vulnerable client-server application (VuCSA) is made for learning/presenting how to perform penetration tests of non-http client-server applications. It is written in Java (with JavaFX graphical user interface). Currently, the vulnerable application contains the following challenges: 1. **Buffer Over-read (simulated)** 2. **Command Execution** 3. **SQL Injection** 4. **Enumeration** 5. **XML** 6. **Horizontal Access Control** 7. **Vertical Access Control** 8. **RCE Deserialization** If you want to know how to solve these challenges, take a look at the PETEP website, which describes how to use the open-source tool PETEP to exploit them. **Tip 1:** Before you start hacking, do not forget to check the data structure of messages bellow. When modifying the network traffic, you will probably have to consider the structure, especially payload length bytes. **Tip 2:** Most of the challenges can be exploited through modification of network traffic. Therefore, it is recommended to use TCP proxy or process hooks for the testing. **Tip 3:** Some challenges have input validation and restrictions in place, which is common in thick clients, but it does not mean that the server uses the same validation. ### Buffer Over-read (simulated) Vulnerability In this challenge, your goal is to manipulate the network traffic between the client and the server in a way that leads to buffer over-read. ### Command Execution Vulnerability Command execution challenge represents a very simple command execution vulnerability. The goal is to execute malicious command on the server. ### SQL Injection Vulnerability SQL Injection challenge contains a search input vulnerable to SQL injection, but as you will soon notice, the input does not allow you to input the characters you need. ### Enumeration Vulnerability Enumeration challenge is based on simulated login form that is not protected from enumeration. Will you be able to find all 5 users and guess their passwords? ### XML Vulnerabilities In this challenge, you can find multiple XML vulnerabilities: - XML External Entity Attack (XXE Injection) - XInclude Attack - XML Bomb Attack ### Horizontal Access Control Vulnerability Horizontal Access Control challenge represents document reader that allows the user to see own documents and read their content. The goal is to find 5 documents of other users. ### Vertical Access Control Vulnerability Vertical Access Control challenge is based on simulated user panel, which shows basic user information. The goal is to find a hidden admin functionality and check if it is possible to use it as a Guest user. ### RCE Deserialization Vulnerability RCE Deserialization vulnerability uses Java deserialization/serialization for transmitting data through the network. The application contains two paths that you can use to achieve remote code execution through the vulnerable Java deserialization. You can find both paths by examining the server's JAR file or by looking into the source code. The goal is to create exploits for both paths and execute malicious command on the server. **Tip:** You can use the server JAR as library to make the exploit creation easier. ## Requirements You need **Java 11** or newer version to run VuCSA. ***Note:** For Mac with ARM64 architecture (M1, M2 chips), use special build for Java 17.* ## How to Run In order to run the vulnerable server and client, you can use one of releases on GitHub or run gradle assemble, which creates distribution packages (for both Windows and Unix). These packages contain sh/bat scripts that will run the server and client using JVM: shell"
+      },
+      {
+        "title": "Buffer Over-read (simulated) Vulnerability",
+        "level": 3,
+        "markdown": "In this challenge, your goal is to manipulate the network traffic between the client and the server in a way\nthat leads to buffer over-read.",
+        "plainText": "In this challenge, your goal is to manipulate the network traffic between the client and the server in a way that leads to buffer over-read."
+      },
+      {
+        "title": "Command Execution Vulnerability",
+        "level": 3,
+        "markdown": "Command execution challenge represents a very simple command execution vulnerability.\nThe goal is to execute malicious command on the server.",
+        "plainText": "Command execution challenge represents a very simple command execution vulnerability. The goal is to execute malicious command on the server."
+      },
+      {
+        "title": "SQL Injection Vulnerability",
+        "level": 3,
+        "markdown": "SQL Injection challenge contains a search input vulnerable to SQL injection, \nbut as you will soon notice, the input does not allow you to input the characters you need.",
+        "plainText": "SQL Injection challenge contains a search input vulnerable to SQL injection, but as you will soon notice, the input does not allow you to input the characters you need."
+      },
+      {
+        "title": "Enumeration Vulnerability",
+        "level": 3,
+        "markdown": "Enumeration challenge is based on simulated login form that is not protected from enumeration.\nWill you be able to find all 5 users and guess their passwords?",
+        "plainText": "Enumeration challenge is based on simulated login form that is not protected from enumeration. Will you be able to find all 5 users and guess their passwords?"
+      },
+      {
+        "title": "XML Vulnerabilities",
+        "level": 3,
+        "markdown": "In this challenge, you can find multiple XML vulnerabilities:\n- XML External Entity Attack (XXE Injection)\n- XInclude Attack\n- XML Bomb Attack",
+        "plainText": "In this challenge, you can find multiple XML vulnerabilities: - XML External Entity Attack (XXE Injection) - XInclude Attack - XML Bomb Attack"
+      },
+      {
+        "title": "Horizontal Access Control Vulnerability",
+        "level": 3,
+        "markdown": "Horizontal Access Control challenge represents document reader that allows the user to see \nown documents and read their content. \nThe goal is to find 5 documents of other users.",
+        "plainText": "Horizontal Access Control challenge represents document reader that allows the user to see own documents and read their content. The goal is to find 5 documents of other users."
+      },
+      {
+        "title": "Vertical Access Control Vulnerability",
+        "level": 3,
+        "markdown": "Vertical Access Control challenge is based on simulated user panel, which shows basic user \ninformation. The goal is to find a hidden admin functionality and check if it is possible \nto use it as a Guest user.",
+        "plainText": "Vertical Access Control challenge is based on simulated user panel, which shows basic user information. The goal is to find a hidden admin functionality and check if it is possible to use it as a Guest user."
+      },
+      {
+        "title": "RCE Deserialization Vulnerability",
+        "level": 3,
+        "markdown": "RCE Deserialization vulnerability uses Java deserialization/serialization for transmitting data through the network.\nThe application contains two paths that you can use to achieve remote code execution through \nthe vulnerable Java deserialization. \n\nYou can find both paths by examining the server's JAR file \nor by looking into the [source code](vucsa-server/src/main/java/com/warxim/vucsa/server/challenge/rcedeserialization).\n\nThe goal is to create exploits for both paths and execute malicious command on the server.\n\n**Tip:** You can use the server JAR as library to make the exploit creation easier.",
+        "plainText": "RCE Deserialization vulnerability uses Java deserialization/serialization for transmitting data through the network. The application contains two paths that you can use to achieve remote code execution through the vulnerable Java deserialization. You can find both paths by examining the server's JAR file or by looking into the source code. The goal is to create exploits for both paths and execute malicious command on the server. **Tip:** You can use the server JAR as library to make the exploit creation easier."
+      },
+      {
+        "title": "Requirements",
+        "level": 2,
+        "markdown": "You need **Java 11** or newer version to run VuCSA.\n\n***Note:** For Mac with ARM64 architecture (M1, M2 chips), use special build for Java 17.*",
+        "plainText": "You need **Java 11** or newer version to run VuCSA. ***Note:** For Mac with ARM64 architecture (M1, M2 chips), use special build for Java 17.*"
+      },
+      {
+        "title": "How to Run",
+        "level": 2,
+        "markdown": "In order to run the vulnerable server and client, you can use one of releases on GitHub\nor run gradle assemble, which creates distribution packages (for both Windows and Unix).\nThese packages contain sh/bat scripts that will run the server and client using JVM:\n\n```shell",
+        "plainText": "In order to run the vulnerable server and client, you can use one of releases on GitHub or run gradle assemble, which creates distribution packages (for both Windows and Unix). These packages contain sh/bat scripts that will run the server and client using JVM: shell"
+      },
+      {
+        "title": "Linux / Mac",
+        "level": 1,
+        "markdown": "chmod +x client.sh server.sh\n./client.sh\n./server.sh",
+        "plainText": "chmod +x client.sh server.sh ./client.sh ./server.sh"
+      },
+      {
+        "title": "Windows",
+        "level": 1,
+        "markdown": "client.bat\nserver.bat\n```\n\n***Note:** These run scripts contain useful variables, including path to Java executable.\nYou might need to change it if you do not have it in PATH or you use multiple Java versions.*\n\n### Run Configuration\nServer configuration is automatically created if it does not exist \nand after that it is loaded from `server.json` in the same directory where the server is running:\n```json\n{\n  \"network\": {\n    \"serverHost\": \"0.0.0.0\",\n    \"serverPort\": 8765\n  }\n}\n```\n\nClient configuration can be specified in the running application.\n\n## Project Structure\nProject is divided into three modules:\n- **vucsa-common** - common functionality for both client and server (including protocol processing utilities)\n- **vucsa-client** - vulnerable client with JavaFX GUI\n- **vucsa-server** - vulnerable server for terminal use\n\n## Data Structure\nMessages transmitted between server and client have the following simple format:\n\n    [type][target][length][payload]\n      32b    32b     32b     ???\n\nThese four parts have the following meaning:\n- **type** - type of the message (used for serialization/deserialization)\n- **target** - target handler that will receive the message (identifier)\n- **length** - length of the payload\n- **payload** - data serialized into bytes\n\nIn order to send custom payloads, you might have to update the payload length. \nOtherwise, it will not work properly. In the [tutorial](https://petep.warxim.com/methodology/analysis/), \nautomatic script is developed to auto-fix the payload length bytes.",
+        "plainText": "client.bat server.bat ***Note:** These run scripts contain useful variables, including path to Java executable. You might need to change it if you do not have it in PATH or you use multiple Java versions.* ### Run Configuration Server configuration is automatically created if it does not exist and after that it is loaded from server.json in the same directory where the server is running: json { \"network\": { \"serverHost\": \"0.0.0.0\", \"serverPort\": 8765 } } Client configuration can be specified in the running application. ## Project Structure Project is divided into three modules: - **vucsa-common** - common functionality for both client and server (including protocol processing utilities) - **vucsa-client** - vulnerable client with JavaFX GUI - **vucsa-server** - vulnerable server for terminal use ## Data Structure Messages transmitted between server and client have the following simple format: [type][target][length][payload] 32b 32b 32b ??? These four parts have the following meaning: - **type** - type of the message (used for serialization/deserialization) - **target** - target handler that will receive the message (identifier) - **length** - length of the payload - **payload** - data serialized into bytes In order to send custom payloads, you might have to update the payload length. Otherwise, it will not work properly. In the tutorial, automatic script is developed to auto-fix the payload length bytes."
+      },
+      {
+        "title": "Run Configuration",
+        "level": 3,
+        "markdown": "Server configuration is automatically created if it does not exist \nand after that it is loaded from `server.json` in the same directory where the server is running:\n```json\n{\n  \"network\": {\n    \"serverHost\": \"0.0.0.0\",\n    \"serverPort\": 8765\n  }\n}\n```\n\nClient configuration can be specified in the running application.",
+        "plainText": "Server configuration is automatically created if it does not exist and after that it is loaded from server.json in the same directory where the server is running: json { \"network\": { \"serverHost\": \"0.0.0.0\", \"serverPort\": 8765 } } Client configuration can be specified in the running application."
+      },
+      {
+        "title": "Project Structure",
+        "level": 2,
+        "markdown": "Project is divided into three modules:\n- **vucsa-common** - common functionality for both client and server (including protocol processing utilities)\n- **vucsa-client** - vulnerable client with JavaFX GUI\n- **vucsa-server** - vulnerable server for terminal use",
+        "plainText": "Project is divided into three modules: - **vucsa-common** - common functionality for both client and server (including protocol processing utilities) - **vucsa-client** - vulnerable client with JavaFX GUI - **vucsa-server** - vulnerable server for terminal use"
+      },
+      {
+        "title": "Data Structure",
+        "level": 2,
+        "markdown": "Messages transmitted between server and client have the following simple format:\n\n    [type][target][length][payload]\n      32b    32b     32b     ???\n\nThese four parts have the following meaning:\n- **type** - type of the message (used for serialization/deserialization)\n- **target** - target handler that will receive the message (identifier)\n- **length** - length of the payload\n- **payload** - data serialized into bytes\n\nIn order to send custom payloads, you might have to update the payload length. \nOtherwise, it will not work properly. In the [tutorial](https://petep.warxim.com/methodology/analysis/), \nautomatic script is developed to auto-fix the payload length bytes.",
+        "plainText": "Messages transmitted between server and client have the following simple format: [type][target][length][payload] 32b 32b 32b ??? These four parts have the following meaning: - **type** - type of the message (used for serialization/deserialization) - **target** - target handler that will receive the message (identifier) - **length** - length of the payload - **payload** - data serialized into bytes In order to send custom payloads, you might have to update the payload length. Otherwise, it will not work properly. In the tutorial, automatic script is developed to auto-fix the payload length bytes."
+      },
+      {
+        "title": "Tutorial (Solutions)",
+        "level": 1,
+        "markdown": "Vulnerable client-server application (VuCSA) contains multiple vulnerabilities,\nwhich can be exploited in various ways. Official guide for exploiting these vulnerabilities\nuses open-source PEnetration TEsting Proxy (see [PETEP Methodology](https://petep.warxim.com/methodology/)).\n\nIn the PETEP methodology, the whole process of exploiting the challenges is explained,\nincluding useful payloads.",
+        "plainText": "Vulnerable client-server application (VuCSA) contains multiple vulnerabilities, which can be exploited in various ways. Official guide for exploiting these vulnerabilities uses open-source PEnetration TEsting Proxy (see PETEP Methodology). In the PETEP methodology, the whole process of exploiting the challenges is explained, including useful payloads."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "shell",
+        "code": "# Linux / Mac\nchmod +x client.sh server.sh\n./client.sh\n./server.sh\n\n# Windows\nclient.bat\nserver.bat",
+        "lineStart": 86,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "json",
+        "code": "{\n  \"network\": {\n    \"serverHost\": \"0.0.0.0\",\n    \"serverPort\": 8765\n  }\n}",
+        "lineStart": 103,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

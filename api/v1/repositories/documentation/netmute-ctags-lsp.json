@@ -1,0 +1,149 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-netmute-ctags-lsp",
+    "slug": "netmute-ctags-lsp",
+    "fullName": "netmute/ctags-lsp",
+    "repositoryUrl": "https://github.com/netmute/ctags-lsp",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/netmute/ctags-lsp/main/README.md",
+      "bytes": 3120,
+      "truncated": false,
+      "content": "> **Note:** This is documentation for the development version!  \n> The docs for the last release version are [here](https://github.com/netmute/ctags-lsp/blob/v0.11.0/README.md).\n\n# CTags Language Server\n\nA Language Server Protocol (LSP) implementation using `universal-ctags` as backend, supporting 100+ languages.\n\nThis won't replace your dedicated language server, and it doesn't try to. The goal is to have a \"better than nothing\" language server that's trivial to setup for any language.\n\n## What it does\n\nOn startup, `ctags-lsp` runs `universal-ctags` to index your workspace and keeps that index in memory to provide code completion, go-to-definition, and document/workspace symbols.\n\nIt never creates or updates tagfiles.\n\n## Installation\n\nbrew will automatically install dependencies for you.\n\n```sh\n# install with brew\nbrew install ctags-lsp\n```\n\nWhen installing with mise or go, you must install `universal-ctags` yourself ([ctags installation](https://github.com/universal-ctags/ctags?tab=readme-ov-file#the-latest-build-and-package)).\n\n```sh\n# install with mise\nmise use -g github:netmute/ctags-lsp\n```\n\n```sh\n# install with go\ngo install github.com/netmute/ctags-lsp@latest\n```\n\n## Use with your editor\n\nAny editor with a built-in LSP client should work. Working examples are below.\n\n### Neovim\n\n```lua\nvim.lsp.config(\"ctags_lsp\", {\n\tcmd = { \"ctags-lsp\" },\n\tfiletypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to\n})\nvim.lsp.enable(\"ctags_lsp\")\n```\n\n### Helix\n\nAdd this to `~/.config/helix/languages.toml`:\n\n```toml\n[language-server.ctags-lsp]\ncommand = \"ctags-lsp\"\n\n[[language]]\nname = \"toml\"  # Change this to the language helix should attach the LSP to\nlanguage-servers = [ \"ctags-lsp\" ]\n```\n\n## Advanced\n\n### Speeding up startup\n\nMost projects are completely indexed in less than 1s. If startup is slow for your workspace:\n\n- Limit which languages are being indexed with `--languages`. The option is passed through to ctags unchanged; for available options see the [universal-ctags manual](https://docs.ctags.io/en/latest/man/ctags.1.html#language-selection-and-mapping-options) on the topic.\n- Leverage an existing tagfile, so `ctags-lsp` doesn’t have to run `ctags` on startup, with `--tagfile`.\n\n### Tagfiles\n\nYou can use an existing tagfile with `--tagfile=<path>`. When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise.\n\n`ctags-lsp` will never write or update tagfiles.\n\nFor obvious reasons, `--languages` has no effect when using a tagfile.\n\n### CLI options\n\n```\n> ctags-lsp --help\n\nCTags Language Server\nProvides LSP functionality based on ctags.\n\nUsage:\n  ctags-lsp [options]\n\nOptions:\n  --help               Show this help message\n  --version            Show version information\n  --ctags-bin <name>   Use custom ctags binary name (default: ctags)\n  --tagfile <path>     Use tagfile instead of scanning\n  --languages <value>  Pass through language filter list to ctags\n  --jobs <value>       Number of ctags processes (default: 8)\n```\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "CTags Language Server",
+        "level": 1,
+        "markdown": "A Language Server Protocol (LSP) implementation using `universal-ctags` as backend, supporting 100+ languages.\n\nThis won't replace your dedicated language server, and it doesn't try to. The goal is to have a \"better than nothing\" language server that's trivial to setup for any language.\n\n## What it does\n\nOn startup, `ctags-lsp` runs `universal-ctags` to index your workspace and keeps that index in memory to provide code completion, go-to-definition, and document/workspace symbols.\n\nIt never creates or updates tagfiles.\n\n## Installation\n\nbrew will automatically install dependencies for you.\n\n```sh",
+        "plainText": "A Language Server Protocol (LSP) implementation using universal-ctags as backend, supporting 100+ languages. This won't replace your dedicated language server, and it doesn't try to. The goal is to have a \"better than nothing\" language server that's trivial to setup for any language. ## What it does On startup, ctags-lsp runs universal-ctags to index your workspace and keeps that index in memory to provide code completion, go-to-definition, and document/workspace symbols. It never creates or updates tagfiles. ## Installation brew will automatically install dependencies for you. sh"
+      },
+      {
+        "title": "What it does",
+        "level": 2,
+        "markdown": "On startup, `ctags-lsp` runs `universal-ctags` to index your workspace and keeps that index in memory to provide code completion, go-to-definition, and document/workspace symbols.\n\nIt never creates or updates tagfiles.",
+        "plainText": "On startup, ctags-lsp runs universal-ctags to index your workspace and keeps that index in memory to provide code completion, go-to-definition, and document/workspace symbols. It never creates or updates tagfiles."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "brew will automatically install dependencies for you.\n\n```sh",
+        "plainText": "brew will automatically install dependencies for you. sh"
+      },
+      {
+        "title": "install with brew",
+        "level": 1,
+        "markdown": "brew install ctags-lsp\n```\n\nWhen installing with mise or go, you must install `universal-ctags` yourself ([ctags installation](https://github.com/universal-ctags/ctags?tab=readme-ov-file#the-latest-build-and-package)).\n\n```sh",
+        "plainText": "brew install ctags-lsp When installing with mise or go, you must install universal-ctags yourself (ctags installation). sh"
+      },
+      {
+        "title": "install with mise",
+        "level": 1,
+        "markdown": "mise use -g github:netmute/ctags-lsp\n```\n\n```sh",
+        "plainText": "mise use -g github:netmute/ctags-lsp sh"
+      },
+      {
+        "title": "install with go",
+        "level": 1,
+        "markdown": "go install github.com/netmute/ctags-lsp@latest\n```\n\n## Use with your editor\n\nAny editor with a built-in LSP client should work. Working examples are below.\n\n### Neovim\n\n```lua\nvim.lsp.config(\"ctags_lsp\", {\n\tcmd = { \"ctags-lsp\" },\n\tfiletypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to\n})\nvim.lsp.enable(\"ctags_lsp\")\n```\n\n### Helix\n\nAdd this to `~/.config/helix/languages.toml`:\n\n```toml\n[language-server.ctags-lsp]\ncommand = \"ctags-lsp\"\n\n[[language]]\nname = \"toml\"  # Change this to the language helix should attach the LSP to\nlanguage-servers = [ \"ctags-lsp\" ]\n```\n\n## Advanced\n\n### Speeding up startup\n\nMost projects are completely indexed in less than 1s. If startup is slow for your workspace:\n\n- Limit which languages are being indexed with `--languages`. The option is passed through to ctags unchanged; for available options see the [universal-ctags manual](https://docs.ctags.io/en/latest/man/ctags.1.html#language-selection-and-mapping-options) on the topic.\n- Leverage an existing tagfile, so `ctags-lsp` doesn’t have to run `ctags` on startup, with `--tagfile`.\n\n### Tagfiles\n\nYou can use an existing tagfile with `--tagfile=<path>`. When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise.\n\n`ctags-lsp` will never write or update tagfiles.\n\nFor obvious reasons, `--languages` has no effect when using a tagfile.\n\n### CLI options\n\n```\n> ctags-lsp --help\n\nCTags Language Server\nProvides LSP functionality based on ctags.\n\nUsage:\n  ctags-lsp [options]\n\nOptions:\n  --help               Show this help message\n  --version            Show version information\n  --ctags-bin <name>   Use custom ctags binary name (default: ctags)\n  --tagfile <path>     Use tagfile instead of scanning\n  --languages <value>  Pass through language filter list to ctags\n  --jobs <value>       Number of ctags processes (default: 8)\n```",
+        "plainText": "go install github.com/netmute/ctags-lsp@latest ## Use with your editor Any editor with a built-in LSP client should work. Working examples are below. ### Neovim lua vim.lsp.config(\"ctags_lsp\", { cmd = { \"ctags-lsp\" }, filetypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to }) vim.lsp.enable(\"ctags_lsp\") ### Helix Add this to ~/.config/helix/languages.toml: toml [language-server.ctags-lsp] command = \"ctags-lsp\" [[language]] name = \"toml\" # Change this to the language helix should attach the LSP to language-servers = [ \"ctags-lsp\" ] ## Advanced ### Speeding up startup Most projects are completely indexed in less than 1s. If startup is slow for your workspace: - Limit which languages are being indexed with --languages. The option is passed through to ctags unchanged; for available options see the universal-ctags manual on the topic. - Leverage an existing tagfile, so ctags-lsp doesn’t have to run ctags on startup, with --tagfile. ### Tagfiles You can use an existing tagfile with --tagfile= . When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise. ctags-lsp will never write or update tagfiles. For obvious reasons, --languages has no effect when using a tagfile. ### CLI options > ctags-lsp --help CTags Language Server Provides LSP functionality based on ctags. Usage: ctags-lsp [options] Options: --help Show this help message --version Show version information --ctags-bin Use custom ctags binary name (default: ctags) --tagfile Use tagfile instead of scanning --languages Pass through language filter list to ctags --jobs Number of ctags processes (default: 8)"
+      },
+      {
+        "title": "Use with your editor",
+        "level": 2,
+        "markdown": "Any editor with a built-in LSP client should work. Working examples are below.\n\n### Neovim\n\n```lua\nvim.lsp.config(\"ctags_lsp\", {\n\tcmd = { \"ctags-lsp\" },\n\tfiletypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to\n})\nvim.lsp.enable(\"ctags_lsp\")\n```\n\n### Helix\n\nAdd this to `~/.config/helix/languages.toml`:\n\n```toml\n[language-server.ctags-lsp]\ncommand = \"ctags-lsp\"\n\n[[language]]\nname = \"toml\"  # Change this to the language helix should attach the LSP to\nlanguage-servers = [ \"ctags-lsp\" ]\n```",
+        "plainText": "Any editor with a built-in LSP client should work. Working examples are below. ### Neovim lua vim.lsp.config(\"ctags_lsp\", { cmd = { \"ctags-lsp\" }, filetypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to }) vim.lsp.enable(\"ctags_lsp\") ### Helix Add this to ~/.config/helix/languages.toml: toml [language-server.ctags-lsp] command = \"ctags-lsp\" [[language]] name = \"toml\" # Change this to the language helix should attach the LSP to language-servers = [ \"ctags-lsp\" ]"
+      },
+      {
+        "title": "Neovim",
+        "level": 3,
+        "markdown": "```lua\nvim.lsp.config(\"ctags_lsp\", {\n\tcmd = { \"ctags-lsp\" },\n\tfiletypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to\n})\nvim.lsp.enable(\"ctags_lsp\")\n```",
+        "plainText": "lua vim.lsp.config(\"ctags_lsp\", { cmd = { \"ctags-lsp\" }, filetypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to }) vim.lsp.enable(\"ctags_lsp\")"
+      },
+      {
+        "title": "Helix",
+        "level": 3,
+        "markdown": "Add this to `~/.config/helix/languages.toml`:\n\n```toml\n[language-server.ctags-lsp]\ncommand = \"ctags-lsp\"\n\n[[language]]\nname = \"toml\"  # Change this to the language helix should attach the LSP to\nlanguage-servers = [ \"ctags-lsp\" ]\n```",
+        "plainText": "Add this to ~/.config/helix/languages.toml: toml [language-server.ctags-lsp] command = \"ctags-lsp\" [[language]] name = \"toml\" # Change this to the language helix should attach the LSP to language-servers = [ \"ctags-lsp\" ]"
+      },
+      {
+        "title": "Advanced",
+        "level": 2,
+        "markdown": "### Speeding up startup\n\nMost projects are completely indexed in less than 1s. If startup is slow for your workspace:\n\n- Limit which languages are being indexed with `--languages`. The option is passed through to ctags unchanged; for available options see the [universal-ctags manual](https://docs.ctags.io/en/latest/man/ctags.1.html#language-selection-and-mapping-options) on the topic.\n- Leverage an existing tagfile, so `ctags-lsp` doesn’t have to run `ctags` on startup, with `--tagfile`.\n\n### Tagfiles\n\nYou can use an existing tagfile with `--tagfile=<path>`. When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise.\n\n`ctags-lsp` will never write or update tagfiles.\n\nFor obvious reasons, `--languages` has no effect when using a tagfile.\n\n### CLI options\n\n```\n> ctags-lsp --help\n\nCTags Language Server\nProvides LSP functionality based on ctags.\n\nUsage:\n  ctags-lsp [options]\n\nOptions:\n  --help               Show this help message\n  --version            Show version information\n  --ctags-bin <name>   Use custom ctags binary name (default: ctags)\n  --tagfile <path>     Use tagfile instead of scanning\n  --languages <value>  Pass through language filter list to ctags\n  --jobs <value>       Number of ctags processes (default: 8)\n```",
+        "plainText": "### Speeding up startup Most projects are completely indexed in less than 1s. If startup is slow for your workspace: - Limit which languages are being indexed with --languages. The option is passed through to ctags unchanged; for available options see the universal-ctags manual on the topic. - Leverage an existing tagfile, so ctags-lsp doesn’t have to run ctags on startup, with --tagfile. ### Tagfiles You can use an existing tagfile with --tagfile= . When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise. ctags-lsp will never write or update tagfiles. For obvious reasons, --languages has no effect when using a tagfile. ### CLI options > ctags-lsp --help CTags Language Server Provides LSP functionality based on ctags. Usage: ctags-lsp [options] Options: --help Show this help message --version Show version information --ctags-bin Use custom ctags binary name (default: ctags) --tagfile Use tagfile instead of scanning --languages Pass through language filter list to ctags --jobs Number of ctags processes (default: 8)"
+      },
+      {
+        "title": "Speeding up startup",
+        "level": 3,
+        "markdown": "Most projects are completely indexed in less than 1s. If startup is slow for your workspace:\n\n- Limit which languages are being indexed with `--languages`. The option is passed through to ctags unchanged; for available options see the [universal-ctags manual](https://docs.ctags.io/en/latest/man/ctags.1.html#language-selection-and-mapping-options) on the topic.\n- Leverage an existing tagfile, so `ctags-lsp` doesn’t have to run `ctags` on startup, with `--tagfile`.",
+        "plainText": "Most projects are completely indexed in less than 1s. If startup is slow for your workspace: - Limit which languages are being indexed with --languages. The option is passed through to ctags unchanged; for available options see the universal-ctags manual on the topic. - Leverage an existing tagfile, so ctags-lsp doesn’t have to run ctags on startup, with --tagfile."
+      },
+      {
+        "title": "Tagfiles",
+        "level": 3,
+        "markdown": "You can use an existing tagfile with `--tagfile=<path>`. When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise.\n\n`ctags-lsp` will never write or update tagfiles.\n\nFor obvious reasons, `--languages` has no effect when using a tagfile.",
+        "plainText": "You can use an existing tagfile with --tagfile= . When set, the server parses the tagfile and skips the workspace scan. This is only intended as a fallback option to possibly improve performance, and should not be used otherwise. ctags-lsp will never write or update tagfiles. For obvious reasons, --languages has no effect when using a tagfile."
+      },
+      {
+        "title": "CLI options",
+        "level": 3,
+        "markdown": "```\n> ctags-lsp --help\n\nCTags Language Server\nProvides LSP functionality based on ctags.\n\nUsage:\n  ctags-lsp [options]\n\nOptions:\n  --help               Show this help message\n  --version            Show version information\n  --ctags-bin <name>   Use custom ctags binary name (default: ctags)\n  --tagfile <path>     Use tagfile instead of scanning\n  --languages <value>  Pass through language filter list to ctags\n  --jobs <value>       Number of ctags processes (default: 8)\n```",
+        "plainText": "> ctags-lsp --help CTags Language Server Provides LSP functionality based on ctags. Usage: ctags-lsp [options] Options: --help Show this help message --version Show version information --ctags-bin Use custom ctags binary name (default: ctags) --tagfile Use tagfile instead of scanning --languages Pass through language filter list to ctags --jobs Number of ctags processes (default: 8)"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "sh",
+        "code": "# install with brew\nbrew install ctags-lsp",
+        "lineStart": 21,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "sh",
+        "code": "# install with mise\nmise use -g github:netmute/ctags-lsp",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "sh",
+        "code": "# install with go\ngo install github.com/netmute/ctags-lsp@latest",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "lua",
+        "code": "vim.lsp.config(\"ctags_lsp\", {\n\tcmd = { \"ctags-lsp\" },\n\tfiletypes = { \"ruby\" }, -- Change this to the language(s) nvim should attach the LSP to\n})\nvim.lsp.enable(\"ctags_lsp\")",
+        "lineStart": 44,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "toml",
+        "code": "[language-server.ctags-lsp]\ncommand = \"ctags-lsp\"\n\n[[language]]\nname = \"toml\"  # Change this to the language helix should attach the LSP to\nlanguage-servers = [ \"ctags-lsp\" ]",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": "> ctags-lsp --help\n\nCTags Language Server\nProvides LSP functionality based on ctags.\n\nUsage:\n  ctags-lsp [options]\n\nOptions:\n  --help               Show this help message\n  --version            Show version information\n  --ctags-bin <name>   Use custom ctags binary name (default: ctags)\n  --tagfile <path>     Use tagfile instead of scanning\n  --languages <value>  Pass through language filter list to ctags\n  --jobs <value>       Number of ctags processes (default: 8)",
+        "lineStart": 84,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

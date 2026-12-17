@@ -1,0 +1,167 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-eclipse-zenoh-zenoh",
+    "slug": "eclipse-zenoh-zenoh",
+    "fullName": "eclipse-zenoh/zenoh",
+    "repositoryUrl": "https://github.com/eclipse-zenoh/zenoh",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/eclipse-zenoh/zenoh/main/README.md",
+      "bytes": 6224,
+      "truncated": false,
+      "content": "<img src=\"https://raw.githubusercontent.com/eclipse-zenoh/zenoh/master/zenoh-dragon.png\" height=\"150\">\n\n[![CI](https://github.com/eclipse-zenoh/zenoh/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eclipse-zenoh/zenoh/actions?query=workflow%3ACI+branch%3Amain++)\n[![Documentation Status](https://readthedocs.org/projects/zenoh-rust/badge/?version=latest)](https://zenoh-rust.readthedocs.io/en/latest/?badge=latest)\n[![codecov](https://codecov.io/github/eclipse-zenoh/zenoh/branch/main/graph/badge.svg?token=F8T4C8WPZD)](https://codecov.io/github/eclipse-zenoh/zenoh)\n[![Discussion](https://img.shields.io/badge/discussion-on%20github-blue)](https://github.com/eclipse-zenoh/roadmap/discussions)\n[![Discord](https://img.shields.io/badge/chat-on%20discord-blue)](https://discord.gg/2GJ958VuHs)\n[![License](https://img.shields.io/badge/License-EPL%202.0-blue)](https://choosealicense.com/licenses/epl-2.0/)\n[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)\n\n# Eclipse Zenoh\n\nEclipse Zenoh: Zero Overhead Pub/Sub, Store/Query and Compute.\n\nZenoh (pronounced _/zeno/_) unifies data in motion, data at rest, and computations. It carefully blends traditional pub/sub with geo-distributed storage, queries, and computations, while retaining a level of time and space efficiency that is well beyond any of the mainstream stacks.\n\nCheck the website [zenoh.io](http://zenoh.io) for more information and [installation instructions](https://zenoh.io/docs/getting-started/installation/).\n\nSee also the [roadmap](https://github.com/eclipse-zenoh/roadmap) for more detailed technical information.\n\n# Structure of the Repository\n\nThis repository contains the following elements:\n\n* [zenoh](zenoh) Rust crate\n\n  This crate is the primary and reference implementation of the Zenoh protocol. The Zenoh libraries for other languages\n  are bindings to this Rust implementation, except for the pure-C\n  [zenoh-pico](https://github.com/eclipse-zenoh/zenoh-pico) (see the \"Language Support\" section below).\n\n* [zenoh-ext](zenoh-ext) Rust crate\n\n  This crate contains extended components of Zenoh:\n  * `AdvancedPublisher` / `AdvancedSubscriber` - APIs for sending/receiving data with advanced delivery guarantees.\n  * Data serialization support. This serialization is lightweight and universal for all `zenoh` bindings, which simplifies interoperability.\n\n* [zenohd](zenohd) router binary\n\n  The Zenoh router is a standalone daemon used to support Zenoh network infrastructure.\n\n* [plugins](plugins)\n\n  The crates related to plugin support in `zenohd`.\n\n* [commons](commons)\n\n  The internal crates used by `zenoh`. These crates are not intended to be imported directly, and their public APIs can be changed at any time.\n  Stable APIs are provided by `zenoh` and `zenoh-ext` only.\n\n* [examples](examples)\n\n  Zenoh usage examples. These examples have a double purpose: they not only demonstrate writing Zenoh applications in Rust but also serve as a set of tools for experimenting with and testing Zenoh functionality.\n\n# Documentation\n\n* [Docs.rs for Zenoh](https://docs.rs/zenoh/latest/zenoh/)\n\n* [Docs.rs for Zenoh-ext](https://docs.rs/zenoh-ext/latest/zenoh_ext/)\n\n# Build and run\n\nInstall [Cargo and Rust](https://doc.rust-lang.org/cargo/getting-started/installation.html).\nIf you already have the Rust toolchain installed, make sure it is up to date with:\n\n```bash\nrustup update\n```\n\nZenoh can be successfully compiled with Rust stable (>= 1.75.0), but some of its dependencies may require\nnewer Rust versions. The `zenoh` crate itself doesn't lock its dependencies with \"=\" to avoid conflicts.\nInstead, we provide the [zenoh-pinned-deps-1-75](commons/zenoh-pinned-deps-1-75) crate\nwith `zenoh` dependencies locked to Rust 1.75-compatible versions.\n\nTo build Zenoh, simply type the command below after having followed the previous instructions:\n\n```bash\ncargo build --release --all-targets\n```\n\nThere are multiple features in `zenoh`; see the full list and descriptions on [docs.rs](https://docs.rs/zenoh/latest/zenoh/). For example, to\nuse shared memory, it must be explicitly enabled:\n\n```toml\nzenoh = {version = \"1.5.1\", features = [\"shared-memory\"]}\n```\n\n## Examples\n\n[Examples](examples) can be executed with Cargo, or directly from `target/release/examples`. When running with Cargo, use `--` to pass command line arguments to the examples:\n\n### Publish/Subscribe\n\n```bash\ncargo run --example z_sub\n```\n\n```bash\ncargo run --example z_pub\n```\n\n### Query/Reply\n\n```bash\ncargo run --example z_queryable\n```\n\n```bash\ncargo run --example z_get\n```\n\n## Zenohd Router and Plugins\n\nThe [zenohd](zenohd) router can be run with the command `cargo run` or from `target/release/zenohd`. When running with Cargo, use `--` to pass command line arguments to `zenohd`:\n\n```bash\ncargo run -- --config DEFAULT_CONFIG.json5\n```\n\nThe router's purpose is to support Zenoh network infrastructure and provide additional services using [plugins](plugins).\nSee more details and a directory of available plugins in the [zenohd](zenohd) readme.\n\n# Language Support\n\n* **Rust** - this repository\n* **C** - there are two implementations with the same API:\n  * [zenoh-c](https://github.com/eclipse-zenoh/zenoh-c) - Rust library binding\n  * [zenoh-pico](https://github.com/eclipse-zenoh/zenoh-pico) - pure C implementation\n* **C++** - [zenoh-cpp](https://github.com/eclipse-zenoh/zenoh-cpp) - C++ wrapper over C libraries\n* **Python** - [zenoh-python](https://github.com/eclipse-zenoh/zenoh-python)\n* **Kotlin** - [zenoh-kotlin](https://github.com/eclipse-zenoh/zenoh-kotlin)\n* **Java** - [zenoh-java](https://github.com/eclipse-zenoh/zenoh-java)\n* **TypeScript** - [zenoh-ts](https://github.com/eclipse-zenoh/zenoh-ts) - WebSocket client for the plugin in [zenohd](zenohd)\n* **Go** - [zenoh-go](https://github.com/eclipse-zenoh/zenoh-go)\n\n# Troubleshooting\n\nIn case of trouble, please first check [this page](https://zenoh.io/docs/getting-started/troubleshooting/) to see if the issue and its cause are already known.\nOtherwise, you can ask a question on the [Zenoh Discord server](https://discord.gg/vSDSpqnbkm), or [create an issue](https://github.com/eclipse-zenoh/zenoh/issues).\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/eclipse-zenoh/zenoh/main/CONTRIBUTING.md",
+        "content": "# Contributing to Eclipse zenoh\n\nThanks for your interest in this project.\n\n## Project description\n\nEclipse zenoh provides is a stack  designed to \n  1. minimize network overhead, \n  2. support extremely constrained devices, \n  3. supports devices with low duty-cycle by allowing the negotiation of data exchange modes and schedules, \n  4. provide a rich set of abstraction for distributing, querying and storing data along the entire system, and \n  5. provide extremely low latency and high throughput.\n\n* https://projects.eclipse.org/projects/iot.zenoh\n\n## Developer resources\n\nInformation regarding source code management, builds, coding standards, and\nmore.\n\n* https://projects.eclipse.org/projects/iot.zenoh/developer\n\nThe project maintains the following source code repositories\n\n* https://github.com/eclipse-zenoh\n\n## Eclipse Contributor Agreement\n\nBefore your contribution can be accepted by the project team contributors must\nelectronically sign the Eclipse Contributor Agreement (ECA).\n\n* http://www.eclipse.org/legal/ECA.php\n\nCommits that are provided by non-committers must have a Signed-off-by field in\nthe footer indicating that the author is aware of the terms by which the\ncontribution has been provided to the project. The non-committer must\nadditionally have an Eclipse Foundation account and must have a signed Eclipse\nContributor Agreement (ECA) on file.\n\nFor more information, please see the Eclipse Committer Handbook:\nhttps://www.eclipse.org/projects/handbook/#resources-commit\n\n## Contact\n\nContact the project developers via the project's \"dev\" list.\n\n* https://accounts.eclipse.org/mailing-list/zenoh-dev\n\nOr via the Discord server.\n\n* https://discord.gg/vSDSpqnbkm\n",
+        "bytes": 1691,
+        "truncated": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/eclipse-zenoh/zenoh/main/CHANGELOG.md",
+        "content": "All changes for each release are tracked via [GitHub Releases](https://github.com/eclipse-zenoh/zenoh/releases).",
+        "bytes": 112,
+        "truncated": false
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "url": "https://raw.githubusercontent.com/eclipse-zenoh/zenoh/main/CODE_OF_CONDUCT.md",
+        "content": "# Code of Conduct\n\n## Our Pledge\n\nWe as members, contributors, committers, and project leads of the Eclipse Zenoh\ncommunity pledge to make participation a harassment-free and constructive experience\nfor everyone. We commit to acting in ways that keep this community open, respectful,\nand productive — whether interacting on GitHub, Discord, LinkedIn, X, or any other\nspace where we represent the project.\n\n---\n\n## Standards\n\n**Behavior we expect:**\n\n- Communicate respectfully, even in disagreement\n- Give and receive constructive feedback gracefully\n- Stay on topic and focus on what benefits the project and community\n- Acknowledge mistakes and move forward without drama\n- Be patient — maintainers and contributors are often volunteers\n\n**Behavior that is not acceptable:**\n\n- Harassment, intimidation, or personal attacks of any kind\n- Insulting or demeaning language directed at individuals or groups\n- Trolling, deliberate provocation, or sustained disruption\n- Publishing someone's private information without their consent (doxxing)\n- Sexualized language or behavior in any community space\n- Spamming channels with off-topic or self-promotional content\n- Any conduct a reasonable person would consider inappropriate in a professional setting\n\n---\n\n## Scope\n\nThis Code applies to all Eclipse Zenoh community spaces — GitHub issues, pull\nrequests, and discussions; Discord; mailing lists; social media (X, LinkedIn, etc.);\nand any event or public forum where you are acting as or on behalf of the community.\n\nThis Code complements and does not replace the\n[Eclipse Foundation Community Code of Conduct](https://www.eclipse.org/org/documents/Community_Code_of_Conduct.php)\nand the [Eclipse Foundation Communication Channel Guidelines](https://www.eclipse.org/org/documents/communication-channel-guidelines/).\nIn case of conflict, Eclipse Foundation policies take precedence.\n\n---\n\n## Platform Guidelines\n\n### GitHub Issues & Pull Requests\n\n- Search existing issues before opening a new one\n- Be specific: include versions, OS, reproduction steps, and expected vs. actual behavior\n- Keep discussions focused on the technical matter at hand\n- Use emoji reactions (👍) instead of \"+1\" comments\n- One issue, one problem — avoid bundling unrelated concerns\n\n### Discord\n\n- Post in the appropriate channel; read channel descriptions first; create a thread if applicable\n- Do not send unsolicited direct messages to maintainers seeking faster support\n- Allow reasonable time for responses — the community is global\n\n### Social Media\n\nContent that would violate this Code on GitHub or Discord also violates it on social\nmedia. This applies equally to posts, replies, and direct messages made in connection\nwith the Eclipse Zenoh community.\n\n---\n\n## Reporting\n\nIf you experience or witness a violation, please report it. You do not have to\nhandle it alone.\n\n**Eclipse Foundation Conduct Committee** (preferred for formal reports):\n`conduct@eclipse-foundation.org`\nAll reports are handled confidentially. Your identity will not be disclosed to the\nrespondent without your explicit consent.\n\n**Project Lead:** For concerns you prefer to resolve within the project team,\ncontact the [project lead](https://github.com/kydos) privately via GitHub.\n\nA useful report includes: what happened, where and when, usernames or handles\ninvolved, and any supporting links or screenshots.\n\n---\n\n## Enforcement\n\nCommunity leaders — committers, project leads, and designated moderators — are\nresponsible for enforcing this Code fairly and consistently. They may remove, edit,\nor reject any contribution or communication that violates it, and may restrict a\ncontributor's participation temporarily or permanently.\n\nRetaliation against anyone who reports a concern in good faith is itself a violation\nof this Code.\n\nResponses to violations follow a graduated ladder:\n\n1. **Correction** — A private written explanation of the violation and expected change.\n2. **Warning** — A formal warning with a cooling-off period during which no contact\n   with affected parties is permitted.\n3. **Temporary ban** — Suspension from all community spaces for a defined period.\n4. **Permanent ban** — Permanent removal from all Eclipse Zenoh community spaces,\n   reserved for the most serious or repeated violations.\n\n---\n\n## Attribution\n\nThis Code of Conduct is adapted from the\n[Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html),\nthe [Eclipse Foundation Community Code of Conduct](https://www.eclipse.org/org/documents/Community_Code_of_Conduct.php),\nand the [Eclipse Foundation Communication Channel Guidelines](https://www.eclipse.org/org/documents/communication-channel-guidelines/).\nThe enforcement ladder was inspired by\n[Mozilla's code of conduct enforcement guidelines](https://github.com/mozilla/inclusion).\n",
+        "bytes": 4849,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Eclipse Zenoh",
+        "level": 1,
+        "markdown": "Eclipse Zenoh: Zero Overhead Pub/Sub, Store/Query and Compute.\n\nZenoh (pronounced _/zeno/_) unifies data in motion, data at rest, and computations. It carefully blends traditional pub/sub with geo-distributed storage, queries, and computations, while retaining a level of time and space efficiency that is well beyond any of the mainstream stacks.\n\nCheck the website [zenoh.io](http://zenoh.io) for more information and [installation instructions](https://zenoh.io/docs/getting-started/installation/).\n\nSee also the [roadmap](https://github.com/eclipse-zenoh/roadmap) for more detailed technical information.",
+        "plainText": "Eclipse Zenoh: Zero Overhead Pub/Sub, Store/Query and Compute. Zenoh (pronounced _/zeno/_) unifies data in motion, data at rest, and computations. It carefully blends traditional pub/sub with geo-distributed storage, queries, and computations, while retaining a level of time and space efficiency that is well beyond any of the mainstream stacks. Check the website zenoh.io for more information and installation instructions. See also the roadmap for more detailed technical information."
+      },
+      {
+        "title": "Structure of the Repository",
+        "level": 1,
+        "markdown": "This repository contains the following elements:\n\n* [zenoh](zenoh) Rust crate\n\n  This crate is the primary and reference implementation of the Zenoh protocol. The Zenoh libraries for other languages\n  are bindings to this Rust implementation, except for the pure-C\n  [zenoh-pico](https://github.com/eclipse-zenoh/zenoh-pico) (see the \"Language Support\" section below).\n\n* [zenoh-ext](zenoh-ext) Rust crate\n\n  This crate contains extended components of Zenoh:\n  * `AdvancedPublisher` / `AdvancedSubscriber` - APIs for sending/receiving data with advanced delivery guarantees.\n  * Data serialization support. This serialization is lightweight and universal for all `zenoh` bindings, which simplifies interoperability.\n\n* [zenohd](zenohd) router binary\n\n  The Zenoh router is a standalone daemon used to support Zenoh network infrastructure.\n\n* [plugins](plugins)\n\n  The crates related to plugin support in `zenohd`.\n\n* [commons](commons)\n\n  The internal crates used by `zenoh`. These crates are not intended to be imported directly, and their public APIs can be changed at any time.\n  Stable APIs are provided by `zenoh` and `zenoh-ext` only.\n\n* [examples](examples)\n\n  Zenoh usage examples. These examples have a double purpose: they not only demonstrate writing Zenoh applications in Rust but also serve as a set of tools for experimenting with and testing Zenoh functionality.",
+        "plainText": "This repository contains the following elements: * zenoh Rust crate This crate is the primary and reference implementation of the Zenoh protocol. The Zenoh libraries for other languages are bindings to this Rust implementation, except for the pure-C zenoh-pico (see the \"Language Support\" section below). * zenoh-ext Rust crate This crate contains extended components of Zenoh: * AdvancedPublisher / AdvancedSubscriber - APIs for sending/receiving data with advanced delivery guarantees. * Data serialization support. This serialization is lightweight and universal for all zenoh bindings, which simplifies interoperability. * zenohd router binary The Zenoh router is a standalone daemon used to support Zenoh network infrastructure. * plugins The crates related to plugin support in zenohd. * commons The internal crates used by zenoh. These crates are not intended to be imported directly, and their public APIs can be changed at any time. Stable APIs are provided by zenoh and zenoh-ext only. * examples Zenoh usage examples. These examples have a double purpose: they not only demonstrate writing Zenoh applications in Rust but also serve as a set of tools for experimenting with and testing Zenoh functionality."
+      },
+      {
+        "title": "Documentation",
+        "level": 1,
+        "markdown": "* [Docs.rs for Zenoh](https://docs.rs/zenoh/latest/zenoh/)\n\n* [Docs.rs for Zenoh-ext](https://docs.rs/zenoh-ext/latest/zenoh_ext/)",
+        "plainText": "* Docs.rs for Zenoh * Docs.rs for Zenoh-ext"
+      },
+      {
+        "title": "Build and run",
+        "level": 1,
+        "markdown": "Install [Cargo and Rust](https://doc.rust-lang.org/cargo/getting-started/installation.html).\nIf you already have the Rust toolchain installed, make sure it is up to date with:\n\n```bash\nrustup update\n```\n\nZenoh can be successfully compiled with Rust stable (>= 1.75.0), but some of its dependencies may require\nnewer Rust versions. The `zenoh` crate itself doesn't lock its dependencies with \"=\" to avoid conflicts.\nInstead, we provide the [zenoh-pinned-deps-1-75](commons/zenoh-pinned-deps-1-75) crate\nwith `zenoh` dependencies locked to Rust 1.75-compatible versions.\n\nTo build Zenoh, simply type the command below after having followed the previous instructions:\n\n```bash\ncargo build --release --all-targets\n```\n\nThere are multiple features in `zenoh`; see the full list and descriptions on [docs.rs](https://docs.rs/zenoh/latest/zenoh/). For example, to\nuse shared memory, it must be explicitly enabled:\n\n```toml\nzenoh = {version = \"1.5.1\", features = [\"shared-memory\"]}\n```\n\n## Examples\n\n[Examples](examples) can be executed with Cargo, or directly from `target/release/examples`. When running with Cargo, use `--` to pass command line arguments to the examples:\n\n### Publish/Subscribe\n\n```bash\ncargo run --example z_sub\n```\n\n```bash\ncargo run --example z_pub\n```\n\n### Query/Reply\n\n```bash\ncargo run --example z_queryable\n```\n\n```bash\ncargo run --example z_get\n```\n\n## Zenohd Router and Plugins\n\nThe [zenohd](zenohd) router can be run with the command `cargo run` or from `target/release/zenohd`. When running with Cargo, use `--` to pass command line arguments to `zenohd`:\n\n```bash\ncargo run -- --config DEFAULT_CONFIG.json5\n```\n\nThe router's purpose is to support Zenoh network infrastructure and provide additional services using [plugins](plugins).\nSee more details and a directory of available plugins in the [zenohd](zenohd) readme.",
+        "plainText": "Install Cargo and Rust. If you already have the Rust toolchain installed, make sure it is up to date with: bash rustup update Zenoh can be successfully compiled with Rust stable (>= 1.75.0), but some of its dependencies may require newer Rust versions. The zenoh crate itself doesn't lock its dependencies with \"=\" to avoid conflicts. Instead, we provide the zenoh-pinned-deps-1-75 crate with zenoh dependencies locked to Rust 1.75-compatible versions. To build Zenoh, simply type the command below after having followed the previous instructions: bash cargo build --release --all-targets There are multiple features in zenoh; see the full list and descriptions on docs.rs. For example, to use shared memory, it must be explicitly enabled: toml zenoh = {version = \"1.5.1\", features = [\"shared-memory\"]} ## Examples Examples can be executed with Cargo, or directly from target/release/examples. When running with Cargo, use -- to pass command line arguments to the examples: ### Publish/Subscribe bash cargo run --example z_sub bash cargo run --example z_pub ### Query/Reply bash cargo run --example z_queryable bash cargo run --example z_get ## Zenohd Router and Plugins The zenohd router can be run with the command cargo run or from target/release/zenohd. When running with Cargo, use -- to pass command line arguments to zenohd: bash cargo run -- --config DEFAULT_CONFIG.json5 The router's purpose is to support Zenoh network infrastructure and provide additional services using plugins. See more details and a directory of available plugins in the zenohd readme."
+      },
+      {
+        "title": "Examples",
+        "level": 2,
+        "markdown": "[Examples](examples) can be executed with Cargo, or directly from `target/release/examples`. When running with Cargo, use `--` to pass command line arguments to the examples:\n\n### Publish/Subscribe\n\n```bash\ncargo run --example z_sub\n```\n\n```bash\ncargo run --example z_pub\n```\n\n### Query/Reply\n\n```bash\ncargo run --example z_queryable\n```\n\n```bash\ncargo run --example z_get\n```",
+        "plainText": "Examples can be executed with Cargo, or directly from target/release/examples. When running with Cargo, use -- to pass command line arguments to the examples: ### Publish/Subscribe bash cargo run --example z_sub bash cargo run --example z_pub ### Query/Reply bash cargo run --example z_queryable bash cargo run --example z_get"
+      },
+      {
+        "title": "Publish/Subscribe",
+        "level": 3,
+        "markdown": "```bash\ncargo run --example z_sub\n```\n\n```bash\ncargo run --example z_pub\n```",
+        "plainText": "bash cargo run --example z_sub bash cargo run --example z_pub"
+      },
+      {
+        "title": "Query/Reply",
+        "level": 3,
+        "markdown": "```bash\ncargo run --example z_queryable\n```\n\n```bash\ncargo run --example z_get\n```",
+        "plainText": "bash cargo run --example z_queryable bash cargo run --example z_get"
+      },
+      {
+        "title": "Zenohd Router and Plugins",
+        "level": 2,
+        "markdown": "The [zenohd](zenohd) router can be run with the command `cargo run` or from `target/release/zenohd`. When running with Cargo, use `--` to pass command line arguments to `zenohd`:\n\n```bash\ncargo run -- --config DEFAULT_CONFIG.json5\n```\n\nThe router's purpose is to support Zenoh network infrastructure and provide additional services using [plugins](plugins).\nSee more details and a directory of available plugins in the [zenohd](zenohd) readme.",
+        "plainText": "The zenohd router can be run with the command cargo run or from target/release/zenohd. When running with Cargo, use -- to pass command line arguments to zenohd: bash cargo run -- --config DEFAULT_CONFIG.json5 The router's purpose is to support Zenoh network infrastructure and provide additional services using plugins. See more details and a directory of available plugins in the zenohd readme."
+      },
+      {
+        "title": "Language Support",
+        "level": 1,
+        "markdown": "* **Rust** - this repository\n* **C** - there are two implementations with the same API:\n  * [zenoh-c](https://github.com/eclipse-zenoh/zenoh-c) - Rust library binding\n  * [zenoh-pico](https://github.com/eclipse-zenoh/zenoh-pico) - pure C implementation\n* **C++** - [zenoh-cpp](https://github.com/eclipse-zenoh/zenoh-cpp) - C++ wrapper over C libraries\n* **Python** - [zenoh-python](https://github.com/eclipse-zenoh/zenoh-python)\n* **Kotlin** - [zenoh-kotlin](https://github.com/eclipse-zenoh/zenoh-kotlin)\n* **Java** - [zenoh-java](https://github.com/eclipse-zenoh/zenoh-java)\n* **TypeScript** - [zenoh-ts](https://github.com/eclipse-zenoh/zenoh-ts) - WebSocket client for the plugin in [zenohd](zenohd)\n* **Go** - [zenoh-go](https://github.com/eclipse-zenoh/zenoh-go)",
+        "plainText": "* **Rust** - this repository * **C** - there are two implementations with the same API: * zenoh-c - Rust library binding * zenoh-pico - pure C implementation * **C++** - zenoh-cpp - C++ wrapper over C libraries * **Python** - zenoh-python * **Kotlin** - zenoh-kotlin * **Java** - zenoh-java * **TypeScript** - zenoh-ts - WebSocket client for the plugin in zenohd * **Go** - zenoh-go"
+      },
+      {
+        "title": "Troubleshooting",
+        "level": 1,
+        "markdown": "In case of trouble, please first check [this page](https://zenoh.io/docs/getting-started/troubleshooting/) to see if the issue and its cause are already known.\nOtherwise, you can ask a question on the [Zenoh Discord server](https://discord.gg/vSDSpqnbkm), or [create an issue](https://github.com/eclipse-zenoh/zenoh/issues).",
+        "plainText": "In case of trouble, please first check this page to see if the issue and its cause are already known. Otherwise, you can ask a question on the Zenoh Discord server, or create an issue."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "rustup update",
+        "lineStart": 66,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "cargo build --release --all-targets",
+        "lineStart": 77,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "toml",
+        "code": "zenoh = {version = \"1.5.1\", features = [\"shared-memory\"]}",
+        "lineStart": 84,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "cargo run --example z_sub",
+        "lineStart": 94,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "cargo run --example z_pub",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "bash",
+        "code": "cargo run --example z_queryable",
+        "lineStart": 104,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "bash",
+        "code": "cargo run --example z_get",
+        "lineStart": 108,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "bash",
+        "code": "cargo run -- --config DEFAULT_CONFIG.json5",
+        "lineStart": 116,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

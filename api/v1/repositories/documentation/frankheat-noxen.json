@@ -1,0 +1,100 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-frankheat-noxen",
+    "slug": "frankheat-noxen",
+    "fullName": "frankheat/noxen",
+    "repositoryUrl": "https://github.com/frankheat/noxen",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/frankheat/noxen/main/README.md",
+      "bytes": 4278,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <img src=\"assets/logo.svg\" width=\"400\">\n</p>\n\nnoxen is a tool for inspecting how the components of an Android app communicate at\nruntime. It uses [Frida](https://frida.re) to hook Java methods in the target process,\nso you can inspect and change captured Intents and content provider calls before\nthe app continues, or drop them.\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/python-3.10+-blue\" alt=\"Python 3.10+\">\n  <img src=\"https://img.shields.io/badge/license-GPLv3-green\" alt=\"License: GPLv3\">\n  <a href=\"https://blackhat.com/europe/arsenal/schedule/#noxen-android-interception-tool-for-component-communication-and-attack-surface-mapping-55953\"><img src=\"https://img.shields.io/badge/Black%20Hat%20Arsenal-Europe%202026-007ec6\" alt=\"Black Hat Arsenal: Europe 2026\"></a>\n</p>\n\n![noxen Home tab](assets/screenshots/home.png)\n\n## What you can do\n\n- **Hold and edit Intents.** Inspect a captured Intent, edit fields such as its\n  action, data and supported extras, then forward or drop it.\n- **Search History.** Review captured Intents and provider calls, including calls\n  that continued without pausing.\n- **Inspect provider calls.** Hold outgoing and supported incoming calls, edit\n  supported arguments, and inspect query results. Replace a Cursor when noxen can\n  read its full table within the capture limits.\n- **Follow a value.** Record related Java calls, such as SQL queries, file opens and\n  WebView loads, without stopping them.\n- **Send your own requests.** Start activities, send broadcasts and call content\n  providers from an app already running on the device.\n- **Inspect the app.** Review its signers, permissions and exported components.\n- **Drive noxen from an AI client.** Share the session with an MCP client.\n\nCaptures, filters and requests are saved in a `.noxen` project file.\n\n## Installation\n\nYou need Python 3.10 or later, a terminal with true color and Unicode support, and an\nAndroid device or emulator running `frida-server`. On Windows, use\n[Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701).\n\nInstall the Frida Python package with the same version as `frida-server` on the\ndevice, then install noxen:\n\n```bash\npip install frida==17.7.3\ngit clone https://github.com/frankheat/noxen.git\ncd noxen\npip install .\n```\n\nnoxen has been tested with Frida 16.6.6 and 17.7.3. To also install `noxen-analyze`,\nwhich generates hooks from an APK, add the analysis extra:\n\n```bash\npip install \".[analyze]\"\n```\n\n## Usage\n\n```bash\nnoxen\n```\n\nIn **Home**, select the device, a mode and the target app, then choose **Connect**.\nnoxen opens a new project in the current directory; `noxen --project session.noxen`\nreopens one, and `noxen --new-project session` creates a named one.\n\nOpen **Settings → Keyboard → Configure shortcuts** to change key assignments. **Record** reads\nthe combination received by noxen; if the terminal handles it first, choose another\ncombination. Changes apply immediately after **Apply** and persist across projects.\nTyping, navigation and clipboard keys remain reserved, as does Ctrl+C for Quit.\n\n![Intercept tab](assets/screenshots/intercept.png)\n\n![History tab](assets/screenshots/history.png)\n\n## Documentation\n\nThe full documentation is at **https://frankheat.github.io/noxen-docs/**:\n\n- [Quick start](https://frankheat.github.io/noxen-docs/quick-start/)\n- [Keyboard shortcuts](https://frankheat.github.io/noxen-docs/keyboard-shortcuts/)\n- [Troubleshooting](https://frankheat.github.io/noxen-docs/troubleshooting/)\n- [Intercept provider calls](https://frankheat.github.io/noxen-docs/intercept/#intercept-provider-requests)\n\n[noxen playground](https://github.com/frankheat/noxen-playground) is a companion\nAndroid app for controlled tests.\n\n## Development\n\nInstall noxen in editable mode with `pip install -e .`. Importable code lives in\n`src/noxen/`.\n\nRun the tests with each Frida version you support:\n\n```bash\npython -m compileall -q src/noxen\nPYTHONPATH=src python -m unittest discover -s tests\n```\n\nAfter changing an agent source file, rebuild the Frida bundles and the packaged\nruntime copies. Commit the generated files with the source changes.\n\n```bash\nnpm install\nnpm run build\n```\n\n## License\n\nnoxen is released under the [GNU General Public License v3.0](LICENSE).\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "What you can do",
+        "level": 2,
+        "markdown": "- **Hold and edit Intents.** Inspect a captured Intent, edit fields such as its\n  action, data and supported extras, then forward or drop it.\n- **Search History.** Review captured Intents and provider calls, including calls\n  that continued without pausing.\n- **Inspect provider calls.** Hold outgoing and supported incoming calls, edit\n  supported arguments, and inspect query results. Replace a Cursor when noxen can\n  read its full table within the capture limits.\n- **Follow a value.** Record related Java calls, such as SQL queries, file opens and\n  WebView loads, without stopping them.\n- **Send your own requests.** Start activities, send broadcasts and call content\n  providers from an app already running on the device.\n- **Inspect the app.** Review its signers, permissions and exported components.\n- **Drive noxen from an AI client.** Share the session with an MCP client.\n\nCaptures, filters and requests are saved in a `.noxen` project file.",
+        "plainText": "- **Hold and edit Intents.** Inspect a captured Intent, edit fields such as its action, data and supported extras, then forward or drop it. - **Search History.** Review captured Intents and provider calls, including calls that continued without pausing. - **Inspect provider calls.** Hold outgoing and supported incoming calls, edit supported arguments, and inspect query results. Replace a Cursor when noxen can read its full table within the capture limits. - **Follow a value.** Record related Java calls, such as SQL queries, file opens and WebView loads, without stopping them. - **Send your own requests.** Start activities, send broadcasts and call content providers from an app already running on the device. - **Inspect the app.** Review its signers, permissions and exported components. - **Drive noxen from an AI client.** Share the session with an MCP client. Captures, filters and requests are saved in a .noxen project file."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "You need Python 3.10 or later, a terminal with true color and Unicode support, and an\nAndroid device or emulator running `frida-server`. On Windows, use\n[Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701).\n\nInstall the Frida Python package with the same version as `frida-server` on the\ndevice, then install noxen:\n\n```bash\npip install frida==17.7.3\ngit clone https://github.com/frankheat/noxen.git\ncd noxen\npip install .\n```\n\nnoxen has been tested with Frida 16.6.6 and 17.7.3. To also install `noxen-analyze`,\nwhich generates hooks from an APK, add the analysis extra:\n\n```bash\npip install \".[analyze]\"\n```",
+        "plainText": "You need Python 3.10 or later, a terminal with true color and Unicode support, and an Android device or emulator running frida-server. On Windows, use Windows Terminal. Install the Frida Python package with the same version as frida-server on the device, then install noxen: bash pip install frida==17.7.3 git clone https://github.com/frankheat/noxen.git cd noxen pip install . noxen has been tested with Frida 16.6.6 and 17.7.3. To also install noxen-analyze, which generates hooks from an APK, add the analysis extra: bash pip install \".[analyze]\""
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "```bash\nnoxen\n```\n\nIn **Home**, select the device, a mode and the target app, then choose **Connect**.\nnoxen opens a new project in the current directory; `noxen --project session.noxen`\nreopens one, and `noxen --new-project session` creates a named one.\n\nOpen **Settings → Keyboard → Configure shortcuts** to change key assignments. **Record** reads\nthe combination received by noxen; if the terminal handles it first, choose another\ncombination. Changes apply immediately after **Apply** and persist across projects.\nTyping, navigation and clipboard keys remain reserved, as does Ctrl+C for Quit.\n\n![Intercept tab](assets/screenshots/intercept.png)\n\n![History tab](assets/screenshots/history.png)",
+        "plainText": "bash noxen In **Home**, select the device, a mode and the target app, then choose **Connect**. noxen opens a new project in the current directory; noxen --project session.noxen reopens one, and noxen --new-project session creates a named one. Open **Settings → Keyboard → Configure shortcuts** to change key assignments. **Record** reads the combination received by noxen; if the terminal handles it first, choose another combination. Changes apply immediately after **Apply** and persist across projects. Typing, navigation and clipboard keys remain reserved, as does Ctrl+C for Quit."
+      },
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "The full documentation is at **https://frankheat.github.io/noxen-docs/**:\n\n- [Quick start](https://frankheat.github.io/noxen-docs/quick-start/)\n- [Keyboard shortcuts](https://frankheat.github.io/noxen-docs/keyboard-shortcuts/)\n- [Troubleshooting](https://frankheat.github.io/noxen-docs/troubleshooting/)\n- [Intercept provider calls](https://frankheat.github.io/noxen-docs/intercept/#intercept-provider-requests)\n\n[noxen playground](https://github.com/frankheat/noxen-playground) is a companion\nAndroid app for controlled tests.",
+        "plainText": "The full documentation is at **https://frankheat.github.io/noxen-docs/**: - Quick start - Keyboard shortcuts - Troubleshooting - Intercept provider calls noxen playground is a companion Android app for controlled tests."
+      },
+      {
+        "title": "Development",
+        "level": 2,
+        "markdown": "Install noxen in editable mode with `pip install -e .`. Importable code lives in\n`src/noxen/`.\n\nRun the tests with each Frida version you support:\n\n```bash\npython -m compileall -q src/noxen\nPYTHONPATH=src python -m unittest discover -s tests\n```\n\nAfter changing an agent source file, rebuild the Frida bundles and the packaged\nruntime copies. Commit the generated files with the source changes.\n\n```bash\nnpm install\nnpm run build\n```",
+        "plainText": "Install noxen in editable mode with pip install -e .. Importable code lives in src/noxen/. Run the tests with each Frida version you support: bash python -m compileall -q src/noxen PYTHONPATH=src python -m unittest discover -s tests After changing an agent source file, rebuild the Frida bundles and the packaged runtime copies. Commit the generated files with the source changes. bash npm install npm run build"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "noxen is released under the [GNU General Public License v3.0](LICENSE).",
+        "plainText": "noxen is released under the GNU General Public License v3.0."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install frida==17.7.3\ngit clone https://github.com/frankheat/noxen.git\ncd noxen\npip install .",
+        "lineStart": 46,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "pip install \".[analyze]\"",
+        "lineStart": 56,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "noxen",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "python -m compileall -q src/noxen\nPYTHONPATH=src python -m unittest discover -s tests",
+        "lineStart": 98,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "bash",
+        "code": "npm install\nnpm run build",
+        "lineStart": 106,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

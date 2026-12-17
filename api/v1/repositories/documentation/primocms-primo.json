@@ -1,0 +1,120 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-primocms-primo",
+    "slug": "primocms-primo",
+    "fullName": "primocms/primo",
+    "repositoryUrl": "https://github.com/primocms/primo",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/primocms/primo/main/README.md",
+      "bytes": 5571,
+      "truncated": false,
+      "content": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./static/primo-wordmark-inverse.svg\" />\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"./static/primo-wordmark.svg\" />\n    <img src=\"./static/primo-wordmark.svg\" alt=\"Primo\" width=\"176\" height=\"39\" />\n  </picture>\n</p>\n\n<p align=\"center\">\n  <strong>The open-source CMS for developers and their clients.</strong><br />\n  Build with Claude Code, Codex, Cursor, or whatever comes next.<br />\n  Let clients edit content visually.\n</p>\n\n<p align=\"center\">\n  <a href=\"#get-started\">Get started</a> ·\n  <a href=\"https://docs.primo.build\">Documentation</a> ·\n  <a href=\"https://primo.build\">Website</a> ·\n  <a href=\"https://primo.build/#marketplace\">Marketplace</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"./LICENSE\">MIT licensed</a> · Self-hosted · In active development since 2019\n</p>\n\nhttps://github.com/user-attachments/assets/6675cf96-6fdc-41fc-98f9-311060417e00\n\n## Get started\n\nPaste this into your coding agent:\n\n```text\nCreate a new Primo site for [my business or project]. Read the quickstart\nat https://docs.primo.build/getting-started/quickstart before starting.\nInstall the Primo CLI, set up a local workspace, help me choose a\nmarketplace starter, and open the site in the Primo editor.\n```\n\nYour agent can handle local setup and help you build the site. When you're ready to share it, ask it to guide you through deploying an editable CMS with `primo deploy`.\n\n<details>\n<summary>Prefer the terminal?</summary>\n\nInstall a supported Node.js LTS release, then run:\n\n```bash\nnpm install -g primo-cli\nprimo init my-workspace\ncd my-workspace\nprimo new my-site\n```\n\n`primo init` offers to connect your agent to the Primo MCP tools. `primo new` creates a site and starts the local CMS in an interactive terminal. From a script, start the editor with `primo dev`.\n\n</details>\n\n<details>\n<summary>Start with a deployed server</summary>\n\nDeploy Primo on Railway:\n\n[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/palacms?referralCode=RCPU7k)\n\nOr run it with Docker:\n\n```bash\ndocker run -d -p 8080:8080 -v primo-data:/app/pb_data ghcr.io/primocms/primo:latest\n```\n\nOpen your server's URL to create your first site. See the [quickstart](https://docs.primo.build/getting-started/quickstart) for both local and hosted workflows.\n\nFor Railway updates, use `ghcr.io/primocms/primo:latest` to track releases. Older deployments using `:main` can switch to `:latest`; `:main` tracks rolling branch builds.\n\n</details>\n\n## Overview\n\nPrimo gives developers control over their sites and clients a visual editor for managing content. Build pages from reusable Svelte blocks, define what can be edited, and manage multiple client sites from one dashboard.\n\nYour site stays in sync as both a database and a folder of structured files. Work in your code editor or with an AI agent; clients keep editing in the browser.\n\n## Features\n\n- **Visual content editing** — edit text, images, and links directly on the page, with structured fields for more complex content.\n- **Reusable blocks and page types** — define layouts, conditional fields, and repeaters that clients can work within.\n- **Multiple sites, one dashboard** — organize client sites into groups and connect a domain to each one.\n- **Static publishing** — generate fast HTML and assets, served by Primo or deployed to another static host.\n- **A workflow for code and AI** — pull your sites and shared library into local files, edit them with your preferred tools, and push changes back to the CMS. Currently in beta.\n\n## The workflow\n\n```bash\nprimo pull yourserver.com   # pull sites and the shared library\nclaude                      # work with Claude Code, Cursor, or any agent\nprimo push                  # save changes to the hosted draft\nprimo publish               # publish the draft to the live site\n```\n\nClients manage content in the browser throughout. Revision checks protect their edits when you push changes; an explicit overwrite saves a backup. See [safe pushes and upgrade instructions](./SAFE_PUSH.md).\n\nContent editors can edit content, create child pages, and add or reorder body blocks allowed by the page type. The server restricts block source, field schemas, page types, layout structure, site settings, and role changes to developers. An empty `allowed_blocks` list locks body structure.\n\nEditors remain trusted publishers: the current browser/CLI publishing flow uploads compiled HTML and JavaScript using their account. These permissions protect design source records; they do not sandbox an editor who deliberately uploads executable compiled output. Use developer accounts for design and server administration.\n\n\n## Built with\n\nOne Go binary, PocketBase with SQLite for storage, and Svelte 5 for the editor and your blocks. The same server runs the CMS and serves your published sites.\n\n## Project status\n\nThe visual CMS, block library, static output, multi-site management, and self-hosted deployment are stable. The CLI and local-file workflow are in beta.\n\n## Learn more\n\n- [Documentation](https://docs.primo.build) — installation, fields, page types, collaboration, and publishing.\n- [How Primo compares](https://docs.primo.build/comparison) — WordPress, Webflow, Astro, and headless CMSs.\n- [GitHub Discussions](https://github.com/primocms/primo/discussions) — questions and ideas.\n- [GitHub Issues](https://github.com/primocms/primo/issues) — bug reports.\n- [Contributing](./CONTRIBUTING.md) — help build Primo.\n\n## License\n\n[MIT](./LICENSE)\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/primocms/primo/main/CONTRIBUTING.md",
+        "content": "# Contributing to Primo\n\nThank you for your interest in contributing to Primo! In the interest of full transparency, we want to be up front in this doc to avoid hurting feelings and set clear expectations.\n\n## About Primo\n\nPrimo is a business-driven open source project (think NextJS, Supabase, Tailwind CSS) rather than a community-driven one like Linux or Apache. We're building a sustainable business around a high-quality open source tool, which means:\n\n- We maintain control over project direction\n- We have limited bandwidth for reviewing external contributions\n- We encourage you first to fork and modify for your own needs (hence the MIT license)\n\n## Before You Contribute\n\n**Always discuss first.** We have limited time for reviews and will likely close PRs submitted without prior discussion.\n\n- **For bugs**: Open an issue describing the problem\n- **For features**: Open a discussion explaining why it's needed\n- **Wait for confirmation** before starting work\n- Bug fixes are more likely to be accepted than new features\n\n## 📚 Technical Documentation\n\nFor detailed technical information including architecture, development setup, and code guidelines, see:\n\n**[DEVELOPERS.md](DEVELOPERS.md)** - Complete technical guide covering:\n\n- Architecture overview and project structure\n- Development setup and available scripts\n- Core concepts (Sites, Pages, Symbols, Fields)\n- Working with PocketBase (database, hooks, collections)\n- Component development with Svelte 5\n- Testing guidelines and debugging tips\n- Deployment and hosting options\n\n## 🔄 If You Want to Contribute\n\nWe genuinely appreciate contributions! However, since Primo serves a broad range of users and use cases, we need to be thoughtful about changes to protect the project's general-purpose nature and long-term vision.\n\n### Step 1: Discuss First\n\n**This is mandatory.** We will likely close PRs that skip this step.\n\n1. **For bugs**: Open an issue describing the bug\n2. **For features**: Open a discussion explaining the feature and why it's needed\n3. **Wait for response**: A maintainer will let you know if we're interested\n4. **Get confirmation**: Only start work after getting explicit approval\n\n### Step 2: Make Your Changes\n\nIf you've received approval to proceed:\n\n1. **Fork the repository**\n2. **Create a feature branch**\n   ```bash\n   git checkout -b feature/your-feature-name\n   ```\n3. **Follow code style**\n   - Run `npm run format` before committing\n   - Follow existing patterns in the codebase\n\n### Step 3: Submit PR\n\n1. **Reference the issue/discussion** in your PR description\n2. **Provide clear description** of what changed and why\n3. **Include screenshots** for UI changes\n4. **Be patient** - Reviews may take time\n\n### What We're Looking For\n\n**More likely to accept:**\n\n- Bug fixes with clear reproduction steps\n- Documentation improvements\n- Performance optimizations\n- Accessibility improvements\n\n**Less likely to accept:**\n\n- Large feature additions\n- Breaking changes\n- Changes that increase complexity significantly\n- Features that duplicate existing functionality\n\n## 🤝 Forking Primo\n\nIf you want to create your own version of Primo:\n\n1. **Fork freely** - The codebase is open source for a reason\n2. **No approval needed** - Make whatever changes you want in your fork\n3. **Share back** - If you make improvements that could benefit everyone, consider a PR (following the guidelines above)\n4. **Attribution** - Please maintain attribution per the license\n\n## 📚 Additional Resources\n\n- [SvelteKit Documentation](https://kit.svelte.dev/)\n- [PocketBase Documentation](https://pocketbase.io/docs/)\n- [Tailwind CSS Documentation](https://tailwindcss.com/)\n- [CodeMirror Documentation](https://codemirror.net/)\n- [TipTap Documentation](https://tiptap.dev/)\n\n## 📄 License\n\nPrimo is MIT licensed, which means:\n\n- **You can build proprietary products** on top of Primo without sharing your code\n- **You can fork and modify** without contributing back\n- **You can use it commercially** without restrictions\n- **Any code you contribute** to the main Primo repository will be MIT licensed\n\nBy contributing to Primo, you agree that your contributions will be licensed under the MIT License.\n\n---\n\n**Thank you for your interest in Primo!** Whether you're forking for your own use or contributing back, we appreciate you and hope the code serves you well.\n",
+        "bytes": 4356,
+        "truncated": false
+      },
+      {
+        "path": "SECURITY.md",
+        "url": "https://raw.githubusercontent.com/primocms/primo/main/SECURITY.md",
+        "content": "# Security Policy\n\nThis document describes the security policy for Primo CMS.\n\n## Supported Versions\n\n| Version | Supported              |\n| ------- | ---------------------- |\n| 3.0.x   | YES :white_check_mark: |\n| < 3.0   | NO :x:                 |\n\n## Reporting a Vulnerability\n\n1. When you find a vulnerability related to Primo CMS, report them via email to\n   security@primo.build. Do not send the information anywhere else. Note that\n   issues section is not the place for vulnerabilities.\n\n2. The Primo team reviews the report in one full week and gets back to you with\n   instructions on how to proceed.\n\n3. You must keep vulnerability as a secret until it has been patched and you\n   have received a written permission from the Primo team to publicly disclose\n   the vulnerability. The permission will be sent from email address attached\n   to primo.build domain name.\n\n4. To ensure that the Primo team keeps the software secure and its users safe,\n   you may provide a deadline for the vulnerability disclosure. The deadline\n   must be at least 90 days and should follow established practices on security\n   research and vulnerability disclosure.\n",
+        "bytes": 1156,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Get started",
+        "level": 2,
+        "markdown": "Paste this into your coding agent:\n\n```text\nCreate a new Primo site for [my business or project]. Read the quickstart\nat https://docs.primo.build/getting-started/quickstart before starting.\nInstall the Primo CLI, set up a local workspace, help me choose a\nmarketplace starter, and open the site in the Primo editor.\n```\n\nYour agent can handle local setup and help you build the site. When you're ready to share it, ask it to guide you through deploying an editable CMS with `primo deploy`.\n\n<details>\n<summary>Prefer the terminal?</summary>\n\nInstall a supported Node.js LTS release, then run:\n\n```bash\nnpm install -g primo-cli\nprimo init my-workspace\ncd my-workspace\nprimo new my-site\n```\n\n`primo init` offers to connect your agent to the Primo MCP tools. `primo new` creates a site and starts the local CMS in an interactive terminal. From a script, start the editor with `primo dev`.\n\n</details>\n\n<details>\n<summary>Start with a deployed server</summary>\n\nDeploy Primo on Railway:\n\n[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/palacms?referralCode=RCPU7k)\n\nOr run it with Docker:\n\n```bash\ndocker run -d -p 8080:8080 -v primo-data:/app/pb_data ghcr.io/primocms/primo:latest\n```\n\nOpen your server's URL to create your first site. See the [quickstart](https://docs.primo.build/getting-started/quickstart) for both local and hosted workflows.\n\nFor Railway updates, use `ghcr.io/primocms/primo:latest` to track releases. Older deployments using `:main` can switch to `:latest`; `:main` tracks rolling branch builds.\n\n</details>",
+        "plainText": "Paste this into your coding agent: text Create a new Primo site for [my business or project]. Read the quickstart at https://docs.primo.build/getting-started/quickstart before starting. Install the Primo CLI, set up a local workspace, help me choose a marketplace starter, and open the site in the Primo editor. Your agent can handle local setup and help you build the site. When you're ready to share it, ask it to guide you through deploying an editable CMS with primo deploy. Prefer the terminal? Install a supported Node.js LTS release, then run: bash npm install -g primo-cli primo init my-workspace cd my-workspace primo new my-site primo init offers to connect your agent to the Primo MCP tools. primo new creates a site and starts the local CMS in an interactive terminal. From a script, start the editor with primo dev. Start with a deployed server Deploy Primo on Railway: Or run it with Docker: bash docker run -d -p 8080:8080 -v primo-data:/app/pb_data ghcr.io/primocms/primo:latest Open your server's URL to create your first site. See the quickstart for both local and hosted workflows. For Railway updates, use ghcr.io/primocms/primo:latest to track releases. Older deployments using :main can switch to :latest; :main tracks rolling branch builds."
+      },
+      {
+        "title": "Overview",
+        "level": 2,
+        "markdown": "Primo gives developers control over their sites and clients a visual editor for managing content. Build pages from reusable Svelte blocks, define what can be edited, and manage multiple client sites from one dashboard.\n\nYour site stays in sync as both a database and a folder of structured files. Work in your code editor or with an AI agent; clients keep editing in the browser.",
+        "plainText": "Primo gives developers control over their sites and clients a visual editor for managing content. Build pages from reusable Svelte blocks, define what can be edited, and manage multiple client sites from one dashboard. Your site stays in sync as both a database and a folder of structured files. Work in your code editor or with an AI agent; clients keep editing in the browser."
+      },
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "- **Visual content editing** — edit text, images, and links directly on the page, with structured fields for more complex content.\n- **Reusable blocks and page types** — define layouts, conditional fields, and repeaters that clients can work within.\n- **Multiple sites, one dashboard** — organize client sites into groups and connect a domain to each one.\n- **Static publishing** — generate fast HTML and assets, served by Primo or deployed to another static host.\n- **A workflow for code and AI** — pull your sites and shared library into local files, edit them with your preferred tools, and push changes back to the CMS. Currently in beta.",
+        "plainText": "- **Visual content editing** — edit text, images, and links directly on the page, with structured fields for more complex content. - **Reusable blocks and page types** — define layouts, conditional fields, and repeaters that clients can work within. - **Multiple sites, one dashboard** — organize client sites into groups and connect a domain to each one. - **Static publishing** — generate fast HTML and assets, served by Primo or deployed to another static host. - **A workflow for code and AI** — pull your sites and shared library into local files, edit them with your preferred tools, and push changes back to the CMS. Currently in beta."
+      },
+      {
+        "title": "The workflow",
+        "level": 2,
+        "markdown": "```bash\nprimo pull yourserver.com   # pull sites and the shared library\nclaude                      # work with Claude Code, Cursor, or any agent\nprimo push                  # save changes to the hosted draft\nprimo publish               # publish the draft to the live site\n```\n\nClients manage content in the browser throughout. Revision checks protect their edits when you push changes; an explicit overwrite saves a backup. See [safe pushes and upgrade instructions](./SAFE_PUSH.md).\n\nContent editors can edit content, create child pages, and add or reorder body blocks allowed by the page type. The server restricts block source, field schemas, page types, layout structure, site settings, and role changes to developers. An empty `allowed_blocks` list locks body structure.\n\nEditors remain trusted publishers: the current browser/CLI publishing flow uploads compiled HTML and JavaScript using their account. These permissions protect design source records; they do not sandbox an editor who deliberately uploads executable compiled output. Use developer accounts for design and server administration.",
+        "plainText": "bash primo pull yourserver.com # pull sites and the shared library claude # work with Claude Code, Cursor, or any agent primo push # save changes to the hosted draft primo publish # publish the draft to the live site Clients manage content in the browser throughout. Revision checks protect their edits when you push changes; an explicit overwrite saves a backup. See safe pushes and upgrade instructions. Content editors can edit content, create child pages, and add or reorder body blocks allowed by the page type. The server restricts block source, field schemas, page types, layout structure, site settings, and role changes to developers. An empty allowed_blocks list locks body structure. Editors remain trusted publishers: the current browser/CLI publishing flow uploads compiled HTML and JavaScript using their account. These permissions protect design source records; they do not sandbox an editor who deliberately uploads executable compiled output. Use developer accounts for design and server administration."
+      },
+      {
+        "title": "Built with",
+        "level": 2,
+        "markdown": "One Go binary, PocketBase with SQLite for storage, and Svelte 5 for the editor and your blocks. The same server runs the CMS and serves your published sites.",
+        "plainText": "One Go binary, PocketBase with SQLite for storage, and Svelte 5 for the editor and your blocks. The same server runs the CMS and serves your published sites."
+      },
+      {
+        "title": "Project status",
+        "level": 2,
+        "markdown": "The visual CMS, block library, static output, multi-site management, and self-hosted deployment are stable. The CLI and local-file workflow are in beta.",
+        "plainText": "The visual CMS, block library, static output, multi-site management, and self-hosted deployment are stable. The CLI and local-file workflow are in beta."
+      },
+      {
+        "title": "Learn more",
+        "level": 2,
+        "markdown": "- [Documentation](https://docs.primo.build) — installation, fields, page types, collaboration, and publishing.\n- [How Primo compares](https://docs.primo.build/comparison) — WordPress, Webflow, Astro, and headless CMSs.\n- [GitHub Discussions](https://github.com/primocms/primo/discussions) — questions and ideas.\n- [GitHub Issues](https://github.com/primocms/primo/issues) — bug reports.\n- [Contributing](./CONTRIBUTING.md) — help build Primo.",
+        "plainText": "- Documentation — installation, fields, page types, collaboration, and publishing. - How Primo compares — WordPress, Webflow, Astro, and headless CMSs. - GitHub Discussions — questions and ideas. - GitHub Issues — bug reports. - Contributing — help build Primo."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT](./LICENSE)",
+        "plainText": "MIT"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "text",
+        "code": "Create a new Primo site for [my business or project]. Read the quickstart\nat https://docs.primo.build/getting-started/quickstart before starting.\nInstall the Primo CLI, set up a local workspace, help me choose a\nmarketplace starter, and open the site in the Primo editor.",
+        "lineStart": 33,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "npm install -g primo-cli\nprimo init my-workspace\ncd my-workspace\nprimo new my-site",
+        "lineStart": 47,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "bash",
+        "code": "docker run -d -p 8080:8080 -v primo-data:/app/pb_data ghcr.io/primocms/primo:latest",
+        "lineStart": 67,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "bash",
+        "code": "primo pull yourserver.com   # pull sites and the shared library\nclaude                      # work with Claude Code, Cursor, or any agent\nprimo push                  # save changes to the hosted draft\nprimo publish               # publish the draft to the live site",
+        "lineStart": 93,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

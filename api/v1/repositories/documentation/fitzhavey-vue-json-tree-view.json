@@ -1,0 +1,137 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-fitzhavey-vue-json-tree-view",
+    "slug": "fitzhavey-vue-json-tree-view",
+    "fullName": "fitzhavey/vue-json-tree-view",
+    "repositoryUrl": "https://github.com/fitzhavey/vue-json-tree-view",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/fitzhavey/vue-json-tree-view/master/README.md",
+      "bytes": 2575,
+      "truncated": false,
+      "content": "# Vue JSON Tree View\n\n![a demonstration](https://raw.githubusercontent.com/arvidkahl/vue-json-tree-view/master/header.png)\n\n## Demo and Blogpost\n\nYou can check out the [demo](https://jsfiddle.net/arvidkahl/kwo6vk9d/11/) on JSFiddle and read the Blogpost called [Building a JSON Tree View Component in Vue.js from Scratch in Six Steps](http://brianyang.com/building-a-json-tree-view-component-in-vue-js-from-scratch-in-six-steps) that lead to the creation of this library.\n\n##  Installation\n\nInstall the plugin with npm:\n```shell\nnpm install --save vue-json-tree-view\n```\n\nThen, in your Application JavaScript, add:\n```javascript\nimport TreeView from \"vue-json-tree-view\"\nVue.use(TreeView)\n```\n\nDone.\n\n## Usage\n\nPut the `tree-view` element into your  HTML where you want the Tree View to appear.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{maxDepth: 3}\"></tree-view>\n</div>\n```\n\n## Props\n\n#### `data`\n\nThe JSON to be displayed. Expects a valid JSON object.\n\n#### `options`\n\nThe defaults are:\n```\n{\n  maxDepth: 4,\n  rootObjectKey: \"root\",\n  modifiable: false,\n  link: false,\n  limitRenderDepth: false\n}\n```\n- maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity.\n- rootObjectKey: the name of the Root Object, will default to `root`.\n- modifiable: To modify the json value.\n- link: URL strings will appear as clickable links (unless `modifiable=\"true\"`).\n- limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)\n\n## Event\n\n#### updated json data\nIf `modifiable` is true and you want to take the updated json data, you must register event handler as `v-on:change-data=...`. Only one argument is passed that is updated data - `data`.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{modifiable: true}\" @change-data=\"onChangeData\"></tree-view>\n</div>\n\n// in your vue code\n  ...\n  methods: {\n    onChangeData: function(data) {\n      console.log(JSON.stringify(data))\n    }\n  },\n  ...\n\n```\n\n\n## Custom Styling\n\nAll leaves will have their type indicated as a CSS class, like `tree-view-item-value-string`. Supported types: String, Number, Function, Boolean and Null Values.\n\nKeys can also be styled. For instance to make labels red:\n```\n.tree-view-item-key {\n    color: red;\n}\n```\n\n## Contributing\nContributions to this repo are very welcome as they are what has helped it become what it is today. Simply raise an issue with new ideas or submit a pull request.\n\nA github action automatically deploys changes when they are merged into the master branch."
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Vue JSON Tree View",
+        "level": 1,
+        "markdown": "![a demonstration](https://raw.githubusercontent.com/arvidkahl/vue-json-tree-view/master/header.png)\n\n## Demo and Blogpost\n\nYou can check out the [demo](https://jsfiddle.net/arvidkahl/kwo6vk9d/11/) on JSFiddle and read the Blogpost called [Building a JSON Tree View Component in Vue.js from Scratch in Six Steps](http://brianyang.com/building-a-json-tree-view-component-in-vue-js-from-scratch-in-six-steps) that lead to the creation of this library.\n\n##  Installation\n\nInstall the plugin with npm:\n```shell\nnpm install --save vue-json-tree-view\n```\n\nThen, in your Application JavaScript, add:\n```javascript\nimport TreeView from \"vue-json-tree-view\"\nVue.use(TreeView)\n```\n\nDone.\n\n## Usage\n\nPut the `tree-view` element into your  HTML where you want the Tree View to appear.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{maxDepth: 3}\"></tree-view>\n</div>\n```\n\n## Props\n\n#### `data`\n\nThe JSON to be displayed. Expects a valid JSON object.\n\n#### `options`\n\nThe defaults are:\n```\n{\n  maxDepth: 4,\n  rootObjectKey: \"root\",\n  modifiable: false,\n  link: false,\n  limitRenderDepth: false\n}\n```\n- maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity.\n- rootObjectKey: the name of the Root Object, will default to `root`.\n- modifiable: To modify the json value.\n- link: URL strings will appear as clickable links (unless `modifiable=\"true\"`).\n- limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)\n\n## Event\n\n#### updated json data\nIf `modifiable` is true and you want to take the updated json data, you must register event handler as `v-on:change-data=...`. Only one argument is passed that is updated data - `data`.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{modifiable: true}\" @change-data=\"onChangeData\"></tree-view>\n</div>\n\n// in your vue code\n  ...\n  methods: {\n    onChangeData: function(data) {\n      console.log(JSON.stringify(data))\n    }\n  },\n  ...\n\n```\n\n\n## Custom Styling\n\nAll leaves will have their type indicated as a CSS class, like `tree-view-item-value-string`. Supported types: String, Number, Function, Boolean and Null Values.\n\nKeys can also be styled. For instance to make labels red:\n```\n.tree-view-item-key {\n    color: red;\n}\n```\n\n## Contributing\nContributions to this repo are very welcome as they are what has helped it become what it is today. Simply raise an issue with new ideas or submit a pull request.\n\nA github action automatically deploys changes when they are merged into the master branch.",
+        "plainText": "## Demo and Blogpost You can check out the demo on JSFiddle and read the Blogpost called Building a JSON Tree View Component in Vue.js from Scratch in Six Steps that lead to the creation of this library. ## Installation Install the plugin with npm: shell npm install --save vue-json-tree-view Then, in your Application JavaScript, add: javascript import TreeView from \"vue-json-tree-view\" Vue.use(TreeView) Done. ## Usage Put the tree-view element into your HTML where you want the Tree View to appear. html ## Props #### data The JSON to be displayed. Expects a valid JSON object. #### options The defaults are: { maxDepth: 4, rootObjectKey: \"root\", modifiable: false, link: false, limitRenderDepth: false } - maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity. - rootObjectKey: the name of the Root Object, will default to root. - modifiable: To modify the json value. - link: URL strings will appear as clickable links (unless modifiable=\"true\"). - limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs) ## Event #### updated json data If modifiable is true and you want to take the updated json data, you must register event handler as v-on:change-data=.... Only one argument is passed that is updated data - data. html // in your vue code ... methods: { onChangeData: function(data) { console.log(JSON.stringify(data)) } }, ... ## Custom Styling All leaves will have their type indicated as a CSS class, like tree-view-item-value-string. Supported types: String, Number, Function, Boolean and Null Values. Keys can also be styled. For instance to make labels red: .tree-view-item-key { color: red; } ## Contributing Contributions to this repo are very welcome as they are what has helped it become what it is today. Simply raise an issue with new ideas or submit a pull request. A github action automatically deploys changes when they are merged into the master branch."
+      },
+      {
+        "title": "Demo and Blogpost",
+        "level": 2,
+        "markdown": "You can check out the [demo](https://jsfiddle.net/arvidkahl/kwo6vk9d/11/) on JSFiddle and read the Blogpost called [Building a JSON Tree View Component in Vue.js from Scratch in Six Steps](http://brianyang.com/building-a-json-tree-view-component-in-vue-js-from-scratch-in-six-steps) that lead to the creation of this library.",
+        "plainText": "You can check out the demo on JSFiddle and read the Blogpost called Building a JSON Tree View Component in Vue.js from Scratch in Six Steps that lead to the creation of this library."
+      },
+      {
+        "title": "Installation",
+        "level": 2,
+        "markdown": "Install the plugin with npm:\n```shell\nnpm install --save vue-json-tree-view\n```\n\nThen, in your Application JavaScript, add:\n```javascript\nimport TreeView from \"vue-json-tree-view\"\nVue.use(TreeView)\n```\n\nDone.",
+        "plainText": "Install the plugin with npm: shell npm install --save vue-json-tree-view Then, in your Application JavaScript, add: javascript import TreeView from \"vue-json-tree-view\" Vue.use(TreeView) Done."
+      },
+      {
+        "title": "Usage",
+        "level": 2,
+        "markdown": "Put the `tree-view` element into your  HTML where you want the Tree View to appear.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{maxDepth: 3}\"></tree-view>\n</div>\n```",
+        "plainText": "Put the tree-view element into your HTML where you want the Tree View to appear. html"
+      },
+      {
+        "title": "Props",
+        "level": 2,
+        "markdown": "#### `data`\n\nThe JSON to be displayed. Expects a valid JSON object.\n\n#### `options`\n\nThe defaults are:\n```\n{\n  maxDepth: 4,\n  rootObjectKey: \"root\",\n  modifiable: false,\n  link: false,\n  limitRenderDepth: false\n}\n```\n- maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity.\n- rootObjectKey: the name of the Root Object, will default to `root`.\n- modifiable: To modify the json value.\n- link: URL strings will appear as clickable links (unless `modifiable=\"true\"`).\n- limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)",
+        "plainText": "#### data The JSON to be displayed. Expects a valid JSON object. #### options The defaults are: { maxDepth: 4, rootObjectKey: \"root\", modifiable: false, link: false, limitRenderDepth: false } - maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity. - rootObjectKey: the name of the Root Object, will default to root. - modifiable: To modify the json value. - link: URL strings will appear as clickable links (unless modifiable=\"true\"). - limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)"
+      },
+      {
+        "title": "`data`",
+        "level": 4,
+        "markdown": "The JSON to be displayed. Expects a valid JSON object.",
+        "plainText": "The JSON to be displayed. Expects a valid JSON object."
+      },
+      {
+        "title": "`options`",
+        "level": 4,
+        "markdown": "The defaults are:\n```\n{\n  maxDepth: 4,\n  rootObjectKey: \"root\",\n  modifiable: false,\n  link: false,\n  limitRenderDepth: false\n}\n```\n- maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity.\n- rootObjectKey: the name of the Root Object, will default to `root`.\n- modifiable: To modify the json value.\n- link: URL strings will appear as clickable links (unless `modifiable=\"true\"`).\n- limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)",
+        "plainText": "The defaults are: { maxDepth: 4, rootObjectKey: \"root\", modifiable: false, link: false, limitRenderDepth: false } - maxDepth: The maximum number of levels of the JSON Tree that should be expanded by default. Expects an Integer from 0 to Infinity. - rootObjectKey: the name of the Root Object, will default to root. - modifiable: To modify the json value. - link: URL strings will appear as clickable links (unless modifiable=\"true\"). - limitRenderDepth: maximum number of nodes that should be rendered (for very large JSONs)"
+      },
+      {
+        "title": "Event",
+        "level": 2,
+        "markdown": "#### updated json data\nIf `modifiable` is true and you want to take the updated json data, you must register event handler as `v-on:change-data=...`. Only one argument is passed that is updated data - `data`.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{modifiable: true}\" @change-data=\"onChangeData\"></tree-view>\n</div>\n\n// in your vue code\n  ...\n  methods: {\n    onChangeData: function(data) {\n      console.log(JSON.stringify(data))\n    }\n  },\n  ...\n\n```",
+        "plainText": "#### updated json data If modifiable is true and you want to take the updated json data, you must register event handler as v-on:change-data=.... Only one argument is passed that is updated data - data. html // in your vue code ... methods: { onChangeData: function(data) { console.log(JSON.stringify(data)) } }, ..."
+      },
+      {
+        "title": "updated json data",
+        "level": 4,
+        "markdown": "If `modifiable` is true and you want to take the updated json data, you must register event handler as `v-on:change-data=...`. Only one argument is passed that is updated data - `data`.\n```html\n<div>\n  <tree-view :data=\"jsonSource\" :options=\"{modifiable: true}\" @change-data=\"onChangeData\"></tree-view>\n</div>\n\n// in your vue code\n  ...\n  methods: {\n    onChangeData: function(data) {\n      console.log(JSON.stringify(data))\n    }\n  },\n  ...\n\n```",
+        "plainText": "If modifiable is true and you want to take the updated json data, you must register event handler as v-on:change-data=.... Only one argument is passed that is updated data - data. html // in your vue code ... methods: { onChangeData: function(data) { console.log(JSON.stringify(data)) } }, ..."
+      },
+      {
+        "title": "Custom Styling",
+        "level": 2,
+        "markdown": "All leaves will have their type indicated as a CSS class, like `tree-view-item-value-string`. Supported types: String, Number, Function, Boolean and Null Values.\n\nKeys can also be styled. For instance to make labels red:\n```\n.tree-view-item-key {\n    color: red;\n}\n```",
+        "plainText": "All leaves will have their type indicated as a CSS class, like tree-view-item-value-string. Supported types: String, Number, Function, Boolean and Null Values. Keys can also be styled. For instance to make labels red: .tree-view-item-key { color: red; }"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Contributions to this repo are very welcome as they are what has helped it become what it is today. Simply raise an issue with new ideas or submit a pull request.\n\nA github action automatically deploys changes when they are merged into the master branch.",
+        "plainText": "Contributions to this repo are very welcome as they are what has helped it become what it is today. Simply raise an issue with new ideas or submit a pull request. A github action automatically deploys changes when they are merged into the master branch."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "shell",
+        "code": "npm install --save vue-json-tree-view",
+        "lineStart": 13,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "javascript",
+        "code": "import TreeView from \"vue-json-tree-view\"\nVue.use(TreeView)",
+        "lineStart": 18,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "html",
+        "code": "<div>\n  <tree-view :data=\"jsonSource\" :options=\"{maxDepth: 3}\"></tree-view>\n</div>",
+        "lineStart": 28,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "text",
+        "code": "{\n  maxDepth: 4,\n  rootObjectKey: \"root\",\n  modifiable: false,\n  link: false,\n  limitRenderDepth: false\n}",
+        "lineStart": 43,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "html",
+        "code": "<div>\n  <tree-view :data=\"jsonSource\" :options=\"{modifiable: true}\" @change-data=\"onChangeData\"></tree-view>\n</div>\n\n// in your vue code\n  ...\n  methods: {\n    onChangeData: function(data) {\n      console.log(JSON.stringify(data))\n    }\n  },\n  ...\n",
+        "lineStart": 62,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "text",
+        "code": ".tree-view-item-key {\n    color: red;\n}",
+        "lineStart": 84,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

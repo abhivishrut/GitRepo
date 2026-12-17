@@ -1,0 +1,127 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-zahidaz-jezail",
+    "slug": "zahidaz-jezail",
+    "fullName": "zahidaz/jezail",
+    "repositoryUrl": "https://github.com/zahidaz/jezail",
+    "defaultBranch": "main",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/zahidaz/jezail/main/README.md",
+      "bytes": 6422,
+      "truncated": false,
+      "content": "<div align=\"center\">\n  <br>\n\n  <img src=\"docs/assets/hero.png\" alt=\"Jezail\" width=\"95%\">\n\n  <br>\n  <br>\n\n  <p>\n    <strong>Android Pentesting Toolkit</strong><br>\n    <em>Transform your rooted device into a full security testing platform</em>\n  </p>\n\n  <p>\n\n  [![License](https://img.shields.io/github/license/zahidaz/jezail?style=for-the-badge&logo=opensourceinitiative&logoColor=white&color=22c55e)](LICENSE)\n  [![Platform](https://img.shields.io/badge/Android_7+-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)\n  [![Root](https://img.shields.io/badge/Root-Required-ef4444?style=for-the-badge&logo=magisk&logoColor=white)](https://github.com/topjohnwu/Magisk)\n  [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)\n  [![Ktor](https://img.shields.io/badge/Ktor-087CFA?style=for-the-badge&logo=ktor&logoColor=white)](https://ktor.io)\n\n  </p>\n\n  <p>\n\n  [![Stars](https://img.shields.io/github/stars/zahidaz/jezail?style=flat-square&color=f59e0b)](https://github.com/zahidaz/jezail/stargazers)\n  [![Issues](https://img.shields.io/github/issues/zahidaz/jezail?style=flat-square&color=3b82f6)](https://github.com/zahidaz/jezail/issues)\n  [![Last Commit](https://img.shields.io/github/last-commit/zahidaz/jezail?style=flat-square&color=8b5cf6)](https://github.com/zahidaz/jezail/commits)\n  [![Code Size](https://img.shields.io/github/languages/code-size/zahidaz/jezail?style=flat-square&color=06b6d4)](https://github.com/zahidaz/jezail)\n\n  </p>\n\n</div>\n\n---\n\nJezail is an all-in-one Android application that runs entirely on your rooted device. It exposes a rich **REST API** and serves an embedded [**web interface**](./UI.md), accessible from any browser on your network, giving you remote control over device management, system internals, and security tooling without any external dependencies.\n\n## Features\n\n<table>\n<tr>\n<td width=\"50%\">\n\n### Device Control\n- Hardware info, battery, CPU, RAM, storage\n- Screenshot capture & screen mirroring (WebSocket)\n- Clipboard read/write/clear\n- Hardware key simulation\n- System properties & SELinux toggle\n- Environment variables, proxy & DNS config\n\n</td>\n<td width=\"50%\">\n\n### Application Management\n- List, install, uninstall packages\n- Launch/stop apps with activity options\n- Permissions management (grant/revoke)\n- App ops configuration\n- Debug status, signatures, process info\n- Clear app data and cache\n\n</td>\n</tr>\n<tr>\n<td width=\"50%\">\n\n### Security Tools\n- **Frida** server management & auto-install\n- **ADB** server control & key management\n- Certificate management (system/user)\n- APK download, backup & XAPK install\n- PIN-based auth with Bearer tokens\n- **Refrida** Web IDE for live instrumentation\n\n</td>\n<td width=\"50%\">\n\n### System & Monitoring\n- Log buffers (main, kernel, radio, crash, events)\n- Live logcat streaming via WebSocket\n- File system browsing with chmod/chown/chgrp\n- File upload, download & directory zip\n- Process listing & management\n- Web-based terminal (xterm.js)\n\n</td>\n</tr>\n</table>\n\n## Quick Start\n\n### Prerequisites\n\n- **Rooted Android device** - [Magisk](https://github.com/topjohnwu/Magisk) recommended\n- For emulators - [rootAVD](https://gitlab.com/newbit/rootAVD)\n\n### Install\n\n<div align=\"center\">\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://img.shields.io/badge/Download_APK-22c55e?style=for-the-badge&logo=android&logoColor=white\" alt=\"Download APK\" height=\"40\">\n  </a>\n  <br><br>\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://quickchart.io/qr?text=https://github.com/zahidaz/jezail/releases&dark=ffffff&light=000000&size=160&margin=1\" alt=\"Download QR\" width=\"140\">\n  </a>\n  <br>\n  <sub>Scan to download from Releases</sub>\n</div>\n\n<br>\n\n```bash\nadb install -g -r jezail.apk\n```\n\nLaunch the app. The HTTP server starts automatically on port **8080**.\n\n### Access\n\n| Endpoint | Description |\n|----------|-------------|\n| `http://<device-ip>:8080/` | Web UI |\n| `http://<device-ip>:8080/terminal` | Web Terminal |\n| `http://<device-ip>:8080/mirror` | Screen Mirror |\n| `http://<device-ip>:8080/refrida/` | Refrida IDE |\n| `http://<device-ip>:8080/api/swagger` | Swagger Docs |\n| `http://<device-ip>:8080/api/json` | OpenAPI JSON |\n\n> [!TIP]\n> **Running on an emulator?** Forward the port first: `adb forward tcp:8080 tcp:8080` then use `localhost:8080`\n\n## API\n\nJezail exposes a complete REST API with OpenAPI documentation. Every feature available in the web UI is accessible programmatically.\n\n```bash\ncurl http://<device-ip>:8080/api/device\n\ncurl http://<device-ip>:8080/api/device/screenshot -o screen.png\n\ncurl http://<device-ip>:8080/api/packages\n\ncurl http://<device-ip>:8080/api/frida\n```\n\nFull interactive documentation at `/api/swagger`.\n\n## Screenshots\n\n<div align=\"center\">\n  <img src=\"docs/screenshots/webui_1.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_2.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_3.png\" width=\"30%\">\n</div>\n\n<details>\n<summary><strong>More screenshots</strong></summary>\n<br>\n<div align=\"center\">\n  <img src=\"docs/screenshots/webui_4.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_5.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_6.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_7.png\" width=\"30%\">\n  <img src=\"docs/screenshots/device_screenshot.png\" width=\"30%\">\n</div>\n</details>\n\n## Contributing\n\nContributions are welcome. Open an issue or submit a pull request.\n\n## About the Name\n\nThe **Jezail** (جزایل) is a handcrafted long-barreled rifle from Afghanistan, renowned in 19th-century warfare for its exceptional range and precision. Its distinctive curved stock allowed marksmen to fire accurately from any position, whether standing, kneeling, or mounted on horseback. In battle, it consistently outranged contemporary military firearms, giving its wielders a decisive tactical advantage.\n\nThis toolkit carries the same philosophy: **precise, powerful, and effective at a distance**, delivering deep system-level control to your Android device from anywhere on the network.\n\n> [!WARNING]\n> Jezail is under active development and provided **as-is** without warranty. It is intended for authorized security testing and educational purposes only. Users assume full responsibility for how they use this toolkit.\n\n## License\n\n[MIT License](./LICENSE) - Copyright (c) 2025 Xahid\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Features",
+        "level": 2,
+        "markdown": "<table>\n<tr>\n<td width=\"50%\">\n\n### Device Control\n- Hardware info, battery, CPU, RAM, storage\n- Screenshot capture & screen mirroring (WebSocket)\n- Clipboard read/write/clear\n- Hardware key simulation\n- System properties & SELinux toggle\n- Environment variables, proxy & DNS config\n\n</td>\n<td width=\"50%\">\n\n### Application Management\n- List, install, uninstall packages\n- Launch/stop apps with activity options\n- Permissions management (grant/revoke)\n- App ops configuration\n- Debug status, signatures, process info\n- Clear app data and cache\n\n</td>\n</tr>\n<tr>\n<td width=\"50%\">\n\n### Security Tools\n- **Frida** server management & auto-install\n- **ADB** server control & key management\n- Certificate management (system/user)\n- APK download, backup & XAPK install\n- PIN-based auth with Bearer tokens\n- **Refrida** Web IDE for live instrumentation\n\n</td>\n<td width=\"50%\">\n\n### System & Monitoring\n- Log buffers (main, kernel, radio, crash, events)\n- Live logcat streaming via WebSocket\n- File system browsing with chmod/chown/chgrp\n- File upload, download & directory zip\n- Process listing & management\n- Web-based terminal (xterm.js)\n\n</td>\n</tr>\n</table>",
+        "plainText": "### Device Control - Hardware info, battery, CPU, RAM, storage - Screenshot capture & screen mirroring (WebSocket) - Clipboard read/write/clear - Hardware key simulation - System properties & SELinux toggle - Environment variables, proxy & DNS config ### Application Management - List, install, uninstall packages - Launch/stop apps with activity options - Permissions management (grant/revoke) - App ops configuration - Debug status, signatures, process info - Clear app data and cache ### Security Tools - **Frida** server management & auto-install - **ADB** server control & key management - Certificate management (system/user) - APK download, backup & XAPK install - PIN-based auth with Bearer tokens - **Refrida** Web IDE for live instrumentation ### System & Monitoring - Log buffers (main, kernel, radio, crash, events) - Live logcat streaming via WebSocket - File system browsing with chmod/chown/chgrp - File upload, download & directory zip - Process listing & management - Web-based terminal (xterm.js)"
+      },
+      {
+        "title": "Device Control",
+        "level": 3,
+        "markdown": "- Hardware info, battery, CPU, RAM, storage\n- Screenshot capture & screen mirroring (WebSocket)\n- Clipboard read/write/clear\n- Hardware key simulation\n- System properties & SELinux toggle\n- Environment variables, proxy & DNS config\n\n</td>\n<td width=\"50%\">",
+        "plainText": "- Hardware info, battery, CPU, RAM, storage - Screenshot capture & screen mirroring (WebSocket) - Clipboard read/write/clear - Hardware key simulation - System properties & SELinux toggle - Environment variables, proxy & DNS config"
+      },
+      {
+        "title": "Application Management",
+        "level": 3,
+        "markdown": "- List, install, uninstall packages\n- Launch/stop apps with activity options\n- Permissions management (grant/revoke)\n- App ops configuration\n- Debug status, signatures, process info\n- Clear app data and cache\n\n</td>\n</tr>\n<tr>\n<td width=\"50%\">",
+        "plainText": "- List, install, uninstall packages - Launch/stop apps with activity options - Permissions management (grant/revoke) - App ops configuration - Debug status, signatures, process info - Clear app data and cache"
+      },
+      {
+        "title": "Security Tools",
+        "level": 3,
+        "markdown": "- **Frida** server management & auto-install\n- **ADB** server control & key management\n- Certificate management (system/user)\n- APK download, backup & XAPK install\n- PIN-based auth with Bearer tokens\n- **Refrida** Web IDE for live instrumentation\n\n</td>\n<td width=\"50%\">",
+        "plainText": "- **Frida** server management & auto-install - **ADB** server control & key management - Certificate management (system/user) - APK download, backup & XAPK install - PIN-based auth with Bearer tokens - **Refrida** Web IDE for live instrumentation"
+      },
+      {
+        "title": "System & Monitoring",
+        "level": 3,
+        "markdown": "- Log buffers (main, kernel, radio, crash, events)\n- Live logcat streaming via WebSocket\n- File system browsing with chmod/chown/chgrp\n- File upload, download & directory zip\n- Process listing & management\n- Web-based terminal (xterm.js)\n\n</td>\n</tr>\n</table>",
+        "plainText": "- Log buffers (main, kernel, radio, crash, events) - Live logcat streaming via WebSocket - File system browsing with chmod/chown/chgrp - File upload, download & directory zip - Process listing & management - Web-based terminal (xterm.js)"
+      },
+      {
+        "title": "Quick Start",
+        "level": 2,
+        "markdown": "### Prerequisites\n\n- **Rooted Android device** - [Magisk](https://github.com/topjohnwu/Magisk) recommended\n- For emulators - [rootAVD](https://gitlab.com/newbit/rootAVD)\n\n### Install\n\n<div align=\"center\">\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://img.shields.io/badge/Download_APK-22c55e?style=for-the-badge&logo=android&logoColor=white\" alt=\"Download APK\" height=\"40\">\n  </a>\n  <br><br>\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://quickchart.io/qr?text=https://github.com/zahidaz/jezail/releases&dark=ffffff&light=000000&size=160&margin=1\" alt=\"Download QR\" width=\"140\">\n  </a>\n  <br>\n  <sub>Scan to download from Releases</sub>\n</div>\n\n<br>\n\n```bash\nadb install -g -r jezail.apk\n```\n\nLaunch the app. The HTTP server starts automatically on port **8080**.\n\n### Access\n\n| Endpoint | Description |\n|----------|-------------|\n| `http://<device-ip>:8080/` | Web UI |\n| `http://<device-ip>:8080/terminal` | Web Terminal |\n| `http://<device-ip>:8080/mirror` | Screen Mirror |\n| `http://<device-ip>:8080/refrida/` | Refrida IDE |\n| `http://<device-ip>:8080/api/swagger` | Swagger Docs |\n| `http://<device-ip>:8080/api/json` | OpenAPI JSON |\n\n> [!TIP]\n> **Running on an emulator?** Forward the port first: `adb forward tcp:8080 tcp:8080` then use `localhost:8080`",
+        "plainText": "### Prerequisites - **Rooted Android device** - Magisk recommended - For emulators - rootAVD ### Install Scan to download from Releases bash adb install -g -r jezail.apk Launch the app. The HTTP server starts automatically on port **8080**. ### Access | Endpoint | Description | |----------|-------------| | http:// :8080/ | Web UI | | http:// :8080/terminal | Web Terminal | | http:// :8080/mirror | Screen Mirror | | http:// :8080/refrida/ | Refrida IDE | | http:// :8080/api/swagger | Swagger Docs | | http:// :8080/api/json | OpenAPI JSON | > [!TIP] > **Running on an emulator?** Forward the port first: adb forward tcp:8080 tcp:8080 then use localhost:8080"
+      },
+      {
+        "title": "Prerequisites",
+        "level": 3,
+        "markdown": "- **Rooted Android device** - [Magisk](https://github.com/topjohnwu/Magisk) recommended\n- For emulators - [rootAVD](https://gitlab.com/newbit/rootAVD)",
+        "plainText": "- **Rooted Android device** - Magisk recommended - For emulators - rootAVD"
+      },
+      {
+        "title": "Install",
+        "level": 3,
+        "markdown": "<div align=\"center\">\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://img.shields.io/badge/Download_APK-22c55e?style=for-the-badge&logo=android&logoColor=white\" alt=\"Download APK\" height=\"40\">\n  </a>\n  <br><br>\n  <a href=\"https://github.com/zahidaz/jezail/releases\">\n    <img src=\"https://quickchart.io/qr?text=https://github.com/zahidaz/jezail/releases&dark=ffffff&light=000000&size=160&margin=1\" alt=\"Download QR\" width=\"140\">\n  </a>\n  <br>\n  <sub>Scan to download from Releases</sub>\n</div>\n\n<br>\n\n```bash\nadb install -g -r jezail.apk\n```\n\nLaunch the app. The HTTP server starts automatically on port **8080**.",
+        "plainText": "Scan to download from Releases bash adb install -g -r jezail.apk Launch the app. The HTTP server starts automatically on port **8080**."
+      },
+      {
+        "title": "Access",
+        "level": 3,
+        "markdown": "| Endpoint | Description |\n|----------|-------------|\n| `http://<device-ip>:8080/` | Web UI |\n| `http://<device-ip>:8080/terminal` | Web Terminal |\n| `http://<device-ip>:8080/mirror` | Screen Mirror |\n| `http://<device-ip>:8080/refrida/` | Refrida IDE |\n| `http://<device-ip>:8080/api/swagger` | Swagger Docs |\n| `http://<device-ip>:8080/api/json` | OpenAPI JSON |\n\n> [!TIP]\n> **Running on an emulator?** Forward the port first: `adb forward tcp:8080 tcp:8080` then use `localhost:8080`",
+        "plainText": "| Endpoint | Description | |----------|-------------| | http:// :8080/ | Web UI | | http:// :8080/terminal | Web Terminal | | http:// :8080/mirror | Screen Mirror | | http:// :8080/refrida/ | Refrida IDE | | http:// :8080/api/swagger | Swagger Docs | | http:// :8080/api/json | OpenAPI JSON | > [!TIP] > **Running on an emulator?** Forward the port first: adb forward tcp:8080 tcp:8080 then use localhost:8080"
+      },
+      {
+        "title": "API",
+        "level": 2,
+        "markdown": "Jezail exposes a complete REST API with OpenAPI documentation. Every feature available in the web UI is accessible programmatically.\n\n```bash\ncurl http://<device-ip>:8080/api/device\n\ncurl http://<device-ip>:8080/api/device/screenshot -o screen.png\n\ncurl http://<device-ip>:8080/api/packages\n\ncurl http://<device-ip>:8080/api/frida\n```\n\nFull interactive documentation at `/api/swagger`.",
+        "plainText": "Jezail exposes a complete REST API with OpenAPI documentation. Every feature available in the web UI is accessible programmatically. bash curl http:// :8080/api/device curl http:// :8080/api/device/screenshot -o screen.png curl http:// :8080/api/packages curl http:// :8080/api/frida Full interactive documentation at /api/swagger."
+      },
+      {
+        "title": "Screenshots",
+        "level": 2,
+        "markdown": "<div align=\"center\">\n  <img src=\"docs/screenshots/webui_1.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_2.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_3.png\" width=\"30%\">\n</div>\n\n<details>\n<summary><strong>More screenshots</strong></summary>\n<br>\n<div align=\"center\">\n  <img src=\"docs/screenshots/webui_4.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_5.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_6.png\" width=\"30%\">\n  <img src=\"docs/screenshots/webui_7.png\" width=\"30%\">\n  <img src=\"docs/screenshots/device_screenshot.png\" width=\"30%\">\n</div>\n</details>",
+        "plainText": "More screenshots"
+      },
+      {
+        "title": "Contributing",
+        "level": 2,
+        "markdown": "Contributions are welcome. Open an issue or submit a pull request.",
+        "plainText": "Contributions are welcome. Open an issue or submit a pull request."
+      },
+      {
+        "title": "About the Name",
+        "level": 2,
+        "markdown": "The **Jezail** (جزایل) is a handcrafted long-barreled rifle from Afghanistan, renowned in 19th-century warfare for its exceptional range and precision. Its distinctive curved stock allowed marksmen to fire accurately from any position, whether standing, kneeling, or mounted on horseback. In battle, it consistently outranged contemporary military firearms, giving its wielders a decisive tactical advantage.\n\nThis toolkit carries the same philosophy: **precise, powerful, and effective at a distance**, delivering deep system-level control to your Android device from anywhere on the network.\n\n> [!WARNING]\n> Jezail is under active development and provided **as-is** without warranty. It is intended for authorized security testing and educational purposes only. Users assume full responsibility for how they use this toolkit.",
+        "plainText": "The **Jezail** (جزایل) is a handcrafted long-barreled rifle from Afghanistan, renowned in 19th-century warfare for its exceptional range and precision. Its distinctive curved stock allowed marksmen to fire accurately from any position, whether standing, kneeling, or mounted on horseback. In battle, it consistently outranged contemporary military firearms, giving its wielders a decisive tactical advantage. This toolkit carries the same philosophy: **precise, powerful, and effective at a distance**, delivering deep system-level control to your Android device from anywhere on the network. > [!WARNING] > Jezail is under active development and provided **as-is** without warranty. It is intended for authorized security testing and educational purposes only. Users assume full responsibility for how they use this toolkit."
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "[MIT License](./LICENSE) - Copyright (c) 2025 Xahid",
+        "plainText": "MIT License - Copyright (c) 2025 Xahid"
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "adb install -g -r jezail.apk",
+        "lineStart": 116,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "bash",
+        "code": "curl http://<device-ip>:8080/api/device\n\ncurl http://<device-ip>:8080/api/device/screenshot -o screen.png\n\ncurl http://<device-ip>:8080/api/packages\n\ncurl http://<device-ip>:8080/api/frida",
+        "lineStart": 140,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

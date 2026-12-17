@@ -1,0 +1,760 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:40:00Z",
+  "data": {
+    "id": "repo-jina-ai-serve",
+    "slug": "jina-ai-serve",
+    "name": "serve",
+    "owner": {
+      "name": "jina-ai",
+      "type": "Organization",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/60539444?v=4"
+    },
+    "fullName": "jina-ai/serve",
+    "repositoryUrl": "https://github.com/jina-ai/serve",
+    "officialWebsite": "https://jina.ai/serve",
+    "shortDescription": "☁️ Build multimodal AI applications with cloud-native stack",
+    "fullDescription": "☁️ Build multimodal AI applications with cloud-native stack",
+    "repositoryType": "framework",
+    "categoryId": "cat-ai-machine-learning",
+    "additionalCategoryIds": [
+      "cat-devops-cloud"
+    ],
+    "subcategoryIds": [],
+    "tags": [
+      "cloud-native",
+      "cncf",
+      "deep-learning",
+      "docker",
+      "fastapi",
+      "framework",
+      "generative-ai",
+      "grpc",
+      "jaeger",
+      "kubernetes",
+      "llmops",
+      "machine-learning",
+      "microservice",
+      "mlops",
+      "multimodal",
+      "neural-search",
+      "opentelemetry",
+      "orchestration",
+      "pipeline",
+      "prometheus",
+      "library-catalogue",
+      "ai-machine-learning",
+      "devops-cloud"
+    ],
+    "publicationDate": null,
+    "firstAddedAt": "2026-12-16T10:08:36Z",
+    "lastEditorialUpdate": null,
+    "contentStatus": "published",
+    "isStarterCatalogEntry": false,
+    "isCategoryCatalogueEntry": true,
+    "contentCompletionStatus": "metadata-first-editorial-review-pending",
+    "images": {
+      "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/60539444?v=4",
+      "repositoryPreviewUrl": "https://opengraph.githubassets.com/1/jina-ai/serve",
+      "repositoryPreviewType": "GitHub Open Graph generated image",
+      "ownerAvatarSource": "GitHub API owner.avatar_url",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "overview": {
+      "whatIsIt": "☁️ Build multimodal AI applications with cloud-native stack",
+      "whatItDoes": "☁️ Build multimodal AI applications with cloud-native stack",
+      "problemSolved": null,
+      "howItWorks": null,
+      "intendedAudience": [],
+      "upstreamReadmeUrl": "https://github.com/jina-ai/serve#readme",
+      "editorialNote": "This catalogue record was selected from a category-specific public GitHub search. Review the upstream README before adding deeper editorial claims."
+    },
+    "editorial": {
+      "whyRepoOfTheDay": null,
+      "categorySelectionReason": "Added from a category-specific GitHub topic search focused on libraries or frameworks, sorted by stars. Check upstream README, release history, compatibility and license before production use.",
+      "uniqueValue": null,
+      "editorialComment": "Category discovery candidate; not designated as a Git1 Repo of the Day.",
+      "selectionType": "category-search-candidate",
+      "dailyFeatured": false,
+      "selectionCriteria": [
+        "Public GitHub repository",
+        "Not a fork",
+        "Not archived at retrieval time",
+        "At least the configured star threshold",
+        "Matched the category topic query"
+      ],
+      "whyThisRepoSource": {
+        "text": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+        "evidence": "Jina-serve is a framework for building and deploying AI services that communicate via gRPC, HTTP and WebSockets. Scale your services from local development to production while focusing on your core logic. - Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment pip install jina See guides for Apple Silicon and Windows. Three main layers: - **Data**: BaseDoc and DocList for input/output - **Serving**: Executors process Documents, Gateway connects services - **Orchestration**: Deployments serve Executors, Flows create pipelines Let's create a gRPC-based AI service using StableLM: from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=1234",
+        "sourceUrl": "https://raw.githubusercontent.com/jina-ai/serve/master/README.md",
+        "isAIEditorialClaim": false
+      }
+    },
+    "features": [],
+    "useCases": [],
+    "benefits": [],
+    "limitations": [],
+    "technicalSpecifications": {
+      "primaryLanguage": "Python",
+      "secondaryLanguages": [],
+      "languageByteCounts": {},
+      "frameworks": [],
+      "libraries": [],
+      "dependencies": [],
+      "architecture": null,
+      "supportedPlatforms": [],
+      "runtimeRequirements": [],
+      "minimumVersions": [],
+      "packageManager": null,
+      "buildSystem": null,
+      "apiAvailability": null,
+      "integrationMethods": [],
+      "defaultBranch": "master",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "cloud-native",
+        "cncf",
+        "deep-learning",
+        "docker",
+        "fastapi",
+        "framework",
+        "generative-ai",
+        "grpc",
+        "jaeger",
+        "kubernetes",
+        "llmops",
+        "machine-learning",
+        "microservice",
+        "mlops",
+        "multimodal",
+        "neural-search",
+        "opentelemetry",
+        "orchestration",
+        "pipeline",
+        "prometheus",
+        "library-catalogue",
+        "ai-machine-learning"
+      ]
+    },
+    "license": {
+      "name": "Apache License 2.0",
+      "spdxId": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "fileUrl": "https://github.com/jina-ai/serve/blob/master/LICENSE",
+      "verifiedAt": "2026-12-16T10:08:36Z",
+      "interpretation": "Exact SPDX value is taken from GitHub repository search metadata. Review the upstream LICENSE file for legal interpretation."
+    },
+    "githubStatistics": {
+      "stars": 21847,
+      "forks": 2232,
+      "watchers": 21847,
+      "openIssuesAndPullRequests": 26,
+      "contributors": null,
+      "repositorySizeKb": null,
+      "lastPushAt": "2025-03-24T13:59:54Z",
+      "createdAt": "2020-02-13T17:04:44Z",
+      "updatedAt": "2026-12-16T04:05:20Z",
+      "latestRelease": null,
+      "source": "GitHub Search API snapshot",
+      "sourceUrl": "https://api.github.com/repos/jina-ai/serve",
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "installationGuide": {
+      "prerequisites": [],
+      "methods": [],
+      "configuration": [],
+      "firstRun": [],
+      "verification": [],
+      "troubleshooting": [],
+      "note": "Version-specific commands must be verified in the linked upstream documentation. This record does not independently execute installation commands.",
+      "upstreamDocumentationPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+      "upstreamSections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```bash\npip install jina\n```\n\nSee guides for [Apple Silicon](https://jina.ai/serve/get-started/install/apple-silicon-m1-m2/) and [Windows](https://jina.ai/serve/get-started/install/windows/).",
+          "plainText": "bash pip install jina See guides for Apple Silicon and Windows."
+        },
+        {
+          "title": "Build AI Services",
+          "level": 2,
+          "markdown": "Let's create a gRPC-based AI service using StableLM:\n\n```python\nfrom jina import Executor, requests\nfrom docarray import DocList, BaseDoc\nfrom transformers import pipeline\n\n\nclass Prompt(BaseDoc):\n    text: str\n\n\nclass Generation(BaseDoc):\n    prompt: str\n    text: str\n\n\nclass StableLM(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.generator = pipeline(\n            'text-generation', model='stabilityai/stablelm-base-alpha-3b'\n        )\n\n    @requests\n    def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]:\n        generations = DocList[Generation]()\n        prompts = docs.text\n        llm_outputs = self.generator(prompts)\n        for prompt, output in zip(prompts, llm_outputs):\n            generations.append(Generation(prompt=prompt, text=output))\n        return generations\n```\n\nDeploy with Python or YAML:\n\n```python\nfrom jina import Deployment\nfrom executor import StableLM\n\ndep = Deployment(uses=StableLM, timeout_ready=-1, port=12345)\n\nwith dep:\n    dep.block()\n```\n\n```yaml\njtype: Deployment\nwith:\n uses: StableLM\n py_modules:\n   - executor.py\n timeout_ready: -1\n port: 12345\n```\n\nUse the client:\n\n```python\nfrom jina import Client\nfrom docarray import DocList\nfrom executor import Prompt, Generation\n\nprompt = Prompt(text='suggest an interesting image generation prompt')\nclient = Client(port=12345)\nresponse = client.post('/', inputs=[prompt], return_type=DocList[Generation])\n```",
+          "plainText": "Let's create a gRPC-based AI service using StableLM: python from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: python from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() yaml jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: python from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=12345) response = client.post('/', inputs=[prompt], return_type=DocList[Generation])"
+        },
+        {
+          "title": "Build Pipelines",
+          "level": 2,
+          "markdown": "Chain services into a Flow:\n\n```python\nfrom jina import Flow\n\nflow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage)\n\nwith flow:\n    flow.block()\n```",
+          "plainText": "Chain services into a Flow: python from jina import Flow flow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage) with flow: flow.block()"
+        },
+        {
+          "title": "Scaling and Deployment",
+          "level": 2,
+          "markdown": "### Local Scaling\n\nBoost throughput with built-in features:\n- Replicas for parallel processing\n- Shards for data partitioning\n- Dynamic batching for efficient model inference\n\nExample scaling a Stable Diffusion deployment:\n\n```yaml\njtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200\n```\n\n### Cloud Deployment\n\n#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "### Local Scaling Boost throughput with built-in features: - Replicas for parallel processing - Shards for data partitioning - Dynamic batching for efficient model inference Example scaling a Stable Diffusion deployment: yaml jtype: Deployment with: uses: TextToImage timeout_ready: -1 py_modules: - text_to_image.py env: CUDA_VISIBLE_DEVICES: RR replicas: 2 uses_dynamic_batching: /default: preferred_batch_size: 10 timeout: 200 ### Cloud Deployment #### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Cloud Deployment",
+          "level": 3,
+          "markdown": "#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "#### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Deploy to Kubernetes",
+          "level": 4,
+          "markdown": "```bash\njina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s\n```",
+          "plainText": "bash jina export kubernetes flow.yml ./my-k8s kubectl apply -R -f my-k8s"
+        },
+        {
+          "title": "JCloud Deployment",
+          "level": 4,
+          "markdown": "Deploy with a single command:\n```bash\njina cloud deploy jcloud-flow.yml\n```",
+          "plainText": "Deploy with a single command: bash jina cloud deploy jcloud-flow.yml"
+        }
+      ],
+      "instructionsFromUpstream": true
+    },
+    "environmentConfiguration": {
+      "required": [],
+      "optional": [],
+      "secretHandling": "Never commit API keys, passwords or access tokens."
+    },
+    "codeExamples": [],
+    "apisAndSdks": {
+      "available": null,
+      "endpoints": [],
+      "sdks": [],
+      "note": "Not reviewed in this metadata-first catalogue entry."
+    },
+    "resources": [
+      {
+        "type": "github",
+        "label": "GitHub Repository",
+        "url": "https://github.com/jina-ai/serve",
+        "verified": true
+      },
+      {
+        "type": "readme",
+        "label": "README",
+        "url": "https://github.com/jina-ai/serve#readme",
+        "verified": true
+      },
+      {
+        "type": "releases",
+        "label": "Releases",
+        "url": "https://github.com/jina-ai/serve/releases",
+        "verified": true
+      },
+      {
+        "type": "issues",
+        "label": "Issues",
+        "url": "https://github.com/jina-ai/serve/issues",
+        "verified": true
+      },
+      {
+        "type": "license",
+        "label": "License File",
+        "url": "https://github.com/jina-ai/serve/blob/master/LICENSE",
+        "verified": true
+      }
+    ],
+    "maintenance": {
+      "status": "low-activity",
+      "statusRule": "Archived is from GitHub archived=true; otherwise based on pushed_at age: <=180d active, 181-365d maintained, >365d low-activity; unknown when absent.",
+      "lastPushAt": "2025-03-24T13:59:54Z",
+      "lastRelease": null,
+      "archived": false,
+      "recentActivitySummary": null,
+      "openIssuesAndPullRequests": 26,
+      "securityAdvisoriesUrl": "https://github.com/jina-ai/serve/security/advisories",
+      "projectHealthNotes": "Metadata-based status only; not a security audit or a complete maintenance assessment.",
+      "lastVerifiedAt": "2026-12-16T10:08:36Z"
+    },
+    "contribution": {
+      "canContribute": null,
+      "contributingGuideUrl": null,
+      "goodFirstIssuesUrl": "https://github.com/jina-ai/serve/contribute",
+      "issueReportingUrl": "https://github.com/jina-ai/serve/issues",
+      "pullRequestUrl": "https://github.com/jina-ai/serve/pulls",
+      "codeOfConductUrl": null,
+      "communityUrl": null,
+      "maintainerInformation": null
+    },
+    "alternatives": [],
+    "faqs": [],
+    "editorialSummary": "☁️ Build multimodal AI applications with cloud-native stack",
+    "recommendedDeveloperLevel": null,
+    "learningValue": null,
+    "practicalUsefulness": null,
+    "lastEditorialReview": null,
+    "dataVerificationDate": "2026-12-16T10:08:36Z",
+    "contentRevision": 1,
+    "sourceReferences": [
+      {
+        "type": "GitHub Search API category query",
+        "url": "https://api.github.com/search/repositories?q=topic%3Adeep-learning+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream repository",
+        "url": "https://github.com/jina-ai/serve",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "type": "Upstream README",
+        "url": "https://raw.githubusercontent.com/jina-ai/serve/master/README.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/jina-ai/serve/master/CONTRIBUTING.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream SECURITY.md",
+        "url": "https://raw.githubusercontent.com/jina-ai/serve/master/SECURITY.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      },
+      {
+        "type": "Upstream CHANGELOG.md",
+        "url": "https://raw.githubusercontent.com/jina-ai/serve/master/CHANGELOG.md",
+        "checkedAt": "2026-12-16T10:16:14Z"
+      }
+    ],
+    "categoryDiscovery": {
+      "categoryId": "cat-ai-machine-learning",
+      "githubTopic": "deep-learning",
+      "query": "https://api.github.com/search/repositories?q=topic%3Adeep-learning+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "rankByStars": true,
+      "minimumStars": 100,
+      "checkedAt": "2026-12-16T10:08:36Z"
+    },
+    "repositoryClassification": {
+      "type": "framework",
+      "source": "GitHub Search API category topic discovery",
+      "sourceUrl": "https://api.github.com/search/repositories?q=topic%3Adeep-learning+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+      "reviewStatus": "discovery heuristic; not individually editorial-reviewed"
+    },
+    "libraryDiscoverySources": [
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "deep-learning",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Adeep-learning+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      },
+      {
+        "source": "GitHub public Search API category library discovery",
+        "githubTopic": "kubernetes",
+        "queryUrl": "https://api.github.com/search/repositories?q=topic%3Akubernetes+stars%3A%3E100+fork%3Afalse+archived%3Afalse&sort=stars&order=desc&per_page=100",
+        "checkedAt": "2026-12-16T10:08:36Z"
+      }
+    ],
+    "documentationContent": {
+      "status": "readme-fetched",
+      "documentationPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+      "readmePath": "README.md",
+      "readmeUrl": "https://raw.githubusercontent.com/jina-ai/serve/master/README.md",
+      "readmeBytes": 6643,
+      "readmeTruncated": false,
+      "additionalDocumentCount": 3,
+      "additionalDocumentPaths": [
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "CHANGELOG.md"
+      ],
+      "sectionCount": 18,
+      "codeExampleCount": 17,
+      "checkedAt": "2026-12-16T10:16:14Z"
+    },
+    "upstreamDocumentation": {
+      "readmeTitle": "Jina-Serve",
+      "readmeIntroduction": "Jina-serve is a framework for building and deploying AI services that communicate via gRPC, HTTP and WebSockets. Scale your services from local development to production while focusing on your core logic. - Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment pip install jina See guides for Apple Silicon and Windows. Three main layers: - **Data**: BaseDoc and DocList for input/output - **Serving**: Executors process Documents, Gateway connects services - **Orchestration**: Deployments serve Executors, Flows create pipelines Let's create a gRPC-based AI service using StableLM: from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=1234",
+      "readmeSourceUrl": "https://raw.githubusercontent.com/jina-ai/serve/master/README.md",
+      "readmeContentPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+      "additionalDocuments": [
+        {
+          "name": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/CONTRIBUTING.md",
+          "contentPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+          "truncated": false
+        },
+        {
+          "name": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/SECURITY.md",
+          "contentPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+          "truncated": false
+        },
+        {
+          "name": "CHANGELOG.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/CHANGELOG.md",
+          "contentPath": "/api/v1/repositories/documentation/jina-ai-serve.json",
+          "truncated": false
+        }
+      ],
+      "allMarkdownSections": [
+        {
+          "title": "Jina-Serve",
+          "level": 1,
+          "markdown": "<a href=\"https://pypi.org/project/jina/\"><img alt=\"PyPI\" src=\"https://img.shields.io/pypi/v/jina?label=Release&style=flat-square\"></a>\n<a href=\"https://discord.jina.ai\"><img src=\"https://img.shields.io/discord/1106542220112302130?logo=discord&logoColor=white&style=flat-square\"></a>\n<a href=\"https://pypistats.org/packages/jina\"><img alt=\"PyPI - Downloads from official pypistats\" src=\"https://img.shields.io/pypi/dm/jina?style=flat-square\"></a>\n<a href=\"https://github.com/jina-ai/jina/actions/workflows/cd.yml\"><img alt=\"Github CD status\" src=\"https://github.com/jina-ai/jina/actions/workflows/cd.yml/badge.svg\"></a>\n\nJina-serve is a framework for building and deploying AI services that communicate via gRPC, HTTP and WebSockets. Scale your services from local development to production while focusing on your core logic.\n\n## Key Features\n\n- Native support for all major ML frameworks and data types\n- High-performance service design with scaling, streaming, and dynamic batching\n- LLM serving with streaming output\n- Built-in Docker integration and Executor Hub\n- One-click deployment to Jina AI Cloud\n- Enterprise-ready with Kubernetes and Docker Compose support\n\n<details>\n<summary><strong>Comparison with FastAPI</strong></summary>\n\nKey advantages over FastAPI:\n\n- DocArray-based data handling with native gRPC support\n- Built-in containerization and service orchestration\n- Seamless scaling of microservices\n- One-command cloud deployment\n</details>\n\n## Install \n\n```bash\npip install jina\n```\n\nSee guides for [Apple Silicon](https://jina.ai/serve/get-started/install/apple-silicon-m1-m2/) and [Windows](https://jina.ai/serve/get-started/install/windows/).\n\n## Core Concepts\n\nThree main layers:\n- **Data**: BaseDoc and DocList for input/output\n- **Serving**: Executors process Documents, Gateway connects services\n- **Orchestration**: Deployments serve Executors, Flows create pipelines\n\n## Build AI Services\n\nLet's create a gRPC-based AI service using StableLM:\n\n```python\nfrom jina import Executor, requests\nfrom docarray import DocList, BaseDoc\nfrom transformers import pipeline\n\n\nclass Prompt(BaseDoc):\n    text: str\n\n\nclass Generation(BaseDoc):\n    prompt: str\n    text: str\n\n\nclass StableLM(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.generator = pipeline(\n            'text-generation', model='stabilityai/stablelm-base-alpha-3b'\n        )\n\n    @requests\n    def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]:\n        generations = DocList[Generation]()\n        prompts = docs.text\n        llm_outputs = self.generator(prompts)\n        for prompt, output in zip(prompts, llm_outputs):\n            generations.append(Generation(prompt=prompt, text=output))\n        return generations\n```\n\nDeploy with Python or YAML:\n\n```python\nfrom jina import Deployment\nfrom executor import StableLM\n\ndep = Deployment(uses=StableLM, timeout_ready=-1, port=12345)\n\nwith dep:\n    dep.block()\n```\n\n```yaml\njtype: Deployment\nwith:\n uses: StableLM\n py_modules:\n   - executor.py\n timeout_ready: -1\n port: 12345\n```\n\nUse the client:\n\n```python\nfrom jina import Client\nfrom docarray import DocList\nfrom executor import Prompt, Generation\n\nprompt = Prompt(text='suggest an interesting image generation prompt')\nclient = Client(port=12345)\nresponse = client.post('/', inputs=[prompt], return_type=DocList[Generation])\n```\n\n## Build Pipelines\n\nChain services into a Flow:\n\n```python\nfrom jina import Flow\n\nflow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage)\n\nwith flow:\n    flow.block()\n```\n\n## Scaling and Deployment\n\n### Local Scaling\n\nBoost throughput with built-in features:\n- Replicas for parallel processing\n- Shards for data partitioning\n- Dynamic batching for efficient model inference\n\nExample scaling a Stable Diffusion deployment:\n\n```yaml\njtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200\n```\n\n### Cloud Deployment\n\n#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "Jina-serve is a framework for building and deploying AI services that communicate via gRPC, HTTP and WebSockets. Scale your services from local development to production while focusing on your core logic. ## Key Features - Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Comparison with FastAPI Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment ## Install bash pip install jina See guides for Apple Silicon and Windows. ## Core Concepts Three main layers: - **Data**: BaseDoc and DocList for input/output - **Serving**: Executors process Documents, Gateway connects services - **Orchestration**: Deployments serve Executors, Flows create pipelines ## Build AI Services Let's create a gRPC-based AI service using StableLM: python from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: python from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() yaml jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: python from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=12345) response = client.post('/', inputs=[prompt], return_type=DocList[Generation]) ## Build Pipelines Chain services into a Flow: python from jina import Flow flow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage) with flow: flow.block() ## Scaling and Deployment ### Local Scaling Boost throughput with built-in features: - Replicas for parallel processing - Shards for data partitioning - Dynamic batching for efficient model inference Example scaling a Stable Diffusion deployment: yaml jtype: Deployment with: uses: TextToImage timeout_ready: -1 py_modules: - text_to_image.py env: CUDA_VISIBLE_DEVICES: RR replicas: 2 uses_dynamic_batching: /default: preferred_batch_size: 10 timeout: 200 ### Cloud Deployment #### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Key Features",
+          "level": 2,
+          "markdown": "- Native support for all major ML frameworks and data types\n- High-performance service design with scaling, streaming, and dynamic batching\n- LLM serving with streaming output\n- Built-in Docker integration and Executor Hub\n- One-click deployment to Jina AI Cloud\n- Enterprise-ready with Kubernetes and Docker Compose support\n\n<details>\n<summary><strong>Comparison with FastAPI</strong></summary>\n\nKey advantages over FastAPI:\n\n- DocArray-based data handling with native gRPC support\n- Built-in containerization and service orchestration\n- Seamless scaling of microservices\n- One-command cloud deployment\n</details>",
+          "plainText": "- Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Comparison with FastAPI Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment"
+        },
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```bash\npip install jina\n```\n\nSee guides for [Apple Silicon](https://jina.ai/serve/get-started/install/apple-silicon-m1-m2/) and [Windows](https://jina.ai/serve/get-started/install/windows/).",
+          "plainText": "bash pip install jina See guides for Apple Silicon and Windows."
+        },
+        {
+          "title": "Core Concepts",
+          "level": 2,
+          "markdown": "Three main layers:\n- **Data**: BaseDoc and DocList for input/output\n- **Serving**: Executors process Documents, Gateway connects services\n- **Orchestration**: Deployments serve Executors, Flows create pipelines",
+          "plainText": "Three main layers: - **Data**: BaseDoc and DocList for input/output - **Serving**: Executors process Documents, Gateway connects services - **Orchestration**: Deployments serve Executors, Flows create pipelines"
+        },
+        {
+          "title": "Build AI Services",
+          "level": 2,
+          "markdown": "Let's create a gRPC-based AI service using StableLM:\n\n```python\nfrom jina import Executor, requests\nfrom docarray import DocList, BaseDoc\nfrom transformers import pipeline\n\n\nclass Prompt(BaseDoc):\n    text: str\n\n\nclass Generation(BaseDoc):\n    prompt: str\n    text: str\n\n\nclass StableLM(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.generator = pipeline(\n            'text-generation', model='stabilityai/stablelm-base-alpha-3b'\n        )\n\n    @requests\n    def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]:\n        generations = DocList[Generation]()\n        prompts = docs.text\n        llm_outputs = self.generator(prompts)\n        for prompt, output in zip(prompts, llm_outputs):\n            generations.append(Generation(prompt=prompt, text=output))\n        return generations\n```\n\nDeploy with Python or YAML:\n\n```python\nfrom jina import Deployment\nfrom executor import StableLM\n\ndep = Deployment(uses=StableLM, timeout_ready=-1, port=12345)\n\nwith dep:\n    dep.block()\n```\n\n```yaml\njtype: Deployment\nwith:\n uses: StableLM\n py_modules:\n   - executor.py\n timeout_ready: -1\n port: 12345\n```\n\nUse the client:\n\n```python\nfrom jina import Client\nfrom docarray import DocList\nfrom executor import Prompt, Generation\n\nprompt = Prompt(text='suggest an interesting image generation prompt')\nclient = Client(port=12345)\nresponse = client.post('/', inputs=[prompt], return_type=DocList[Generation])\n```",
+          "plainText": "Let's create a gRPC-based AI service using StableLM: python from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: python from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() yaml jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: python from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=12345) response = client.post('/', inputs=[prompt], return_type=DocList[Generation])"
+        },
+        {
+          "title": "Build Pipelines",
+          "level": 2,
+          "markdown": "Chain services into a Flow:\n\n```python\nfrom jina import Flow\n\nflow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage)\n\nwith flow:\n    flow.block()\n```",
+          "plainText": "Chain services into a Flow: python from jina import Flow flow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage) with flow: flow.block()"
+        },
+        {
+          "title": "Scaling and Deployment",
+          "level": 2,
+          "markdown": "### Local Scaling\n\nBoost throughput with built-in features:\n- Replicas for parallel processing\n- Shards for data partitioning\n- Dynamic batching for efficient model inference\n\nExample scaling a Stable Diffusion deployment:\n\n```yaml\njtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200\n```\n\n### Cloud Deployment\n\n#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "### Local Scaling Boost throughput with built-in features: - Replicas for parallel processing - Shards for data partitioning - Dynamic batching for efficient model inference Example scaling a Stable Diffusion deployment: yaml jtype: Deployment with: uses: TextToImage timeout_ready: -1 py_modules: - text_to_image.py env: CUDA_VISIBLE_DEVICES: RR replicas: 2 uses_dynamic_batching: /default: preferred_batch_size: 10 timeout: 200 ### Cloud Deployment #### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Local Scaling",
+          "level": 3,
+          "markdown": "Boost throughput with built-in features:\n- Replicas for parallel processing\n- Shards for data partitioning\n- Dynamic batching for efficient model inference\n\nExample scaling a Stable Diffusion deployment:\n\n```yaml\njtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200\n```",
+          "plainText": "Boost throughput with built-in features: - Replicas for parallel processing - Shards for data partitioning - Dynamic batching for efficient model inference Example scaling a Stable Diffusion deployment: yaml jtype: Deployment with: uses: TextToImage timeout_ready: -1 py_modules: - text_to_image.py env: CUDA_VISIBLE_DEVICES: RR replicas: 2 uses_dynamic_batching: /default: preferred_batch_size: 10 timeout: 200"
+        },
+        {
+          "title": "Cloud Deployment",
+          "level": 3,
+          "markdown": "#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "#### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Containerize Services",
+          "level": 4,
+          "markdown": "1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "config.yml",
+          "level": 1,
+          "markdown": "jtype: TextToImage\npy_modules:\n - executor.py\nmetas:\n name: TextToImage\n description: Text to Image generation Executor\n```\n\n3. Push to Hub:\n```bash\njina hub push TextToImage\n```\n\n#### Deploy to Kubernetes\n```bash\njina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s\n```\n\n#### Use Docker Compose\n```bash\njina export docker-compose flow.yml docker-compose.yml\ndocker-compose up\n```\n\n#### JCloud Deployment\n\nDeploy with a single command:\n```bash\njina cloud deploy jcloud-flow.yml\n```\n\n## LLM Streaming\n\nEnable token-by-token streaming for responsive LLM applications:\n\n1. Define schemas:\n```python\nfrom docarray import BaseDoc\n\n\nclass PromptDocument(BaseDoc):\n    prompt: str\n    max_tokens: int\n\n\nclass ModelOutputDocument(BaseDoc):\n    token_id: int\n    generated_text: str\n```\n\n2. Initialize service:\n```python\nfrom transformers import GPT2Tokenizer, GPT2LMHeadModel\n\n\nclass TokenStreamingExecutor(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.model = GPT2LMHeadModel.from_pretrained('gpt2')\n```\n\n3. Implement streaming:\n```python\n@requests(on='/stream')\nasync def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument:\n    input = tokenizer(doc.prompt, return_tensors='pt')\n    input_len = input['input_ids'].shape[1]\n    for _ in range(doc.max_tokens):\n        output = self.model.generate(**input, max_new_tokens=1)\n        if output[0][-1] == tokenizer.eos_token_id:\n            break\n        yield ModelOutputDocument(\n            token_id=output[0][-1],\n            generated_text=tokenizer.decode(\n                output[0][input_len:], skip_special_tokens=True\n            ),\n        )\n        input = {\n            'input_ids': output,\n            'attention_mask': torch.ones(1, len(output[0])),\n        }\n```\n\n4. Serve and use:\n```python",
+          "plainText": "jtype: TextToImage py_modules: - executor.py metas: name: TextToImage description: Text to Image generation Executor 3. Push to Hub: bash jina hub push TextToImage #### Deploy to Kubernetes bash jina export kubernetes flow.yml ./my-k8s kubectl apply -R -f my-k8s #### Use Docker Compose bash jina export docker-compose flow.yml docker-compose.yml docker-compose up #### JCloud Deployment Deploy with a single command: bash jina cloud deploy jcloud-flow.yml ## LLM Streaming Enable token-by-token streaming for responsive LLM applications: 1. Define schemas: python from docarray import BaseDoc class PromptDocument(BaseDoc): prompt: str max_tokens: int class ModelOutputDocument(BaseDoc): token_id: int generated_text: str 2. Initialize service: python from transformers import GPT2Tokenizer, GPT2LMHeadModel class TokenStreamingExecutor(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.model = GPT2LMHeadModel.from_pretrained('gpt2') 3. Implement streaming: python @requests(on='/stream') async def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument: input = tokenizer(doc.prompt, return_tensors='pt') input_len = input['input_ids'].shape[1] for _ in range(doc.max_tokens): output = self.model.generate(**input, max_new_tokens=1) if output[0][-1] == tokenizer.eos_token_id: break yield ModelOutputDocument( token_id=output[0][-1], generated_text=tokenizer.decode( output[0][input_len:], skip_special_tokens=True ), ) input = { 'input_ids': output, 'attention_mask': torch.ones(1, len(output[0])), } 4. Serve and use: python"
+        },
+        {
+          "title": "Deploy to Kubernetes",
+          "level": 4,
+          "markdown": "```bash\njina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s\n```",
+          "plainText": "bash jina export kubernetes flow.yml ./my-k8s kubectl apply -R -f my-k8s"
+        },
+        {
+          "title": "Use Docker Compose",
+          "level": 4,
+          "markdown": "```bash\njina export docker-compose flow.yml docker-compose.yml\ndocker-compose up\n```",
+          "plainText": "bash jina export docker-compose flow.yml docker-compose.yml docker-compose up"
+        },
+        {
+          "title": "JCloud Deployment",
+          "level": 4,
+          "markdown": "Deploy with a single command:\n```bash\njina cloud deploy jcloud-flow.yml\n```",
+          "plainText": "Deploy with a single command: bash jina cloud deploy jcloud-flow.yml"
+        },
+        {
+          "title": "LLM Streaming",
+          "level": 2,
+          "markdown": "Enable token-by-token streaming for responsive LLM applications:\n\n1. Define schemas:\n```python\nfrom docarray import BaseDoc\n\n\nclass PromptDocument(BaseDoc):\n    prompt: str\n    max_tokens: int\n\n\nclass ModelOutputDocument(BaseDoc):\n    token_id: int\n    generated_text: str\n```\n\n2. Initialize service:\n```python\nfrom transformers import GPT2Tokenizer, GPT2LMHeadModel\n\n\nclass TokenStreamingExecutor(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.model = GPT2LMHeadModel.from_pretrained('gpt2')\n```\n\n3. Implement streaming:\n```python\n@requests(on='/stream')\nasync def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument:\n    input = tokenizer(doc.prompt, return_tensors='pt')\n    input_len = input['input_ids'].shape[1]\n    for _ in range(doc.max_tokens):\n        output = self.model.generate(**input, max_new_tokens=1)\n        if output[0][-1] == tokenizer.eos_token_id:\n            break\n        yield ModelOutputDocument(\n            token_id=output[0][-1],\n            generated_text=tokenizer.decode(\n                output[0][input_len:], skip_special_tokens=True\n            ),\n        )\n        input = {\n            'input_ids': output,\n            'attention_mask': torch.ones(1, len(output[0])),\n        }\n```\n\n4. Serve and use:\n```python",
+          "plainText": "Enable token-by-token streaming for responsive LLM applications: 1. Define schemas: python from docarray import BaseDoc class PromptDocument(BaseDoc): prompt: str max_tokens: int class ModelOutputDocument(BaseDoc): token_id: int generated_text: str 2. Initialize service: python from transformers import GPT2Tokenizer, GPT2LMHeadModel class TokenStreamingExecutor(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.model = GPT2LMHeadModel.from_pretrained('gpt2') 3. Implement streaming: python @requests(on='/stream') async def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument: input = tokenizer(doc.prompt, return_tensors='pt') input_len = input['input_ids'].shape[1] for _ in range(doc.max_tokens): output = self.model.generate(**input, max_new_tokens=1) if output[0][-1] == tokenizer.eos_token_id: break yield ModelOutputDocument( token_id=output[0][-1], generated_text=tokenizer.decode( output[0][input_len:], skip_special_tokens=True ), ) input = { 'input_ids': output, 'attention_mask': torch.ones(1, len(output[0])), } 4. Serve and use: python"
+        },
+        {
+          "title": "Server",
+          "level": 1,
+          "markdown": "with Deployment(uses=TokenStreamingExecutor, port=12345, protocol='grpc') as dep:\n    dep.block()",
+          "plainText": "with Deployment(uses=TokenStreamingExecutor, port=12345, protocol='grpc') as dep: dep.block()"
+        },
+        {
+          "title": "Client",
+          "level": 1,
+          "markdown": "async def main():\n    client = Client(port=12345, protocol='grpc', asyncio=True)\n    async for doc in client.stream_doc(\n        on='/stream',\n        inputs=PromptDocument(prompt='what is the capital of France ?', max_tokens=10),\n        return_type=ModelOutputDocument,\n    ):\n        print(doc.generated_text)\n```\n\n## Support\n\nJina-serve is backed by [Jina AI](https://jina.ai) and licensed under [Apache-2.0](./LICENSE).",
+          "plainText": "async def main(): client = Client(port=12345, protocol='grpc', asyncio=True) async for doc in client.stream_doc( on='/stream', inputs=PromptDocument(prompt='what is the capital of France ?', max_tokens=10), return_type=ModelOutputDocument, ): print(doc.generated_text) ## Support Jina-serve is backed by Jina AI and licensed under Apache-2.0."
+        },
+        {
+          "title": "Support",
+          "level": 2,
+          "markdown": "Jina-serve is backed by [Jina AI](https://jina.ai) and licensed under [Apache-2.0](./LICENSE).",
+          "plainText": "Jina-serve is backed by Jina AI and licensed under Apache-2.0."
+        }
+      ]
+    },
+    "whyThisRepository": {
+      "title": "Why explore this repository?",
+      "upstreamDescription": "☁️ Build multimodal AI applications with cloud-native stack",
+      "upstreamIntroduction": "Jina-serve is a framework for building and deploying AI services that communicate via gRPC, HTTP and WebSockets. Scale your services from local development to production while focusing on your core logic. - Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment pip install jina See guides for Apple Silicon and Windows. Three main layers: - **Data**: BaseDoc and DocList for input/output - **Serving**: Executors process Documents, Gateway connects services - **Orchestration**: Deployments serve Executors, Flows create pipelines Let's create a gRPC-based AI service using StableLM: from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=1234",
+      "editorialRationale": "The upstream repository describes a concrete developer project or tool. The purpose and scope shown here are taken from the repository description and README; evaluate suitability against your own requirements.",
+      "sourceBacked": true,
+      "sourceFiles": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/README.md"
+        }
+      ]
+    },
+    "useCasesFromUpstream": [],
+    "usageGuideFromUpstream": [],
+    "installationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Install",
+          "level": 2,
+          "markdown": "```bash\npip install jina\n```\n\nSee guides for [Apple Silicon](https://jina.ai/serve/get-started/install/apple-silicon-m1-m2/) and [Windows](https://jina.ai/serve/get-started/install/windows/).",
+          "plainText": "bash pip install jina See guides for Apple Silicon and Windows."
+        },
+        {
+          "title": "Build AI Services",
+          "level": 2,
+          "markdown": "Let's create a gRPC-based AI service using StableLM:\n\n```python\nfrom jina import Executor, requests\nfrom docarray import DocList, BaseDoc\nfrom transformers import pipeline\n\n\nclass Prompt(BaseDoc):\n    text: str\n\n\nclass Generation(BaseDoc):\n    prompt: str\n    text: str\n\n\nclass StableLM(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.generator = pipeline(\n            'text-generation', model='stabilityai/stablelm-base-alpha-3b'\n        )\n\n    @requests\n    def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]:\n        generations = DocList[Generation]()\n        prompts = docs.text\n        llm_outputs = self.generator(prompts)\n        for prompt, output in zip(prompts, llm_outputs):\n            generations.append(Generation(prompt=prompt, text=output))\n        return generations\n```\n\nDeploy with Python or YAML:\n\n```python\nfrom jina import Deployment\nfrom executor import StableLM\n\ndep = Deployment(uses=StableLM, timeout_ready=-1, port=12345)\n\nwith dep:\n    dep.block()\n```\n\n```yaml\njtype: Deployment\nwith:\n uses: StableLM\n py_modules:\n   - executor.py\n timeout_ready: -1\n port: 12345\n```\n\nUse the client:\n\n```python\nfrom jina import Client\nfrom docarray import DocList\nfrom executor import Prompt, Generation\n\nprompt = Prompt(text='suggest an interesting image generation prompt')\nclient = Client(port=12345)\nresponse = client.post('/', inputs=[prompt], return_type=DocList[Generation])\n```",
+          "plainText": "Let's create a gRPC-based AI service using StableLM: python from jina import Executor, requests from docarray import DocList, BaseDoc from transformers import pipeline class Prompt(BaseDoc): text: str class Generation(BaseDoc): prompt: str text: str class StableLM(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.generator = pipeline( 'text-generation', model='stabilityai/stablelm-base-alpha-3b' ) @requests def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]: generations = DocList[Generation]() prompts = docs.text llm_outputs = self.generator(prompts) for prompt, output in zip(prompts, llm_outputs): generations.append(Generation(prompt=prompt, text=output)) return generations Deploy with Python or YAML: python from jina import Deployment from executor import StableLM dep = Deployment(uses=StableLM, timeout_ready=-1, port=12345) with dep: dep.block() yaml jtype: Deployment with: uses: StableLM py_modules: - executor.py timeout_ready: -1 port: 12345 Use the client: python from jina import Client from docarray import DocList from executor import Prompt, Generation prompt = Prompt(text='suggest an interesting image generation prompt') client = Client(port=12345) response = client.post('/', inputs=[prompt], return_type=DocList[Generation])"
+        },
+        {
+          "title": "Build Pipelines",
+          "level": 2,
+          "markdown": "Chain services into a Flow:\n\n```python\nfrom jina import Flow\n\nflow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage)\n\nwith flow:\n    flow.block()\n```",
+          "plainText": "Chain services into a Flow: python from jina import Flow flow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage) with flow: flow.block()"
+        },
+        {
+          "title": "Scaling and Deployment",
+          "level": 2,
+          "markdown": "### Local Scaling\n\nBoost throughput with built-in features:\n- Replicas for parallel processing\n- Shards for data partitioning\n- Dynamic batching for efficient model inference\n\nExample scaling a Stable Diffusion deployment:\n\n```yaml\njtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200\n```\n\n### Cloud Deployment\n\n#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "### Local Scaling Boost throughput with built-in features: - Replicas for parallel processing - Shards for data partitioning - Dynamic batching for efficient model inference Example scaling a Stable Diffusion deployment: yaml jtype: Deployment with: uses: TextToImage timeout_ready: -1 py_modules: - text_to_image.py env: CUDA_VISIBLE_DEVICES: RR replicas: 2 uses_dynamic_batching: /default: preferred_batch_size: 10 timeout: 200 ### Cloud Deployment #### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Cloud Deployment",
+          "level": 3,
+          "markdown": "#### Containerize Services\n\n1. Structure your Executor:\n```\nTextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt\n```\n\n2. Configure:\n```yaml",
+          "plainText": "#### Containerize Services 1. Structure your Executor: TextToImage/ ├── executor.py ├── config.yml ├── requirements.txt 2. Configure: yaml"
+        },
+        {
+          "title": "Deploy to Kubernetes",
+          "level": 4,
+          "markdown": "```bash\njina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s\n```",
+          "plainText": "bash jina export kubernetes flow.yml ./my-k8s kubectl apply -R -f my-k8s"
+        },
+        {
+          "title": "JCloud Deployment",
+          "level": 4,
+          "markdown": "Deploy with a single command:\n```bash\njina cloud deploy jcloud-flow.yml\n```",
+          "plainText": "Deploy with a single command: bash jina cloud deploy jcloud-flow.yml"
+        }
+      ],
+      "sourceNote": "Sections are extracted from upstream README headings matching installation/setup/build/prerequisite patterns. Verify commands and version compatibility before running."
+    },
+    "configurationGuideFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "config.yml",
+          "level": 1,
+          "markdown": "jtype: TextToImage\npy_modules:\n - executor.py\nmetas:\n name: TextToImage\n description: Text to Image generation Executor\n```\n\n3. Push to Hub:\n```bash\njina hub push TextToImage\n```\n\n#### Deploy to Kubernetes\n```bash\njina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s\n```\n\n#### Use Docker Compose\n```bash\njina export docker-compose flow.yml docker-compose.yml\ndocker-compose up\n```\n\n#### JCloud Deployment\n\nDeploy with a single command:\n```bash\njina cloud deploy jcloud-flow.yml\n```\n\n## LLM Streaming\n\nEnable token-by-token streaming for responsive LLM applications:\n\n1. Define schemas:\n```python\nfrom docarray import BaseDoc\n\n\nclass PromptDocument(BaseDoc):\n    prompt: str\n    max_tokens: int\n\n\nclass ModelOutputDocument(BaseDoc):\n    token_id: int\n    generated_text: str\n```\n\n2. Initialize service:\n```python\nfrom transformers import GPT2Tokenizer, GPT2LMHeadModel\n\n\nclass TokenStreamingExecutor(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.model = GPT2LMHeadModel.from_pretrained('gpt2')\n```\n\n3. Implement streaming:\n```python\n@requests(on='/stream')\nasync def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument:\n    input = tokenizer(doc.prompt, return_tensors='pt')\n    input_len = input['input_ids'].shape[1]\n    for _ in range(doc.max_tokens):\n        output = self.model.generate(**input, max_new_tokens=1)\n        if output[0][-1] == tokenizer.eos_token_id:\n            break\n        yield ModelOutputDocument(\n            token_id=output[0][-1],\n            generated_text=tokenizer.decode(\n                output[0][input_len:], skip_special_tokens=True\n            ),\n        )\n        input = {\n            'input_ids': output,\n            'attention_mask': torch.ones(1, len(output[0])),\n        }\n```\n\n4. Serve and use:\n```python",
+          "plainText": "jtype: TextToImage py_modules: - executor.py metas: name: TextToImage description: Text to Image generation Executor 3. Push to Hub: bash jina hub push TextToImage #### Deploy to Kubernetes bash jina export kubernetes flow.yml ./my-k8s kubectl apply -R -f my-k8s #### Use Docker Compose bash jina export docker-compose flow.yml docker-compose.yml docker-compose up #### JCloud Deployment Deploy with a single command: bash jina cloud deploy jcloud-flow.yml ## LLM Streaming Enable token-by-token streaming for responsive LLM applications: 1. Define schemas: python from docarray import BaseDoc class PromptDocument(BaseDoc): prompt: str max_tokens: int class ModelOutputDocument(BaseDoc): token_id: int generated_text: str 2. Initialize service: python from transformers import GPT2Tokenizer, GPT2LMHeadModel class TokenStreamingExecutor(Executor): def __init__(self, **kwargs): super().__init__(**kwargs) self.model = GPT2LMHeadModel.from_pretrained('gpt2') 3. Implement streaming: python @requests(on='/stream') async def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument: input = tokenizer(doc.prompt, return_tensors='pt') input_len = input['input_ids'].shape[1] for _ in range(doc.max_tokens): output = self.model.generate(**input, max_new_tokens=1) if output[0][-1] == tokenizer.eos_token_id: break yield ModelOutputDocument( token_id=output[0][-1], generated_text=tokenizer.decode( output[0][input_len:], skip_special_tokens=True ), ) input = { 'input_ids': output, 'attention_mask': torch.ones(1, len(output[0])), } 4. Serve and use: python"
+        }
+      ]
+    },
+    "featuresFromUpstream": {
+      "status": "found",
+      "sections": [
+        {
+          "title": "Key Features",
+          "level": 2,
+          "markdown": "- Native support for all major ML frameworks and data types\n- High-performance service design with scaling, streaming, and dynamic batching\n- LLM serving with streaming output\n- Built-in Docker integration and Executor Hub\n- One-click deployment to Jina AI Cloud\n- Enterprise-ready with Kubernetes and Docker Compose support\n\n<details>\n<summary><strong>Comparison with FastAPI</strong></summary>\n\nKey advantages over FastAPI:\n\n- DocArray-based data handling with native gRPC support\n- Built-in containerization and service orchestration\n- Seamless scaling of microservices\n- One-command cloud deployment\n</details>",
+          "plainText": "- Native support for all major ML frameworks and data types - High-performance service design with scaling, streaming, and dynamic batching - LLM serving with streaming output - Built-in Docker integration and Executor Hub - One-click deployment to Jina AI Cloud - Enterprise-ready with Kubernetes and Docker Compose support Comparison with FastAPI Key advantages over FastAPI: - DocArray-based data handling with native gRPC support - Built-in containerization and service orchestration - Seamless scaling of microservices - One-command cloud deployment"
+        }
+      ]
+    },
+    "troubleshootingFromUpstream": {
+      "status": "not-found-in-fetched-docs",
+      "sections": []
+    },
+    "contributionGuideFromUpstream": {
+      "status": "found",
+      "readmeSections": [],
+      "documents": [
+        {
+          "path": "CONTRIBUTING.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/CONTRIBUTING.md",
+          "content": "> The best way to know more about contributing and how to get started is to **[join us on Discord](https://discord.jina.ai)** and ask questions in our public channels.\n\n# Contributing to Jina\n\nThanks for your interest in contributing to Jina. We're grateful for your initiative! ❤️\n\nIn this guide, we're going to go through the steps for each kind of contribution, and good and bad examples of what to do. We look forward to your contributions!\n\n<!-- START doctoc generated TOC please keep comment here to allow auto update -->\n<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->\n\n- [🐞 Bugs and Issues](#-bugs-and-issues)\n- [🥇 Making Your First Submission](#-making-your-first-submission)\n- [☑️ Naming Conventions](#-naming-conventions)\n- [💥 Testing Jina Locally and on CI](#-testing-jina-locally-and-on-ci)\n- [📖 Contributing Documentation](#-contributing-documentation)\n- [🙏 Thank You](#-thank-you)\n\n<!-- END doctoc generated TOC please keep comment here to allow auto update -->\n\n<a name=\"-bugs-and-issues\"></a>\n## 🐞 Bugs and Issues\n\n### Submitting Issues\n\nWe love to get issue reports. But we love it even more if they're in the right format. For any bugs you encounter, we need you to:\n\n* **Describe your problem**: What exactly is the bug. Be as clear and concise as possible\n* **Why do you think it's happening?** If you have any insight, here's where to share it\n\nThere are also a couple of nice to haves:\n\n* **Environment:** You can find this with ``jina -vf``\n* **Screenshots:** If they're relevant\n\n<a name=\"-making-your-first-submission\"></a>\n## 🥇 Making Your First Submission\n\n0. Associate your local git config with your GitHub account. If this is your first time using git you can follow [the steps](#associate-with-github-account).\n1. Fork the Jina repo and clone onto your computer. \n1. Configure git pre-commit hooks. Please follow [the steps](#install-pre-commit-hooks)\n1. Create a [new branch](#naming-your-branch), for example `fix-jina-typo-1`.\n1. Work on this branch to do the fix/improvement.\n1. Check if your code changes follow the [code review guidelines](.github/CODE_REVIEW_GUIDELINES.md).\n1. Commit the changes with the [correct commit style](#writing-your-commit-message).\n1. Make a pull request.\n1. Submit your pull request and wait for all checks to pass.\n1. Request reviews from one of [the code owners](.github/CODEOWNERS).\n1. Get a LGTM 👍 and PR gets merged.\n\n**Note:** If you're just fixing a typo or grammatical issue, you can go straight to a pull request.\n\n### Associate with GitHub Account\n\n- Confirm username and email on [your profile page](https://github.com/settings/profile).\n- Set git config on your computer.\n\n```shell\ngit config user.name \"YOUR GITHUB NAME\"\ngit config user.email \"YOUR GITHUB EMAIL\"\n```\n\n- (Optional) Reset the commit author if you made commits before you set the git config.\n\n```shell\ngit checkout YOUR-WORKED-BRANCH\ngit commit --amend --author=\"YOUR-GITHUB-NAME <YOUR-GITHUB-EMAIL>\" --no-edit\ngit log  # to confirm the change is effective\ngit push --force\n```\n\nWhat happens after the merge? [Understand the development stage and release cycles here.](RELEASE.md)\n\n### Install pre-commit hooks\n\nIn Jina we use git's pre-commit hooks in order to make sure the code matches our standards of quality and documentation. At the moment we employ them for checking the style and the docstrings of the code. Documentation of code is crucial to maintaining productive developers and clear communication with new users. We also want to reduce all arguments about code styling.\n\nIt's easy to configure it:\n\n1. `pip install pre-commit`\n1. `pre-commit install`\n\nNow you will be automatically reminded to add docstrings to your code. `black` will take care that your code will match our style. Note that `black` will fail your commit but reformat your code, so you just need to add the files again and commit **again**.\n\nFor more about our docstring style, refer to [this guide](./.github/DOCSTRINGS.rst).\n\n#### Restoring correct git blame\n\nRun `git config blame.ignoreRevsFile .github/.git-blame-ignore-revs`\n\n<a name=\"-naming-conventions\"></a>\n## ☑️ Naming Conventions\n\nFor branches, commits, and PRs we follow some basic naming conventions:\n\n* Be descriptive\n* Use all lower-case\n* Limit punctuation\n* Include one of our specified [types](#specify-the-correct-types)\n* Short (under 70 characters is best)\n* In general, follow the [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/#summary) guidelines\n\nNote: If you don't follow naming conventions, your commit will be automatically flagged to be fixed.\n\n### Specify the correct types\n\nType is an important prefix in PR, commit message. For each branch, commit, or PR, we need you to specify the type to help us keep things organized. For example,\n\n```\nfeat: add hat wobble\n^--^  ^------------^\n|     |\n|     +-> Summary in present tense.\n|\n+-------> Type: build, ci, chore, docs, feat, fix, refactor, style, or test.\n```\n\n- build: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)\n- ci: Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)\n- docs: Documentation only changes\n- feat: A new feature\n- fix: A bug fix\n- perf: A code change that improves performance\n- refactor: A code change that neither fixes a bug nor adds a feature\n- style: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc.)\n- test: Adding missing tests or correcting existing tests\n- chore: updating grunt tasks etc; no production code change\n\n### Naming your Branch\n\nYour branch name should follow the format `type-scope(-issue_id)`:\n\n* `type` is one of the [types above](#specify-the-correct-types)\n* `scope` is optional, and represents the module your branch is working on.\n* `issue_id` is [the GitHub issue](https://github.com/jina-ai/jina/issues) number. Having the correct issue number will automatically link the Pull Request on this branch to that issue.\n\n> Good examples:\n>\n```text\nfix-executor-loader-113\nchore-update-version\ndocs-add-cloud-section-33\n```\n\n> Bad examples:\n>\n\n| Branch name     | Feedback                                              |\n| ---             | ---                                                   |\n| `FIXAWESOME123` | Not descriptive enough, all caps, doesn't follow spec |\n| `NEW-test-1`    | Should be lower case, not descriptive                 |\n| `mybranch-1`    | No type, not descriptive                              |\n\n### Writing your Commit Message\n\nA good commit message helps us track Jina's development. A Pull Request with a bad commit message will be *rejected* automatically in the CI pipeline.\n\nCommit messages should stick to our [naming conventions](#-naming-conventions) outlined above, and use the format `type(scope?): subject`:\n\n* `type` is one of the [types above](#specify-the-correct-types).\n* `scope` is optional, and represents the module your commit is working on.\n* `subject` explains the commit, without an ending period`.`\n\nFor example, a commit that fixes a bug in the executor module should be phrased as: `fix(executor): fix the bad naming in init function`\n\n> Good examples:\n>\n```text\nfix(indexer): fix wrong sharding number in indexer\nfeat: add remote api\n```\n\n> Bad examples:\n>\n\n| Commit message                                                                                | Feedback                           |\n| ---                                                                                           | ---                                |\n| `doc(101): improved 101 document`                                                             | Should be `docs(101)`              |\n| `tests(flow): add unit test for flow exception`                                               | Should be `test(flow)`             |\n| `DOC(101): Improved 101 Documentation`                                                        | All letters should be in lowercase |\n| `fix(pea): i fix this pea and this looks really awesome and everything should be working now` | Too long                           |\n| `fix(pea):fix network receive of the pea`                                                     | Missing space after `:`            |\n| `hello: add hello-world`                                                                      | Type `hello` is not allowed          |\n\n#### What if I Mess Up?\n\nWe all make mistakes. GitHub has a guide on [rewriting commit messages](https://docs.github.com/en/free-pro-team@latest/github/committing-changes-to-your-project/changing-a-commit-message) so they can adhere to our standards.\n\nYou can also install [commitlint](https://commitlint.js.org/#/) onto your own machine and check your commit message by running:\n\n```bash\necho \"<commit message>\" | commitlint\n```\n\n### Naming your Pull Request\n\nWe don't enforce naming of PRs and branches, but we recommend you follow the same style. It can simply be one of your commit messages, just copy/paste it, e.g. `fix(readme): improve the readability and move sections`.\n\n<a name=\"-testing-jina-locally-and-on-ci\"></a>\n## 💥 Testing Jina Locally and on CI\n\nYou need to build a local docker image tagged 'jinaai/jina:test-pip' for all the tests to run as in the CI, via:\n\n```bash\ndocker build --build-arg PIP_TAG=\"[devel]\" -f ${PATH_TO_JINA}/Dockerfiles/pip.Dockerfile -t jinaai/jina:test-pip ${PATH_TO_JINA}\n```\n\nLocally you can do unittest via:\n\n```bash\npip install \".[test]\"\npytest -v -s --ignore-glob='tests/integration/hub_usage/dummyhub*' tests\n```\n\nTips: If you want to run the k8s tests then you should install [linkerd cli](https://linkerd.io/2.11/getting-started/#step-1-install-the-cli) before.\n\nWhen you add an executor or a driver, you may introduce new dependencies to Jina. You can verify the dependencies via:\n\n```bash\njina check\n```\n, and via Docker container:\n\n```bash\ndocker run jinaai/jina:my-local-version check\n```\n\nIt prints a list of components the current version of Jina supports, and then exits. Make sure yours are not in red.\n\nOnce you submit the PR, your code will be tested in the environment of Python 3.7 and 3.8 with [full extra dependencies](extra-requirements.txt) (`pip install .[all]`) installed.\n\n<a name=\"-contributing-documentation\"></a>\n## 📖 Contributing Documentation\n\nGood docs make developers happy, and we love happy developers! We've got a few different types of docs:\n\n* General documentation\n* Tutorials/examples\n* Docstrings in Python functions in RST format - generated by Sphinx\n\n### Documentation guidelines\n\n1. Decide if your page is a **guide or a tutorial**. Make sure it fits its section.\n2. Use “**you**” instead of “we” or “I”. It **engages** the reader more.\n3. **Sentence case** for headers. (Use [https://convertcase.net/](https://convertcase.net/) to check)\n4. Keep sentences short. If possible, **fewer than 13 words**.\n5. Only use `backticks` for direct references to code elements.\n6. Jina product names should be capitalized and not backticked (Flow, Executor, Hub etc.).\n7. All **acronyms** should be UPPERCASE (Ex. YAML, JSON, HTTP, SSL).\n8. Think about the **structure** of the page beforehand. Split it into headers before writing the content.\n9. If relevant, include a “**See also**” section at the end.\n10. Link to any existing explanations of the concepts you are using.\n\nBonus: **Know when to break the rules**. Documentation writing is as much art as it is science. Sometimes you will have to deviate from these rules in order to write good documentation.\n\n\n[MyST](https://myst-parser.readthedocs.io/en/latest/) Elements Usage\n\n1. Use the `{tab}` element to show multiple ways of doing one thing. [Example](https://jina.ai/serve/concepts/flow/basics/#start-and-stop) \n2. Use the `{admonition}` boxes with care. We recommend restricting yourself to [Hint](https://jina.ai/serve/concepts/flow/basics/#create), [Caution](https://jina.ai/serve/concepts/gateway/customize-http-endpoints/#enable-graphql-endpoint) and [See Also](https://jina.ai/serve/concepts/gateway/customize-http-endpoints/#enable-graphql-endpoint).\n3. Use `{dropdown}` to hide optional content, such as long code snippets or console output. [Example](https://jina.ai/serve/concepts/client/third-party-clients/#use-curl)\n\n### Building documentation on your local machine\n\n#### Requirements\n\n* Python 3\n* [jq](https://stedolan.github.io/jq/download/)\n\n#### Steps to build locally\n\n```bash\ncd docs\npip install -r requirements.txt\nexport NUM_RELEASES=10\nbash makedoc.sh local-only\n```\n\nDocs website will be generated in `_build/dirhtml`\nTo serve it, run\n\n```bash\ncd _build/dirhtml\npython -m http.server\n```\n\nYou can now see docs website on [http://localhost:8000](http://localhost:8000) on your browser.\n\n## 🙏 Thank You\n\nOnce again, thanks so much for your interest in contributing to Jina. We're excited to see your contributions!\n",
+          "truncated": false
+        }
+      ]
+    },
+    "securityInformationFromUpstream": {
+      "status": "found",
+      "readmeSections": [],
+      "documents": [
+        {
+          "path": "SECURITY.md",
+          "url": "https://raw.githubusercontent.com/jina-ai/serve/master/SECURITY.md",
+          "content": "# Security Policy\n\nSecurity is very important for Jina AI and its community. \n\n## Supported Versions\n\nThe latest versions of Jina are supported.\n\nAll Docker images of Jina are scanned with Snyk. [You can find the report here](https://hub.docker.com/repository/docker/jinaai/jina).\n\n<img width=\"811\" alt=\"image\" src=\"https://user-images.githubusercontent.com/2041322/186850148-62b9bea2-dba2-45e1-80c2-94b5f8cbc553.png\">\n\n\n## Reporting a Vulnerability\n\nIf you think you found a vulnerability, and even if you are not sure about it, please report it right away by sending an email to: security@jina.ai. Please try to be as explicit as possible, describing all the steps and example code to reproduce the security issue.\n\nOur team will review it thoroughly and get back to you.\n\nPlease restrain from publicly discussing a potential security vulnerability on Github issues or in Discord community. 🙊 It's better to discuss privately and try to find a solution first, to limit the potential impact as much as possible.\n",
+          "truncated": false
+        }
+      ]
+    },
+    "codeExamplesFromUpstream": [
+      {
+        "id": "code-1",
+        "language": "bash",
+        "code": "pip install jina",
+        "source": "README",
+        "lineStart": 32,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "python",
+        "code": "from jina import Executor, requests\nfrom docarray import DocList, BaseDoc\nfrom transformers import pipeline\n\n\nclass Prompt(BaseDoc):\n    text: str\n\n\nclass Generation(BaseDoc):\n    prompt: str\n    text: str\n\n\nclass StableLM(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.generator = pipeline(\n            'text-generation', model='stabilityai/stablelm-base-alpha-3b'\n        )\n\n    @requests\n    def generate(self, docs: DocList[Prompt], **kwargs) -> DocList[Generation]:\n        generations = DocList[Generation]()\n        prompts = docs.text\n        llm_outputs = self.generator(prompts)\n        for prompt, output in zip(prompts, llm_outputs):\n            generations.append(Generation(prompt=prompt, text=output))\n        return generations",
+        "source": "README",
+        "lineStart": 49,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "python",
+        "code": "from jina import Deployment\nfrom executor import StableLM\n\ndep = Deployment(uses=StableLM, timeout_ready=-1, port=12345)\n\nwith dep:\n    dep.block()",
+        "source": "README",
+        "lineStart": 83,
+        "truncated": false
+      },
+      {
+        "id": "code-4",
+        "language": "yaml",
+        "code": "jtype: Deployment\nwith:\n uses: StableLM\n py_modules:\n   - executor.py\n timeout_ready: -1\n port: 12345",
+        "source": "README",
+        "lineStart": 93,
+        "truncated": false
+      },
+      {
+        "id": "code-5",
+        "language": "python",
+        "code": "from jina import Client\nfrom docarray import DocList\nfrom executor import Prompt, Generation\n\nprompt = Prompt(text='suggest an interesting image generation prompt')\nclient = Client(port=12345)\nresponse = client.post('/', inputs=[prompt], return_type=DocList[Generation])",
+        "source": "README",
+        "lineStart": 105,
+        "truncated": false
+      },
+      {
+        "id": "code-6",
+        "language": "python",
+        "code": "from jina import Flow\n\nflow = Flow(port=12345).add(uses=StableLM).add(uses=TextToImage)\n\nwith flow:\n    flow.block()",
+        "source": "README",
+        "lineStart": 119,
+        "truncated": false
+      },
+      {
+        "id": "code-7",
+        "language": "yaml",
+        "code": "jtype: Deployment\nwith:\n uses: TextToImage\n timeout_ready: -1\n py_modules:\n   - text_to_image.py\n env:\n  CUDA_VISIBLE_DEVICES: RR\n replicas: 2\n uses_dynamic_batching:\n   /default:\n     preferred_batch_size: 10\n     timeout: 200",
+        "source": "README",
+        "lineStart": 139,
+        "truncated": false
+      },
+      {
+        "id": "code-8",
+        "language": "text",
+        "code": "TextToImage/\n├── executor.py\n├── config.yml\n├── requirements.txt",
+        "source": "README",
+        "lineStart": 160,
+        "truncated": false
+      },
+      {
+        "id": "code-9",
+        "language": "yaml",
+        "code": "# config.yml\njtype: TextToImage\npy_modules:\n - executor.py\nmetas:\n name: TextToImage\n description: Text to Image generation Executor",
+        "source": "README",
+        "lineStart": 168,
+        "truncated": false
+      },
+      {
+        "id": "code-10",
+        "language": "bash",
+        "code": "jina hub push TextToImage",
+        "source": "README",
+        "lineStart": 179,
+        "truncated": false
+      },
+      {
+        "id": "code-11",
+        "language": "bash",
+        "code": "jina export kubernetes flow.yml ./my-k8s\nkubectl apply -R -f my-k8s",
+        "source": "README",
+        "lineStart": 184,
+        "truncated": false
+      },
+      {
+        "id": "code-12",
+        "language": "bash",
+        "code": "jina export docker-compose flow.yml docker-compose.yml\ndocker-compose up",
+        "source": "README",
+        "lineStart": 190,
+        "truncated": false
+      },
+      {
+        "id": "code-13",
+        "language": "bash",
+        "code": "jina cloud deploy jcloud-flow.yml",
+        "source": "README",
+        "lineStart": 198,
+        "truncated": false
+      },
+      {
+        "id": "code-14",
+        "language": "python",
+        "code": "from docarray import BaseDoc\n\n\nclass PromptDocument(BaseDoc):\n    prompt: str\n    max_tokens: int\n\n\nclass ModelOutputDocument(BaseDoc):\n    token_id: int\n    generated_text: str",
+        "source": "README",
+        "lineStart": 207,
+        "truncated": false
+      },
+      {
+        "id": "code-15",
+        "language": "python",
+        "code": "from transformers import GPT2Tokenizer, GPT2LMHeadModel\n\n\nclass TokenStreamingExecutor(Executor):\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.model = GPT2LMHeadModel.from_pretrained('gpt2')",
+        "source": "README",
+        "lineStart": 222,
+        "truncated": false
+      },
+      {
+        "id": "code-16",
+        "language": "python",
+        "code": "@requests(on='/stream')\nasync def task(self, doc: PromptDocument, **kwargs) -> ModelOutputDocument:\n    input = tokenizer(doc.prompt, return_tensors='pt')\n    input_len = input['input_ids'].shape[1]\n    for _ in range(doc.max_tokens):\n        output = self.model.generate(**input, max_new_tokens=1)\n        if output[0][-1] == tokenizer.eos_token_id:\n            break\n        yield ModelOutputDocument(\n            token_id=output[0][-1],\n            generated_text=tokenizer.decode(\n                output[0][input_len:], skip_special_tokens=True\n            ),\n        )\n        input = {\n            'input_ids': output,\n            'attention_mask': torch.ones(1, len(output[0])),\n        }",
+        "source": "README",
+        "lineStart": 233,
+        "truncated": false
+      },
+      {
+        "id": "code-17",
+        "language": "python",
+        "code": "# Server\nwith Deployment(uses=TokenStreamingExecutor, port=12345, protocol='grpc') as dep:\n    dep.block()\n\n\n# Client\nasync def main():\n    client = Client(port=12345, protocol='grpc', asyncio=True)\n    async for doc in client.stream_doc(\n        on='/stream',\n        inputs=PromptDocument(prompt='what is the capital of France ?', max_tokens=10),\n        return_type=ModelOutputDocument,\n    ):\n        print(doc.generated_text)",
+        "source": "README",
+        "lineStart": 255,
+        "truncated": false
+      }
+    ]
+  }
+}

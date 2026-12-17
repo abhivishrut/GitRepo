@@ -1,0 +1,66 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-emmett-framework-emmett",
+    "slug": "emmett-framework-emmett",
+    "fullName": "emmett-framework/emmett",
+    "repositoryUrl": "https://github.com/emmett-framework/emmett",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/emmett-framework/emmett/master/README.md",
+      "bytes": 2881,
+      "truncated": false,
+      "content": "![Emmett](https://emmett.sh/static/img/logo-bwb-xb-xl.png)\n\nEmmett is a full-stack Python web framework designed with simplicity in mind.\n\nThe aim of Emmett is to be clearly understandable, easy to be learned and to be \nused, so you can focus completely on your product's features:\n\n```python\nfrom emmett import App, request, response\nfrom emmett.orm import Database, Model, Field\nfrom emmett.tools import service, requires\n\nclass Task(Model):\n    name = Field.string()\n    is_completed = Field.bool(default=False)\n\napp = App(__name__)\napp.config.db.uri = \"postgres://user:password@localhost/foo\"\ndb = Database(app)\ndb.define_models(Task)\napp.pipeline = [db.pipe]\n\ndef is_authenticated():\n    return request.headers.get(\"api-key\") == \"foobar\"\n    \ndef not_authorized():\n    response.status = 401\n    return {'error': 'not authorized'}\n\n@app.route(methods='get')\n@requires(is_authenticated, otherwise=not_authorized)\n@service.json\nasync def todo():\n    page = request.query_params.page or 1\n    tasks = Task.where(\n        lambda t: t.is_completed == False\n    ).select(paginate=(page, 20))\n    return {'tasks': tasks}\n```\n\n## Documentation\n\nThe documentation is available at [https://emmett.sh/docs](https://emmett.sh/docs).    \nThe sources are available under the [docs folder](https://github.com/emmett-framework/emmett/tree/master/docs).\n\n## Examples\n\nThe *bloggy* example described in the [Tutorial](https://emmett.sh/docs/latest/tutorial) is available under the [examples folder](https://github.com/emmett-framework/emmett/tree/master/examples). \n\n## Status of the project\n\nEmmett is production ready and is compatible with Python 3.9 and above versions.\n\nEmmett follows a *semantic versioning* for its releases, with a `{major}.{minor}.{patch}` scheme for versions numbers, where:\n\n- *major* versions might introduce breaking changes\n- *minor* versions usually introduce new features and might introduce deprecations\n- *patch* versions only introduce bug fixes\n\nDeprecations are kept in place for at least 3 minor versions, and the drop is always communicated in the [upgrade guide](https://emmett.sh/docs/latest/upgrading).\n\n## How can I help?\n\nWe would be very glad if you contributed to the project in one or all of these ways:\n\n* Talking about Emmett with friends and on the web\n* Adding issues and features requests here on GitHub\n* Participating in discussions about new features and issues here on GitHub\n* Improving the documentation\n* Forking the project and writing beautiful code\n\n## License\n\nEmmett is released under the BSD License.\n\nHowever, due to original license limitations, contents under [validators](https://github.com/emmett-framework/emmett/tree/master/emmett/validators) and [libs](https://github.com/emmett-framework/emmett/tree/master/emmett/libs) are included in Emmett under their original licenses. Please check the source code for more details.\n"
+    },
+    "additionalDocuments": [],
+    "sections": [
+      {
+        "title": "Documentation",
+        "level": 2,
+        "markdown": "The documentation is available at [https://emmett.sh/docs](https://emmett.sh/docs).    \nThe sources are available under the [docs folder](https://github.com/emmett-framework/emmett/tree/master/docs).",
+        "plainText": "The documentation is available at https://emmett.sh/docs. The sources are available under the docs folder."
+      },
+      {
+        "title": "Examples",
+        "level": 2,
+        "markdown": "The *bloggy* example described in the [Tutorial](https://emmett.sh/docs/latest/tutorial) is available under the [examples folder](https://github.com/emmett-framework/emmett/tree/master/examples).",
+        "plainText": "The *bloggy* example described in the Tutorial is available under the examples folder."
+      },
+      {
+        "title": "Status of the project",
+        "level": 2,
+        "markdown": "Emmett is production ready and is compatible with Python 3.9 and above versions.\n\nEmmett follows a *semantic versioning* for its releases, with a `{major}.{minor}.{patch}` scheme for versions numbers, where:\n\n- *major* versions might introduce breaking changes\n- *minor* versions usually introduce new features and might introduce deprecations\n- *patch* versions only introduce bug fixes\n\nDeprecations are kept in place for at least 3 minor versions, and the drop is always communicated in the [upgrade guide](https://emmett.sh/docs/latest/upgrading).",
+        "plainText": "Emmett is production ready and is compatible with Python 3.9 and above versions. Emmett follows a *semantic versioning* for its releases, with a {major}.{minor}.{patch} scheme for versions numbers, where: - *major* versions might introduce breaking changes - *minor* versions usually introduce new features and might introduce deprecations - *patch* versions only introduce bug fixes Deprecations are kept in place for at least 3 minor versions, and the drop is always communicated in the upgrade guide."
+      },
+      {
+        "title": "How can I help?",
+        "level": 2,
+        "markdown": "We would be very glad if you contributed to the project in one or all of these ways:\n\n* Talking about Emmett with friends and on the web\n* Adding issues and features requests here on GitHub\n* Participating in discussions about new features and issues here on GitHub\n* Improving the documentation\n* Forking the project and writing beautiful code",
+        "plainText": "We would be very glad if you contributed to the project in one or all of these ways: * Talking about Emmett with friends and on the web * Adding issues and features requests here on GitHub * Participating in discussions about new features and issues here on GitHub * Improving the documentation * Forking the project and writing beautiful code"
+      },
+      {
+        "title": "License",
+        "level": 2,
+        "markdown": "Emmett is released under the BSD License.\n\nHowever, due to original license limitations, contents under [validators](https://github.com/emmett-framework/emmett/tree/master/emmett/validators) and [libs](https://github.com/emmett-framework/emmett/tree/master/emmett/libs) are included in Emmett under their original licenses. Please check the source code for more details.",
+        "plainText": "Emmett is released under the BSD License. However, due to original license limitations, contents under validators and libs are included in Emmett under their original licenses. Please check the source code for more details."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "python",
+        "code": "from emmett import App, request, response\nfrom emmett.orm import Database, Model, Field\nfrom emmett.tools import service, requires\n\nclass Task(Model):\n    name = Field.string()\n    is_completed = Field.bool(default=False)\n\napp = App(__name__)\napp.config.db.uri = \"postgres://user:password@localhost/foo\"\ndb = Database(app)\ndb.define_models(Task)\napp.pipeline = [db.pipe]\n\ndef is_authenticated():\n    return request.headers.get(\"api-key\") == \"foobar\"\n    \ndef not_authorized():\n    response.status = 401\n    return {'error': 'not authorized'}\n\n@app.route(methods='get')\n@requires(is_authenticated, otherwise=not_authorized)\n@service.json\nasync def todo():\n    page = request.query_params.page or 1\n    tasks = Task.where(\n        lambda t: t.is_completed == False\n    ).select(paginate=(page, 20))\n    return {'tasks': tasks}",
+        "lineStart": 9,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}

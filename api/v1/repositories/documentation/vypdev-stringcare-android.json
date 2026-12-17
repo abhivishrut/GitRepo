@@ -1,0 +1,143 @@
+{
+  "apiVersion": "1.0.0",
+  "success": true,
+  "generatedAt": "2026-12-16T10:35:56Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "repositoryId": "repo-vypdev-stringcare-android",
+    "slug": "vypdev-stringcare-android",
+    "fullName": "vypdev/stringcare-android",
+    "repositoryUrl": "https://github.com/vypdev/stringcare-android",
+    "defaultBranch": "master",
+    "checkedAt": "2026-12-16T10:16:14Z",
+    "readmeAvailable": true,
+    "readme": {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/vypdev/stringcare-android/master/README.md",
+      "bytes": 5032,
+      "truncated": false,
+      "content": "[![Maven Central](https://img.shields.io/maven-central/v/dev.vyp.stringcare/library.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22dev.vyp.stringcare%22%20AND%20a:%22library%22)\n\n**StringCare Android** v5.0.0 — Compile-time obfuscation for strings and assets; runtime reveal in your app. GroupId: `dev.vyp.stringcare`.\n\nFull documentation is in the [docs/](docs/) directory (getting started, configuration, API, publishing, troubleshooting).\n\n<p align=\"center\"><img width=\"10%\" vspace=\"10\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png\"></p>\n\n<h3 align=\"center\" style=\"margin-bottom:30px\" vspace=\"20\">StringCare Android Library</h3>\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\n### Installation (Kotlin DSL)\n\n**1. Plugin** — In the project root `settings.gradle.kts`:\n\n```kotlin\npluginManagement {\n    repositories {\n        gradlePluginPortal()\n        mavenCentral()\n        google()\n    }\n}\n// If publishing locally: includeBuild(\"../path/to/stringcare-android/plugin\")\n```\n\nIn the app (or module) `build.gradle.kts`:\n\n```kotlin\nplugins {\n    id(\"com.android.application\")\n    id(\"org.jetbrains.kotlin.android\")\n    id(\"dev.vyp.stringcare.plugin\")\n}\n\nstringcare {\n    debug = false\n    skip = false\n    assetsFiles = mutableListOf(\"*.json\")\n    stringFiles = mutableListOf(\"strings.xml\")\n    srcFolders = mutableListOf(\"src/main\")\n}\n```\n\n**2. Library** — In the same module:\n\n```kotlin\ndependencies {\n    implementation(\"dev.vyp.stringcare:library:5.0.0\")\n}\n```\n\nFor **Groovy** use `buildscript` / `apply plugin: 'dev.vyp.stringcare.plugin'` and `implementation 'dev.vyp.stringcare:library:5.0.0'`. See [Migration from 4.x](MIGRATION.md) if upgrading.\n\n#### [Flutter Support](https://github.com/StringCare/stringcare)\n\n#### [What Is StringCare](https://github.com/StringCare/AndroidLibrary/wiki/What-is-StringCare)\n\n#### [Migration from 4.x to 5.0](MIGRATION.md)\n\n#### [Implementation](https://github.com/StringCare/AndroidLibrary/wiki/Implementation)\n\n#### [Strings Usage](https://github.com/StringCare/AndroidLibrary/wiki/Strings-Usage)\n\n#### [Assets Usage](https://github.com/StringCare/AndroidLibrary/wiki/Assets-Usage)\n\n#### [Configuration](https://github.com/StringCare/AndroidLibrary/wiki/Configuration)\n\n#### [Publish APK](https://github.com/StringCare/AndroidLibrary/wiki/Publish-APK)\n\n#### [Limitations](https://github.com/StringCare/AndroidLibrary/wiki/Limitations)\n\n#### [Compatibility](https://github.com/StringCare/AndroidLibrary/wiki/Compatibility)\n\n#### [Tasks](https://github.com/StringCare/AndroidLibrary/wiki/Tasks)\n\n#### [Resource Tips](https://github.com/StringCare/AndroidLibrary/wiki/Resource-Tips)\n\n**Build / CI:** This project uses the JNI native library as a Git submodule (`stringcare-jni`, e.g. stringcare-android-c). Clone with submodules: `git clone --recurse-submodules ...` or run `git submodule update --init --recursive` after clone. CI workflows must use `checkout` with `submodules: true`.\n\n**Plugin host natives:** With submodule `stringcare-jni` and `dist/` built, the plugin mirrors the whole **`dist/`** tree (e.g. **`macos/`**, **`linux/`**, **`windows/`**) into the JAR on each **`preparePluginNativeLibraries`**. To sync that tree into **`plugin/.../internal/jni/`**, run **`./gradlew syncPluginNativesFromDist`** (root) or **`./gradlew -p plugin syncDistNativesToPluginJni`**. macOS: universal `libsignKey.dylib`; Linux/Windows: x64 + arm64 `*.so` / `*.dll`.\n\n**Publishing (release workflow):** See [CONTRIBUTING.md](CONTRIBUTING.md) for required secrets: `NEXUS_USERNAME`, `NEXUS_PASSWORD`, `GPG_KEY_ID`, `GPG_PASSPHRASE`, `PAT`. When dispatching the release workflow, set **Publish Maven** to `true` to run the publish job (publishes both `dev.vyp.stringcare:library` and `dev.vyp.stringcare:plugin`).\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\n<p align=\"center\"><img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample.png\"> <img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample2.png\"></p>\n\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\nLicense\n-------\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.\n\n"
+    },
+    "additionalDocuments": [
+      {
+        "path": "CONTRIBUTING.md",
+        "url": "https://raw.githubusercontent.com/vypdev/stringcare-android/master/CONTRIBUTING.md",
+        "content": "# Contributing to StringCare Android\n\n## Release workflow secrets\n\nTo run the **Release** workflow and publish to Maven Central (Sonatype), configure these GitHub repository secrets:\n\n| Secret | Description |\n|--------|-------------|\n| `NEXUS_USERNAME` | Sonatype/OSSRH username |\n| `NEXUS_PASSWORD` | Sonatype/OSSRH password |\n| `GPG_KEY_ID` | GPG key ID used for signing (e.g. short key id) |\n| `GPG_PASSPHRASE` | Passphrase for the GPG key |\n| `PAT` | Personal Access Token with repo scope (for checkout and release steps) |\n\nWhen dispatching the release workflow, set **Publish Maven** to `true` to run the publish job. The workflow will:\n\n1. Build and test all modules\n2. Publish `dev.vyp.stringcare:library` and `dev.vyp.stringcare:plugin` to Sonatype (when publish is enabled)\n3. Create the Git tag and GitHub Release\n\nLocal publish (for testing):\n\n```bash\n./gradlew :library:publishToMavenLocal\n./gradlew :plugin:publishToMavenLocal\n```\n",
+        "bytes": 945,
+        "truncated": false
+      },
+      {
+        "path": "docs/README.md",
+        "url": "https://raw.githubusercontent.com/vypdev/stringcare-android/master/docs/README.md",
+        "content": "# StringCare Android Documentation\n\nStringCare Android provides **compile-time obfuscation** for strings and assets in your app, and **runtime reveal** via a small library. The Gradle plugin (groupId `dev.vyp.stringcare`) obfuscates resources during the build; the runtime library reveals them using the app signing certificate.\n\n## Documentation index\n\n- [Getting started](getting-started.md) — Quick path to your first obfuscated string (dependency, plugin, `hidden=\"true\"`, `SC.reveal()`).\n- [Installation](installation.md) — Kotlin DSL, Groovy, Maven Central vs local build, and version alignment.\n- [Configuration](configuration.md) — The `stringcare { }` block, strings.xml attributes, and asset patterns.\n- [Library API](library-api.md) — Public API: `SC.init`, `SC.reveal`, `SC.obfuscate`, `Version`, `SC.Assets`, `SCTextView`, extension functions.\n- [Plugin tasks](plugin-tasks.md) — User-facing tasks (`stringcarePreview`, `stringcareTestObfuscate`) and variant tasks.\n- [Build and CI](build-and-ci.md) — Building the repo, submodule clone, and CI (checkout with submodules).\n- [Publishing](publishing.md) — Release workflow, secrets, and local publish (`publishToMavenLocal`).\n- [Migration](migration.md) — Upgrading from 4.x to 5.0 (groupId, plugin ID, package, Gradle/AGP).\n- [Architecture](architecture.md) — Mono-repo layout, library vs plugin, JNI, and Variant API.\n- [Contributing](contributing.md) — Release workflow secrets and local publish steps.\n- [Troubleshooting](troubleshooting.md) — Submodule, signing, plugin not found, publish job, JNI/NDK.\n- [Verify obfuscation](verify-obfuscation.md) — Comandos `gradlew` para comprobar que strings/assets se ofuscan (nativas del host, `syncPluginNativeLibraries`).\n\nFor the main project README and badges, see the [root README](../README.md).\n",
+        "bytes": 1833,
+        "truncated": false
+      }
+    ],
+    "sections": [
+      {
+        "title": "Installation (Kotlin DSL)",
+        "level": 3,
+        "markdown": "**1. Plugin** — In the project root `settings.gradle.kts`:\n\n```kotlin\npluginManagement {\n    repositories {\n        gradlePluginPortal()\n        mavenCentral()\n        google()\n    }\n}\n// If publishing locally: includeBuild(\"../path/to/stringcare-android/plugin\")\n```\n\nIn the app (or module) `build.gradle.kts`:\n\n```kotlin\nplugins {\n    id(\"com.android.application\")\n    id(\"org.jetbrains.kotlin.android\")\n    id(\"dev.vyp.stringcare.plugin\")\n}\n\nstringcare {\n    debug = false\n    skip = false\n    assetsFiles = mutableListOf(\"*.json\")\n    stringFiles = mutableListOf(\"strings.xml\")\n    srcFolders = mutableListOf(\"src/main\")\n}\n```\n\n**2. Library** — In the same module:\n\n```kotlin\ndependencies {\n    implementation(\"dev.vyp.stringcare:library:5.0.0\")\n}\n```\n\nFor **Groovy** use `buildscript` / `apply plugin: 'dev.vyp.stringcare.plugin'` and `implementation 'dev.vyp.stringcare:library:5.0.0'`. See [Migration from 4.x](MIGRATION.md) if upgrading.\n\n#### [Flutter Support](https://github.com/StringCare/stringcare)\n\n#### [What Is StringCare](https://github.com/StringCare/AndroidLibrary/wiki/What-is-StringCare)\n\n#### [Migration from 4.x to 5.0](MIGRATION.md)\n\n#### [Implementation](https://github.com/StringCare/AndroidLibrary/wiki/Implementation)\n\n#### [Strings Usage](https://github.com/StringCare/AndroidLibrary/wiki/Strings-Usage)\n\n#### [Assets Usage](https://github.com/StringCare/AndroidLibrary/wiki/Assets-Usage)\n\n#### [Configuration](https://github.com/StringCare/AndroidLibrary/wiki/Configuration)\n\n#### [Publish APK](https://github.com/StringCare/AndroidLibrary/wiki/Publish-APK)\n\n#### [Limitations](https://github.com/StringCare/AndroidLibrary/wiki/Limitations)\n\n#### [Compatibility](https://github.com/StringCare/AndroidLibrary/wiki/Compatibility)\n\n#### [Tasks](https://github.com/StringCare/AndroidLibrary/wiki/Tasks)\n\n#### [Resource Tips](https://github.com/StringCare/AndroidLibrary/wiki/Resource-Tips)\n\n**Build / CI:** This project uses the JNI native library as a Git submodule (`stringcare-jni`, e.g. stringcare-android-c). Clone with submodules: `git clone --recurse-submodules ...` or run `git submodule update --init --recursive` after clone. CI workflows must use `checkout` with `submodules: true`.\n\n**Plugin host natives:** With submodule `stringcare-jni` and `dist/` built, the plugin mirrors the whole **`dist/`** tree (e.g. **`macos/`**, **`linux/`**, **`windows/`**) into the JAR on each **`preparePluginNativeLibraries`**. To sync that tree into **`plugin/.../internal/jni/`**, run **`./gradlew syncPluginNativesFromDist`** (root) or **`./gradlew -p plugin syncDistNativesToPluginJni`**. macOS: universal `libsignKey.dylib`; Linux/Windows: x64 + arm64 `*.so` / `*.dll`.\n\n**Publishing (release workflow):** See [CONTRIBUTING.md](CONTRIBUTING.md) for required secrets: `NEXUS_USERNAME`, `NEXUS_PASSWORD`, `GPG_KEY_ID`, `GPG_PASSPHRASE`, `PAT`. When dispatching the release workflow, set **Publish Maven** to `true` to run the publish job (publishes both `dev.vyp.stringcare:library` and `dev.vyp.stringcare:plugin`).\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\n<p align=\"center\"><img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample.png\"> <img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample2.png\"></p>\n\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\nLicense\n-------\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "**1. Plugin** — In the project root settings.gradle.kts: kotlin pluginManagement { repositories { gradlePluginPortal() mavenCentral() google() } } // If publishing locally: includeBuild(\"../path/to/stringcare-android/plugin\") In the app (or module) build.gradle.kts: kotlin plugins { id(\"com.android.application\") id(\"org.jetbrains.kotlin.android\") id(\"dev.vyp.stringcare.plugin\") } stringcare { debug = false skip = false assetsFiles = mutableListOf(\"*.json\") stringFiles = mutableListOf(\"strings.xml\") srcFolders = mutableListOf(\"src/main\") } **2. Library** — In the same module: kotlin dependencies { implementation(\"dev.vyp.stringcare:library:5.0.0\") } For **Groovy** use buildscript / apply plugin: 'dev.vyp.stringcare.plugin' and implementation 'dev.vyp.stringcare:library:5.0.0'. See Migration from 4.x if upgrading. #### Flutter Support #### What Is StringCare #### Migration from 4.x to 5.0 #### Implementation #### Strings Usage #### Assets Usage #### Configuration #### Publish APK #### Limitations #### Compatibility #### Tasks #### Resource Tips **Build / CI:** This project uses the JNI native library as a Git submodule (stringcare-jni, e.g. stringcare-android-c). Clone with submodules: git clone --recurse-submodules ... or run git submodule update --init --recursive after clone. CI workflows must use checkout with submodules: true. **Plugin host natives:** With submodule stringcare-jni and dist/ built, the plugin mirrors the whole **dist/** tree (e.g. **macos/**, **linux/**, **windows/**) into the JAR on each **preparePluginNativeLibraries**. To sync that tree into **plugin/.../internal/jni/**, run **./gradlew syncPluginNativesFromDist** (root) or **./gradlew -p plugin syncDistNativesToPluginJni**. macOS: universal libsignKey.dylib; Linux/Windows: x64 + arm64 *.so / *.dll. **Publishing (release workflow):** See CONTRIBUTING.md for required secrets: NEXUS_USERNAME, NEXUS_PASSWORD, GPG_KEY_ID, GPG_PASSPHRASE, PAT. When dispatching the release workflow, set **Publish Maven** to true to run the publish job (publishes both dev.vyp.stringcare:library and dev.vyp.stringcare:plugin). License ------- Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      },
+      {
+        "title": "[Flutter Support](https://github.com/StringCare/stringcare)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[What Is StringCare](https://github.com/StringCare/AndroidLibrary/wiki/What-is-StringCare)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Migration from 4.x to 5.0](MIGRATION.md)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Implementation](https://github.com/StringCare/AndroidLibrary/wiki/Implementation)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Strings Usage](https://github.com/StringCare/AndroidLibrary/wiki/Strings-Usage)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Assets Usage](https://github.com/StringCare/AndroidLibrary/wiki/Assets-Usage)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Configuration](https://github.com/StringCare/AndroidLibrary/wiki/Configuration)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Publish APK](https://github.com/StringCare/AndroidLibrary/wiki/Publish-APK)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Limitations](https://github.com/StringCare/AndroidLibrary/wiki/Limitations)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Compatibility](https://github.com/StringCare/AndroidLibrary/wiki/Compatibility)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Tasks](https://github.com/StringCare/AndroidLibrary/wiki/Tasks)",
+        "level": 4,
+        "markdown": "",
+        "plainText": ""
+      },
+      {
+        "title": "[Resource Tips](https://github.com/StringCare/AndroidLibrary/wiki/Resource-Tips)",
+        "level": 4,
+        "markdown": "**Build / CI:** This project uses the JNI native library as a Git submodule (`stringcare-jni`, e.g. stringcare-android-c). Clone with submodules: `git clone --recurse-submodules ...` or run `git submodule update --init --recursive` after clone. CI workflows must use `checkout` with `submodules: true`.\n\n**Plugin host natives:** With submodule `stringcare-jni` and `dist/` built, the plugin mirrors the whole **`dist/`** tree (e.g. **`macos/`**, **`linux/`**, **`windows/`**) into the JAR on each **`preparePluginNativeLibraries`**. To sync that tree into **`plugin/.../internal/jni/`**, run **`./gradlew syncPluginNativesFromDist`** (root) or **`./gradlew -p plugin syncDistNativesToPluginJni`**. macOS: universal `libsignKey.dylib`; Linux/Windows: x64 + arm64 `*.so` / `*.dll`.\n\n**Publishing (release workflow):** See [CONTRIBUTING.md](CONTRIBUTING.md) for required secrets: `NEXUS_USERNAME`, `NEXUS_PASSWORD`, `GPG_KEY_ID`, `GPG_PASSPHRASE`, `PAT`. When dispatching the release workflow, set **Publish Maven** to `true` to run the publish job (publishes both `dev.vyp.stringcare:library` and `dev.vyp.stringcare:plugin`).\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\n<p align=\"center\"><img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample.png\"> <img width=\"40%\" vspace=\"20\" src=\"https://raw.githubusercontent.com/efraespada/AndroidStringObfuscator/develop/sample2.png\"></p>\n\n\n<p align=\"center\"><img width=\"10%\" vspace=\"20\" src=\"https://github.com/StringCare/AndroidLibrary/raw/develop/white.png\"></p>\n\nLicense\n-------\n\n    Licensed under the Apache License, Version 2.0 (the \"License\");\n    you may not use this file except in compliance with the License.\n    You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n    Unless required by applicable law or agreed to in writing, software\n    distributed under the License is distributed on an \"AS IS\" BASIS,\n    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    See the License for the specific language governing permissions and\n    limitations under the License.",
+        "plainText": "**Build / CI:** This project uses the JNI native library as a Git submodule (stringcare-jni, e.g. stringcare-android-c). Clone with submodules: git clone --recurse-submodules ... or run git submodule update --init --recursive after clone. CI workflows must use checkout with submodules: true. **Plugin host natives:** With submodule stringcare-jni and dist/ built, the plugin mirrors the whole **dist/** tree (e.g. **macos/**, **linux/**, **windows/**) into the JAR on each **preparePluginNativeLibraries**. To sync that tree into **plugin/.../internal/jni/**, run **./gradlew syncPluginNativesFromDist** (root) or **./gradlew -p plugin syncDistNativesToPluginJni**. macOS: universal libsignKey.dylib; Linux/Windows: x64 + arm64 *.so / *.dll. **Publishing (release workflow):** See CONTRIBUTING.md for required secrets: NEXUS_USERNAME, NEXUS_PASSWORD, GPG_KEY_ID, GPG_PASSPHRASE, PAT. When dispatching the release workflow, set **Publish Maven** to true to run the publish job (publishes both dev.vyp.stringcare:library and dev.vyp.stringcare:plugin). License ------- Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+      }
+    ],
+    "codeExamples": [
+      {
+        "id": "code-1",
+        "language": "kotlin",
+        "code": "pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        mavenCentral()\n        google()\n    }\n}\n// If publishing locally: includeBuild(\"../path/to/stringcare-android/plugin\")",
+        "lineStart": 18,
+        "truncated": false
+      },
+      {
+        "id": "code-2",
+        "language": "kotlin",
+        "code": "plugins {\n    id(\"com.android.application\")\n    id(\"org.jetbrains.kotlin.android\")\n    id(\"dev.vyp.stringcare.plugin\")\n}\n\nstringcare {\n    debug = false\n    skip = false\n    assetsFiles = mutableListOf(\"*.json\")\n    stringFiles = mutableListOf(\"strings.xml\")\n    srcFolders = mutableListOf(\"src/main\")\n}",
+        "lineStart": 31,
+        "truncated": false
+      },
+      {
+        "id": "code-3",
+        "language": "kotlin",
+        "code": "dependencies {\n    implementation(\"dev.vyp.stringcare:library:5.0.0\")\n}",
+        "lineStart": 49,
+        "truncated": false
+      }
+    ]
+  },
+  "pagination": null,
+  "metadata": {}
+}
