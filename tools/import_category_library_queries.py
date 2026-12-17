@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from collections import Counter, defaultdict
-import importlib.util, json, os, re, time, urllib.parse, hashlib, sys
+import argparse, importlib.util, json, os, re, time, urllib.parse, hashlib, sys
 
 ROOT=Path(__file__).resolve().parents[1]
 API=ROOT/"api"/"v1"
@@ -121,6 +121,9 @@ def add_membership(data,category,topic,url):
         if t not in tags: tags.append(t)
 
 def main():
+    parser=argparse.ArgumentParser(description="Refresh category-specific library/framework/tool discovery data.")
+    parser.add_argument("--refresh",action="store_true",help="Ignore saved query responses and fetch fresh GitHub Search API results.")
+    args=parser.parse_args()
     CACHE.mkdir(parents=True,exist_ok=True)
     existing=get_existing()
     queries=[]; errors=[]; newly=Counter(); linked=Counter(); accepted_counts=Counter()
@@ -128,7 +131,7 @@ def main():
         q=f"topic:{topic} stars:>{minstars} fork:false archived:false"
         url="https://api.github.com/search/repositories?"+urllib.parse.urlencode({"q":q,"sort":"stars","order":"desc","per_page":PER_PAGE})
         cache=CACHE/(category+"__"+topic+".json")
-        cached=cache.exists()
+        cached=cache.exists() and not args.refresh
         if cached:
             result=load(cache)
         else:
@@ -154,6 +157,53 @@ def main():
             if key in existing:
                 path=existing[key]; obj=load(path); data=obj["data"]
                 add_membership(data,category,topic,url)
+
+                # Refresh the live GitHub snapshot for every existing repository returned
+                # by this query; preserve the editorial/documentation fields.
+                stats=data.setdefault("githubStatistics",{})
+                stats.update({
+                    "stars":item.get("stargazers_count"),
+                    "forks":item.get("forks_count"),
+                    "watchers":item.get("watchers_count"),
+                    "openIssuesAndPullRequests":item.get("open_issues_count"),
+                    "lastPushAt":item.get("pushed_at"),
+                    "createdAt":item.get("created_at"),
+                    "updatedAt":item.get("updated_at"),
+                    "source":"GitHub Search API refreshed category snapshot",
+                    "sourceUrl":url,
+                    "checkedAt":NOW
+                })
+                tech=data.setdefault("technicalSpecifications",{})
+                tech.update({
+                    "primaryLanguage":item.get("language"),
+                    "defaultBranch":item.get("default_branch") or tech.get("defaultBranch"),
+                    "visibility":item.get("visibility"),
+                    "archived":bool(item.get("archived")),
+                    "fork":bool(item.get("fork")),
+                    "topics":item.get("topics") or []
+                })
+                licence=item.get("license") or {}
+                data.setdefault("license",{}).update({
+                    "name":licence.get("name"),
+                    "spdxId":licence.get("spdx_id"),
+                    "url":licence.get("url"),
+                    "verifiedAt":NOW if licence else None
+                })
+                owner=data.setdefault("owner",{})
+                owner["name"]=(item.get("owner") or {}).get("login") or owner.get("name")
+                owner["avatarUrl"]=(item.get("owner") or {}).get("avatar_url") or owner.get("avatarUrl")
+                if item.get("description"):
+                    data["shortDescription"]=item["description"]
+                    data["fullDescription"]=item["description"]
+                maintenance=data.setdefault("maintenance",{})
+                maintenance.update({
+                    "status":module.maintenance_status(item),
+                    "lastPushAt":item.get("pushed_at"),
+                    "archived":bool(item.get("archived")),
+                    "lastVerifiedAt":NOW,
+                    "openIssuesAndPullRequests":item.get("open_issues_count")
+                })
+                data["dataVerificationDate"]=NOW
                 existing_tags=data.setdefault("tags",[])
                 for tag in item.get("topics",[]):
                     if tag not in existing_tags: existing_tags.append(tag)

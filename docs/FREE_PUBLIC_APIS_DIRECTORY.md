@@ -5,7 +5,7 @@
 - Contributor rules: https://github.com/public-apis/public-apis/blob/master/CONTRIBUTING.md
 - Imported API entries: 2701
 - Source categories: 51
-- Imported at: 2026-12-16T07:09:08Z
+- Imported at: 2026-12-17T14:04:43Z
 
 The source project says contributions should have full free access or at least a free tier. Some APIs require API keys or OAuth; free-tier limits, provider pricing, quotas and terms can change. Git1 marks the records as source-curated and does not independently certify each provider's current price.
 

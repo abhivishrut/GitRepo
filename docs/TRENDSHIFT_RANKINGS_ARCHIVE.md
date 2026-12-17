@@ -12,7 +12,7 @@ Trendshift website: https://trendshift.io/
 
 | Ranking | Period coverage | Periods | Ranking entries across 16 filters |
 |---|---:|---:|---:|
-| Daily | 2026-11-11 to 2026-12-15 | 35 | 13,551 |
+| Daily | 2026-11-11 to 2026-12-17 | 37 | 14,344 |
 | Weekly | 2024-01-01 to 2026-12-20 | 155 | 61,999 |
 | Monthly | 2024-01-01 to 2026-12-31 | 36 | 14,400 |
 | Yearly | 2024-01-01 to 2026-12-31 | 3 | 1,200 |
@@ -21,13 +21,13 @@ The 16 filters are All languages plus C, C#, C++, Dart, Go, Java, JavaScript, Ko
 
 ## Imported counts
 
-- Unique repositories (deduplicated by owner/repository): **12,883**
-- Ranking appearances across dates, timeframes and language filters: **91,150**
-- Period snapshot files: **229**
+- Unique repositories (deduplicated by owner/repository): **13,054**
+- Ranking appearances across dates, timeframes and language filters: **91,943**
+- Period snapshot files: **231**
 - Source ranking files imported: **64**
-- AI/ML keyword-discovery candidates: **3,052**
+- AI/ML keyword-discovery candidates: **3,098**
 - Ranking rows whose repositories were renamed/deleted and no longer have an owner/repo slug: **30** (preserved in period snapshots, without fabricated repository profiles)
-- Existing Git1 catalogue repositories enriched with ranking profile links: **187**
+- Existing Git1 catalogue repositories enriched with ranking profile links: **981**
 
 One repository can appear in many time periods and in both the overall and language-specific rankings. Period snapshots preserve every appearance; repository profiles consolidate them.
 
